@@ -24,6 +24,11 @@ T_u = Σ_{k ≡ ul} e(k²τ − l²τ̄), T'_u the same at τ + ½, so that |θ_
 
 Summing against φ gives (19): E_m sums to 0 over each class unless φ(w) matches its ε^(1−m).
 
+At φ(w) = ω², χ'(β) = β·φ(β̄/β mod q)·(±1 for β ≡ ±1 mod √−3) is a Hecke character of conductor 𝔣 = √−3·p, and
+L(E ⊗ φ, s) = (1 + 2·4^(−s))·L(χ', s). Hecke's sign is W = i·τ(ε)/√N𝔣 with τ(ε) = Σ_{x mod 𝔣} ε(x)·e(Tr(x/γ)),
+γ = −3p; by the Chinese remainder theorem τ(ε) = i√3·g(φ)·g(φ̄) = i√3·φ(−1)·p, so W = −φ(−1) and L(E ⊗ φ, 1) = 0
+for even φ. At the other φ, 𝔣 = 2√−3·p and W = φ(−1).
+
 Controls: θ_φ̄ for θ_φ against PARI; −η for η in the expansions and Poisson sums; 1/u for u in the per-line
 identities; ω and ω² swapped in the three-term relation.
 
@@ -124,9 +129,45 @@ def coefficients(p, ch, top, twist):
     return a
 
 
+def primitive(p, ch, top):
+    """a_n of the primitive L(χ', s), χ'(β) = β·φ(β̄/β mod q)·(±1 for β ≡ ±1 mod √−3), for φ(w) = ω²"""
+    _, w = base(p)
+    a = np.zeros(top + 1)
+    lim = math.isqrt(4 * top // 3) + 2
+    for x in range(-lim, lim + 1):
+        for y in range(-lim, lim + 1):
+            n = x * x - x * y + y * y
+            if 0 < n <= top and n % p and (x + y) % 3:
+                u = (x + y * w * w) * pow(x + y * w, -1, p) % p
+                a[n] += (complex(x - y / 2, y * S3 / 2) * ch[u]).real * (1 if (x + y) % 3 == 1 else -1) / 6
+    return a
+
+
+def sign(p, ch, kd):
+    """i·τ(ε)/√N𝔣, τ(ε) = Σ_{x mod 𝔣} ε(x)·e(Tr(x/γ)), 𝔣 = √−3·p or 2√−3·p, 𝔣𝔡 = (γ), γ = −3p or −6p"""
+    _, w = base(p)
+    g = 3 * p if kd == 2 else 6 * p
+    a, b = (v.ravel() for v in np.meshgrid(np.arange(g), np.arange(g)))
+    s, t = (a + b * w) % p, (a + b * w * w) % p
+    ok = (s > 0) & (t > 0) & ((a + b) % 3 > 0) & ((a % 2 + b % 2 > 0) | (kd == 2))
+    a, b, s, t = a[ok], b[ok], s[ok], t[ok]
+    eps = ch[t * np.array([0] + [pow(v, -1, p) for v in range(1, p)])[s] % p]
+    if kd == 2:
+        eps = eps * np.where((a + b) % 3 == 1, 1, -1)
+    else:
+        unit = np.zeros((2, 2, 3), complex)                 # ζ̄·φ(ζ/ζ̄) at the unit ζ ≡ x mod 2√−3
+        for za, zb in ((1, 0), (0, 1), (-1, -1), (-1, 0), (0, -1), (1, 1)):
+            zeta = complex(za - zb / 2, zb * S3 / 2)
+            unit[za % 2, zb % 2, (za + zb) % 3] = zeta.conjugate() * ch[(za + zb * w) * pow(za + zb * w * w, -1, p) % p]
+        eps = eps * unit[a % 2, b % 2, (a + b) % 3]
+    tau = np.sum(eps * np.exp(-2j * np.pi * (2 * a - b) / g)) / 3
+    return 1j * tau / math.sqrt((3 if kd == 2 else 12) * p * p)
+
+
 def law19(pari, top, twist):
     """(19) against PARI, with the Hecke step"""
-    c = dict(n=0, ok=0, ctl=0, cplx=0, odd=0, feq=-99, hecke=0, zero=0, nz=0, kinds=[0, 0, 0], ev=[0, 0], od=[0, 0])
+    c = dict(n=0, ok=0, ctl=0, cplx=0, odd=0, feq=-99, hecke=0, zero=0, nz=0, kinds=[0, 0, 0], ev=[0, 0], od=[0, 0],
+             w2=0, sg=0, sg_n=0, wrong=0)
     for p in (p for p in range(7, top, 6) if isprime(p)):
         _, w = base(p)
         t = partial(p, half=twist)
@@ -135,21 +176,32 @@ def law19(pari, top, twist):
         na = int(20 * math.sqrt(level))
         for ch in characters(p):
             kd = kind(ch[w])
+            par = 1 if ch[p - 1].real > 0 else -1
+            if not twist:
+                sg = sign(p, ch, kd)
+                c["sg_n"] += 1
+                c["sg"] += abs(sg - (-par if kd == 2 else par)) < 1e-9
             if not twist and kd == 2:
                 c["nz"] += 1
                 c["zero"] += abs(np.sum(ch * t)) < 1e-9 * np.abs(t).max()
-                hk = abs(sum(ch[u] * v for u, v in e.items()))
-                if ch[p - 1].real > 0:
+                a = primitive(p, ch, int(60 * 3 * p))
+                ld = pari.lfuncreate([pari("[" + ",".join(f"{v:.17g}" for v in a[1:]) + "]"), 0, [0, 1], 2,
+                                      9 * p * p, -par])
+                c["feq"] = max(c["feq"], float(pari.lfuncheckfeq(ld)))
+                c["wrong"] += float(pari.lfuncheckfeq(pari.lfuncreate([ld[0], 0, [0, 1], 2, 9 * p * p, par]))) < -9
+                lv = 1.5 * float(pari.real(pari.lfun(ld, 1)))
+                hk = sum(ch[u] * v for u, v in e.items())
+                c["w2"] += abs(hk - lv) < 1e-9 * max(1, lv)
+                if par > 0:
                     c["ev"][0] += 1
-                    c["ev"][1] += hk < 1e-9
+                    c["ev"][1] += abs(hk) < 1e-9
                 else:
                     c["od"][0] += 1
-                    c["od"][1] += hk > 1e-9
+                    c["od"][1] += abs(hk) > 1e-9
                 continue
             c["kinds"][kd] += 1
             a = coefficients(p, ch, na, twist)
-            ld = pari.lfuncreate([pari("[" + ",".join(f"{v:.17g}" for v in a[1:]) + "]"), 0, [0, 1], 2, level,
-                                  1 if ch[p - 1].real > 0 else -1])
+            ld = pari.lfuncreate([pari("[" + ",".join(f"{v:.17g}" for v in a[1:]) + "]"), 0, [0, 1], 2, level, par])
             c["feq"] = max(c["feq"], float(pari.lfuncheckfeq(ld)))
             lv = float(pari.real(pari.lfun(ld, 1)))
             k = math.pi / ((12 ** 0.25 if twist else C9 if kd == 0 else C6) * p)
@@ -276,9 +328,11 @@ def main():
         print(f"(19) {line}, primes p ≡ 1 mod 3 below {top}: {c['ok']} of {c['n']} characters ({c['odd']} odd, both "
               f"sides 0), with θ_φ̄ (control) at {c['ctl']} of the {c['cplx']} even φ ≠ φ̄; worst functional "
               f"equation 1e{c['feq']:.0f}; Hecke step at {c['hecke']}"
-              + ("" if twist else f"; θ_φ(τ) = 0 at {c['zero']} of the {c['nz']} φ with φ(w) = ω², where "
-                 f"Σ_λ φ(u)·E(𝔟_λ) = 0 at {c['ev'][1]} of the {c['ev'][0]} even φ and ≠ 0 at {c['od'][1]} of "
-                 f"the {c['od'][0]} odd φ"))
+              + ("" if twist else f"; at the {c['nz']} φ with φ(w) = ω²: θ_φ(τ) = 0 at {c['zero']}, Hecke step "
+                 f"= 3/2·L(χ', 1) at {c['w2']}, with L = 0 at {c['ev'][1]} of the {c['ev'][0]} even φ and ≠ 0 at "
+                 f"{c['od'][1]} of the {c['od'][0]} odd φ, and sign +φ(−1) (control) passing the functional "
+                 f"equation at {c['wrong']}; i·τ(ε)/√N𝔣 = the sign φ(−1), or −φ(−1) if φ(w) = ω², at "
+                 f"{c['sg']} of {c['sg_n']}"))
     c = steps(args.smax)
     print(f"(19) proof steps at the {c['n']} lines of the {c['p']} primes p ≡ 1 mod 3 below {args.smax}: expansions "
           f"at {c['exp']}, with −η (control) at {c['exp_ctl']}; Poisson sums at {c['poi']}, with −η (control) at "

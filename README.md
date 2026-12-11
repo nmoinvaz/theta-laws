@@ -110,7 +110,7 @@ $`|A-2B|`$ and $`|C-2D|`$ are far below $`p/2`$, so (5) and (6) fix the sign. Ex
 & 2i\, M_p \equiv (-3)^{(p-5)/8}\, w\bigl(\tfrac{p-1}{12}\bigr) \pmod p, \qquad p \equiv 13 \pmod{24}, \quad i \equiv \bigl(\tfrac{p-1}{2}\bigr)! \\[6pt]
 \text{(12)}\quad & 2 M'_p \equiv (2/p)\, \bigl(-(2\omega + 1)\bigr)^{(p-1)/4}\, s\bigl(\tfrac{p-1}{4}\bigr) \pmod q \\[6pt]
 \text{(19)}\quad & L(E \otimes \varphi, 1) = \frac{\pi\, |\theta_\varphi(\tau)|^2}{c_\varphi\, p}, \qquad c_\varphi = \sqrt{9 + 6\sqrt3} \ \text{ if } \varphi(w) = 1, \qquad c_\varphi = \sqrt{6\sqrt3 - 9} \ \text{ if } \varphi(w) = \omega \\
-& \theta_r(\tau) + \omega^2\, \theta_{wr}(\tau) + \omega\, \theta_{w^2 r}(\tau) = 0 \\
+& \theta_r(\tau) + \omega^2\, \theta_{wr}(\tau) + \omega\, \theta_{w^2 r}(\tau) = 0, \qquad L(E \otimes \varphi, 1) = 0 \ \text{ if } \varphi(w) = \omega^2 \text{ and } \varphi(-1) = 1 \\
 & L(E^{(-2)} \otimes \varphi, 1) = \frac{\pi\, |\theta_\varphi(\tau + \frac12)|^2}{12^{1/4}\, p}
 \end{aligned}
 ```
@@ -118,7 +118,7 @@ $`|A-2B|`$ and $`|C-2D|`$ are far below $`p/2`$, so (5) and (6) fix the sign. Ex
 - In (7), $`n`$ is squarefree with primes $`\equiv 1 \pmod 3`$, and $`\pi_n \equiv 1 \pmod 3`$ is a product of one prime over each. At a prime, $`\pi_p = -(a + b\omega)`$ with $`a \equiv 2`$ and $`b \equiv 0 \pmod 3`$.
 - $`M_p/\sqrt{c_2}`$ and $`M'_p`$ are integers, the analogs of $`A-2B`$ and $`C-2D`$.
 - In (19), $`p \equiv 1 \pmod 3`$ suffices. $`\varphi`$ is any nontrivial character of $`(\mathbb{Z}/p)^\times`$, and $`w \equiv \omega \pmod q`$. $`\theta_r(\tau) = \sum_{k \equiv r\ (p)} e^{2\pi i k^2 \tau}`$ and $`\theta_\varphi = \sum_r \varphi(r)\, \theta_r`$. $`E`$ is $`y^2 = x^3 + 1`$ and $`E^{(-2)}`$ is $`y^2 = x^3 - 8`$. $`L(E \otimes \varphi, s) = \sum_\beta \beta\, \varphi(\bar\beta/\beta \bmod q)\, N\beta^{-s}`$, over $`\beta \equiv 1 \pmod{2\sqrt{-3}}`$ prime to $`p`$. $`E^{(-2)} \otimes \varphi`$ multiplies each term by $`(-2/N\beta)`$.
-- The second line makes $`\theta_\varphi(\tau) = 0`$ when $`\varphi(w) = \omega^2`$. For odd $`\varphi`$ both sides of the first and third lines vanish. For $`\varphi = (\cdot/p)`$ and $`p \equiv 1 \pmod{12}`$, they are the first lines of (9) and (10).
+- The second line makes $`\theta_\varphi(\tau) = 0`$ when $`\varphi(w) = \omega^2`$, and then $`L(E \otimes \varphi, 1)`$ vanishes too for even $`\varphi`$, but not for odd ones. For odd $`\varphi`$ both sides of the first and third lines vanish. For $`\varphi = (\cdot/p)`$ and $`p \equiv 1 \pmod{12}`$, they are the first lines of (9) and (10).
 - In terms of $`T`$, (11) reads $`2\sqrt3\, M_p \equiv (3/i)^{(p-1)/4}\, T_{\theta_4}(\sqrt{-3})`$ at either $`\sqrt3`$. (12) reads $`2 M'_p \equiv (3/2i)^{(p-1)/4}\, T_{\theta_3}(\sqrt{-3})`$ with $`\sqrt3 \equiv -i(2\omega+1) \pmod q`$.
 
 ### Sums of two cubes
@@ -210,7 +210,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (16) | checked | $`(p, r)`$ at 9 bases $`n \le 85`$, $`p \le 241`$: 128 for $`A-2B`$, 348 for $`C-2D`$; zero 284, 64. By CRT, both counts at all 210 $`n < 3{,}000`$ with two or more primes | no $`\pi_n(r)^{2m}`$: 61/128, 182/348; by CRT, 36 of the 126 nonzero |
 | (17) | checked | both $`\chi`$ at the 80 primes $`p \equiv 1 \pmod 4`$ below 1,000: 60 split, 88 inert; zero 12. RVZ's table at 21; $`L`$ by PARI at 21 | $`B(2m-1)`$ for $`B(2m+1)`$: 0/148 |
 | (18) | checked | each line at both lifts of its root: (5) 18 and (6) 48 at $`p < 300`$; (11) 14 and (12) 28 at $`p \equiv 1 \pmod{12}`$, $`p < 200`$; (16) 2 and 14 at bases 5, 13, 17 with $`p \le 29`$; (17) 32 at split $`p < 300`$; (15) 9 at $`p \equiv 1 \pmod 9`$, $`p < 640`$. Zero, with $`p^2`$ dividing: 6, 10, 4, 8, 16, 4, 16, 10 | residue $`\pm 1`$ for $`\rho^{(p-1)/2}`$: 0, but 4/14 for (11), at $`p = 13, 181`$ where $`\rho^{p-1} \equiv 1 \pmod{p^2}`$; $`(2/p)\, H`$ for $`\rho`$: 0. No $`\rho`$ in (15): 1/9, at $`p = 181`$; $`\pm\bigl(\tfrac{p-1}{3}\bigr)!`$ for $`-\Gamma_p(\tfrac23)`$: 0 |
-| (19) | proved | $`L`$ by PARI at all 129 characters with $`\varphi(w) \ne \omega^2`$ of the primes < 62, and all 97 for $`E^{(-2)}`$ at those < 38; each step of the proof at all 420 lines of the primes < 80 | $`\theta_{\bar\varphi}`$ for $`\theta_\varphi`$: 1/58, 0/44; $`-\eta`$ for $`\eta`$: 7/420; $`1/u`$ for $`u`$: 28/420; $`\omega \leftrightarrow \omega^2`$: 0/420 |
+| (19) | proved, but for odd $`\varphi`$ with $`\varphi(w) = \omega^2`$ | $`L`$ by PARI at all 197 characters of the primes < 62, the 68 with $`\varphi(w) = \omega^2`$ through $`\chi'`$, and at all 97 for $`E^{(-2)}`$ at those < 38; Hecke's sign $`i\,\tau(\varepsilon)/\sqrt{N\mathfrak{f}}`$ at all 197; each step of the proof at all 420 lines of the primes < 80 | $`\theta_{\bar\varphi}`$ for $`\theta_\varphi`$: 1/58, 0/44; $`-\eta`$ for $`\eta`$: 7/420; $`1/u`$ for $`u`$: 28/420; $`\omega \leftrightarrow \omega^2`$: 0/420; sign $`+\varphi(-1)`$ at $`\varphi(w) = \omega^2`$: 0/68 |
 
 "zero k": at all k cases where the integer is 0, $`p`$ divides the right side.
 
@@ -491,6 +491,22 @@ So $`\sqrt{2\sqrt3}\, T_u = (p/\nu)(a + \eta\alpha)`$ and $`\sqrt{2\sqrt3}\, T'_
 
 The proof needs no Shimura reciprocity, which Guo–Ye–Yin use at discriminant $`-4`$: each $`T_u`$ matches one line. For $`\varphi(w) = \omega^2`$, $`L(E \otimes \varphi, 1)`$ comes from $`E_0`$ alone, and $`(2\sqrt3\, \nu/\pi)\, E_0 = \overline{\Theta_K(z/3)}`$.
 
+**$`L = 0`$ at even $`\varphi`$ with $`\varphi(w) = \omega^2`$.** Let $`\chi'(\beta) = \beta\, \varphi(\bar\beta/\beta \bmod q)\, \epsilon'(\beta)`$, with $`\epsilon'(\beta) = \pm 1`$ for $`\beta \equiv \pm 1 \pmod{\sqrt{-3}}`$. It is 1 at the units, since $`\chi'(\omega) = \omega\, \varphi(w) = 1`$ and $`\chi'(-1) = (-1)(-1)`$. So $`\chi'`$ is a Hecke character of conductor $`\mathfrak{f} = \sqrt{-3}\, p`$. It agrees with the terms of $`L(E \otimes \varphi, s)`$, which omit the $`\beta`$ divisible by 2. As 2 is inert and $`\chi'(2) = -2`$,
+
+```math
+L(E \otimes \varphi, s) = (1 + 2 \cdot 4^{-s})\, L(\chi', s).
+```
+
+Both are real on the real line, so the sign $`W`$ of the functional equation is $`\pm 1`$. By Hecke, $`W`$ is a fourth root of unity fixed by the type at infinity and by $`\gamma`$, times $`\tau(\varepsilon)/\sqrt{N\mathfrak{f}}`$. Here $`\varepsilon(x) = \chi'(x)/x`$, $`\mathfrak{f}\mathfrak{d} = (\gamma)`$ with $`\gamma = -3p`$, and $`\tau(\varepsilon) = \sum_{x \bmod \mathfrak{f}} \varepsilon(x)\, e^{2\pi i\, \mathrm{Tr}(x/\gamma)}`$. Split $`x`$ into $`x \bmod \sqrt{-3}`$ and $`(s, t) = (x \bmod q,\ x \bmod \bar q)`$. Then $`\varepsilon(x) = \pm\varphi(t)\, \bar\varphi(s)`$, $`\mathrm{Tr}(x) \equiv s + t \pmod p`$ and $`\mathrm{Tr}(x) \equiv \pm 2 \pmod 3`$. With $`1/(3p) = a/3 + c/p`$ and $`a \equiv 1 \pmod 3`$,
+
+```math
+\tau(\varepsilon) = \bigl(e^{-4\pi i/3} - e^{4\pi i/3}\bigr)\, g(\bar\varphi)\, g(\varphi) = i\sqrt3\, \varphi(-1)\, p,
+```
+
+with $`g`$ the Gauss sum mod $`p`$. So $`W = \kappa\, \varphi(-1)`$ for one $`\kappa = \pm 1`$ at every $`p`$. At $`p = 7`$ the odd $`\varphi`$ has $`L(E \otimes \varphi, 1) = 1.8138\ldots \ne 0`$, so $`\kappa = -1`$. Hence $`W = -\varphi(-1)`$, and $`L(E \otimes \varphi, 1) = 0`$ for even $`\varphi`$. ∎
+
+At $`\varphi(w) \ne \omega^2`$, $`\mathfrak{f} = 2\sqrt{-3}\, p`$, and the same sum, with a factor 2 from $`\mathbb{F}_4`$ and $`a \equiv 2 \pmod 3`$, gives $`W = \varphi(-1)`$. With PARI's normalization, $`W = i\,\tau(\varepsilon)/\sqrt{N\mathfrak{f}}`$ at all 197 characters.
+
 ### Law (13)
 
 Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^3 + y^3 = p`$, with $`c_{3p} = 9`$. This is the analytic order of Ш. PARI's $`L(E_p, 1)/\mathrm{ellbsd}(E_p)`$ agrees at the 47 primes below 2,000.
@@ -520,7 +536,7 @@ The rest:
 
 - **(6), (11) and (12).** The same question, with base points $`\theta_4(i)`$, $`\theta_4(\sqrt{-3})`$ and $`\theta_3(\sqrt{-3})`$.
 - **Integrality in (9) and (10).** $`M_p/\sqrt{c_2}`$ and $`M'_p`$ are integers at every $`p`$ checked, with no proof.
-- **(19) at $`\varphi(w) = \omega^2`$.** There $`\theta_\varphi(\tau) = 0`$. The parity flips: $`\sum_\lambda \varphi(u)\, E(\mathfrak{b}_\lambda)`$ vanishes at all 34 even $`\varphi`$ of the primes below 62, but not at 33 of the 34 odd ones. It comes from $`E_0`$, that is from $`\Theta_K(z/3)`$. Is it a square of some other theta value?
+- **(19) at odd $`\varphi`$ with $`\varphi(w) = \omega^2`$.** There $`\theta_\varphi(\tau) = 0`$ but $`W = +1`$, and $`L(E \otimes \varphi, 1) > 0`$ at 33 of the 34 such $`\varphi`$ of the primes below 62. At $`p = 31`$ one vanishes, a double zero. The parity of $`\varphi`$ is the behavior of $`\chi'`$ at 3, and $`\varphi(w)`$ its behavior at 2, so both places differ from the proved cases. $`L`$ comes from $`E_0`$, that is from $`\Theta_K(z/3)`$. No theta product at points $`c\tau + s`$ fits within each prime. That covers odd characters mod 24 at weight 1/2 and even ones at weight 3/2, 27 scales $`c`$, $`s \in \frac{1}{24}\mathbb{Z}`$, and pairs with or without conjugation. Nor does any Hermitian form in the residue-class thetas mod 24 at 17 scales. What theta value is it the square of?
 - **The sign of $`Q_n`$.** At $`n = pq`$, splitting $`k`$ by $`p \mid k`$ and $`q \mid k`$ with Gauss's lemma gives $`Q_n = (\bar\pi_p/\pi_q)_2\, (\bar\pi_q/\pi_p)_2\, V\, Q_p Q_q`$. Here $`V`$ is the same half product over $`k`$ prime to $`n`$. Its square is the product over all $`k`$ prime to $`n`$, which the proof above makes 1, so $`V = \pm 1`$. $`V = +1`$ at 91 of the 210 pairs below 40,000, with no rule in $`p, q \bmod 12`$.
 - **The sign of $`M_p`$.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
 - **Mod p².** (18) lifts every Taylor law. Its factor is $`(\rho^{p-1})^{-1/2}`$ in the theta laws and $`(\rho^{p-1})^{-1/3}`$ in (15), with the factorial lifted to its Teichmüller value. What sets the exponent?
@@ -541,4 +557,5 @@ The rest:
 - Rodriguez Villegas, Zagier. [Which primes are sums of two cubes?](https://people.mpim-bonn.mpg.de/zagier/files/mpim/95-61/fulltext.pdf); [OEIS A206309](https://oeis.org/A206309).
 - Rodriguez Villegas, Zagier. [Square roots of central values of Hecke L-series](https://people.mpim-bonn.mpg.de/zagier/files/mpim/92-68/fulltext.pdf), §§1, 7, 8.
 - Datskovsky, Guerzhoy. p-adic interpolation of Taylor coefficients of modular forms. Math. Ann. 340 (2008) 465–476, Lemma 1.
+- Peng. [Weber–Hecke L-functions for imaginary quadratic fields](https://math.mit.edu/~hao_peng/Hecke_L_Imaginary_Quadratic.pdf), Definition 0.1.3.1 and Theorem 0.1.3.4.
 - Katz. [p-adic interpolation of real analytic Eisenstein series](https://web.math.princeton.edu/~nmk/old/padicinterp.pdf). Ann. of Math. 104 (1976) 459–571.
