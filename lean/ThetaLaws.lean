@@ -1,5 +1,7 @@
 import ThetaLaws.Eisenstein
 import ThetaLaws.Residue
+import ThetaLaws.Constants
+import ThetaLaws.Expansion
 
 /-!
 # The finite arithmetic behind law (19)
