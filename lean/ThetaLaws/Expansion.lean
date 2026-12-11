@@ -1,4 +1,4 @@
-import ThetaLaws.Eisenstein
+import ThetaLaws.Residue
 
 /-!
 # The Fourier coefficients of the expansion
@@ -10,7 +10,7 @@ Hecke's expansion of `Σ c(j, k)/(j + kz)`, with `c` periodic mod `N`, has the c
 
 That formula is analytic and stays a hypothesis. Here `N = 6`, `ζ₆ = 1 + ω`, and `c(j, k) = ζ^m` when
 `β = ν(j + kz) ≡ ζ (mod 2√-3)` for a cube root of unity `ζ`. Then `tab` lies in `ℤ[ω]`, and the README's
-coefficients become exact identities in `ℤ[ω]`, checked by `decide` for `M ≤ 120`. The 2-adic part of the
+coefficients become exact identities in `ℤ[ω]`, checked by `decide` for `M ≤ 200`. The 2-adic part of the
 divisor sum is the bracket `1 + (-1)^e - Σ_{f=1}^{e-1} (-1)^f`, proved for all `e`.
 -/
 
@@ -106,24 +106,69 @@ def beta (line : Option Int) (p j k : Int) : ZW :=
   | some x => ⟨p * j + k * x, k⟩
   | none => ⟨j - k * p, k * p⟩
 
+/-- the coordinates of `β` mod 24 depend only on `p, x, j, k` mod 24 -/
+theorem beta_congr24 (line : Option Int) (p j k : Int) :
+    (beta line p j k).a % 24 = (beta (line.map (· % 24)) (p % 24) (j % 24) (k % 24)).a % 24 ∧
+      (beta line p j k).b % 24 = (beta (line.map (· % 24)) (p % 24) (j % 24) (k % 24)).b % 24 := by
+  cases line <;> simp only [beta, Option.map] <;> constructor <;> emod_congr
+
+/-- and mod 6 on `p, x, j, k` mod 6 -/
+theorem beta_congr6 (line : Option Int) (p j k : Int) :
+    (beta line p j k).a % 6 = (beta (line.map (· % 6)) (p % 6) (j % 6) (k % 6)).a % 6 ∧
+      (beta line p j k).b % 6 = (beta (line.map (· % 6)) (p % 6) (j % 6) (k % 6)).b % 6 := by
+  cases line <;> simp only [beta, Option.map] <;> constructor <;> emod_congr
+
+/-- the class of `b - z` mod `2√-3` depends only on `b` mod 6 -/
+theorem inS_sub_congr (b b' : ZW) (ha : b.a % 6 = b'.a % 6) (hb : b.b % 6 = b'.b % 6) :
+    ∀ z, inS (b - z) = inS (b' - z) := by
+  intro z
+  simp only [inS, sub_a, sub_b]
+  have h1 : (b.a - z.a) % 2 = (b'.a - z.a) % 2 := by omega
+  have h2 : (b.b - z.b) % 2 = (b'.b - z.b) % 2 := by omega
+  have h3 : (b.a - z.a + (b.b - z.b)) % 3 = (b'.a - z.a + (b'.b - z.b)) % 3 := by omega
+  rw [h1, h2, h3]
+
 /-- `c(j, k) = ζ^m` when `β ≡ ζ (mod 2√-3)`, else 0 -/
-def coef (line : Option Int) (p : Int) (m j k : Nat) : ZW :=
+def coef (line : Option Int) (p : Int) (m : Nat) (j k : Int) : ZW :=
   let b := beta line p j k
   if inS (b - 1) then 1
   else if inS (b - w) then pow w m
   else if inS (b - w * w) then pow (w * w) m
   else 0
 
-/-- `tab(k, n) = Σ_{j < 6} (ζ₆^{nj} c(j, k) - ζ₆^{-nj} c(j, -k))` -/
+/-- `c` is periodic mod 6 in `j` and `k`, and depends only on `p` and `x` mod 6. So the checks below at
+`p = 7` and `x = 2, 5` cover every `p ≡ 1 (mod 6)` and every line `x + ω` with `x ≡ 2 (mod 3)`. -/
+theorem coef_periodic (line : Option Int) (p : Int) (m : Nat) (j k : Int) :
+    coef line p m j k = coef (line.map (· % 6)) (p % 6) m (j % 6) (k % 6) := by
+  obtain ⟨ha, hb⟩ := beta_congr6 line p j k
+  simp only [coef, inS_sub_congr _ _ ha hb]
+
+/-- `tab(k, n) = Σ_{j < 6} (ζ₆^{nj} c(j, k) - ζ₆^{-nj} c(j, -k))`, which depends on `k, n` mod 6 -/
 def tab (line : Option Int) (p : Int) (m k n : Nat) : ZW :=
   (List.range 6).foldl (fun acc j =>
     acc + pow z6 (n * j % 6) * coef line p m j (k % 6) -
       pow z6 ((6 - n * j % 6) % 6) * coef line p m j ((6 - k % 6) % 6)) 0
 
+/-- `tab` on `k, n < 6`, computed once -/
+def tabAll (line : Option Int) (p : Int) (m : Nat) : List (List ZW) :=
+  (List.range 6).map fun k => (List.range 6).map fun n => tab line p m k n
+
 /-- `T(M) = Σ_{kn = M} tab(k, n)`, so the coefficient of `e^{πiMz/3}` is `-(πi/3) T(M)` -/
 def coefT (line : Option Int) (p : Int) (m M : Nat) : ZW :=
+  let tb := tabAll line p m
   (List.range M).foldl (fun acc i =>
-    if M % (i + 1) = 0 then acc + tab line p m (i + 1) (M / (i + 1)) else acc) 0
+    if M % (i + 1) = 0 then acc + (tb.getD ((i + 1) % 6) []).getD (M / (i + 1) % 6) 0 else acc) 0
+
+/-- the table lookup is `tab` itself -/
+theorem tabAll_eq (line : Option Int) (p : Int) (m k n : Nat) :
+    ((tabAll line p m).getD (k % 6) []).getD (n % 6) 0 = tab line p m k n := by
+  have hk : k % 6 < 6 := Nat.mod_lt _ (by decide)
+  have hn : n % 6 < 6 := Nat.mod_lt _ (by decide)
+  simp only [tabAll, List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range hk,
+    List.getElem?_range hn, Option.map_some, Option.getD_some]
+  simp only [tab, Nat.mod_mod, Nat.mul_mod n, Nat.mul_mod (n % 6)]
+  have e : ((k % 6 : Nat) : Int) % 6 = (k : Int) % 6 := by omega
+  rw [e]
 
 /-- `(d/3)` -/
 def leg3 (d : Nat) : Int := if d % 3 = 1 then 1 else if d % 3 = 2 then -1 else 0
@@ -152,20 +197,20 @@ def checkT (line : Option Int) (p : Int) (m top : Nat) : Bool :=
   (List.range top).all fun i => coefT line p m (i + 1) == expected line m (i + 1)
 
 /-- The expansion of `E_1` and `E_2` (`m = 1, 2`) on the lines `x + ω` with `x ≡ 2, 5 (mod 6)` and on `λ = 1`,
-at `p ≡ 1 (mod 6)`, for `M ≤ 120`. With `T = 3iC/π`, these are `(2√3ν/π) E_1 = a + √3 ηα` and
+at `p ≡ 1 (mod 6)`, for `M ≤ 200`. With `T = 3iC/π`, these are `(2√3ν/π) E_1 = a + √3 ηα` and
 `(2√3ν/π) E_2 = a - √3 ηα`, coefficient by coefficient. -/
 theorem expansion_E1_E2 :
-    checkT (some 2) 7 1 120 ∧ checkT (some 5) 7 1 120 ∧ checkT none 7 1 120 ∧
-    checkT (some 2) 7 2 120 ∧ checkT (some 5) 7 2 120 ∧ checkT none 7 2 120 := by
+    checkT (some 2) 7 1 200 ∧ checkT (some 5) 7 1 200 ∧ checkT none 7 1 200 ∧
+    checkT (some 2) 7 2 200 ∧ checkT (some 5) 7 2 200 ∧ checkT none 7 2 200 := by
   decide +kernel
 
 /-- and of `E_0`: `(2√3ν/π) E_0 = conj Θ_K(z/3)`, the README's closing remark -/
-theorem expansion_E0 : checkT (some 2) 7 0 120 ∧ checkT (some 5) 7 0 120 ∧ checkT none 7 0 120 := by
+theorem expansion_E0 : checkT (some 2) 7 0 200 ∧ checkT (some 5) 7 0 200 ∧ checkT none 7 0 200 := by
   decide +kernel
 
 /-- `Σ_j c(j, a)` -/
 def colSum (line : Option Int) (p : Int) (m a : Nat) : ZW :=
-  (List.range 6).foldl (fun acc j => acc + coef line p m j a) 0
+  (List.range 6).foldl (fun acc (j : Nat) => acc + coef line p m j a) 0
 
 /-- The constant term. `c(a, 0) = [a = 1]`, so the cotangent part `Σ_a c(a, 0) (π/6) cot(πa/6)` is
 `(π/6) cot(π/6) = π/(2√3)`, and `(2√3/π) · π/(2√3) = 1` is the constant term of `Θ_K`. The other part,
@@ -203,8 +248,8 @@ def checkS (line : Option Int) (p : Int) (m top : Nat) : Bool :=
 /-- The weights enter through `sin(πnj/3)` summed over `j ∈ {1, 4}`, and for even `M` the sum is `3r(M)`
 (`= 3r(M/4)` for `4 ∣ M`, 0 for `M ≡ 2 mod 4`): the bracket `bracket_b` on the 2-part of `M`. -/
 theorem expansion_sum_S :
-    checkS (some 2) 7 1 120 ∧ checkS (some 5) 7 1 120 ∧ checkS none 7 1 120 ∧
-    checkS (some 2) 7 2 120 ∧ checkS (some 5) 7 2 120 ∧ checkS none 7 2 120 := by
+    checkS (some 2) 7 1 200 ∧ checkS (some 5) 7 1 200 ∧ checkS none 7 1 200 ∧
+    checkS (some 2) 7 2 200 ∧ checkS (some 5) 7 2 200 ∧ checkS none 7 2 200 := by
   decide +kernel
 
 /-- the control: with `η` replaced by `-η` the check fails at `M = 1` -/
