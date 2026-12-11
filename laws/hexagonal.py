@@ -2,7 +2,7 @@
 square roots of L(1) for y² = x³ + p³ and y² = x³ − 8p³.
 
     (7)  Q_n = ∏_{k=1}^{(n−1)/2} κ'·f(k/π_n),  Q_n² = (−√−3/π_n)₂·π_n
-         at n = pq: Q_n = (π̄_p/π_q)₂ (π̄_q/π_p)₂ · V · Q_p Q_q, with V the same product over k prime to n, V = ±1
+         Q_n = ∏_p Q_p · ∏_(p<q) (π̄_p/π_q)₂ (−√−3/π_q)₂^((p−1)/2), over the primes p, q of n
     (8)  θ₀(τ) = q*·θ₄(√−3),  θ₀(τ + ½) = (−2/p)·q*·θ₃(√−3), with Shimura multipliers q* and (−2/p)·q*
     (9)  L(E^(p), 1) = π·|θ(τ)|²/(√(9 + 6√3)·p),  θ(τ)² = (−12/p)₄·12·c₂·Ш·θ₄(√−3)·θ₀(τ),
          θ(τ) = 2√3·θ₄(√−3)·(2/𝔓)₁₂·M_p·Q_q,  M_p² = c₂·Ш
@@ -21,8 +21,8 @@ c₂ its Tamagawa number at 2, Ш the analytic order of the Tate–Shafarevich g
 (2/𝔓)₁₂ ≡ 2^((p−1)/12) at the prime 𝔓 of Z[ζ₁₂] over q with ζ₁₂ ≡ −βω, β ≡ ((p − 1)/2)!. In (7) n is a product
 of primes ≡ 1 mod 3 and π_n ≡ 1 mod 3 the product of primes of Z[ω] above them, π_p = −(a + bω) with a ≡ 2, b ≡ 0 mod 3.
 
-Controls: (7) Q_n² = π_n, and Q_n = V·Q_p Q_q at n = pq; (8) q̄* for q*; (9) and (10) without (−12/p)₄, and (9)
-without (2/𝔓)₁₂; the phases without (−12/p)₄; q*/q for q/q*.
+Controls: (7) Q_n² = π_n, and the sign law without (−√−3/π_q)₂^((p−1)/2); (8) q̄* for q*; (9) and (10) without
+(−12/p)₄, and (9) without (2/𝔓)₁₂; the phases without (−12/p)₄; q*/q for q/q*.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/hexagonal.py [--max 3000] [--max7 6000]
 """
@@ -34,10 +34,8 @@ import math
 
 import cypari2
 
-import numpy as np
-
-from common import isprime, jacobi, prod
-from hexagon import (KAP, S3, T3, T4, W, coords, f, half_product, multiplier, multiplier_half, omega_mod,
+from common import isprime, jacobi
+from hexagon import (S3, T3, T4, W, coords, half_product, multiplier, multiplier_half, omega_mod,
                      prime_over, primary, star, theta)
 
 
@@ -54,7 +52,7 @@ def twist(pari, e0, n):
 
 def law7(top):
     """(7) at primes p ≡ 1 mod 3 below top and at products of two or three of those below 200"""
-    out = dict(p=0, ok=0, ctl=0, n=0, nok=0, nctl=0, pairs=0, split=0, split_ctl=0, vplus=0)
+    out = dict(p=0, ok=0, ctl=0, n=0, nok=0, nctl=0, sgn=0, sgn_ctl=0)
     rows = []
     for p in (p for p in range(7, top, 6) if isprime(p)):
         a, b = primary(p)
@@ -66,7 +64,7 @@ def law7(top):
         out["ok"] += abs(Q * Q - sym * pi_) < 1e-8 * p
         out["ctl"] += abs(Q * Q - pi_) < 1e-8 * p
         if p < 200:
-            rows.append((p, pi_, sym))
+            rows.append((p, pi_, sym, Q))
     for k in (2, 3):
         for grp in itertools.combinations(rows, k):
             n = math.prod(r[0] for r in grp)
@@ -77,17 +75,13 @@ def law7(top):
             out["n"] += 1
             out["nok"] += abs(Q * Q - sym * pin) < 1e-6 * n
             out["nctl"] += abs(Q * Q - pin) < 1e-6 * n
-            if k == 2:
-                (p, pp, _), (q, pq, _) = grp
-                ks = np.array([j for j in range(1, (n - 1) // 2 + 1) if math.gcd(j, n) == 1])
-                V = prod(KAP * f(ks / pin))
-                sg = sym2(pp.conjugate(), q, pq) * sym2(pq.conjugate(), p, pp)
-                QQ = half_product(p, pp) * half_product(q, pq)
-                unit = abs(V - round(V.real)) < 1e-6 and abs(round(V.real)) == 1
-                out["pairs"] += 1
-                out["split"] += unit and abs(Q - sg * V * QQ) < 1e-6 * abs(Q)
-                out["split_ctl"] += abs(Q - V * QQ) < 1e-6 * abs(Q)
-                out["vplus"] += unit and round(V.real) == 1
+            pred = ctl = math.prod(r[3] for r in grp)
+            for (p, pp, _, _), (q, pq, sq, _) in itertools.combinations(grp, 2):
+                e = sym2(pp.conjugate(), q, pq)               # (π̄_p/π_q)₂
+                pred *= e * sq ** ((p - 1) // 2)
+                ctl *= e
+            out["sgn"] += abs(Q - pred) < 1e-6 * abs(Q)
+            out["sgn_ctl"] += abs(Q - ctl) < 1e-6 * abs(Q)
     return out
 
 
@@ -137,8 +131,8 @@ def main():
     print(f"(7) Q_p² = (−√−3/π_p)₂·π_p at {s7['ok']} of {s7['p']} primes p ≡ 1 mod 3 below {args.max7:,}, Q_p² = π_p "
           f"(control) at {s7['ctl']}; at {s7['nok']} of {s7['n']} products of two or three primes below 200, "
           f"Q_n² = π_n (control) at {s7['nctl']}")
-    print(f"(7) at the {s7['pairs']} n = pq: V = ±1 and Q_n = (π̄_p/π_q)₂ (π̄_q/π_p)₂ V Q_p Q_q at {s7['split']}, "
-          f"Q_n = V Q_p Q_q (control) at {s7['split_ctl']}; V = +1 at {s7['vplus']}")
+    print(f"(7) Q_n = ∏ Q_p ∏_(p<q) (π̄_p/π_q)₂ (−√−3/π_q)₂^((p−1)/2) at {s7['sgn']} of {s7['n']} products, "
+          f"without (−√−3/π_q)₂^((p−1)/2) (control) at {s7['sgn_ctl']}")
     pari = cypari2.Pari(sizemax=2 * 10 ** 9)
     pari.default("debugmem", 0)
     pari.set_real_precision(38)

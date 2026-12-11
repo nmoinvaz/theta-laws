@@ -98,7 +98,8 @@ $`|A-2B|`$ and $`|C-2D|`$ are far below $`p/2`$, so (5) and (6) fix the sign. Ex
 
 ```math
 \begin{aligned}
-\text{(7)}\quad & Q_n = \prod_{k=1}^{(n-1)/2} \kappa' f(k/\pi_n), \qquad Q_n^2 = (-\sqrt{-3}/\pi_n)_2\, \pi_n \\[6pt]
+\text{(7)}\quad & Q_n = \prod_{k=1}^{(n-1)/2} \kappa' f(k/\pi_n), \qquad Q_n^2 = (-\sqrt{-3}/\pi_n)_2\, \pi_n \\
+& Q_n = \prod_{p \mid n} Q_p \prod_{\{p, q\}} (\bar\pi_p/\pi_q)_2\, (-\sqrt{-3}/\pi_q)_2^{(p-1)/2} \\[6pt]
 \text{(8)}\quad & \theta_0(\tau) = q^*\, \theta_4(\sqrt{-3}), \qquad \theta_0(\tau + \tfrac12) = (-2/p)\, q^*\, \theta_3(\sqrt{-3}) \\[6pt]
 \text{(9)}\quad & L(E^{(p)}, 1) = \frac{\pi\, |\theta(\tau)|^2}{\sqrt{9 + 6\sqrt3}\; p} \\
 & \theta(\tau)^2 = (-12/p)_4 \cdot 12\, c_2\, Ш \cdot \theta_4(\sqrt{-3})\, \theta_0(\tau) \\
@@ -115,7 +116,7 @@ $`|A-2B|`$ and $`|C-2D|`$ are far below $`p/2`$, so (5) and (6) fix the sign. Ex
 \end{aligned}
 ```
 
-- In (7), $`n`$ is squarefree with primes $`\equiv 1 \pmod 3`$, and $`\pi_n \equiv 1 \pmod 3`$ is a product of one prime over each. At a prime, $`\pi_p = -(a + b\omega)`$ with $`a \equiv 2`$ and $`b \equiv 0 \pmod 3`$.
+- In (7), $`n`$ is squarefree with primes $`\equiv 1 \pmod 3`$, and $`\pi_n \equiv 1 \pmod 3`$ is a product of one prime over each. At a prime, $`\pi_p = -(a + b\omega)`$ with $`a \equiv 2`$ and $`b \equiv 0 \pmod 3`$. The second line takes each pair of primes of $`n`$ once, in either order.
 - $`M_p/\sqrt{c_2}`$ and $`M'_p`$ are integers, the analogs of $`A-2B`$ and $`C-2D`$.
 - In (19), $`p \equiv 1 \pmod 3`$ suffices. $`\varphi`$ is any nontrivial character of $`(\mathbb{Z}/p)^\times`$, and $`w \equiv \omega \pmod q`$. $`\theta_r(\tau) = \sum_{k \equiv r\ (p)} e^{2\pi i k^2 \tau}`$ and $`\theta_\varphi = \sum_r \varphi(r)\, \theta_r`$. $`E`$ is $`y^2 = x^3 + 1`$ and $`E^{(-2)}`$ is $`y^2 = x^3 - 8`$. $`L(E \otimes \varphi, s) = \sum_\beta \beta\, \varphi(\bar\beta/\beta \bmod q)\, N\beta^{-s}`$, over $`\beta \equiv 1 \pmod{2\sqrt{-3}}`$ prime to $`p`$. $`E^{(-2)} \otimes \varphi`$ multiplies each term by $`(-2/N\beta)`$.
 - The second line makes $`\theta_\varphi(\tau) = 0`$ when $`\varphi(w) = \omega^2`$, and then $`L(E \otimes \varphi, 1)`$ vanishes too for even $`\varphi`$, but not for odd ones. (20) gives those. For odd $`\varphi`$ both sides of the first and third lines vanish. For $`\varphi = (\cdot/p)`$ and $`p \equiv 1 \pmod{12}`$, they are the first lines of (9) and (10).
@@ -219,7 +220,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (4) | $`\Leftrightarrow`$ (3) at primes | odd: 85, 36; even: 184, 160 | no $`\prod (p/q)`$: 16/36 |
 | (5) | checked | 155 primes < 6,000; zero 31; via $`\theta`$ 85 | no $`(-2)^{(p-1)/8}`$: 35/155 |
 | (6) | checked | 340 primes 13–6,000; zero 42; via $`\theta`$ 183 | $`(2/p)`$ for $`2^{-(p-1)/4}`$: 69/340 |
-| (7) | proved | 384 primes < 6,000; 319 products | $`Q_n^2 = \pi_n`$: 186/384, 155/319 |
+| (7) | proved | 384 primes < 6,000; 319 products | $`Q_n^2 = \pi_n`$: 186/384, 155/319; sign without $`(-\sqrt{-3}/\pi_q)_2`$: 224/319 |
 | (8) | proved | 198 $`(p, b)`$ < 3,000; the multiplier at 1,150 $`q^*`$ | $`\bar q^*`$ for $`q^*`$: 0 |
 | (9) | proved but the integrality of $`M_p/\sqrt{c_2}`$ | $`L`$ at 198; square and root at 164 | no $`(-12/p)_4`$: 74/164; no $`(2/\mathfrak{P})_{12}`$: 22 |
 | (10) | proved but the integrality of $`M'_p`$ | $`L`$ at 198; square and root at 172 | no $`(-12/p)_4`$: 66/172 |
@@ -241,7 +242,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | [lemniscatic.py](laws/lemniscatic.py) | (1)–(4) | [lemniscatic.txt](results/lemniscatic.txt) |
 | [phase.py](laws/phase.py) | the proof of (3) up to sign, with PARI | [phase.txt](results/phase.txt) |
 | [lemniscatic_sign.py](laws/lemniscatic_sign.py) | (5), (6) | [lemniscatic_sign.txt](results/lemniscatic_sign.txt) |
-| [hexagonal.py](laws/hexagonal.py) | (7)–(10), with PARI; the split of $`Q_n`$ and the phases in (9), (10) | [hexagonal.txt](results/hexagonal.txt) |
+| [hexagonal.py](laws/hexagonal.py) | (7)–(10), with PARI; the sign of $`Q_n`$ and the phases in (9), (10) | [hexagonal.txt](results/hexagonal.txt) |
 | [hexagonal_sign.py](laws/hexagonal_sign.py) | (11), (12) | [hexagonal_sign.txt](results/hexagonal_sign.txt) |
 | [cubic.py](laws/cubic.py) | (13)–(15), with PARI | [cubic.txt](results/cubic.txt) |
 | [composite.py](laws/composite.py) | (16) | [composite.txt](results/composite.txt) |
@@ -401,6 +402,25 @@ As $`\kappa' f = (\kappa'/\lambda)(-2X/Y)`$, the powers of $`\kappa'/\lambda`$ c
 ```
 
 Since $`f`$ is odd, $`\Pi_{\pi_n} = (-1)^{(n-1)/2}\, Q_n^2`$. At primes, (7) gives $`\Pi_{\pi_p} = (\sqrt{-3}/\pi_p)_2\, \pi_p`$, and $`N(\alpha)`$ is odd, so $`\Pi_{\pi_n} = (\sqrt{-3}/\pi_n)_2\, \pi_n`$. That is (7) at $`n`$. ∎
+
+### The sign of Q_n
+
+Let $`g = -2X/Y`$ and $`c = \kappa'/\lambda`$, so $`\kappa' f = c\, g`$, and let $`s_m = (-\sqrt{-3}/\pi_m)_2`$. For $`e \mid n`$ with $`e > 1`$, let $`V_e = \prod c\, g(k/\pi_e)`$ over $`1 \le k \le (e-1)/2`$ prime to $`e`$. So $`V_p = Q_p`$.
+
+- **Split.** Group the $`k`$ in $`Q_n`$ by $`d = \gcd(k, n)`$ and let $`e = n/d`$. Then $`d k'/\pi_n = \bar\pi_d\, k'/\pi_e`$, and $`\bar\pi_d \bmod \pi_e`$ is an integer mod $`e`$. By Gauss's lemma it moves the half system of $`(\mathbb{Z}/e)^\times`$ to itself up to the sign $`a^{\varphi(e)/2}`$. That sign is $`(\bar\pi_d/\pi_e)_2`$ at a prime and 1 otherwise. So $`Q_n = \prod_p (\bar\pi_{n/p}/\pi_p)_2 \prod_{e \mid n,\, e > 1} V_e`$.
+- **$`V_e = \pm 1`$ when $`e`$ has two or more primes.** The product of $`c\, g(t/\pi_d)`$ over all nonzero $`t \bmod \pi_d`$ is $`(\sqrt{-3}/\pi_d)_2\, \pi_d`$ by the proof above, multiplicative in $`d`$. Möbius inversion over $`d \mid e`$ makes the product over $`t`$ prime to $`e`$ equal 1. As $`g`$ is odd and $`\varphi(e)/2`$ is even, $`V_e^2 = 1`$.
+- **Reduction.** Let $`p \mid e`$, $`m = e/p`$, and $`\mathfrak{P}`$ a prime over $`\pi_p`$. The Frobenius at $`\pi_p`$ is a unit times $`\pi_p`$, so $`E[\pi_p]`$ reduces to 0 mod $`\mathfrak{P}`$. Take $`y \in \mathbb{Z}`$ with $`y \pi_p \equiv 1 \pmod{\pi_m}`$. Then $`k/\pi_e - yk/\pi_m`$ lies in $`E[\pi_p]`$. The point $`yk/\pi_m`$ has order prime to $`6p`$, so $`Y`$ is a $`\mathfrak{P}`$-unit there and $`g(k/\pi_e) \equiv g(yk/\pi_m) \pmod{\mathfrak{P}}`$. $`c`$ is a $`\mathfrak{P}`$-unit, as $`c^6 = -(\sqrt{-3})^9/2^6`$.
+- **Count.** Each $`u \in (\mathbb{Z}/m)^\times`$ is $`k \bmod m`$ for $`N(u)`$ of the $`k`$, with $`N(u) + N(-u) = p - 1`$. As $`g`$ is odd and $`\varphi(e) = (p-1)\varphi(m)`$, $`V_e \equiv (-1)^N\, V_m^{p-1} \pmod{\mathfrak{P}}`$: the sign by which $`y`$ moves the half system goes in the even power. Here $`N`$ counts the $`k`$ with $`k \bmod m > m/2`$. The $`k \le (e-1)/2`$ fill $`(p-1)/2`$ blocks of length $`m`$, then half a block below $`m/2`$. So $`N = (p-1)\varphi(m)/4 - \mu`$, where $`\mu`$ counts the $`j \le (m-1)/2`$ prime to $`m`$ with $`pj \bmod m > m/2`$. By Gauss's lemma, $`(-1)^\mu = p^{\varphi(m)/2} \bmod m`$.
+- **Three or more primes.** Then $`4 \mid \varphi(m)`$, $`(-1)^\mu = 1`$ and $`V_m = \pm 1`$, so $`V_e \equiv 1`$. Both sides are $`\pm 1`$ and $`\mathfrak{P} \nmid 2`$, so $`V_e = 1`$.
+- **Two primes.** At $`m = q`$, $`Q_q^{p-1} = (s_q \pi_q)^{(p-1)/2} \equiv (s_q \pi_q/\pi_p)_2`$ by Euler's criterion, and $`(-1)^\mu = (p/q)`$. So $`V_{pq} = (-1)^{(p-1)(q-1)/4}\, (p/q)\, (s_q \pi_q/\pi_p)_2`$.
+
+As $`(\pi_q/\pi_p)_2\, (\bar\pi_q/\pi_p)_2 = (q/p)`$, quadratic reciprocity gives $`(\bar\pi_q/\pi_p)_2\, V_{pq} = s_q^{(p-1)/2}`$. Each pair $`\{p, q\}`$ of primes of $`n`$ meets $`(\bar\pi_q/\pi_p)_2\, (\bar\pi_p/\pi_q)_2`$ in the split, so
+
+```math
+Q_n = \prod_{p \mid n} Q_p \prod_{\{p, q\}} (\bar\pi_p/\pi_q)_2\, s_q^{(p-1)/2}.
+```
+
+Reducing at $`\pi_q`$ instead swaps $`p`$ and $`q`$ in each factor, so either order holds. ∎
 
 ### Law (8)
 
@@ -643,7 +663,6 @@ The rest:
 
 - **(6), (11) and (12).** The same question, with base points $`\theta_4(i)`$, $`\theta_4(\sqrt{-3})`$ and $`\theta_3(\sqrt{-3})`$.
 - **Integrality in (9) and (10).** $`M_p/\sqrt{c_2}`$ and $`M'_p`$ are integers at every $`p`$ checked, with no proof.
-- **The sign of $`Q_n`$.** At $`n = pq`$, splitting $`k`$ by $`p \mid k`$ and $`q \mid k`$ with Gauss's lemma gives $`Q_n = (\bar\pi_p/\pi_q)_2\, (\bar\pi_q/\pi_p)_2\, V\, Q_p Q_q`$. Here $`V`$ is the same half product over $`k`$ prime to $`n`$. Its square is the product over all $`k`$ prime to $`n`$, which the proof above makes 1, so $`V = \pm 1`$. $`V = +1`$ at 91 of the 210 pairs below 40,000, with no rule in $`p, q \bmod 12`$.
 - **The sign of $`M_p`$.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
 - **Mod p².** (18) lifts every Taylor law. Its factor is $`(\rho^{p-1})^{-1/2}`$ in the theta laws and $`(\rho^{p-1})^{-1/3}`$ in (15), with the factorial lifted to its Teichmüller value. What sets the exponent?
 
