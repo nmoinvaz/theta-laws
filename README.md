@@ -185,13 +185,13 @@ $`\theta(\tau_n) = \sum_r (r/n)\, x_r`$ with $`x_r = \sum_{k \equiv r \ (n)} e^{
 
 ### Law (3) up to sign at primes
 
-$`\theta`$ has real coefficients, so $`\overline{\theta(\tau_b)} = \theta(\tau_{-b})`$. Poisson summation and the Fricke relation for $`\theta_0`$ use
+$`\theta`$ has real coefficients, so $`\theta(\tau_{-b})`$ is the complex conjugate of $`\theta(\tau_b)`$. Poisson summation and the Fricke relation for $`\theta_0`$ use
 
 ```math
 \gamma = \begin{pmatrix} (X + bY)/m & Y/2 \\ -2n^2 Y & X - bY \end{pmatrix} \in \Gamma_0(4n^2), \qquad m = \frac{b^2+1}{n^2}, \quad X + iY = u\bar\nu, \quad Y \text{ even},
 ```
 
-and give $`\theta(\tau_b)/\overline{\theta(\tau_b)} = \sqrt{n}\, (d/n)\, \theta_0(i/2)/\theta_0(\tau_{-b})`$. By (2), $`\theta_0(\tau_{-b}) = \bar\pi_n\, \theta_3(i)`$. As $`d \equiv \bar u \nu \pmod{\pi_n}`$ and $`\pi_n`$ is primary, $`u = \pm i`$, so $`(d/n) = 1`$ for $`n \equiv 1 \pmod 8`$. Hence
+and give $`\theta(\tau_b)/\theta(\tau_{-b}) = \sqrt{n}\, (d/n)\, \theta_0(i/2)/\theta_0(\tau_{-b})`$. By (2), $`\theta_0(\tau_{-b}) = \bar\pi_n\, \theta_3(i)`$. As $`d \equiv \bar u \nu \pmod{\pi_n}`$ and $`\pi_n`$ is primary, $`u = \pm i`$, so $`(d/n) = 1`$ for $`n \equiv 1 \pmod 8`$. Hence
 
 ```math
 \theta(\tau_n)^2 = \frac{\pi_n}{\sqrt{n}}\, |\theta(\tau_n)|^2, \qquad n \equiv 1 \pmod 8.
@@ -284,7 +284,7 @@ The rest:
 - **(9) and (10).** The Fricke route fails. It takes $`\tau`$, of discriminant $`-3`$, to discriminant $`-48`$, and no element of $`\Gamma_0(4p^2)`$ maps it back.
 - **The even law of (3).** Its phase has no proof.
 - **(7) at composite n.** $`Q_n = \pm Q_p Q_q`$, and no product of sextic symbols gives the sign.
-- **The sign of M_p.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
+- **The sign of $`M_p`$.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
 - **Q(√−7).** RVZ (1993, §8) could not match their integers $`B(1, p)`$ to a weight 3/2 form. A Taylor congruence at $`(1 + \sqrt{-7})/2`$ may give them.
 - **Mod p².** Do (5), (6), (11), (12) and (15) lift?
 
