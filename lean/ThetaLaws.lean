@@ -2,7 +2,7 @@ import ThetaLaws.Eisenstein
 import ThetaLaws.Residue
 import ThetaLaws.Constants
 import ThetaLaws.Expansion
-import ThetaLaws.Instance
+import ThetaLaws.Poisson
 
 /-!
 # The finite arithmetic behind law (19)
