@@ -290,9 +290,9 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (11) | proved | 82 primes < 3,000; zero 17 | no power of $`-3`$: 7/82 |
 | (12) | proved | 172 $`(p, b)`$; zero 26 | $`\omega \bmod \bar q`$: 80/172 |
 | (13) | proved, from Rosu, RVZ and Coates–Wiles | 127 primes < 6,000; $`S_p = 0`$ at all 15 $`n^3 - (n-1)^3`$; Ш by PARI at 47 < 2,000 | $`(r/\pi_1)_3`$: 12 |
-| (14) | checked | 78 | no $`\omega^{(a+1)/3}`$: 25/78 |
+| (14) | proved, citing Rosu | 78 | no $`\omega^{(a+1)/3}`$: 25/78 |
 | (15) | up to sign by RVZ; sign checked | 78; zero 49 | $`\omega \bmod \pi_1`$: 0 |
-| (21) | checked | 127 primes < 6,000; Ш by PARI at 47 < 2,000; $`t'_p`$ and its sign at 115; zero 12 | $`(r/\bar\pi_1)_3`$ against PARI: 1/47; $`\omega^{(a+1)/3}`$: 35/115; no $`\varepsilon`$: 57/115 |
+| (21) | first line proved, citing Rosu | 127 primes < 6,000; Ш by PARI at 47 < 2,000; $`t'_p`$ and its sign at 115; zero 12 | $`(r/\bar\pi_1)_3`$ against PARI: 1/47; $`\omega^{(a+1)/3}`$: 35/115; no $`\varepsilon`$: 57/115 |
 | (22) | checked | 57 primes < 6,000; Ш by PARI at 22 < 2,000; sixth powers 90; $`T`$ at 57, its congruence at 33; $`S, S'`$ mod $`p`$ at 90; zero 24 | curves swapped: 2/22; $`\pi_1`$ for $`\bar\pi_1`$: 0/90, 0/57; $`-B\,B`$: 0/33; ratio inverted: 0/90 |
 | (23) | checked | 70 primes < 6,000; Ш by PARI at 25 < 2,000; sixth powers at 64; $`S, S'`$ mod $`p`$ at 115; zero 25 | curves swapped: 7/25; ratio inverted: 0/115 |
 | (24) | checked | 186 primes < 6,000; Ш by PARI at 68 < 2,000; fourth powers at 120; $`U`$ at 186, its congruence at 30; $`S, S'`$ mod $`p`$ at 120; zero 252 | curves swapped: 0/30 where their Ш differ; $`\bar\pi`$ for $`\pi`$: 0/120, 0/186; $`-T\,T`$: 0/30; ratio inverted: 0/120 |
@@ -315,6 +315,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | [cubic.py](laws/cubic.py) | (13)–(15) and (21), with PARI | [cubic.txt](results/cubic.txt) |
 | [sextic.py](laws/sextic.py) | (22) and (23), with PARI | [sextic.txt](results/sextic.txt) |
 | [quartic.py](laws/quartic.py) | (24) and (25), with PARI | [quartic.txt](results/quartic.txt) |
+| [proofs/rosu](proofs/rosu) | each step of the proofs of (14) and of the first line of (21) | [proofs_rosu.txt](results/proofs_rosu.txt) |
 | [proofs/katz](proofs/katz) | each step of the proofs of (5), (6), (11) and (12) on the theta side, and of the first line of (18) | [proofs_katz.txt](results/proofs_katz.txt) |
 | [composite.py](laws/composite.py) | (16) | [composite.txt](results/composite.txt) |
 | [lift.py](laws/lift.py) | (18) but its (17) line | [lift.txt](results/lift.txt) |
@@ -733,10 +734,31 @@ So (5) holds as stated if and only if the sign in (3) is $`+`$ at $`p`$, and lik
 
 The same argument with $`E_{pk,\chi} \equiv 1 \pmod{p^2}`$ and $`\theta \equiv D^{pm}\Theta \pmod{p^2}`$ gives the first line of (18), assuming Katz's comparison theorem 8.0.9 and the $`q`$-expansion principle mod $`p^2`$ for $`\Gamma_\infty(4p^2)^{\rm arith}`$ test objects. The period enters only as $`E_{pk,\chi}(\tau_p) \equiv \tilde E(\tau_p)^p \pmod{\mathfrak P^2}`$. Its $`p`$-th power keeps only the Teichmüller signs and $`P_p^{-(p-1)} = \pi_p^{-(p-1)/2}`$, and $`\pi_p`$ acts as $`\rho`$ at $`\mathfrak P^2`$. So the factor is $`\rho^{-(p-1)/2}`$, tied to the weight $`k`$ of the Eisenstein series that matches the weights. The other theta lines of (18) follow the same way.
 
+### Law (14) and the first line of (21)
+
+Let $`\chi = (\cdot/\bar\pi_1)_3`$ and $`g = \sum_k \chi(k)\, e^{2\pi i k/p}`$.
+
+1. $`g^3 = pJ(\chi, \chi)`$. $`J`$ is divisible by $`\bar\pi_1`$ and has norm $`p`$. Its terms are constant on the orbits of $`x \mapsto 1 - x, 1/x`$, so $`J \equiv -1 \pmod 3`$. Hence $`J = -\bar\pi_1`$ and $`g^3 = -p\bar\pi_1`$.
+2. It suffices to show $`\overline{R_p} = \bar\chi(3)\, (\bar g/\bar\pi_1)\, R_p`$. Then $`u = R_p\, p^{2/3}/g^2`$ has $`\bar u = -\bar\chi(3)\, u`$. The supplementary law of cubic reciprocity gives $`\bar\chi(3) = \omega^{(a+1)/3}`$ at $`p \equiv 1 \pmod 9`$. So $`u/(\sqrt{-3}\,\omega^{(a+1)/3})`$ is real with square $`9S_p`$, which is (14) by (13).
+3. Poisson summation turns $`R_\psi(w)`$ into $`-\psi(2)\, g(\psi)\, \Phi_{\bar\psi}(-1/w)`$, with $`\Phi_\psi = \Theta_\psi/\Theta_1`$ and $`\Theta_\psi(z) = \sum_{(m,6)=1} \psi(m)\, (12/m)\, e^{\pi i m^2 z/4}`$. A Fricke involution relates $`\Phi_\psi`$ to $`\Phi_{\bar\psi}`$ through $`\eta(3z)/\eta(3p^2 z)`$.
+4. Rosu's Lemma 6.4 gives that eta quotient at the CM point as $`(-1)^{(p-1)/6}\bar\pi_1`$. Her Lemma 5.4 and Proposition 5.6 move $`f_r`$ between the ideal classes $`A`$ and $`A'`$, multiplying $`R`$ by $`\bar\chi(n_A) = 1`$ and $`\bar\chi(n') = \bar\chi(3)`$, both by cubic reciprocity. Assembled, these give step 2. ∎
+
+The same chain with $`\bar\chi`$ gives the phase in the first line of (21). For $`t'_p \in \mathbb{Z}`$:
+
+- $`S'_p = L(E', 1)/(9\Omega_{p^2})`$ for $`E': x^3 + y^3 = p^2`$, with Rosu's $`\Omega_D = \sqrt3\, \Gamma(\tfrac13)^3/(6\pi D^{1/3})`$. Her §4.6 only sketches this; (20) proves it. Let $`\varphi = (\cdot/\pi_1)_3`$, so $`\varphi(w_1) = 1`$ and $`R'_p = \theta_\varphi/\theta_0`$ at $`\tau_R`$.
+  - $`E'`$ is the cubic twist of $`F`$ by $`p^2`$, so its Hecke character is $`\lambda \mapsto (p^2/\lambda)_3^{\pm 1}\, \lambda`$ at primary $`\lambda`$, with one sign for every $`p`$. Cubic reciprocity gives $`(p/\lambda)_3 = \varphi(\lambda/\bar\lambda \bmod \pi_1)`$. Both L-series have Euler factor 1 at 3 and $`p`$, so $`L(E', s) = L(F \otimes \varphi^{\pm 1}, s)`$. One prime fixes the sign as $`+`$.
+  - Here $`\theta_0`$ is the $`\theta_r`$ of (20) at $`r = 0`$, which is $`\eta(\tau_R/3)`$ by Euler's pentagonal theorem. $`\tau_R/3`$ has discriminant $`-3`$, so $`|\theta_0|^2 = \sqrt3\, |\eta(\omega)|^2 = 3^{3/4}\, \Gamma(\tfrac13)^3/(4\pi^2)`$ by Chowla–Selberg.
+  - The first line of (20) then reads $`L(E', 1) = 9\, \Omega_{p^2}\, S'_p`$.
+- If $`L(E', 1) \ne 0`$, Burungale–Flach (Cor. 2) prove the BSD formula for $`E'`$. Its torsion is trivial, as for every cube-free $`x^3 + y^3 = D`$ with $`D > 2`$. $`p^4`$ is a sixth power in $`\mathbb{Q}_2`$ and $`\mathbb{Q}_3`$, so $`c_2 = 1`$ and $`c_3 = 3`$ as for $`F`$. At $`p`$ the type is IV$`^*`$, and $`c_p = 3`$ as $`-432`$ is a square mod $`p`$. So $`S'_p`$ is the order of Ш, an integer.
+- By Rosu's Proposition 5.6, $`R'^3_p \in \mathbb{Q}(\omega)`$. So the real number $`x' = R'_p\, p^{1/3}/(g\sqrt{-3}\,\omega^{-(a+1)/3})`$ has rational square $`9S'_p`$ and rational cube. It is rational, and $`t'_p = x'/3 \in \mathbb{Z}`$. ∎
+
+- Rosu's text read with her $`\pi`$ as $`\bar\pi_1`$ fits every number. Her Lemma 4.13(ii) and (24) need $`\bar\chi(n_a)`$ for $`\chi(n_a)`$, as her Proposition 5.6 gives. Her Lemma 4.13(i) holds only after summing against $`\chi`$, and $`f_r`$ has period $`3p^2`$.
+- Lemma 6.4 is checked at 47 primes, Proposition 5.6 at 517 samples, and each step of the chain with a failing control, by [proofs/rosu](proofs/rosu), output in [proofs_rosu.txt](results/proofs_rosu.txt). $`S'_p = L(E', 1)/(9\Omega_{p^2})`$ matches PARI at 47 primes, with Tamagawa product 9. The $`\theta_0`$ value holds at all 47, and $`L(E', 1)`$ is the value of (20) at $`(\cdot/\pi_1)_3`$ at all 43 nonzero, and at $`(\cdot/\bar\pi_1)_3`$ at none.
+
 ### Not proved
 
-- The first line of (18) rests on Katz's 8.0.9 at level $`4p^2`$.
-- (5) and (6) need the sign in (3). (14), (16), (17), the rest of (18) and (21)–(25) are checked only.
+- (14) and the first line of (21) rest on Rosu's Lemma 6.4, Lemma 5.4 and Proposition 5.6. The first line of (18) rests on Katz's 8.0.9 at level $`4p^2`$.
+- (5) and (6) need the sign in (3). (16), (17), the second line of (21), the rest of (18) and (22)–(25) are checked only.
 - (15) holds up to sign by Rodriguez Villegas and Zagier (RVZ). They prove $`\sqrt{S_p} \equiv \pm(\sqrt{-3})^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\, B_{(p-1)/9} \pmod p`$ and $`S_p < p/2`$.
 
 ## 3. Open questions

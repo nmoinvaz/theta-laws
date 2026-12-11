@@ -17,6 +17,7 @@ uv run --with numpy --with mpmath --with cypari2 python laws/fermat.py > results
 uv run --with numpy --with mpmath --with cypari2 python laws/sextic.py > results/sextic.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/quartic.py > results/quartic.txt
 U="uv run --with cypari2 --with mpmath --with numpy"
+{ for f in chk14 chk21 chk21_sha chk21_line2 t12 chk21_L; do echo "## proofs/rosu/$f.py"; $U python proofs/rosu/$f.py 2>&1 | grep -v "PARI stack"; done; } > results/proofs_rosu.txt
 {
   for f in step1_level hex_lattice_check eis_val chain_check hex_chain_check eta_check arith6_check hex_arith_check \
       hex_lemma_check hexconst x_equals_a; do
