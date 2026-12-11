@@ -155,6 +155,14 @@ theorem chi8_one (p j k : Int) (hp : p % 2 = 1) (hj : j % 2 = 1) :
   have T' := T (by omega) (by omega)
   exact ⟨fun _ => T'.1 (by omega), fun _ => T'.2.1 (by omega), fun _ => T'.2.2 (by omega)⟩
 
+/-- the controls: at `p = j = 1`, `k = 2`, `x = 0`, `β = 1 + 2ω` has norm 3, and dropping the minus sign or
+writing `2x + 1` for `2x - 1` gives the wrong sign -/
+theorem chi8_line_control :
+    chi8 (norm ⟨1, 2⟩) = -chi4 (2 / 2 * 1 * 1 * (2 * 0 - 1)) ∧
+      chi8 (norm ⟨1, 2⟩) ≠ chi4 (2 / 2 * 1 * 1 * (2 * 0 - 1)) ∧
+      chi8 (norm ⟨1, 2⟩) ≠ -chi4 (2 / 2 * 1 * 1 * (2 * 0 + 1)) := by
+  decide
+
 /-- For `k ≡ 2 (mod 4)` on the line `λ = x + ω`, `(-2/Nβ) = (-1/p) (-1)^x (-1/(k/2) j)`: the factor
 `(-1/p) η` of `α'` once `i` is split off `η = (-1)^x i`. -/
 theorem chi8_line_eta (p j k x : Int) (hp : p % 2 = 1) (hj : j % 2 = 1) (hk : k % 4 = 2) :
