@@ -9,7 +9,7 @@ Hecke's expansion of `Σ c(j, k)/(j + kz)`, with `c` periodic mod `N`, has the c
 `tab(k, n) = Σ_j (ζ_N^{nj} c(j, k) - ζ_N^{-nj} c(j, -k))`.
 
 That formula is analytic and stays a hypothesis. Here `N = 6`, `ζ₆ = 1 + ω`, and `c(j, k) = ζ^m` when
-`β = ν(j + kz) ≡ ζ (mod 2√-3)` for a cube root of unity `ζ`. Then `tab` lies in `ℤ[ω]`, and the README's
+`β = ν(j + kz) ≡ ζ (mod 2√-3)` for a cube root of unity `ζ`. Then `tab` lies in `ℤ[ω]`, and the proof's
 coefficients become exact identities in `ℤ[ω]`, checked by `decide` for `M ≤ 200`. The 2-adic part of the
 divisor sum is the bracket `1 + (-1)^e - Σ_{f=1}^{e-1} (-1)^f`, proved for all `e`.
 -/
@@ -183,7 +183,7 @@ def lineSign (line : Option Int) : Int :=
   | some x => if x % 2 = 0 then 1 else -1
   | none => -1
 
-/-- The README's coefficients, times `3i/π`. For `m = 1, 2` the coefficient of `e^{πiMz/3}` in
+/-- The proof's coefficients, times `3i/π`. For `m = 1, 2` the coefficient of `e^{πiMz/3}` in
 `Σ ζ^m/(j + kz)` is `π√3 r(M/4)` for `4 ∣ M`, 0 for `M ≡ 2 (mod 4)` and `∓(-1)^x πi r(M)` for odd `M`. For
 `m = 0` it is that of `(π/(2√3)) Θ_K(z/3)`: `π√3 r(M/2)` for even `M`, 0 for odd `M`. -/
 def expected (line : Option Int) (m M : Nat) : ZW :=
@@ -204,7 +204,7 @@ theorem expansion_E1_E2 :
     checkT (some 2) 7 2 200 ∧ checkT (some 5) 7 2 200 ∧ checkT none 7 2 200 := by
   decide +kernel
 
-/-- and of `E_0`: `(2√3ν/π) E_0 = conj Θ_K(z/3)`, the README's closing remark -/
+/-- and of `E_0`: `(2√3ν/π) E_0 = conj Θ_K(z/3)`, the proof's closing remark -/
 theorem expansion_E0 : checkT (some 2) 7 0 200 ∧ checkT (some 5) 7 0 200 ∧ checkT none 7 0 200 := by
   decide +kernel
 

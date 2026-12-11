@@ -8,12 +8,12 @@ import ThetaLaws.Poisson
 /-!
 # The finite arithmetic behind law (19)
 
-Core Lean only, no Mathlib. `README.md`, "### Law (19)", proves (19) through Hecke's limit, Hecke's Fourier
+Core Lean only, no Mathlib. `proofs/cubic.md`, "## Law (19)", proves (19) through Hecke's limit, Hecke's Fourier
 expansion and Poisson summation. Those analytic steps stay hypotheses. This library proves the finite facts
 they rest on, where a sign or a constant could slip. `ℤ[ω]` is modeled as integer pairs `a + bω` with
 `ω² = -1 - ω`, `ℤ[√3]` as pairs `a + b√3`, and `ℤ[ζ₂₄]` as `ℤ[x]/(x⁸ - x⁴ + 1)`.
 
-## Formalized, by README step
+## Formalized, by step of the proof
 
 **Poisson, first bullet** (`α = q̄γ`, `N(α) = pN(γ)`, the phase):
 

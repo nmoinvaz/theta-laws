@@ -1,7 +1,7 @@
 """The theta-side quantity X_p = p^{1/4} θ(τ_p) / (−β (θ3(i)/2) G_4(π)) equals a_p = θ(τ_p)/(−(i/π)_4 (θ3(i)/2) P_p), p
 ≡ 1 mod 8
-(Matthews' formula + Gauss's lemma, README 'Laws (3) and (4) are equivalent at primes').  Control: (2i/π)_4 for
-(i/π)_4."""
+(Matthews' formula + Gauss's lemma, proofs/congruent-hexagonal.md 'Laws (3) and (4) are equivalent at primes').
+Control: (2i/π)_4 for (i/π)_4."""
 
 import os
 import sys

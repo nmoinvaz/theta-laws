@@ -1,0 +1,246 @@
+# Proofs: the congruent number curves and y² = x³ + 1
+
+The statements and notation are in the [README](../README.md#1-laws).
+
+## Law (1)
+
+Eisenstein's division formula: for primary $`\pi_n`$, $`\mathrm{sl}(\pi_n z) = \mathrm{sl}(z)\, F(\mathrm{sl}^4 z)/G(\mathrm{sl}^4 z)`$, where $`F`$ is monic of degree $`(n-1)/4`$ with $`F(0) = \pi_n`$. The zeros of $`F`$ are $`\mathrm{sl}(a\varpi/\pi_n)^4`$, with $`a`$ over a quarter system of the nonzero residues mod $`\pi_n`$. So
+
+```math
+\prod_a \bigl(-\mathrm{sl}(a\varpi/\pi_n)^4\bigr) = \pi_n.
+```
+
+Take every $`a \equiv 0 \pmod{1+i}`$. As $`\mathbb{Z}/n \cong \mathbb{Z}[i]/\pi_n`$, each $`k = 1, \ldots, n-1`$ is $`ua + \lambda\pi_n`$, with $`u`$ a unit and $`\lambda \equiv k \pmod{1+i}`$. Use $`\prod_u \mathrm{sl}(uz) = -\mathrm{sl}(z)^4`$ and $`\mathrm{sl}(z + \lambda\varpi) = (-1)^{\mathrm{Re}\lambda + \mathrm{Im}\lambda} \mathrm{sl}(z)`$:
+
+```math
+\prod_{k=1}^{n-1} \mathrm{sl}(k\varpi/\pi_n) = (-1)^{n(n-1)/2} \prod_a \bigl(-\mathrm{sl}(a\varpi/\pi_n)^4\bigr) = \pi_n.
+```
+
+Since $`\bar\pi_n \equiv 1 \pmod{1+i}`$, $`\mathrm{sl}((n-k)\varpi/\pi_n) = \mathrm{sl}(k\varpi/\pi_n)`$, so the left side is $`P_n^2`$. ∎
+
+## Law (2)
+
+Let $`\pi_n = x + yi`$, with $`x`$ odd and $`x + y \equiv 1 \pmod 4`$, and let $`s = \mathrm{sign}(x^2 - y^2)`$. Then $`\nu = (b+i)/\bar\pi_n^2`$ is a Gaussian integer with $`\nu \equiv i \pmod 2`$. The matrix
+
+```math
+\gamma = s \begin{pmatrix} \mathrm{Im}\nu & \tfrac12 \mathrm{Re}\nu \\ 2 \mathrm{Im}\pi_n^2 & \mathrm{Re}\pi_n^2 \end{pmatrix} \in \Gamma_0(4), \qquad c = 4sxy, \quad d = |x^2 - y^2|, \quad \det\gamma = \mathrm{Im}(\nu\, \bar\pi_n^2) = 1
+```
+
+maps $`i/2`$ to $`\tau_n`$, with $`c\tau + d = s\pi_n^2`$. So $`\theta_0(\tau_n) = j(\gamma)\, \theta_3(i)`$, with Shimura's multiplier $`j(\gamma) = (c/d)\, \varepsilon_d^{-1} \sqrt{s\pi_n^2}`$. By reciprocity:
+
+- if $`|x| > |y|`$: $`d \equiv 1 \pmod 4`$, $`(c/d) = \mathrm{sign} x`$ and $`\sqrt{\pi_n^2} = \mathrm{sign}(x)\, \pi_n`$;
+- if $`|x| < |y|`$: $`d \equiv 3 \pmod 4`$, $`\varepsilon_d = i`$, $`(c/d) = -\mathrm{sign} y`$ and $`\sqrt{-\pi_n^2} = -\mathrm{sign}(y)\, i\pi_n`$.
+
+Both give $`j(\gamma) = \pi_n`$. ∎
+
+## Law (3) vanishes at n ≡ 5 (mod 8)
+
+$`\theta(\tau_n) = \sum_r (r/n)\, x_r`$ with $`x_r = \sum_{k \equiv r \ (n)} e^{\pi i k^2 (b+i)/n^2}`$. Jacobi's transformation at $`i`$ gives $`x_{br} = x_r`$. As $`(b/p) = (-1)^{(p-1)/4}`$, $`(b/n) = -1`$ exactly when $`n \equiv 5 \pmod 8`$, and then $`\theta(\tau_n) = -\theta(\tau_n) = 0`$. ∎
+
+## Law (3) up to sign, odd
+
+$`\theta`$ has real coefficients, so $`\theta(\tau_{-b})`$ is the complex conjugate of $`\theta(\tau_b)`$. Poisson summation and the Fricke relation for $`\theta_0`$ use
+
+```math
+\gamma = \begin{pmatrix} (X + bY)/m & Y/2 \\ -2n^2 Y & X - bY \end{pmatrix} \in \Gamma_0(4n^2), \qquad m = \frac{b^2+1}{n^2}, \quad X + iY = u\bar\nu, \quad Y \text{ even},
+```
+
+and give $`\theta(\tau_b)/\theta(\tau_{-b}) = \sqrt{n}\, (d/n)\, \theta_0(i/2)/\theta_0(\tau_{-b})`$. By (2), $`\theta_0(\tau_{-b}) = \bar\pi_n\, \theta_3(i)`$. As $`d \equiv \bar u \nu \pmod{\pi_n}`$ and $`\pi_n`$ is primary, $`u = \pm i`$. Since $`\nu \equiv 2i/\bar\pi_n^2 \pmod{\pi_n}`$, $`(d/n) = (i/\pi_n)_2\, (2i/\pi_n)_2`$. At each $`q \mid n`$, $`(2i/\pi_q)_2 = (2/q)(-1)^{(q-1)/4} = 1`$ and $`(i/\pi_q)_2 = (-1)^{(q-1)/4}`$. So $`(d/n) = (-1)^{(n-1)/4}`$, which is 1 for $`n \equiv 1 \pmod 8`$. Hence
+
+```math
+\theta(\tau_n)^2 = \frac{\pi_n}{\sqrt{n}}\, |\theta(\tau_n)|^2, \qquad n \equiv 1 \pmod 8.
+```
+
+Guo–Ye–Yin's $`L(E_n, 1) = \pi |\theta(\tau_n)|^2/(4\sqrt2\, n)`$ and Tunnell's formula give $`|\theta(\tau_n)| = \tfrac{\theta_3(i)}{2}\, |A - 2B|\, n^{1/4}`$. Both hold at every $`n`$. This was checked against PARI at the 21 primes below 200 and the 42 composite $`n`$ below 1,300. With (1):
+
+```math
+\theta(\tau_n)^2 = \Bigl(\tfrac{\theta_3(i)}{2}\, (A - 2B)\, P_n\Bigr)^2.
+```
+
+At $`n \equiv 5 \pmod 8`$ both sides of (3) vanish. ∎
+
+## Law (3) up to sign, even
+
+Let $`b' = b + n^2`$, which is odd, $`m' = (b'^2 + 1)/n^2`$, $`w = \tau_n + \tfrac12 = (b' + i)/(2n^2)`$ and $`\chi = (\cdot/n)`$. The form $`n^2e^2 + 4b'ef + 4m'f^2`$ is primitive of discriminant $`-16`$, so it represents 1. Then
+
+```math
+M = \begin{pmatrix} n^2 e & -m'f - b'e \\ 4n^2 f & n^2 e \end{pmatrix}, \qquad \det M = n^2,
+```
+
+maps $`w`$ to $`-\bar w`$. As $`\gcd(f, n) = 1`$, Poisson summation over $`k \bmod 4|f|n`$ splits by CRT. The part mod $`n`$ is the Gauss sum $`\chi(2f)\sqrt n`$. The part mod $`4f`$ is the same for $`\theta`$ and $`\theta_0`$, and the phase it puts on each term cancels, as $`n^2 e \equiv e^{-1} \pmod{4f}`$. So for all $`\tau`$:
+
+```math
+\frac{\theta(M\tau)}{\theta_0(M\tau)} = \frac{\chi(2f)}{\sqrt n} \cdot \frac{\theta(\tau)}{\theta_0(n^2\tau)}.
+```
+
+At $`\tau = w`$, $`\theta(-\bar w)`$ is the conjugate of $`\theta(w)`$, and $`\theta_0(n^2 w) = \theta_0(\tfrac{1+i}{2}) = \theta_4(i)`$.
+
+- $`4n^2 f w + n^2 e = n^2 e + 2f(b' + i)`$ has norm $`n^2`$ and is divisible by $`\bar\pi_n^2`$, so it is $`u\bar\pi_n^2`$ for a unit $`u`$. Its imaginary part is even and $`\bar\pi_n^2`$ has odd real part, so $`u = \pm 1`$. Mod $`\pi_n`$ it is $`4fi`$, so $`(f/n) = (i/\pi_n)_2 = (2/n)`$.
+- $`\theta_0(w) = (2/n)\, \pi_n\, \theta_4(i)`$. Conjugating the matrix $`\gamma`$ of (2) by $`\tau \mapsto \tau + \tfrac12`$ gives $`\gamma' \in \Gamma_0(4)`$ that maps $`\tfrac{1+i}{2}`$ to $`w`$, with $`d' = d - c/2`$ and the same $`c\tau + d`$. Shimura's $`(c/d')`$ is $`(c/d)`$ times $`-1`$ exactly when $`d' \equiv d + 4 \pmod 8`$, that is, when $`n \equiv 5 \pmod 8`$. Reciprocity gives the same when $`d' < 0`$, where $`c > 0`$.
+
+With $`\chi(2) = (2/n)`$:
+
+```math
+\frac{\bar\theta(w)}{\theta(w)} = \frac{\chi(2f)}{\sqrt n} \cdot \frac{\bar\theta_0(w)}{\theta_4(i)} = (2/n)\, \frac{\bar\pi_n}{\sqrt n}, \qquad \theta(w)^2 = (2/n)\, \frac{\pi_n}{\sqrt n}\, |\theta(w)|^2.
+```
+
+Guo–Ye–Yin's $`L(E_{2n}, 1) = \pi |\theta(w)|^2/(2\sqrt2\, n)`$ and Tunnell's formula give $`|\theta(w)| = \tfrac{\theta_4(i)}{2}\, |C - 2D|\, n^{1/4}`$, which PARI confirms at the same 21 primes and 42 composite $`n`$. With (1) and $`(-2/\pi_n)_4^2 = (2/n)`$:
+
+```math
+\theta(\tau_n + \tfrac12)^2 = \Bigl((-2/\pi_n)_4\, \tfrac{\theta_4(i)}{2}\, (C - 2D)\, P_n\Bigr)^2.
+```
+
+So the even law of (3) holds up to sign. ∎
+
+[phase.py](../laws/phase.py) checks each step at all 77 pairs $`(n, b)`$ with $`n < 400`$.
+
+## Laws (3) and (4) are equivalent at primes
+
+Matthews proved
+
+```math
+G_4(\pi) = -\beta\, (2i/\pi)_4\, \zeta_8^{(p-1)/2}\, p^{1/4} \prod_{r=1}^{(p-1)/2} \mathrm{sl}\bigl((1-i) r\varpi/\pi\bigr).
+```
+
+Gauss's lemma, with $`(1-i)r \equiv c_r \pmod \pi`$ and $`|c_r| < p/2`$, turns his product into $`((1-i)/\pi)_2\, (2/p)\, P_p`$. With $`\beta^2 = -1`$, (4) $`\Leftrightarrow`$ (3) becomes
+
+```math
+\begin{aligned}
+\text{odd:}\quad & (i/\pi)_4 = (2i/\pi)_4\, \zeta_8^{(p-1)/2}\, ((1-i)/\pi)_2\, (2/p), \\
+\text{even:}\quad & (-2/\pi)_4 = (2i/\pi)_2\, \zeta_8^{(p-1)/2}\, ((1-i)/\pi)_2\, (2/p).
+\end{aligned}
+```
+
+Both follow from these identities:
+
+- $`2i = -(1-i)^2`$ and $`-2 = i^3 (1-i)^2`$;
+- $`\zeta_8^{(p-1)/2} = (i/\pi)_4 = i^{(p-1)/4}`$;
+- $`(2i/\pi)_2 = (2/p)\, (-1)^{(p-1)/4}`$;
+- $`(-1)^{(p-1)/4}\, (2/p) = 1`$. ∎
+
+## Law (7) at primes
+
+This is Matthews's appendix method, carried to $`E_3: Y^2 = 4X^3 - 1`$. Let $`X = \wp/\lambda^2`$ and $`Y = \wp'/\lambda^3`$ with $`\lambda^6 = g_3(\mathbb{Z} + \mathbb{Z}\omega)`$, so $`\kappa' f = (\kappa'/\lambda)(-2X/Y)`$. Let $`\varpi_1 = -\pi_1`$ and $`f_1 = \rho/\varpi_1`$, with $`\rho`$ a generator of the period lattice. Eisenstein's $`\prod_{r=1}^{p-1} X(rf_1) = \varpi_1^{-2}`$ (Matthews I, (3.6)) reduces (7) to
+
+```math
+\prod_{r=1}^{p-1} Y(rf_1) = (-1)^{(p-1)/6}\, (\sqrt{-3}/\varpi_1)_2\, (\sqrt{-3})^{3(p-1)/2}\, \varpi_1^{-3}.
+```
+
+1. $`Y`$ has no zeros or poles over a coset of the 2-torsion, so its product there is constant: $`-27`$, from $`4e^3 = 1`$.
+2. $`Y(\varpi_1 u) = c \prod_r Y(u + rf_1)`$ gives $`\varpi_1^{-3} = c \prod_r Y(rf_1)`$. With step 1, $`c^4 = 27^{-(p-1)}`$, so $`c = (\sqrt{-3})^{-3(p-1)/2}\, \eta`$ with $`\eta^4 = 1`$.
+3. By Lubin–Tate theory, $`\prod_r Y(rf_1) = \varpi_0^{-3}`$ times a factor $`\equiv 1 \pmod{\varpi_1}`$. Here $`\varpi_0 = (-1)^{(p-1)/6}\, \varpi_1`$ is the Frobenius of $`y^2 = x^3 - 16 \cong E_3`$.
+4. By Euler's criterion, $`(\sqrt{-3})^{(p-1)/2} \equiv (\sqrt{-3}/\varpi_1)_2 \pmod{\varpi_1}`$, so $`\eta = (-1)^{(p-1)/6}\, (\sqrt{-3}/\varpi_1)_2`$.
+
+Then $`\kappa'^6/\lambda^6 = -(\sqrt{-3})^9/2^6`$ gives $`Q_p^2 = (-\sqrt{-3}/\pi_1)_2\, \pi_1`$. ∎
+
+## Law (7) at composite n
+
+For $`\alpha \in \mathbb{Z}[\omega]`$ prime to 6, let $`\Pi_\alpha = \prod_t \kappa' f(t/\alpha)`$ over the nonzero residues $`t \bmod \alpha`$. Both $`Y(\alpha u)`$ and $`\prod_{t \bmod \alpha} Y(u + t/\alpha)`$ have simple zeros at $`\alpha^{-1}`$ of the nonzero 2-torsion and triple poles at $`\alpha^{-1}(0)`$. So $`Y(\alpha u) = c_\alpha \prod_t Y(u + t/\alpha)`$ for a constant $`c_\alpha`$. The same holds for $`X`$ with a constant $`c'_\alpha`$, as $`\alpha`$ permutes the two zeros of $`\wp`$, the nonzero $`(1-\omega)`$-torsion.
+
+- Letting $`u \to 0`$ gives $`\alpha^{-3} = c_\alpha \prod_{t \ne 0} Y(t/\alpha)`$ and $`\alpha^{-2} = c'_\alpha \prod_{t \ne 0} X(t/\alpha)`$.
+- Apply the formula for $`\alpha`$ at $`\beta u`$, then the one for $`\beta`$ at each $`u + r/(\alpha\beta)`$. As $`r + s\alpha`$ runs over the residues mod $`\alpha\beta`$, $`c_{\alpha\beta} = c_\alpha\, c_\beta^{N(\alpha)}`$, and the same holds for $`c'`$.
+
+As $`\kappa' f = (\kappa'/\lambda)(-2X/Y)`$, the powers of $`\kappa'/\lambda`$ cancel and
+
+```math
+\frac{\Pi_{\alpha\beta}}{\alpha\beta} = \frac{\Pi_\alpha}{\alpha} \Bigl(\frac{\Pi_\beta}{\beta}\Bigr)^{N(\alpha)}.
+```
+
+Since $`f`$ is odd, $`\Pi_{\pi_n} = (-1)^{(n-1)/2}\, Q_n^2`$. At primes, (7) gives $`\Pi_{\pi_p} = (\sqrt{-3}/\pi_p)_2\, \pi_p`$, and $`N(\alpha)`$ is odd, so $`\Pi_{\pi_n} = (\sqrt{-3}/\pi_n)_2\, \pi_n`$. That is (7) at $`n`$. ∎
+
+## The sign of Q_n
+
+Let $`g = -2X/Y`$ and $`c = \kappa'/\lambda`$, so $`\kappa' f = c\, g`$, and let $`s_m = (-\sqrt{-3}/\pi_m)_2`$. For $`e \mid n`$ with $`e > 1`$, let $`V_e = \prod c\, g(k/\pi_e)`$ over $`1 \le k \le (e-1)/2`$ prime to $`e`$. So $`V_p = Q_p`$.
+
+- **Split.** Group the $`k`$ in $`Q_n`$ by $`d = \gcd(k, n)`$ and let $`e = n/d`$. Then $`d k'/\pi_n = \bar\pi_d\, k'/\pi_e`$, and $`\bar\pi_d \bmod \pi_e`$ is an integer mod $`e`$. By Gauss's lemma it moves the half system of $`(\mathbb{Z}/e)^\times`$ to itself up to the sign $`a^{\varphi(e)/2}`$. That sign is $`(\bar\pi_d/\pi_e)_2`$ at a prime and 1 otherwise. So $`Q_n = \prod_p (\bar\pi_{n/p}/\pi_p)_2 \prod_{e \mid n,\, e > 1} V_e`$.
+- **$`V_e = \pm 1`$ when $`e`$ has two or more primes.** The product of $`c\, g(t/\pi_d)`$ over all nonzero $`t \bmod \pi_d`$ is $`(\sqrt{-3}/\pi_d)_2\, \pi_d`$ by the proof above, multiplicative in $`d`$. Möbius inversion over $`d \mid e`$ makes the product over $`t`$ prime to $`e`$ equal 1. As $`g`$ is odd and $`\varphi(e)/2`$ is even, $`V_e^2 = 1`$.
+- **Reduction.** Let $`p \mid e`$, $`m = e/p`$, and $`\mathfrak{P}`$ a prime over $`\pi_p`$. The Frobenius at $`\pi_p`$ is a unit times $`\pi_p`$, so $`E[\pi_p]`$ reduces to 0 mod $`\mathfrak{P}`$. Take $`y \in \mathbb{Z}`$ with $`y \pi_p \equiv 1 \pmod{\pi_m}`$. Then $`k/\pi_e - yk/\pi_m`$ lies in $`E[\pi_p]`$. The point $`yk/\pi_m`$ has order prime to $`6p`$, so $`Y`$ is a $`\mathfrak{P}`$-unit there and $`g(k/\pi_e) \equiv g(yk/\pi_m) \pmod{\mathfrak{P}}`$. $`c`$ is a $`\mathfrak{P}`$-unit, as $`c^6 = -(\sqrt{-3})^9/2^6`$.
+- **Count.** Each $`u \in (\mathbb{Z}/m)^\times`$ is $`k \bmod m`$ for $`N(u)`$ of the $`k`$, with $`N(u) + N(-u) = p - 1`$. As $`g`$ is odd and $`\varphi(e) = (p-1)\varphi(m)`$, $`V_e \equiv (-1)^N\, V_m^{p-1} \pmod{\mathfrak{P}}`$: the sign by which $`y`$ moves the half system goes in the even power. Here $`N`$ counts the $`k`$ with $`k \bmod m > m/2`$. The $`k \le (e-1)/2`$ fill $`(p-1)/2`$ blocks of length $`m`$, then half a block below $`m/2`$. So $`N = (p-1)\varphi(m)/4 - \mu`$, where $`\mu`$ counts the $`j \le (m-1)/2`$ prime to $`m`$ with $`pj \bmod m > m/2`$. By Gauss's lemma, $`(-1)^\mu = p^{\varphi(m)/2} \bmod m`$.
+- **Three or more primes.** Then $`4 \mid \varphi(m)`$, $`(-1)^\mu = 1`$ and $`V_m = \pm 1`$, so $`V_e \equiv 1`$. Both sides are $`\pm 1`$ and $`\mathfrak{P} \nmid 2`$, so $`V_e = 1`$.
+- **Two primes.** At $`m = q`$, $`Q_q^{p-1} = (s_q \pi_q)^{(p-1)/2} \equiv (s_q \pi_q/\pi_p)_2`$ by Euler's criterion, and $`(-1)^\mu = (p/q)`$. So $`V_{pq} = (-1)^{(p-1)(q-1)/4}\, (p/q)\, (s_q \pi_q/\pi_p)_2`$.
+
+As $`(\pi_q/\pi_p)_2\, (\bar\pi_q/\pi_p)_2 = (q/p)`$, quadratic reciprocity gives $`(\bar\pi_q/\pi_p)_2\, V_{pq} = s_q^{(p-1)/2}`$. Each pair $`\{p, q\}`$ of primes of $`n`$ meets $`(\bar\pi_q/\pi_p)_2\, (\bar\pi_p/\pi_q)_2`$ in the split, so
+
+```math
+Q_n = \prod_{p \mid n} Q_p \prod_{\{p, q\}} (\bar\pi_p/\pi_q)_2\, s_q^{(p-1)/2}.
+```
+
+Reducing at $`\pi_q`$ instead swaps $`p`$ and $`q`$ in each factor, so either order holds. ∎
+
+## Law (8)
+
+Let $`q^* = s + t\omega`$, with $`s`$ odd, $`t`$ even and $`s + t \equiv 1 \pmod 3`$. Let $`\tau_0 = (1 + \sqrt{-3})/2`$, so $`\theta_0(\tau_0) = \theta_4(\sqrt{-3})`$.
+
+- $`\nu = (b + \sqrt{-3})/(2\bar q^{*2}) \in \mathbb{Z}[\omega]`$. Write $`\nu = \alpha\tau_0 + \delta`$ and $`q^{*2} = c\tau_0 + d`$. Then $`\alpha d - \delta c = 1`$, and $`\gamma = \left(\begin{smallmatrix} \alpha & \delta \\ c & d \end{smallmatrix}\right)`$ maps $`\tau_0`$ to $`\tau`$.
+- $`c = t(2s - t) \equiv 0`$ and $`d = s(s - 2t) \equiv 1 \pmod 4`$, so $`\gamma \in \Gamma_0(4)`$ and $`\varepsilon_d = 1`$.
+- Reciprocity gives $`(c/|d|) = \mathrm{sign}(s)`$. It uses $`2s - t \equiv -t \pmod s`$, $`2s - t \equiv 3t \pmod{s - 2t}`$ and $`s - 2t \equiv 1 \pmod 3`$.
+- Let $`r = t/s`$. Shimura's sign applies exactly when $`r > 2`$, and $`\sqrt{q^{*2}} = \mathrm{sign}(2s - t)\, q^*`$. As $`\mathrm{sign}(s)\mathrm{sign}(2s - t) = \mathrm{sign}(2 - r)`$, the multiplier is $`q^*`$.
+
+For $`\tau + \tfrac12`$, let $`q^* = a + t_1\sqrt{-3}`$ and $`z_1 = \sqrt{-3}/2`$, so $`\theta_0(z_1) = \theta_3(\sqrt{-3})`$. The matrix
+
+```math
+\gamma' = \begin{pmatrix} \alpha + c/2 & (\alpha + d)/2 + c/4 + \delta \\ c & d + c/2 \end{pmatrix} \in \Gamma_0(4)
+```
+
+maps $`z_1`$ to $`\tau + \tfrac12`$, with $`c = 4at_1`$ and $`d' = a^2 - 3t_1^2 \equiv 1 \pmod 4`$. Reciprocity gives $`(c/d') = \mathrm{sign}(a)\, (-2/p)`$, so the multiplier is $`(-2/p)\, q^*`$. ∎
+
+## The phases in (9) and (10)
+
+Let $`w = (B + \sqrt{-3})/(2p^2)`$, with $`B = b`$ for $`\tau`$ and $`B = b + p^2`$ for $`\tau + \tfrac12`$, and let $`m = (B^2 + 3)/p^2`$. The form $`p^2e^2 + 4Bef + 4mf^2`$ is primitive of discriminant $`-48`$ and properly represents $`p^2`$. So its class is that of $`\mathfrak{p}^2`$ for a prime $`\mathfrak{p}`$ over $`p`$. That class is a square in a class group of order 2, so the form represents 1. Then
+
+```math
+M = \begin{pmatrix} p^2 e & -mf - Be \\ 4p^2 f & p^2 e \end{pmatrix}, \qquad \det M = p^2,
+```
+
+maps $`w`$ to $`-\bar w`$. The identity in the proof of the even law of (3), with $`n = p`$, gives
+
+```math
+\frac{\bar\theta(w)}{\theta(w)} = \frac{(2f/p)}{\sqrt p} \cdot \frac{\bar\theta_0(w)}{\theta_0(p^2 w)}.
+```
+
+- $`\theta_0(p^2 w)`$ is $`\theta_4(\sqrt{-3})`$ for $`B`$ odd and $`\theta_3(\sqrt{-3})`$ for $`B`$ even. By (8), $`\theta_0(w)`$ is $`q^*\, \theta_4(\sqrt{-3})`$ or $`(-2/p)\, q^*\, \theta_3(\sqrt{-3})`$.
+- $`4p^2 f w + p^2 e`$ has norm $`p^2`$ and is divisible by $`\bar q^2`$, so it is a unit times $`\bar q^2`$. Mod $`q`$ it is $`4f\sqrt{-3}`$. As $`p \equiv 1 \pmod{12}`$, every unit of $`\mathbb{Z}[\omega]`$ is a square mod $`q`$. So $`(f/p) = (\sqrt{-3}/q)_2 \equiv (-3)^{(p-1)/4}`$, and $`(2f/p) = (-12/p)_4`$.
+
+Hence
+
+```math
+\theta(\tau)^2 = (-12/p)_4\, \frac{q^*}{\sqrt p}\, |\theta(\tau)|^2, \qquad \theta(\tau + \tfrac12)^2 = (-12/p)_4\, (-2/p)\, \frac{q^*}{\sqrt p}\, |\theta(\tau + \tfrac12)|^2.
+```
+
+These are the phases of the second lines of (9) and (10). Their moduli are the first lines, with Ш the analytic order and $`6\, \theta_4(\sqrt{-3})^2/\Omega = \sqrt{9 + 6\sqrt3}/\pi`$ for the real period $`\Omega`$ of $`y^2 = x^3 + 1`$. ∎
+
+## The third lines of (9) and (10)
+
+Two identities of roots of unity:
+
+- $`(2/q)_3 = q/q^*`$. Both are cube roots of unity: $`q/q^*`$ is a unit $`\equiv 1 \pmod{\sqrt{-3}}`$. Cube roots of unity differ mod 2, and both are $`\equiv q \pmod 2`$: the first by cubic reciprocity, $`(2/q)_3 = (q/2)_3 \equiv q^{(4-1)/3}`$, and the second as $`q^* \equiv 1 \pmod 2`$.
+- $`e = (2/\mathfrak{P})_{12}^2`$ is a sixth root of unity $`\equiv 2^{(p-1)/6} \pmod q`$. So $`e^3 = (2/p)`$ and $`e^2 = (2/q)_3`$, which give $`e = e^3 e^{-2} = (2/p)\, q^*/q`$. Also $`(-\sqrt{-3}/q)_2 \equiv (-3)^{(p-1)/4}`$. So $`e\, (-\sqrt{-3}/q)_2\, q/q^* = (-12/p)_4`$.
+
+Let $`M_p = \theta(\tau)/\bigl(2\sqrt3\, \theta_4(\sqrt{-3})\, (2/\mathfrak{P})_{12}\, Q_q\bigr)`$ and $`M'_p = \theta(\tau + \frac12)/\bigl(2\, \theta_3(\sqrt{-3})\, (2/q)_3\, Q_q\bigr)`$. By (7), the phases above and the two identities,
+
+```math
+M_p^2 = \frac{|\theta(\tau)|^2}{12\sqrt p\, \theta_4(\sqrt{-3})^2}, \qquad (M'_p)^2 = \frac{|\theta(\tau + \frac12)|^2}{4\sqrt p\, \theta_3(\sqrt{-3})^2}.
+```
+
+For $`M'_p`$ it uses $`(2/q)_3^2\, q/q^* = 1`$ and $`(-2/p)(2/p) = 1`$. So $`M_p`$ and $`M'_p`$ are real. With the first lines, $`M_p^2 = c_2 Ш`$ and $`(M'_p)^2 = Ш`$.
+
+Both curves have CM by $`\mathbb{Z}[\omega]`$. When $`L(1) \ne 0`$, Burungale and Flach (Corollary 2) prove the Birch and Swinnerton-Dyer formula for them, at every prime including 2 and 3. So Ш is the order of the Tate–Shafarevich group. The Cassels–Tate pairing makes that order a square. Hence $`M_p/\sqrt{c_2} = \pm\sqrt{Ш}`$ and $`M'_p = \pm\sqrt{Ш}`$ are integers. When $`L(1) = 0`$, both are 0. ∎
+
+## Laws (5), (6), (11) and (12) on the theta side
+
+Let $`p \equiv 1 \pmod 4`$, $`m = (p-1)/4`$, $`k = 2m`$, $`\chi = (\cdot/p)`$, $`\Theta = \theta_0`$, and let $`\mathfrak P`$ be a prime over $`\bar\pi_p`$, where $`i \equiv -b`$. Put $`a_p = \theta(\tau_p) \big/ \bigl(-(i/\pi_p)_4\, \tfrac{\theta_3(i)}{2}\, P_p\bigr)`$, so $`a_p = \pm(A - 2B)`$ by (3).
+
+1. **The level structure is canonical.** On $`E = \mathbb{C}/(\mathbb{Z} + \mathbb{Z}\tau_p)`$, $`\alpha = x + yi`$ kills $`1/p^2`$ exactly when $`x \equiv by \pmod{p^2}`$. So the annihilator is $`(b + i, p^2) = (\bar\pi_p^2)`$, and $`1/p^2`$ generates $`E[\bar\pi_p^2]`$. That is the canonical subgroup at $`\mathfrak P`$, and étale at the primes over $`\pi_p`$.
+2. **Equal weights.** $`\theta \equiv D^m\Theta \pmod p`$ coefficientwise, as $`(n/p) \equiv n^{2m}`$. The weights differ by $`k`$. $`\tilde E = E_{k,\chi}`$ with constant term 1 has $`\tilde E \equiv 1 \pmod p`$, because the $`j = 0`$ term of $`B_{k,\chi} = \sum_j \binom kj B_j\, p^{j-1} S_{k-j}`$ gives $`v_p(B_{k,\chi}) = -1`$. So $`\theta\tilde E`$ and $`D^m\Theta`$ have equal weight and congruent $`q`$-expansions.
+3. **Comparison.** Katz's $`q`$-expansion principle at level $`4p^2`$ (2.2.6, 2.5), evaluated at the test object of step 1, and Guerzhoy–Mertens–Rolen Prop. 3.2 at level 4 give $`\theta(\tau_p)\, \tilde E(\tau_p) \equiv \partial^m\Theta(\tau_p) \pmod{\mathfrak P}`$, both divided by $`\theta_3(i)^p`$.
+4. **Automorphy.** The $`\gamma \in \Gamma_0(4)`$ of (2) gives $`\partial^m\Theta(\tau_p) = 2^m\, \pi_p^p\, \theta_3(i)^p\, T_{\theta_3}(i)`$.
+5. **Period.** At a canonical $`\iota: \mu_p \to E`$ with $`\iota^*\omega = c\, dT/T`$, $`\tilde E = c^{-k}`$. Stickelberger, $`(\zeta_p - 1)^k \equiv -k!\sqrt p`$, and the 2-isogeny to the curve of $`\mathrm{sl}`$ give $`\tilde E(\tau_p) \equiv (-i)^m\, \pi_p^{p-1}\, \theta_3(i)^{p-1}\, P_p/\delta_p`$, with $`\delta_p = (-1)^m\bigl(\tfrac{1+r}{p}\bigr)`$.
+6. With $`P_p^2 = \pi_p`$, $`a_p \equiv -2 \cdot 2^m \delta_p\, T_{\theta_3}(i)`$. At $`p \equiv 1 \pmod 8`$, $`\delta_p \equiv 2^m (-1)^{m/2}`$, so $`a_p \equiv -2\, (-1)^{(p-1)/8}\, T_{\theta_3}(i) \pmod p`$. ∎
+
+The same steps at $`\tau_p + \frac12`$ give (6) for $`C - 2D`$ in place of $`A - 2B`$, at every $`p \equiv 1 \pmod 4`$. Over $`\mathbb{Z}[\omega]`$, with (8) for (2), they give (11) and (12), where $`M_p`$ and $`M'_p`$ are defined by the third lines of (9) and (10). There the proof forces $`i \equiv \bigl(\tfrac{p-1}{2}\bigr)!`$ in (11), and reduces the constants to $`(w/p) = (b/p)`$, which follows from $`4p = w^2 + 3t^2`$ and Jacobi reciprocity. The scripts in [proofs/katz](katz) check each step, output in [proofs_katz.txt](../results/proofs_katz.txt). Each identity there has a control that fails. The matrix $`\gamma`$ and the Chowla–Selberg constant $`R^6 = -27i/1024`$ of the hexagonal case are computed directly. $`Q_p = \tilde E(\tau_p)\, (2\pi i)^k \prod_{a \le k} t(a/p)/\sqrt p`$ is a Gaussian rational with $`Q_p \equiv 1 \pmod{\mathfrak P}`$ at nine primes to 73, and $`\not\equiv 1`$ at the other prime.
+
+So (5) holds as stated if and only if the sign in (3) is $`+`$ at $`p`$, and likewise for (6).
+
+## The first line of (18), given Katz's comparison
+
+The same argument with $`E_{pk,\chi} \equiv 1 \pmod{p^2}`$ and $`\theta \equiv D^{pm}\Theta \pmod{p^2}`$ gives the first line of (18), assuming Katz's comparison theorem 8.0.9 and the $`q`$-expansion principle mod $`p^2`$ for $`\Gamma_\infty(4p^2)^{\rm arith}`$ test objects. The period enters only as $`E_{pk,\chi}(\tau_p) \equiv \tilde E(\tau_p)^p \pmod{\mathfrak P^2}`$. Its $`p`$-th power keeps only the Teichmüller signs and $`P_p^{-(p-1)} = \pi_p^{-(p-1)/2}`$, and $`\pi_p`$ acts as $`\rho`$ at $`\mathfrak P^2`$. So the factor is $`\rho^{-(p-1)/2}`$, tied to the weight $`k`$ of the Eisenstein series that matches the weights. The other theta lines of (18) follow the same way.

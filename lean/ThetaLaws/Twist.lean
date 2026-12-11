@@ -5,7 +5,7 @@ import ThetaLaws.Expansion
 
 The same as `Expansion.lean` for `E'`, the sum over `β ≡ 1 (mod 2√-3)` weighted by `(-2/Nβ)`. The weight
 `c'(j, k) = (-2/Nβ) [β ≡ 1 mod 2√-3]` is periodic mod 24, so Hecke's expansion runs over `ζ₂₄`. This file
-models `ℤ[ζ₂₄] = ℤ[x]/(x⁸ - x⁴ + 1)` and checks, for `M ≤ 200` and every line, the README's
+models `ℤ[ζ₂₄] = ℤ[x]/(x⁸ - x⁴ + 1)` and checks, for `M ≤ 200` and every line, the proof's
 
 `(2√3ν/π) E' = a' + (-1/p) ηα'`, with `a' = conj[Θ_K(8z/3) - A(2z/3)]` and `α' = conj A_χ(z/6)`.
 -/

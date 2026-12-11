@@ -1,0 +1,186 @@
+# Proofs: sums of two cubes
+
+The statements and notation are in the [README](../README.md#1-laws).
+
+## Law (19)
+
+Both $`L`$-value lines follow from one identity per line of $`\mathbb{Z}[\omega]/p`$.
+
+Let $`\lambda`$ run over the $`p - 1`$ lines other than $`q`$ and $`\bar q`$: $`\lambda = 1`$, and $`\lambda = x + \omega`$ with $`x \equiv 2 \pmod 3`$. Let $`\mathfrak{b}_\lambda = \mathbb{Z}\lambda + p\,\mathbb{Z}[\omega]`$ and $`u \equiv \bar\lambda/\lambda \pmod q`$. Each $`\beta`$ prime to $`p`$ lies in one $`\mathfrak{b}_\lambda`$, and $`\bar\beta/\beta \equiv u`$ there. The $`\beta \in p\,\mathbb{Z}[\omega]`$ lie in every $`\mathfrak{b}_\lambda`$ and cancel, since $`\lambda \mapsto u`$ is onto $`(\mathbb{Z}/p)^\times`$ and $`\varphi \ne 1`$. So, with Hecke's limit at $`s = 1`$,
+
+```math
+L(E \otimes \varphi, 1) = \sum_\lambda \varphi(u)\, E(\mathfrak{b}_\lambda), \qquad L(E^{(-2)} \otimes \varphi, 1) = \sum_\lambda \varphi(u)\, E'(\mathfrak{b}_\lambda),
+```
+
+with $`E(\mathfrak{b}) = \sum 1/\bar\beta`$ over $`\beta \in \mathfrak{b}`$, $`\beta \equiv 1 \pmod{2\sqrt{-3}}`$, and $`E'(\mathfrak{b})`$ the same with weights $`(-2/N\beta)`$. On the theta side let $`T_u = \sum_{k \equiv ul\ (p)} e^{2\pi i (k^2 \tau - l^2 \bar\tau)}`$, and $`T'_u`$ the same at $`\tau + \frac12`$. As $`\varphi(0) = 0`$, $`|\theta_\varphi(\tau)|^2 = \sum_u \varphi(u)\, T_u`$ and $`|\theta_\varphi(\tau + \frac12)|^2 = \sum_u \varphi(u)\, T'_u`$.
+
+**Cube roots.** Each $`\beta`$ prime to 6 is $`\equiv \pm\zeta \pmod{2\sqrt{-3}}`$ for one cube root of unity $`\zeta`$. Let $`E_m(\mathfrak{b}) = \sum \bar\zeta^m/\bar\beta`$ over $`\beta \in \mathfrak{b}`$, $`\beta \equiv \zeta`$. Then $`E = (E_0 + E_1 + E_2)/3`$. As $`\zeta(\varepsilon\beta) = \varepsilon\, \zeta(\beta)`$ and $`1/\overline{\varepsilon\beta} = \varepsilon/\bar\beta`$, $`E_m(\varepsilon\mathfrak{b}) = \varepsilon^{1-m} E_m(\mathfrak{b})`$ for $`\varepsilon^3 = 1`$.
+
+**Expansion.** For $`\lambda = x + \omega`$ put $`z = (x + \omega)/p`$, $`\eta = (-1)^x i`$ and $`\nu = p`$. For $`\lambda = 1`$ put $`z = p(\omega - 1)`$, $`\eta = -i`$ and $`\nu = 1`$. Then $`\beta = \nu(j + kz)`$ with $`j, k \in \mathbb{Z}`$. Mod $`\sqrt{-3}`$, $`\beta \equiv j`$. Mod 2, $`\beta \equiv j`$ for even $`k`$, and $`j + x + \omega`$ for odd $`k`$ (with $`x = 1`$ for $`\lambda = 1`$). Let $`A(z) = \sum e^{2\pi i N(\gamma) z}`$ over $`\gamma \equiv 1 \pmod 2`$, and $`A_\chi(z)`$ the same with weights $`(-1/N\gamma)`$. Put
+
+```math
+a = \overline{\Theta_K(2z/3)}, \qquad \alpha = \overline{A(z/6)}, \qquad a' = \overline{\Theta_K(8z/3) - A(2z/3)}, \qquad \alpha' = \overline{A_\chi(z/6)}.
+```
+
+Hecke's Fourier expansion of $`\sum 1/(j + kz)`$ over residue classes of $`(j, k)`$ gives
+
+```math
+\frac{2\sqrt3\, \nu}{\pi}\, E_1 = a + \sqrt3\, \eta\alpha, \qquad \frac{2\sqrt3\, \nu}{\pi}\, E_2 = a - \sqrt3\, \eta\alpha, \qquad \frac{2\sqrt3\, \nu}{\pi}\, E' = a' + (-1/p)\, \eta\alpha'.
+```
+
+- Let $`r(n) = \sum_{d \mid n} (d/3)`$. $`\Theta_K`$ has $`6r(n)`$ terms of norm $`n`$, and each odd class mod 2 has $`2r(n)`$.
+- In $`\sum \zeta^m/(j + kz)`$, the coefficient of $`e^{\pi i n z/3}`$ is $`\pi\sqrt3\, r(n/4)`$ for $`4 \mid n`$, 0 for $`n \equiv 2 \pmod 4`$, and $`\mp(-1)^x \pi i\, r(n)`$ for odd $`n`$, for $`m = 1, 2`$. The weights $`\zeta^m`$ enter through $`\sin(\pi n j/3)`$ summed over $`j \in \{1, 4\}`$ mod 6.
+- With $`(-2/N\beta)`$, $`k \equiv 0 \pmod 4`$ has $`(-2/N\beta) = +1`$ for $`8 \mid k`$ and $`-1`$ otherwise, which gives $`\Theta_K(8z/3) - A(2z/3)`$. $`k \equiv 2 \pmod 4`$ gives $`(-2/N\beta) = -(-1/\tfrac{k}{2}\, j\, p\, (2x - 1))`$, and so the odd-norm terms of $`A_\chi`$.
+
+**Poisson.** For $`u \ne 1`$, put $`d = k - l`$ and sum over $`l \equiv d/(u-1) \pmod p`$ by Poisson summation. With $`h \equiv (1+u)/(1-u) \pmod p`$ odd, this gives
+
+```math
+\sqrt{2\sqrt3}\; T_u = \sum_{m, t} e^{\pi i h t m / p}\, e^{-\pi N(\alpha)/(2\sqrt3\, p^2)}, \qquad \alpha = pm + t(b + \sqrt{-3}),
+```
+
+and the same for $`T'_u`$ with an extra $`(-1)^t`$, since $`(-1)^{k+l} = (-1)^d`$.
+
+- The $`\alpha`$ are $`\bar q\gamma`$ with $`\gamma = mq + 2t\gamma_0`$, $`\gamma_0 = (b + \sqrt{-3})/(2\bar q)`$, and $`N(\alpha) = pN(\gamma)`$. As $`b \equiv 2w + 1 \pmod q`$, $`h/b \equiv (1 - 2x)/3 \pmod p`$. The phase is then $`e^{\pi i (1-2x)(N(\gamma) - pm^2)/(6p)}`$.
+- Even $`m`$ give $`\gamma \in 2\mathbb{Z}[\omega]`$, and so $`a`$. Odd $`m`$ give $`\gamma \in q + 2\mathbb{Z}[\omega]`$, with the extra phase $`i^{(2x-1)/3} = \eta`$, and so $`\eta\alpha`$. Multiplying by $`\omega`$ permutes the three odd classes, so each sums to $`A`$.
+- In $`T'_u`$, for even $`m`$, $`(-1)^t`$ is $`+1`$ on $`\gamma/2 \in 2\mathbb{Z}[\omega] \cup (q + 2\mathbb{Z}[\omega])`$ and $`-1`$ on the other two odd classes. That gives $`a'`$. For odd $`m`$, $`\gamma = q + 2\delta`$ has $`N(\gamma) = p + 2\,\mathrm{Tr}(\bar q\delta) + 4N(\delta)`$ and $`t \equiv \mathrm{Tr}(\bar q \delta) \pmod 2`$. So $`(-1)^t = (-1)^{(N(\gamma) - p)/2}`$, which gives $`(-1/p)\, \eta\alpha'`$.
+- For $`\lambda = 1`$, Poisson summation along $`(1, 1)`$ gives the same with a factor $`p`$.
+
+So $`\sqrt{2\sqrt3}\, T_u = (p/\nu)(a + \eta\alpha)`$ and $`\sqrt{2\sqrt3}\, T'_u = (p/\nu)(a' + (-1/p)\, \eta\alpha')`$. With the expansion, at every line,
+
+```math
+\sqrt{2\sqrt3}\; T_u = \frac{p}{\pi} \bigl[(\sqrt3 + 1)\, E_1(\mathfrak{b}_\lambda) + (\sqrt3 - 1)\, E_2(\mathfrak{b}_\lambda)\bigr], \qquad T'_u = 12^{1/4}\, \frac{p}{\pi}\, E'(\mathfrak{b}_\lambda).
+```
+
+**Summing against $`\varphi`$.** The second identity gives the third line of (19) for every $`\varphi`$. For the first, the lines $`\varepsilon\lambda`$ have $`u w^j`$ for $`\varepsilon = \omega^j`$. So by $`E_m(\varepsilon\mathfrak{b}) = \varepsilon^{1-m}E_m(\mathfrak{b})`$, $`\sum_\lambda \varphi(u)\, E_m(\mathfrak{b}_\lambda) = 0`$ unless $`\varphi(w) = \omega^{m-1}`$.
+
+- If $`\varphi(w) = 1`$, only $`E_1`$ is left: $`L = \frac13 \sum \varphi(u) E_1`$ and $`|\theta_\varphi|^2 = 3(\sqrt3 + 1)\, pL/(\pi\sqrt{2\sqrt3}) = \sqrt{9 + 6\sqrt3}\, pL/\pi`$.
+- If $`\varphi(w) = \omega`$, only $`E_2`$ is left, and $`3(\sqrt3 - 1)/\sqrt{2\sqrt3} = \sqrt{6\sqrt3 - 9}`$.
+- If $`\varphi(w) = \omega^2`$, neither is left, so $`\theta_\varphi(\tau) = 0`$. Let $`R(r) = \theta_r + \omega^2\theta_{wr} + \omega\theta_{w^2 r}`$. Then $`\sum_r \varphi(r) R(r)`$ is $`3\theta_\varphi(\tau)`$ if $`\varphi(w) = \omega^2`$ and 0 otherwise. So $`R = 0`$, the second line. ∎
+
+The proof needs no Shimura reciprocity, which Guo–Ye–Yin use at discriminant $`-4`$: each $`T_u`$ matches one line. For $`\varphi(w) = \omega^2`$, $`L(E \otimes \varphi, 1)`$ comes from $`E_0`$ alone, and $`(2\sqrt3\, \nu/\pi)\, E_0 = \overline{\Theta_K(z/3)}`$.
+
+**$`L = 0`$ at even $`\varphi`$ with $`\varphi(w) = \omega^2`$.** Let $`\chi'(\beta) = \beta\, \varphi(\bar\beta/\beta \bmod q)\, \epsilon'(\beta)`$, with $`\epsilon'(\beta) = \pm 1`$ for $`\beta \equiv \pm 1 \pmod{\sqrt{-3}}`$. It is 1 at the units, since $`\chi'(\omega) = \omega\, \varphi(w) = 1`$ and $`\chi'(-1) = (-1)(-1)`$. So $`\chi'`$ is a Hecke character of conductor $`\mathfrak{f} = \sqrt{-3}\, p`$. It agrees with the terms of $`L(E \otimes \varphi, s)`$, which omit the $`\beta`$ divisible by 2. As 2 is inert and $`\chi'(2) = -2`$,
+
+```math
+L(E \otimes \varphi, s) = (1 + 2 \cdot 4^{-s})\, L(\chi', s).
+```
+
+Both are real on the real line, so the sign $`W`$ of the functional equation is $`\pm 1`$. By Hecke, $`W`$ is a fourth root of unity fixed by the type at infinity and by $`\gamma`$, times $`\tau(\varepsilon)/\sqrt{N\mathfrak{f}}`$. Here $`\varepsilon(x) = \chi'(x)/x`$, $`\mathfrak{f}\mathfrak{d} = (\gamma)`$ with $`\gamma = -3p`$, and $`\tau(\varepsilon) = \sum_{x \bmod \mathfrak{f}} \varepsilon(x)\, e^{2\pi i\, \mathrm{Tr}(x/\gamma)}`$. Split $`x`$ into $`x \bmod \sqrt{-3}`$ and $`(s, t) = (x \bmod q,\ x \bmod \bar q)`$. Then $`\varepsilon(x) = \pm\varphi(t)\, \bar\varphi(s)`$, $`\mathrm{Tr}(x) \equiv s + t \pmod p`$ and $`\mathrm{Tr}(x) \equiv \pm 2 \pmod 3`$. With $`1/(3p) = a/3 + c/p`$ and $`a \equiv 1 \pmod 3`$,
+
+```math
+\tau(\varepsilon) = \bigl(e^{-4\pi i/3} - e^{4\pi i/3}\bigr)\, g(\bar\varphi)\, g(\varphi) = i\sqrt3\, \varphi(-1)\, p,
+```
+
+with $`g`$ the Gauss sum mod $`p`$. So $`W = \kappa\, \varphi(-1)`$ for one $`\kappa = \pm 1`$ at every $`p`$. At $`p = 7`$ the odd $`\varphi`$ has $`L(E \otimes \varphi, 1) = 1.8138\ldots \ne 0`$, so $`\kappa = -1`$. Hence $`W = -\varphi(-1)`$, and $`L(E \otimes \varphi, 1) = 0`$ for even $`\varphi`$. ∎
+
+At $`\varphi(w) \ne \omega^2`$, $`\mathfrak{f} = 2\sqrt{-3}\, p`$, and the same sum, with a factor 2 from $`\mathbb{F}_4`$ and $`a \equiv 2 \pmod 3`$, gives $`W = \varphi(-1)`$. With PARI's normalization, $`W = i\,\tau(\varepsilon)/\sqrt{N\mathfrak{f}}`$ at all 197 characters.
+
+## Law (20)
+
+Take $`q = \bar\pi_1`$, so that $`\varphi(\beta/\bar\beta \bmod \pi_1) = \varphi(\bar\beta/\beta \bmod q)`$ and $`w = w_1^2`$. The Hecke step of (19), with $`\beta \equiv 1 \pmod 3`$ in place of $`\beta \equiv 1 \pmod{2\sqrt{-3}}`$, gives $`L(F \otimes \varphi, 1) = \sum_\lambda \varphi(u)\, F(\mathfrak{b}_\lambda)`$, with $`F(\mathfrak{b}) = \sum 1/\bar\beta`$ over $`\beta \in \mathfrak{b}`$, $`\beta \equiv 1 \pmod 3`$.
+
+**Sixth roots.** Each $`\beta`$ prime to 3 is $`\equiv \zeta_\beta \pmod 3`$ for one sixth root of unity $`\zeta_\beta`$. Let $`G_a(\mathfrak{b}) = \sum \zeta_\beta^a/\bar\beta`$ over $`\beta \in \mathfrak{b}`$ prime to 3. The terms of $`\beta`$ and $`-\beta`$ cancel for even $`a`$, so $`F = (G_1 + G_3 + G_5)/6`$. As $`\zeta_{\omega\beta} = \omega\, \zeta_\beta`$, $`G_a(\omega\mathfrak{b}) = \omega^{a+1} G_a(\mathfrak{b})`$. The line $`\omega\lambda`$ has $`u w`$, so $`\sum_\lambda \varphi(u)\, G_a(\mathfrak{b}_\lambda) = 0`$ unless $`\varphi(w_1) = \omega^{a+1}`$: $`G_5`$ serves $`\varphi(w_1) = 1`$, $`G_3`$ serves $`\omega`$ and $`G_1`$ serves $`\omega^2`$.
+
+**The sign.** Let $`\chi((\beta)) = \beta\, \varphi(\beta/\bar\beta \bmod \pi_1)`$ for $`\beta \equiv 1 \pmod 3`$, so $`L(F \otimes \varphi, s) = L(\chi, s)`$. The generator $`\beta \equiv 1 \pmod 3`$ of $`(x)`$ is $`\bar\zeta_x x`$, so $`\chi((x)) = \varepsilon(x)\, x`$ with
+
+```math
+\varepsilon(x) = \bar\zeta_x\, \varphi(\bar\zeta_x^2 \bmod \pi_1)\, \varphi(x/\bar x \bmod \pi_1).
+```
+
+Its part mod 3, $`\bar\zeta\, \varphi(\bar\zeta^2 \bmod \pi_1)`$ at a unit $`\zeta`$, is trivial on the cube roots of unity, which are $`\equiv 1 \pmod{\sqrt{-3}}`$, only when $`\varphi(w_1) = \omega`$. Then $`\chi`$ is the $`\chi'`$ of (19), as $`\beta\, \varphi(\beta/\bar\beta \bmod \pi_1) = \beta\, \varphi(\bar\beta/\beta \bmod q)`$, and $`W = -\varphi(-1)`$. Otherwise $`\mathfrak{f} = 3p`$ and $`\gamma = 3\sqrt{-3}\, p`$. Write $`x = py + 3z`$, with $`y \bmod 3`$ and $`z \bmod p`$. As $`p \equiv 1 \pmod 3`$, $`x \equiv y \pmod 3`$ and $`x/\bar x \equiv z/\bar z \pmod{\pi_1}`$, so $`\varepsilon(x)`$ is a factor at $`y`$ times $`\varphi(z/\bar z \bmod \pi_1)`$, and $`\mathrm{Tr}(x/\gamma) = \mathrm{Tr}(y/3\sqrt{-3}) + \mathrm{Tr}(z/\sqrt{-3}\, p)`$.
+
+- For $`z = c + d\omega`$, $`\mathrm{Tr}(z/\sqrt{-3}) = d`$, and $`d \equiv (s - t)/r \pmod p`$, with $`(s, t) = (z \bmod \pi_1,\ z \bmod \bar\pi_1)`$ and $`r \equiv \sqrt{-3} \pmod{\pi_1}`$. So the sum over $`z`$ is $`\varphi(-1)\, g(\varphi)\, g(\bar\varphi) = p`$.
+- The sum over $`y`$ runs over the six units, and $`\mathrm{Tr}(y/3\sqrt{-3}) = d_y/3`$.
+
+```math
+\tau(\varepsilon) = p\, (\omega - \omega^2)\, \bigl(\omega^2 \varphi(w_1) - \omega\, \varphi(w_1)^2\bigr) = \begin{cases} 3p & \varphi(w_1) = 1 \\ -3p & \varphi(w_1) = \omega^2. \end{cases}
+```
+
+$`L(\chi, s)`$ is real on the real line, so $`W = \pm 1`$. By Hecke, $`W = \kappa'' \tau(\varepsilon)/(3p)`$, with $`\kappa''`$ fixed by the type at infinity and the argument of $`\gamma`$, so the same at every $`p`$. At $`p = 7`$ the quadratic $`\varphi`$ has $`\varphi(w_1) = 1`$ and $`L(F \otimes \varphi, 1) = 1.1565\ldots \ne 0`$, so $`\kappa'' = 1`$. Hence $`W = -1`$ and $`L(F \otimes \varphi, 1) = 0`$ at $`\varphi(w_1) = \omega^2`$. ∎
+
+**$`G_1 = 0`$.** By the rotation, $`\sum_\lambda \varphi(u)\, G_1(\mathfrak{b}_\lambda)`$ is 0 unless $`\varphi(w_1) = \omega^2`$, the trivial $`\varphi`$ included. At $`\varphi(w_1) = \omega^2`$ it is $`6L(F \otimes \varphi, 1) = 0`$. A function on the $`p - 1`$ lines whose sum against every character is 0 vanishes, so $`G_1(\mathfrak{b}_\lambda) = 0`$ at every line. ∎
+
+**The lines.** Let $`X_u = \sum_{k \bmod p} \theta_{r(uk)}\, \overline{\theta_{r(k)}}`$ and $`Y_u`$ the same for $`\vartheta`$, so that $`|\theta_\varphi|^2 = \sum_u \varphi(u)\, X_u`$ and $`|\vartheta_\varphi|^2 = \sum_u \varphi(u)\, Y_u`$. At every line, with $`\lambda' = \sqrt{-3}\,\lambda`$ the line of $`-u`$ and $`H = G_3 + 2G_5`$,
+
+```math
+X_u = \frac{3^{5/4}\, p}{4\pi}\, G_5(\mathfrak{b}_\lambda), \qquad Y_u = \frac{p}{4\pi \cdot 3^{1/4}} \bigl[H(\mathfrak{b}_\lambda) - H(\mathfrak{b}_{\lambda'})\bigr].
+```
+
+Take $`z`$ and $`\nu`$ as in (19), and $`z_9 = (x_9 + \omega)/p`$ with $`x_9 \equiv x \pmod p`$ and $`x_9 \equiv 5 \pmod 9`$, or $`z_9 = z + 6`$ for $`\lambda = 1`$. Both sides of each identity are one theta series of the line:
+
+```math
+X_u = 3^{-1/4}\, \frac{p}{\nu}\, \overline{B(z/3)}, \qquad \nu\, G_5(\mathfrak{b}_\lambda) = \frac{4\pi}{3\sqrt3}\, \overline{B(z/3)}, \qquad Y_u = 3^{-3/4}\, \frac{p}{\nu}\, \overline{\Theta_3(z_9/9)}, \qquad \nu \bigl[H(\mathfrak{b}_\lambda) - H(\mathfrak{b}_{\lambda'})\bigr] = \frac{4\pi}{\sqrt3}\, \overline{\Theta_3(z_9/9)}.
+```
+
+Here $`B(\tau) = \sum_\gamma \omega^{-(\gamma \bmod \sqrt{-3})}\, e^{2\pi i N(\gamma) \tau}`$ over $`\gamma \in \mathbb{Z}[\omega]`$, which is the Borweins' cubic theta function $`b = \eta(\tau)^3/\eta(3\tau)`$ (Matsuda, (1.1) and (1.8)). $`\Theta_3(\tau) = \sum e^{2\pi i N(\gamma) \tau}`$ over $`\gamma \in \mathbb{Z}[3\omega]`$, the order of discriminant $`-27`$.
+
+**Thetas as characters.** Put $`m = 6pn + 6r - p`$ in $`\theta_r`$ and $`m = 2pn + 2r + p`$ in $`\vartheta_r`$. As $`r \equiv 1 \pmod 6`$ and $`r`$ is odd, $`(-1)^n`$ is $`(-1/p)(-1/m)`$ and $`-(-1/p)(-1/m)`$, so
+
+```math
+\theta_{r(k)} = \Bigl(\frac{-1}{p}\Bigr) \sum_{\substack{m \equiv 5 \ (6) \\ m \equiv 6k \ (p)}} \Bigl(\frac{-1}{m}\Bigr)\, e^{\pi i m^2 \tau_R/36p^2}, \qquad \vartheta_{r(k)} = -\Bigl(\frac{-1}{p}\Bigr) \sum_{\substack{m \text{ odd} \\ m \equiv 2k \ (p)}} \Bigl(\frac{-1}{m}\Bigr)\, e^{3\pi i m^2 \tau_R/4p^2}.
+```
+
+**Poisson.** For $`u \ne 1`$, put $`m_1 = m_2 + d`$ in $`X_u`$ and sum over $`m_2`$ by Poisson summation mod $`12p`$. The weights vanish unless $`d = 6d'`$ and $`t = 2t'`$. In $`Y_u`$, mod $`4p`$, they force $`d = 2d'`$ and $`t = 2t'`$. With $`h \equiv (u + 1)/(u - 1) \pmod p`$ odd,
+
+```math
+X_u = 3^{-1/4} \sum_{d', t'} (-1)^{d'}\, e^{-\pi i t'/3}\, e^{\pi i h t'd'/p}\, e^{-\pi |d'\tau_R - pt'|^2/\sqrt3\, p^2}, \qquad Y_u = 3^{-3/4} \sum_{d', t'} (-1)^{d' + t'}\, e^{\pi i h t'd'/p}\, e^{-\pi |3d'\tau_R - pt'|^2/3\sqrt3\, p^2}.
+```
+
+- $`\mathbb{Z}p + \mathbb{Z}\tau_R`$ has index $`p`$ in $`\mathbb{Z}[\omega]`$ and contains $`\tau_R \equiv 0 \pmod{\pi_1}`$, so it is $`\pi_1 \mathbb{Z}[\omega]`$. So $`d'\tau_R - pt' = \pi_1\gamma`$ with $`\gamma \in \mathbb{Z}[\omega]`$. Likewise $`3d'\tau_R - pt' = \pi_1\gamma`$ with $`\gamma \in \mathbb{Z} + 3\mathbb{Z}[\omega] = \mathbb{Z}[3\omega]`$, as $`\pi_1 \equiv 1 \pmod 3`$. The Gaussians are then $`|e^{2\pi i N(\gamma) z/3}|`$ and $`|e^{2\pi i N(\gamma) z_9/9}|`$.
+- $`u \equiv (x + w_1)/(x + w_1^2)`$ and $`b' \equiv 2w_1 + 1 \pmod p`$, so $`hb' \equiv 2x - 1`$. Also $`N(\gamma) = Cd'^2 + b'd't' + pt'^2`$ for $`\theta`$ and $`9Cd'^2 + 3b'd't' + pt'^2`$ for $`\vartheta`$, with $`C = (b'^2 + 3)/4p`$ an odd multiple of $`3p`$. As $`b'^2 \equiv -3 \pmod p`$, $`ht'd'`$ is $`(1 - 2x)N(\gamma)/3`$ or $`(1 - 2x_9)N(\gamma)/9`$ mod $`p`$, and mod 2 the signs cancel. What is left is $`\omega^{t'}`$ times $`\overline{e^{2\pi i N(\gamma) z/3}}`$ for $`\theta`$, and exactly $`\overline{e^{2\pi i N(\gamma) z_9/9}}`$ for $`\vartheta`$.
+- $`t' \equiv -\gamma \pmod{\sqrt{-3}}`$, since $`\tau_R \equiv 0`$ and $`\pi_1 \equiv p \equiv 1`$ there. So $`\omega^{t'} = \omega^{-(\gamma \bmod \sqrt{-3})}`$, which gives $`B`$.
+- For $`\lambda = 1`$, $`u = 1`$ forces $`p \mid d`$ and $`p \mid t`$. The same steps give the factor $`p`$, at $`z = p(\omega - 1)`$ and $`z_9 = z + 6`$.
+
+**Expansion of $`G_5`$.** Write $`\beta = \nu(j + kz)`$. Mod 3, $`\beta \equiv (j + 2k) + k\omega`$, as $`p \equiv 1`$ and $`x \equiv 2`$. So $`\nu G_5`$ is the conjugate of $`\sum \zeta_\beta/(j + kz)`$. By Hecke's expansion over $`j \bmod 3`$, its coefficient of $`e^{2\pi i n z/3}`$ is
+
+```math
+-\frac{4\pi i}{3} \sum_{km = n}\ \sum_{j \bmod 3} \zeta_{(j + 2k) + k\omega}\, \omega^{mj} = \frac{4\pi}{\sqrt3} \sum_{km = n} \chi(k + m), \qquad \chi = (\cdot/3).
+```
+
+- With $`r(n) = \sum_{d \mid n} \chi(d)`$, the sum over $`km = n`$ is $`-r(n)`$ if $`3 \nmid n`$: $`k \equiv m`$ and $`\chi(2k) = -\chi(k)`$ if $`\chi(n) = 1`$, and $`k \equiv -m`$ if $`\chi(n) = -1`$, where $`r(n) = 0`$. If $`3 \mid n`$, only the pairs with one of $`k, m`$ prime to 3 count, and they give $`2r(n/3)`$.
+- Over the six associates of $`\gamma`$, $`\omega^{-(\gamma \bmod \sqrt{-3})}`$ sums to 6 if $`\sqrt{-3} \mid \gamma`$ and to $`-3`$ otherwise. So $`B`$ has coefficients $`-3r(n)`$ for $`3 \nmid n`$ and $`6r(n/3)`$ for $`3 \mid n`$.
+- Constant terms: $`k = 0`$ gives $`2L(1, \chi) = 2\pi/3\sqrt3`$. The constant of the terms at $`\pm k`$ is $`(2\pi/\sqrt3)\, \chi(k)`$. Summed with Hecke's weight $`|k|^{-2s}`$, they give $`(2\pi/\sqrt3)\, L(0, \chi) = 2\pi/3\sqrt3`$.
+
+**Expansion of $`H(\mathfrak{b}_\lambda) - H(\mathfrak{b}_{\lambda'})`$.** As $`\sqrt{-3}\,\mathfrak{b}_{\lambda'} = \mathfrak{b}_\lambda \cap \sqrt{-3}\,\mathbb{Z}[\omega]`$, the difference is $`\sum \kappa(\beta)/\bar\beta`$ over $`\beta \in \mathfrak{b}_\lambda`$. Here $`\kappa(\beta)`$ is $`\zeta^3 + 2\zeta^5`$ at $`\zeta = \zeta_\beta`$ if $`\sqrt{-3} \nmid \beta`$, $`\sqrt{-3}\,(\zeta^3 + 2\zeta^5)`$ at $`\zeta = \zeta_{\beta/\sqrt{-3}}`$ if $`\sqrt{-3} \parallel \beta`$, and 0 if $`3 \mid \beta`$.
+
+- $`\kappa`$ depends on $`\beta \bmod 3\sqrt{-3}`$, is odd, is $`3\chi`$ on $`\mathbb{Z}`$, and is unchanged by integers $`\equiv 1 \pmod 3`$. With $`\beta = \nu(j + kz_9)`$, its Fourier coefficients over $`j \bmod 9`$ are $`3\sqrt3\, i\, f(k, m)`$, with $`f = \chi(k)\,(3[9 \mid m] + 2[m \equiv k \bmod 3])`$ for $`3 \nmid k`$ and $`f = 3\chi(m/3)\,[3 \parallel m]`$ for $`3 \mid k`$. This is a finite check over $`k`$, $`m`$ and $`p \bmod 9`$.
+- $`\sum_{km = n} f(k, m)`$ is the number of $`\gamma \in \mathbb{Z}[3\omega]`$ of norm $`n`$: $`2r(n)`$ if $`3 \nmid n`$, 0 if $`3 \parallel n`$, and $`6r(n/9)`$ if $`9 \mid n`$. For $`3 \nmid n`$, $`k \equiv m`$ exactly when $`\chi(n) = 1`$. For $`3 \mid n`$, the pairs with $`9 \mid m`$ and $`3 \nmid k`$, or $`3 \parallel m`$ and $`3 \mid k`$, give $`3r`$ each.
+- Constant terms: $`k = 0`$ gives $`6L(1, \chi) = 2\pi/\sqrt3`$, and the $`k \ne 0`$ give $`(2\pi/\sqrt3) \cdot 3L(0, \chi) = 2\pi/\sqrt3`$.
+
+So the coefficients are $`(4\pi/\sqrt3)`$ times those of $`\Theta_3`$, and both identities hold at every line. ∎
+
+**Summing against $`\varphi`$.** The left sides sum to $`|\theta_\varphi|^2`$ and $`|\vartheta_\varphi|^2`$. For odd $`\varphi`$ the $`\lambda'`$ term doubles $`H`$.
+
+- If $`\varphi(w_1) = 1`$, only $`G_5`$ is left: $`6L = \sum \varphi(u)\, G_5`$, which gives the first line and $`c_\varphi = 2 \cdot 3^{3/4}`$.
+- If $`\varphi(w_1) = \omega`$, only $`G_3`$ is left, which gives $`c_\varphi = 3^{3/4}`$.
+- If $`\varphi(w_1) = \omega^2`$, $`H`$ has no part, so $`\vartheta_\varphi = 0`$. As in (19), $`\sum_r \varphi(r)\, (\vartheta_r + \omega^2 \vartheta_{w_1 r} + \omega\, \vartheta_{w_1^2 r})`$ is $`3\vartheta_\varphi`$ there and 0 otherwise, which gives the three-term relation.
+
+With $`q = \bar\pi_1`$, $`\varphi(w) = \varphi(w_1)^2`$, so $`\varphi(w) = \omega^2`$ is $`\varphi(w_1) = \omega`$, where $`L(F \otimes \varphi, s) = L(\chi', s)`$. So at odd $`\varphi`$ with $`\varphi(w) = \omega^2`$, $`L(E \otimes \varphi, 1) = \frac32 L(F \otimes \varphi, 1) = 3^{1/4}\, \pi\, |\vartheta_\varphi|^2/(2p)`$, the last case of (19). ∎
+
+## Law (13)
+
+Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^3 + y^3 = p`$, with $`c_{3p} = 9`$. This is the analytic order of Ш. PARI's $`L(E_p, 1)/\mathrm{ellbsd}(E_p)`$ agrees at the 47 primes below 2,000.
+
+- Rosu's Theorem 1.2 makes $`9 S_p`$ the square of an integer. RVZ note that $`S_p`$ is an integer, so $`S_p`$ is a square.
+- If $`p = n^3 - (n-1)^3`$, then $`(n, 1-n)`$ lies on $`E_p`$. The torsion of $`E_p(\mathbb{Q})`$ is trivial, so the point has infinite order, and Coates–Wiles give $`L(E_p, 1) = 0`$. ∎
+
+## Law (14) and the first line of (21)
+
+Let $`\chi = (\cdot/\bar\pi_1)_3`$ and $`g = \sum_k \chi(k)\, e^{2\pi i k/p}`$.
+
+1. $`g^3 = pJ(\chi, \chi)`$. $`J`$ is divisible by $`\bar\pi_1`$ and has norm $`p`$. Its terms are constant on the orbits of $`x \mapsto 1 - x, 1/x`$, so $`J \equiv -1 \pmod 3`$. Hence $`J = -\bar\pi_1`$ and $`g^3 = -p\bar\pi_1`$.
+2. It suffices to show $`\overline{R_p} = \bar\chi(3)\, (\bar g/\bar\pi_1)\, R_p`$. Then $`u = R_p\, p^{2/3}/g^2`$ has $`\bar u = -\bar\chi(3)\, u`$. The supplementary law of cubic reciprocity gives $`\bar\chi(3) = \omega^{(a+1)/3}`$ at $`p \equiv 1 \pmod 9`$. So $`u/(\sqrt{-3}\,\omega^{(a+1)/3})`$ is real with square $`9S_p`$, which is (14) by (13).
+3. Poisson summation turns $`R_\psi(w)`$ into $`-\psi(2)\, g(\psi)\, \Phi_{\bar\psi}(-1/w)`$, with $`\Phi_\psi = \Theta_\psi/\Theta_1`$ and $`\Theta_\psi(z) = \sum_{(m,6)=1} \psi(m)\, (12/m)\, e^{\pi i m^2 z/4}`$. A Fricke involution relates $`\Phi_\psi`$ to $`\Phi_{\bar\psi}`$ through $`\eta(3z)/\eta(3p^2 z)`$.
+4. Rosu's Lemma 6.4 gives that eta quotient at the CM point as $`(-1)^{(p-1)/6}\bar\pi_1`$. Her Lemma 5.4 and Proposition 5.6 move $`f_r`$ between the ideal classes $`A`$ and $`A'`$, multiplying $`R`$ by $`\bar\chi(n_A) = 1`$ and $`\bar\chi(n') = \bar\chi(3)`$, both by cubic reciprocity. Assembled, these give step 2. ∎
+
+The same chain with $`\bar\chi`$ gives the phase in the first line of (21). For $`t'_p \in \mathbb{Z}`$:
+
+- $`S'_p = L(E', 1)/(9\Omega_{p^2})`$ for $`E': x^3 + y^3 = p^2`$, with Rosu's $`\Omega_D = \sqrt3\, \Gamma(\tfrac13)^3/(6\pi D^{1/3})`$. Her §4.6 only sketches this; (20) proves it. Let $`\varphi = (\cdot/\pi_1)_3`$, so $`\varphi(w_1) = 1`$ and $`R'_p = \theta_\varphi/\theta_0`$ at $`\tau_R`$.
+  - $`E'`$ is the cubic twist of $`F`$ by $`p^2`$, so its Hecke character is $`\lambda \mapsto (p^2/\lambda)_3^{\pm 1}\, \lambda`$ at primary $`\lambda`$, with one sign for every $`p`$. Cubic reciprocity gives $`(p/\lambda)_3 = \varphi(\lambda/\bar\lambda \bmod \pi_1)`$. Both L-series have Euler factor 1 at 3 and $`p`$, so $`L(E', s) = L(F \otimes \varphi^{\pm 1}, s)`$. One prime fixes the sign as $`+`$.
+  - Here $`\theta_0`$ is the $`\theta_r`$ of (20) at $`r = 0`$, which is $`\eta(\tau_R/3)`$ by Euler's pentagonal theorem. $`\tau_R/3`$ has discriminant $`-3`$, so $`|\theta_0|^2 = \sqrt3\, |\eta(\omega)|^2 = 3^{3/4}\, \Gamma(\tfrac13)^3/(4\pi^2)`$ by Chowla–Selberg.
+  - The first line of (20) then reads $`L(E', 1) = 9\, \Omega_{p^2}\, S'_p`$.
+- If $`L(E', 1) \ne 0`$, Burungale–Flach (Cor. 2) prove the BSD formula for $`E'`$. Its torsion is trivial, as for every cube-free $`x^3 + y^3 = D`$ with $`D > 2`$. $`p^4`$ is a sixth power in $`\mathbb{Q}_2`$ and $`\mathbb{Q}_3`$, so $`c_2 = 1`$ and $`c_3 = 3`$ as for $`F`$. At $`p`$ the type is IV$`^*`$, and $`c_p = 3`$ as $`-432`$ is a square mod $`p`$. So $`S'_p`$ is the order of Ш, an integer.
+- By Rosu's Proposition 5.6, $`R'^3_p \in \mathbb{Q}(\omega)`$. So the real number $`x' = R'_p\, p^{1/3}/(g\sqrt{-3}\,\omega^{-(a+1)/3})`$ has rational square $`9S'_p`$ and rational cube. It is rational, and $`t'_p = x'/3 \in \mathbb{Z}`$. ∎
+
+- Rosu's text read with her $`\pi`$ as $`\bar\pi_1`$ fits every number. Her Lemma 4.13(ii) and (24) need $`\bar\chi(n_a)`$ for $`\chi(n_a)`$, as her Proposition 5.6 gives. Her Lemma 4.13(i) holds only after summing against $`\chi`$, and $`f_r`$ has period $`3p^2`$.
+- Lemma 6.4 is checked at 47 primes, Proposition 5.6 at 517 samples, and each step of the chain with a failing control, by [proofs/rosu](rosu), output in [proofs_rosu.txt](../results/proofs_rosu.txt). $`S'_p = L(E', 1)/(9\Omega_{p^2})`$ matches PARI at 47 primes, with Tamagawa product 9. The $`\theta_0`$ value holds at all 47, and $`L(E', 1)`$ is the value of (20) at $`(\cdot/\pi_1)_3`$ at all 43 nonzero, and at $`(\cdot/\bar\pi_1)_3`$ at none.
