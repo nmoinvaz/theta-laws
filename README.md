@@ -15,7 +15,7 @@ Mod $`p`$, the integer is a Taylor coefficient of the same theta constant at the
 | Symbol | Meaning |
 |---|---|
 | $`\varpi`$ | $`\Gamma(1/4)^2/(2\sqrt{2\pi}) = 2.62205\ldots`$ |
-| $`\operatorname{sl}`$ | the lemniscatic sine: $`(\operatorname{sl}')^2 = 1-\operatorname{sl}^4`$, $`\operatorname{sl}(\varpi/2) = 1`$ |
+| $`\mathrm{sl}`$ | the lemniscatic sine: $`(\mathrm{sl}')^2 = 1-\mathrm{sl}^4`$, $`\mathrm{sl}(\varpi/2) = 1`$ |
 | $`\theta_3,\ \theta_4`$ | $`\theta_3(z) = \sum_k e^{\pi i k^2 z}`$ and $`\theta_4(z) = \sum_k (-1)^k e^{\pi i k^2 z}`$, at $`z = i`$ or $`\sqrt{-3}`$ |
 | $`\theta,\ \theta_0`$ | $`\theta(\tau) = \sum_k (k/n)\, e^{2\pi i k^2 \tau}`$ and $`\theta_0(\tau) = \sum_k e^{2\pi i k^2\tau}`$; all sums over $`k \in \mathbb{Z}`$ |
 
@@ -50,7 +50,7 @@ Taylor coefficients:
 
 | Symbol | Meaning |
 |---|---|
-| $`\partial f`$ | $`\frac{1}{2\pi i} f' - \frac{k f}{4\pi \operatorname{Im}\tau}`$ on weight $`k`$; each step of $`\partial^m`$ raises the weight by 2 |
+| $`\partial f`$ | $`\frac{1}{2\pi i} f' - \frac{k f}{4\pi \mathrm{Im}\tau}`$ on weight $`k`$; each step of $`\partial^m`$ raises the weight by 2 |
 | $`T_f`$ | $`\partial^m f(z_0) / \bigl(f(z_0)\,\theta_3(z_0)^{4m}\bigr)`$, with $`m = (p-1)/4`$ and $`z_0 = i`$ or $`\sqrt{-3}`$ |
 | $`d(n)`$ | $`2^{7n}\, T_{\theta_3}(i)`$ at $`m = 2n`$: $`1, 1, -1, 51, 849, -26199, \ldots`$ (Romik, OEIS A317651) |
 | $`e(m)`$ | $`16^m\, T_{\theta_4}(i)`$: $`1, -1, -1, -3, 17, -9, 111, \ldots`$ |
@@ -63,7 +63,7 @@ Zagier's recursion makes $`T_f`$ a rational polynomial in $`\theta_2^4/\theta_3^
 
 ```math
 \begin{aligned}
-\text{(1)}\quad & P_n = \prod_{a=1}^{(n-1)/2} \operatorname{sl}(a\varpi/\pi_n), \qquad P_n^2 = \pi_n \\[6pt]
+\text{(1)}\quad & P_n = \prod_{a=1}^{(n-1)/2} \mathrm{sl}(a\varpi/\pi_n), \qquad P_n^2 = \pi_n \\[6pt]
 \text{(2)}\quad & \theta_0(\tau_n) = \pi_n\, \theta_3(i) \\[6pt]
 \text{(3)}\quad & \theta(\tau_n) = -(i/\pi_n)_4 \cdot \tfrac{\theta_3(i)}{2} \cdot (A-2B) \cdot P_n \\
 & \theta(\tau_n + \tfrac12) = -(-2/\pi_n)_4 \cdot \tfrac{\theta_4(i)}{2} \cdot (C-2D) \cdot P_n \\[6pt]
@@ -150,32 +150,32 @@ Shared code: [common.py](laws/common.py), [square.py](laws/square.py) for $`\mat
 
 ### Law (1)
 
-Eisenstein's division formula: for primary $`\pi_n`$, $`\operatorname{sl}(\pi_n z) = \operatorname{sl}(z)\, F(\operatorname{sl}^4 z)/G(\operatorname{sl}^4 z)`$, where $`F`$ is monic of degree $`(n-1)/4`$ with $`F(0) = \pi_n`$. The zeros of $`F`$ are $`\operatorname{sl}(a\varpi/\pi_n)^4`$, with $`a`$ over a quarter system of the nonzero residues mod $`\pi_n`$. So
+Eisenstein's division formula: for primary $`\pi_n`$, $`\mathrm{sl}(\pi_n z) = \mathrm{sl}(z)\, F(\mathrm{sl}^4 z)/G(\mathrm{sl}^4 z)`$, where $`F`$ is monic of degree $`(n-1)/4`$ with $`F(0) = \pi_n`$. The zeros of $`F`$ are $`\mathrm{sl}(a\varpi/\pi_n)^4`$, with $`a`$ over a quarter system of the nonzero residues mod $`\pi_n`$. So
 
 ```math
-\prod_a \bigl(-\operatorname{sl}(a\varpi/\pi_n)^4\bigr) = \pi_n.
+\prod_a \bigl(-\mathrm{sl}(a\varpi/\pi_n)^4\bigr) = \pi_n.
 ```
 
-Take every $`a \equiv 0 \pmod{1+i}`$. As $`\mathbb{Z}/n \cong \mathbb{Z}[i]/\pi_n`$, each $`k = 1, \ldots, n-1`$ is $`ua + \lambda\pi_n`$, with $`u`$ a unit and $`\lambda \equiv k \pmod{1+i}`$. Use $`\prod_u \operatorname{sl}(uz) = -\operatorname{sl}(z)^4`$ and $`\operatorname{sl}(z + \lambda\varpi) = (-1)^{\operatorname{Re}\lambda + \operatorname{Im}\lambda} \operatorname{sl}(z)`$:
+Take every $`a \equiv 0 \pmod{1+i}`$. As $`\mathbb{Z}/n \cong \mathbb{Z}[i]/\pi_n`$, each $`k = 1, \ldots, n-1`$ is $`ua + \lambda\pi_n`$, with $`u`$ a unit and $`\lambda \equiv k \pmod{1+i}`$. Use $`\prod_u \mathrm{sl}(uz) = -\mathrm{sl}(z)^4`$ and $`\mathrm{sl}(z + \lambda\varpi) = (-1)^{\mathrm{Re}\lambda + \mathrm{Im}\lambda} \mathrm{sl}(z)`$:
 
 ```math
-\prod_{k=1}^{n-1} \operatorname{sl}(k\varpi/\pi_n) = (-1)^{n(n-1)/2} \prod_a \bigl(-\operatorname{sl}(a\varpi/\pi_n)^4\bigr) = \pi_n.
+\prod_{k=1}^{n-1} \mathrm{sl}(k\varpi/\pi_n) = (-1)^{n(n-1)/2} \prod_a \bigl(-\mathrm{sl}(a\varpi/\pi_n)^4\bigr) = \pi_n.
 ```
 
-Since $`\bar\pi_n \equiv 1 \pmod{1+i}`$, $`\operatorname{sl}((n-k)\varpi/\pi_n) = \operatorname{sl}(k\varpi/\pi_n)`$, so the left side is $`P_n^2`$. ∎
+Since $`\bar\pi_n \equiv 1 \pmod{1+i}`$, $`\mathrm{sl}((n-k)\varpi/\pi_n) = \mathrm{sl}(k\varpi/\pi_n)`$, so the left side is $`P_n^2`$. ∎
 
 ### Law (2)
 
-Let $`\pi_n = x + yi`$, with $`x`$ odd and $`x + y \equiv 1 \pmod 4`$, and let $`s = \operatorname{sign}(x^2 - y^2)`$. Then $`\nu = (b+i)/\bar\pi_n^2`$ is a Gaussian integer with $`\nu \equiv i \pmod 2`$. The matrix
+Let $`\pi_n = x + yi`$, with $`x`$ odd and $`x + y \equiv 1 \pmod 4`$, and let $`s = \mathrm{sign}(x^2 - y^2)`$. Then $`\nu = (b+i)/\bar\pi_n^2`$ is a Gaussian integer with $`\nu \equiv i \pmod 2`$. The matrix
 
 ```math
-\gamma = s \begin{pmatrix} \operatorname{Im}\nu & \tfrac12 \operatorname{Re}\nu \\ 2 \operatorname{Im}\pi_n^2 & \operatorname{Re}\pi_n^2 \end{pmatrix} \in \Gamma_0(4), \qquad c = 4sxy, \quad d = |x^2 - y^2|, \quad \det\gamma = \operatorname{Im}(\nu\, \bar\pi_n^2) = 1
+\gamma = s \begin{pmatrix} \mathrm{Im}\nu & \tfrac12 \mathrm{Re}\nu \\ 2 \mathrm{Im}\pi_n^2 & \mathrm{Re}\pi_n^2 \end{pmatrix} \in \Gamma_0(4), \qquad c = 4sxy, \quad d = |x^2 - y^2|, \quad \det\gamma = \mathrm{Im}(\nu\, \bar\pi_n^2) = 1
 ```
 
 maps $`i/2`$ to $`\tau_n`$, with $`c\tau + d = s\pi_n^2`$. So $`\theta_0(\tau_n) = j(\gamma)\, \theta_3(i)`$, with Shimura's multiplier $`j(\gamma) = (c/d)\, \varepsilon_d^{-1} \sqrt{s\pi_n^2}`$. By reciprocity:
 
-- if $`|x| > |y|`$: $`d \equiv 1 \pmod 4`$, $`(c/d) = \operatorname{sign} x`$ and $`\sqrt{\pi_n^2} = \operatorname{sign}(x)\, \pi_n`$;
-- if $`|x| < |y|`$: $`d \equiv 3 \pmod 4`$, $`\varepsilon_d = i`$, $`(c/d) = -\operatorname{sign} y`$ and $`\sqrt{-\pi_n^2} = -\operatorname{sign}(y)\, i\pi_n`$.
+- if $`|x| > |y|`$: $`d \equiv 1 \pmod 4`$, $`(c/d) = \mathrm{sign} x`$ and $`\sqrt{\pi_n^2} = \mathrm{sign}(x)\, \pi_n`$;
+- if $`|x| < |y|`$: $`d \equiv 3 \pmod 4`$, $`\varepsilon_d = i`$, $`(c/d) = -\mathrm{sign} y`$ and $`\sqrt{-\pi_n^2} = -\mathrm{sign}(y)\, i\pi_n`$.
 
 Both give $`j(\gamma) = \pi_n`$. ∎
 
@@ -210,7 +210,7 @@ At $`p \equiv 5 \pmod 8`$ both sides of (3) vanish. ∎
 Matthews proved
 
 ```math
-G_4(\pi) = -\beta\, (2i/\pi)_4\, \zeta_8^{(p-1)/2}\, p^{1/4} \prod_{r=1}^{(p-1)/2} \operatorname{sl}\bigl((1-i) r\varpi/\pi\bigr).
+G_4(\pi) = -\beta\, (2i/\pi)_4\, \zeta_8^{(p-1)/2}\, p^{1/4} \prod_{r=1}^{(p-1)/2} \mathrm{sl}\bigl((1-i) r\varpi/\pi\bigr).
 ```
 
 Gauss's lemma, with $`(1-i)r \equiv c_r \pmod \pi`$ and $`|c_r| < p/2`$, turns his product into $`((1-i)/\pi)_2\, (2/p)\, P_p`$. With $`\beta^2 = -1`$, (4) $`\Leftrightarrow`$ (3) becomes
@@ -250,8 +250,8 @@ Let $`q^* = s + t\omega`$, with $`s`$ odd, $`t`$ even and $`s + t \equiv 1 \pmod
 
 - $`\nu = (b + \sqrt{-3})/(2\bar q^{*2}) \in \mathbb{Z}[\omega]`$. Write $`\nu = \alpha\tau_0 + \delta`$ and $`q^{*2} = c\tau_0 + d`$. Then $`\alpha d - \delta c = 1`$, and $`\gamma = \left(\begin{smallmatrix} \alpha & \delta \\ c & d \end{smallmatrix}\right)`$ maps $`\tau_0`$ to $`\tau`$.
 - $`c = t(2s - t) \equiv 0`$ and $`d = s(s - 2t) \equiv 1 \pmod 4`$, so $`\gamma \in \Gamma_0(4)`$ and $`\varepsilon_d = 1`$.
-- Reciprocity gives $`(c/|d|) = \operatorname{sign}(s)`$. It uses $`2s - t \equiv -t \pmod s`$, $`2s - t \equiv 3t \pmod{s - 2t}`$ and $`s - 2t \equiv 1 \pmod 3`$.
-- Let $`r = t/s`$. Shimura's sign applies exactly when $`r > 2`$, and $`\sqrt{q^{*2}} = \operatorname{sign}(2s - t)\, q^*`$. As $`\operatorname{sign}(s)\operatorname{sign}(2s - t) = \operatorname{sign}(2 - r)`$, the multiplier is $`q^*`$.
+- Reciprocity gives $`(c/|d|) = \mathrm{sign}(s)`$. It uses $`2s - t \equiv -t \pmod s`$, $`2s - t \equiv 3t \pmod{s - 2t}`$ and $`s - 2t \equiv 1 \pmod 3`$.
+- Let $`r = t/s`$. Shimura's sign applies exactly when $`r > 2`$, and $`\sqrt{q^{*2}} = \mathrm{sign}(2s - t)\, q^*`$. As $`\mathrm{sign}(s)\mathrm{sign}(2s - t) = \mathrm{sign}(2 - r)`$, the multiplier is $`q^*`$.
 
 For $`\tau + \tfrac12`$, let $`q^* = a + t_1\sqrt{-3}`$ and $`z_1 = \sqrt{-3}/2`$, so $`\theta_0(z_1) = \theta_3(\sqrt{-3})`$. The matrix
 
@@ -259,7 +259,7 @@ For $`\tau + \tfrac12`$, let $`q^* = a + t_1\sqrt{-3}`$ and $`z_1 = \sqrt{-3}/2`
 \gamma' = \begin{pmatrix} \alpha + c/2 & (\alpha + d)/2 + c/4 + \delta \\ c & d + c/2 \end{pmatrix} \in \Gamma_0(4)
 ```
 
-maps $`z_1`$ to $`\tau + \tfrac12`$, with $`c = 4at_1`$ and $`d' = a^2 - 3t_1^2 \equiv 1 \pmod 4`$. Reciprocity gives $`(c/d') = \operatorname{sign}(a)\, (-2/p)`$, so the multiplier is $`(-2/p)\, q^*`$. ∎
+maps $`z_1`$ to $`\tau + \tfrac12`$, with $`c = 4at_1`$ and $`d' = a^2 - 3t_1^2 \equiv 1 \pmod 4`$. Reciprocity gives $`(c/d') = \mathrm{sign}(a)\, (-2/p)`$, so the multiplier is $`(-2/p)\, q^*`$. ∎
 
 ### Not proved
 
