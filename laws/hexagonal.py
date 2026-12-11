@@ -12,7 +12,8 @@ square roots of L(1) for y² = x³ + p³ and y² = x³ − 8p³.
 The phases of the second lines of (9) and (10) follow from an Atkin–Lehner matrix: for w = (B + √−3)/(2p²), with
 B = b for τ and b + p² for τ + ½, and m = (B² + 3)/p², take x, z with p²x² + 4Bxz + 4mz² = 1. Then
 M = (p²x, −mz − Bx; 4p²z, p²x) maps w to −w̄, (2z/p) = (−12/p)₄, and θ(w)/θ̄(w) = (−12/p)₄ q*/√p, times (−2/p) at
-τ + ½. The script finds M by search and checks the last two.
+τ + ½. The script finds M by search and checks the last two. With (7), the phases of the third lines follow from
+those of the second, as (2/q)₃ = q/q* and (2/𝔓)₁₂²·(−√−3/q)₂·q/q* = (−12/p)₄; the script checks both.
 
 Here p ≡ 1 mod 12 is prime, b odd with b² ≡ −3 mod 4p², τ = (b + √−3)/(2p²), q ≡ 1 mod 3 the prime of norm p with
 q² | (b − √−3)/2, q* its associate ≡ 1 mod 2√−3, θ₀ = Σ e^(2πik²τ), θ = Σ (k/p) e^(2πik²τ), E^(p): y² = x³ + p³,
@@ -21,7 +22,7 @@ c₂ its Tamagawa number at 2, Ш the analytic order of the Tate–Shafarevich g
 of primes ≡ 1 mod 3 and π_n ≡ 1 mod 3 the product of primes of Z[ω] above them, π_p = −(a + bω) with a ≡ 2, b ≡ 0 mod 3.
 
 Controls: (7) Q_n² = π_n, and Q_n = V·Q_p Q_q at n = pq; (8) q̄* for q*; (9) and (10) without (−12/p)₄, and (9)
-without (2/𝔓)₁₂; the phases without (−12/p)₄.
+without (2/𝔓)₁₂; the phases without (−12/p)₄; q*/q for q/q*.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/hexagonal.py [--max 3000] [--max7 6000]
 """
@@ -143,7 +144,7 @@ def main():
     pari.set_real_precision(38)
     e0 = pari.ellinit([0, 0, 0, 0, 1])
     c = dict(rows=0, g0=0, g0c=0, gh=0, mu=0, muh=0, L=0, Lh=0, nz=0, sq=0, sqc=0, rt=0, rtc=0, nzh=0, sqh=0,
-             sqhc=0, rth=0, am=0, asym=0, a9=0, a9c=0, a9n=0, a10=0, a10c=0, a10n=0)
+             sqhc=0, rth=0, c3=0, c3c=0, z12=0, z12c=0, am=0, asym=0, a9=0, a9c=0, a9n=0, a10=0, a10c=0, a10n=0)
     for p in (p for p in range(13, args.max, 12) if isprime(p)):
         lv, c2, sha = twist(pari, e0, p)
         lh, _, shah = twist(pari, e0, -2 * p)
@@ -157,6 +158,15 @@ def main():
             t, t0 = theta(p, b), theta(p, b, chi=False)
             th, th0 = theta(p, b, half=True), theta(p, b, chi=False, half=True)
             c["rows"] += 1
+            u = q / qs
+            c3 = W ** [1, w, w * w % p].index(pow(2, (p - 1) // 3, p))
+            z12 = [pow(-beta * w % p, j, p) for j in range(12)]
+            s2 = 1 if pow(-(2 * w + 1) % p, (p - 1) // 2, p) == 1 else -1
+            e6 = cmath.exp(1j * math.pi * z12.index(pow(2, (p - 1) // 12, p)) / 3) * s2
+            c["c3"] += abs(c3 - u) < 1e-9
+            c["c3c"] += abs(c3 - 1 / u) < 1e-9
+            c["z12"] += abs(e6 * u - q4) < 1e-9
+            c["z12c"] += abs(e6 / u - q4) < 1e-9
             phase(p, b, False, t, qs, q4, c)
             phase(p, b, True, th, qs, q4, c)
             c["g0"] += abs(t0 - qs * T4) < 1e-9 * abs(qs)
@@ -170,7 +180,6 @@ def main():
                 c["nz"] += 1
                 c["sq"] += abs(t * t / (12 * c2 * sha * T4 * t0) - q4) < 1e-8
                 c["sqc"] += abs(t * t / (12 * c2 * sha * T4 * t0) - 1) < 1e-8
-                z12 = [pow(-beta * w % p, j, p) for j in range(12)]
                 k2 = z12.index(pow(2, (p - 1) // 12, p))
                 m = t / (2 * S3 * T4 * Q * cmath.exp(1j * math.pi * k2 / 6))
                 r = t / (2 * S3 * T4 * Q)
@@ -180,7 +189,6 @@ def main():
                 c["nzh"] += 1
                 c["sqh"] += abs(th * th / (4 * shah * T3 * th0) - q4) < 1e-8
                 c["sqhc"] += abs(th * th / (4 * shah * T3 * th0) - 1) < 1e-8
-                c3 = W ** [1, w, w * w % p].index(pow(2, (p - 1) // 3, p))
                 v = th / (2 * T3 * c3 * Q)
                 c["rth"] += abs(v.imag) < 1e-8 and abs(v.real - round(v.real)) < 1e-6 and round(v.real) ** 2 == shah
     box = [s + t * W for s in range(-61, 62, 2) for t in range(-60, 61, 2) if (s + t) % 3 == 1 and math.gcd(s, t) == 1]
@@ -198,7 +206,8 @@ def main():
     print(f"(9), (10) phases: M found at {c['am']} of {2 * c['rows']} (p, b, w), (2z/p) = (−12/p)₄ at {c['asym']}; "
           f"θ(τ)/θ̄(τ) = (−12/p)₄ q*/√p at {c['a9']} of {c['a9n']} with θ ≠ 0, without (−12/p)₄ (control) at "
           f"{c['a9c']}; θ(τ + ½)/θ̄(τ + ½) = (−12/p)₄ (−2/p) q*/√p at {c['a10']} of {c['a10n']}, without (control) at "
-          f"{c['a10c']}")
+          f"{c['a10c']}; (2/q)₃ = q/q* at {c['c3']}, q*/q (control) at {c['c3c']}; "
+          f"(2/𝔓)₁₂²·(−√−3/q)₂·q/q* = (−12/p)₄ at {c['z12']}, with q*/q (control) at {c['z12c']}")
     om = float(pari.real(e0.omega()[0]))
     print(f"# 6·θ₄(√−3)²/Ω − √(9 + 6√3)/π = {6 * T4 ** 2 / om - math.sqrt(9 + 6 * S3) / math.pi:.1e}, Ω the real "
           f"period of y² = x³ + 1")

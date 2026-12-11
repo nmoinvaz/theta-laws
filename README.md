@@ -193,8 +193,8 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (6) | checked | 340 primes 13–6,000; zero 42; via $`\theta`$ 183 | $`(2/p)`$ for $`2^{-(p-1)/4}`$: 69/340 |
 | (7) | proved | 384 primes < 6,000; 319 products | $`Q_n^2 = \pi_n`$: 186/384, 155/319 |
 | (8) | proved | 198 $`(p, b)`$ < 3,000; the multiplier at 1,150 $`q^*`$ | $`\bar q^*`$ for $`q^*`$: 0 |
-| (9) | phase proved; $`L`$ checked | $`L`$ at 198; square and root at 164 | no $`(-12/p)_4`$: 74/164; no $`(2/\mathfrak{P})_{12}`$: 22 |
-| (10) | phase proved; $`L`$ checked | $`L`$ at 198; square and root at 172 | no $`(-12/p)_4`$: 66/172 |
+| (9) | proved but the $`L`$ formula | $`L`$ at 198; square and root at 164 | no $`(-12/p)_4`$: 74/164; no $`(2/\mathfrak{P})_{12}`$: 22 |
+| (10) | proved but the $`L`$ formula | $`L`$ at 198; square and root at 172 | no $`(-12/p)_4`$: 66/172 |
 | (11) | checked | 82 primes < 3,000; zero 17 | no power of $`-3`$: 7/82 |
 | (12) | checked | 172 $`(p, b)`$; zero 26 | $`\omega \bmod \bar q`$: 80/172 |
 | (13) | proved, from Rosu, RVZ and Coates–Wiles | 127 primes < 6,000; $`S_p = 0`$ at all 15 $`n^3 - (n-1)^3`$; Ш by PARI at 47 < 2,000 | $`(r/\pi_1)_3`$: 12 |
@@ -410,6 +410,21 @@ Hence
 
 These are the phases of the second lines of (9) and (10). Their moduli are the first lines, with Ш the analytic order and $`6\, \theta_4(\sqrt{-3})^2/\Omega = \sqrt{9 + 6\sqrt3}/\pi`$ for the real period $`\Omega`$ of $`y^2 = x^3 + 1`$. ∎
 
+### The third lines of (9) and (10)
+
+Two identities of roots of unity:
+
+- $`(2/q)_3 = q/q^*`$. Both are cube roots of unity: $`q/q^*`$ is a unit $`\equiv 1 \pmod{\sqrt{-3}}`$. Cube roots of unity differ mod 2, and both are $`\equiv q \pmod 2`$: the first by cubic reciprocity, $`(2/q)_3 = (q/2)_3 \equiv q^{(4-1)/3}`$, and the second as $`q^* \equiv 1 \pmod 2`$.
+- $`e = (2/\mathfrak{P})_{12}^2`$ is a sixth root of unity $`\equiv 2^{(p-1)/6} \pmod q`$. So $`e^3 = (2/p)`$ and $`e^2 = (2/q)_3`$, which give $`e = e^3 e^{-2} = (2/p)\, q^*/q`$. Also $`(-\sqrt{-3}/q)_2 \equiv (-3)^{(p-1)/4}`$. So $`e\, (-\sqrt{-3}/q)_2\, q/q^* = (-12/p)_4`$.
+
+Let $`M_p = \theta(\tau)/\bigl(2\sqrt3\, \theta_4(\sqrt{-3})\, (2/\mathfrak{P})_{12}\, Q_q\bigr)`$ and $`M'_p = \theta(\tau + \frac12)/\bigl(2\, \theta_3(\sqrt{-3})\, (2/q)_3\, Q_q\bigr)`$. By (7), the phases above and the two identities,
+
+```math
+M_p^2 = \frac{|\theta(\tau)|^2}{12\sqrt p\, \theta_4(\sqrt{-3})^2}, \qquad (M'_p)^2 = \frac{|\theta(\tau + \frac12)|^2}{4\sqrt p\, \theta_3(\sqrt{-3})^2}.
+```
+
+For $`M'_p`$ it uses $`(2/q)_3^2\, q/q^* = 1`$ and $`(-2/p)(2/p) = 1`$. So $`M_p`$ and $`M'_p`$ are real. With the first lines, $`M_p^2 = c_2 Ш`$ and $`(M'_p)^2 = Ш`$. ∎
+
 ### Law (13)
 
 Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^3 + y^3 = p`$, with $`c_{3p} = 9`$. This is the analytic order of Ш. PARI's $`L(E_p, 1)/\mathrm{ellbsd}(E_p)`$ agrees at the 47 primes below 2,000.
@@ -420,7 +435,7 @@ Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^
 ### Not proved
 
 - (5), (6), (11), (12), (14) and (16)–(18) are checked only.
-- In (9) and (10), the phases are proved. The $`L`$-value formulas are checked only, and so are the moduli and the third lines that rest on them.
+- (9) and (10) are proved but for their first lines, the $`L`$-value formulas, which are checked only. So is the claim that $`M_p/\sqrt{c_2}`$ and $`M'_p`$ are integers.
 - (15) holds up to sign by Rodriguez Villegas and Zagier (RVZ). They prove $`\sqrt{S_p} \equiv \pm(\sqrt{-3})^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\, B_{(p-1)/9} \pmod p`$ and $`S_p < p/2`$.
 
 ## 3. Open questions
@@ -438,7 +453,7 @@ Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^
 The rest:
 
 - **(6), (11) and (12).** The same question, with base points $`\theta_4(i)`$, $`\theta_4(\sqrt{-3})`$ and $`\theta_3(\sqrt{-3})`$.
-- **(9) and (10).** The $`L`$-value formulas, the first lines, are the analog of Guo–Ye–Yin at discriminant $`-3`$. With them, the second lines follow from the phases.
+- **(9) and (10).** The $`L`$-value formulas, the first lines, are the analog of Guo–Ye–Yin at discriminant $`-3`$. With them, all of (9) and (10) follows but the integrality of $`M_p/\sqrt{c_2}`$ and $`M'_p`$.
 - **The sign of $`Q_n`$.** At $`n = pq`$, splitting $`k`$ by $`p \mid k`$ and $`q \mid k`$ with Gauss's lemma gives $`Q_n = (\bar\pi_p/\pi_q)_2\, (\bar\pi_q/\pi_p)_2\, V\, Q_p Q_q`$. Here $`V`$ is the same half product over $`k`$ prime to $`n`$. Its square is the product over all $`k`$ prime to $`n`$, which the proof above makes 1, so $`V = \pm 1`$. $`V = +1`$ at 91 of the 210 pairs below 40,000, with no rule in $`p, q \bmod 12`$.
 - **The sign of $`M_p`$.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
 - **Mod p².** (18) lifts every Taylor law. Its factor is $`(\rho^{p-1})^{-1/2}`$ in the theta laws and $`(\rho^{p-1})^{-1/3}`$ in (15), with the factorial lifted to its Teichmüller value. What sets the exponent?
@@ -454,6 +469,7 @@ The rest:
 - Romik. [The Taylor coefficients of the Jacobi theta constant θ₃](https://arxiv.org/abs/1807.06130); [OEIS A317651](https://oeis.org/A317651).
 - On $`d(n) \bmod p`$: Scherer, [arXiv:1904.04509](https://arxiv.org/abs/1904.04509); Guerzhoy, Mertens, Rolen, [arXiv:1904.09040](https://arxiv.org/abs/1904.09040); Krattenthaler, Müller, [arXiv:2304.11471](https://arxiv.org/abs/2304.11471). None ties it to Tunnell.
 - Rosu. [arXiv:1711.03200](https://arxiv.org/abs/1711.03200), Proposition 4.11 and Theorem 1.2.
+- [Cubic reciprocity](https://en.wikipedia.org/wiki/Cubic_reciprocity) (Wikipedia): $`(\alpha/\beta)_3 = (\beta/\alpha)_3`$ for primary $`\alpha, \beta`$.
 - Coates, Wiles. [On the conjecture of Birch and Swinnerton-Dyer](https://geodesic.mathdoc.fr/item/IM_1977__39_142468). Invent. Math. 39 (1977) 223–251.
 - Rodriguez Villegas, Zagier. [Which primes are sums of two cubes?](https://people.mpim-bonn.mpg.de/zagier/files/mpim/95-61/fulltext.pdf); [OEIS A206309](https://oeis.org/A206309).
 - Rodriguez Villegas, Zagier. [Square roots of central values of Hecke L-series](https://people.mpim-bonn.mpg.de/zagier/files/mpim/92-68/fulltext.pdf), §§1, 7, 8.
