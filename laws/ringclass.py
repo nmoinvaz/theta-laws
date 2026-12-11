@@ -1,37 +1,33 @@
-"""Law 19: ring class twists of y² = x³ + 1 and y² = x³ − 8, and the class identity behind them.
+"""Law 19: ring class twists of y² = x³ + 1 and y² = x³ − 8, and its proof, step by step.
 
-    (19) L(E ⊗ φ, 1) = π·|θ_φ(τ)|²/(√(9 + 6√3)·p),   L(E⁽⁻²⁾ ⊗ φ, 1) = π·|θ_φ(τ + ½)|²/(12^(1/4)·p)
+    (19) L(E ⊗ φ, 1) = π·|θ_φ(τ)|²/(c·p),  c = √(9 + 6√3) if φ(w) = 1,  c = √(6√3 − 9) if φ(w) = ω
+         θ_r(τ) + ω²·θ_{wr}(τ) + ω·θ_{w²r}(τ) = 0, so θ_φ(τ) = 0 if φ(w) = ω²
+         L(E⁽⁻²⁾ ⊗ φ, 1) = π·|θ_φ(τ + ½)|²/(12^(1/4)·p)
 
 Here p ≡ 1 mod 3 is prime, b odd with b² ≡ −3 mod 4p², τ = (b + √−3)/(2p²), q the prime of Z[ω] of norm p with
-q² | (b − √−3)/2, φ a nontrivial character of (Z/p)* trivial on the cube roots of unity, θ_φ(τ) = Σ_k φ(k)·e(k²τ),
-E: y² = x³ + 1 and E⁽⁻²⁾: y² = x³ − 8. E ⊗ φ is the Hecke L-series Σ ψ(𝔞)·φ(β̄/β mod q)·N𝔞^(−s) over ideals
-𝔞 = (β) prime to 6p, with ψ(𝔞) the generator ≡ 1 mod 2√−3; E⁽⁻²⁾ ⊗ φ multiplies its coefficients by (−2/N𝔞).
-For φ = (·/p) and p ≡ 1 mod 12 these are the first lines of (9) and (10). For odd φ both sides vanish.
+q² | (b − √−3)/2, w ≡ ω mod q, φ a nontrivial character of (Z/p)*, θ_r(τ) = Σ_{k ≡ r mod p} e(k²τ) and
+θ_φ = Σ_r φ(r)·θ_r. E: y² = x³ + 1, E⁽⁻²⁾: y² = x³ − 8. L(E ⊗ φ, s) = Σ β·φ(β̄/β mod q)·Nβ^(−s) over β ≡ 1 mod 2√−3
+prime to p; E⁽⁻²⁾ ⊗ φ multiplies each term by (−2/Nβ). For φ = (·/p), p ≡ 1 mod 12, these are (9) and (10).
 
-The proof of the first line, but for one step:
+The proof, with u = λ̄/λ mod q over the p − 1 lines λ of Z[ω]/p other than q and q̄, 𝔟_λ = Zλ + pZ[ω], and
+T_u = Σ_{k ≡ ul} e(k²τ − l²τ̄), T'_u the same at τ + ½, so that |θ_φ|² = Σ_u φ(u)·T_u:
 
-    Hecke   L(E ⊗ φ, 1) = Σ_λ φ(λ̄/λ)·E(𝔟_λ), over the p − 1 lines λ of Z[ω]/p other than q and q̄, with
-            𝔟_λ = Zλ + pZ[ω] and E(𝔟) = Σ_{β ∈ 𝔟, β ≡ 1 mod 2√−3} 1/β̄ (Hecke's limit). For λ = x + ω, x ≡ 2 mod 3,
-            E(𝔟_λ) = π/(3√3·p)·conj G((x + ω)/p), and E(𝔟_1) = π/(3√3)·conj G(p(ω − 1)), where
-            G(z) = Θ_K(2z/3) + Θ_K(z/3)/2 and Θ_K(z) = Σ_{m,n} e((m² + mn + n²)z).
-    class   p·√(9 + 6√3)/π·Σ_{ε³=1} E(𝔟_{ελ}) = Σ_{t³=1} Σ_{k ≡ t·u·l mod p} e(k²τ − l²τ̄),  u = λ̄/λ mod q.
+    Hecke    L(E ⊗ φ, 1) = Σ_λ φ(u)·E(𝔟_λ), L(E⁽⁻²⁾ ⊗ φ, 1) = Σ_λ φ(u)·E'(𝔟_λ), with E(𝔟) = Σ_{β ∈ 𝔟, β ≡ 1} 1/β̄
+             and E'(𝔟) = Σ_{β ∈ 𝔟, β ≡ 1} (−2/Nβ)/β̄, β ≡ 1 mod 2√−3, by Hecke's limit.
+    split    E_m(𝔟) = Σ_{β ≡ ζ} ζ̄^m/β̄ over cube roots ζ; E = (E_0 + E_1 + E_2)/3 and E_m(ε𝔟) = ε^(1−m)·E_m(𝔟).
+    expand   with z = (x + ω)/p for λ = x + ω (x ≡ 2 mod 3), η = (−1)^x·i, ν = p; z = p(ω − 1), η = −i, ν = 1 for λ = 1;
+             a = conj Θ_K(2z/3), α = conj A(z/6), a' = conj[Θ_K(8z/3) − A(2z/3)], α' = conj A_χ(z/6), where
+             Θ_K(z) = Σ e((m² + mn + n²)z), A sums over the γ ≡ 1 mod 2 only, and A_χ weights them by (−1/Nγ):
+                 (2√3·ν/π)·E_1 = a + √3·ηα,  (2√3·ν/π)·E_2 = a − √3·ηα,  (2√3·ν/π)·E' = a' + (−1/p)·ηα'
+    Poisson  √(2√3)·T_u = (p/ν)·(a + ηα),  √(2√3)·T'_u = (p/ν)·(a' + (−1/p)·ηα')
+    so       √(2√3)·T_u = (p/π)·[(√3 + 1)·E_1 + (√3 − 1)·E_2],  T'_u = 12^(1/4)·(p/π)·E'(𝔟_λ), at every line.
 
-Summing the class identity against φ gives the law. The class identity is checked here, not proved. Poisson
-summation along (p, p) gives, for u ≠ 1 and h ≡ (1 + u)/(1 − u) mod p odd,
+Summing against φ gives (19): E_m sums to 0 over each class unless φ(w) matches its ε^(1−m).
 
-    Σ_{k ≡ ul} e(k²τ − l²τ̄) = (2√3)^(−1/2)·Σ_{m,t} e^(πi·htm/p)·exp(−π·N(pm + t(b + √−3))/(2√3·p²)).
+Controls: θ_φ̄ for θ_φ against PARI; −η for η in the expansions and Poisson sums; 1/u for u in the per-line
+identities; ω and ω² swapped in the three-term relation.
 
-The even m give exactly Θ_K(2z/3) at the line λ = x + ω with λ/λ̄ ≡ u, as h/b ≡ (2x − 1)/3. With Odd(u) the odd m,
-the class identity is then the same as, for each class,
-
-    Σ_{t³=1} Odd(ut) = Σ_{t³=1} conj[Θ_K(2z/3)/√3 + (1 + 1/√3)·Θ_K(z/3)/2], z at the line with λ̄/λ ≡ ut,
-
-which the script checks too. Single u fail.
-
-Controls: θ_φ̄ for θ_φ in (19); u = λ/λ̄ for λ̄/λ in the class identity; single u for the classes in the odd part.
-
-usage: uv run --with numpy --with mpmath --with cypari2 python laws/ringclass.py [--lmax 62] [--hmax 38] [--cmax 200]
-       [--pmax 110]
+usage: uv run --with numpy --with mpmath --with cypari2 python laws/ringclass.py [--lmax 62] [--hmax 38] [--smax 80]
 """
 
 import argparse
@@ -48,6 +44,7 @@ from hexagon import omega_mod, prime_over
 S3 = math.sqrt(3)
 W = complex(-0.5, S3 / 2)
 C9 = math.sqrt(9 + 6 * S3)
+C6 = math.sqrt(6 * S3 - 9)
 
 
 def base(p):
@@ -93,17 +90,22 @@ def partial(p, half=False):
 
 
 def characters(p):
-    """the nontrivial characters of (Z/p)* trivial on the cube roots of unity, as arrays over r mod p"""
+    """the nontrivial characters of (Z/p)*, as arrays over r mod p"""
     fac = [f for f in range(2, p) if (p - 1) % f == 0 and all(f % d for d in range(2, f))]
     g = next(g for g in range(2, p) if all(pow(g, (p - 1) // f, p) != 1 for f in fac))
     ind = {pow(g, j, p): j for j in range(p - 1)}
     out = []
-    for j in range(3, p - 1, 3):
+    for j in range(1, p - 1):
         ch = np.zeros(p, complex)
         for r in range(1, p):
             ch[r] = cmath.exp(2j * math.pi * j * ind[r] / (p - 1))
         out.append(ch)
     return out
+
+
+def kind(c):
+    """m with c = ω^m"""
+    return min(range(3), key=lambda m: abs(c - cmath.exp(2j * math.pi * m / 3)))
 
 
 def coefficients(p, ch, top, twist):
@@ -123,20 +125,34 @@ def coefficients(p, ch, top, twist):
 
 
 def law19(pari, top, twist):
-    """(19) against PARI; at τ, also the Hecke step Σ_λ φ(λ̄/λ)·E(𝔟_λ) = L(E ⊗ φ, 1)"""
-    c = dict(n=0, ok=0, ctl=0, cplx=0, odd=0, feq=-99, hecke=0)
+    """(19) against PARI, with the Hecke step"""
+    c = dict(n=0, ok=0, ctl=0, cplx=0, odd=0, feq=-99, hecke=0, zero=0, nz=0, kinds=[0, 0, 0], ev=[0, 0], od=[0, 0])
     for p in (p for p in range(7, top, 6) if isprime(p)):
+        _, w = base(p)
         t = partial(p, half=twist)
-        e = None if twist else eis(p)
+        e = eis_twist(p) if twist else eis(p)
         level = (576 if twist else 36) * p * p
         na = int(20 * math.sqrt(level))
         for ch in characters(p):
+            kd = kind(ch[w])
+            if not twist and kd == 2:
+                c["nz"] += 1
+                c["zero"] += abs(np.sum(ch * t)) < 1e-9 * np.abs(t).max()
+                hk = abs(sum(ch[u] * v for u, v in e.items()))
+                if ch[p - 1].real > 0:
+                    c["ev"][0] += 1
+                    c["ev"][1] += hk < 1e-9
+                else:
+                    c["od"][0] += 1
+                    c["od"][1] += hk > 1e-9
+                continue
+            c["kinds"][kd] += 1
             a = coefficients(p, ch, na, twist)
             ld = pari.lfuncreate([pari("[" + ",".join(f"{v:.17g}" for v in a[1:]) + "]"), 0, [0, 1], 2, level,
                                   1 if ch[p - 1].real > 0 else -1])
             c["feq"] = max(c["feq"], float(pari.lfuncheckfeq(ld)))
             lv = float(pari.real(pari.lfun(ld, 1)))
-            k = math.pi / ((12 ** 0.25 if twist else C9) * p)
+            k = math.pi / ((12 ** 0.25 if twist else C9 if kd == 0 else C6) * p)
             th = k * abs(np.sum(ch * t)) ** 2
             thc = k * abs(np.sum(ch.conjugate() * t)) ** 2
             c["n"] += 1
@@ -145,66 +161,100 @@ def law19(pari, top, twist):
             if ch[p - 1].real > 0 and np.abs(ch.imag).max() > 1e-9:
                 c["cplx"] += 1
                 c["ctl"] += abs(lv - thc) < 1e-9 * max(1, lv)
-            if e:
-                c["hecke"] += abs(sum(ch[u] * v for u, v in e.items()) - lv) < 1e-9 * max(1, lv)
+            c["hecke"] += abs(sum(ch[u] * v for u, v in e.items()) - lv) < 1e-9 * max(1, lv)
     return c
 
 
-def classes(top):
-    c = dict(p=0, n=0, ok=0, ctl=0)
+def odd_k(z, chi=False):
+    """A(z) = Σ_{γ ≡ 1 mod 2} e(Nγ·z), or A_χ(z) with weights (−1/Nγ)"""
+    n = int(math.sqrt(60 / (2 * math.pi * z.imag))) + 3
+    X, Y = np.meshgrid(np.arange(-n - 1, n + 1, 2), np.arange(-n - 1, n + 1, 2) + 1)
+    N = X * X + X * Y + Y * Y
+    return complex(np.sum((np.where(N % 4 == 1, 1, -1) if chi else 1) * np.exp(2j * np.pi * z * N)))
+
+
+def hecke(c, N, z):
+    """Σ_{j,k} c[j mod N, k mod N]/(j + kz), Hecke-regularized, from its Fourier expansion"""
+    tot = sum(c[a, 0] * math.pi / N / math.tan(math.pi * a / N) for a in range(1, N))
+    tot -= sum(1j * math.pi / N * (1 - 2 * a / N) * c[:, a].sum() for a in range(1, N))
+    ph = np.exp(2j * np.pi * np.outer(np.arange(N), np.arange(N)) / N)
+    tab = np.array([[ph[n] @ c[:, k] - ph[n].conjugate() @ c[:, -k % N] for n in range(N)] for k in range(N)])
+    top = int(40 * N / (2 * math.pi * z.imag)) + 1
+    for k in range(1, top + 1):
+        n = np.arange(1, top // k + 1)
+        tot -= 2j * math.pi / N * np.sum(tab[k % N, n % N] * np.exp(2j * np.pi * n * k * z / N))
+    return complex(tot)
+
+
+def lines(p):
+    """(u, x, z, η, ν) for each line, x None for λ = 1"""
+    _, w = base(p)
+    yield 1, None, p * (W - 1), -1j, 1
+    for x in range(3 * p):
+        if x % 3 == 2 and (x * x - x + 1) % p:
+            yield (x + w * w) * pow(x + w, -1, p) % p, x, (x + W) / p, (-1) ** x * 1j, p
+
+
+def eis_twist(p):
+    """E'(𝔟_λ) for each line, keyed by λ̄/λ mod q, by Hecke's expansion"""
+    out = {}
+    for u, x, z, _, s in lines(p):
+        c = np.zeros((24, 24))
+        for j in range(24):
+            for k in range(24):
+                re, im = (j - k * p, k * p) if x is None else (p * j + k * x, k)
+                if re % 2 and im % 2 == 0 and (re + im) % 3 == 1:
+                    c[j, k] = 1 if (re * re - re * im + im * im) % 8 in (1, 3) else -1
+        out[u] = hecke(c, 24, z).conjugate() / s
+    return out
+
+
+def steps(top):
+    """the expansions, the Poisson sums, the per-line identities and the three-term relation"""
+    c = dict(p=0, n=0, r=0, exp=0, exp_ctl=0, poi=0, poi_ctl=0, line=0, line_ctl=0, rel=0, rel_ctl=0)
+    om = cmath.exp(2j * math.pi / 3)
     for p in (p for p in range(7, top, 6) if isprime(p)):
         _, w = base(p)
-        e = eis(p)
-        t = partial(p)
-        T = {u: np.sum(t[u * np.arange(p) % p] * t.conjugate()) for u in range(1, p)}
-        cube = [1, w, w * w % p]
-        seen = set()
+        e, e2 = eis(p), eis_twist(p)
+        t, t2 = partial(p), partial(p, half=True)
+        chi = 1 if p % 4 == 1 else -1
         c["p"] += 1
-        for u in range(1, p):
-            if u in seen:
-                continue
-            cos = [u * z % p for z in cube]
-            seen.update(cos)
-            lhs = p * C9 / math.pi * sum(e[v] for v in cos)
-            c["n"] += 1
-            c["ok"] += abs(lhs - sum(T[v] for v in cos)) < 1e-8 * abs(lhs)
-            c["ctl"] += abs(lhs - sum(T[pow(v, -1, p)] for v in cos)) < 1e-8 * abs(lhs)
-    return c
+        for u, x, z, eps, s in lines(p):
+            E1 = sum(e[u * pow(w, j, p) % p] for j in range(3))
+            E2 = sum(om ** j * e[u * pow(w, j, p) % p] for j in range(3))
+            a, al = theta_k(2 * z / 3).conjugate(), odd_k(z / 6).conjugate()
+            a2 = (theta_k(8 * z / 3) - odd_k(2 * z / 3)).conjugate()
+            al2 = odd_k(z / 6, chi=True).conjugate()
+            T = np.sum(t[u * np.arange(p) % p] * t.conjugate())
+            T2 = np.sum(t2[u * np.arange(p) % p] * t2.conjugate())
+            Ti = np.sum(t[pow(u, -1, p) * np.arange(p) % p] * t.conjugate())
+            T2i = np.sum(t2[pow(u, -1, p) * np.arange(p) % p] * t2.conjugate())
+            k = 2 * S3 * s / math.pi
+            r2 = math.sqrt(2 * S3)
 
+            def close(x, y):
+                return abs(x - y) < 1e-8 * max(abs(x), abs(y), 1)
 
-def poisson(top):
-    """the even and odd parts of the Poisson form, at primes p ≡ 1 mod 3 below top"""
-    c = dict(p=0, even=0, n=0, odd=0, cos=0, single=0)
-    for p in (p for p in range(7, top, 6) if isprime(p)):
-        b, w = base(p)
-        t = partial(p)
-        n = 6 * p
-        Mp, T = np.meshgrid(np.arange(-n, n + 1), np.arange(-n, n + 1))
-        M = Mp - (T * b) // p
-        gauss = np.exp(-np.pi * ((p * M + T * b).astype(float) ** 2 + 3.0 * T.astype(float) ** 2) / (2 * S3 * p * p))
-        z = {}
-        for x in range(3 * p):
-            if x % 3 == 2 and (x * x - x + 1) % p:
-                z[(x + w * w) * pow(x + w, -1, p) % p] = (x + W) / p
-        odd, pred = {}, {}
-        c["p"] += 1
-        for u in range(2, p):
-            ph = np.exp(1j * np.pi * (2 * pow(1 - u, -1, p) - 1) * ((T * M) % (2 * p)) / p) * gauss
-            whole = np.sum(t[u * np.arange(p) % p] * t.conjugate())
-            even = np.sum(ph[M % 2 == 0])
-            odd[u] = np.sum(ph[M % 2 == 1])
-            pred[u] = (theta_k(2 * z[u] / 3) / S3 + (1 + 1 / S3) / 2 * theta_k(z[u] / 3)).conjugate()
+            def expand(f):
+                return close(k * E1, a + S3 * f * al) and close(k * E2, a - S3 * f * al) and close(
+                    k * e2[u], a2 + chi * f * al2)
+
+            def poisson(f):
+                return close(r2 * T, p / s * (a + f * al)) and close(r2 * T2, p / s * (a2 + chi * f * al2))
+
             c["n"] += 1
-            c["even"] += (abs(whole - (even + odd[u]) / math.sqrt(2 * S3)) < 1e-9 * abs(whole)
-                          and abs(even - theta_k(2 * z[pow(u, -1, p)] / 3)) < 1e-9 * abs(even))
-            c["single"] += abs(odd[u] - pred[u]) < 1e-9 * abs(pred[u])
-        seen = {1, w, w * w % p}
-        for u in range(2, p):
-            if u not in seen:
-                cos = [u * v % p for v in (1, w, w * w)]
-                seen.update(cos)
-                c["cos"] += 1
-                c["odd"] += abs(sum(odd[v] - pred[v] for v in cos)) < 1e-9 * abs(sum(pred[v] for v in cos))
+            c["exp"] += expand(eps)
+            c["exp_ctl"] += expand(-eps)
+            c["poi"] += poisson(eps)
+            c["poi_ctl"] += poisson(-eps)
+            c["line"] += close(r2 * T, p / math.pi * ((S3 + 1) * E1 + (S3 - 1) * E2)) and close(
+                T2, 12 ** 0.25 * p / math.pi * e2[u])
+            c["line_ctl"] += close(r2 * Ti, p / math.pi * ((S3 + 1) * E1 + (S3 - 1) * E2)) and close(
+                T2i, 12 ** 0.25 * p / math.pi * e2[u])
+        for r in range(1, p):
+            c["r"] += 1
+            c["rel"] += abs(t[r] + om * om * t[w * r % p] + om * t[w * w * r % p]) < 1e-9 * abs(t[r])
+            c["rel_ctl"] += abs(t[r] + om * t[w * r % p] + om * om * t[w * w * r % p]) < 1e-9 * abs(t[r])
     return c
 
 
@@ -212,25 +262,28 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lmax", type=int, default=62)
     ap.add_argument("--hmax", type=int, default=38)
-    ap.add_argument("--cmax", type=int, default=200)
-    ap.add_argument("--pmax", type=int, default=110)
+    ap.add_argument("--smax", type=int, default=80)
     args = ap.parse_args()
     pari = cypari2.Pari()
     pari.allocatemem(2 * 10 ** 9)
     pari.set_real_precision(30)
     for twist, top in ((False, args.lmax), (True, args.hmax)):
         c = law19(pari, top, twist)
-        line = "E⁽⁻²⁾ ⊗ φ at τ + ½" if twist else "E ⊗ φ at τ"
+        if twist:
+            line = "E⁽⁻²⁾ ⊗ φ at τ + ½"
+        else:
+            line = f"E ⊗ φ at τ, φ(w) = 1 at {c['kinds'][0]} and φ(w) = ω at {c['kinds'][1]}"
         print(f"(19) {line}, primes p ≡ 1 mod 3 below {top}: {c['ok']} of {c['n']} characters ({c['odd']} odd, both "
               f"sides 0), with θ_φ̄ (control) at {c['ctl']} of the {c['cplx']} even φ ≠ φ̄; worst functional "
-              f"equation 1e{c['feq']:.0f}"
-              + ("" if twist else f"; Hecke step Σ_λ φ(λ̄/λ)·E(𝔟_λ) = L(E ⊗ φ, 1) at {c['hecke']}"))
-    k = classes(args.cmax)
-    print(f"(19) class identity at {k['ok']} of the {k['n']} classes of the {k['p']} primes p ≡ 1 mod 3 below "
-          f"{args.cmax}, with u = λ/λ̄ (control) at {k['ctl']}")
-    c = poisson(args.pmax)
-    print(f"(19) Poisson form and its even part at {c['even']} of the {c['n']} u ≠ 1 of the {c['p']} primes below "
-          f"{args.pmax}; the odd part at {c['odd']} of {c['cos']} classes, at single u (control) {c['single']}")
+              f"equation 1e{c['feq']:.0f}; Hecke step at {c['hecke']}"
+              + ("" if twist else f"; θ_φ(τ) = 0 at {c['zero']} of the {c['nz']} φ with φ(w) = ω², where "
+                 f"Σ_λ φ(u)·E(𝔟_λ) = 0 at {c['ev'][1]} of the {c['ev'][0]} even φ and ≠ 0 at {c['od'][1]} of "
+                 f"the {c['od'][0]} odd φ"))
+    c = steps(args.smax)
+    print(f"(19) proof steps at the {c['n']} lines of the {c['p']} primes p ≡ 1 mod 3 below {args.smax}: expansions "
+          f"at {c['exp']}, with −η (control) at {c['exp_ctl']}; Poisson sums at {c['poi']}, with −η (control) at "
+          f"{c['poi_ctl']}; per-line identities at {c['line']}, with 1/u (control) at {c['line_ctl']}; three-term "
+          f"relation at {c['rel']} of {c['r']} r, with ω and ω² swapped (control) at {c['rel_ctl']}")
 
 
 if __name__ == "__main__":
