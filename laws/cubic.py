@@ -8,14 +8,16 @@ R_p = Σ_r χ(r)·θ_r/θ_0 Rosu's sum of theta quotients at a CM point (arXiv:1
     (15) t_p ≡ (2ω + 1)^((p−10)/3)·((p−1)/3)!·B_((p−1)/9)   (mod π̄₁),  ω read mod π̄₁
 
 with B_k of Rodriguez Villegas and Zagier (OEIS A206309). As S_p < p/2, (15) fixes t_p with its sign.
-Controls: (13) with (·/π₁)₃; (14) without ω^((a+1)/3); (15) with ω read mod π₁.
+Below --lmax, PARI checks that S_p is the analytic order of Ш, L(E_p, 1)/ellbsd(E_p), for E_p: x³ + y³ = p.
+Controls: (13) with (·/π₁)₃, also against PARI; (14) without ω^((a+1)/3); (15) with ω read mod π₁.
 
-usage: uv run --with numpy --with mpmath python laws/cubic.py [--max 6000]
+usage: uv run --with numpy --with mpmath --with cypari2 python laws/cubic.py [--max 6000] [--lmax 2000]
 """
 
 import argparse
 import math
 
+import cypari2
 import numpy as np
 
 from common import isprime, sym_int
@@ -79,9 +81,12 @@ def rvz_b(n, p):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=6000)
+    ap.add_argument("--lmax", type=int, default=2000)
     args = ap.parse_args()
+    pari = cypari2.Pari()
+    pari.set_real_precision(30)
     cubes = {3 * n * n - 3 * n + 1 for n in range(2, 200)}
-    c = dict(n=0, sq=0, sqc=0, z=0, zn=0, nz=0, t=0, tc=0, r=0, r0=0, rc=0)
+    c = dict(n=0, sq=0, sqc=0, z=0, zn=0, nz=0, t=0, tc=0, r=0, r0=0, rc=0, ln=0, lok=0, lc=0)
     for p in (p for p in range(19, args.max, 18) if isprime(p)):
         a, b = primary(p)
         R, Rbad, w1 = rosu(p, a, b)
@@ -90,6 +95,12 @@ def main():
         c["n"] += 1
         c["sq"] += abs(S - round(S)) < 1e-6 and math.isqrt(round(S)) ** 2 == round(S)
         c["sqc"] += abs(Sb - round(Sb)) < 1e-6 and math.isqrt(max(round(Sb), 0)) ** 2 == round(Sb)
+        if p < args.lmax:
+            E = pari.ellinit([0, 0, 0, 0, -432 * p * p])           # x³ + y³ = p
+            sha = float(pari.lfun(E, 1)) / float(pari.ellbsd(E))
+            c["ln"] += 1
+            c["lok"] += abs(S - sha) < 1e-8
+            c["lc"] += abs(Sb - sha) < 1e-8
         if p in cubes:
             c["zn"] += 1
             c["z"] += round(S) == 0
@@ -113,6 +124,8 @@ def main():
     print(f"# primes p ≡ 1 mod 9 below {args.max:,}: {c['n']}")
     print(f"(13) S_p a square at {c['sq']}, with (·/π₁)₃ (control) at {c['sqc']}; S_p = 0 at {c['z']} of the "
           f"{c['zn']} of the form n³ − (n − 1)³ and at {c['n'] - c['nz'] - c['z']} others")
+    print(f"(13) S_p = L(E_p, 1)/ellbsd(E_p) by PARI at {c['lok']} of the {c['ln']} primes below {args.lmax:,}, with "
+          f"(·/π₁)₃ (control) at {c['lc']}")
     print(f"(14) R_p·p^(2/3)/(3√−3·ω^((a+1)/3)·g²) an integer t_p with t_p² = S_p at {c['t']} of the {c['nz']} with "
           f"S_p ≠ 0; without ω^((a+1)/3) (control) at {c['tc']}")
     print(f"(15) t_p ≡ RVZ mod π̄₁ at {c['r']} of {c['nz']}; p divides the right side at {c['r0']} of the "

@@ -197,7 +197,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (10) | checked | $`L`$ at 198; square and root at 172 | no $`(-12/p)_4`$: 66/172 |
 | (11) | checked | 82 primes < 3,000; zero 17 | no power of $`-3`$: 7/82 |
 | (12) | checked | 172 $`(p, b)`$; zero 26 | $`\omega \bmod \bar q`$: 80/172 |
-| (13) | checked | 127 primes < 6,000; $`S_p = 0`$ at all 15 $`n^3 - (n-1)^3`$ | $`(r/\pi_1)_3`$: 12 |
+| (13) | proved, from Rosu, RVZ and Coates–Wiles | 127 primes < 6,000; $`S_p = 0`$ at all 15 $`n^3 - (n-1)^3`$; Ш by PARI at 47 < 2,000 | $`(r/\pi_1)_3`$: 12 |
 | (14) | checked | 78 | no $`\omega^{(a+1)/3}`$: 25/78 |
 | (15) | up to sign by RVZ; sign checked | 78; zero 49 | $`\omega \bmod \pi_1`$: 0 |
 | (16) | checked | $`(p, r)`$ at 9 bases $`n \le 85`$, $`p \le 241`$: 128 for $`A-2B`$, 348 for $`C-2D`$; zero 284, 64. By CRT, both counts at all 210 $`n < 3{,}000`$ with two or more primes | no $`\pi_n(r)^{2m}`$: 61/128, 182/348; by CRT, 36 of the 126 nonzero |
@@ -213,7 +213,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | [lemniscatic_sign.py](laws/lemniscatic_sign.py) | (5), (6) | [lemniscatic_sign.txt](results/lemniscatic_sign.txt) |
 | [hexagonal.py](laws/hexagonal.py) | (7)–(10), with PARI, and the split of $`Q_n`$ | [hexagonal.txt](results/hexagonal.txt) |
 | [hexagonal_sign.py](laws/hexagonal_sign.py) | (11), (12) | [hexagonal_sign.txt](results/hexagonal_sign.txt) |
-| [cubic.py](laws/cubic.py) | (13)–(15) | [cubic.txt](results/cubic.txt) |
+| [cubic.py](laws/cubic.py) | (13)–(15), with PARI | [cubic.txt](results/cubic.txt) |
 | [composite.py](laws/composite.py) | (16) | [composite.txt](results/composite.txt) |
 | [lift.py](laws/lift.py) | (18) but its (17) line | [lift.txt](results/lift.txt) |
 | [rvz7.py](laws/rvz7.py) | (17) and the last line of (18), with PARI | [rvz7.txt](results/rvz7.txt) |
@@ -385,9 +385,16 @@ For $`\tau + \tfrac12`$, let $`q^* = a + t_1\sqrt{-3}`$ and $`z_1 = \sqrt{-3}/2`
 
 maps $`z_1`$ to $`\tau + \tfrac12`$, with $`c = 4at_1`$ and $`d' = a^2 - 3t_1^2 \equiv 1 \pmod 4`$. Reciprocity gives $`(c/d') = \mathrm{sign}(a)\, (-2/p)`$, so the multiplier is $`(-2/p)\, q^*`$. ∎
 
+### Law (13)
+
+Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^3 + y^3 = p`$, with $`c_{3p} = 9`$. This is the analytic order of Ш. PARI's $`L(E_p, 1)/\mathrm{ellbsd}(E_p)`$ agrees at the 47 primes below 2,000.
+
+- Rosu's Theorem 1.2 makes $`9 S_p`$ the square of an integer. RVZ note that $`S_p`$ is an integer, so $`S_p`$ is a square.
+- If $`p = n^3 - (n-1)^3`$, then $`(n, 1-n)`$ lies on $`E_p`$. The torsion of $`E_p(\mathbb{Q})`$ is trivial, so the point has infinite order, and Coates–Wiles give $`L(E_p, 1) = 0`$. ∎
+
 ### Not proved
 
-- (5), (6), (9)–(14) and (16)–(18) are checked only.
+- (5), (6), (9)–(12), (14) and (16)–(18) are checked only.
 - (15) holds up to sign by Rodriguez Villegas and Zagier (RVZ). They prove $`\sqrt{S_p} \equiv \pm(\sqrt{-3})^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\, B_{(p-1)/9} \pmod p`$ and $`S_p < p/2`$.
 
 ## 3. Open questions
@@ -420,7 +427,8 @@ The rest:
 - Zagier. [The 1-2-3 of modular forms](https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/978-3-540-74119-0_1/fulltext.pdf), §5.2.
 - Romik. [The Taylor coefficients of the Jacobi theta constant θ₃](https://arxiv.org/abs/1807.06130); [OEIS A317651](https://oeis.org/A317651).
 - On $`d(n) \bmod p`$: Scherer, [arXiv:1904.04509](https://arxiv.org/abs/1904.04509); Guerzhoy, Mertens, Rolen, [arXiv:1904.09040](https://arxiv.org/abs/1904.09040); Krattenthaler, Müller, [arXiv:2304.11471](https://arxiv.org/abs/2304.11471). None ties it to Tunnell.
-- Rosu. [arXiv:1711.03200](https://arxiv.org/abs/1711.03200).
+- Rosu. [arXiv:1711.03200](https://arxiv.org/abs/1711.03200), Proposition 4.11 and Theorem 1.2.
+- Coates, Wiles. [On the conjecture of Birch and Swinnerton-Dyer](https://geodesic.mathdoc.fr/item/IM_1977__39_142468). Invent. Math. 39 (1977) 223–251.
 - Rodriguez Villegas, Zagier. [Which primes are sums of two cubes?](https://people.mpim-bonn.mpg.de/zagier/files/mpim/95-61/fulltext.pdf); [OEIS A206309](https://oeis.org/A206309).
 - Rodriguez Villegas, Zagier. [Square roots of central values of Hecke L-series](https://people.mpim-bonn.mpg.de/zagier/files/mpim/92-68/fulltext.pdf), §§1, 7, 8.
 - Datskovsky, Guerzhoy. p-adic interpolation of Taylor coefficients of modular forms. Math. Ann. 340 (2008) 465–476, Lemma 1.
