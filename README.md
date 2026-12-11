@@ -157,7 +157,7 @@ Here $`\theta_{1/2}(z) = \sum_{n \ge 1 \text{ odd}} e^{\pi i n^2 z/4}`$, $`z_7 =
 Let $`\rho`$ be the unit root of Frobenius at $`p`$, mod $`p^2`$:
 
 - over $`\mathbb{Z}[i]`$, $`\rho = \pi(\tilde r)`$ as in the notation;
-- over $`\mathbb{Z}[\omega]`$, $`\rho = a + b\tilde\omega`$ for $`a + b\omega`$ of norm $`p`$, with $`\tilde\omega = (-1 + \tilde s\, \tilde\imath)/2`$ from the lifts $`\tilde s`$ of $`\sqrt3`$ and $`\tilde\imath`$ of $`i`$ in use, and $`a + b\tilde\omega \not\equiv 0 \pmod p`$; every associate gives the same $`\rho^{(p-1)/2}`$;
+- over $`\mathbb{Z}[\omega]`$, $`\rho = a + b\tilde\omega`$ for $`a + b\omega`$ of norm $`p`$, with $`\tilde\omega = (-1 + \tilde s\, \tilde i)/2`$ from the lifts $`\tilde s`$ of $`\sqrt3`$ and $`\tilde i`$ of $`i`$ in use, and $`a + b\tilde\omega \not\equiv 0 \pmod p`$; every associate gives the same $`\rho^{(p-1)/2}`$;
 - over $`\mathbb{Q}(\sqrt{-7})`$, $`\rho_7 = (a/7)(a + b\tilde s)/2`$ with $`a^2 + 7b^2 = 4p`$ and $`\tilde s^2 \equiv -7 \pmod{p^2}`$, signed so that $`\rho_7 \not\equiv 0 \pmod p`$. This is $`\psi`$ of the prime of norm $`p`$.
 
 In (5), (6), (11), (12), (16) and (17), replace $`m`$ by $`pm`$ in every exponent and index, lift every root mod $`p`$ to a root mod $`p^2`$, and multiply the Taylor side by $`\rho^{-(p-1)/2}`$. Each law then holds mod $`p^2`$:
