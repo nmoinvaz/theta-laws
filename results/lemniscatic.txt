@@ -1,0 +1,13 @@
+# θ₃(i)/2 − 2^(−3/4)·√(ϖ/π) = 0.0e+00, θ₄(i)/2 − √(ϖ/(4π)) = 0.0e+00
+# primes below 3,000: 211
+(1) P_n² = π_n: 211 of 211; with π̄_n (control): 0 of 211
+(2) Σ e^(2πik²τ_n) = π_n·θ₃(i): 211 of 211; with π̄_n (control): 0 of 211
+(3) odd law where A ≠ 2B: 85 of 85; θ(τ_n) = 0 where A = 2B: 126 of 126; principal √π_n, no symbol (control): 44 of 85
+(3) even law where C ≠ 2D: 184 of 184; without the symbol (control): 39 of 184
+(4) odd Gauss-sum law: 85 of 85; even Gauss-sum law: 184 of 184
+# composite (n, b) below 1,300: 172
+(1) P_n² = π_n: 172 of 172; with π̄_n (control): 0 of 172
+(2) Σ e^(2πik²τ_n) = π_n·θ₃(i): 172 of 172; with π̄_n (control): 0 of 172
+(3) odd law where A ≠ 2B: 36 of 36; θ(τ_n) = 0 where A = 2B: 136 of 136; principal √π_n, no symbol (control): 24 of 36
+(3) even law where C ≠ 2D: 160 of 160; without the symbol (control): 44 of 160
+(4) odd Gauss-sum law: 36 of 36; without the Legendre factors (control): 16 of 36; even Gauss-sum law: 160 of 160
