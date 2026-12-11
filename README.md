@@ -106,12 +106,15 @@ $`|A-2B|`$ and $`|C-2D|`$ are far below $`p/2`$, so (5) and (6) fix the sign. Ex
 & \theta(\tau + \tfrac12) = 2\, \theta_3(\sqrt{-3}) \cdot (2/q)_3 \cdot M'_p\, Q_q, \qquad (M'_p)^2 = Ш \\[6pt]
 \text{(11)}\quad & 6 M_p/\sqrt3 \equiv (-3)^{(p-1)/8}\, w\bigl(\tfrac{p-1}{12}\bigr) \pmod p, \qquad p \equiv 1 \pmod{24} \\
 & 2i\, M_p \equiv (-3)^{(p-5)/8}\, w\bigl(\tfrac{p-1}{12}\bigr) \pmod p, \qquad p \equiv 13 \pmod{24}, \quad i \equiv \bigl(\tfrac{p-1}{2}\bigr)! \\[6pt]
-\text{(12)}\quad & 2 M'_p \equiv (2/p)\, \bigl(-(2\omega + 1)\bigr)^{(p-1)/4}\, s\bigl(\tfrac{p-1}{4}\bigr) \pmod q
+\text{(12)}\quad & 2 M'_p \equiv (2/p)\, \bigl(-(2\omega + 1)\bigr)^{(p-1)/4}\, s\bigl(\tfrac{p-1}{4}\bigr) \pmod q \\[6pt]
+\text{(19)}\quad & L(E \otimes \varphi, 1) = \frac{\pi\, |\theta_\varphi(\tau)|^2}{\sqrt{9 + 6\sqrt3}\; p}, \qquad L(E^{(-2)} \otimes \varphi, 1) = \frac{\pi\, |\theta_\varphi(\tau + \frac12)|^2}{12^{1/4}\, p}
 \end{aligned}
 ```
 
 - In (7), $`n`$ is squarefree with primes $`\equiv 1 \pmod 3`$, and $`\pi_n \equiv 1 \pmod 3`$ is a product of one prime over each. At a prime, $`\pi_p = -(a + b\omega)`$ with $`a \equiv 2`$ and $`b \equiv 0 \pmod 3`$.
 - $`M_p/\sqrt{c_2}`$ and $`M'_p`$ are integers, the analogs of $`A-2B`$ and $`C-2D`$.
+- In (19), $`p \equiv 1 \pmod 3`$ suffices. $`\varphi`$ is a nontrivial character of $`(\mathbb{Z}/p)^\times`$ trivial on the cube roots of unity, and $`\theta_\varphi(\tau) = \sum_k \varphi(k)\, e^{2\pi i k^2 \tau}`$. $`E`$ is $`y^2 = x^3 + 1`$ and $`E^{(-2)}`$ is $`y^2 = x^3 - 8`$. $`L(E \otimes \varphi, s) = \sum_{\mathfrak{a}} \psi(\mathfrak{a})\, \varphi(\bar\beta/\beta \bmod q)\, N\mathfrak{a}^{-s}`$, over ideals $`\mathfrak{a} = (\beta)`$ prime to $`6p`$, with $`\psi(\mathfrak{a})`$ the generator $`\equiv 1 \pmod{2\sqrt{-3}}`$. $`E^{(-2)} \otimes \varphi`$ multiplies each term by $`(-2/N\mathfrak{a})`$.
+- For odd $`\varphi`$ both sides of (19) vanish. For $`\varphi = (\cdot/p)`$ and $`p \equiv 1 \pmod{12}`$, (19) is the first lines of (9) and (10).
 - In terms of $`T`$, (11) reads $`2\sqrt3\, M_p \equiv (3/i)^{(p-1)/4}\, T_{\theta_4}(\sqrt{-3})`$ at either $`\sqrt3`$. (12) reads $`2 M'_p \equiv (3/2i)^{(p-1)/4}\, T_{\theta_3}(\sqrt{-3})`$ with $`\sqrt3 \equiv -i(2\omega+1) \pmod q`$.
 
 ### Sums of two cubes
@@ -203,6 +206,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (16) | checked | $`(p, r)`$ at 9 bases $`n \le 85`$, $`p \le 241`$: 128 for $`A-2B`$, 348 for $`C-2D`$; zero 284, 64. By CRT, both counts at all 210 $`n < 3{,}000`$ with two or more primes | no $`\pi_n(r)^{2m}`$: 61/128, 182/348; by CRT, 36 of the 126 nonzero |
 | (17) | checked | both $`\chi`$ at the 80 primes $`p \equiv 1 \pmod 4`$ below 1,000: 60 split, 88 inert; zero 12. RVZ's table at 21; $`L`$ by PARI at 21 | $`B(2m-1)`$ for $`B(2m+1)`$: 0/148 |
 | (18) | checked | each line at both lifts of its root: (5) 18 and (6) 48 at $`p < 300`$; (11) 14 and (12) 28 at $`p \equiv 1 \pmod{12}`$, $`p < 200`$; (16) 2 and 14 at bases 5, 13, 17 with $`p \le 29`$; (17) 32 at split $`p < 300`$; (15) 9 at $`p \equiv 1 \pmod 9`$, $`p < 640`$. Zero, with $`p^2`$ dividing: 6, 10, 4, 8, 16, 4, 16, 10 | residue $`\pm 1`$ for $`\rho^{(p-1)/2}`$: 0, but 4/14 for (11), at $`p = 13, 181`$ where $`\rho^{p-1} \equiv 1 \pmod{p^2}`$; $`(2/p)\, H`$ for $`\rho`$: 0. No $`\rho`$ in (15): 1/9, at $`p = 181`$; $`\pm\bigl(\tfrac{p-1}{3}\bigr)!`$ for $`-\Gamma_p(\tfrac23)`$: 0 |
+| (19) | checked; the first line reduced to a class identity | $`L`$ by PARI at all 61 characters of the primes < 62, and 29 for $`E^{(-2)}`$ at those < 38; the class identity at all 676 classes of the 21 primes < 200 | $`\theta_{\bar\varphi}`$ for $`\theta_\varphi`$: 0/24, 0/10; $`\lambda/\bar\lambda`$ for $`\bar\lambda/\lambda`$: 60/676 |
 
 "zero k": at all k cases where the integer is 0, $`p`$ divides the right side.
 
@@ -217,6 +221,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | [composite.py](laws/composite.py) | (16) | [composite.txt](results/composite.txt) |
 | [lift.py](laws/lift.py) | (18) but its (17) line | [lift.txt](results/lift.txt) |
 | [rvz7.py](laws/rvz7.py) | (17) and the last line of (18), with PARI | [rvz7.txt](results/rvz7.txt) |
+| [ringclass.py](laws/ringclass.py) | (19), with PARI, and its class identity | [ringclass.txt](results/ringclass.txt) |
 
 Shared code: [common.py](laws/common.py), [square.py](laws/square.py) for $`\mathbb{Z}[i]`$, [hexagon.py](laws/hexagon.py) for $`\mathbb{Z}[\omega]`$, [taylor.py](laws/taylor.py) for $`T_f`$, mod $`p`$ and exactly, and [twisted.py](laws/twisted.py) for $`E^\pm_m(n)`$.
 
@@ -425,6 +430,40 @@ M_p^2 = \frac{|\theta(\tau)|^2}{12\sqrt p\, \theta_4(\sqrt{-3})^2}, \qquad (M'_p
 
 For $`M'_p`$ it uses $`(2/q)_3^2\, q/q^* = 1`$ and $`(-2/p)(2/p) = 1`$. So $`M_p`$ and $`M'_p`$ are real. With the first lines, $`M_p^2 = c_2 Ш`$ and $`(M'_p)^2 = Ш`$. ∎
 
+### Law (19) from a class identity
+
+The first line of (19), and with it the first line of (9), follows from one identity per class. That identity is checked, not proved.
+
+Let $`\lambda`$ run over the $`p - 1`$ lines of $`\mathbb{Z}[\omega]/p`$ other than $`q`$ and $`\bar q`$: $`\lambda = 1`$, and $`\lambda = x + \omega`$ with $`x \equiv 2 \pmod 3`$. Let $`\mathfrak{b}_\lambda = \mathbb{Z}\lambda + p\,\mathbb{Z}[\omega]`$. Each $`\beta`$ prime to $`p`$ lies in one $`\mathfrak{b}_\lambda`$, and $`\bar\beta/\beta \equiv \bar\lambda/\lambda \pmod q`$ there. The $`\beta \in p\,\mathbb{Z}[\omega]`$ lie in every $`\mathfrak{b}_\lambda`$ and cancel, since $`\lambda \mapsto \bar\lambda/\lambda`$ is onto $`(\mathbb{Z}/p)^\times`$ and $`\varphi \ne 1`$. So, with Hecke's limit at $`s = 1`$,
+
+```math
+L(E \otimes \varphi, 1) = \sum_\lambda \varphi(\bar\lambda/\lambda)\, E(\mathfrak{b}_\lambda), \qquad E(\mathfrak{b}) = \sum_{\beta \in \mathfrak{b},\ \beta \equiv 1 \ (2\sqrt{-3})} \frac{1}{\bar\beta}.
+```
+
+Write $`\beta = p(j + kz)`$ with $`z = (x + \omega)/p`$, or $`\beta = j + kz`$ with $`z = p(\omega - 1)`$ for $`\lambda = 1`$. Then $`\beta \equiv 1 \pmod{2\sqrt{-3}}`$ means $`j \equiv 1 \pmod 6`$ and $`k`$ even. Lipschitz's formula and $`\Theta_K = 1 + 6\sum_n \sum_{d \mid n} (d/3)\, q^n`$, for $`\Theta_K(z) = \sum_{m,n} e^{2\pi i (m^2 + mn + n^2) z}`$, give
+
+```math
+\sum_{j \equiv 1\ (6),\ k \text{ even}} \frac{1}{j + kz} = \frac{\pi}{3\sqrt3}\, G(z), \qquad G(z) = \Theta_K(2z/3) + \tfrac12\, \Theta_K(z/3).
+```
+
+So $`E(\mathfrak{b}_\lambda) = \pi\, \overline{G(z)}/(3\sqrt3\, p)`$, or $`\pi\, \overline{G(z)}/(3\sqrt3)`$ for $`\lambda = 1`$. The script checks this step against PARI's $`L(E \otimes \varphi, 1)`$.
+
+The class identity: for each $`\lambda`$, with $`u \equiv \bar\lambda/\lambda \pmod q`$,
+
+```math
+\frac{p\sqrt{9 + 6\sqrt3}}{\pi} \sum_{\varepsilon^3 = 1} E(\mathfrak{b}_{\varepsilon\lambda}) = \sum_{t^3 \equiv 1\ (p)}\ \sum_{k \equiv tul\ (p)} e^{2\pi i (k^2 \tau - l^2 \bar\tau)}.
+```
+
+The $`\varepsilon\lambda`$ have $`\bar\lambda/\lambda`$ in $`u`$ times the cube roots of unity, where $`\varphi`$ is constant. Multiply by $`\varphi(u)`$ and sum over the classes. The left side gives $`p\sqrt{9 + 6\sqrt3}\, L(E \otimes \varphi, 1)/\pi`$. The right side gives $`\sum_{k,l} \varphi(k)\, \bar\varphi(l)\, e^{2\pi i (k^2\tau - l^2\bar\tau)} = |\theta_\varphi(\tau)|^2`$, as $`\varphi(0) = 0`$. ∎
+
+The class identity is a factorization lemma, in the sense of Rodriguez Villegas and Zagier, one for each class of the ring class group of conductor $`p`$. It needs the full sums over the cube roots of unity: single terms do not match. Poisson summation along $`(p, p)`$ gives, for $`u \ne 1`$, with $`h \equiv (1+u)/(1-u) \pmod p`$ odd,
+
+```math
+\sum_{k \equiv ul\ (p)} e^{2\pi i (k^2 \tau - l^2 \bar\tau)} = \frac{1}{\sqrt{2\sqrt3}} \sum_{m, t} e^{\pi i h t m / p}\, e^{-\pi N(pm + t(b + \sqrt{-3}))/(2\sqrt3\, p^2)}.
+```
+
+The even $`m`$ give $`\Theta_K\bigl((h/b + i/\sqrt3)/p\bigr)/\sqrt{2\sqrt3}`$, which is $`\overline{\Theta_K(2z/3)}`$ at a line in the class of $`u`$. The odd $`m`$ decay as $`e^{-\pi n/(2\sqrt3\, p)}`$ with $`n = N(\cdot)/p`$ odd, while $`G`$ has only even $`n`$. So the match needs a theta identity beyond relabeling.
+
 ### Law (13)
 
 Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^3 + y^3 = p`$, with $`c_{3p} = 9`$. This is the analytic order of Ш. PARI's $`L(E_p, 1)/\mathrm{ellbsd}(E_p)`$ agrees at the 47 primes below 2,000.
@@ -436,6 +475,7 @@ Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^
 
 - (5), (6), (11), (12), (14) and (16)–(18) are checked only.
 - (9) and (10) are proved but for their first lines, the $`L`$-value formulas, which are checked only. So is the claim that $`M_p/\sqrt{c_2}`$ and $`M'_p`$ are integers.
+- (19) is checked. Its first line, and so the first line of (9), follows from the class identity, which is checked only.
 - (15) holds up to sign by Rodriguez Villegas and Zagier (RVZ). They prove $`\sqrt{S_p} \equiv \pm(\sqrt{-3})^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\, B_{(p-1)/9} \pmod p`$ and $`S_p < p/2`$.
 
 ## 3. Open questions
@@ -453,7 +493,7 @@ Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^
 The rest:
 
 - **(6), (11) and (12).** The same question, with base points $`\theta_4(i)`$, $`\theta_4(\sqrt{-3})`$ and $`\theta_3(\sqrt{-3})`$.
-- **(9) and (10).** The $`L`$-value formulas, the first lines, are the analog of Guo–Ye–Yin at discriminant $`-3`$. With them, all of (9) and (10) follows but the integrality of $`M_p/\sqrt{c_2}`$ and $`M'_p`$.
+- **The class identity.** Proving it, one class of conductor $`p`$ at a time, would prove the first lines of (19) and (9), the analog of Guo–Ye–Yin at discriminant $`-3`$. (10) needs the same with $`(-2/N\beta)`$. With both, all of (9) and (10) follows but the integrality of $`M_p/\sqrt{c_2}`$ and $`M'_p`$.
 - **The sign of $`Q_n`$.** At $`n = pq`$, splitting $`k`$ by $`p \mid k`$ and $`q \mid k`$ with Gauss's lemma gives $`Q_n = (\bar\pi_p/\pi_q)_2\, (\bar\pi_q/\pi_p)_2\, V\, Q_p Q_q`$. Here $`V`$ is the same half product over $`k`$ prime to $`n`$. Its square is the product over all $`k`$ prime to $`n`$, which the proof above makes 1, so $`V = \pm 1`$. $`V = +1`$ at 91 of the 210 pairs below 40,000, with no rule in $`p, q \bmod 12`$.
 - **The sign of $`M_p`$.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
 - **Mod p².** (18) lifts every Taylor law. Its factor is $`(\rho^{p-1})^{-1/2}`$ in the theta laws and $`(\rho^{p-1})^{-1/3}`$ in (15), with the factorial lifted to its Teichmüller value. What sets the exponent?

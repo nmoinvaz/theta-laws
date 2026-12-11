@@ -12,3 +12,4 @@ uv run --with numpy --with mpmath --with cypari2 python laws/cubic.py > results/
 $py laws/composite.py > results/composite.txt
 $py laws/lift.py > results/lift.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/rvz7.py > results/rvz7.txt
+uv run --with numpy --with mpmath --with cypari2 python laws/ringclass.py > results/ringclass.txt
