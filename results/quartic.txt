@@ -1,0 +1,10 @@
+# primes p ≡ 1 mod 8 below 6,000: 186
+(24) at τ_p: S and S' squares at 186 of 186; the analytic orders of Ш of y² = x³ − px and y² = x³ − p³x by PARI at 68 of the 68 below 2,000; swapped (control) at 0 of the 30 where the two differ
+(24) ϑ_φ⁴ = −(norm)²·S²·π³ and ϑ_φ̄⁴ = −(norm)²·S'²·π at 120 of the 120 nonzero; with π̄ (control) at 0
+(24) the product an integer with square S·S' at 186 of 186; with π̄ (control) at 0. 8·product ≡ T^(m)_θ₃·T^(3m)_θ₃ mod p at 30 of the 30 nonzero; with −T·T (control) at 0
+(24) 8S, 8S' ≡ (2/p)₄·(factorial ratio)²·T² mod p at 120 of the 120 nonzero; p divides T at 252 of the 252 zeros; ratio inverted (control) at 0
+(25) at τ_p + 1/2: S and S' squares at 186 of 186; the analytic orders of Ш of y² = x³ + px and y² = x³ + p³x by PARI at 68 of the 68 below 2,000; swapped (control) at 0 of the 49 where the two differ
+(25) ϑ_φ⁴ = −(norm)²·S²·π³ and ϑ_φ̄⁴ = −(norm)²·S'²·π at 300 of the 300 nonzero; with π̄ (control) at 0
+(25) the product an integer with square S·S' at 186 of 186; with π̄ (control) at 0. 2·product ≡ T^(m)_θ₄·T^(3m)_θ₄ mod p at 123 of the 123 nonzero; with −T·T (control) at 0
+(25) 2S, 2S' ≡ (2/p)₄·(factorial ratio)²·T² mod p at 300 of the 300 nonzero; p divides T at 72 of the 72 zeros; ratio inverted (control) at 0
+(24) S = S' = 0 at 94 of the 94 primes p ≡ 9 mod 16; S takes the values [0, 4, 16]
