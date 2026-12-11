@@ -252,6 +252,8 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 
 Shared code: [common.py](laws/common.py), [square.py](laws/square.py) for $`\mathbb{Z}[i]`$, [hexagon.py](laws/hexagon.py) for $`\mathbb{Z}[\omega]`$, [taylor.py](laws/taylor.py) for $`T_f`$, mod $`p`$ and exactly, and [twisted.py](laws/twisted.py) for $`E^\pm_m(n)`$.
 
+[lean/](lean) proves the finite arithmetic of the proof of (19) in core Lean 4, without Mathlib: the norms and parities of the Poisson step, its phase, the $`(-2/N\beta)`$ weights, the constants $`c_\varphi`$, the orbit sums, and Hecke's Fourier coefficients term by term up to $`M = 200`$. Hecke's limit and expansion and Poisson summation stay hypotheses. [ThetaLaws.lean](lean/ThetaLaws.lean) maps each theorem to its step. `cd lean && lake build` checks it, with no `sorry`.
+
 ## 2. Proofs
 
 ### Law (1)
