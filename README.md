@@ -131,7 +131,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 |---|---|---|---|
 | (1) | proved | 211 primes < 3,000; 172 composite $`(n, b)`$ < 1,300 | $`\bar\pi_n`$ for $`\pi_n`$: 0 |
 | (2) | proved | same | $`\bar\pi_n`$ for $`\pi_n`$: 0 |
-| (3) | proved up to sign at primes; $`\theta = 0`$ at $`n \equiv 5 \pmod 8`$ proved | odd: 85 primes, 36 composite; $`\theta = 0`$ at 126, 136; even: 184, 160 | $`\sqrt{\pi_n}`$, no symbol: 44/85, 24/36; even: 39/184 |
+| (3) | proved up to sign; $`\theta = 0`$ at $`n \equiv 5 \pmod 8`$ proved | odd: 85 primes, 36 composite; $`\theta = 0`$ at 126, 136; even: 184, 160 | $`\sqrt{\pi_n}`$, no symbol: 44/85, 24/36; even: 39/184 |
 | (4) | $`\Leftrightarrow`$ (3) at primes | odd: 85, 36; even: 184, 160 | no $`\prod (p/q)`$: 16/36 |
 | (5) | checked | 155 primes < 6,000; zero 31; via $`\theta`$ 85 | no $`(-2)^{(p-1)/8}`$: 35/155 |
 | (6) | checked | 340 primes 13–6,000; zero 42; via $`\theta`$ 183 | $`(2/p)`$ for $`2^{-(p-1)/4}`$: 69/340 |
@@ -196,7 +196,7 @@ Both give $`j(\gamma) = \pi_n`$. ∎
 
 $`\theta(\tau_n) = \sum_r (r/n)\, x_r`$ with $`x_r = \sum_{k \equiv r \ (n)} e^{\pi i k^2 (b+i)/n^2}`$. Jacobi's transformation at $`i`$ gives $`x_{br} = x_r`$. As $`(b/p) = (-1)^{(p-1)/4}`$, $`(b/n) = -1`$ exactly when $`n \equiv 5 \pmod 8`$, and then $`\theta(\tau_n) = -\theta(\tau_n) = 0`$. ∎
 
-### Law (3) up to sign at primes
+### Law (3) up to sign
 
 $`\theta`$ has real coefficients, so $`\theta(\tau_{-b})`$ is the complex conjugate of $`\theta(\tau_b)`$. Poisson summation and the Fricke relation for $`\theta_0`$ use
 
@@ -204,19 +204,19 @@ $`\theta`$ has real coefficients, so $`\theta(\tau_{-b})`$ is the complex conjug
 \gamma = \begin{pmatrix} (X + bY)/m & Y/2 \\ -2n^2 Y & X - bY \end{pmatrix} \in \Gamma_0(4n^2), \qquad m = \frac{b^2+1}{n^2}, \quad X + iY = u\bar\nu, \quad Y \text{ even},
 ```
 
-and give $`\theta(\tau_b)/\theta(\tau_{-b}) = \sqrt{n}\, (d/n)\, \theta_0(i/2)/\theta_0(\tau_{-b})`$. By (2), $`\theta_0(\tau_{-b}) = \bar\pi_n\, \theta_3(i)`$. As $`d \equiv \bar u \nu \pmod{\pi_n}`$ and $`\pi_n`$ is primary, $`u = \pm i`$, so $`(d/n) = 1`$ for $`n \equiv 1 \pmod 8`$. Hence
+and give $`\theta(\tau_b)/\theta(\tau_{-b}) = \sqrt{n}\, (d/n)\, \theta_0(i/2)/\theta_0(\tau_{-b})`$. By (2), $`\theta_0(\tau_{-b}) = \bar\pi_n\, \theta_3(i)`$. As $`d \equiv \bar u \nu \pmod{\pi_n}`$ and $`\pi_n`$ is primary, $`u = \pm i`$. Since $`\nu \equiv 2i/\bar\pi_n^2 \pmod{\pi_n}`$, $`(d/n) = (i/\pi_n)_2\, (2i/\pi_n)_2`$. At each $`q \mid n`$, $`(2i/\pi_q)_2 = (2/q)(-1)^{(q-1)/4} = 1`$ and $`(i/\pi_q)_2 = (-1)^{(q-1)/4}`$. So $`(d/n) = (-1)^{(n-1)/4}`$, which is 1 for $`n \equiv 1 \pmod 8`$. Hence
 
 ```math
 \theta(\tau_n)^2 = \frac{\pi_n}{\sqrt{n}}\, |\theta(\tau_n)|^2, \qquad n \equiv 1 \pmod 8.
 ```
 
-At primes, Guo–Ye–Yin's $`L(E_p, 1) = \pi |\theta(\tau_p)|^2/(4\sqrt2\, p)`$ and Tunnell's formula give $`|\theta(\tau_p)| = \tfrac{\theta_3(i)}{2}\, |A - 2B|\, p^{1/4}`$. This was checked against PARI at the 21 primes below 200. With (1):
+Guo–Ye–Yin's $`L(E_n, 1) = \pi |\theta(\tau_n)|^2/(4\sqrt2\, n)`$ and Tunnell's formula give $`|\theta(\tau_n)| = \tfrac{\theta_3(i)}{2}\, |A - 2B|\, n^{1/4}`$. Both hold at every $`n`$. This was checked against PARI at the 21 primes below 200 and the 42 composite $`n`$ below 1,300. With (1):
 
 ```math
-\theta(\tau_p)^2 = \Bigl(\tfrac{\theta_3(i)}{2}\, (A - 2B)\, P_p\Bigr)^2.
+\theta(\tau_n)^2 = \Bigl(\tfrac{\theta_3(i)}{2}\, (A - 2B)\, P_n\Bigr)^2.
 ```
 
-At $`p \equiv 5 \pmod 8`$ both sides of (3) vanish. ∎
+At $`n \equiv 5 \pmod 8`$ both sides of (3) vanish. ∎
 
 ### Laws (3) and (4) are equivalent at primes
 
