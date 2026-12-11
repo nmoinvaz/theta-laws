@@ -1,271 +1,304 @@
 # Theta values at CM points as square roots of L-values
 
-For the congruent number curves y² = x³ − n²x, Guo, Ye and Yin write the central L-value as |θ|², for a theta sum θ at a CM point over Q(i). Rosu does the same for x³ + y³ = p over Q(ω). The laws below give θ itself, with its phase and sign, and add the twists of y² = x³ + 1. Each θ is a theta constant at i or √−3, times an integer, times a product of an elliptic function at torsion points whose square is the prime, up to a sign. The integer is Tunnell's count, or a square root of Ш. For x³ + y³ = p the square of the cubic Gauss sum takes the place of the product. Mod p the integer, sign included, is a Taylor coefficient of the same theta constant at the same CM point. For Tunnell's count that coefficient is Romik's sequence.
+Guo, Ye and Yin write the central L-value of the congruent number curves as $`|\theta|^2`$, for a theta sum $`\theta`$ at a CM point over $`\mathbb{Q}(i)`$. Rosu does the same for $`x^3+y^3=p`$ over $`\mathbb{Q}(\omega)`$. The laws below give $`\theta`$ itself, sign included, and add the twists of $`y^2=x^3+1`$. Each $`\theta`$ is:
 
-Laws (1), (2) and (8) are proved. Law (7) is proved at primes. Law (3) is proved up to sign at primes, and at primes (4) is equivalent to it. The rest are checked, each against a control that fails.
+- a theta constant at $`i`$ or $`\sqrt{-3}`$,
+- times an integer: Tunnell's count, or $`\sqrt{Ш}`$,
+- times a product of an elliptic function whose square is the prime.
 
-## 1. The laws
+Mod $`p`$, the integer is a Taylor coefficient of the same theta constant at the same CM point.
+
+## 1. Laws
 
 ### Notation
 
-- **Lemniscatic.** ϖ = Γ(1/4)²/(2√(2π)) = 2.62205…, and sl is Gauss's lemniscatic sine: sl′² = 1 − sl⁴, sl(ϖ/2) = 1.
-  - θ₃(i) = Σ_k e^(−πk²) and θ₄(i) = Σ_k (−1)^k e^(−πk²), so θ₃(i)/2 = 2^(−3/4)·√(ϖ/π) and θ₄(i)/2 = √(ϖ/(4π)).
-- **Congruent numbers.** n is odd and squarefree, with every prime ≡ 1 (mod 4).
-  - b is even with b² ≡ −1 (mod n²), and τ_n = (b + i)/(2n²).
-  - π_n is the divisor of b − i of norm n that is primary, ≡ 1 (mod 2 + 2i).
-  - θ(τ) = Σ_k (k/n)·e^(2πik²τ) and θ₀(τ) = Σ_k e^(2πik²τ), over all integers k.
-  - (z/π_n)₄ is the quartic residue symbol, multiplied over the primes of π_n.
-  - A, B, C, D count the solutions of n = 2x² + y² + 8z², 2x² + y² + 32z², 4x² + y² + 8z² and 4x² + y² + 32z². By Tunnell, L(E_n, 1) is a constant times (A − 2B)²/√n for E_n: y² = x³ − n²x, and L(E_2n, 1) is a constant times (C − 2D)²/√n.
-  - G₄(π_n) = Σ_{r mod n} (r/π_n)₄·e^(2πir/n).
-  - β_p ≡ ((p − 1)/2)! (mod π_p) is ±i, and β_n = ∏ β_p·∏_{p<q} (p/q) over the primes of n.
-- **Hexagonal.** ω = e^(2πi/3), and f = −2℘/℘′ for the lattice Z + Zω. κ' is the constant with κ'⁶ = −i·3^(9/2)·Γ(1/3)¹⁸/(2¹²·π⁶).
-  - θ₃(√−3) = Σ_k e^(−π√3k²) and θ₄(√−3) = Σ_k (−1)^k e^(−π√3k²).
-  - p ≡ 1 (mod 12) is prime, b is odd with b² ≡ −3 (mod 4p²), and τ = (b + √−3)/(2p²).
-  - q ≡ 1 (mod 3) is the prime of Z[ω] of norm p with q² | (b − √−3)/2. q* is its associate ≡ 1 (mod 2√−3).
-  - Q_q = ∏_{k=1}^{(p−1)/2} κ'·f(k/q).
-  - E^(p): y² = x³ + p³ and E^(−2p): y² = x³ − 8p³. c₂ is the Tamagawa number at 2 of E^(p), 3 when p ≡ 1 (mod 8) and 1 otherwise. Ш is the analytic order of the Tate–Shafarevich group of the curve at hand.
-  - (−12/p)₄ = (−12)^((p−1)/4) mod p, which is ±1. (2/q)₃ ≡ 2^((p−1)/3) (mod q) is the cubic residue symbol.
-  - (2/𝔓)₁₂ ≡ 2^((p−1)/12) at the prime 𝔓 of Z[ζ₁₂] over q on which ζ₁₂ ≡ −β·ω, with β ≡ ((p − 1)/2)! (mod p).
-- **Taylor coefficients.** D = (1/2πi)·d/dτ. On weight k, ∂f = Df − k·f/(4π·Im τ) is the non-holomorphic derivative, and ∂^m is m steps of it with the weight rising by 2 each step.
-  - With m = (p − 1)/4 and z₀ = i or √−3, T_f = ∂^m f(z₀)/(f(z₀)·θ₃(z₀)^(4m)). For θ₃ and θ₄, of weight ½, this is a polynomial in θ₂⁴/θ₃⁴ and E₂*/θ₃⁴ at z₀ with rational coefficients (Zagier's recursion). At i those values are ½ and 0; at √−3 they are ½ − √3/4 and √3/4.
-  - The integers d(n) = 2^(7n)·T_θ₃(i) at m = 2n, e(m) = 16^m·T_θ₄(i), s(m) = (32√3)^m·T_θ₃(√−3) and w(k) = (16√3)^(3k)·T_θ₄(√−3) at m = 3k.
-  - The first terms: d = 1, 1, −1, 51, 849, −26199, … (Romik's sequence, OEIS A317651); e = 1, −1, −1, −3, 17, −9, 111, …; s = 1, −1, 9, 39, 753, −5265, …; w = 1, −12, 1728, 767232, ….
+| Symbol | Meaning |
+|---|---|
+| $`\varpi`$ | $`\Gamma(1/4)^2/(2\sqrt{2\pi}) = 2.62205\ldots`$ |
+| $`\operatorname{sl}`$ | the lemniscatic sine: $`(\operatorname{sl}')^2 = 1-\operatorname{sl}^4`$, $`\operatorname{sl}(\varpi/2) = 1`$ |
+| $`\theta_3,\ \theta_4`$ | $`\theta_3(z) = \sum_k e^{\pi i k^2 z}`$ and $`\theta_4(z) = \sum_k (-1)^k e^{\pi i k^2 z}`$, at $`z = i`$ or $`\sqrt{-3}`$ |
+| $`\theta,\ \theta_0`$ | $`\theta(\tau) = \sum_k (k/n)\, e^{2\pi i k^2 \tau}`$ and $`\theta_0(\tau) = \sum_k e^{2\pi i k^2\tau}`$; all sums over $`k \in \mathbb{Z}`$ |
+
+The congruent number curves, $`E_n: y^2 = x^3 - n^2x`$:
+
+| Symbol | Meaning |
+|---|---|
+| $`n`$ | odd and squarefree, every prime $`\equiv 1 \pmod 4`$ |
+| $`b,\ \tau_n`$ | $`b`$ even with $`b^2 \equiv -1 \pmod{n^2}`$; $`\tau_n = (b+i)/(2n^2)`$ |
+| $`\pi_n`$ | the divisor of $`b-i`$ of norm $`n`$ with $`\pi_n \equiv 1 \pmod{2+2i}`$ |
+| $`(z/\pi_n)_4`$ | the quartic residue symbol, multiplied over the primes of $`\pi_n`$ |
+| $`A,\ B`$ | the numbers of solutions of $`n = 2x^2+y^2+8z^2`$ and $`n = 2x^2+y^2+32z^2`$; by Tunnell, $`L(E_n,1) \propto (A-2B)^2/\sqrt{n}`$ |
+| $`C,\ D`$ | the same for $`4x^2+y^2+8z^2`$ and $`4x^2+y^2+32z^2`$; $`L(E_{2n},1) \propto (C-2D)^2/\sqrt{n}`$ |
+| $`G_4(\pi_n)`$ | $`\sum_{r \bmod n} (r/\pi_n)_4\, e^{2\pi i r/n}`$ |
+| $`\beta_n`$ | $`\prod_p \beta_p \prod_{p<q} (p/q)`$, with $`\beta_p \equiv \bigl(\tfrac{p-1}{2}\bigr)! \pmod{\pi_p}`$ and $`\beta_p = \pm i`$ |
+
+The twists of $`y^2 = x^3+1`$:
+
+| Symbol | Meaning |
+|---|---|
+| $`\omega,\ f,\ \kappa'`$ | $`\omega = e^{2\pi i/3}`$; $`f = -2\wp/\wp'`$ on $`\mathbb{Z}+\mathbb{Z}\omega`$; $`\kappa'^6 = -i\, 3^{9/2}\,\Gamma(1/3)^{18}/(2^{12}\pi^6)`$ |
+| $`p,\ b,\ \tau`$ | $`p \equiv 1 \pmod{12}`$ prime; $`b`$ odd with $`b^2 \equiv -3 \pmod{4p^2}`$; $`\tau = (b+\sqrt{-3})/(2p^2)`$ |
+| $`q,\ q^*`$ | the prime of $`\mathbb{Z}[\omega]`$ of norm $`p`$ with $`q \equiv 1 \pmod 3`$ and $`q^2 \mid (b-\sqrt{-3})/2`$; $`q^*`$ its associate $`\equiv 1 \pmod{2\sqrt{-3}}`$ |
+| $`Q_q`$ | $`\prod_{k=1}^{(p-1)/2} \kappa' f(k/q)`$ |
+| $`E^{(p)},\ E^{(-2p)}`$ | $`y^2 = x^3+p^3`$ and $`y^2 = x^3-8p^3`$ |
+| $`c_2,\ Ш`$ | the Tamagawa number at 2 of $`E^{(p)}`$, which is 3 if $`p \equiv 1 \pmod 8`$ and 1 otherwise; the analytic order of Sha |
+| $`(-12/p)_4`$ | $`(-12)^{(p-1)/4} \bmod p`$, which is $`\pm 1`$ |
+| $`(2/q)_3`$ | $`\equiv 2^{(p-1)/3} \pmod q`$ |
+| $`(2/\mathfrak{P})_{12}`$ | $`\equiv 2^{(p-1)/12}`$ at the prime $`\mathfrak{P} \mid q`$ of $`\mathbb{Z}[\zeta_{12}]`$ with $`\zeta_{12} \equiv -\beta\omega`$, where $`\beta \equiv \bigl(\tfrac{p-1}{2}\bigr)! \pmod p`$ |
+
+Taylor coefficients:
+
+| Symbol | Meaning |
+|---|---|
+| $`\partial f`$ | $`\frac{1}{2\pi i} f' - \frac{k f}{4\pi \operatorname{Im}\tau}`$ on weight $`k`$; each step of $`\partial^m`$ raises the weight by 2 |
+| $`T_f`$ | $`\partial^m f(z_0) / \bigl(f(z_0)\,\theta_3(z_0)^{4m}\bigr)`$, with $`m = (p-1)/4`$ and $`z_0 = i`$ or $`\sqrt{-3}`$ |
+| $`d(n)`$ | $`2^{7n}\, T_{\theta_3}(i)`$ at $`m = 2n`$: $`1, 1, -1, 51, 849, -26199, \ldots`$ (Romik, OEIS A317651) |
+| $`e(m)`$ | $`16^m\, T_{\theta_4}(i)`$: $`1, -1, -1, -3, 17, -9, 111, \ldots`$ |
+| $`s(m)`$ | $`(32\sqrt{3})^m\, T_{\theta_3}(\sqrt{-3})`$: $`1, -1, 9, 39, 753, -5265, \ldots`$ |
+| $`w(k)`$ | $`(16\sqrt{3})^{3k}\, T_{\theta_4}(\sqrt{-3})`$ at $`m = 3k`$: $`1, -12, 1728, 767232, \ldots`$ |
+
+Zagier's recursion makes $`T_f`$ a rational polynomial in $`\theta_2^4/\theta_3^4`$ and $`E_2^*/\theta_3^4`$ at $`z_0`$. These are $`(\tfrac12, 0)`$ at $`i`$ and $`(\tfrac12 - \tfrac{\sqrt3}{4}, \tfrac{\sqrt3}{4})`$ at $`\sqrt{-3}`$.
 
 ### The congruent number curves
 
-```text
-(1)  P_n = ∏_{a=1}^{(n−1)/2} sl(aϖ/π_n),   P_n² = π_n
-
-(2)  θ₀(τ_n) = π_n · θ₃(i)
-
-(3)  θ(τ_n)     = −(i/π_n)₄  · (θ₃(i)/2) · (A − 2B) · P_n
-     θ(τ_n + ½) = −(−2/π_n)₄ · (θ₄(i)/2) · (C − 2D) · P_n
-
-(4)  θ(τ_n)·n^(1/4)     = −β_n ·            (θ₃(i)/2) · (A − 2B) · G₄(π_n)
-     θ(τ_n + ½)·n^(1/4) = −β_n · (2i/π_n)₄ · (θ₄(i)/2) · (C − 2D) · G₄(π_n)
-
-(5)  A − 2B ≡ −2·(−2)^((p−1)/8)·d((p−1)/8)   (mod p),   p ≡ 1 (mod 8)
-
-(6)  C − 2D ≡ −2·2^(−(p−1)/4)·e((p−1)/4)    (mod p),   p ≡ 1 (mod 4)
+```math
+\begin{aligned}
+\text{(1)}\quad & P_n = \prod_{a=1}^{(n-1)/2} \operatorname{sl}(a\varpi/\pi_n), \qquad P_n^2 = \pi_n \\[6pt]
+\text{(2)}\quad & \theta_0(\tau_n) = \pi_n\, \theta_3(i) \\[6pt]
+\text{(3)}\quad & \theta(\tau_n) = -(i/\pi_n)_4 \cdot \tfrac{\theta_3(i)}{2} \cdot (A-2B) \cdot P_n \\
+& \theta(\tau_n + \tfrac12) = -(-2/\pi_n)_4 \cdot \tfrac{\theta_4(i)}{2} \cdot (C-2D) \cdot P_n \\[6pt]
+\text{(4)}\quad & n^{1/4}\, \theta(\tau_n) = -\beta_n \cdot \tfrac{\theta_3(i)}{2} \cdot (A-2B) \cdot G_4(\pi_n) \\
+& n^{1/4}\, \theta(\tau_n + \tfrac12) = -\beta_n\, (2i/\pi_n)_4 \cdot \tfrac{\theta_4(i)}{2} \cdot (C-2D) \cdot G_4(\pi_n) \\[6pt]
+\text{(5)}\quad & A - 2B \equiv -2\,(-2)^{(p-1)/8}\, d\bigl(\tfrac{p-1}{8}\bigr) \equiv -2\,(-1)^{(p-1)/8}\, T_{\theta_3}(i) \pmod p, \qquad p \equiv 1 \pmod 8 \\[6pt]
+\text{(6)}\quad & C - 2D \equiv -2 \cdot 2^{-(p-1)/4}\, e\bigl(\tfrac{p-1}{4}\bigr) \pmod p, \qquad p \equiv 1 \pmod 4
+\end{aligned}
 ```
 
-In terms of T, (5) reads A − 2B ≡ −2·(−1)^((p−1)/8)·T_θ₃(i) and (6) reads C − 2D ≡ −2·2^(−(p−1)/4)·T_θ₄(i). As |A − 2B| and |C − 2D| stay far below p/2, each congruence fixes the integer with its sign. At p = 17, d(2) = −1 and −2·(−2)²·(−1) = 8 = A − 2B.
+$`|A-2B|`$ and $`|C-2D|`$ are far below $`p/2`$, so (5) and (6) fix the sign. Example: at $`p = 17`$, $`d(2) = -1`$ and $`-2\,(-2)^2\,(-1) = 8 = A-2B`$.
 
 ### The twists of y² = x³ + 1
 
-```text
-(7)  Q_n = ∏_{k=1}^{(n−1)/2} κ'·f(k/π_n),   Q_n² = (−√−3/π_n)₂ · π_n
-
-(8)  θ₀(τ) = q*·θ₄(√−3),   θ₀(τ + ½) = (−2/p)·q*·θ₃(√−3)
-
-(9)  L(E^(p), 1) = π·|θ(τ)|²/(√(9 + 6√3)·p)
-     θ(τ)² = (−12/p)₄ · 12·c₂·Ш · θ₄(√−3) · θ₀(τ)
-     θ(τ)  = 2√3·θ₄(√−3) · (2/𝔓)₁₂ · M_p · Q_q,   M_p² = c₂·Ш
-
-(10) L(E^(−2p), 1) = π·|θ(τ + ½)|²/(12^(1/4)·p)
-     θ(τ + ½)² = (−12/p)₄ · 4·Ш · θ₃(√−3) · θ₀(τ + ½)
-     θ(τ + ½)  = 2·θ₃(√−3) · (2/q)₃ · M'_p · Q_q,   M'_p² = Ш
-
-(11) 6·M_p/√3 ≡ (−3)^((p−1)/8)·w((p−1)/12)   (mod p),   p ≡ 1 (mod 24)
-     2i·M_p   ≡ (−3)^((p−5)/8)·w((p−1)/12)   (mod p),   p ≡ 13 (mod 24),   i ≡ ((p − 1)/2)!
-
-(12) 2·M'_p ≡ (2/p)·(−(2ω + 1))^((p−1)/4)·s((p−1)/4)   (mod q)
+```math
+\begin{aligned}
+\text{(7)}\quad & Q_n = \prod_{k=1}^{(n-1)/2} \kappa' f(k/\pi_n), \qquad Q_n^2 = (-\sqrt{-3}/\pi_n)_2\, \pi_n \\[6pt]
+\text{(8)}\quad & \theta_0(\tau) = q^*\, \theta_4(\sqrt{-3}), \qquad \theta_0(\tau + \tfrac12) = (-2/p)\, q^*\, \theta_3(\sqrt{-3}) \\[6pt]
+\text{(9)}\quad & L(E^{(p)}, 1) = \frac{\pi\, |\theta(\tau)|^2}{\sqrt{9 + 6\sqrt3}\; p} \\
+& \theta(\tau)^2 = (-12/p)_4 \cdot 12\, c_2\, Ш \cdot \theta_4(\sqrt{-3})\, \theta_0(\tau) \\
+& \theta(\tau) = 2\sqrt3\, \theta_4(\sqrt{-3}) \cdot (2/\mathfrak{P})_{12} \cdot M_p\, Q_q, \qquad M_p^2 = c_2\, Ш \\[6pt]
+\text{(10)}\quad & L(E^{(-2p)}, 1) = \frac{\pi\, |\theta(\tau + \frac12)|^2}{12^{1/4}\, p} \\
+& \theta(\tau + \tfrac12)^2 = (-12/p)_4 \cdot 4\, Ш \cdot \theta_3(\sqrt{-3})\, \theta_0(\tau + \tfrac12) \\
+& \theta(\tau + \tfrac12) = 2\, \theta_3(\sqrt{-3}) \cdot (2/q)_3 \cdot M'_p\, Q_q, \qquad (M'_p)^2 = Ш \\[6pt]
+\text{(11)}\quad & 6 M_p/\sqrt3 \equiv (-3)^{(p-1)/8}\, w\bigl(\tfrac{p-1}{12}\bigr) \pmod p, \qquad p \equiv 1 \pmod{24} \\
+& 2i\, M_p \equiv (-3)^{(p-5)/8}\, w\bigl(\tfrac{p-1}{12}\bigr) \pmod p, \qquad p \equiv 13 \pmod{24}, \quad i \equiv \bigl(\tfrac{p-1}{2}\bigr)! \\[6pt]
+\text{(12)}\quad & 2 M'_p \equiv (2/p)\, \bigl(-(2\omega + 1)\bigr)^{(p-1)/4}\, s\bigl(\tfrac{p-1}{4}\bigr) \pmod q
+\end{aligned}
 ```
 
-In (7), n is squarefree with every prime ≡ 1 (mod 3), and π_n ≡ 1 (mod 3) is a product of one prime of Z[ω] over each. At a prime p, π_p = −(a + bω) with a ≡ 2 and b ≡ 0 (mod 3), and (−√−3/π_n)₂ is the Jacobi symbol of −√−3 = −1 − 2ω. In (9) and (10), M_p/√c₂ and M'_p are integers, the counterparts of A − 2B and C − 2D. In T, (11) and (12) read 2√3·M_p ≡ (3/i)^((p−1)/4)·T_θ₄(√−3) and 2·M'_p ≡ (3/(2i))^((p−1)/4)·T_θ₃(√−3). The first holds at either √3 mod p; the second needs √3 ≡ −i·(2ω + 1) (mod q), which is where M'_p depends on b.
+- In (7), $`n`$ is squarefree with primes $`\equiv 1 \pmod 3`$, and $`\pi_n \equiv 1 \pmod 3`$ is a product of one prime over each. At a prime, $`\pi_p = -(a + b\omega)`$ with $`a \equiv 2`$ and $`b \equiv 0 \pmod 3`$.
+- $`M_p/\sqrt{c_2}`$ and $`M'_p`$ are integers, the analogs of $`A-2B`$ and $`C-2D`$.
+- In terms of $`T`$, (11) reads $`2\sqrt3\, M_p \equiv (3/i)^{(p-1)/4}\, T_{\theta_4}(\sqrt{-3})`$ at either $`\sqrt3`$. (12) reads $`2 M'_p \equiv (3/2i)^{(p-1)/4}\, T_{\theta_3}(\sqrt{-3})`$ with $`\sqrt3 \equiv -i(2\omega+1) \pmod q`$.
 
 ### Sums of two cubes
 
-Take p ≡ 1 (mod 9) prime and π₁ = −(a + bω) the primary prime of norm p, with a ≡ 2 and b ≡ 0 (mod 3). Let R_p = Σ_r (r/π̄₁)₃·θ_r/θ_0 be Rosu's sum of theta quotients at a CM point, whose |R_p|² gives L(1) of x³ + y³ = p, and g = Σ_k (k/π̄₁)₃·e^(2πik/p) the cubic Gauss sum. B_k are the integers of Rodriguez Villegas and Zagier (OEIS A206309: B₁ = −2, B₂ = −152).
+Let $`p \equiv 1 \pmod 9`$ be prime and $`\pi_1 = -(a + b\omega)`$ primary of norm $`p`$. Rosu's sum $`R_p = \sum_r (r/\bar\pi_1)_3\, \theta_r/\theta_0`$ gives $`L(1)`$ of $`x^3 + y^3 = p`$. $`g = \sum_k (k/\bar\pi_1)_3\, e^{2\pi i k/p}`$ is the cubic Gauss sum. $`B_k`$ is Rodriguez Villegas and Zagier's sequence (OEIS A206309).
 
-```text
-(13) S_p = |R_p|²/(27·p^(2/3)) is a square, and 0 when p = n³ − (n − 1)³
-
-(14) R_p·p^(2/3)/g² = 3√−3·ω^((a+1)/3)·t_p,   t_p an integer,   t_p² = S_p
-
-(15) t_p ≡ (2ω + 1)^((p−10)/3)·((p − 1)/3)!·B_((p−1)/9)   (mod π̄₁),   ω read mod π̄₁
+```math
+\begin{aligned}
+\text{(13)}\quad & S_p = |R_p|^2 / (27\, p^{2/3}) \text{ is a square, and } S_p = 0 \text{ when } p = n^3 - (n-1)^3 \\[6pt]
+\text{(14)}\quad & R_p\, p^{2/3} / g^2 = 3\sqrt{-3}\; \omega^{(a+1)/3}\, t_p, \qquad t_p \in \mathbb{Z}, \quad t_p^2 = S_p \\[6pt]
+\text{(15)}\quad & t_p \equiv (2\omega + 1)^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\; B_{(p-1)/9} \pmod{\bar\pi_1}
+\end{aligned}
 ```
 
-In (14), g² takes the place of Rosu's cube root π^(2/3), and ω^((a+1)/3), set by π₁ mod 9, takes that of her chosen cube root of unity. As S_p < p/2, (15) fixes t_p with its sign.
+$`g^2`$ replaces Rosu's $`\pi^{2/3}`$, and $`\omega^{(a+1)/3}`$ replaces her chosen cube root of unity. $`S_p < p/2`$, so (15) fixes the sign of $`t_p`$.
 
-### Status and checks
+### Status
 
-Each law has a script in `laws/` that checks it against a control, a nearby variant that must fail. `./run.sh` reruns every script and writes `results/`; it needs only [uv](https://docs.astral.sh/uv/). The scripts, the derivations and this text were written by Claude (Anthropic), running as an agent on the author's machine. No expert has reviewed them.
+Each script checks its laws against a control, a nearby variant that must fail. `./run.sh` reruns all of them into `results/`; it needs only [uv](https://docs.astral.sh/uv/). Claude (Anthropic) wrote the code, the derivations and this text as an agent on the author's machine. No expert has reviewed them.
 
-| Law | Status | Holds at | Control, and where it holds |
+| Law | Status | Holds at, all of | Control holds at |
 |---|---|---|---|
-| (1) | proved | all 211 primes p ≡ 1 (mod 4) below 3,000 and all 172 pairs (n, b) at composite n below 1,300 | π̄_n for π_n: none |
-| (2) | proved | the same 211 and 172 | π̄_n for π_n: none |
-| (3) | at primes, proved up to sign; the vanishing proved at n ≡ 5 (mod 8) | odd: all 85 primes and 36 pairs with A ≠ 2B, and θ = 0 at all 126 and 136 others; even: all 184 primes and 160 pairs with C ≠ 2D | √π_n, no symbol: 44 of 85 and 24 of 36; even without the symbol: 39 of 184 |
-| (4) | at primes, equivalent to (3) | odd: all 85 primes and 36 pairs; even: all 184 and 160 | at composite n without ∏ (q/q′): 16 of 36 |
-| (5) | checked | all 155 primes p ≡ 1 (mod 8) below 6,000 with A ≠ 2B; p divides the right side at all 31 with A = 2B; θ(τ_p) meets it through (4) at all 85 below 3,000 | without (−2)^((p−1)/8): 35 of 155 |
-| (6) | checked | all 340 primes p ≡ 1 (mod 4) from 13 to 6,000 with C ≠ 2D, and all 42 with C = 2D; θ(τ_p + ½) at all 183 below 3,000 | (2/p) for 2^(−(p−1)/4): 69 of 340 |
-| (7) | proved at primes | all 384 primes p ≡ 1 (mod 3) below 6,000 and all 319 products of two or three such primes below 200 | Q_n² = π_n: 186 of 384 and 155 of 319 |
-| (8) | proved | all 198 pairs (p, b) below 3,000; the multiplier at all 1,150 q* = s + tω with \|s\|, \|t\| ≤ 61 | q̄* for q*: none |
-| (9) | checked | the L-value at all 198 pairs; the square and the root at all 164 with θ ≠ 0 | without (−12/p)₄: 74 of 164; without (2/𝔓)₁₂ the quotient is real at 22 |
-| (10) | checked | the L-value at all 198 pairs; the square and the root at all 172 with θ ≠ 0 | without (−12/p)₄: 66 of 172 |
-| (11) | checked | all 82 primes below 3,000 with M_p ≠ 0; p divides the right side at all 17 with M_p = 0 | without the power of −3: 7 of 82 |
-| (12) | checked | all 172 pairs with M'_p ≠ 0, and all 26 with M'_p = 0 | ω read mod q̄: 80 of 172 |
-| (13) | checked | all 127 primes p ≡ 1 (mod 9) below 6,000; S_p = 0 at all 15 of the form n³ − (n − 1)³ | (r/π₁)₃ for (r/π̄₁)₃: a square at 12 |
-| (14) | checked | all 78 with S_p ≠ 0 | without ω^((a+1)/3): 25 of 78 |
-| (15) | proved up to sign (Rodriguez Villegas and Zagier); the sign checked | all 78 with S_p ≠ 0; p divides the right side at all 49 with S_p = 0 | ω read mod π₁: none |
+| (1) | proved | 211 primes < 3,000; 172 composite $`(n, b)`$ < 1,300 | $`\bar\pi_n`$ for $`\pi_n`$: 0 |
+| (2) | proved | same | $`\bar\pi_n`$ for $`\pi_n`$: 0 |
+| (3) | proved up to sign at primes; $`\theta = 0`$ at $`n \equiv 5 \pmod 8`$ proved | odd: 85 primes, 36 composite; $`\theta = 0`$ at 126, 136; even: 184, 160 | $`\sqrt{\pi_n}`$, no symbol: 44/85, 24/36; even: 39/184 |
+| (4) | $`\Leftrightarrow`$ (3) at primes | odd: 85, 36; even: 184, 160 | no $`\prod (p/q)`$: 16/36 |
+| (5) | checked | 155 primes < 6,000; zero 31; via $`\theta`$ 85 | no $`(-2)^{(p-1)/8}`$: 35/155 |
+| (6) | checked | 340 primes 13–6,000; zero 42; via $`\theta`$ 183 | $`(2/p)`$ for $`2^{-(p-1)/4}`$: 69/340 |
+| (7) | proved at primes | 384 primes < 6,000; 319 products | $`Q_n^2 = \pi_n`$: 186/384, 155/319 |
+| (8) | proved | 198 $`(p, b)`$ < 3,000; the multiplier at 1,150 $`q^*`$ | $`\bar q^*`$ for $`q^*`$: 0 |
+| (9) | checked | $`L`$ at 198; square and root at 164 | no $`(-12/p)_4`$: 74/164; no $`(2/\mathfrak{P})_{12}`$: 22 |
+| (10) | checked | $`L`$ at 198; square and root at 172 | no $`(-12/p)_4`$: 66/172 |
+| (11) | checked | 82 primes < 3,000; zero 17 | no power of $`-3`$: 7/82 |
+| (12) | checked | 172 $`(p, b)`$; zero 26 | $`\omega \bmod \bar q`$: 80/172 |
+| (13) | checked | 127 primes < 6,000; $`S_p = 0`$ at all 15 $`n^3 - (n-1)^3`$ | $`(r/\pi_1)_3`$: 12 |
+| (14) | checked | 78 | no $`\omega^{(a+1)/3}`$: 25/78 |
+| (15) | up to sign by RVZ; sign checked | 78; zero 49 | $`\omega \bmod \pi_1`$: 0 |
+
+"zero k": at all k cases where the integer is 0, $`p`$ divides the right side.
 
 | Script | Laws | Output |
 |---|---|---|
-| [laws/lemniscatic.py](laws/lemniscatic.py) | (1)–(4) | [results/lemniscatic.txt](results/lemniscatic.txt) |
-| [laws/lemniscatic_sign.py](laws/lemniscatic_sign.py) | (5), (6) | [results/lemniscatic_sign.txt](results/lemniscatic_sign.txt) |
-| [laws/hexagonal.py](laws/hexagonal.py) | (7)–(10), with PARI | [results/hexagonal.txt](results/hexagonal.txt) |
-| [laws/hexagonal_sign.py](laws/hexagonal_sign.py) | (11), (12) | [results/hexagonal_sign.txt](results/hexagonal_sign.txt) |
-| [laws/cubic.py](laws/cubic.py) | (13)–(15) | [results/cubic.txt](results/cubic.txt) |
+| [lemniscatic.py](laws/lemniscatic.py) | (1)–(4) | [lemniscatic.txt](results/lemniscatic.txt) |
+| [lemniscatic_sign.py](laws/lemniscatic_sign.py) | (5), (6) | [lemniscatic_sign.txt](results/lemniscatic_sign.txt) |
+| [hexagonal.py](laws/hexagonal.py) | (7)–(10), with PARI | [hexagonal.txt](results/hexagonal.txt) |
+| [hexagonal_sign.py](laws/hexagonal_sign.py) | (11), (12) | [hexagonal_sign.txt](results/hexagonal_sign.txt) |
+| [cubic.py](laws/cubic.py) | (13)–(15) | [cubic.txt](results/cubic.txt) |
 
-The shared code is in [laws/common.py](laws/common.py), [laws/square.py](laws/square.py) (Z[i]), [laws/hexagon.py](laws/hexagon.py) (Z[ω]) and [laws/taylor.py](laws/taylor.py), which computes T_f mod p in O(p²) steps and exactly over Q(√3).
+Shared code: [common.py](laws/common.py), [square.py](laws/square.py) for $`\mathbb{Z}[i]`$, [hexagon.py](laws/hexagon.py) for $`\mathbb{Z}[\omega]`$, and [taylor.py](laws/taylor.py) for $`T_f`$, mod $`p`$ and exactly.
 
 ## 2. Proofs
 
-### (1) P_n² = π_n
+### Law (1)
 
-Eisenstein's division formula, from his proof of quartic reciprocity, gives sl(π_n z) = sl(z)·F(sl(z)⁴)/G(sl(z)⁴) for primary π_n. Here F is monic of degree (n − 1)/4 with F(0) = π_n. The zeros of F are the sl(aϖ/π_n)⁴, with a over a quarter system of the nonzero residues mod π_n. So
+Eisenstein's division formula: for primary $`\pi_n`$, $`\operatorname{sl}(\pi_n z) = \operatorname{sl}(z)\, F(\operatorname{sl}^4 z)/G(\operatorname{sl}^4 z)`$, where $`F`$ is monic of degree $`(n-1)/4`$ with $`F(0) = \pi_n`$. The zeros of $`F`$ are $`\operatorname{sl}(a\varpi/\pi_n)^4`$, with $`a`$ over a quarter system of the nonzero residues mod $`\pi_n`$. So
 
-```text
-∏_a (−sl(aϖ/π_n)⁴) = π_n.
+```math
+\prod_a \bigl(-\operatorname{sl}(a\varpi/\pi_n)^4\bigr) = \pi_n.
 ```
 
-Take every a ≡ 0 (mod 1 + i). As Z/n ≅ Z[i]/π_n, each k = 1, …, n − 1 is k = u·a + λ·π_n for one unit u, one a and some λ ∈ Z[i], and λ ≡ k (mod 1 + i) since π_n ≡ 1. Two facts finish it:
+Take every $`a \equiv 0 \pmod{1+i}`$. As $`\mathbb{Z}/n \cong \mathbb{Z}[i]/\pi_n`$, each $`k = 1, \ldots, n-1`$ is $`ua + \lambda\pi_n`$, with $`u`$ a unit and $`\lambda \equiv k \pmod{1+i}`$. Use $`\prod_u \operatorname{sl}(uz) = -\operatorname{sl}(z)^4`$ and $`\operatorname{sl}(z + \lambda\varpi) = (-1)^{\operatorname{Re}\lambda + \operatorname{Im}\lambda} \operatorname{sl}(z)`$:
 
-- sl(iz) = i·sl(z), so ∏_u sl(uz) = −sl(z)⁴;
-- sl(z + λϖ) = (−1)^(Re λ + Im λ)·sl(z).
-
-Hence ∏_{k=1}^{n−1} sl(kϖ/π_n) = (−1)^(1 + 2 + ⋯ + (n−1))·∏_a (−sl(aϖ/π_n)⁴) = π_n, the sign being +1 as n ≡ 1 (mod 4). Last, n − k = π_n·π̄_n − k with π̄_n ≡ 1 (mod 1 + i), so sl((n − k)ϖ/π_n) = −sl(−kϖ/π_n) = sl(kϖ/π_n). Pairing k with n − k turns the product over k into P_n². ∎
-
-### (2) θ₀(τ_n) = π_n·θ₃(i)
-
-Write π_n = x + yi, with x odd and x + y ≡ 1 (mod 4), and s = sign(x² − y²). Since π_n² divides b − i, ν = (b + i)/π̄_n² is a Gaussian integer, and π_n² ≡ 1 (mod 4) gives ν ≡ i (mod 2). The matrix
-
-```text
-γ = s·[[Im ν, Re ν/2], [2·Im π_n², Re π_n²]]
+```math
+\prod_{k=1}^{n-1} \operatorname{sl}(k\varpi/\pi_n) = (-1)^{n(n-1)/2} \prod_a \bigl(-\operatorname{sl}(a\varpi/\pi_n)^4\bigr) = \pi_n.
 ```
 
-then lies in Γ0(4): c = 4sxy, d = |x² − y²|, and the determinant is Im(ν·π̄_n²) = Im(b + i) = 1. It maps i/2 to ν/(2π_n²) = τ_n, with cτ + d = s·π_n² at τ = i/2. As θ₀(i/2) = θ₃(i), θ₀(τ_n) = j(γ)·θ₃(i), with Shimura's multiplier j(γ) = (c/d)·ε_d⁻¹·√(s·π_n²).
+Since $`\bar\pi_n \equiv 1 \pmod{1+i}`$, $`\operatorname{sl}((n-k)\varpi/\pi_n) = \operatorname{sl}(k\varpi/\pi_n)`$, so the left side is $`P_n^2`$. ∎
 
-There are two cases, by Jacobi reciprocity and the supplement for 2:
+### Law (2)
 
-- |x| > |y|: d ≡ 1 (mod 4), ε_d = 1 and (c/d) = sign x. The principal √(π_n²) is sign(x)·π_n.
-- |x| < |y|: d ≡ 3 (mod 4), ε_d = i and (c/d) = −sign y. The principal √(−π_n²) is −sign(y)·i·π_n.
+Let $`\pi_n = x + yi`$, with $`x`$ odd and $`x + y \equiv 1 \pmod 4`$, and let $`s = \operatorname{sign}(x^2 - y^2)`$. Then $`\nu = (b+i)/\bar\pi_n^2`$ is a Gaussian integer with $`\nu \equiv i \pmod 2`$. The matrix
 
-Either way j(γ) = π_n. ∎
-
-### The vanishing in (3) at n ≡ 5 (mod 8)
-
-Split k by its class r mod n: θ(τ_n) = Σ_r (r/n)·x_r, with x_r = Σ_{k ≡ r} e^(πik²(b+i)/n²). Jacobi's transformation at τ = i, with n² | b² + 1 and b even, gives x_{br} = x_r. Also (b/p) = (−1)^((p−1)/4) for each p | n, so (b/n) = −1 exactly when n ≡ 5 (mod 8). There the sum equals minus itself, and θ(τ_n) = 0. ∎
-
-This is the vanishing of L(E_n, 1) at root number −1, seen without L-functions.
-
-### The phase in (3), and (3) up to sign at primes
-
-θ has real coefficients, so the conjugate of θ(τ_b) is θ(τ_{−b}). Poisson summation gives θ(τ) = n^(−1/2)·(−2iτ)^(−1/2)·θ(−1/(4n²τ)), and −1/(4n²τ_b) = γ(τ_{−b}) with
-
-```text
-γ = [[(X + bY)/m, Y/2], [−2n²Y, X − bY]] ∈ Γ0(4n²).
+```math
+\gamma = s \begin{pmatrix} \operatorname{Im}\nu & \tfrac12 \operatorname{Re}\nu \\ 2 \operatorname{Im}\pi_n^2 & \operatorname{Re}\pi_n^2 \end{pmatrix} \in \Gamma_0(4), \qquad c = 4sxy, \quad d = |x^2 - y^2|, \quad \det\gamma = \operatorname{Im}(\nu\, \bar\pi_n^2) = 1
 ```
 
-Here m = (b² + 1)/n², and X + iY, with Y even, is a unit u times the conjugate of ν, a Gaussian integer of norm m. On Γ0(4n²), θ and θ₀ have the same multiplier up to the factor (d/n). The Fricke relation for θ₀ ties θ₀(n²τ) to θ₀(−1/(4n²τ)), and n²τ_b = (b + i)/2. So
+maps $`i/2`$ to $`\tau_n`$, with $`c\tau + d = s\pi_n^2`$. So $`\theta_0(\tau_n) = j(\gamma)\, \theta_3(i)`$, with Shimura's multiplier $`j(\gamma) = (c/d)\, \varepsilon_d^{-1} \sqrt{s\pi_n^2}`$. By reciprocity:
 
-```text
-θ(τ_b)/θ̄(τ_b) = √n·(d/n)·θ₀(i/2)/θ₀(τ_{−b}).
+- if $`|x| > |y|`$: $`d \equiv 1 \pmod 4`$, $`(c/d) = \operatorname{sign} x`$ and $`\sqrt{\pi_n^2} = \operatorname{sign}(x)\, \pi_n`$;
+- if $`|x| < |y|`$: $`d \equiv 3 \pmod 4`$, $`\varepsilon_d = i`$, $`(c/d) = -\operatorname{sign} y`$ and $`\sqrt{-\pi_n^2} = -\operatorname{sign}(y)\, i\pi_n`$.
+
+Both give $`j(\gamma) = \pi_n`$. ∎
+
+### Law (3) vanishes at n ≡ 5 (mod 8)
+
+$`\theta(\tau_n) = \sum_r (r/n)\, x_r`$ with $`x_r = \sum_{k \equiv r \ (n)} e^{\pi i k^2 (b+i)/n^2}`$. Jacobi's transformation at $`i`$ gives $`x_{br} = x_r`$. As $`(b/p) = (-1)^{(p-1)/4}`$, $`(b/n) = -1`$ exactly when $`n \equiv 5 \pmod 8`$, and then $`\theta(\tau_n) = -\theta(\tau_n) = 0`$. ∎
+
+### Law (3) up to sign at primes
+
+$`\theta`$ has real coefficients, so $`\overline{\theta(\tau_b)} = \theta(\tau_{-b})`$. Poisson summation and the Fricke relation for $`\theta_0`$ use
+
+```math
+\gamma = \begin{pmatrix} (X + bY)/m & Y/2 \\ -2n^2 Y & X - bY \end{pmatrix} \in \Gamma_0(4n^2), \qquad m = \frac{b^2+1}{n^2}, \quad X + iY = u\bar\nu, \quad Y \text{ even},
 ```
 
-By (2), θ₀(τ_{−b}) = π̄_n·θ₃(i). Next, d ≡ X − iY = ū·ν (mod π_n) with ν ≡ 2i/π̄_n², and π_n primary forces u = ±i. So (d/n) is −1 to the number of primes of n that are ≡ 5 (mod 8), and for n ≡ 1 (mod 8)
+and give $`\theta(\tau_b)/\overline{\theta(\tau_b)} = \sqrt{n}\, (d/n)\, \theta_0(i/2)/\theta_0(\tau_{-b})`$. By (2), $`\theta_0(\tau_{-b}) = \bar\pi_n\, \theta_3(i)`$. As $`d \equiv \bar u \nu \pmod{\pi_n}`$ and $`\pi_n`$ is primary, $`u = \pm i`$, so $`(d/n) = 1`$ for $`n \equiv 1 \pmod 8`$. Hence
 
-```text
-θ(τ_n)² = (π_n/√n)·|θ(τ_n)|².
+```math
+\theta(\tau_n)^2 = \frac{\pi_n}{\sqrt{n}}\, |\theta(\tau_n)|^2, \qquad n \equiv 1 \pmod 8.
 ```
 
-At a prime p ≡ 1 (mod 8), Guo, Ye and Yin's L(E_p, 1) = π·|θ(τ_p)|²/(4√2·p) with Tunnell's formula gives |θ(τ_p)| = (θ₃(i)/2)·|A − 2B|·p^(1/4). (This was checked against PARI's L-values at all 21 primes p ≡ 1 (mod 4) below 200.) With (1),
+At primes, Guo–Ye–Yin's $`L(E_p, 1) = \pi |\theta(\tau_p)|^2/(4\sqrt2\, p)`$ and Tunnell's formula give $`|\theta(\tau_p)| = \tfrac{\theta_3(i)}{2}\, |A - 2B|\, p^{1/4}`$. This was checked against PARI at the 21 primes below 200. With (1):
 
-```text
-θ(τ_p)² = π_p·(θ₃(i)/2)²·(A − 2B)² = ((θ₃(i)/2)·(A − 2B)·P_p)²,
+```math
+\theta(\tau_p)^2 = \Bigl(\tfrac{\theta_3(i)}{2}\, (A - 2B)\, P_p\Bigr)^2.
 ```
 
-which is the odd law of (3) squared. At p ≡ 5 (mod 8) both sides of (3) vanish. So at primes the odd law holds up to sign. ∎
+At $`p \equiv 5 \pmod 8`$ both sides of (3) vanish. ∎
 
-### (3) and (4) are equivalent at primes
+### Laws (3) and (4) are equivalent at primes
 
-Matthews proved G₄(π) = −β·(2i/π)₄·ζ₈^((p−1)/2)·p^(1/4)·∏_{r=1}^{(p−1)/2} sl((1 − i)rϖ/π). His product is ((1 − i)/π)₂·(2/p)·P_p by Gauss's lemma: for each r, (1 − i)r ≡ c_r (mod π) with |c_r| < p/2, the |c_r| run over 1, …, (p − 1)/2, and the shift rule for sl gives a factor (−1)^(c_r)·sign c_r. So
+Matthews proved
 
-```text
-G₄(π)/p^(1/4) = −β·(2i/π)₄·ζ₈^((p−1)/2)·((1 − i)/π)₂·(2/p)·P_p.
+```math
+G_4(\pi) = -\beta\, (2i/\pi)_4\, \zeta_8^{(p-1)/2}\, p^{1/4} \prod_{r=1}^{(p-1)/2} \operatorname{sl}\bigl((1-i) r\varpi/\pi\bigr).
 ```
 
-Put this into (4) and use β² = −1. The odd law of (4) becomes the odd law of (3) exactly when
+Gauss's lemma, with $`(1-i)r \equiv c_r \pmod \pi`$ and $`|c_r| < p/2`$, turns his product into $`((1-i)/\pi)_2\, (2/p)\, P_p`$. With $`\beta^2 = -1`$, (4) $`\Leftrightarrow`$ (3) becomes
 
-```text
-(i/π)₄ = (2i/π)₄·ζ₈^((p−1)/2)·((1 − i)/π)₂·(2/p).
+```math
+\begin{aligned}
+\text{odd:}\quad & (i/\pi)_4 = (2i/\pi)_4\, \zeta_8^{(p-1)/2}\, ((1-i)/\pi)_2\, (2/p), \\
+\text{even:}\quad & (-2/\pi)_4 = (2i/\pi)_2\, \zeta_8^{(p-1)/2}\, ((1-i)/\pi)_2\, (2/p).
+\end{aligned}
 ```
 
-From 2i = −(1 − i)², (2i/π)₄ = (−1)^((p−1)/4)·((1 − i)/π)₂, and ζ₈^((p−1)/2) = i^((p−1)/4) = (i/π)₄. So the right side is (−1)^((p−1)/4)·(2/p)·(i/π)₄, and (−1)^((p−1)/4)·(2/p) = 1 at every p ≡ 1 (mod 4). For the even law the condition is (−2/π)₄ = (2i/π)₂·ζ₈^((p−1)/2)·((1 − i)/π)₂·(2/p), with (2i/π)₂ = (2/p)·(−1)^((p−1)/4). From −2 = i³·(1 − i)², both sides are (−1)^((p−1)/4)·i^((p−1)/4)·((1 − i)/π)₂. ∎
+Both follow from these identities:
 
-So at primes (4) carries the same open sign as (3), with no transcendental product left.
+- $`2i = -(1-i)^2`$ and $`-2 = i^3 (1-i)^2`$;
+- $`\zeta_8^{(p-1)/2} = (i/\pi)_4 = i^{(p-1)/4}`$;
+- $`(2i/\pi)_2 = (2/p)\, (-1)^{(p-1)/4}`$;
+- $`(-1)^{(p-1)/4}\, (2/p) = 1`$. ∎
 
-### (7) at primes
+### Law (7) at primes
 
-The proof follows the appendix of Matthews's quartic paper. Put X = ℘/λ² and Y = ℘′/λ³ with λ⁶ = g₃(Z + Zω), so that (X, Y) lies on E₃: Y² = 4X³ − 1 and κ'·f = (κ'/λ)·(−2X/Y). Take ϖ₁ = −π₁ ≡ 1 (mod 3) and the torsion point f₁ = ρ/ϖ₁, with ρ a generator of the period lattice of E₃. Eisenstein's product ∏_{r=1}^{p−1} X(rf₁) = ϖ₁⁻² (Matthews I, (3.6)) reduces the law to
+This is Matthews's appendix method, carried to $`E_3: Y^2 = 4X^3 - 1`$. Let $`X = \wp/\lambda^2`$ and $`Y = \wp'/\lambda^3`$ with $`\lambda^6 = g_3(\mathbb{Z} + \mathbb{Z}\omega)`$, so $`\kappa' f = (\kappa'/\lambda)(-2X/Y)`$. Let $`\varpi_1 = -\pi_1`$ and $`f_1 = \rho/\varpi_1`$, with $`\rho`$ a generator of the period lattice. Eisenstein's $`\prod_{r=1}^{p-1} X(rf_1) = \varpi_1^{-2}`$ (Matthews I, (3.6)) reduces (7) to
 
-```text
-∏_{r=1}^{p−1} Y(rf₁) = (−1)^((p−1)/6)·(√−3/ϖ₁)₂·(√−3)^(3(p−1)/2)·ϖ₁⁻³.
+```math
+\prod_{r=1}^{p-1} Y(rf_1) = (-1)^{(p-1)/6}\, (\sqrt{-3}/\varpi_1)_2\, (\sqrt{-3})^{3(p-1)/2}\, \varpi_1^{-3}.
 ```
 
-Matthews proves the lemniscatic case (II, pp. 48–50) and remarks that the method works for any curve with complex multiplication. On E₃ his steps go through:
+1. $`Y`$ has no zeros or poles over a coset of the 2-torsion, so its product there is constant: $`-27`$, from $`4e^3 = 1`$.
+2. $`Y(\varpi_1 u) = c \prod_r Y(u + rf_1)`$ gives $`\varpi_1^{-3} = c \prod_r Y(rf_1)`$. With step 1, $`c^4 = 27^{-(p-1)}`$, so $`c = (\sqrt{-3})^{-3(p-1)/2}\, \eta`$ with $`\eta^4 = 1`$.
+3. By Lubin–Tate theory, $`\prod_r Y(rf_1) = \varpi_0^{-3}`$ times a factor $`\equiv 1 \pmod{\varpi_1}`$. Here $`\varpi_0 = (-1)^{(p-1)/6}\, \varpi_1`$ is the Frobenius of $`y^2 = x^3 - 16 \cong E_3`$.
+4. By Euler's criterion, $`(\sqrt{-3})^{(p-1)/2} \equiv (\sqrt{-3}/\varpi_1)_2 \pmod{\varpi_1}`$, so $`\eta = (-1)^{(p-1)/6}\, (\sqrt{-3}/\varpi_1)_2`$.
 
-- The product of Y over a coset of the 2-torsion has no zeros or poles, so it is constant. It is −27, from 4e³ = 1 at the 2-torsion.
-- Y(ϖ₁u) = c·∏_r Y(u + rf₁) gives ϖ₁⁻³ = c·∏ Y(rf₁). With the constant above, c⁴ = 27^(−(p−1)), so c = (√−3)^(−3(p−1)/2)·η with η⁴ = 1.
-- Lubin–Tate theory gives ∏ Y(rf₁) = ϖ₀⁻³ up to a factor ≡ 1 at the prime over ϖ₁, where ϖ₀ = (−1)^((p−1)/6)·ϖ₁ is the Frobenius of y² = x³ − 16 ≅ E₃.
-- Euler's criterion, (√−3)^((p−1)/2) ≡ (√−3/ϖ₁)₂ (mod ϖ₁), forces η = (−1)^((p−1)/6)·(√−3/ϖ₁)₂, since distinct fourth roots of unity stay distinct mod ϖ₁.
+Then $`\kappa'^6/\lambda^6 = -(\sqrt{-3})^9/2^6`$ gives $`Q_p^2 = (-\sqrt{-3}/\pi_1)_2\, \pi_1`$. ∎
 
-Last, κ'⁶/λ⁶ = −(√−3)⁹/2⁶ turns the X and Y products into Q_p² = (−√−3/π₁)₂·π₁. ∎
+### Law (8)
 
-The symbol is the square root of the discriminant, read mod ϖ₁.
+Let $`q^* = s + t\omega`$, with $`s`$ odd, $`t`$ even and $`s + t \equiv 1 \pmod 3`$. Let $`\tau_0 = (1 + \sqrt{-3})/2`$, so $`\theta_0(\tau_0) = \theta_4(\sqrt{-3})`$.
 
-### (8)
+- $`\nu = (b + \sqrt{-3})/(2\bar q^{*2}) \in \mathbb{Z}[\omega]`$. Write $`\nu = \alpha\tau_0 + \delta`$ and $`q^{*2} = c\tau_0 + d`$. Then $`\alpha d - \delta c = 1`$, and $`\gamma = \left(\begin{smallmatrix} \alpha & \delta \\ c & d \end{smallmatrix}\right)`$ maps $`\tau_0`$ to $`\tau`$.
+- $`c = t(2s - t) \equiv 0`$ and $`d = s(s - 2t) \equiv 1 \pmod 4`$, so $`\gamma \in \Gamma_0(4)`$ and $`\varepsilon_d = 1`$.
+- Reciprocity gives $`(c/|d|) = \operatorname{sign}(s)`$. It uses $`2s - t \equiv -t \pmod s`$, $`2s - t \equiv 3t \pmod{s - 2t}`$ and $`s - 2t \equiv 1 \pmod 3`$.
+- Let $`r = t/s`$. Shimura's sign applies exactly when $`r > 2`$, and $`\sqrt{q^{*2}} = \operatorname{sign}(2s - t)\, q^*`$. As $`\operatorname{sign}(s)\operatorname{sign}(2s - t) = \operatorname{sign}(2 - r)`$, the multiplier is $`q^*`$.
 
-Write q* = s + tω, with s odd, t even and s + t ≡ 1 (mod 3), and τ₀ = (1 + √−3)/2, where θ₀(τ₀) = θ₄(√−3).
+For $`\tau + \tfrac12`$, let $`q^* = a + t_1\sqrt{-3}`$ and $`z_1 = \sqrt{-3}/2`$, so $`\theta_0(z_1) = \theta_3(\sqrt{-3})`$. The matrix
 
-- ν = (b + √−3)/(2q̄*²) lies in Z[ω] = Z + Zτ₀, since q̄*² divides (b + √−3)/2. Write ν = ατ₀ + β and q*² = cτ₀ + d. Then αd − βc = Im(ν·q̄*²)/Im τ₀ = 1, and γ = [[α, β], [c, d]] maps τ₀ to ν/q*² = τ.
-- c = t(2s − t) ≡ 0 (mod 4) and d = s(s − 2t) ≡ 1 (mod 4), so γ ∈ Γ0(4) and ε_d = 1.
-- 2s − t ≡ −t (mod s), 2s − t ≡ 3t (mod s − 2t) and s − 2t ≡ 1 (mod 3), so Jacobi reciprocity gives (c/|d|) = (−1/|d|)·sign(s − 2t) = sign(s).
-- With r = t/s, Shimura's sign for c < 0 and d < 0 applies exactly when r > 2, and the principal √(q*²) is sign(2s − t)·q*. As sign(s)·sign(2s − t) = sign(2 − r), the multiplier (c/d)·ε_d⁻¹·√(cτ₀ + d) is q* in every case.
+```math
+\gamma' = \begin{pmatrix} \alpha + c/2 & (\alpha + d)/2 + c/4 + \delta \\ c & d + c/2 \end{pmatrix} \in \Gamma_0(4)
+```
 
-For τ + ½, write q* = a + t₁√−3 and z₁ = √−3/2, where θ₀(z₁) = θ₃(√−3). The matrix γ' = [[α + c/2, (α + d)/2 + c/4 + β], [c, d + c/2]] lies in Γ0(4) and maps z₁ to τ + ½, with cz₁ + d' = q*², c = 4at₁ and d' = a² − 3t₁² ≡ 1 (mod 4). Reciprocity gives (c/d') = sign(a)·(−2/p), whether t₁ or a is even: the power of 2 in c, with the class of the odd part of a mod 3, supplies (−2/p). As √(q*²) = sign(a)·q*, the multiplier is (−2/p)·q*. ∎
+maps $`z_1`$ to $`\tau + \tfrac12`$, with $`c = 4at_1`$ and $`d' = a^2 - 3t_1^2 \equiv 1 \pmod 4`$. Reciprocity gives $`(c/d') = \operatorname{sign}(a)\, (-2/p)`$, so the multiplier is $`(-2/p)\, q^*`$. ∎
 
-### The checked laws
+### Not proved
 
-- (5), (6), (11) and (12) are checked only. Section 3 gives the route to a proof.
-- (9) and (10) are checked only. The modulus laws match PARI's L-values to 1e−9 at every pair.
-- (13) and (14) are checked only. Rosu proves that S_p gives L(1) of x³ + y³ = p, up to the period and the Tamagawa numbers.
-- (15) holds up to sign by Rodriguez Villegas and Zagier, who prove √S_p ≡ ±(√−3)^((p−10)/3)·((p−1)/3)!·B_((p−1)/9) (mod p) and S_p < p/2. The + sign for t_p is checked.
+- (5), (6) and (9)–(14) are checked only.
+- (15) holds up to sign by Rodriguez Villegas and Zagier (RVZ). They prove $`\sqrt{S_p} \equiv \pm(\sqrt{-3})^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\, B_{(p-1)/9} \pmod p`$ and $`S_p < p/2`$.
 
 ## 3. Open questions
 
-- **The sign in (3) and (4).** At primes the open part of (3) is the single congruence (5), read on the theta side: θ(τ_p)·p^(1/4)/(−β·(θ₃(i)/2)·G₄(π)) ≡ −2·(−1)^((p−1)/8)·T_θ₃(i) (mod p). Half of a proof is plain. Since (k/p) ≡ (k²)^((p−1)/4) (mod p), the twisted theta is the (p − 1)/4-th power of D applied to θ₀, coefficient by coefficient, mod p. What remains is p-adic: passing from D^m at τ_p to ∂^m at i, through Katz's p-adic modular forms at an ordinary CM point. Rodriguez Villegas and Zagier took this route for x³ + y³ = p.
-- **The same for (6), (11) and (12)**, with base points θ₄(i), θ₄(√−3) and θ₃(√−3).
-- **Composite n in (5) and (6).** Mod a prime q | n, the twisted theta is D^m applied to a theta twisted by the character of n/q. Its Taylor coefficients belong to a theta of level (n/q)², and no congruence is known yet.
-- **(9) and (10).** The Fricke route that proves the phase in (3) fails here. The Fricke involution takes τ, of discriminant −3, to a point of discriminant −48, where no matrix of Γ0(4p²) leads back.
-- **The even law of (3)**, θ(τ_n + ½), has no proof of its phase.
-- **(7) at composite n.** The product does not split as the lemniscatic one does. Q_n = ±Q_p·Q_q at every n = pq tried, and no product of sextic residue symbols gives the sign.
-- **A classical rule for the sign of M_p.** None was found among Legendre symbols of factorials, cubic and quartic characters of 2 and 3, 1,594 ternary forms with 3-smooth coefficients, or the weight 3/2 cusp forms of levels 36 to 576. (11) gives the sign mod p.
-- **Q(√−7).** Rodriguez Villegas and Zagier give integers B(1, p) for twists of a Hecke character of Q(√−7), and could not match them with a weight 3/2 form (1993, §8). A Taylor congruence at (1 + √−7)/2 may give them.
-- **Mod p².** Whether (5), (6), (11), (12) and (15) lift.
+**The sign in (3).** At primes it is (5), read on the theta side:
+
+```math
+\frac{p^{1/4}\, \theta(\tau_p)}{-\beta\, \tfrac{\theta_3(i)}{2}\, G_4(\pi)} \equiv -2\, (-1)^{(p-1)/8}\, T_{\theta_3}(i) \pmod p.
+```
+
+- Since $`(k/p) \equiv (k^2)^{(p-1)/4} \pmod p`$, the twisted theta equals $`D^m \theta_0`$ coefficientwise mod $`p`$.
+- The open step is p-adic: from $`D^m`$ at $`\tau_p`$ to $`\partial^m`$ at $`i`$. The likely route is Katz's p-adic modular forms at an ordinary CM point, which RVZ used for $`x^3 + y^3 = p`$.
+
+The rest:
+
+- **(6), (11) and (12).** The same question, with base points $`\theta_4(i)`$, $`\theta_4(\sqrt{-3})`$ and $`\theta_3(\sqrt{-3})`$.
+- **Composite n in (5) and (6).** Mod $`q \mid n`$, the twisted theta is $`D^m`$ of a theta twisted by $`(\cdot/(n/q))`$. Its Taylor coefficients belong to a theta of level $`(n/q)^2`$. No congruence is known.
+- **(9) and (10).** The Fricke route fails. It takes $`\tau`$, of discriminant $`-3`$, to discriminant $`-48`$, and no element of $`\Gamma_0(4p^2)`$ maps it back.
+- **The even law of (3).** Its phase has no proof.
+- **(7) at composite n.** $`Q_n = \pm Q_p Q_q`$, and no product of sextic symbols gives the sign.
+- **The sign of M_p.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
+- **Q(√−7).** RVZ (1993, §8) could not match their integers $`B(1, p)`$ to a weight 3/2 form. A Taylor congruence at $`(1 + \sqrt{-7})/2`$ may give them.
+- **Mod p².** Do (5), (6), (11), (12) and (15) lift?
 
 ## 4. Sources
 
-- Guo, Ye and Yin, [arXiv:2505.13133](https://arxiv.org/abs/2505.13133), Theorems 1.1 and 6.3: the moduli |θ(τ_p)| and |θ(τ_p + ½)|.
-- J. B. Tunnell, [A classical Diophantine problem and modular forms of weight 3/2](https://geodesic.mathdoc.fr/item/IM_1983__72_143024), Invent. Math. 72 (1983) 323–334.
-- C. R. Matthews, [Gauss sums and elliptic functions I: The Kummer sum](https://geodesic.mathdoc.fr/item/IM_1979__52_142647), Invent. Math. 52 (1979) 163–185, and [II: The quartic sum](https://geodesic.mathdoc.fr/item/IM_1979__54_142671), Invent. Math. 54 (1979) 23–52; Eisenstein's products, the quartic Gauss sum (p. 51), the cubic one (Theorem 1), and the appendix method (pp. 48–50).
-- T. Asai, [Elliptic Gauss sums and Hecke L-values at s = 1](https://arxiv.org/abs/0707.3711), (II.26), for Matthews's quartic formula in this normalization.
-- G. Shimura, On modular forms of half integral weight, Ann. of Math. 97 (1973) 440–481, [doi:10.2307/1970831](https://doi.org/10.2307/1970831): the multiplier (c/d)·ε_d⁻¹·√(cz + d).
-- D. Zagier, [The 1-2-3 of modular forms](https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/978-3-540-74119-0_1/fulltext.pdf), §5.2, (64)–(66): the recursion for ∂^m.
-- D. Romik, [The Taylor coefficients of the Jacobi theta constant θ₃](https://arxiv.org/abs/1807.06130), and [OEIS A317651](https://oeis.org/A317651).
-- Work on d(n) mod p, none of which ties it to Tunnell's counts: Scherer, [arXiv:1904.04509](https://arxiv.org/abs/1904.04509); Guerzhoy, Mertens and Rolen, [arXiv:1904.09040](https://arxiv.org/abs/1904.09040); Krattenthaler and Müller, [arXiv:2304.11471](https://arxiv.org/abs/2304.11471).
-- A. Rosu, [arXiv:1711.03200](https://arxiv.org/abs/1711.03200): R_p and S_p for x³ + y³ = p.
-- F. Rodriguez Villegas and D. Zagier, [Which primes are sums of two cubes?](https://people.mpim-bonn.mpg.de/zagier/files/mpim/95-61/fulltext.pdf), §1 and §3–4, and [OEIS A206309](https://oeis.org/A206309).
-- F. Rodriguez Villegas and D. Zagier, [Square roots of central values of Hecke L-series](https://people.mpim-bonn.mpg.de/zagier/files/mpim/92-68/fulltext.pdf), §8.
-- N. M. Katz, [p-adic interpolation of real analytic Eisenstein series](https://web.math.princeton.edu/~nmk/old/padicinterp.pdf), Ann. of Math. 104 (1976) 459–571.
+- Guo, Ye, Yin. [arXiv:2505.13133](https://arxiv.org/abs/2505.13133), Theorems 1.1 and 6.3.
+- Tunnell. [A classical Diophantine problem and modular forms of weight 3/2](https://geodesic.mathdoc.fr/item/IM_1983__72_143024). Invent. Math. 72 (1983) 323–334.
+- Matthews. [Gauss sums and elliptic functions I](https://geodesic.mathdoc.fr/item/IM_1979__52_142647), Invent. Math. 52 (1979) 163–185; [II](https://geodesic.mathdoc.fr/item/IM_1979__54_142671), Invent. Math. 54 (1979) 23–52.
+- Asai. [Elliptic Gauss sums and Hecke L-values at s = 1](https://arxiv.org/abs/0707.3711), (II.26).
+- Shimura. On modular forms of half integral weight. Ann. of Math. 97 (1973) 440–481, [doi:10.2307/1970831](https://doi.org/10.2307/1970831).
+- Zagier. [The 1-2-3 of modular forms](https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/978-3-540-74119-0_1/fulltext.pdf), §5.2.
+- Romik. [The Taylor coefficients of the Jacobi theta constant θ₃](https://arxiv.org/abs/1807.06130); [OEIS A317651](https://oeis.org/A317651).
+- On $`d(n) \bmod p`$: Scherer, [arXiv:1904.04509](https://arxiv.org/abs/1904.04509); Guerzhoy, Mertens, Rolen, [arXiv:1904.09040](https://arxiv.org/abs/1904.09040); Krattenthaler, Müller, [arXiv:2304.11471](https://arxiv.org/abs/2304.11471). None ties it to Tunnell.
+- Rosu. [arXiv:1711.03200](https://arxiv.org/abs/1711.03200).
+- Rodriguez Villegas, Zagier. [Which primes are sums of two cubes?](https://people.mpim-bonn.mpg.de/zagier/files/mpim/95-61/fulltext.pdf); [OEIS A206309](https://oeis.org/A206309).
+- Rodriguez Villegas, Zagier. [Square roots of central values of Hecke L-series](https://people.mpim-bonn.mpg.de/zagier/files/mpim/92-68/fulltext.pdf), §8.
+- Katz. [p-adic interpolation of real analytic Eisenstein series](https://web.math.princeton.edu/~nmk/old/padicinterp.pdf). Ann. of Math. 104 (1976) 459–571.
