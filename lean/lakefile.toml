@@ -1,0 +1,5 @@
+name = "theta_laws"
+defaultTargets = ["ThetaLaws"]
+
+[[lean_lib]]
+name = "ThetaLaws"
