@@ -10,7 +10,7 @@ Mod $`p`$, the integer is a Taylor coefficient of the same theta constant at the
 
 Over $`\mathbb{Q}(\sqrt{-7})`$, Rodriguez Villegas's square roots of the twisted L-values are, mod $`p`$, Rodriguez Villegas and Zagier's untwisted square roots. These are Taylor coefficients of the same theta at the same CM point.
 
-Over $`\mathbb{Q}(\omega)`$, (19) writes $`L(1)`$ of $`y^2 = x^3 + 1`$ and $`y^2 = x^3 - 8`$, twisted by a ring class character of prime conductor, as $`|\theta|^2`$. Its proof matches each theta product to one lattice sum.
+Over $`\mathbb{Q}(\omega)`$, (19) writes $`L(1)`$ of $`y^2 = x^3 + 1`$ and $`y^2 = x^3 - 8`$, twisted by a ring class character of prime conductor, as $`|\theta|^2`$. Its proof matches each theta product to one lattice sum. (20) does the same for $`x^3 + y^3 = 1`$, with Rosu's theta for the characters trivial on the cube roots of unity and an odd theta for the odd ones. It covers the last case of (19).
 
 ## 1. Laws
 
@@ -118,7 +118,7 @@ $`|A-2B|`$ and $`|C-2D|`$ are far below $`p/2`$, so (5) and (6) fix the sign. Ex
 - In (7), $`n`$ is squarefree with primes $`\equiv 1 \pmod 3`$, and $`\pi_n \equiv 1 \pmod 3`$ is a product of one prime over each. At a prime, $`\pi_p = -(a + b\omega)`$ with $`a \equiv 2`$ and $`b \equiv 0 \pmod 3`$.
 - $`M_p/\sqrt{c_2}`$ and $`M'_p`$ are integers, the analogs of $`A-2B`$ and $`C-2D`$.
 - In (19), $`p \equiv 1 \pmod 3`$ suffices. $`\varphi`$ is any nontrivial character of $`(\mathbb{Z}/p)^\times`$, and $`w \equiv \omega \pmod q`$. $`\theta_r(\tau) = \sum_{k \equiv r\ (p)} e^{2\pi i k^2 \tau}`$ and $`\theta_\varphi = \sum_r \varphi(r)\, \theta_r`$. $`E`$ is $`y^2 = x^3 + 1`$ and $`E^{(-2)}`$ is $`y^2 = x^3 - 8`$. $`L(E \otimes \varphi, s) = \sum_\beta \beta\, \varphi(\bar\beta/\beta \bmod q)\, N\beta^{-s}`$, over $`\beta \equiv 1 \pmod{2\sqrt{-3}}`$ prime to $`p`$. $`E^{(-2)} \otimes \varphi`$ multiplies each term by $`(-2/N\beta)`$.
-- The second line makes $`\theta_\varphi(\tau) = 0`$ when $`\varphi(w) = \omega^2`$, and then $`L(E \otimes \varphi, 1)`$ vanishes too for even $`\varphi`$, but not for odd ones. For odd $`\varphi`$ both sides of the first and third lines vanish. For $`\varphi = (\cdot/p)`$ and $`p \equiv 1 \pmod{12}`$, they are the first lines of (9) and (10).
+- The second line makes $`\theta_\varphi(\tau) = 0`$ when $`\varphi(w) = \omega^2`$, and then $`L(E \otimes \varphi, 1)`$ vanishes too for even $`\varphi`$, but not for odd ones. (20) gives those. For odd $`\varphi`$ both sides of the first and third lines vanish. For $`\varphi = (\cdot/p)`$ and $`p \equiv 1 \pmod{12}`$, they are the first lines of (9) and (10).
 - In terms of $`T`$, (11) reads $`2\sqrt3\, M_p \equiv (3/i)^{(p-1)/4}\, T_{\theta_4}(\sqrt{-3})`$ at either $`\sqrt3`$. (12) reads $`2 M'_p \equiv (3/2i)^{(p-1)/4}\, T_{\theta_3}(\sqrt{-3})`$ with $`\sqrt3 \equiv -i(2\omega+1) \pmod q`$.
 
 ### Sums of two cubes
@@ -134,6 +134,27 @@ Let $`p \equiv 1 \pmod 9`$ be prime and $`\pi_1 = -(a + b\omega)`$ primary of no
 ```
 
 $`g^2`$ replaces Rosu's $`\pi^{2/3}`$, and $`\omega^{(a+1)/3}`$ replaces her chosen cube root of unity. $`S_p < p/2`$, so (15) fixes the sign of $`t_p`$.
+
+### Ring class twists of x³ + y³ = 1
+
+Let $`p \equiv 1 \pmod 3`$ be prime, with $`\pi_1`$ as above and $`w_1 \equiv \omega \pmod{\pi_1}`$. Let $`b'`$ be odd with $`b' \equiv 0 \pmod 3`$ and $`b' \equiv 2w_2 + 1 \pmod{p^2}`$, where $`w_2 \equiv \omega \pmod{\pi_1^2}`$, and $`\tau_R = (-b' + \sqrt{-3})/2`$. These are Rosu's CM point and theta:
+
+```math
+\theta_r = \sum_n (-1)^n\, e^{\pi i (n + r/p - 1/6)^2 \tau_R} \ \ (r \equiv 1 \bmod 6), \qquad \vartheta_r = \sum_n (-1)^n\, e^{\pi i (n + r/p + 1/2)^2\, 3\tau_R} \ \ (r \text{ odd}).
+```
+
+```math
+\begin{aligned}
+\text{(20)}\quad & L(F \otimes \varphi, 1) = \frac{2\pi\, |\theta_\varphi|^2}{9 \cdot 3^{1/4}\, p} \ \text{ if } \varphi(w_1) = 1 \\
+& L(F \otimes \varphi, 1) = \frac{\pi\, |\vartheta_\varphi|^2}{c_\varphi\, p} \ \text{ for odd } \varphi, \qquad c_\varphi = 2 \cdot 3^{3/4} \ \text{ if } \varphi(w_1) = 1, \qquad c_\varphi = 3^{3/4} \ \text{ if } \varphi(w_1) = \omega \\
+& \vartheta_r + \omega^2\, \vartheta_{w_1 r} + \omega\, \vartheta_{w_1^2 r} = 0, \qquad L(F \otimes \varphi, 1) = 0 \ \text{ if } \varphi(w_1) = \omega^2
+\end{aligned}
+```
+
+- $`F`$ is $`x^3 + y^3 = 1`$, of conductor 27. $`\varphi`$ is any nontrivial character of $`(\mathbb{Z}/p)^\times`$, and $`L(F \otimes \varphi, s) = \sum_\beta \beta\, \varphi(\beta/\bar\beta \bmod \pi_1)\, N\beta^{-s}`$, over $`\beta \equiv 1 \pmod 3`$ prime to $`p`$. $`\theta_\varphi = \sum_{k \bmod p} \varphi(k)\, \theta_{r(k)}`$ with $`r(k) \equiv k \pmod p`$, and $`\vartheta_\varphi`$ the same.
+- For the two cubic $`\varphi`$, the coefficients prime to $`3p`$ are those of $`x^3 + y^3 = p`$ and $`x^3 + y^3 = p^2`$. At $`p \equiv 1 \pmod 9`$ both have $`\varphi(w_1) = 1`$, and the first line is Rosu's formula behind (13). At $`p \equiv 4, 7 \pmod 9`$ they have $`\varphi(w_1) = \omega`$ and $`\omega^2`$ and are even, so both L-values are 0.
+- $`\vartheta_{-r} = -\vartheta_r`$, so $`\vartheta_\varphi = 0`$ for even $`\varphi`$. For even $`\varphi`$ with $`\varphi(w_1) = \omega`$, $`L(F \otimes \varphi, 1) = 0`$ as well.
+- With $`q = \bar\pi_1`$ in (19), $`\varphi(w) = \varphi(w_1)^2`$ and $`L(E \otimes \varphi, s) = (1 + 2 \cdot 4^{-s})\, L(F \otimes \varphi, s)`$ at $`\varphi(w) = \omega^2`$. So the odd $`\varphi`$ there have $`L(E \otimes \varphi, 1) = 3^{1/4}\, \pi\, |\vartheta_\varphi|^2/(2p)`$.
 
 ### Q(√−7)
 
@@ -210,7 +231,8 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (16) | checked | $`(p, r)`$ at 9 bases $`n \le 85`$, $`p \le 241`$: 128 for $`A-2B`$, 348 for $`C-2D`$; zero 284, 64. By CRT, both counts at all 210 $`n < 3{,}000`$ with two or more primes | no $`\pi_n(r)^{2m}`$: 61/128, 182/348; by CRT, 36 of the 126 nonzero |
 | (17) | checked | both $`\chi`$ at the 80 primes $`p \equiv 1 \pmod 4`$ below 1,000: 60 split, 88 inert; zero 12. RVZ's table at 21; $`L`$ by PARI at 21 | $`B(2m-1)`$ for $`B(2m+1)`$: 0/148 |
 | (18) | checked | each line at both lifts of its root: (5) 18 and (6) 48 at $`p < 300`$; (11) 14 and (12) 28 at $`p \equiv 1 \pmod{12}`$, $`p < 200`$; (16) 2 and 14 at bases 5, 13, 17 with $`p \le 29`$; (17) 32 at split $`p < 300`$; (15) 9 at $`p \equiv 1 \pmod 9`$, $`p < 640`$. Zero, with $`p^2`$ dividing: 6, 10, 4, 8, 16, 4, 16, 10 | residue $`\pm 1`$ for $`\rho^{(p-1)/2}`$: 0, but 4/14 for (11), at $`p = 13, 181`$ where $`\rho^{p-1} \equiv 1 \pmod{p^2}`$; $`(2/p)\, H`$ for $`\rho`$: 0. No $`\rho`$ in (15): 1/9, at $`p = 181`$; $`\pm\bigl(\tfrac{p-1}{3}\bigr)!`$ for $`-\Gamma_p(\tfrac23)`$: 0 |
-| (19) | proved, but for odd $`\varphi`$ with $`\varphi(w) = \omega^2`$ | $`L`$ by PARI at all 197 characters of the primes < 62, the 68 with $`\varphi(w) = \omega^2`$ through $`\chi'`$, and at all 97 for $`E^{(-2)}`$ at those < 38; Hecke's sign $`i\,\tau(\varepsilon)/\sqrt{N\mathfrak{f}}`$ at all 197; each step of the proof at all 420 lines of the primes < 80 | $`\theta_{\bar\varphi}`$ for $`\theta_\varphi`$: 1/58, 0/44; $`-\eta`$ for $`\eta`$: 7/420; $`1/u`$ for $`u`$: 28/420; $`\omega \leftrightarrow \omega^2`$: 0/420; sign $`+\varphi(-1)`$ at $`\varphi(w) = \omega^2`$: 0/68 |
+| (19) | proved, but for odd $`\varphi`$ with $`\varphi(w) = \omega^2`$, which (20) gives | $`L`$ by PARI at all 197 characters of the primes < 62, the 68 with $`\varphi(w) = \omega^2`$ through $`\chi'`$, and at all 97 for $`E^{(-2)}`$ at those < 38; Hecke's sign $`i\,\tau(\varepsilon)/\sqrt{N\mathfrak{f}}`$ at all 197; each step of the proof at all 420 lines of the primes < 80 | $`\theta_{\bar\varphi}`$ for $`\theta_\varphi`$: 1/58, 0/44; $`-\eta`$ for $`\eta`$: 7/420; $`1/u`$ for $`u`$: 28/420; $`\omega \leftrightarrow \omega^2`$: 0/420; sign $`+\varphi(-1)`$ at $`\varphi(w) = \omega^2`$: 0/68 |
+| (20) | $`L = 0`$ at $`\varphi(w_1) = \omega^2`$ and at even $`\varphi`$ with $`\varphi(w_1) = \omega`$ proved; the rest reduced to two theta identities per line, checked | $`L`$ by PARI at all 197 characters of the primes < 62; Hecke's sign at all 197; the odd $`\varphi`$ of (19) with $`\varphi(w) = \omega^2`$: 34; the cubic $`\varphi`$ as $`x^3 + y^3 = p, p^2`$: 14; both identities, $`G_1 = 0`$ and the three-term relation at all 420 lines of the primes < 80 | $`\bar\varphi`$ for $`\varphi`$: 0/54, 0/34, 0/34; opposite sign: 0/197; $`-u`$ for $`u`$: 0/420, 0/420; $`\omega \leftrightarrow \omega^2`$: 0/420 |
 
 "zero k": at all k cases where the integer is 0, $`p`$ divides the right side.
 
@@ -226,6 +248,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | [lift.py](laws/lift.py) | (18) but its (17) line | [lift.txt](results/lift.txt) |
 | [rvz7.py](laws/rvz7.py) | (17) and the last line of (18), with PARI | [rvz7.txt](results/rvz7.txt) |
 | [ringclass.py](laws/ringclass.py) | (19), with PARI, and each step of its proof | [ringclass.txt](results/ringclass.txt) |
+| [fermat.py](laws/fermat.py) | (20) and the last case of (19), with PARI, and its lattice identities | [fermat.txt](results/fermat.txt) |
 
 Shared code: [common.py](laws/common.py), [square.py](laws/square.py) for $`\mathbb{Z}[i]`$, [hexagon.py](laws/hexagon.py) for $`\mathbb{Z}[\omega]`$, [taylor.py](laws/taylor.py) for $`T_f`$, mod $`p`$ and exactly, and [twisted.py](laws/twisted.py) for $`E^\pm_m(n)`$.
 
@@ -507,6 +530,47 @@ with $`g`$ the Gauss sum mod $`p`$. So $`W = \kappa\, \varphi(-1)`$ for one $`\k
 
 At $`\varphi(w) \ne \omega^2`$, $`\mathfrak{f} = 2\sqrt{-3}\, p`$, and the same sum, with a factor 2 from $`\mathbb{F}_4`$ and $`a \equiv 2 \pmod 3`$, gives $`W = \varphi(-1)`$. With PARI's normalization, $`W = i\,\tau(\varepsilon)/\sqrt{N\mathfrak{f}}`$ at all 197 characters.
 
+### Law (20)
+
+Take $`q = \bar\pi_1`$, so that $`\varphi(\beta/\bar\beta \bmod \pi_1) = \varphi(\bar\beta/\beta \bmod q)`$ and $`w = w_1^2`$. The Hecke step of (19), with $`\beta \equiv 1 \pmod 3`$ in place of $`\beta \equiv 1 \pmod{2\sqrt{-3}}`$, gives $`L(F \otimes \varphi, 1) = \sum_\lambda \varphi(u)\, F(\mathfrak{b}_\lambda)`$, with $`F(\mathfrak{b}) = \sum 1/\bar\beta`$ over $`\beta \in \mathfrak{b}`$, $`\beta \equiv 1 \pmod 3`$.
+
+**Sixth roots.** Each $`\beta`$ prime to 3 is $`\equiv \zeta_\beta \pmod 3`$ for one sixth root of unity $`\zeta_\beta`$. Let $`G_a(\mathfrak{b}) = \sum \zeta_\beta^a/\bar\beta`$ over $`\beta \in \mathfrak{b}`$ prime to 3. The terms of $`\beta`$ and $`-\beta`$ cancel for even $`a`$, so $`F = (G_1 + G_3 + G_5)/6`$. As $`\zeta_{\omega\beta} = \omega\, \zeta_\beta`$, $`G_a(\omega\mathfrak{b}) = \omega^{a+1} G_a(\mathfrak{b})`$. The line $`\omega\lambda`$ has $`u w`$, so $`\sum_\lambda \varphi(u)\, G_a(\mathfrak{b}_\lambda) = 0`$ unless $`\varphi(w_1) = \omega^{a+1}`$: $`G_5`$ serves $`\varphi(w_1) = 1`$, $`G_3`$ serves $`\omega`$ and $`G_1`$ serves $`\omega^2`$.
+
+**The sign.** Let $`\chi((\beta)) = \beta\, \varphi(\beta/\bar\beta \bmod \pi_1)`$ for $`\beta \equiv 1 \pmod 3`$, so $`L(F \otimes \varphi, s) = L(\chi, s)`$. The generator $`\beta \equiv 1 \pmod 3`$ of $`(x)`$ is $`\bar\zeta_x x`$, so $`\chi((x)) = \varepsilon(x)\, x`$ with
+
+```math
+\varepsilon(x) = \bar\zeta_x\, \varphi(\bar\zeta_x^2 \bmod \pi_1)\, \varphi(x/\bar x \bmod \pi_1).
+```
+
+Its part mod 3, $`\bar\zeta\, \varphi(\bar\zeta^2 \bmod \pi_1)`$ at a unit $`\zeta`$, is trivial on the cube roots of unity, which are $`\equiv 1 \pmod{\sqrt{-3}}`$, only when $`\varphi(w_1) = \omega`$. Then $`\chi`$ is the $`\chi'`$ of (19), as $`\beta\, \varphi(\beta/\bar\beta \bmod \pi_1) = \beta\, \varphi(\bar\beta/\beta \bmod q)`$, and $`W = -\varphi(-1)`$. Otherwise $`\mathfrak{f} = 3p`$ and $`\gamma = 3\sqrt{-3}\, p`$. Write $`x = py + 3z`$, with $`y \bmod 3`$ and $`z \bmod p`$. As $`p \equiv 1 \pmod 3`$, $`x \equiv y \pmod 3`$ and $`x/\bar x \equiv z/\bar z \pmod{\pi_1}`$, so $`\varepsilon(x)`$ is a factor at $`y`$ times $`\varphi(z/\bar z \bmod \pi_1)`$, and $`\mathrm{Tr}(x/\gamma) = \mathrm{Tr}(y/3\sqrt{-3}) + \mathrm{Tr}(z/\sqrt{-3}\, p)`$.
+
+- For $`z = c + d\omega`$, $`\mathrm{Tr}(z/\sqrt{-3}) = d`$, and $`d \equiv (s - t)/r \pmod p`$, with $`(s, t) = (z \bmod \pi_1,\ z \bmod \bar\pi_1)`$ and $`r \equiv \sqrt{-3} \pmod{\pi_1}`$. So the sum over $`z`$ is $`\varphi(-1)\, g(\varphi)\, g(\bar\varphi) = p`$.
+- The sum over $`y`$ runs over the six units, and $`\mathrm{Tr}(y/3\sqrt{-3}) = d_y/3`$.
+
+```math
+\tau(\varepsilon) = p\, (\omega - \omega^2)\, \bigl(\omega^2 \varphi(w_1) - \omega\, \varphi(w_1)^2\bigr) = \begin{cases} 3p & \varphi(w_1) = 1 \\ -3p & \varphi(w_1) = \omega^2. \end{cases}
+```
+
+$`L(\chi, s)`$ is real on the real line, so $`W = \pm 1`$. By Hecke, $`W = \kappa'' \tau(\varepsilon)/(3p)`$, with $`\kappa''`$ fixed by the type at infinity and the argument of $`\gamma`$, so the same at every $`p`$. At $`p = 7`$ the quadratic $`\varphi`$ has $`\varphi(w_1) = 1`$ and $`L(F \otimes \varphi, 1) = 1.1565\ldots \ne 0`$, so $`\kappa'' = 1`$. Hence $`W = -1`$ and $`L(F \otimes \varphi, 1) = 0`$ at $`\varphi(w_1) = \omega^2`$. ∎
+
+**$`G_1 = 0`$.** By the rotation, $`\sum_\lambda \varphi(u)\, G_1(\mathfrak{b}_\lambda)`$ is 0 unless $`\varphi(w_1) = \omega^2`$, the trivial $`\varphi`$ included. At $`\varphi(w_1) = \omega^2`$ it is $`6L(F \otimes \varphi, 1) = 0`$. A function on the $`p - 1`$ lines whose sum against every character is 0 vanishes, so $`G_1(\mathfrak{b}_\lambda) = 0`$ at every line. ∎
+
+**The lines.** At every line, with $`\lambda'`$ the line of $`-u`$,
+
+```math
+\sum_{k \bmod p} \theta_{r(uk)}\, \overline{\theta_{r(k)}} = \frac{3^{5/4}\, p}{4\pi}\, G_5(\mathfrak{b}_\lambda), \qquad \sum_{k \bmod p} \vartheta_{r(uk)}\, \overline{\vartheta_{r(k)}} = \frac{p}{4\pi \cdot 3^{1/4}} \bigl[H(\mathfrak{b}_\lambda) - H(\mathfrak{b}_{\lambda'})\bigr],
+```
+
+with $`H = G_3 + 2G_5`$. These are checked at all 420 lines of the primes below 80, not proved. Summed against the characters, they are (20) for every $`\varphi`$ at once, plus one identity at the trivial $`\varphi`$. (19) proves its own such identities line by line.
+
+**Summing against $`\varphi`$.** The left sides sum to $`|\theta_\varphi|^2`$ and $`|\vartheta_\varphi|^2`$. For odd $`\varphi`$ the $`\lambda'`$ term doubles $`H`$.
+
+- If $`\varphi(w_1) = 1`$, only $`G_5`$ is left: $`6L = \sum \varphi(u)\, G_5`$, which gives the first line and $`c_\varphi = 2 \cdot 3^{3/4}`$.
+- If $`\varphi(w_1) = \omega`$, only $`G_3`$ is left, which gives $`c_\varphi = 3^{3/4}`$.
+- If $`\varphi(w_1) = \omega^2`$, $`H`$ has no part, so $`\vartheta_\varphi = 0`$. As in (19), $`\sum_r \varphi(r)\, (\vartheta_r + \omega^2 \vartheta_{w_1 r} + \omega\, \vartheta_{w_1^2 r})`$ is $`3\vartheta_\varphi`$ there and 0 otherwise, which gives the three-term relation.
+
+With $`q = \bar\pi_1`$, $`\varphi(w) = \varphi(w_1)^2`$, so $`\varphi(w) = \omega^2`$ is $`\varphi(w_1) = \omega`$, where $`L(F \otimes \varphi, s) = L(\chi', s)`$. This gives the relation to (19).
+
 ### Law (13)
 
 Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^3 + y^3 = p`$, with $`c_{3p} = 9`$. This is the analytic order of Ш. PARI's $`L(E_p, 1)/\mathrm{ellbsd}(E_p)`$ agrees at the 47 primes below 2,000.
@@ -517,6 +581,7 @@ Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^
 ### Not proved
 
 - (5), (6), (11), (12), (14) and (16)–(18) are checked only.
+- (20) is reduced to its two per-line theta identities, which are checked only. So are its three-term relation and (19) at odd $`\varphi`$ with $`\varphi(w) = \omega^2`$.
 - (9) and (10) are proved but for the claim that $`M_p/\sqrt{c_2}`$ and $`M'_p`$ are integers, which is checked only.
 - (15) holds up to sign by Rodriguez Villegas and Zagier (RVZ). They prove $`\sqrt{S_p} \equiv \pm(\sqrt{-3})^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\, B_{(p-1)/9} \pmod p`$ and $`S_p < p/2`$.
 
@@ -536,7 +601,7 @@ The rest:
 
 - **(6), (11) and (12).** The same question, with base points $`\theta_4(i)`$, $`\theta_4(\sqrt{-3})`$ and $`\theta_3(\sqrt{-3})`$.
 - **Integrality in (9) and (10).** $`M_p/\sqrt{c_2}`$ and $`M'_p`$ are integers at every $`p`$ checked, with no proof.
-- **(19) at odd $`\varphi`$ with $`\varphi(w) = \omega^2`$.** There $`\theta_\varphi(\tau) = 0`$ but $`W = +1`$, and $`L(E \otimes \varphi, 1) > 0`$ at 33 of the 34 such $`\varphi`$ of the primes below 62. At $`p = 31`$ one vanishes, a double zero. The parity of $`\varphi`$ is the behavior of $`\chi'`$ at 3, and $`\varphi(w)`$ its behavior at 2, so both places differ from the proved cases. $`L`$ comes from $`E_0`$, that is from $`\Theta_K(z/3)`$. No theta product at points $`c\tau + s`$ fits within each prime. That covers odd characters mod 24 at weight 1/2 and even ones at weight 3/2, 27 scales $`c`$, $`s \in \frac{1}{24}\mathbb{Z}`$, and pairs with or without conjugation. Nor does any Hermitian form in the residue-class thetas mod 24 at 17 scales. What theta value is it the square of?
+- **The theta identities of (20).** Proving them line by line, by Hecke's expansion of $`G_3`$ and $`G_5`$ and Poisson summation as for (19), would prove (20) and the last case of (19).
 - **The sign of $`Q_n`$.** At $`n = pq`$, splitting $`k`$ by $`p \mid k`$ and $`q \mid k`$ with Gauss's lemma gives $`Q_n = (\bar\pi_p/\pi_q)_2\, (\bar\pi_q/\pi_p)_2\, V\, Q_p Q_q`$. Here $`V`$ is the same half product over $`k`$ prime to $`n`$. Its square is the product over all $`k`$ prime to $`n`$, which the proof above makes 1, so $`V = \pm 1`$. $`V = +1`$ at 91 of the 210 pairs below 40,000, with no rule in $`p, q \bmod 12`$.
 - **The sign of $`M_p`$.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
 - **Mod p².** (18) lifts every Taylor law. Its factor is $`(\rho^{p-1})^{-1/2}`$ in the theta laws and $`(\rho^{p-1})^{-1/3}`$ in (15), with the factorial lifted to its Teichmüller value. What sets the exponent?
