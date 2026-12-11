@@ -1,0 +1,8 @@
+even phase, all (n, b) with n < 400: 77 pairs at 47 values of n
+  (a) Poisson identity at τ = (b' + 0.37 + 1.3i)/(2n²): 77 of 77; χ(f) for χ(2f) (control): 39
+  (b) 4n²f·w + n²e = ±π̄² and (f/n) = (2/n): 77 of 77
+  (c) θ₀(τ_n + ½) = (2/n) π_n θ₄(i): 77 of 77; no (2/n) (control): 39
+  (d) θ(w)/θ̄(w) = (2/n) π_n/√n: 63 of 63 with θ ≠ 0; no (2/n) (control): 33
+  the controls differ from the law only at n ≡ 5 mod 8
+moduli, L(E_n, 1) and L(E_2n, 1) by PARI against Guo–Ye–Yin and Tunnell, 21 primes below 200: worst relative error 8.5e-15; 19 zero L-values
+moduli, L(E_n, 1) and L(E_2n, 1) by PARI against Guo–Ye–Yin and Tunnell, 42 composite n below 1300: worst relative error 2.5e-14; 36 zero L-values

@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 py="uv run --with numpy --with mpmath python"
 $py laws/lemniscatic.py > results/lemniscatic.txt
+uv run --with numpy --with mpmath --with cypari2 python laws/phase.py > results/phase.txt
 $py laws/lemniscatic_sign.py > results/lemniscatic_sign.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/hexagonal.py > results/hexagonal.txt
 $py laws/hexagonal_sign.py > results/hexagonal_sign.txt

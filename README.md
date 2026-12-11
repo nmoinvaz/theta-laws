@@ -187,7 +187,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 |---|---|---|---|
 | (1) | proved | 211 primes < 3,000; 172 composite $`(n, b)`$ < 1,300 | $`\bar\pi_n`$ for $`\pi_n`$: 0 |
 | (2) | proved | same | $`\bar\pi_n`$ for $`\pi_n`$: 0 |
-| (3) | proved up to sign; $`\theta = 0`$ at $`n \equiv 5 \pmod 8`$ proved | odd: 85 primes, 36 composite; $`\theta = 0`$ at 126, 136; even: 184, 160 | $`\sqrt{\pi_n}`$, no symbol: 44/85, 24/36; even: 39/184 |
+| (3) | proved up to sign, odd and even; $`\theta = 0`$ at $`n \equiv 5 \pmod 8`$ proved | odd: 85 primes, 36 composite; $`\theta = 0`$ at 126, 136; even: 184, 160 | $`\sqrt{\pi_n}`$, no symbol: 44/85, 24/36; even: 39/184 |
 | (4) | $`\Leftrightarrow`$ (3) at primes | odd: 85, 36; even: 184, 160 | no $`\prod (p/q)`$: 16/36 |
 | (5) | checked | 155 primes < 6,000; zero 31; via $`\theta`$ 85 | no $`(-2)^{(p-1)/8}`$: 35/155 |
 | (6) | checked | 340 primes 13–6,000; zero 42; via $`\theta`$ 183 | $`(2/p)`$ for $`2^{-(p-1)/4}`$: 69/340 |
@@ -209,6 +209,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | Script | Laws | Output |
 |---|---|---|
 | [lemniscatic.py](laws/lemniscatic.py) | (1)–(4) | [lemniscatic.txt](results/lemniscatic.txt) |
+| [phase.py](laws/phase.py) | the proof of (3) up to sign, with PARI | [phase.txt](results/phase.txt) |
 | [lemniscatic_sign.py](laws/lemniscatic_sign.py) | (5), (6) | [lemniscatic_sign.txt](results/lemniscatic_sign.txt) |
 | [hexagonal.py](laws/hexagonal.py) | (7)–(10), with PARI | [hexagonal.txt](results/hexagonal.txt) |
 | [hexagonal_sign.py](laws/hexagonal_sign.py) | (11), (12) | [hexagonal_sign.txt](results/hexagonal_sign.txt) |
@@ -256,7 +257,7 @@ Both give $`j(\gamma) = \pi_n`$. ∎
 
 $`\theta(\tau_n) = \sum_r (r/n)\, x_r`$ with $`x_r = \sum_{k \equiv r \ (n)} e^{\pi i k^2 (b+i)/n^2}`$. Jacobi's transformation at $`i`$ gives $`x_{br} = x_r`$. As $`(b/p) = (-1)^{(p-1)/4}`$, $`(b/n) = -1`$ exactly when $`n \equiv 5 \pmod 8`$, and then $`\theta(\tau_n) = -\theta(\tau_n) = 0`$. ∎
 
-### Law (3) up to sign
+### Law (3) up to sign, odd
 
 $`\theta`$ has real coefficients, so $`\theta(\tau_{-b})`$ is the complex conjugate of $`\theta(\tau_b)`$. Poisson summation and the Fricke relation for $`\theta_0`$ use
 
@@ -277,6 +278,41 @@ Guo–Ye–Yin's $`L(E_n, 1) = \pi |\theta(\tau_n)|^2/(4\sqrt2\, n)`$ and Tunnel
 ```
 
 At $`n \equiv 5 \pmod 8`$ both sides of (3) vanish. ∎
+
+### Law (3) up to sign, even
+
+Let $`b' = b + n^2`$, which is odd, $`m' = (b'^2 + 1)/n^2`$, $`w = \tau_n + \tfrac12 = (b' + i)/(2n^2)`$ and $`\chi = (\cdot/n)`$. The form $`n^2e^2 + 4b'ef + 4m'f^2`$ is primitive of discriminant $`-16`$, so it represents 1. Then
+
+```math
+M = \begin{pmatrix} n^2 e & -m'f - b'e \\ 4n^2 f & n^2 e \end{pmatrix}, \qquad \det M = n^2,
+```
+
+maps $`w`$ to $`-\bar w`$. As $`\gcd(f, n) = 1`$, Poisson summation over $`k \bmod 4|f|n`$ splits by CRT. The part mod $`n`$ is the Gauss sum $`\chi(2f)\sqrt n`$. The part mod $`4f`$ is the same for $`\theta`$ and $`\theta_0`$, and the phase it puts on each term cancels, as $`n^2 e \equiv e^{-1} \pmod{4f}`$. So for all $`\tau`$:
+
+```math
+\frac{\theta(M\tau)}{\theta_0(M\tau)} = \frac{\chi(2f)}{\sqrt n} \cdot \frac{\theta(\tau)}{\theta_0(n^2\tau)}.
+```
+
+At $`\tau = w`$, $`\theta(-\bar w)`$ is the conjugate of $`\theta(w)`$, and $`\theta_0(n^2 w) = \theta_0(\tfrac{1+i}{2}) = \theta_4(i)`$.
+
+- $`4n^2 f w + n^2 e = n^2 e + 2f(b' + i)`$ has norm $`n^2`$ and is divisible by $`\bar\pi_n^2`$, so it is $`u\bar\pi_n^2`$ for a unit $`u`$. Its imaginary part is even and $`\bar\pi_n^2`$ has odd real part, so $`u = \pm 1`$. Mod $`\pi_n`$ it is $`4fi`$, so $`(f/n) = (i/\pi_n)_2 = (2/n)`$.
+- $`\theta_0(w) = (2/n)\, \pi_n\, \theta_4(i)`$. Conjugating the matrix $`\gamma`$ of (2) by $`\tau \mapsto \tau + \tfrac12`$ gives $`\gamma' \in \Gamma_0(4)`$ that maps $`\tfrac{1+i}{2}`$ to $`w`$, with $`d' = d - c/2`$ and the same $`c\tau + d`$. Shimura's $`(c/d')`$ is $`(c/d)`$ times $`-1`$ exactly when $`d' \equiv d + 4 \pmod 8`$, that is, when $`n \equiv 5 \pmod 8`$. Reciprocity gives the same when $`d' < 0`$, where $`c > 0`$.
+
+With $`\chi(2) = (2/n)`$:
+
+```math
+\frac{\bar\theta(w)}{\theta(w)} = \frac{\chi(2f)}{\sqrt n} \cdot \frac{\bar\theta_0(w)}{\theta_4(i)} = (2/n)\, \frac{\bar\pi_n}{\sqrt n}, \qquad \theta(w)^2 = (2/n)\, \frac{\pi_n}{\sqrt n}\, |\theta(w)|^2.
+```
+
+Guo–Ye–Yin's $`L(E_{2n}, 1) = \pi |\theta(w)|^2/(2\sqrt2\, n)`$ and Tunnell's formula give $`|\theta(w)| = \tfrac{\theta_4(i)}{2}\, |C - 2D|\, n^{1/4}`$, which PARI confirms at the same 21 primes and 42 composite $`n`$. With (1) and $`(-2/\pi_n)_4^2 = (2/n)`$:
+
+```math
+\theta(\tau_n + \tfrac12)^2 = \Bigl((-2/\pi_n)_4\, \tfrac{\theta_4(i)}{2}\, (C - 2D)\, P_n\Bigr)^2.
+```
+
+So the even law of (3) holds up to sign. ∎
+
+[phase.py](laws/phase.py) checks each step at all 77 pairs $`(n, b)`$ with $`n < 400`$.
 
 ### Laws (3) and (4) are equivalent at primes
 
@@ -355,7 +391,6 @@ The rest:
 
 - **(6), (11) and (12).** The same question, with base points $`\theta_4(i)`$, $`\theta_4(\sqrt{-3})`$ and $`\theta_3(\sqrt{-3})`$.
 - **(9) and (10).** The Fricke route fails. It takes $`\tau`$, of discriminant $`-3`$, to discriminant $`-48`$, and no element of $`\Gamma_0(4p^2)`$ maps it back.
-- **The even law of (3).** Its phase has no proof.
 - **(7) at composite n.** $`Q_n = \pm Q_p Q_q`$, and no product of sextic symbols gives the sign.
 - **The sign of $`M_p`$.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
 - **Mod p².** (18) lifts every Taylor law. Its factor is $`(\rho^{p-1})^{-1/2}`$ in the theta laws and $`(\rho^{p-1})^{-1/3}`$ in (15), with the factorial lifted to its Teichmüller value. What sets the exponent?
