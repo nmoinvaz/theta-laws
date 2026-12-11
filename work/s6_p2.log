@@ -1,0 +1,24 @@
+19
+37
+73
+109
+127
+163
+181
+199
+271
+307
+GK Gamma_p(2/3)^3 rho = 1 mod p^2                             10 of  10
+GK ctl j!^3 rho = -1 mod p^2 (should fail mod p^2)             0 of  10
+C3 27 t t' = rho^(1-p) B B'  (mod p^2)                        10 of  10
+C2 t'^3 = -rho^(2-p) B'^3/(81 s3)                              7 of   7
+C2 ctl exponent 2-2p                                           0 of   7
+L15 (15) mod p^2                                              10 of  10
+L21 (21) mod p^2                                              10 of  10
+L21 ctl no eps [t'!=0, eps=-1]                                 6 of   7
+L21 ctl exponent of rho -(p-1)^2/6.. -> 2(p-1)^2/3             0 of   7
+C3 ctl exponent 1-2p  [rho^(p-1)!=1, t t' !=0]                 0 of   3
+C1 t^3 = rho^(1-2p) B^3/(81 s3)                                5 of   5
+C1 ctl exponent 1-p                                            0 of   5
+L15 ctl rho -> 1  [rho^(p-1)!=1, t!=0]                         0 of   4
+L15 ctl j! for -Gamma_p [t!=0]                                 0 of   5
