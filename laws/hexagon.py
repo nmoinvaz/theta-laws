@@ -57,6 +57,17 @@ def mul(u, v):
     return u[0] * v[0] - u[1] * v[1], u[0] * v[1] + u[1] * v[0] - u[1] * v[1]
 
 
+def sign4(z):
+    """the sign ε = ±1 with ε·z ≡ ω^k or ω^k (1 + 2ω) mod 4 for some k, for z = (a, b) = a + bω prime to 2"""
+    for _ in range(3):
+        if (z[0] % 4, z[1] % 4) in ((1, 0), (1, 2)):
+            return 1
+        if (z[0] % 4, z[1] % 4) in ((3, 0), (3, 2)):
+            return -1
+        z = mul(z, (0, 1))
+    raise ValueError("not prime to 2")
+
+
 def divides(q, z):
     """whether q | z in Z[ω], exactly"""
     n = q[0] * q[0] - q[0] * q[1] + q[1] * q[1]

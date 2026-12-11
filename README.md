@@ -130,11 +130,17 @@ Let $`p \equiv 1 \pmod 9`$ be prime and $`\pi_1 = -(a + b\omega)`$ primary of no
 \begin{aligned}
 \text{(13)}\quad & S_p = |R_p|^2 / (27\, p^{2/3}) \text{ is a square, and } S_p = 0 \text{ when } p = n^3 - (n-1)^3 \\[6pt]
 \text{(14)}\quad & R_p\, p^{2/3} / g^2 = 3\sqrt{-3}\; \omega^{(a+1)/3}\, t_p, \qquad t_p \in \mathbb{Z}, \quad t_p^2 = S_p \\[6pt]
-\text{(15)}\quad & t_p \equiv (2\omega + 1)^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\; B_{(p-1)/9} \pmod{\bar\pi_1}
+\text{(15)}\quad & t_p \equiv (2\omega + 1)^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\; B_{(p-1)/9} \pmod{\bar\pi_1} \\[6pt]
+\text{(21)}\quad & S'_p = |R'_p|^2 / (27\, p^{1/3}), \qquad R'_p\, p^{1/3} / g = 3\sqrt{-3}\; \omega^{-(a+1)/3}\, t'_p, \qquad t'_p \in \mathbb{Z}, \quad t'^2_p = S'_p \\
+& \varepsilon\, t'_p \equiv -(2\omega + 1)^{(p-19)/6}\, B_{(p-1)/18} \big/ \bigl(\tfrac{p-1}{3}\bigr)! \pmod{\bar\pi_1}
 \end{aligned}
 ```
 
 $`g^2`$ replaces Rosu's $`\pi^{2/3}`$, and $`\omega^{(a+1)/3}`$ replaces her chosen cube root of unity. $`S_p < p/2`$, so (15) fixes the sign of $`t_p`$.
+
+- In (21), $`R'_p = \sum_r (r/\pi_1)_3\, \theta_r/\theta_0`$ takes the conjugate character, and $`S'_p`$ is the analytic order of Ш of $`x^3 + y^3 = p^2`$. $`t'_p`$ is RVZ's integer $`R_{\mathcal{A}}`$ at an ideal of norm $`p^2`$ (their Remark 2).
+- $`\varepsilon = \pm 1`$ with $`\varepsilon\, \pi_1 \equiv \omega^k`$ or $`\omega^k (1 + 2\omega) \pmod 4`$ for some $`k`$.
+- (15) uses $`L_{(2p+1)/3} = B_{(p-1)/9}^2`$ and (21) uses $`L_{(p+2)/3} = B_{(p-1)/18}^2`$, in RVZ's notation $`L_k`$ for $`L(\psi^{2k-1}, k)`$.
 
 ### Ring class twists of x³ + y³ = 1
 
@@ -189,7 +195,7 @@ Let $`\rho`$ be the unit root of Frobenius at $`p`$, mod $`p^2`$:
 - over $`\mathbb{Z}[\omega]`$, $`\rho = a + b\tilde\omega`$ for $`a + b\omega`$ of norm $`p`$, with $`\tilde\omega = (-1 + \tilde s\, \tilde i)/2`$ from the lifts $`\tilde s`$ of $`\sqrt3`$ and $`\tilde i`$ of $`i`$ in use, and $`a + b\tilde\omega \not\equiv 0 \pmod p`$; every associate gives the same $`\rho^{(p-1)/2}`$;
 - over $`\mathbb{Q}(\sqrt{-7})`$, $`\rho_7 = (a/7)(a + b\tilde s)/2`$ with $`a^2 + 7b^2 = 4p`$ and $`\tilde s^2 \equiv -7 \pmod{p^2}`$, signed so that $`\rho_7 \not\equiv 0 \pmod p`$. This is $`\psi`$ of the prime of norm $`p`$.
 
-In (5), (6), (11), (12), (16) and (17), replace $`m`$ by $`pm`$ in every exponent and index, lift every root mod $`p`$ to a root mod $`p^2`$, and multiply the Taylor side by $`\rho^{-(p-1)/2}`$. Each law then holds mod $`p^2`$. (15) lifts with two more changes, in its line below:
+In (5), (6), (11), (12), (16) and (17), replace $`m`$ by $`pm`$ in every exponent and index, lift every root mod $`p`$ to a root mod $`p^2`$, and multiply the Taylor side by $`\rho^{-(p-1)/2}`$. Each law then holds mod $`p^2`$. (15) and (21) lift with two more changes, in their lines below:
 
 ```math
 \begin{aligned}
@@ -197,7 +203,8 @@ In (5), (6), (11), (12), (16) and (17), replace $`m`$ by $`pm`$ in every exponen
 & 2\sqrt3\, M_p \equiv (3/i)^{pm}\, \rho^{-(p-1)/2}\, T^{(pm)}_{\theta_4}(\sqrt{-3}), \qquad 2 M'_p \equiv (3/2i)^{pm}\, \rho^{-(p-1)/2}\, T^{(pm)}_{\theta_3}(\sqrt{-3}) \\
 & (A - 2B)_{np} \equiv \tilde r^{pm}\, \pi_n(\tilde r)^{2pm}\, E^+_{pm}(n)(\tilde r)\, \rho^{-(p-1)/2}, \qquad (C - 2D)_{np} \equiv 2^{-pm}\, \pi_n(\tilde r)^{2pm}\, E^-_{pm}(n)(\tilde r)\, \rho^{-(p-1)/2} \\
 & (-2)^{pm}\, S(\chi)(\tilde r)\, B(1, p) \equiv 2\, \rho_7^{-(p-1)/2}\, B(2pm+1), \qquad (-7/p) = 1 \\
-& t_p \equiv -\Gamma_p(\tfrac23)\, (2\tilde\omega + 1)^{(p(p-1)-9)/3}\, B_{p(p-1)/9}\, \rho^{2(p-1)^2/3} \pmod{\bar\pi_1^2}
+& t_p \equiv -\Gamma_p(\tfrac23)\, (2\tilde\omega + 1)^{(p(p-1)-9)/3}\, B_{p(p-1)/9}\, \rho^{2(p-1)^2/3} \pmod{\bar\pi_1^2} \\
+& \varepsilon\, t'_p \equiv -(2\tilde\omega + 1)^{(p(p-1)-18)/6}\, B_{p(p-1)/18}\, \rho^{(p-1)^2/3} \big/ \bigl(-\Gamma_p(\tfrac23)\bigr) \pmod{\bar\pi_1^2}
 \end{aligned}
 ```
 
@@ -205,8 +212,10 @@ In (5), (6), (11), (12), (16) and (17), replace $`m`$ by $`pm`$ in every exponen
 - Powers such as $`8^{pm}`$ and $`(3/i)^{pm}`$ are the roots of unity mod $`p^2`$ that reduce to $`8^m`$ and $`(3/i)^m`$. $`\rho^{(p-1)/2} \equiv \pm 1 \pmod p`$, so mod $`p^2`$ only its $`p`$-adic part is new.
 - Katz's $`E_{p-1}(i)`$ agrees with $`\rho`$ only mod $`p`$: with $`(2/p)\, H`$ for $`\rho`$, the first line fails.
 - At inert $`p`$ below 200, $`p`$ divides $`B(2pm+1)`$, and the $`B(1, p)`$ line has no analog.
-- In the (15) line, $`m = (p-1)/9`$, $`\tilde\omega`$ lifts $`\omega \bmod \bar\pi_1`$, and $`\rho = \pi_1(\tilde\omega)`$. The factorial $`\bigl(\tfrac{p-1}{3}\bigr)!`$ becomes $`-\Gamma_p(\tfrac23)`$, Morita's $`p`$-adic Gamma function. Mod $`p^2`$ that is $`-(-1)^N \prod j`$ over $`0 < j < N`$ prime to $`p`$, where $`3N \equiv 2 \pmod{p^2}`$ and $`0 < N < p^2`$.
-- $`\rho^{2(p-1)^2/3}`$ is $`(\rho^{p-1})^{-2/3}`$ mod $`p^2`$. $`\Gamma_p(\tfrac23)`$ carries $`(\rho^{p-1})^{1/3}`$: its $`p`$-adic logarithm is $`-\tfrac13`$ that of $`\rho`$ at all 19 primes $`p \equiv 1 \pmod{18}`$ below 640. So with the Teichmüller lift $`\bigl(\tfrac{p-1}{3}\bigr)!^{\,p}`$ in place of $`-\Gamma_p(\tfrac23)`$, the factor is $`(\rho^{p-1})^{-1/3}`$. The theta laws carry $`(\rho^{p-1})^{-1/2}`$, times a sign.
+- In the (15) and (21) lines, $`m = (p-1)/9`$ and $`(p-1)/18`$, $`\tilde\omega`$ lifts $`\omega \bmod \bar\pi_1`$, and $`\rho = \pi_1(\tilde\omega)`$. The factorial $`\bigl(\tfrac{p-1}{3}\bigr)!`$ becomes $`-\Gamma_p(\tfrac23)`$, Morita's $`p`$-adic Gamma function. Mod $`p^2`$ that is $`-(-1)^N \prod j`$ over $`0 < j < N`$ prime to $`p`$, where $`3N \equiv 2 \pmod{p^2}`$ and $`0 < N < p^2`$.
+- Mod $`p^2`$, $`\rho^{2(p-1)^2/3}`$ is $`(\rho^{p-1})^{-2/3}`$ and $`\rho^{(p-1)^2/3}`$ is $`(\rho^{p-1})^{-1/3}`$. The theta laws carry $`(\rho^{p-1})^{-1/2}`$, times a sign.
+- Each line carries $`(\rho^{p-1})^{-2k/(p-1)}`$, where $`k`$ is the index of its Taylor coefficient. That index is $`(p-1)/4`$ in the theta laws. $`B_n = a_{3n}(0)`$ is the $`3n`$-th Taylor coefficient of $`\eta`$ at $`\omega`$ (RVZ, Theorems 3 and 4), so the index is $`(p-1)/3`$ in (15) and $`(p-1)/6`$ in (21). The rule gave $`-\tfrac13`$ for (21) before it was checked.
+- $`\Gamma_p(\tfrac23)`$ carries $`(\rho^{p-1})^{1/3}`$: its $`p`$-adic logarithm is $`-\tfrac13`$ that of $`\rho`$ at all 19 primes $`p \equiv 1 \pmod{18}`$ below 640. With the Teichmüller lift $`\bigl(\tfrac{p-1}{3}\bigr)!^{\,p}`$ in place of $`-\Gamma_p(\tfrac23)`$, the exponents become $`-\tfrac13`$ in (15) and $`-\tfrac23`$ in (21).
 
 ### Status
 
@@ -229,9 +238,10 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (13) | proved, from Rosu, RVZ and Coates–Wiles | 127 primes < 6,000; $`S_p = 0`$ at all 15 $`n^3 - (n-1)^3`$; Ш by PARI at 47 < 2,000 | $`(r/\pi_1)_3`$: 12 |
 | (14) | checked | 78 | no $`\omega^{(a+1)/3}`$: 25/78 |
 | (15) | up to sign by RVZ; sign checked | 78; zero 49 | $`\omega \bmod \pi_1`$: 0 |
+| (21) | checked | 127 primes < 6,000; Ш by PARI at 47 < 2,000; $`t'_p`$ and its sign at 115; zero 12 | $`(r/\bar\pi_1)_3`$ against PARI: 1/47; $`\omega^{(a+1)/3}`$: 35/115; no $`\varepsilon`$: 57/115 |
 | (16) | checked | $`(p, r)`$ at 9 bases $`n \le 85`$, $`p \le 241`$: 128 for $`A-2B`$, 348 for $`C-2D`$; zero 284, 64. By CRT, both counts at all 210 $`n < 3{,}000`$ with two or more primes | no $`\pi_n(r)^{2m}`$: 61/128, 182/348; by CRT, 36 of the 126 nonzero |
 | (17) | checked | both $`\chi`$ at the 80 primes $`p \equiv 1 \pmod 4`$ below 1,000: 60 split, 88 inert; zero 12. RVZ's table at 21; $`L`$ by PARI at 21 | $`B(2m-1)`$ for $`B(2m+1)`$: 0/148 |
-| (18) | checked | each line at both lifts of its root: (5) 18 and (6) 48 at $`p < 300`$; (11) 14 and (12) 28 at $`p \equiv 1 \pmod{12}`$, $`p < 200`$; (16) 2 and 14 at bases 5, 13, 17 with $`p \le 29`$; (17) 32 at split $`p < 300`$; (15) 9 at $`p \equiv 1 \pmod 9`$, $`p < 640`$. Zero, with $`p^2`$ dividing: 6, 10, 4, 8, 16, 4, 16, 10 | residue $`\pm 1`$ for $`\rho^{(p-1)/2}`$: 0, but 4/14 for (11), at $`p = 13, 181`$ where $`\rho^{p-1} \equiv 1 \pmod{p^2}`$; $`(2/p)\, H`$ for $`\rho`$: 0. No $`\rho`$ in (15): 1/9, at $`p = 181`$; $`\pm\bigl(\tfrac{p-1}{3}\bigr)!`$ for $`-\Gamma_p(\tfrac23)`$: 0 |
+| (18) | checked | each line at both lifts of its root: (5) 18 and (6) 48 at $`p < 300`$; (11) 14 and (12) 28 at $`p \equiv 1 \pmod{12}`$, $`p < 200`$; (16) 2 and 14 at bases 5, 13, 17 with $`p \le 29`$; (17) 32 at split $`p < 300`$; (15) 9 and (21) 16 at $`p \equiv 1 \pmod 9`$, $`p < 640`$. Zero, with $`p^2`$ dividing: 6, 10, 4, 8, 16, 4, 16, 10, 3 | residue $`\pm 1`$ for $`\rho^{(p-1)/2}`$: 0, but 4/14 for (11), at $`p = 13, 181`$ where $`\rho^{p-1} \equiv 1 \pmod{p^2}`$; $`(2/p)\, H`$ for $`\rho`$: 0. No $`\rho`$ in (15): 1/9, at $`p = 181`$; $`\pm\bigl(\tfrac{p-1}{3}\bigr)!`$ for $`-\Gamma_p(\tfrac23)`$: 0. In (21), no $`\rho`$, and the exponents $`-\tfrac23`$ and $`-\tfrac12`$ for $`-\tfrac13`$: 0/16 each |
 | (19) | proved; at odd $`\varphi`$ with $`\varphi(w) = \omega^2`$ through (20) | $`L`$ by PARI at all 197 characters of the primes < 62, the 68 with $`\varphi(w) = \omega^2`$ through $`\chi'`$, and at all 97 for $`E^{(-2)}`$ at those < 38; Hecke's sign $`i\,\tau(\varepsilon)/\sqrt{N\mathfrak{f}}`$ at all 197; each step of the proof at all 420 lines of the primes < 80 | $`\theta_{\bar\varphi}`$ for $`\theta_\varphi`$: 1/58, 0/44; $`-\eta`$ for $`\eta`$: 7/420; $`1/u`$ for $`u`$: 28/420; $`\omega \leftrightarrow \omega^2`$: 0/420; sign $`+\varphi(-1)`$ at $`\varphi(w) = \omega^2`$: 0/68 |
 | (20) | proved | $`L`$ by PARI at all 197 characters of the primes < 62; Hecke's sign at all 197; the odd $`\varphi`$ of (19) with $`\varphi(w) = \omega^2`$: 34; the cubic $`\varphi`$ as $`x^3 + y^3 = p, p^2`$: 14; both identities, their closed forms, $`G_1 = 0`$ and the three-term relation at all 420 lines of the primes < 80; the Poisson phases at all 69,290 (line, $`\gamma`$); Hecke's tables, and the divisor sums to 2,000 | $`\bar\varphi`$ for $`\varphi`$: 0/54, 0/34, 0/34; opposite sign: 0/197; $`-u`$ for $`u`$: 0/420, 0/420; $`z + 1`$: 8/420, all at $`\lambda = 1`$; $`x_9 \equiv 2 \pmod 9`$: 15/420; other phase signs: 23,370/69,290, 36,326/69,290; $`\omega \leftrightarrow \omega^2`$: 0/420 |
 
@@ -244,7 +254,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | [lemniscatic_sign.py](laws/lemniscatic_sign.py) | (5), (6) | [lemniscatic_sign.txt](results/lemniscatic_sign.txt) |
 | [hexagonal.py](laws/hexagonal.py) | (7)–(10), with PARI; the sign of $`Q_n`$ and the phases in (9), (10) | [hexagonal.txt](results/hexagonal.txt) |
 | [hexagonal_sign.py](laws/hexagonal_sign.py) | (11), (12) | [hexagonal_sign.txt](results/hexagonal_sign.txt) |
-| [cubic.py](laws/cubic.py) | (13)–(15), with PARI | [cubic.txt](results/cubic.txt) |
+| [cubic.py](laws/cubic.py) | (13)–(15) and (21), with PARI | [cubic.txt](results/cubic.txt) |
 | [composite.py](laws/composite.py) | (16) | [composite.txt](results/composite.txt) |
 | [lift.py](laws/lift.py) | (18) but its (17) line | [lift.txt](results/lift.txt) |
 | [rvz7.py](laws/rvz7.py) | (17) and the last line of (18), with PARI | [rvz7.txt](results/rvz7.txt) |
@@ -645,7 +655,7 @@ Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^
 
 ### Not proved
 
-- (5), (6), (11), (12), (14) and (16)–(18) are checked only.
+- (5), (6), (11), (12), (14), (16)–(18) and (21) are checked only.
 - (15) holds up to sign by Rodriguez Villegas and Zagier (RVZ). They prove $`\sqrt{S_p} \equiv \pm(\sqrt{-3})^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\, B_{(p-1)/9} \pmod p`$ and $`S_p < p/2`$.
 
 ## 3. Open questions
@@ -664,7 +674,7 @@ The rest:
 
 - **(6), (11) and (12).** The same question, with base points $`\theta_4(i)`$, $`\theta_4(\sqrt{-3})`$ and $`\theta_3(\sqrt{-3})`$.
 - **The sign of $`M_p`$.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
-- **Mod p².** (18) lifts every Taylor law. Its factor is $`(\rho^{p-1})^{-1/2}`$ in the theta laws and $`(\rho^{p-1})^{-1/3}`$ in (15), with the factorial lifted to its Teichmüller value. What sets the exponent?
+- **Mod p².** Every lift in (18) carries $`(\rho^{p-1})^{-2k/(p-1)}`$ for its Taylor index $`k`$. Why the period $`\Omega^{2k}`$ of the $`k`$-th coefficient enters as $`\rho^{-2k}`$ is the $`p`$-adic step of the first question, at level $`p^2`$.
 
 ## 4. Sources
 

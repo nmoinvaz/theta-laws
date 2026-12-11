@@ -3,3 +3,6 @@
 (13) S_p = L(E_p, 1)/ellbsd(E_p) by PARI at 47 of the 47 primes below 2,000, with (·/π₁)₃ (control) at 1
 (14) R_p·p^(2/3)/(3√−3·ω^((a+1)/3)·g²) an integer t_p with t_p² = S_p at 78 of the 78 with S_p ≠ 0; without ω^((a+1)/3) (control) at 25
 (15) t_p ≡ RVZ mod π̄₁ at 78 of 78; p divides the right side at 49 of the 49 with S_p = 0; with ω mod π₁ (control) at 0
+(21) S'_p a square at 127 of 127; S'_p = L(E, 1)/ellbsd(E) for x³ + y³ = p² by PARI at 47 of the 47 below 2,000, with (·/π̄₁)₃ (control) at 1
+(21) R'_p·p^(1/3)/(3√−3·ω^(−(a+1)/3)·g) an integer t'_p with t'_p² = S'_p at 115 of the 115 with S'_p ≠ 0; with ω^((a+1)/3) (control) at 35
+(21) ε·t'_p ≡ −(2ω + 1)^((p−19)/6)·B_((p−1)/18)/((p−1)/3)! mod π̄₁ at 115 of 115; p divides the right side at 12 of the 12 with S'_p = 0; without ε (control) at 57

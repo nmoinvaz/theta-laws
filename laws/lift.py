@@ -1,4 +1,4 @@
-"""Law 18: (5), (6), (11), (12), (15) and (16) mod p², with Taylor index pm and the unit root of Frobenius.
+"""Law 18: (5), (6), (11), (12), (15), (16) and (21) mod p², with Taylor index pm and the unit root of Frobenius.
 
 The rule: replace m = (p − 1)/4 by pm in every exponent and index, lift each root mod p to a root mod p², and multiply
 the Taylor side by ρ^(−(p−1)/2), where ρ is the unit root of Frobenius at p: π(r̃) over Z[i], with π primary of norm p
@@ -12,10 +12,15 @@ any associate gives the same ρ^((p−1)/2). Then, mod p²:
               (C − 2D)_np ≡ 2^(−pm) π_n(r̃)^(2pm) E⁻_pm(n)(r̃) ρ^(−(p−1)/2)
     (15)      t_p ≡ −Γ_p(2/3) (2ω̃ + 1)^((p(p−1)−9)/3) B_(p(p−1)/9) ρ^(2(p−1)²/3)   (mod π̄₁²),  m = (p − 1)/9
 
-In (15) the factorial ((p−1)/3)! becomes −Γ_p(2/3), Morita's p-adic Gamma, and ρ = π₁(ω̃) enters as (ρ^(p−1))^(−2/3),
-which is ρ^(2(p−1)²/3) mod p².
+    (21)      ε t'_p ≡ −(2ω̃ + 1)^((p(p−1)−18)/6) B_(p(p−1)/18) ρ^((p−1)²/3) / (−Γ_p(2/3))   (mod π̄₁²)
+
+In (15) and (21) the factorial ((p−1)/3)! becomes −Γ_p(2/3), Morita's p-adic Gamma, and ρ = π₁(ω̃) enters as
+(ρ^(p−1))^(−2/3), which is ρ^(2(p−1)²/3) mod p², and as (ρ^(p−1))^(−1/3), which is ρ^((p−1)²/3). In every law the
+exponent is −2k/(p − 1) for the Taylor index k: (p − 1)/4 in the theta laws, (p − 1)/3 for B_((p−1)/9) = a_((p−1)/3)(0)
+in (15), and (p − 1)/6 for B_((p−1)/18) in (21).
 
 Controls: ρ^((p−1)/2) replaced by its residue ±1, and at (15) ρ left out; at (15) also ±((p−1)/3)! for −Γ_p(2/3);
+at (21) ρ left out, and the exponents −2/3 of (15) and −1/2 of the theta laws in place of −1/3;
 at (5) and (6) also ρ replaced by (2/p)·H, with
 H = E_{p−1}(i)/θ₃(i)^(2(p−1)) from the Weierstrass recurrence of Z[i], where G₆ = 0. That is Katz's normalization,
 and it agrees with ρ mod p.
@@ -30,7 +35,7 @@ from fractions import Fraction
 
 from common import isprime, legendre
 from cubic import gauss3, rosu, rvz_b
-from hexagon import W
+from hexagon import W, sign4
 from hexagon import primary as primary3
 from hexagonal_sign import integers
 from square import ggcd, primary, tunnell
@@ -207,6 +212,30 @@ def cubic(top, t):
         t.add("15", tp, (law - tp) % mod == 0, (g * core - tp) % mod == 0, fact)
 
 
+def cubic2(top, t):
+    for p in (p for p in range(19, top, 18) if isprime(p)):
+        a, b = primary3(p)
+        _, rc, w1 = rosu(p, a, b)
+        mod = p * p
+        wb = w1 * w1 % p                                            # ω mod π̄₁
+        wt = wb
+        for _ in range(3):
+            wt = (wt - (wt * wt + wt + 1) * pow(2 * wt + 1, -1, mod)) % mod
+        rho = next(v for v in ((-(a + b * wt)) % mod, (-(a + b * (-1 - wt))) % mod) if v % p)
+        g = -gamma_p(2 * pow(3, -1, mod) % mod, p, mod)
+        core = -pow((2 * wt + 1) % mod, (p * (p - 1) - 18) // 6, mod) * rvz_b(p * (p - 1) // 18, mod) \
+            * pow(g, -1, mod) % mod
+        law = core * pow(rho, (p - 1) ** 2 // 3, mod) % mod
+        if round(abs(rc) ** 2 / (27 * p ** (1 / 3))) == 0:
+            t.add("21", 0, law == 0)
+            continue
+        gs = gauss3(p, wb)
+        tq = sign4((-a, -b)) * round((rc * p ** (1 / 3) / (3j * math.sqrt(3) * gs * W ** ((-(a + 1) // 3) % 3))).real)
+        t.add("21", tq, (law - tq) % mod == 0, (core - tq) % mod == 0,
+              (core * pow(rho, 2 * (p - 1) ** 2 // 3, mod) - tq) % mod == 0,
+              (core * pow(rho, (p - 1) ** 2 // 2, mod) - tq) % mod == 0)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=300)
@@ -219,6 +248,7 @@ def main():
     congruent(args.max, t)
     hexagonal(args.hex, t)
     cubic(args.cubic, t)
+    cubic2(args.cubic, t)
     twisted([int(x) for x in args.bases.split(",")], [int(x) for x in args.primes.split(",")], t)
     print(f"H = E_(p−1)(i)/θ₃(i)^(2(p−1)) is a p-adic unit and ρ ≡ (2/p) H mod p at every prime 5 ≤ p < {args.max}")
     res, katz = "residue ±1 for ρ^((p−1)/2)", "(2/p) H for ρ"
@@ -227,6 +257,8 @@ def main():
     print(t.line("lift of (11), M_p", "11", f"p ≡ 1 mod 12 below {args.hex}, both s̃", [res]))
     print(t.line("lift of (12), M'_p", "12", f"(p, b) with p ≡ 1 mod 12 below {args.hex}, both i", [res]))
     print(t.line("lift of (15), t_p", "15", f"p ≡ 1 mod 9 below {args.cubic}", ["no ρ", "±((p−1)/3)! for −Γ_p(2/3)"]))
+    print(t.line("lift of (21), t'_p", "21", f"p ≡ 1 mod 9 below {args.cubic}",
+                 ["no ρ", "(ρ^(p−1))^(−2/3) of (15)", "(ρ^(p−1))^(−1/2) of the theta laws"]))
     where = f"bases {args.bases}, p in {args.primes}, p ∤ n, both r̃"
     print(t.line("lift of (16), (A − 2B)_np", "16+", where, [res]))
     print(t.line("lift of (16), (C − 2D)_np", "16−", where, [res]))
