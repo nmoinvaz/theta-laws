@@ -10,7 +10,7 @@ uv run --with numpy --with mpmath --with cypari2 python laws/hexagonal.py > resu
 $py laws/hexagonal_sign.py > results/hexagonal_sign.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/cubic.py > results/cubic.txt
 $py laws/composite.py > results/composite.txt
-uv run --with numpy --with mpmath --with cypari2 python laws/lift.py > results/lift.txt
+uv run --with numpy --with mpmath --with cypari2 python laws/lift.py --odd 800 > results/lift.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/rvz7.py > results/rvz7.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/ringclass.py > results/ringclass.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/fermat.py > results/fermat.txt

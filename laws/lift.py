@@ -15,26 +15,30 @@ any associate gives the same ρ^((p−1)/2). Then, mod p²:
     (21)      ε t'_p ≡ −(2ω̃ + 1)^((p(p−1)−18)/6) B_(p(p−1)/18) ρ^((p−1)²/3) / (−Γ_p(2/3))   (mod π̄₁²)
 
     (22)      9T ≡ B_(p(p−1)/36) B_(5p(p−1)/36) ρ^(−(p−1))   (mod p²),  p ≡ 1 mod 36
+    (23)      T ≡ σ (−3)^(3n₁) c_n₁ c_n₅ ρ^(−(p−1))   (mod p²),  p ≡ 19 mod 36,  n₁ = (p(p−1) − 6)/12,  n₅ = 5n₁ + 2
 
     (24), (25)  8U ≡ T_θ₃(i) at pm · T_θ₃(i) at 3pm · ρ^(−(p−1)),  2W ≡ T_θ₄(i) at pm · T_θ₄(i) at 3pm · ρ^(−(p−1))
                 (mod p²),  m = (p − 1)/8
 
 In (15) and (21) the factorial ((p−1)/3)! becomes −Γ_p(2/3), Morita's p-adic Gamma, and ρ = π₁(ω̃) enters as
 (ρ^(p−1))^(−2/3), which is ρ^(2(p−1)²/3) mod p², and as (ρ^(p−1))^(−1/3), which is ρ^((p−1)²/3). In every law the
-exponent is −2k/(p − 1) for the Taylor index k: (p − 1)/4 in the theta laws, (p − 1)/3 for B_((p−1)/9) = a_((p−1)/3)(0)
-in (15), and (p − 1)/6 for B_((p−1)/18) in (21). In (22) the indices are (p − 1)/12 and 5(p − 1)/12, so the
-exponent is −1, and the factorials of its two factors cancel. In (24) and (25) the indices are (p − 1)/8 and
-3(p − 1)/8, and the exponent is again −1.
+exponent is −2k/(p − 1) for the Taylor index k: (p − 1)/4 in the theta laws, (p − 1)/3 for B_((p−1)/9) =
+a_((p−1)/3)(0) in (15), and (p − 1)/6 for B_((p−1)/18) in (21). In (22) the indices are (p − 1)/12 and 5(p − 1)/12,
+so the exponent is −1, and the factorials of its two factors cancel. In (23), mod p, the indices (p − 7)/12 =
+((p − 1) − 6)/12 and (5p − 11)/12 = (5(p − 1) − 6)/12 and the exponent (p − 7)/4 of −3 contain p − 1, which becomes
+p(p − 1). The exponent of ρ is −1, as in (22), if each index k of the odd character counts as 2k + 1: (p − 1)/6 +
+5(p − 1)/6 = p − 1. In (24) and (25) the indices are (p − 1)/8 and 3(p − 1)/8, and the exponent is again −1.
 
 Controls: ρ^((p−1)/2) replaced by its residue ±1, and at (15) ρ left out; at (15) also ±((p−1)/3)! for −Γ_p(2/3);
 at (21) ρ left out, and the exponents −2/3 of (15) and −1/2 of the theta laws in place of −1/3;
-at (22), (24) and (25) ρ left out, and the exponents −1/2 and +1 in place of −1;
+at (22), (23), (24) and (25) ρ left out, and the exponents −1/2 and +1 in place of −1; at (23) also (−3)^((p−7)/4)
+not lifted;
 at (5) and (6) also ρ replaced by (2/p)·H, with
 H = E_{p−1}(i)/θ₃(i)^(2(p−1)) from the Weierstrass recurrence of Z[i], where G₆ = 0. That is Katz's normalization,
 and it agrees with ρ mod p.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/lift.py [--max 300] [--hex 200] [--cubic 640]
-           [--sextic 440] [--quartic 420] [--bases 5,13,17] [--primes 5,13,17,29]
+           [--sextic 440] [--odd 440] [--quartic 420] [--bases 5,13,17] [--primes 5,13,17,29]
 """
 
 import argparse
@@ -47,7 +51,7 @@ from hexagon import W, sign4
 from hexagon import primary as primary3
 from hexagonal_sign import integers
 from quartic import TH4, point, theta
-from sextic import sums
+from sextic import normal, rvz_c, sums
 from square import TH3, ggcd, primary, tunnell
 from taylor import LOG3, LOG4, at_i, at_r3
 from twisted import sequences
@@ -246,17 +250,22 @@ def cubic2(top, t):
               (core * pow(rho, (p - 1) ** 2 // 2, mod) - tq) % mod == 0)
 
 
+def rho3(p, a, b, mod):
+    """ρ = a + bω̃ mod p² for the root ω̃ where it is a unit, ω̃ lifted from ω mod π̄₁"""
+    _, _, w1 = rosu(p, a, b)
+    wt = w1 * w1 % p                                                # ω mod π̄₁
+    for _ in range(3):
+        wt = (wt - (wt * wt + wt + 1) * pow(2 * wt + 1, -1, mod)) % mod
+    return next(v for v in ((-(a + b * wt)) % mod, (-(a + b * (-1 - wt))) % mod) if v % p)
+
+
 def sextic(top, t):
     for p in (p for p in range(37, top, 36) if isprime(p)):
         a, b = primary3(p)
         (r1, r5), pib, _ = sums(p, False)
         T = round((r1 * r5 / (9 * pib)).real)
-        _, _, w1 = rosu(p, a, b)
         mod = p * p
-        wt = w1 * w1 % p                                            # ω mod π̄₁
-        for _ in range(3):
-            wt = (wt - (wt * wt + wt + 1) * pow(2 * wt + 1, -1, mod)) % mod
-        rho = next(v for v in ((-(a + b * wt)) % mod, (-(a + b * (-1 - wt))) % mod) if v % p)
+        rho = rho3(p, a, b, mod)
         core = rvz_b(p * (p - 1) // 36, mod) * rvz_b(5 * p * (p - 1) // 36, mod) % mod
         law = core * pow(rho, -(p - 1), mod) % mod
         if T == 0:
@@ -265,6 +274,25 @@ def sextic(top, t):
         half = core * pow(rho, -((p - 1) // 2), mod) % mod
         t.add("22", T, (law - 9 * T) % mod == 0, (core - 9 * T) % mod == 0, (half - 9 * T) % mod == 0,
               (core * pow(rho, p - 1, mod) - 9 * T) % mod == 0)
+
+
+def sextic_odd(top, t):
+    for p in (p for p in range(19, top, 36) if isprime(p)):
+        a, b = primary3(p)
+        (r1, r5), pib, _ = sums(p, True, normal(p))
+        T = round((r1 * r5 / (4 * pib)).real)
+        sig = -sign4((-a, -b))
+        mod = p * p
+        rho = rho3(p, a, b, mod)
+        n1 = (p * (p - 1) - 6) // 12
+        core = sig * pow(-3, 3 * n1, mod) * rvz_c(n1, mod) * rvz_c(5 * n1 + 2, mod) % mod
+        law = core * pow(rho, -(p - 1), mod) % mod
+        if T == 0:
+            t.add("23", 0, law == 0)
+            continue
+        half = core * pow(rho, -((p - 1) // 2), mod) % mod
+        t.add("23", T, (law - T) % mod == 0, (core - T) % mod == 0, (half - T) % mod == 0,
+              (core * pow(rho, p - 1, mod) - T) % mod == 0, (law * pow(-3, (p - 7) // 4 - 3 * n1, mod) - T) % mod == 0)
 
 
 def quartic(top, t):
@@ -292,6 +320,7 @@ def main():
     ap.add_argument("--hex", type=int, default=200)
     ap.add_argument("--cubic", type=int, default=640)
     ap.add_argument("--sextic", type=int, default=440)
+    ap.add_argument("--odd", type=int, default=440)
     ap.add_argument("--quartic", type=int, default=420)
     ap.add_argument("--bases", default="5,13,17")
     ap.add_argument("--primes", default="5,13,17,29")
@@ -302,6 +331,7 @@ def main():
     cubic(args.cubic, t)
     cubic2(args.cubic, t)
     sextic(args.sextic, t)
+    sextic_odd(args.odd, t)
     quartic(args.quartic, t)
     twisted([int(x) for x in args.bases.split(",")], [int(x) for x in args.primes.split(",")], t)
     print(f"H = E_(p−1)(i)/θ₃(i)^(2(p−1)) is a p-adic unit and ρ ≡ (2/p) H mod p at every prime 5 ≤ p < {args.max}")
@@ -315,6 +345,8 @@ def main():
                  ["no ρ", "(ρ^(p−1))^(−2/3) of (15)", "(ρ^(p−1))^(−1/2) of the theta laws"]))
     print(t.line("lift of (22), T", "22", f"p ≡ 1 mod 36 below {args.sextic}",
                  ["no ρ", "(ρ^(p−1))^(−1/2) of the theta laws", "(ρ^(p−1))^(+1)"]))
+    print(t.line("lift of (23), T", "23", f"p ≡ 19 mod 36 below {args.odd}",
+                 ["no ρ", "(ρ^(p−1))^(−1/2) of the theta laws", "(ρ^(p−1))^(+1)", "(−3)^((p−7)/4) not lifted"]))
     for key, nm in (("24", "8U"), ("25", "2W")):
         print(t.line(f"lift of ({key}), {nm}", key, f"p ≡ 1 mod 8 below {args.quartic}",
                      ["no ρ", "(ρ^(p−1))^(−1/2) of the theta laws", "(ρ^(p−1))^(+1)"]))
