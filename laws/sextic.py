@@ -10,9 +10,10 @@ thetas of fermat.py, at the CM point of law (20); R_φ = Σ_k φ(k)·θ_r(k)/θ_
          T = R_φ·R_φ̄/(9·π̄₁) is an integer, T² = S·S',  9T ≡ B_((p−1)/36)·B_(5(p−1)/36)   (mod p)
          S  ≡ (−3)^((p−25)/12)·(((p−1)/3)!/((p−1)/6)!)⁴·B_((p−1)/36)²
          S' ≡ (−3)^((5p−29)/12)·(((p−1)/6)!/((p−1)/3)!)⁴·B_(5(p−1)/36)²   (mod p)
-    (23) p ≡ 19 mod 36, φ odd:
+    (23) p ≡ 19 mod 36, φ odd, b′ ≡ 9 mod 36; σ = ±1 with −σ·π₁ ≡ ω^k or ω^k (1 + 2ω) mod 4 (−ε of law 21):
          S = |V_φ|²/(4·p^(1/6)) and S' = |V_φ̄|²/(4·p^(5/6)) are squares
-         V_φ⁶ = ε·4³·S³·π̄₁ and V_φ̄⁶ = ε·4³·S'³·π̄₁⁵ for one sign ε = ±1, so (V_φ·V_φ̄/(4·π̄₁))⁶ = (S·S')³
+         V_φ⁶ = σ·4³·S³·π̄₁ and V_φ̄⁶ = σ·4³·S'³·π̄₁⁵
+         T = V_φ·V_φ̄/(4·π̄₁) is an integer, T² = S·S',  T ≡ σ·(−3)^((p−7)/4)·c_((p−7)/12)·c_((5p−11)/12)   (mod p)
          S  ≡ (−3)^((p−19)/12)·(((p−1)/3)!/((p−1)/6)!)⁴·c_((p−7)/12)²
          S' ≡ (−3)^((5p−23)/12)·(((p−1)/6)!/((p−1)/3)!)⁴·c_((5p−11)/12)²   (mod p)
 
@@ -21,8 +22,11 @@ c_(n+1) = (1 − 8t³)·c_n′ + (16n + 9)·t²·c_n − 4n(2n + 1)·t·c_(n−1
 Below --lmax, PARI checks that S and S' are the analytic orders of Ш, L(E, 1)/ellbsd(E): of y² = x³ − 432p⁵ and
 y² = x³ − 432p in (22), of y² = x³ + 432p⁵ and y² = x³ + 432p in (23).
 
+Moving b′ by 6p² multiplies each θ_r by e^(−πi/12) and each ϑ_r by e^(−9πi/4). R_φ does not change, but V_φ
+turns by e^(−πi/6): the sign of V_φ⁶ flips and T turns by e^(−πi/3). b′ ≡ 9 mod 36 fixes both.
+
 Controls: S against the other curve's Ш; π₁ for π̄₁ in the sixth powers and in T; −B·B for B·B; the factorial ratio
-inverted in the congruences for S and S'.
+inverted in the congruences for S and S'; in (23), −σ for σ, and b′ moved by 6p².
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/sextic.py [--max 6000] [--lmax 2000]
 """
@@ -36,7 +40,7 @@ import numpy as np
 from common import isprime, sym_int
 from cubic import rvz_b, theta_r
 from fermat import odd_theta, point
-from hexagon import W, primary
+from hexagon import W, primary, sign4
 
 Z6 = -W * W                                                     # e^(πi/3)
 
@@ -61,10 +65,11 @@ def rvz_c(n, p):
     return int(p1[0])
 
 
-def sums(p, odd):
-    """Σ_k φ(k)·θ_r(k)/θ_0 (or ϑ) for φ = (·/π₁)₆ and for φ̄, with π̄₁ and w₁"""
+def sums(p, odd, shift=0):
+    """Σ_k φ(k)·θ_r(k)/θ_0 (or ϑ) for φ = (·/π₁)₆ and for φ̄, with π̄₁ and w₁, at b′ moved by 6p² times shift"""
     a, b_ = primary(p)
     b, w1 = point(p)
+    b += 6 * p * p * shift
     th0 = theta_r(p, 0, b)
     pw = [pow((-w1 * w1) % p, j, p) for j in range(6)]
     s = [0j, 0j]
@@ -77,6 +82,11 @@ def sums(p, odd):
         s[0] += v * Z6 ** j
         s[1] += v * Z6 ** (5 * j)
     return s, -(a + b_ * W.conjugate()), -(a + b_ * W)
+
+
+def normal(p):
+    """the shift that makes b′ ≡ 9 mod 36"""
+    return next(s for s in range(6) if (point(p)[0] + 6 * p * p * s) % 36 == 9)
 
 
 def square(x):
@@ -96,11 +106,11 @@ def main():
     pari = cypari2.Pari()
     pari.set_real_precision(30)
     c = {k: 0 for k in ("n", "sq", "ln", "l", "lc", "six", "sixc", "six_n", "tz", "tzc", "tn", "t", "tc", "z", "zn",
-                        "s", "sc", "s_n", "on", "osq", "oln", "ol", "olc", "o6", "o6_n", "oe", "oe_n", "oz", "ozn",
-                        "os", "osc", "os_n")}
+                        "s", "sc", "s_n", "on", "osq", "oln", "ol", "olc", "oe", "oe_n", "oz", "ozn",
+                        "os", "osc", "os_n", "oec", "oem", "ou", "oum", "ouc_n", "ouc", "oucc")}
     for p in (p for p in range(19, args.max, 18) if isprime(p)):
         odd = p % 36 == 19
-        (r1, r5), pib, pi1 = sums(p, odd)
+        (r1, r5), pib, pi1 = sums(p, odd, normal(p) if odd else 0)
         nrm = 4 if odd else 9
         S, S5 = abs(r1) ** 2 / (nrm * p ** (1 / 6)), abs(r5) ** 2 / (nrm * p ** (5 / 6))
         f6, f3 = math.factorial((p - 1) // 6) % p, math.factorial((p - 1) // 3) % p
@@ -131,12 +141,28 @@ def main():
                 c[pre + "s"] += (s_ - pow(-3, k, p) * pow(r, 4, p) * x * x) % p == 0
                 c[pre + "sc"] += (s_ - pow(-3, k, p) * pow(r, -4, p) * x * x) % p == 0
         if odd:
-            qs = [r ** 6 / (64 * s_ ** 3 * pib ** e) for s_, r, e in ((S, r1, 1), (S5, r5, 5)) if s_]
-            c["oe_n"] += len(qs) > 0
-            c["oe"] += len(qs) > 0 and all(abs(q - qs[0].real) < 1e-6 and abs(abs(q) - 1) < 1e-6 for q in qs)
-            if S and S5:
-                c["o6_n"] += 1
-                c["o6"] += abs((r1 * r5 / (4 * pib)) ** 6 - (S * S5) ** 3) < 1e-6 * (S * S5) ** 3
+            a, b_ = primary(p)
+            sig = -sign4((-a, -b_))
+            (m1, m5), _, _ = sums(p, True, normal(p) + 1)
+
+            def six(sign, v1, v5):
+                return all(abs(r ** 6 - sign * 64 * s_ ** 3 * pib ** e) < 1e-6 * abs(r) ** 6
+                           for s_, r, e in ((S, v1, 1), (S5, v5, 5)) if s_)
+
+            if S or S5:
+                c["oe_n"] += 1
+                c["oe"] += six(sig, r1, r5)
+                c["oec"] += six(-sig, r1, r5)
+                c["oem"] += six(sig, m1, m5)
+            U, Um = r1 * r5 / (4 * pib), m1 * m5 / (4 * pib)
+            u = round(U.real)
+            c["ou"] += abs(U.imag) < 1e-6 and abs(U.real - u) < 1e-6 and u * u == S * S5
+            c["oum"] += u != 0 and abs(Um.imag) < 1e-6 and abs(Um.real - round(Um.real)) < 1e-6
+            if u:
+                rhs = pow(-3, (p - 7) // 4, p) * x1 * x5
+                c["ouc_n"] += 1
+                c["ouc"] += (u - sig * rhs) % p == 0
+                c["oucc"] += (u + sig * rhs) % p == 0
             continue
         eps = sym_int(pow(-3, (p - 1) // 4, p), p)
         for s_, r, e in ((S, r1, 1), (S5, r5, 5)):
@@ -164,8 +190,11 @@ def main():
     print(f"(23) S and S' squares at {c['osq']} of {c['on']}; the analytic orders of Ш of y² = x³ + 432p⁵ and "
           f"y² = x³ + 432p by PARI at {c['ol']} of the {c['oln']} below {args.lmax:,}, swapped (control) at "
           f"{c['olc']}")
-    print(f"(23) V_φ⁶/(4³·S³·π̄₁) and V_φ̄⁶/(4³·S'³·π̄₁⁵) one sign ±1 at {c['oe']} of the {c['oe_n']} with a nonzero; "
-          f"(V_φ·V_φ̄/(4π̄₁))⁶ = (S·S')³ at {c['o6']} of the {c['o6_n']} with both nonzero")
+    print(f"(23) with b′ ≡ 9 mod 36, V_φ⁶ = σ·4³·S³·π̄₁ and V_φ̄⁶ = σ·4³·S'³·π̄₁⁵ at {c['oe']} of the {c['oe_n']} "
+          f"with a nonzero; −σ (control) at {c['oec']}; b′ moved by 6p² (control) at {c['oem']}")
+    print(f"(23) T = V_φ·V_φ̄/(4π̄₁) an integer with T² = S·S' at {c['ou']} of {c['on']}; b′ moved by 6p² (control), "
+          f"an integer at {c['oum']} of the {c['ouc_n']} with T ≠ 0. T ≡ σ·(−3)^((p−7)/4)·c·c mod p at {c['ouc']} of "
+          f"the {c['ouc_n']}; −σ (control) at {c['oucc']}")
     print(f"(23) S, S' ≡ (−3)^k·(factorial ratio)⁴·c² mod p at {c['os']} of the {c['os_n']} nonzero; p divides c at "
           f"{c['oz']} of the {c['ozn']} zeros; ratio inverted (control) at {c['osc']}")
 

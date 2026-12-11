@@ -180,14 +180,16 @@ R_\varphi = \sum_{k \bmod p} \varphi(k)\, \frac{\theta_{r(k)}}{\theta_0}, \qquad
 \text{(22)}\quad & S = \frac{|R_\varphi|^2}{9\, p^{1/6}}, \quad S' = \frac{|R_{\bar\varphi}|^2}{9\, p^{5/6}}, \qquad R_\varphi^6 = \varepsilon\, 3^6 S^3\, \bar\pi_1, \quad R_{\bar\varphi}^6 = \varepsilon\, 3^6 S'^3\, \bar\pi_1^5 \\
 & T = \frac{R_\varphi R_{\bar\varphi}}{9\, \bar\pi_1} \in \mathbb{Z}, \qquad T^2 = S S', \qquad 9T \equiv B_{(p-1)/36}\, B_{5(p-1)/36} \pmod p \\
 & S \equiv (-3)^{(p-25)/12}\, \Bigl(\tfrac{((p-1)/3)!}{((p-1)/6)!}\Bigr)^4 B_{(p-1)/36}^2, \qquad S' \equiv (-3)^{(5p-29)/12}\, \Bigl(\tfrac{((p-1)/6)!}{((p-1)/3)!}\Bigr)^4 B_{5(p-1)/36}^2 \pmod p \\[6pt]
-\text{(23)}\quad & S = \frac{|V_\varphi|^2}{4\, p^{1/6}}, \quad S' = \frac{|V_{\bar\varphi}|^2}{4\, p^{5/6}}, \qquad V_\varphi^6 = \pm 4^3 S^3\, \bar\pi_1, \quad V_{\bar\varphi}^6 = \pm 4^3 S'^3\, \bar\pi_1^5 \\
+\text{(23)}\quad & S = \frac{|V_\varphi|^2}{4\, p^{1/6}}, \quad S' = \frac{|V_{\bar\varphi}|^2}{4\, p^{5/6}}, \qquad V_\varphi^6 = \sigma\, 4^3 S^3\, \bar\pi_1, \quad V_{\bar\varphi}^6 = \sigma\, 4^3 S'^3\, \bar\pi_1^5 \\
+& T = \frac{V_\varphi V_{\bar\varphi}}{4\, \bar\pi_1} \in \mathbb{Z}, \qquad T^2 = S S', \qquad T \equiv \sigma\, (-3)^{(p-7)/4}\, c_{(p-7)/12}\, c_{(5p-11)/12} \pmod p \\
 & S \equiv (-3)^{(p-19)/12}\, \Bigl(\tfrac{((p-1)/3)!}{((p-1)/6)!}\Bigr)^4 c_{(p-7)/12}^2, \qquad S' \equiv (-3)^{(5p-23)/12}\, \Bigl(\tfrac{((p-1)/6)!}{((p-1)/3)!}\Bigr)^4 c_{(5p-11)/12}^2 \pmod p
 \end{aligned}
 ```
 
 - (22) holds at $`p \equiv 1 \pmod{36}`$, where $`\varphi`$ is even, and (23) at $`p \equiv 19 \pmod{36}`$, where it is odd. In both, $`\varphi(w_1) = 1`$, so (20) gives the L-values.
 - $`S`$ and $`S'`$ are squares and the analytic orders of Ш of $`y^2 = x^3 - 432p^5`$ and $`y^2 = x^3 - 432p`$ in (22), and of $`y^2 = x^3 + 432p^5`$ and $`y^2 = x^3 + 432p`$ in (23). These are the quadratic twists of $`x^3 + y^3 = p`$ and $`p^2`$ by $`p^* = \pm p \equiv 1 \pmod 4`$.
-- $`\varepsilon \equiv (-3)^{(p-1)/4} \pmod p`$. In (23) the two signs agree. $`R_\varphi`$ alone is $`3\sqrt S`$ times a sixth root of $`\pm\bar\pi_1`$, so its sign needs a choice of root. $`T`$ needs none, and the second line of (22) gives it mod $`p`$, sign included.
+- In (22), $`\varepsilon \equiv (-3)^{(p-1)/4} \pmod p`$. In (23), $`b' \equiv 9 \pmod{36}`$, and $`\sigma = \pm 1`$ with $`-\sigma\pi_1 \equiv \omega^k`$ or $`\omega^k (1 + 2\omega) \pmod 4`$, the $`-\varepsilon`$ of (21). $`R_\varphi`$ alone is $`3\sqrt S`$ times a sixth root of $`\pm\bar\pi_1`$, so its sign needs a choice of root. $`T`$ needs none, and the second lines give it mod $`p`$, sign included.
+- $`b'`$ is fixed mod $`6p^2`$. Moving it by $`6p^2`$ moves $`\tau_R`$ by $`-3p^2`$. In the expansions in the proof of (20), $`m^2 \equiv 1 \pmod{24}`$ for $`\theta_r`$ and $`m^2 \equiv 1 \pmod 8`$ for $`\vartheta_r`$, so each $`\theta_r`$ turns by $`e^{-\pi i/12}`$ and each $`\vartheta_r`$ by $`e^{-9\pi i/4}`$. $`R_\varphi`$ is unchanged, but $`V_\varphi`$ turns by $`e^{-\pi i/6}`$: the sign of $`V_\varphi^6`$ flips and $`T`$ in (23) turns by $`e^{-\pi i/3}`$. $`b' \equiv 9 \pmod{36}`$ picks one of the six choices.
 - $`c_n`$ is $`c_n(0)`$ of RVZ's third branch: $`c_0 = t`$, $`c_1 = 1 + t^3`$ and $`c_{n+1} = (1 - 8t^3)\, c_n' + (16n + 9)\, t^2 c_n - 4n(2n+1)\, t\, c_{n-1}`$ (their Theorem 3, with $`c_{3n+1}(0)^2 = L_{6n+4}`$). This reading of their recursion reproduces their table. The Taylor indices are $`(p-1)/12`$ and $`5(p-1)/12`$ in (22), and $`(p-7)/12`$ and $`(5p-11)/12`$ in (23).
 - Rosu treats $`y^2 = x^3 + 16D^2\alpha^3`$ over $`\mathbb{Q}(\omega)`$ with $`(D, 6\alpha) = 1`$. Over $`\mathbb{Q}(\omega)`$ these curves are $`y^2 = x^3 \pm 16p`$, which needs $`p \mid D`$ and $`p \mid \alpha`$.
 
@@ -297,7 +299,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (15) | up to sign by RVZ; sign checked | 78; zero 49 | $`\omega \bmod \pi_1`$: 0 |
 | (21) | first line proved, citing Rosu | 127 primes < 6,000; Ш by PARI at 47 < 2,000; $`t'_p`$ and its sign at 115; zero 12 | $`(r/\bar\pi_1)_3`$ against PARI: 1/47; $`\omega^{(a+1)/3}`$: 35/115; no $`\varepsilon`$: 57/115 |
 | (22) | checked | 57 primes < 6,000; Ш by PARI at 22 < 2,000; sixth powers 90; $`T`$ at 57, its congruence at 33; $`S, S'`$ mod $`p`$ at 90; zero 24 | curves swapped: 2/22; $`\pi_1`$ for $`\bar\pi_1`$: 0/90, 0/57; $`-B\,B`$: 0/33; ratio inverted: 0/90 |
-| (23) | checked | 70 primes < 6,000; Ш by PARI at 25 < 2,000; sixth powers at 64; $`S, S'`$ mod $`p`$ at 115; zero 25 | curves swapped: 7/25; ratio inverted: 0/115 |
+| (23) | checked | 70 primes < 6,000; Ш by PARI at 25 < 2,000; sixth powers at 64; $`T`$ at 70, its congruence at 51; $`S, S'`$ mod $`p`$ at 115; zero 25 | curves swapped: 7/25; $`-\sigma`$: 0/64, 0/51; $`b' + 6p^2`$: 0/64, $`T`$ an integer 0/51; ratio inverted: 0/115 |
 | (24) | checked | 186 primes < 6,000; Ш by PARI at 68 < 2,000; fourth powers at 120; $`U`$ at 186, its congruence at 30; $`S, S'`$ mod $`p`$ at 120; zero 252 | curves swapped: 0/30 where their Ш differ; $`\bar\pi`$ for $`\pi`$: 0/120, 0/186; $`-T\,T`$: 0/30; ratio inverted: 0/120 |
 | (25) | checked | 186 primes < 6,000; Ш by PARI at 68 < 2,000; fourth powers at 300; $`W`$ at 186, its congruence at 123; $`S^+, S'^+`$ mod $`p`$ at 300; zero 72 | curves swapped: 0/49 where their Ш differ; $`\bar\pi`$ for $`\pi`$: 0/300, 0/186; $`-T\,T`$: 0/123; ratio inverted: 0/300 |
 | (16) | checked | $`(p, r)`$ at 9 bases $`n \le 85`$, $`p \le 241`$: 128 for $`A-2B`$, 348 for $`C-2D`$; zero 284, 64. By CRT, both counts at all 210 $`n < 3{,}000`$ with two or more primes | no $`\pi_n(r)^{2m}`$: 61/128, 182/348; by CRT, 36 of the 126 nonzero |
@@ -772,7 +774,6 @@ The same chain with $`\bar\chi`$ gives the phase in the first line of (21). For 
 
 The rest:
 - **The sign of $`M_p`$.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
-- **Sextic signs.** In (23), the sign of $`V_\varphi^6/(4^3 S^3 \bar\pi_1)`$ and the sixth root of unity in $`V_\varphi V_{\bar\varphi}/(4\bar\pi_1)`$ follow none of $`\pi_1 \bmod 4`$, $`(2/p)`$ and the cubic symbols of 2 and 3. At $`p = 739`$ and 811 all of these agree and the signs differ.
 - **Mod p².** Every lift in (18) carries $`(\rho^{p-1})^{-2k/(p-1)}`$ for its Taylor index $`k`$. For the theta lines, the proof above derives it from the weight of the Eisenstein series that matches the weights, given Katz's 8.0.9 at level $`4p^2`$. Writing that theorem out for $`\Gamma_\infty(4p^2)^{\rm arith}`$ test objects would make the first line of (18) unconditional. The cubic lines, with $`\Gamma_p`$, are not covered.
 
 ## 4. Sources

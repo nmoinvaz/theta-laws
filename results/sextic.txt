@@ -4,5 +4,6 @@
 (22) T = R_φ·R_φ̄/(9π̄₁) an integer with T² = S·S' at 57 of 57; with π₁ (control) at 0. 9T ≡ B·B mod p at 33 of the 33 with T ≠ 0; with −B·B (control) at 0
 (22) S, S' ≡ (−3)^k·(factorial ratio)⁴·B² mod p at 90 of the 90 nonzero; p divides B at 24 of the 24 zeros; ratio inverted (control) at 0
 (23) S and S' squares at 70 of 70; the analytic orders of Ш of y² = x³ + 432p⁵ and y² = x³ + 432p by PARI at 25 of the 25 below 2,000, swapped (control) at 7
-(23) V_φ⁶/(4³·S³·π̄₁) and V_φ̄⁶/(4³·S'³·π̄₁⁵) one sign ±1 at 64 of the 64 with a nonzero; (V_φ·V_φ̄/(4π̄₁))⁶ = (S·S')³ at 51 of the 51 with both nonzero
+(23) with b′ ≡ 9 mod 36, V_φ⁶ = σ·4³·S³·π̄₁ and V_φ̄⁶ = σ·4³·S'³·π̄₁⁵ at 64 of the 64 with a nonzero; −σ (control) at 0; b′ moved by 6p² (control) at 0
+(23) T = V_φ·V_φ̄/(4π̄₁) an integer with T² = S·S' at 70 of 70; b′ moved by 6p² (control), an integer at 0 of the 51 with T ≠ 0. T ≡ σ·(−3)^((p−7)/4)·c·c mod p at 51 of the 51; −σ (control) at 0
 (23) S, S' ≡ (−3)^k·(factorial ratio)⁴·c² mod p at 115 of the 115 nonzero; p divides c at 25 of the 25 zeros; ratio inverted (control) at 0
