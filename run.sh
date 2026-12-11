@@ -8,3 +8,4 @@ $py laws/lemniscatic_sign.py > results/lemniscatic_sign.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/hexagonal.py > results/hexagonal.txt
 $py laws/hexagonal_sign.py > results/hexagonal_sign.txt
 $py laws/cubic.py > results/cubic.txt
+$py laws/composite.py > results/composite.txt
