@@ -18,10 +18,12 @@ from common import jacobi
 from square import ggcd, primary, product, quartic, tunnell
 
 
-def sequences(n, top, dps=None):
-    """b, π_n, and 16^m·E⁺_m(n), 16^m·E⁻_m(n) for m = 0..top as (re, im) integer pairs"""
+def sequences(n, top, dps=None, b=None):
+    """b, π_n, and 16^m·E⁺_m(n), 16^m·E⁻_m(n) for m = 0..top as (re, im) integer pairs; b is the least even root of
+    b² ≡ −1 mod n² unless given"""
     mp.dps = dps or int(300 + 4 * top * math.log10(max(n, 2) ** 2))
-    b = next(b for b in range(0, 2 * n * n, 2) if (b * b + 1) % (n * n) == 0)
+    if b is None:
+        b = next(b for b in range(0, 2 * n * n, 2) if (b * b + 1) % (n * n) == 0)
     pi_n = primary(ggcd((b, -1), (n, 0))) if n > 1 else (1, 0)
     z0 = mpc(b, 1) / (n * n)                                     # 2τ_n, the variable of θ₃(z) = Σ e^(πik²z)
     terms = int(math.isqrt(int((mp.dps * 2.31 + 6 * top * math.log10(top + 2)) * n * n / math.pi))) + 60
