@@ -16,11 +16,22 @@ The proof of the first line, but for one step:
             G(z) = Θ_K(2z/3) + Θ_K(z/3)/2 and Θ_K(z) = Σ_{m,n} e((m² + mn + n²)z).
     class   p·√(9 + 6√3)/π·Σ_{ε³=1} E(𝔟_{ελ}) = Σ_{t³=1} Σ_{k ≡ t·u·l mod p} e(k²τ − l²τ̄),  u = λ̄/λ mod q.
 
-Summing the class identity against φ gives the law. The class identity is checked here, not proved.
+Summing the class identity against φ gives the law. The class identity is checked here, not proved. Poisson
+summation along (p, p) gives, for u ≠ 1 and h ≡ (1 + u)/(1 − u) mod p odd,
 
-Controls: θ_φ̄ for θ_φ in (19); u = λ/λ̄ for λ̄/λ in the class identity.
+    Σ_{k ≡ ul} e(k²τ − l²τ̄) = (2√3)^(−1/2)·Σ_{m,t} e^(πi·htm/p)·exp(−π·N(pm + t(b + √−3))/(2√3·p²)).
+
+The even m give exactly Θ_K(2z/3) at the line λ = x + ω with λ/λ̄ ≡ u, as h/b ≡ (2x − 1)/3. With Odd(u) the odd m,
+the class identity is then the same as, for each class,
+
+    Σ_{t³=1} Odd(ut) = Σ_{t³=1} conj[Θ_K(2z/3)/√3 + (1 + 1/√3)·Θ_K(z/3)/2], z at the line with λ̄/λ ≡ ut,
+
+which the script checks too. Single u fail.
+
+Controls: θ_φ̄ for θ_φ in (19); u = λ/λ̄ for λ̄/λ in the class identity; single u for the classes in the odd part.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/ringclass.py [--lmax 62] [--hmax 38] [--cmax 200]
+       [--pmax 110]
 """
 
 import argparse
@@ -161,11 +172,48 @@ def classes(top):
     return c
 
 
+def poisson(top):
+    """the even and odd parts of the Poisson form, at primes p ≡ 1 mod 3 below top"""
+    c = dict(p=0, even=0, n=0, odd=0, cos=0, single=0)
+    for p in (p for p in range(7, top, 6) if isprime(p)):
+        b, w = base(p)
+        t = partial(p)
+        n = 6 * p
+        Mp, T = np.meshgrid(np.arange(-n, n + 1), np.arange(-n, n + 1))
+        M = Mp - (T * b) // p
+        gauss = np.exp(-np.pi * ((p * M + T * b).astype(float) ** 2 + 3.0 * T.astype(float) ** 2) / (2 * S3 * p * p))
+        z = {}
+        for x in range(3 * p):
+            if x % 3 == 2 and (x * x - x + 1) % p:
+                z[(x + w * w) * pow(x + w, -1, p) % p] = (x + W) / p
+        odd, pred = {}, {}
+        c["p"] += 1
+        for u in range(2, p):
+            ph = np.exp(1j * np.pi * (2 * pow(1 - u, -1, p) - 1) * ((T * M) % (2 * p)) / p) * gauss
+            whole = np.sum(t[u * np.arange(p) % p] * t.conjugate())
+            even = np.sum(ph[M % 2 == 0])
+            odd[u] = np.sum(ph[M % 2 == 1])
+            pred[u] = (theta_k(2 * z[u] / 3) / S3 + (1 + 1 / S3) / 2 * theta_k(z[u] / 3)).conjugate()
+            c["n"] += 1
+            c["even"] += (abs(whole - (even + odd[u]) / math.sqrt(2 * S3)) < 1e-9 * abs(whole)
+                          and abs(even - theta_k(2 * z[pow(u, -1, p)] / 3)) < 1e-9 * abs(even))
+            c["single"] += abs(odd[u] - pred[u]) < 1e-9 * abs(pred[u])
+        seen = {1, w, w * w % p}
+        for u in range(2, p):
+            if u not in seen:
+                cos = [u * v % p for v in (1, w, w * w)]
+                seen.update(cos)
+                c["cos"] += 1
+                c["odd"] += abs(sum(odd[v] - pred[v] for v in cos)) < 1e-9 * abs(sum(pred[v] for v in cos))
+    return c
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lmax", type=int, default=62)
     ap.add_argument("--hmax", type=int, default=38)
     ap.add_argument("--cmax", type=int, default=200)
+    ap.add_argument("--pmax", type=int, default=110)
     args = ap.parse_args()
     pari = cypari2.Pari()
     pari.allocatemem(2 * 10 ** 9)
@@ -180,6 +228,9 @@ def main():
     k = classes(args.cmax)
     print(f"(19) class identity at {k['ok']} of the {k['n']} classes of the {k['p']} primes p ≡ 1 mod 3 below "
           f"{args.cmax}, with u = λ/λ̄ (control) at {k['ctl']}")
+    c = poisson(args.pmax)
+    print(f"(19) Poisson form and its even part at {c['even']} of the {c['n']} u ≠ 1 of the {c['p']} primes below "
+          f"{args.pmax}; the odd part at {c['odd']} of {c['cos']} classes, at single u (control) {c['single']}")
 
 
 if __name__ == "__main__":

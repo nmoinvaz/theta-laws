@@ -1,3 +1,4 @@
 (19) E ⊗ φ at τ, primes p ≡ 1 mod 3 below 62: 61 of 61 characters (34 odd, both sides 0), with θ_φ̄ (control) at 0 of the 24 even φ ≠ φ̄; worst functional equation 1e-37; Hecke step Σ_λ φ(λ̄/λ)·E(𝔟_λ) = L(E ⊗ φ, 1) at 61
 (19) E⁽⁻²⁾ ⊗ φ at τ + ½, primes p ≡ 1 mod 3 below 38: 29 of 29 characters (17 odd, both sides 0), with θ_φ̄ (control) at 0 of the 10 even φ ≠ φ̄; worst functional equation 1e-42
 (19) class identity at 676 of the 676 classes of the 21 primes p ≡ 1 mod 3 below 200, with u = λ/λ̄ (control) at 60
+(19) Poisson form and its even part at 713 of the 713 u ≠ 1 of the 13 primes below 110; the odd part at 229 of 229 classes, at single u (control) 0

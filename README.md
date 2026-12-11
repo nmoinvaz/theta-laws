@@ -456,13 +456,21 @@ The class identity: for each $`\lambda`$, with $`u \equiv \bar\lambda/\lambda \p
 
 The $`\varepsilon\lambda`$ have $`\bar\lambda/\lambda`$ in $`u`$ times the cube roots of unity, where $`\varphi`$ is constant. Multiply by $`\varphi(u)`$ and sum over the classes. The left side gives $`p\sqrt{9 + 6\sqrt3}\, L(E \otimes \varphi, 1)/\pi`$. The right side gives $`\sum_{k,l} \varphi(k)\, \bar\varphi(l)\, e^{2\pi i (k^2\tau - l^2\bar\tau)} = |\theta_\varphi(\tau)|^2`$, as $`\varphi(0) = 0`$. ∎
 
-The class identity is a factorization lemma, in the sense of Rodriguez Villegas and Zagier, one for each class of the ring class group of conductor $`p`$. It needs the full sums over the cube roots of unity: single terms do not match. Poisson summation along $`(p, p)`$ gives, for $`u \ne 1`$, with $`h \equiv (1+u)/(1-u) \pmod p`$ odd,
+The class identity is a factorization lemma, in the sense of Rodriguez Villegas and Zagier, one for each class of the ring class group of conductor $`p`$. It needs the full sums over the cube roots of unity: single terms do not match. Half of it is proved. Poisson summation along $`(p, p)`$ gives, for $`u \ne 1`$, with $`h \equiv (1+u)/(1-u) \pmod p`$ odd,
 
 ```math
 \sum_{k \equiv ul\ (p)} e^{2\pi i (k^2 \tau - l^2 \bar\tau)} = \frac{1}{\sqrt{2\sqrt3}} \sum_{m, t} e^{\pi i h t m / p}\, e^{-\pi N(pm + t(b + \sqrt{-3}))/(2\sqrt3\, p^2)}.
 ```
 
-The even $`m`$ give $`\Theta_K\bigl((h/b + i/\sqrt3)/p\bigr)/\sqrt{2\sqrt3}`$, which is $`\overline{\Theta_K(2z/3)}`$ at a line in the class of $`u`$. The odd $`m`$ decay as $`e^{-\pi n/(2\sqrt3\, p)}`$ with $`n = N(\cdot)/p`$ odd, while $`G`$ has only even $`n`$. So the match needs a theta identity beyond relabeling.
+- For even $`m`$, $`pm + t(b + \sqrt{-3})`$ is $`2q\nu`$ with $`\nu \in \mathbb{Z}[\omega]`$, and $`tm \equiv N(\cdot)/(2bp) \pmod p`$. So these terms are $`\Theta_K\bigl((h/b + i/\sqrt3)/p\bigr)`$.
+- For $`\lambda = x + \omega`$ with $`\lambda/\bar\lambda \equiv u`$, $`h = (2x - 1)/(w^2 - w)`$ with $`w \equiv \omega \pmod q`$. As $`b \equiv 2w + 1`$, $`h/b \equiv (2x - 1)/3`$, so the even terms are $`\Theta_K(2z/3)`$ at that line.
+- The class identity weighs $`\Theta_K(2z/3)`$ by $`(1 + 1/\sqrt3)/\sqrt{2\sqrt3}`$. What remains is the odd $`m`$, $`\mathrm{Odd}(u)`$: for each class,
+
+```math
+\sum_{t^3 \equiv 1\ (p)} \mathrm{Odd}(ut) = \sum_{t^3 \equiv 1\ (p)} \overline{\tfrac{1}{\sqrt3}\, \Theta_K(2z/3) + \tfrac{1}{2}\bigl(1 + \tfrac{1}{\sqrt3}\bigr)\, \Theta_K(z/3)}, \qquad z \text{ at the line with } \bar\lambda/\lambda \equiv ut.
+```
+
+The odd terms decay as $`e^{-\pi n/(2\sqrt3\, p)}`$ with $`n = N(\cdot)/p`$ odd, while the right side has only even $`n`$. So this needs a theta identity beyond relabeling. The script checks it at all 229 classes of the 13 primes below 110, and at no single $`u`$.
 
 ### Law (13)
 
@@ -493,7 +501,7 @@ Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^
 The rest:
 
 - **(6), (11) and (12).** The same question, with base points $`\theta_4(i)`$, $`\theta_4(\sqrt{-3})`$ and $`\theta_3(\sqrt{-3})`$.
-- **The class identity.** Proving it, one class of conductor $`p`$ at a time, would prove the first lines of (19) and (9), the analog of Guo–Ye–Yin at discriminant $`-3`$. (10) needs the same with $`(-2/N\beta)`$. With both, all of (9) and (10) follows but the integrality of $`M_p/\sqrt{c_2}`$ and $`M'_p`$.
+- **The class identity.** Its even half is proved; the odd half is a theta identity at odd norms. Proving it, one class of conductor $`p`$ at a time, would prove the first lines of (19) and (9), the analog of Guo–Ye–Yin at discriminant $`-3`$. (10) needs the same with $`(-2/N\beta)`$. With both, all of (9) and (10) follows but the integrality of $`M_p/\sqrt{c_2}`$ and $`M'_p`$.
 - **The sign of $`Q_n`$.** At $`n = pq`$, splitting $`k`$ by $`p \mid k`$ and $`q \mid k`$ with Gauss's lemma gives $`Q_n = (\bar\pi_p/\pi_q)_2\, (\bar\pi_q/\pi_p)_2\, V\, Q_p Q_q`$. Here $`V`$ is the same half product over $`k`$ prime to $`n`$. Its square is the product over all $`k`$ prime to $`n`$, which the proof above makes 1, so $`V = \pm 1`$. $`V = +1`$ at 91 of the 210 pairs below 40,000, with no rule in $`p, q \bmod 12`$.
 - **The sign of $`M_p`$.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
 - **Mod p².** (18) lifts every Taylor law. Its factor is $`(\rho^{p-1})^{-1/2}`$ in the theta laws and $`(\rho^{p-1})^{-1/3}`$ in (15), with the factorial lifted to its Teichmüller value. What sets the exponent?
