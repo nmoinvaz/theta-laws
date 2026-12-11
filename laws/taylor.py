@@ -39,7 +39,8 @@ class Q3:
 
 
 def taylor(m, p, x0, y0, e0, lin):
-    """∂^m θ(z₀)/(θ(z₀)·θ₃(z₀)^(4m)) mod p, for the θ of weight ½ with ϑ log θ = (aX + bY)/24, (a, b) = lin"""
+    """∂^m θ(z₀)/(θ(z₀)·θ₃(z₀)^(4m)) mod p, for the θ of weight ½ with ϑ log θ = (aX + bY)/24, (a, b) = lin;
+    p may be a prime power"""
     assert p < 2 ** 20                                   # keeps every product below 2⁶³
     inv = {d: pow(d, -1, p) for d in (2, 6, 12, 24, 144)}
     k = inv[2]
@@ -69,9 +70,9 @@ def taylor(m, p, x0, y0, e0, lin):
         yp = np.array(ys[n + 1::-1], np.int64)
         vals.append(int(np.sum(cur * xp % p * yp % p) % p))
     tot, binom, fall, ep = 0, 1, 1, 1
-    for r in range(m + 1):
-        tot = (tot + binom * fall % p * ep % p * vals[m - r]) % p
-        binom = binom * (m - r) % p * pow(r + 1, -1, p) % p
+    for r in range(m + 1 if e0 else 1):                  # at e0 = 0 only r = 0 counts
+        tot = (tot + binom % p * fall % p * ep % p * vals[m - r]) % p
+        binom = binom * (m - r) // (r + 1)               # exact C(m, r + 1), as r + 1 may share a factor with p
         fall = fall * ((k + m - 1 - r) % p) % p
         ep = ep * e0 % p * inv[12] % p
     return tot

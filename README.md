@@ -6,7 +6,7 @@ Guo, Ye and Yin write the central L-value of the congruent number curves as $`|\
 - times an integer: Tunnell's count, or $`\sqrt{Ш}`$,
 - times a product of an elliptic function whose square is the prime.
 
-Mod $`p`$, the integer is a Taylor coefficient of the same theta constant at the same CM point. At $`np`$ it is, mod $`p`$, a Taylor coefficient of the theta twisted by $`(\cdot/n)`$ at $`\tau_n`$. So Tunnell's counts at every $`n`$ follow by CRT.
+Mod $`p`$, the integer is a Taylor coefficient of the same theta constant at the same CM point. At $`np`$ it is, mod $`p`$, a Taylor coefficient of the theta twisted by $`(\cdot/n)`$ at $`\tau_n`$. So Tunnell's counts at every $`n`$ follow by CRT. Mod $`p^2`$, it is the Taylor coefficient of index $`p(p-1)/4`$, scaled by a power of the unit root of Frobenius.
 
 Over $`\mathbb{Q}(\sqrt{-7})`$, Rodriguez Villegas's square roots of the twisted L-values are, mod $`p`$, Rodriguez Villegas and Zagier's untwisted square roots. These are Taylor coefficients of the same theta at the same CM point.
 
@@ -61,6 +61,9 @@ Taylor coefficients:
 | $`E^+_m(n)`$ | $`-2\, \partial^m\theta(\tau_n) \big/ \bigl((i/\pi_n)_4\, \theta_3(i)\, P_n\, (2\theta_3(i)^4)^m\bigr)`$; by (3), $`E^+_0(n) = A-2B`$, and $`E^+_m(1) = -2\, T_{\theta_3}(i)`$ |
 | $`E^-_m(n)`$ | the same for $`\theta(\tau_n + \frac12)`$, with $`(-2/\pi_n)_4`$ and $`\theta_4(i)`$; $`E^-_0(n) = C-2D`$ |
 | $`r,\ \alpha(r)`$ | $`r^2 \equiv -1 \pmod p`$, either root; $`\alpha(r)`$ is $`\alpha \in \mathbb{Q}(i)`$ with $`i`$ replaced by $`r`$ |
+| $`T^{(k)}_f`$ | $`T_f`$ with $`k`$ in place of $`m`$ |
+| $`\tilde r,\ \rho`$ | $`\tilde r^2 \equiv -1 \pmod{p^2}`$, either root; $`\rho = \pi(\tilde r)`$ for the primary prime $`\pi`$ of norm $`p`$ with $`\pi(\tilde r) \not\equiv 0 \pmod p`$, the unit root of Frobenius mod $`p^2`$ |
+| $`H`$ | $`E_{p-1}(i)/\theta_3(i)^{2(p-1)} \in \mathbb{Q}`$, with $`E_{p-1}`$ of constant term 1: $`\tfrac34`$ at $`p = 5`$, $`\tfrac{11907}{44224}`$ at 13. $`H \equiv (2/p)\, \rho \pmod p`$ |
 
 $`16^m E^\pm_m(n)`$ is a Gaussian integer. For $`n = 17`$, $`16^m E^+_m = 8,\ 0,\ 43792 - 65280i,\ 0,\ 174297351136 + 425193323520i, \ldots`$
 
@@ -149,6 +152,30 @@ Here $`\theta_{1/2}(z) = \sum_{n \ge 1 \text{ odd}} e^{\pi i n^2 z/4}`$, $`z_7 =
 - RVZ (§7) get $`B(2m+1)`$ from $`\partial^m \theta_{1/2}(z_7)`$: $`B(2m+1) = 2^{m-1}\, 7^m\, T^{(7)}_m`$, where $`T^{(7)}_m = \partial^m\theta_{1/2}(z_7) / \bigl(\theta_{1/2}(z_7)\, \Omega^{2m}\bigr)`$. So (17) reads $`S(\chi)(r)\, B(1, p) \equiv (-7)^m\, T^{(7)}_m`$, the analog of (5).
 - (17) holds at split and inert $`p`$ alike, for both $`\chi`$. $`|B(1, p)| \le 7`$ below 1,000, so (17) fixes $`B(1, p)`$.
 
+### Lifts to p²
+
+Let $`\rho`$ be the unit root of Frobenius at $`p`$, mod $`p^2`$:
+
+- over $`\mathbb{Z}[i]`$, $`\rho = \pi(\tilde r)`$ as in the notation;
+- over $`\mathbb{Z}[\omega]`$, $`\rho = a + b\tilde\omega`$ for $`a + b\omega`$ of norm $`p`$, with $`\tilde\omega = (-1 + \tilde s\, \tilde\imath)/2`$ from the lifts $`\tilde s`$ of $`\sqrt3`$ and $`\tilde\imath`$ of $`i`$ in use, and $`a + b\tilde\omega \not\equiv 0 \pmod p`$; every associate gives the same $`\rho^{(p-1)/2}`$;
+- over $`\mathbb{Q}(\sqrt{-7})`$, $`\rho_7 = (a/7)(a + b\tilde s)/2`$ with $`a^2 + 7b^2 = 4p`$ and $`\tilde s^2 \equiv -7 \pmod{p^2}`$, signed so that $`\rho_7 \not\equiv 0 \pmod p`$. This is $`\psi`$ of the prime of norm $`p`$.
+
+In (5), (6), (11), (12), (16) and (17), replace $`m`$ by $`pm`$ in every exponent and index, lift every root mod $`p`$ to a root mod $`p^2`$, and multiply the Taylor side by $`\rho^{-(p-1)/2}`$. Each law then holds mod $`p^2`$:
+
+```math
+\begin{aligned}
+\text{(18)}\quad & A - 2B \equiv -2\, (-1)^{(p-1)/8}\, \rho^{-(p-1)/2}\, T^{(pm)}_{\theta_3}(i), \qquad C - 2D \equiv -2 \cdot 8^{pm}\, \rho^{-(p-1)/2}\, T^{(pm)}_{\theta_4}(i) \\
+& 2\sqrt3\, M_p \equiv (3/i)^{pm}\, \rho^{-(p-1)/2}\, T^{(pm)}_{\theta_4}(\sqrt{-3}), \qquad 2 M'_p \equiv (3/2i)^{pm}\, \rho^{-(p-1)/2}\, T^{(pm)}_{\theta_3}(\sqrt{-3}) \\
+& (A - 2B)_{np} \equiv \tilde r^{pm}\, \pi_n(\tilde r)^{2pm}\, E^+_{pm}(n)(\tilde r)\, \rho^{-(p-1)/2}, \qquad (C - 2D)_{np} \equiv 2^{-pm}\, \pi_n(\tilde r)^{2pm}\, E^-_{pm}(n)(\tilde r)\, \rho^{-(p-1)/2} \\
+& (-2)^{pm}\, S(\chi)(\tilde r)\, B(1, p) \equiv 2\, \rho_7^{-(p-1)/2}\, B(2pm+1), \qquad (-7/p) = 1
+\end{aligned}
+```
+
+- As $`(k/p) \equiv k^{p(p-1)/2} \pmod{p^2}`$, each twisted theta is $`D^{pm}`$ of the untwisted one mod $`p^2`$, hence the index $`pm`$.
+- Powers such as $`8^{pm}`$ and $`(3/i)^{pm}`$ are the roots of unity mod $`p^2`$ that reduce to $`8^m`$ and $`(3/i)^m`$. $`\rho^{(p-1)/2} \equiv \pm 1 \pmod p`$, so mod $`p^2`$ only its $`p`$-adic part is new.
+- Katz's $`E_{p-1}(i)`$ agrees with $`\rho`$ only mod $`p`$: with $`(2/p)\, H`$ for $`\rho`$, the first line fails.
+- At inert $`p`$ below 200, $`p`$ divides $`B(2pm+1)`$, and the last line has no analog.
+
 ### Status
 
 Each script checks its laws against a control, a nearby variant that must fail. `./run.sh` reruns all of them into `results/`; it needs only [uv](https://docs.astral.sh/uv/). Claude (Anthropic) wrote the code, the derivations and this text as an agent on the author's machine. No expert has reviewed them.
@@ -172,6 +199,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (15) | up to sign by RVZ; sign checked | 78; zero 49 | $`\omega \bmod \pi_1`$: 0 |
 | (16) | checked | $`(p, r)`$ at 9 bases $`n \le 85`$, $`p \le 241`$: 128 for $`A-2B`$, 348 for $`C-2D`$; zero 284, 64. By CRT, both counts at all 210 $`n < 3{,}000`$ with two or more primes | no $`\pi_n(r)^{2m}`$: 61/128, 182/348; by CRT, 36 of the 126 nonzero |
 | (17) | checked | both $`\chi`$ at the 80 primes $`p \equiv 1 \pmod 4`$ below 1,000: 60 split, 88 inert; zero 12. RVZ's table at 21; $`L`$ by PARI at 21 | $`B(2m-1)`$ for $`B(2m+1)`$: 0/148 |
+| (18) | checked | each line at both lifts of its root: (5) 18 and (6) 48 at $`p < 300`$; (11) 14 and (12) 28 at $`p \equiv 1 \pmod{12}`$, $`p < 200`$; (16) 2 and 14 at bases 5, 13, 17 with $`p \le 29`$; (17) 32 at split $`p < 300`$. Zero, with $`p^2`$ dividing: 6, 10, 4, 8, 16, 4, 16 | residue $`\pm 1`$ for $`\rho^{(p-1)/2}`$: 0, but 4/14 for (11), at $`p = 13, 181`$ where $`\rho^{p-1} \equiv 1 \pmod{p^2}`$; $`(2/p)\, H`$ for $`\rho`$: 0 |
 
 "zero k": at all k cases where the integer is 0, $`p`$ divides the right side.
 
@@ -183,7 +211,8 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | [hexagonal_sign.py](laws/hexagonal_sign.py) | (11), (12) | [hexagonal_sign.txt](results/hexagonal_sign.txt) |
 | [cubic.py](laws/cubic.py) | (13)–(15) | [cubic.txt](results/cubic.txt) |
 | [composite.py](laws/composite.py) | (16) | [composite.txt](results/composite.txt) |
-| [rvz7.py](laws/rvz7.py) | (17), with PARI | [rvz7.txt](results/rvz7.txt) |
+| [lift.py](laws/lift.py) | (18) | [lift.txt](results/lift.txt) |
+| [rvz7.py](laws/rvz7.py) | (17) and the last line of (18), with PARI | [rvz7.txt](results/rvz7.txt) |
 
 Shared code: [common.py](laws/common.py), [square.py](laws/square.py) for $`\mathbb{Z}[i]`$, [hexagon.py](laws/hexagon.py) for $`\mathbb{Z}[\omega]`$, [taylor.py](laws/taylor.py) for $`T_f`$, mod $`p`$ and exactly, and [twisted.py](laws/twisted.py) for $`E^\pm_m(n)`$.
 
@@ -304,7 +333,7 @@ maps $`z_1`$ to $`\tau + \tfrac12`$, with $`c = 4at_1`$ and $`d' = a^2 - 3t_1^2 
 
 ### Not proved
 
-- (5), (6), (9)–(14), (16) and (17) are checked only.
+- (5), (6), (9)–(14) and (16)–(18) are checked only.
 - (15) holds up to sign by Rodriguez Villegas and Zagier (RVZ). They prove $`\sqrt{S_p} \equiv \pm(\sqrt{-3})^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\, B_{(p-1)/9} \pmod p`$ and $`S_p < p/2`$.
 
 ## 3. Open questions
@@ -316,7 +345,7 @@ maps $`z_1`$ to $`\tau + \tfrac12`$, with $`c = 4at_1`$ and $`d' = a^2 - 3t_1^2 
 ```
 
 - Since $`(k/p) \equiv (k^2)^{(p-1)/4} \pmod p`$, the twisted theta equals $`D^m \theta_0`$ coefficientwise mod $`p`$. At $`np`$ it equals $`D^m`$ of the theta twisted by $`(\cdot/n)`$, which is how (16) arises.
-- The open step is p-adic: from $`D^m`$ at $`\tau_p`$ to $`\partial^m`$ at $`i`$. Guerzhoy, Mertens and Rolen (Prop. 3.2, Lemma 3.3, Cor. 2.4) give Katz's comparison in half-integral weight at a split prime. Forms congruent mod $`p^A`$ have CM values congruent mod $`p^A`$, normalized by $`\omega_p^{p-1} = E_{p-1}(\tau_0)`$. Their Prop. 3.2 is Datskovsky and Guerzhoy's lemma at level 1, extended to $`\Gamma_1(N)`$ without detail. The twisted theta has level $`4n^2p^2`$, divisible by $`p^2`$. Closing that gap would prove (5), (6) and (16) on the theta side.
+- The open step is p-adic: from $`D^m`$ at $`\tau_p`$ to $`\partial^m`$ at $`i`$. Guerzhoy, Mertens and Rolen (Prop. 3.2, Lemma 3.3, Cor. 2.4) give Katz's comparison in half-integral weight at a split prime. Forms congruent mod $`p^A`$ have CM values congruent mod $`p^A`$, normalized by $`\omega_p^{p-1} = E_{p-1}(\tau_0)`$. Their Prop. 3.2 is Datskovsky and Guerzhoy's lemma at level 1, extended to $`\Gamma_1(N)`$ without detail. The twisted theta has level $`4n^2p^2`$, divisible by $`p^2`$. Closing that gap would prove (5), (6) and (16) on the theta side. (18) says the comparison holds mod $`p^2`$, with the unit root $`\rho`$ as the period instead of $`E_{p-1}(i)`$.
 - $`\tau_{np}`$ and $`\tau_n`$ are Heegner points of discriminant $`-16`$ on $`\Gamma_0(4n^2)`$. As $`h(-16) = 1`$, some $`\gamma \in \Gamma_0(4n^2)`$ maps one to the other, with $`c\tau_n + d`$ a unit times $`\pi_p^2`$. This was checked at 18 pairs with $`n = 17`$.
 
 The rest:
@@ -326,7 +355,7 @@ The rest:
 - **The even law of (3).** Its phase has no proof.
 - **(7) at composite n.** $`Q_n = \pm Q_p Q_q`$, and no product of sextic symbols gives the sign.
 - **The sign of $`M_p`$.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
-- **Mod p².** Do (5), (6), (11), (12) and (15) lift?
+- **Mod p².** (18) lifts every Taylor law but (15). Its factorial $`\bigl(\tfrac{p-1}{3}\bigr)!`$ has no evident lift.
 
 ## 4. Sources
 

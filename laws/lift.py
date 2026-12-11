@@ -1,0 +1,192 @@
+"""Law 18: (5), (6), (11), (12) and (16) mod p², with the Taylor coefficient of index pm and the unit root of Frobenius.
+
+The rule: replace m = (p − 1)/4 by pm in every exponent and index, lift each root mod p to a root mod p², and multiply
+the Taylor side by ρ^(−(p−1)/2), where ρ is the unit root of Frobenius at p: π(r̃) over Z[i], with π primary of norm p
+and r̃² ≡ −1 mod p² chosen so that π(r̃) ≢ 0 mod p; a + bω̃ over Z[ω], for a + bω of norm p and ω̃ ≡ (−1 + s̃ĩ)/2, where
+any associate gives the same ρ^((p−1)/2). Then, mod p²:
+
+    (5), (6)  A − 2B ≡ −2 (−1)^((p−1)/8) ρ^(−(p−1)/2) T_θ₃(i) at pm,   C − 2D ≡ −2 · 8^(pm) ρ^(−(p−1)/2) T_θ₄(i) at pm
+    (11)      2s̃ M_p ≡ (3/ĩ)^(pm) ρ^(−(p−1)/2) T_θ₄(√−3) at pm,   M_p = √c₂ (M_p/√c₂), √3 ↦ s̃, ĩ lifts ((p−1)/2)!
+    (12)      2 M'_p ≡ (3/2ĩ)^(pm) ρ^(−(p−1)/2) T_θ₃(√−3) at pm,   s ≡ −i(2ω + 1) mod q, both i
+    (16)      (A − 2B)_np ≡ r̃^(pm) π_n(r̃)^(2pm) E⁺_pm(n)(r̃) ρ^(−(p−1)/2)
+              (C − 2D)_np ≡ 2^(−pm) π_n(r̃)^(2pm) E⁻_pm(n)(r̃) ρ^(−(p−1)/2)
+
+Controls: ρ^((p−1)/2) replaced by its residue ±1; at (5) and (6) also ρ replaced by (2/p)·H, with
+H = E_{p−1}(i)/θ₃(i)^(2(p−1)) from the Weierstrass recurrence of Z[i], where G₆ = 0. That is Katz's normalization,
+and it agrees with ρ mod p.
+
+usage: uv run --with numpy --with mpmath python laws/lift.py [--max 300] [--hex 200] [--bases 5,13,17] [--primes …]
+"""
+
+import argparse
+import math
+from fractions import Fraction
+
+from common import isprime, legendre
+from hexagonal_sign import integers
+from square import ggcd, primary, tunnell
+from taylor import LOG3, LOG4, at_i, at_r3
+from twisted import sequences
+
+
+def bernoulli(n):
+    """B_0, …, B_n"""
+    b = [Fraction(1)]
+    for k in range(1, n + 1):
+        b.append(-sum(math.comb(k + 1, j) * b[j] for j in range(k)) / (k + 1))
+    return b
+
+
+def hasse(p, bern):
+    """H = E_{p−1}(i)/θ₃(i)^(2(p−1)) exactly"""
+    n = (p - 1) // 2
+    c = {2: Fraction(1), 3: Fraction(0)}                 # c_k/c_2^(k/2), ℘ = z⁻² + Σ c_k z^(2k−2), c_3 = 5G₆ = 0
+    for k in range(4, n + 1):
+        c[k] = Fraction(3, (2 * k + 1) * (k - 3)) * sum(c[j] * c[k - j] for j in range(2, k - 1))
+    g = (c[n] / (2 * n - 1)) / Fraction(1, 3) ** ((p - 1) // 4)     # G_{p−1}/G₄^((p−1)/4), c_2 = 3G₄
+    two_zeta = (-1) ** (n + 1) * bern[p - 1]             # 2ζ(p − 1) = (2π)^(p−1)·this/(p − 1)!
+    return g * Fraction(1, 60) ** ((p - 1) // 4) * math.factorial(p - 1) / (2 ** (p - 1) * two_zeta)
+
+
+def hensel(a, r, mod):
+    """the root of x² ≡ a mod p² that lifts r"""
+    return (r - (r * r - a) * pow(2 * r, -1, mod)) % mod
+
+
+def unit_i(p, pi_, r, mod):
+    """ρ = π(r̃) over Z[i], using π̄ where π(r) ≡ 0 mod p"""
+    w = pi_ if (pi_[0] + pi_[1] * r) % p else (pi_[0], -pi_[1])
+    return (w[0] + w[1] * hensel(-1, r, mod)) % mod
+
+
+def factors(rho, p, mod):
+    """ρ^(−(p−1)/2) mod p², and its residue ±1 for the control"""
+    g = pow(rho, (p - 1) // 2, mod)
+    return pow(g, -1, mod), 1 if g % p == 1 else mod - 1
+
+
+class Tally:
+    def __init__(self):
+        self.c = {}
+
+    def add(self, key, value, law, *controls):
+        row = self.c.setdefault((key, value == 0), [0, 0] + [0] * len(controls))
+        row[0] += 1
+        row[1] += law
+        for j, ok in enumerate(controls):
+            row[2 + j] += value != 0 and ok
+
+    def line(self, name, key, where, labels):
+        n = self.c.get((key, False), [0, 0] + [0] * len(labels))
+        z = self.c.get((key, True), [0, 0])
+        ctl = "; ".join(f"{lab}: {n[2 + j]}" for j, lab in enumerate(labels))
+        return (f"(18) {name}, {where}: {n[1]} of {n[0]} nonzero; p² divides the right side at {z[1]} of {z[0]} "
+                f"zeros. Controls on the nonzero: {ctl}")
+
+
+def congruent(top, t):
+    bern = bernoulli(top)
+    for p in (p for p in range(5, top, 4) if isprime(p)):
+        mod, m = p * p, (p - 1) // 4
+        h = hasse(p, bern)
+        hm = h.numerator * pow(h.denominator, -1, mod) % mod
+        s = legendre(2, p)
+        u, v = tunnell(p)
+        b = next(b for b in range(0, 2 * mod, 2) if (b * b + 1) % mod == 0)
+        pi_ = primary(ggcd((b, -1), (p, 0)))
+        r0 = next(r for r in range(2, p) if r * r % p == p - 1)
+        t3 = at_i(p * m, mod, LOG3) if p % 8 == 1 else None
+        t4 = at_i(p * m, mod, LOG4)
+        for r in (r0, p - r0):
+            rho = unit_i(p, pi_, r, mod)
+            assert (rho - s * hm) % p == 0
+            g, res = factors(rho, p, mod)
+            gk, _ = factors(s * hm % mod, p, mod)
+            if t3 is not None:
+                f = -2 * (-1) ** ((p - 1) // 8) * t3
+                t.add("5", u, (f * g - u) % mod == 0, (f * res - u) % mod == 0, (f * gk - u) % mod == 0)
+            f = -2 * pow(8, p * m, mod) * t4
+            t.add("6", v, (f * g - v) % mod == 0, (f * res - v) % mod == 0, (f * gk - v) % mod == 0)
+
+
+def hexagonal(top, t):
+    for p in (p for p in range(13, top, 12) if isprime(p)):
+        mod, m = p * p, (p - 1) // 4
+        i0 = math.factorial((p - 1) // 2) % p
+        s0 = next(x for x in range(2, p) if x * x % p == 3)
+        a, b = next((a, b) for a in range(-p, p) for b in range(p) if a * a - a * b + b * b == p)
+        t4 = {s: at_r3(p * m, mod, hensel(3, s, mod), LOG4) for s in (s0, p - s0)}
+        t3 = {s: at_r3(p * m, mod, hensel(3, s, mod), LOG3) for s in (s0, p - s0)}
+
+        def rho(it, st):
+            w = (-1 + st * it) * pow(2, -1, mod) % mod
+            return next(v for v in ((a + b * w) % mod, (a - b - b * w) % mod) if v % p)    # a + bω or a + bω̄
+
+        for j, bb in enumerate(c for c in range(1, 2 * mod, 2) if (c * c + 3) % (4 * mod) == 0):
+            got = integers(p, bb)
+            if got is None:
+                continue
+            mint, mh, wq = got
+            if j == 0:
+                it = hensel(-1, i0, mod)
+                for s in (s0, p - s0):
+                    st = hensel(3, s, mod)
+                    lhs = 2 * st * mint * (st if p % 8 == 1 else 1) % mod
+                    f = pow(3, p * m, mod) * pow(pow(it, p * m, mod), -1, mod) * t4[s] % mod
+                    g, res = factors(rho(it, st), p, mod)
+                    t.add("11", mint, (f * g - lhs) % mod == 0, (f * res - lhs) % mod == 0)
+            for i in (i0, p - i0):
+                s = -i * (2 * wq + 1) % p
+                it, st = hensel(-1, i, mod), hensel(3, s, mod)
+                f = pow(3, p * m, mod) * pow(pow(2 * it, p * m, mod), -1, mod) * t3[s] % mod
+                g, res = factors(rho(it, st), p, mod)
+                t.add("12", mh, (f * g - 2 * mh) % mod == 0, (f * res - 2 * mh) % mod == 0)
+
+
+def twisted(bases, primes, t):
+    for n in bases:
+        ps = [p for p in primes if p != n]
+        seq = sequences(n, max(p * (p - 1) // 4 for p in ps))
+        pin = seq["pi"]
+        for p in ps:
+            mod, m = p * p, (p - 1) // 4
+            u, v = tunnell(n * p)
+            b = next(b for b in range(0, 2 * mod, 2) if (b * b + 1) % mod == 0)
+            pi_ = primary(ggcd((b, -1), (p, 0)))
+            r0 = next(r for r in range(2, p) if r * r % p == p - 1)
+            i16 = pow(16, -p * m % (p * (p - 1)), mod)
+            for r in (r0, p - r0):
+                rt = hensel(-1, r, mod)
+                g, res = factors(unit_i(p, pi_, r, mod), p, mod)
+                pn = pow((pin[0] + pin[1] * rt) % mod, 2 * p * m, mod)
+                units = (pow(rt, p * m, mod), pow(2, -p * m % (p * (p - 1)), mod))
+                for key, val, unit in (("16+", u, units[0]), ("16−", v, units[1])):
+                    re, im = seq["odd" if key == "16+" else "even"][p * m]
+                    f = unit * pn * (re + rt * im) * i16 % mod
+                    t.add(key, val, (f * g - val) % mod == 0, (f * res - val) % mod == 0)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--max", type=int, default=300)
+    ap.add_argument("--hex", type=int, default=200)
+    ap.add_argument("--bases", default="5,13,17")
+    ap.add_argument("--primes", default="5,13,17,29")
+    args = ap.parse_args()
+    t = Tally()
+    congruent(args.max, t)
+    hexagonal(args.hex, t)
+    twisted([int(x) for x in args.bases.split(",")], [int(x) for x in args.primes.split(",")], t)
+    print(f"H = E_(p−1)(i)/θ₃(i)^(2(p−1)) is a p-adic unit and ρ ≡ (2/p) H mod p at every prime 5 ≤ p < {args.max}")
+    res, katz = "residue ±1 for ρ^((p−1)/2)", "(2/p) H for ρ"
+    print(t.line("lift of (5), A − 2B", "5", f"p ≡ 1 mod 8 below {args.max}, both r̃", [res, katz]))
+    print(t.line("lift of (6), C − 2D", "6", f"p ≡ 1 mod 4 below {args.max}, both r̃", [res, katz]))
+    print(t.line("lift of (11), M_p", "11", f"p ≡ 1 mod 12 below {args.hex}, both s̃", [res]))
+    print(t.line("lift of (12), M'_p", "12", f"(p, b) with p ≡ 1 mod 12 below {args.hex}, both i", [res]))
+    where = f"bases {args.bases}, p in {args.primes}, p ∤ n, both r̃"
+    print(t.line("lift of (16), (A − 2B)_np", "16+", where, [res]))
+    print(t.line("lift of (16), (C − 2D)_np", "16−", where, [res]))
+
+
+if __name__ == "__main__":
+    main()

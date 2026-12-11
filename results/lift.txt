@@ -1,0 +1,7 @@
+H = E_(p−1)(i)/θ₃(i)^(2(p−1)) is a p-adic unit and ρ ≡ (2/p) H mod p at every prime 5 ≤ p < 300
+(18) lift of (5), A − 2B, p ≡ 1 mod 8 below 300, both r̃: 18 of 18 nonzero; p² divides the right side at 6 of 6 zeros. Controls on the nonzero: residue ±1 for ρ^((p−1)/2): 0; (2/p) H for ρ: 0
+(18) lift of (6), C − 2D, p ≡ 1 mod 4 below 300, both r̃: 48 of 48 nonzero; p² divides the right side at 10 of 10 zeros. Controls on the nonzero: residue ±1 for ρ^((p−1)/2): 0; (2/p) H for ρ: 0
+(18) lift of (11), M_p, p ≡ 1 mod 12 below 200, both s̃: 14 of 14 nonzero; p² divides the right side at 4 of 4 zeros. Controls on the nonzero: residue ±1 for ρ^((p−1)/2): 4
+(18) lift of (12), M'_p, (p, b) with p ≡ 1 mod 12 below 200, both i: 28 of 28 nonzero; p² divides the right side at 8 of 8 zeros. Controls on the nonzero: residue ±1 for ρ^((p−1)/2): 0
+(18) lift of (16), (A − 2B)_np, bases 5,13,17, p in 5,13,17,29, p ∤ n, both r̃: 2 of 2 nonzero; p² divides the right side at 16 of 16 zeros. Controls on the nonzero: residue ±1 for ρ^((p−1)/2): 0
+(18) lift of (16), (C − 2D)_np, bases 5,13,17, p in 5,13,17,29, p ∤ n, both r̃: 14 of 14 nonzero; p² divides the right side at 4 of 4 zeros. Controls on the nonzero: residue ±1 for ρ^((p−1)/2): 0
