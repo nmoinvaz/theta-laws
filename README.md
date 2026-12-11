@@ -8,6 +8,8 @@ Guo, Ye and Yin write the central L-value of the congruent number curves as $`|\
 
 Mod $`p`$, the integer is a Taylor coefficient of the same theta constant at the same CM point. At $`np`$ it is, mod $`p`$, a Taylor coefficient of the theta twisted by $`(\cdot/n)`$ at $`\tau_n`$. So Tunnell's counts at every $`n`$ follow by CRT.
 
+Over $`\mathbb{Q}(\sqrt{-7})`$, Rodriguez Villegas's square roots of the twisted L-values are, mod $`p`$, Rodriguez Villegas and Zagier's untwisted square roots. These are Taylor coefficients of the same theta at the same CM point.
+
 ## 1. Laws
 
 ### Notation
@@ -123,6 +125,30 @@ Let $`p \equiv 1 \pmod 9`$ be prime and $`\pi_1 = -(a + b\omega)`$ primary of no
 
 $`g^2`$ replaces Rosu's $`\pi^{2/3}`$, and $`\omega^{(a+1)/3}`$ replaces her chosen cube root of unity. $`S_p < p/2`$, so (15) fixes the sign of $`t_p`$.
 
+### Q(√−7)
+
+$`\psi`$ is the grössencharacter of $`\mathbb{Q}(\sqrt{-7})`$ with $`\psi((\alpha)) = (a/7)\, \alpha`$ for $`\alpha = (a + b\sqrt{-7})/2`$. $`L(\psi, s)`$ is the L-function of $`y^2 + xy = x^3 - x^2 - 2x - 1`$. Rodriguez Villegas and Zagier (RVZ) proved
+
+```math
+L(\psi^{2k-1}, k) = \frac{2\, (2\pi/\sqrt7)^k\, \Omega^{2k-1}}{(k-1)!}\, B(k)^2, \qquad \Omega = \frac{\Gamma(\tfrac17)\, \Gamma(\tfrac27)\, \Gamma(\tfrac47)}{4\pi^2},
+```
+
+with $`B(2m+1) = \tfrac12, 1, -1, -3, 7, -315, -609, \ldots`$ from their recursion. For $`p \equiv 1 \pmod 4`$ and each quartic character $`\chi`$ mod $`p`$, Rodriguez Villegas's formula gives an integer $`B(1, p)`$:
+
+```math
+B(1, p) = \frac{\sum_n \chi(n^2+7)\, \theta_{1/2}\bigl(\tfrac{n + \sqrt{-7}}{2p}\bigr) + \sqrt p\, \theta_{1/2}(p z_7)}{S(\chi)\, G(\chi)\, \theta_{1/2}(z_7)}, \qquad n \equiv 1 \ (\mathrm{mod}\ 16), \quad 0 < n < 16p.
+```
+
+Here $`\theta_{1/2}(z) = \sum_{n \ge 1 \text{ odd}} e^{\pi i n^2 z/4}`$, $`z_7 = (1 + \sqrt{-7})/2`$, $`G(\chi)`$ is the Gauss sum, and $`S(\chi) = 2,\ 1-i,\ 2i,\ 1+i`$ as $`\chi(7) = 1,\ i,\ -1,\ -i`$. RVZ found no weight 3/2 form with these coefficients. Let $`\chi(k) \equiv k^m \pmod p`$ once $`i \mapsto r`$. Then:
+
+```math
+\text{(17)}\quad (-2)^m\, S(\chi)(r)\, B(1, p) \equiv 2\, B(2m+1) \pmod p, \qquad m = \tfrac{p-1}{4}
+```
+
+- $`B(1, p)`$ is the square root of the twist: $`L(\psi \otimes (\cdot/p), 1) = \tfrac{3 + (p/7)}{2} \cdot \tfrac{2\pi}{\sqrt7} \cdot \tfrac{\Omega}{\sqrt p} \cdot B(1, p)^2`$, checked with PARI.
+- RVZ (§7) get $`B(2m+1)`$ from $`\partial^m \theta_{1/2}(z_7)`$: $`B(2m+1) = 2^{m-1}\, 7^m\, T^{(7)}_m`$, where $`T^{(7)}_m = \partial^m\theta_{1/2}(z_7) / \bigl(\theta_{1/2}(z_7)\, \Omega^{2m}\bigr)`$. So (17) reads $`S(\chi)(r)\, B(1, p) \equiv (-7)^m\, T^{(7)}_m`$, the analog of (5).
+- (17) holds at split and inert $`p`$ alike, for both $`\chi`$. $`|B(1, p)| \le 7`$ below 1,000, so (17) fixes $`B(1, p)`$.
+
 ### Status
 
 Each script checks its laws against a control, a nearby variant that must fail. `./run.sh` reruns all of them into `results/`; it needs only [uv](https://docs.astral.sh/uv/). Claude (Anthropic) wrote the code, the derivations and this text as an agent on the author's machine. No expert has reviewed them.
@@ -145,6 +171,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (14) | checked | 78 | no $`\omega^{(a+1)/3}`$: 25/78 |
 | (15) | up to sign by RVZ; sign checked | 78; zero 49 | $`\omega \bmod \pi_1`$: 0 |
 | (16) | checked | $`(p, r)`$ at 9 bases $`n \le 85`$, $`p \le 241`$: 128 for $`A-2B`$, 348 for $`C-2D`$; zero 284, 64. By CRT, both counts at all 210 $`n < 3{,}000`$ with two or more primes | no $`\pi_n(r)^{2m}`$: 61/128, 182/348; by CRT, 36 of the 126 nonzero |
+| (17) | checked | both $`\chi`$ at the 80 primes $`p \equiv 1 \pmod 4`$ below 1,000: 60 split, 88 inert; zero 12. RVZ's table at 21; $`L`$ by PARI at 21 | $`B(2m-1)`$ for $`B(2m+1)`$: 0/148 |
 
 "zero k": at all k cases where the integer is 0, $`p`$ divides the right side.
 
@@ -156,6 +183,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | [hexagonal_sign.py](laws/hexagonal_sign.py) | (11), (12) | [hexagonal_sign.txt](results/hexagonal_sign.txt) |
 | [cubic.py](laws/cubic.py) | (13)–(15) | [cubic.txt](results/cubic.txt) |
 | [composite.py](laws/composite.py) | (16) | [composite.txt](results/composite.txt) |
+| [rvz7.py](laws/rvz7.py) | (17), with PARI | [rvz7.txt](results/rvz7.txt) |
 
 Shared code: [common.py](laws/common.py), [square.py](laws/square.py) for $`\mathbb{Z}[i]`$, [hexagon.py](laws/hexagon.py) for $`\mathbb{Z}[\omega]`$, [taylor.py](laws/taylor.py) for $`T_f`$, mod $`p`$ and exactly, and [twisted.py](laws/twisted.py) for $`E^\pm_m(n)`$.
 
@@ -276,7 +304,7 @@ maps $`z_1`$ to $`\tau + \tfrac12`$, with $`c = 4at_1`$ and $`d' = a^2 - 3t_1^2 
 
 ### Not proved
 
-- (5), (6), (9)–(14) and (16) are checked only.
+- (5), (6), (9)–(14), (16) and (17) are checked only.
 - (15) holds up to sign by Rodriguez Villegas and Zagier (RVZ). They prove $`\sqrt{S_p} \equiv \pm(\sqrt{-3})^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\, B_{(p-1)/9} \pmod p`$ and $`S_p < p/2`$.
 
 ## 3. Open questions
@@ -298,7 +326,6 @@ The rest:
 - **The even law of (3).** Its phase has no proof.
 - **(7) at composite n.** $`Q_n = \pm Q_p Q_q`$, and no product of sextic symbols gives the sign.
 - **The sign of $`M_p`$.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
-- **Q(√−7).** RVZ (1993, §8) could not match their integers $`B(1, p)`$ to a weight 3/2 form. A Taylor congruence at $`(1 + \sqrt{-7})/2`$ may give them.
 - **Mod p².** Do (5), (6), (11), (12) and (15) lift?
 
 ## 4. Sources
@@ -313,6 +340,6 @@ The rest:
 - On $`d(n) \bmod p`$: Scherer, [arXiv:1904.04509](https://arxiv.org/abs/1904.04509); Guerzhoy, Mertens, Rolen, [arXiv:1904.09040](https://arxiv.org/abs/1904.09040); Krattenthaler, Müller, [arXiv:2304.11471](https://arxiv.org/abs/2304.11471). None ties it to Tunnell.
 - Rosu. [arXiv:1711.03200](https://arxiv.org/abs/1711.03200).
 - Rodriguez Villegas, Zagier. [Which primes are sums of two cubes?](https://people.mpim-bonn.mpg.de/zagier/files/mpim/95-61/fulltext.pdf); [OEIS A206309](https://oeis.org/A206309).
-- Rodriguez Villegas, Zagier. [Square roots of central values of Hecke L-series](https://people.mpim-bonn.mpg.de/zagier/files/mpim/92-68/fulltext.pdf), §8.
+- Rodriguez Villegas, Zagier. [Square roots of central values of Hecke L-series](https://people.mpim-bonn.mpg.de/zagier/files/mpim/92-68/fulltext.pdf), §§1, 7, 8.
 - Datskovsky, Guerzhoy. p-adic interpolation of Taylor coefficients of modular forms. Math. Ann. 340 (2008) 465–476, Lemma 1.
 - Katz. [p-adic interpolation of real analytic Eisenstein series](https://web.math.princeton.edu/~nmk/old/padicinterp.pdf). Ann. of Math. 104 (1976) 459–571.
