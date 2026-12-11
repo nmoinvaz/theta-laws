@@ -241,6 +241,48 @@ The same steps at $`\tau_p + \frac12`$ give (6) for $`C - 2D`$ in place of $`A -
 
 So (5) holds as stated if and only if the sign in (3) is $`+`$ at $`p`$, and likewise for (6).
 
+## Law (16) on the theta side
+
+Let $`p \equiv 1 \pmod 4`$ be prime with $`p \nmid n`$, $`N = np`$ and $`m = (p-1)/4`$. Take $`b`$ even with $`b^2 \equiv -1 \pmod{N^2}`$, so that $`\tau_N = \tau_n/p^2`$ and $`\pi_N = \pi_n\pi_p`$. Write $`\pi_p = x + yi`$ with $`y`$ even, and let $`\mathfrak P`$ be a prime over $`\bar\pi_p`$, where $`i \equiv r \equiv -b`$. Let $`\theta_M = \sum_k (k/M)\, e^{2\pi i k^2 \tau}`$ and $`a_N = \theta_N(\tau_N) \big/ \bigl(-(i/\pi_N)_4\, \tfrac{\theta_3(i)}{2}\, P_N\bigr)`$, so $`a_N = \pm(A-2B)_N`$ by (3). The steps of the proof of (5) carry over, with one new lemma.
+
+For $`e = \pm 1`$ let
+
+```math
+\gamma = \begin{pmatrix} e\,(x^2 - y^2 + 2bxy)/p^2 & -e\,xy\,(b^2 + 1)/(n^2p^2) \\ 4e\,n^2xy & e\,(x^2 - y^2 - 2bxy) \end{pmatrix}.
+```
+
+1. **Level.** On $`\mathbb{C}/(\mathbb{Z} + \mathbb{Z}\tau_N)`$ the annihilator of $`1/p^2`$ is $`(b + i, p^2) = (\bar\pi_p^2)`$, so $`1/p^2`$ generates $`E[\bar\pi_p^2]`$, canonical at $`\mathfrak P`$. The $`4n^2`$ part is étale, so $`1/(4N^2)`$ gives a $`\Gamma_\infty(4N^2)^{\rm arith}`$ structure.
+2. **Comparison.** $`\theta_N \equiv D^m\theta_n \pmod p`$ coefficientwise. Put $`\nabla_w f = E_{p-1}\bigl(Df - \tfrac{w}{12} E_2 f\bigr) + \tfrac{w}{12} E_{p+1} f`$, which raises the weight by $`p + 1`$ and is $`\equiv Df \pmod p`$. Then $`\Theta\,\theta_N\,\tilde E\,E_{p-1}^m`$ and $`\Theta\,\nabla^m\theta_n`$ have equal weight and congruent $`q`$-expansions. Katz 2.2.6, 2.2.8 and 2.5 at level $`4N^2`$, and Guerzhoy–Mertens–Rolen Prop. 3.2 at level $`4n^2`$ with their Lemma 3.3 and Cor. 2.4, give $`\theta_N(\tau_N)\,\tilde E(\tau_N) \equiv \partial^m\theta_n(\tau_N) \pmod{\mathfrak P}`$, both divided by $`\theta_3(i)^p`$. $`E_{p-1}/\theta_0^{2(p-1)}`$ is invariant under $`\Gamma_0(4)`$, so at $`\tau_N`$ it takes its value at $`i/2`$, a rational $`p`$-adic unit.
+3. **Automorphy.** $`\gamma \in \Gamma_0(4n^2)`$ maps $`\tau_n`$ to $`\tau_N`$ with $`c\tau_n + d = e\pi_p^2`$. The entries are integers since $`p \mid x + by`$, and $`(d/n) = 1`$ since $`d \equiv e\bar\pi_p^2 \pmod{\pi_n}`$. By (2) at $`N`$ and at $`n`$, the multiplier of $`\theta_0`$ is $`\theta_0(\tau_N)/\theta_0(\tau_n) = \pi_p`$, branch included. So $`\partial^m\theta_n(\tau_N) = \pi_p^{4m+1}\, \partial^m\theta_n(\tau_n) = -\tfrac12\, \pi_p^p\, 2^m\, (i/\pi_n)_4\, \theta_3(i)^p\, P_n\, E^+_m(n)`$.
+4. **Period.** The period step of (5) with $`\pi_N`$ for $`\pi_p`$ gives $`\tilde E(\tau_N) \equiv (-i)^m\, \pi_N^{p-1}\, \theta_3(i)^{p-1}\, P_p/\delta_p`$, with the same $`\delta_p`$. The point of order $`p`$ maps to $`\varpi u/\bar\pi_p`$ with $`u = 2s(1+i)\,\pi_n^2\,\pi_p`$ and $`s = \mathrm{sign}\, \mathrm{Re}\, \pi_N^2`$. $`\pi_n^2`$ adds only the square $`\pi_n(r)^2`$ to the residue symbol.
+5. **The sign of $`P_N`$.** $`P_N = \varepsilon\, P_n P_p`$ with $`\varepsilon = \bigl(\pi_n(r)/p\bigr)`$, by the lemma below.
+6. **Assembly.** With $`(i/\pi_N)_4 = (i/\pi_n)_4\, i^m`$ and $`P_p^2 = \pi_p`$, the $`\mathfrak P`$-units cancel and $`a_N \equiv \varepsilon\, \delta_p\, 2^m\, \pi_n^{-(p-1)}\, E^+_m(n) \equiv \varepsilon\, \delta_p\, 2^m\, E^+_m(n)`$. As $`(1+r)^2 = 2r`$ and $`(2/p) = (-1)^m`$, $`2^m\delta_p \equiv r^m`$. Euler's criterion gives $`\varepsilon \equiv \pi_n(r)^{2m}`$. So $`a_N \equiv r^m\, \pi_n(r)^{2m}\, E^+_m(n)(r) \pmod p`$. ∎
+
+At $`\tau_N + \frac12`$ the same steps run with $`\theta_4(i)`$, $`(-2/\pi_N)_4`$ and the factor $`(2/p)`$ that $`\theta_0(\tau_M + \frac12) = (2/M)\, \pi_M\, \theta_4(i)`$ adds to the multiplier. $`(-2/\pi_p)_4 = i^j`$ reduces to $`(-1)^{j+m}\, 2^m = 2^m`$ at $`\mathfrak P`$, as $`j \equiv m \pmod 2`$. That gives the second line of (16). So (16) holds as stated if and only if the sign in (3) is $`+`$ at $`np`$.
+
+**Lemma.** $`P_{np} = \bigl(\pi_n(r)/p\bigr)\, P_n P_p`$.
+
+*Proof.* $`\mathrm{sl}(z + \varpi\lambda) = (-1)^{\mathrm{Re}\lambda + \mathrm{Im}\lambda}\, \mathrm{sl}(z)`$, and $`\mathrm{sl}`$ is odd.
+
+- *Gauss's lemma for* $`\mathrm{sl}`$. For $`t`$ odd and prime to $`M`$, $`\prod_{a \le (M-1)/2} \mathrm{sl}(at\varpi/\pi_M) = (t/M)\, P_M`$. Write $`at = \pm a' + Mt_a`$ with $`a' \le (M-1)/2`$. The signs multiply to $`(t/M)`$ by Gauss's lemma for the Jacobi symbol, and $`\sum t_a`$ is even.
+- Split the $`a \le (N-1)/2`$ into the multiples of $`n`$, $`S_2`$, and the rest, $`S_1`$. On $`S_2`$, $`a\varpi/\pi_N = a''\bar\pi_n\varpi/\pi_p`$, and $`\bar\pi_n = t + \pi_p\lambda`$ with $`t`$ odd and $`\lambda \in (1 + i)`$, so the product is $`(\bar\pi_n/\pi_p)_2\, P_p`$ by Gauss's lemma for $`\mathrm{sl}`$ with $`M = p`$.
+- On $`S_1`$, reduce at a prime $`\mathfrak Q`$ over $`\pi_p`$. With $`y`$ odd and $`y\pi_p \equiv 1 \pmod{\pi_n}`$, $`a\varpi/\pi_N = ya\varpi/\pi_n + T_a`$ with $`T_a \in E_{\mathrm{sl}}[\pi_p]`$. $`[\pi_p]`$ is inseparable at $`\mathfrak Q`$ (Katz 8.0.1), so $`T_a`$ reduces to 0 and $`\mathrm{sl}(a\varpi/\pi_N) \equiv \mathrm{sl}(ya\varpi/\pi_n)`$. The $`2m`$ full blocks of $`n`$ consecutive $`a`$ give $`\pi_n`$ each, and the half block gives $`(y/n)\, P_n`$. So the product is $`\equiv \pi_n^{2m}(y/n)\, P_n \pmod{\mathfrak Q}`$.
+- $`P_N^2 = \pi_N = P_n^2 P_p^2`$, so the product over $`S_1`$ is exactly $`\pm P_n`$, with the sign $`\pi_n^{(p-1)/2}(y/n) = (\pi_n/\pi_p)_2\, (\pi_p/\pi_n)_2`$.
+- Multiplying, $`\varepsilon = (n/p)\, (\pi_p/\pi_n)_2 = (n/p)(p/n)\, (\bar\pi_p/\pi_n)_2 = (\bar\pi_p/\pi_n)_2`$. $`P_{np}`$ is symmetric in $`n`$ and $`p`$, so for $`n`$ prime $`(\bar\pi_p/\pi_n)_2 = (\bar\pi_n/\pi_p)_2`$, and this multiplies over the primes of $`n`$. Conjugating, $`\varepsilon = (\pi_n/\bar\pi_p)_2 = \bigl(\pi_n(r)/p\bigr)`$. ∎
+
+The scripts in [proofs/np](np) check each step, output in [proofs_np.txt](../results/proofs_np.txt):
+
+| Step | Cases | Holds | Control |
+|---|---|---|---|
+| 1, level | 600, $`n \le 145`$, $`p \le 61`$, every $`b`$ | 600 | $`\pi_p^2`$ for $`\bar\pi_p^2`$: 0 |
+| 3, $`\gamma`$ and the multiplier | 80; nonzero values 76 and 152 | all | $`\bar\pi_p`$, $`-\pi_p`$, $`\pi_p^{4m}`$: 0 |
+| 4, period | 176, $`n \le 85`$, $`p < 90`$ | 176 | $`-\delta_p`$: 0 |
+| 4, $`Q_{np} \equiv 1 \pmod{\mathfrak P}`$ | $`(n, p) = (13, 5), (17, 5), (5, 13)`$, every $`b`$ | 12 | the other prime: 0 |
+| 5, lemma | 1,132, $`n \le 221`$, $`p < 130`$ | 1,132 | $`(\pi_n/\pi_p)_2`$: 560 |
+| 6, (16) from theta values | 196 and 148 per line | all | without the symbol, where it is $`-1`$: 0 |
+
+$`a_N = +(A-2B)_N`$ and $`a'_N = +(C-2D)_N`$ at all 344 cases.
+
 ## The first line of (18), given Katz's comparison
 
 The same argument with $`E_{pk,\chi} \equiv 1 \pmod{p^2}`$ and $`\theta \equiv D^{pm}\Theta \pmod{p^2}`$ gives the first line of (18), assuming Katz's comparison theorem 8.0.9 and the $`q`$-expansion principle mod $`p^2`$ for $`\Gamma_\infty(4p^2)^{\rm arith}`$ test objects. The period enters only as $`E_{pk,\chi}(\tau_p) \equiv \tilde E(\tau_p)^p \pmod{\mathfrak P^2}`$. Its $`p`$-th power keeps only the Teichmüller signs and $`P_p^{-(p-1)} = \pi_p^{-(p-1)/2}`$, and $`\pi_p`$ acts as $`\rho`$ at $`\mathfrak P^2`$. So the factor is $`\rho^{-(p-1)/2}`$, tied to the weight $`k`$ of the Eisenstein series that matches the weights. The other theta lines of (18) follow the same way.

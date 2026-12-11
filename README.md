@@ -302,7 +302,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (23) | checked | 70 primes < 6,000; Ш by PARI at 25 < 2,000; sixth powers at 64; $`T`$ at 70, its congruence at 51; $`S, S'`$ mod $`p`$ at 115; zero 25 | curves swapped: 7/25; $`-\sigma`$: 0/64, 0/51; $`b' + 6p^2`$: 0/64, $`T`$ an integer 0/51; ratio inverted: 0/115 |
 | (24) | checked | 186 primes < 6,000; Ш by PARI at 68 < 2,000; fourth powers at 120; $`U`$ at 186, its congruence at 30; $`S, S'`$ mod $`p`$ at 120; zero 252 | curves swapped: 0/30 where their Ш differ; $`\bar\pi`$ for $`\pi`$: 0/120, 0/186; $`-T\,T`$: 0/30; ratio inverted: 0/120 |
 | (25) | checked | 186 primes < 6,000; Ш by PARI at 68 < 2,000; fourth powers at 300; $`W`$ at 186, its congruence at 123; $`S^+, S'^+`$ mod $`p`$ at 300; zero 72 | curves swapped: 0/49 where their Ш differ; $`\bar\pi`$ for $`\pi`$: 0/300, 0/186; $`-T\,T`$: 0/123; ratio inverted: 0/300 |
-| (16) | checked | $`(p, r)`$ at 9 bases $`n \le 85`$, $`p \le 241`$: 128 for $`A-2B`$, 348 for $`C-2D`$; zero 284, 64. By CRT, both counts at all 210 $`n < 3{,}000`$ with two or more primes | no $`\pi_n(r)^{2m}`$: 61/128, 182/348; by CRT, 36 of the 126 nonzero |
+| (16) | theta side proved | $`(p, r)`$ at 9 bases $`n \le 85`$, $`p \le 241`$: 128 for $`A-2B`$, 348 for $`C-2D`$; zero 284, 64. By CRT, both counts at all 210 $`n < 3{,}000`$ with two or more primes | no $`\pi_n(r)^{2m}`$: 61/128, 182/348; by CRT, 36 of the 126 nonzero |
 | (17) | checked | both $`\chi`$ at the 80 primes $`p \equiv 1 \pmod 4`$ below 1,000: 60 split, 88 inert; zero 12. RVZ's table at 21; $`L`$ by PARI at 21 | $`B(2m-1)`$ for $`B(2m+1)`$: 0/148 |
 | (18) | first line proved, given Katz at level $`4p^2`$ | each line at both lifts of its root: (5) 18 and (6) 48 at $`p < 300`$; (11) 14 and (12) 28 at $`p \equiv 1 \pmod{12}`$, $`p < 200`$; (16) 2 and 14 at bases 5, 13, 17 with $`p \le 29`$; (17) 32 at split $`p < 300`$; (15) 9 and (21) 16 at $`p \equiv 1 \pmod 9`$, $`p < 640`$; (22) 3 at $`p \equiv 1 \pmod{36}`$, $`p < 440`$; (24) 2 and (25) 10 at $`p \equiv 1 \pmod 8`$, $`p < 420`$. Zero, with $`p^2`$ dividing: 6, 10, 4, 8, 16, 4, 16, 10, 3, 3, 15, 7 | residue $`\pm 1`$ for $`\rho^{(p-1)/2}`$: 0, but 4/14 for (11), at $`p = 13, 181`$ where $`\rho^{p-1} \equiv 1 \pmod{p^2}`$; $`(2/p)\, H`$ for $`\rho`$: 0. No $`\rho`$ in (15): 1/9, at $`p = 181`$; $`\pm\bigl(\tfrac{p-1}{3}\bigr)!`$ for $`-\Gamma_p(\tfrac23)`$: 0. In (21), no $`\rho`$, and the exponents $`-\tfrac23`$ and $`-\tfrac12`$ for $`-\tfrac13`$: 0/16 each. In (22), (24) and (25), no $`\rho`$, and the exponents $`-\tfrac12`$ and $`+1`$ for $`-1`$: 0 each |
 | (19) | proved; at odd $`\varphi`$ with $`\varphi(w) = \omega^2`$ through (20) | $`L`$ by PARI at all 197 characters of the primes < 62, the 68 with $`\varphi(w) = \omega^2`$ through $`\chi'`$, and at all 97 for $`E^{(-2)}`$ at those < 38; Hecke's sign $`i\,\tau(\varepsilon)/\sqrt{N\mathfrak{f}}`$ at all 197; each step of the proof at all 420 lines of the primes < 80 | $`\theta_{\bar\varphi}`$ for $`\theta_\varphi`$: 1/58, 0/44; $`-\eta`$ for $`\eta`$: 7/420; $`1/u`$ for $`u`$: 28/420; $`\omega \leftrightarrow \omega^2`$: 0/420; sign $`+\varphi(-1)`$ at $`\varphi(w) = \omega^2`$: 0/68 |
@@ -335,22 +335,21 @@ Shared code: [common.py](laws/common.py), [square.py](laws/square.py) for $`\mat
 ## 2. Proofs
 
 <!-- GitHub stops rendering math after about 1,100 expressions on one page, so the proofs have their own pages. -->
-- [The congruent number curves and y² = x³ + 1](proofs/congruent-hexagonal.md): laws (1)–(4), (7) and (8), the phases and third lines of (9) and (10), the theta side of (5), (6), (11) and (12), and the first line of (18).
+- [The congruent number curves and y² = x³ + 1](proofs/congruent-hexagonal.md): laws (1)–(4), (7) and (8), the phases and third lines of (9) and (10), the theta side of (5), (6), (11), (12) and (16), and the first line of (18).
 - [Sums of two cubes](proofs/cubic.md): laws (19), (20) and (13), and (14) with the first line of (21).
 
 ### Not proved
 
 - (14) and the first line of (21) rest on Rosu's Lemma 6.4, Lemma 5.4 and Proposition 5.6. The first line of (18) rests on Katz's 8.0.9 at level $`4p^2`$.
-- (5) and (6) need the sign in (3). (16), (17), the second line of (21), the rest of (18) and (22)–(25) are checked only.
+- (5), (6) and (16) need the sign in (3). (17), the second line of (21), the rest of (18) and (22)–(25) are checked only.
 - (15) holds up to sign by Rodriguez Villegas and Zagier (RVZ). They prove $`\sqrt{S_p} \equiv \pm(\sqrt{-3})^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\, B_{(p-1)/9} \pmod p`$ and $`S_p < p/2`$.
 
 ## 3. Open questions
 
-**The sign in (3).** The theta side of (5) is proved, so at primes the sign in (3) is $`+`$ exactly when (5) holds for Tunnell's $`A - 2B`$. A proof needs the sign of the theta value against Tunnell's ternary forms directly.
-
-- At $`np`$, the twisted theta equals $`D^m`$ of the theta twisted by $`(\cdot/n)`$ mod $`p`$, which is how (16) arises. The [theta-side proof](proofs/congruent-hexagonal.md#laws-5-6-11-and-12-on-the-theta-side) has not been run there: its base point is $`\tau_n`$ in place of $`i`$, with $`E^\pm_m(n)`$ in place of $`T`$. $`\tau_{np}`$ and $`\tau_n`$ are Heegner points of discriminant $`-16`$ on $`\Gamma_0(4n^2)`$, and some $`\gamma \in \Gamma_0(4n^2)`$ maps one to the other with $`c\tau_n + d`$ a unit times $`\pi_p^2`$, checked at 18 pairs with $`n = 17`$.
+**The sign in (3).** The theta sides of (5) and (16) are proved, so the sign in (3) is $`+`$ at $`p`$ or $`np`$ exactly when (5) or (16) holds for Tunnell's $`A - 2B`$. It is $`+`$ at every case checked. A proof needs the sign of the theta value against Tunnell's ternary forms directly.
 
 The rest:
+- **(17).** At split $`p`$, $`E_{p-1}(z_7)`$ is a unit and the comparison of Katz and Guerzhoy–Mertens–Rolen applies. But the theta side of (17) sums over points of conductor $`p`$, with weights $`\chi(n^2+7)`$ whose Fourier transform mod $`p`$ is not a character, so one comparison does not cover it. At inert $`p`$, $`p`$ divides $`E_{p-1}(z_7)`$, and Guerzhoy–Mertens–Rolen note that their Prop. 3.2 fails there.
 - **The sign of $`M_p`$.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
 - **Mod p².** Every lift in (18) carries $`(\rho^{p-1})^{-2k/(p-1)}`$ for its Taylor index $`k`$. For the theta lines, the [proof of the first line](proofs/congruent-hexagonal.md#the-first-line-of-18-given-katzs-comparison) derives it from the weight of the Eisenstein series that matches the weights, given Katz's 8.0.9 at level $`4p^2`$. Writing that theorem out for $`\Gamma_\infty(4p^2)^{\rm arith}`$ test objects would make the first line of (18) unconditional. The cubic lines, with $`\Gamma_p`$, are not covered.
 

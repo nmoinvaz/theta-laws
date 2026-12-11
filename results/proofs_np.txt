@@ -1,0 +1,114 @@
+## proofs/np/s1_level.py
+(n, p, beta) cases (tau and tau+1/2): 600
+(a) generators in (conj pi_p)^2: 600; control (pi_p)^2: 0
+(a') brute-force box, Z[i] and Z[2i]: 600; control pi_p^2: 0
+(b) canonical prime is i = -beta, pi_p unit there: 600; control i = +beta (conj pi_p vanishes there): 0
+(c) order and p-part: 600
+## proofs/np/s2_qexp.py
+p 5 done
+p 13 done
+p 17 done
+p 29 done
+(n,p) pairs: 15
+(a) Etilde = E_(p-1) = 1, E_(p+1) = E_2 mod p: 15; control E_(k+2,chi) = 1: 0
+(b) theta_np = D^m theta_n mod p: 15; control D^(m+1): 0
+(c) f_1 E_(p-1)^m = Theta nabla^m theta_n mod p: 15; control E_(p+1)->E_(p-1): 0
+(d) Theta nabla^m theta_n = Theta D^m theta_n mod p: 15; control: 0
+(e) p-integral coefficients of f_1, F, G, Etilde: 15;  weight 1+2m+m(p-1) = 1+m(p+1): 15
+## proofs/np/s2_unit.py
+phi_(p-1)((1+i)/2) = E_(p-1)/theta_4(i)^(2(p-1)) rational and a p-adic unit: 8 of 8
+phi_(p-1)(i/2) rational and a p-adic unit: 8 of 8 primes p = 1 mod 4 below 70; control (wrong exponent) rational: 0
+first values: [(5, True), (13, True), (17, True), (29, True), (37, True), (41, True)]
+## proofs/np/s3_automorphy.py
+1 5 done
+1 13 done
+5 13 done
+5 17 done
+13 5 done
+13 17 done
+17 5 done
+17 13 done
+5 29 done
+65 5 done
+13 29 done
+gamma exact (integral, det 1, 4n^2|c, (d/n)=1, gamma tau_n = tau_np, c tau_n+d = e pi_p^2): 80 of 80
+law (2) at np and n:  theta_0(tau_np)/theta_0(tau_n) = pi_p : 40
+odd  d^m theta_n(tau_np) = pi_p^(4m+1) d^m theta_n(tau_n), nonzero values: 76 of 76; controls conj 0, -pi_p 0, pi_p^(4m) 0
+even d^m theta_n(w_np) = (2/p) pi_p^(4m+1) d^m theta_n(w_n): 152 of 152; controls conj 0, no (2/p) 32
+## proofs/np/s4_period.py
+(i)  Gauss product: 176 of 176; control -delta: 0; control pi_n for pi_n^2: 91
+(ii) nu^k = (-i)^m pi_N^(p-1) theta_3^(p-1): 176 of 176; control i^m: 74
+(iii) u(E,omega_0) = s zeta_8^odd (a unit): 176 of 176; control u = s: 0
+## proofs/np/sign_lemma.py
+cases (n, p, b): 1132
+eps == (pi_n/conj pi_p)_2 : 1132
+eps == (conj pi_p/pi_n)_2 : 1132
+control (pi_n/pi_p)_2     : 560
+[]
+  n=1: 28 of 28; control (pi_n/pi_p)_2: 28
+  n prime: 624 of 624; control (pi_n/pi_p)_2: 276
+  n composite: 480 of 480; control (pi_n/pi_p)_2: 256
+## proofs/np/sign_lemma_steps.py
+G           pass   184 of   184;  control passes 0
+B           pass   184 of   184;  control passes 0
+S2          pass   202 of   202;  control passes 90
+L           pass   184 of   184;  control passes 0
+S1          pass   184 of   184;  control passes 84
+S1+S2=eps   pass   184 of   184;  control passes 84
+## proofs/np/s6_ordinary.py
+ p   (p/7)  v_p(E_{p-1}(z7)/E4^m)   v_p(E_{p-1}(i)/E4^m)
+  5  -1     0     0
+ 13  -1     1     0
+ 17  -1     1     0
+ 29  +1     0     0
+ 37  +1     0     0
+ 41  -1     1     0
+ 53  +1     0     0
+ 61  -1     1     0
+ 73  -1     1     0
+ 89  -1     1     0
+ 97  -1     1     0
+101  -1     1     0
+109  +1     0     0
+113  +1     0     0
+split in Q(sqrt-7): unit at 5 of 5; inert: divisible by p at 8 of 9; at i: unit at 14 of 14
+## proofs/np/s6_fourier.py
+p=  5 (p/7)=-1 s=1: |g(1)|^2=    2.764  ratios are 4th roots of unity: 1/2;  g(k^2)/g(1) = (k/p) for all k: False
+p=  5 (p/7)=-1 s=3: |g(1)|^2=    2.764  ratios are 4th roots of unity: 1/2;  g(k^2)/g(1) = (k/p) for all k: False
+p= 13 (p/7)=-1 s=1: |g(1)|^2=    0.696  ratios are 4th roots of unity: 1/6;  g(k^2)/g(1) = (k/p) for all k: False
+p= 13 (p/7)=-1 s=3: |g(1)|^2=    0.696  ratios are 4th roots of unity: 1/6;  g(k^2)/g(1) = (k/p) for all k: False
+p= 17 (p/7)=-1 s=1: |g(1)|^2=   40.662  ratios are 4th roots of unity: 1/8;  g(k^2)/g(1) = (k/p) for all k: False
+p= 17 (p/7)=-1 s=3: |g(1)|^2=   40.662  ratios are 4th roots of unity: 1/8;  g(k^2)/g(1) = (k/p) for all k: False
+p= 29 (p/7)=+1 s=1: |g(1)|^2=   56.217  ratios are 4th roots of unity: 1/14;  g(k^2)/g(1) = (k/p) for all k: False
+p= 29 (p/7)=+1 s=3: |g(1)|^2=   56.217  ratios are 4th roots of unity: 1/14;  g(k^2)/g(1) = (k/p) for all k: False
+p= 37 (p/7)=+1 s=1: |g(1)|^2=    3.619  ratios are 4th roots of unity: 1/18;  g(k^2)/g(1) = (k/p) for all k: False
+p= 37 (p/7)=+1 s=3: |g(1)|^2=    3.619  ratios are 4th roots of unity: 1/18;  g(k^2)/g(1) = (k/p) for all k: False
+p= 41 (p/7)=-1 s=1: |g(1)|^2=    6.245  ratios are 4th roots of unity: 1/20;  g(k^2)/g(1) = (k/p) for all k: False
+p= 41 (p/7)=-1 s=3: |g(1)|^2=    6.245  ratios are 4th roots of unity: 1/20;  g(k^2)/g(1) = (k/p) for all k: False
+p= 53 (p/7)=+1 s=1: |g(1)|^2=    5.807  ratios are 4th roots of unity: 1/26;  g(k^2)/g(1) = (k/p) for all k: False
+p= 53 (p/7)=+1 s=3: |g(1)|^2=    5.807  ratios are 4th roots of unity: 1/26;  g(k^2)/g(1) = (k/p) for all k: False
+p= 61 (p/7)=-1 s=1: |g(1)|^2=   32.360  ratios are 4th roots of unity: 1/30;  g(k^2)/g(1) = (k/p) for all k: False
+p= 61 (p/7)=-1 s=3: |g(1)|^2=   32.360  ratios are 4th roots of unity: 1/30;  g(k^2)/g(1) = (k/p) for all k: False
+p= 73 (p/7)=-1 s=1: |g(1)|^2=   75.022  ratios are 4th roots of unity: 1/36;  g(k^2)/g(1) = (k/p) for all k: False
+p= 73 (p/7)=-1 s=3: |g(1)|^2=   75.022  ratios are 4th roots of unity: 1/36;  g(k^2)/g(1) = (k/p) for all k: False
+## proofs/np/chain_theta.py 25 1,5,13,17,29,37,41,65,85
+odd: a_np == RHS mod p at 196 of 196 (n,p,b'); control without pi_n(r)^2m: 168; wrong root: 196; informative (n>1, RHS != 0, pi_n(r)^(2m) = -1): 28: control without the symbol 0, with pi_n at the other root 16; a_np == +Tunnell: 196, == -Tunnell (nonzero): 0
+even: a_np == RHS mod p at 196 of 196 (n,p,b'); control without pi_n(r)^2m: 118; wrong root: 196; informative (n>1, RHS != 0, pi_n(r)^(2m) = -1): 78: control without the symbol 0, with pi_n at the other root 30; a_np == +Tunnell: 196, == -Tunnell (nonzero): 0
+## proofs/np/chain_theta_b.py 17 1,5,13,17,65
+odd: a_np == RHS mod p at 148 of 148 (n,p,b'); control without pi_n(r)^2m: 130; wrong root: 148; informative (n>1, RHS != 0, pi_n(r)^(2m) = -1): 18: control without the symbol 0, with pi_n at the other root 8; a_np == +Tunnell: 148, == -Tunnell (nonzero): 0
+even: a_np == RHS mod p at 148 of 148 (n,p,b'); control without pi_n(r)^2m: 88; wrong root: 148; informative (n>1, RHS != 0, pi_n(r)^(2m) = -1): 60: control without the symbol 0, with pi_n at the other root 24; a_np == +Tunnell: 148, == -Tunnell (nonzero): 0
+## proofs/np/qcheck3.py 13 5 120
+n=13 p=5 b=268: Q rational=True  Q = (2) + (-11/2)i   Q==1 mod P (i->-b): True;  control (i->+b): False
+n=13 p=5 b=1282: Q rational=True  Q = (2) + (11/2)i   Q==1 mod P (i->-b): True;  control (i->+b): False
+n=13 p=5 b=7168: Q rational=True  Q = (2) + (-11/2)i   Q==1 mod P (i->-b): True;  control (i->+b): False
+n=13 p=5 b=8182: Q rational=True  Q = (2) + (11/2)i   Q==1 mod P (i->-b): True;  control (i->+b): False
+## proofs/np/qcheck3.py 17 5 130
+n=17 p=5 b=1118: Q rational=True  Q = (2) + (-11/2)i   Q==1 mod P (i->-b): True;  control (i->+b): False
+n=17 p=5 b=5818: Q rational=True  Q = (2) + (-11/2)i   Q==1 mod P (i->-b): True;  control (i->+b): False
+n=17 p=5 b=8632: Q rational=True  Q = (2) + (11/2)i   Q==1 mod P (i->-b): True;  control (i->+b): False
+n=17 p=5 b=13332: Q rational=True  Q = (2) + (11/2)i   Q==1 mod P (i->-b): True;  control (i->+b): False
+## proofs/np/qcheck3.py 5 13 160
+n=5 p=13 b=268: Q rational=True  Q = (321261/66926) + (-103827/133852)i   Q==1 mod P (i->-b): True;  control (i->+b): False
+n=5 p=13 b=1282: Q rational=True  Q = (321261/66926) + (-103827/133852)i   Q==1 mod P (i->-b): True;  control (i->+b): False
+n=5 p=13 b=7168: Q rational=True  Q = (321261/66926) + (103827/133852)i   Q==1 mod P (i->-b): True;  control (i->+b): False
+n=5 p=13 b=8182: Q rational=True  Q = (321261/66926) + (103827/133852)i   Q==1 mod P (i->-b): True;  control (i->+b): False
