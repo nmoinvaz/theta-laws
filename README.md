@@ -45,7 +45,7 @@ The twists of $`y^2 = x^3+1`$:
 | $`q,\ q^*`$ | the prime of $`\mathbb{Z}[\omega]`$ of norm $`p`$ with $`q \equiv 1 \pmod 3`$ and $`q^2 \mid (b-\sqrt{-3})/2`$; $`q^*`$ its associate $`\equiv 1 \pmod{2\sqrt{-3}}`$ |
 | $`Q_q`$ | $`\prod_{k=1}^{(p-1)/2} \kappa' f(k/q)`$ |
 | $`E^{(p)},\ E^{(-2p)}`$ | $`y^2 = x^3+p^3`$ and $`y^2 = x^3-8p^3`$ |
-| $`c_2,\ Ш`$ | the Tamagawa number at 2 of $`E^{(p)}`$, which is 3 if $`p \equiv 1 \pmod 8`$ and 1 otherwise; the analytic order of Sha |
+| $`c_2,\ Ш`$ | the Tamagawa number at 2 of $`E^{(p)}`$, which is 3 if $`p \equiv 1 \pmod 8`$ and 1 otherwise; the analytic order of Sha, which is its order by Burungale and Flach |
 | $`(-12/p)_4`$ | $`(-12)^{(p-1)/4} \bmod p`$, which is $`\pm 1`$ |
 | $`(2/q)_3`$ | $`\equiv 2^{(p-1)/3} \pmod q`$ |
 | $`(2/\mathfrak{P})_{12}`$ | $`\equiv 2^{(p-1)/12}`$ at the prime $`\mathfrak{P} \mid q`$ of $`\mathbb{Z}[\zeta_{12}]`$ with $`\zeta_{12} \equiv -\beta\omega`$, where $`\beta \equiv \bigl(\tfrac{p-1}{2}\bigr)! \pmod p`$ |
@@ -222,8 +222,8 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (6) | checked | 340 primes 13–6,000; zero 42; via $`\theta`$ 183 | $`(2/p)`$ for $`2^{-(p-1)/4}`$: 69/340 |
 | (7) | proved | 384 primes < 6,000; 319 products | $`Q_n^2 = \pi_n`$: 186/384, 155/319; sign without $`(-\sqrt{-3}/\pi_q)_2`$: 224/319 |
 | (8) | proved | 198 $`(p, b)`$ < 3,000; the multiplier at 1,150 $`q^*`$ | $`\bar q^*`$ for $`q^*`$: 0 |
-| (9) | proved but the integrality of $`M_p/\sqrt{c_2}`$ | $`L`$ at 198; square and root at 164 | no $`(-12/p)_4`$: 74/164; no $`(2/\mathfrak{P})_{12}`$: 22 |
-| (10) | proved but the integrality of $`M'_p`$ | $`L`$ at 198; square and root at 172 | no $`(-12/p)_4`$: 66/172 |
+| (9) | proved | $`L`$ at 198; square and root at 164 | no $`(-12/p)_4`$: 74/164; no $`(2/\mathfrak{P})_{12}`$: 22 |
+| (10) | proved | $`L`$ at 198; square and root at 172 | no $`(-12/p)_4`$: 66/172 |
 | (11) | checked | 82 primes < 3,000; zero 17 | no power of $`-3`$: 7/82 |
 | (12) | checked | 172 $`(p, b)`$; zero 26 | $`\omega \bmod \bar q`$: 80/172 |
 | (13) | proved, from Rosu, RVZ and Coates–Wiles | 127 primes < 6,000; $`S_p = 0`$ at all 15 $`n^3 - (n-1)^3`$; Ш by PARI at 47 < 2,000 | $`(r/\pi_1)_3`$: 12 |
@@ -477,7 +477,9 @@ Let $`M_p = \theta(\tau)/\bigl(2\sqrt3\, \theta_4(\sqrt{-3})\, (2/\mathfrak{P})_
 M_p^2 = \frac{|\theta(\tau)|^2}{12\sqrt p\, \theta_4(\sqrt{-3})^2}, \qquad (M'_p)^2 = \frac{|\theta(\tau + \frac12)|^2}{4\sqrt p\, \theta_3(\sqrt{-3})^2}.
 ```
 
-For $`M'_p`$ it uses $`(2/q)_3^2\, q/q^* = 1`$ and $`(-2/p)(2/p) = 1`$. So $`M_p`$ and $`M'_p`$ are real. With the first lines, $`M_p^2 = c_2 Ш`$ and $`(M'_p)^2 = Ш`$. ∎
+For $`M'_p`$ it uses $`(2/q)_3^2\, q/q^* = 1`$ and $`(-2/p)(2/p) = 1`$. So $`M_p`$ and $`M'_p`$ are real. With the first lines, $`M_p^2 = c_2 Ш`$ and $`(M'_p)^2 = Ш`$.
+
+Both curves have CM by $`\mathbb{Z}[\omega]`$. When $`L(1) \ne 0`$, Burungale and Flach (Corollary 2) prove the Birch and Swinnerton-Dyer formula for them, at every prime including 2 and 3. So Ш is the order of the Tate–Shafarevich group. The Cassels–Tate pairing makes that order a square. Hence $`M_p/\sqrt{c_2} = \pm\sqrt{Ш}`$ and $`M'_p = \pm\sqrt{Ш}`$ are integers. When $`L(1) = 0`$, both are 0. ∎
 
 ### Law (19)
 
@@ -644,7 +646,6 @@ Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^
 ### Not proved
 
 - (5), (6), (11), (12), (14) and (16)–(18) are checked only.
-- (9) and (10) are proved but for the claim that $`M_p/\sqrt{c_2}`$ and $`M'_p`$ are integers, which is checked only.
 - (15) holds up to sign by Rodriguez Villegas and Zagier (RVZ). They prove $`\sqrt{S_p} \equiv \pm(\sqrt{-3})^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\, B_{(p-1)/9} \pmod p`$ and $`S_p < p/2`$.
 
 ## 3. Open questions
@@ -662,7 +663,6 @@ Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^
 The rest:
 
 - **(6), (11) and (12).** The same question, with base points $`\theta_4(i)`$, $`\theta_4(\sqrt{-3})`$ and $`\theta_3(\sqrt{-3})`$.
-- **Integrality in (9) and (10).** $`M_p/\sqrt{c_2}`$ and $`M'_p`$ are integers at every $`p`$ checked, with no proof.
 - **The sign of $`M_p`$.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
 - **Mod p².** (18) lifts every Taylor law. Its factor is $`(\rho^{p-1})^{-1/2}`$ in the theta laws and $`(\rho^{p-1})^{-1/3}`$ in (15), with the factorial lifted to its Teichmüller value. What sets the exponent?
 
@@ -684,4 +684,5 @@ The rest:
 - Datskovsky, Guerzhoy. p-adic interpolation of Taylor coefficients of modular forms. Math. Ann. 340 (2008) 465–476, Lemma 1.
 - Peng. [Weber–Hecke L-functions for imaginary quadratic fields](https://math.mit.edu/~hao_peng/Hecke_L_Imaginary_Quadratic.pdf), Definition 0.1.3.1 and Theorem 0.1.3.4.
 - Matsuda. [Differential equations involving cubic theta functions and Eisenstein series](https://arxiv.org/abs/1609.07481), (1.1) and (1.8), after Borwein, Borwein and Garvan.
+- Burungale, Flach. [The conjecture of Birch and Swinnerton-Dyer for certain elliptic curves with complex multiplication](https://arxiv.org/abs/2206.09874), Corollary 2. Camb. J. Math. 12 (2024) 357–415.
 - Katz. [p-adic interpolation of real analytic Eisenstein series](https://web.math.princeton.edu/~nmk/old/padicinterp.pdf). Ann. of Math. 104 (1976) 459–571.
