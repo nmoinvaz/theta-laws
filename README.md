@@ -10,7 +10,7 @@ Mod $`p`$, the integer is a Taylor coefficient of the same theta constant at the
 
 Over $`\mathbb{Q}(\sqrt{-7})`$, Rodriguez Villegas's square roots of the twisted L-values are, mod $`p`$, Rodriguez Villegas and Zagier's untwisted square roots. These are Taylor coefficients of the same theta at the same CM point.
 
-Over $`\mathbb{Q}(\omega)`$, (19) writes $`L(1)`$ of $`y^2 = x^3 + 1`$ and $`y^2 = x^3 - 8`$, twisted by a ring class character of prime conductor, as $`|\theta|^2`$. Its proof matches each theta product to one lattice sum. (20) does the same for $`x^3 + y^3 = 1`$, with Rosu's theta for the characters trivial on the cube roots of unity and an odd theta for the odd ones. It covers the last case of (19).
+Over $`\mathbb{Q}(\omega)`$, (19) writes $`L(1)`$ of $`y^2 = x^3 + 1`$ and $`y^2 = x^3 - 8`$, twisted by a ring class character of prime conductor, as $`|\theta|^2`$. Its proof matches each theta product to one lattice sum. (20) does the same for $`x^3 + y^3 = 1`$, with Rosu's theta for the characters trivial on the cube roots of unity and an odd theta for the odd ones. It covers the last case of (19). Both proofs match each theta product to one lattice sum, through a single theta series of the line.
 
 ## 1. Laws
 
@@ -231,8 +231,8 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (16) | checked | $`(p, r)`$ at 9 bases $`n \le 85`$, $`p \le 241`$: 128 for $`A-2B`$, 348 for $`C-2D`$; zero 284, 64. By CRT, both counts at all 210 $`n < 3{,}000`$ with two or more primes | no $`\pi_n(r)^{2m}`$: 61/128, 182/348; by CRT, 36 of the 126 nonzero |
 | (17) | checked | both $`\chi`$ at the 80 primes $`p \equiv 1 \pmod 4`$ below 1,000: 60 split, 88 inert; zero 12. RVZ's table at 21; $`L`$ by PARI at 21 | $`B(2m-1)`$ for $`B(2m+1)`$: 0/148 |
 | (18) | checked | each line at both lifts of its root: (5) 18 and (6) 48 at $`p < 300`$; (11) 14 and (12) 28 at $`p \equiv 1 \pmod{12}`$, $`p < 200`$; (16) 2 and 14 at bases 5, 13, 17 with $`p \le 29`$; (17) 32 at split $`p < 300`$; (15) 9 at $`p \equiv 1 \pmod 9`$, $`p < 640`$. Zero, with $`p^2`$ dividing: 6, 10, 4, 8, 16, 4, 16, 10 | residue $`\pm 1`$ for $`\rho^{(p-1)/2}`$: 0, but 4/14 for (11), at $`p = 13, 181`$ where $`\rho^{p-1} \equiv 1 \pmod{p^2}`$; $`(2/p)\, H`$ for $`\rho`$: 0. No $`\rho`$ in (15): 1/9, at $`p = 181`$; $`\pm\bigl(\tfrac{p-1}{3}\bigr)!`$ for $`-\Gamma_p(\tfrac23)`$: 0 |
-| (19) | proved, but for odd $`\varphi`$ with $`\varphi(w) = \omega^2`$, which (20) gives | $`L`$ by PARI at all 197 characters of the primes < 62, the 68 with $`\varphi(w) = \omega^2`$ through $`\chi'`$, and at all 97 for $`E^{(-2)}`$ at those < 38; Hecke's sign $`i\,\tau(\varepsilon)/\sqrt{N\mathfrak{f}}`$ at all 197; each step of the proof at all 420 lines of the primes < 80 | $`\theta_{\bar\varphi}`$ for $`\theta_\varphi`$: 1/58, 0/44; $`-\eta`$ for $`\eta`$: 7/420; $`1/u`$ for $`u`$: 28/420; $`\omega \leftrightarrow \omega^2`$: 0/420; sign $`+\varphi(-1)`$ at $`\varphi(w) = \omega^2`$: 0/68 |
-| (20) | $`L = 0`$ at $`\varphi(w_1) = \omega^2`$ and at even $`\varphi`$ with $`\varphi(w_1) = \omega`$ proved; the rest reduced to two theta identities per line, checked | $`L`$ by PARI at all 197 characters of the primes < 62; Hecke's sign at all 197; the odd $`\varphi`$ of (19) with $`\varphi(w) = \omega^2`$: 34; the cubic $`\varphi`$ as $`x^3 + y^3 = p, p^2`$: 14; both identities, $`G_1 = 0`$ and the three-term relation at all 420 lines of the primes < 80 | $`\bar\varphi`$ for $`\varphi`$: 0/54, 0/34, 0/34; opposite sign: 0/197; $`-u`$ for $`u`$: 0/420, 0/420; $`\omega \leftrightarrow \omega^2`$: 0/420 |
+| (19) | proved; at odd $`\varphi`$ with $`\varphi(w) = \omega^2`$ through (20) | $`L`$ by PARI at all 197 characters of the primes < 62, the 68 with $`\varphi(w) = \omega^2`$ through $`\chi'`$, and at all 97 for $`E^{(-2)}`$ at those < 38; Hecke's sign $`i\,\tau(\varepsilon)/\sqrt{N\mathfrak{f}}`$ at all 197; each step of the proof at all 420 lines of the primes < 80 | $`\theta_{\bar\varphi}`$ for $`\theta_\varphi`$: 1/58, 0/44; $`-\eta`$ for $`\eta`$: 7/420; $`1/u`$ for $`u`$: 28/420; $`\omega \leftrightarrow \omega^2`$: 0/420; sign $`+\varphi(-1)`$ at $`\varphi(w) = \omega^2`$: 0/68 |
+| (20) | proved | $`L`$ by PARI at all 197 characters of the primes < 62; Hecke's sign at all 197; the odd $`\varphi`$ of (19) with $`\varphi(w) = \omega^2`$: 34; the cubic $`\varphi`$ as $`x^3 + y^3 = p, p^2`$: 14; both identities, their closed forms, $`G_1 = 0`$ and the three-term relation at all 420 lines of the primes < 80; the Poisson phases at all 69,290 (line, $`\gamma`$); Hecke's tables, and the divisor sums to 2,000 | $`\bar\varphi`$ for $`\varphi`$: 0/54, 0/34, 0/34; opposite sign: 0/197; $`-u`$ for $`u`$: 0/420, 0/420; $`z + 1`$: 8/420, all at $`\lambda = 1`$; $`x_9 \equiv 2 \pmod 9`$: 15/420; other phase signs: 23,370/69,290, 36,326/69,290; $`\omega \leftrightarrow \omega^2`$: 0/420 |
 
 "zero k": at all k cases where the integer is 0, $`p`$ divides the right side.
 
@@ -248,7 +248,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | [lift.py](laws/lift.py) | (18) but its (17) line | [lift.txt](results/lift.txt) |
 | [rvz7.py](laws/rvz7.py) | (17) and the last line of (18), with PARI | [rvz7.txt](results/rvz7.txt) |
 | [ringclass.py](laws/ringclass.py) | (19), with PARI, and each step of its proof | [ringclass.txt](results/ringclass.txt) |
-| [fermat.py](laws/fermat.py) | (20) and the last case of (19), with PARI, and its lattice identities | [fermat.txt](results/fermat.txt) |
+| [fermat.py](laws/fermat.py) | (20) and the last case of (19), with PARI, and each step of the proof of (20) | [fermat.txt](results/fermat.txt) |
 
 Shared code: [common.py](laws/common.py), [square.py](laws/square.py) for $`\mathbb{Z}[i]`$, [hexagon.py](laws/hexagon.py) for $`\mathbb{Z}[\omega]`$, [taylor.py](laws/taylor.py) for $`T_f`$, mod $`p`$ and exactly, and [twisted.py](laws/twisted.py) for $`E^\pm_m(n)`$.
 
@@ -557,13 +557,54 @@ $`L(\chi, s)`$ is real on the real line, so $`W = \pm 1`$. By Hecke, $`W = \kapp
 
 **$`G_1 = 0`$.** By the rotation, $`\sum_\lambda \varphi(u)\, G_1(\mathfrak{b}_\lambda)`$ is 0 unless $`\varphi(w_1) = \omega^2`$, the trivial $`\varphi`$ included. At $`\varphi(w_1) = \omega^2`$ it is $`6L(F \otimes \varphi, 1) = 0`$. A function on the $`p - 1`$ lines whose sum against every character is 0 vanishes, so $`G_1(\mathfrak{b}_\lambda) = 0`$ at every line. ∎
 
-**The lines.** At every line, with $`\lambda'`$ the line of $`-u`$,
+**The lines.** Let $`X_u = \sum_{k \bmod p} \theta_{r(uk)}\, \overline{\theta_{r(k)}}`$ and $`Y_u`$ the same for $`\vartheta`$, so that $`|\theta_\varphi|^2 = \sum_u \varphi(u)\, X_u`$ and $`|\vartheta_\varphi|^2 = \sum_u \varphi(u)\, Y_u`$. At every line, with $`\lambda' = \sqrt{-3}\,\lambda`$ the line of $`-u`$ and $`H = G_3 + 2G_5`$,
 
 ```math
-\sum_{k \bmod p} \theta_{r(uk)}\, \overline{\theta_{r(k)}} = \frac{3^{5/4}\, p}{4\pi}\, G_5(\mathfrak{b}_\lambda), \qquad \sum_{k \bmod p} \vartheta_{r(uk)}\, \overline{\vartheta_{r(k)}} = \frac{p}{4\pi \cdot 3^{1/4}} \bigl[H(\mathfrak{b}_\lambda) - H(\mathfrak{b}_{\lambda'})\bigr],
+X_u = \frac{3^{5/4}\, p}{4\pi}\, G_5(\mathfrak{b}_\lambda), \qquad Y_u = \frac{p}{4\pi \cdot 3^{1/4}} \bigl[H(\mathfrak{b}_\lambda) - H(\mathfrak{b}_{\lambda'})\bigr].
 ```
 
-with $`H = G_3 + 2G_5`$. These are checked at all 420 lines of the primes below 80, not proved. Summed against the characters, they are (20) for every $`\varphi`$ at once, plus one identity at the trivial $`\varphi`$. (19) proves its own such identities line by line.
+Take $`z`$ and $`\nu`$ as in (19), and $`z_9 = (x_9 + \omega)/p`$ with $`x_9 \equiv x \pmod p`$ and $`x_9 \equiv 5 \pmod 9`$, or $`z_9 = z + 6`$ for $`\lambda = 1`$. Both sides of each identity are one theta series of the line:
+
+```math
+X_u = 3^{-1/4}\, \frac{p}{\nu}\, \overline{B(z/3)}, \qquad \nu\, G_5(\mathfrak{b}_\lambda) = \frac{4\pi}{3\sqrt3}\, \overline{B(z/3)}, \qquad Y_u = 3^{-3/4}\, \frac{p}{\nu}\, \overline{\Theta_3(z_9/9)}, \qquad \nu \bigl[H(\mathfrak{b}_\lambda) - H(\mathfrak{b}_{\lambda'})\bigr] = \frac{4\pi}{\sqrt3}\, \overline{\Theta_3(z_9/9)}.
+```
+
+Here $`B(\tau) = \sum_\gamma \omega^{-(\gamma \bmod \sqrt{-3})}\, e^{2\pi i N(\gamma) \tau}`$ over $`\gamma \in \mathbb{Z}[\omega]`$, which is the Borweins' cubic theta function $`b = \eta(\tau)^3/\eta(3\tau)`$ (Matsuda, (1.1) and (1.8)). $`\Theta_3(\tau) = \sum e^{2\pi i N(\gamma) \tau}`$ over $`\gamma \in \mathbb{Z}[3\omega]`$, the order of discriminant $`-27`$.
+
+**Thetas as characters.** Put $`m = 6pn + 6r - p`$ in $`\theta_r`$ and $`m = 2pn + 2r + p`$ in $`\vartheta_r`$. As $`r \equiv 1 \pmod 6`$ and $`r`$ is odd, $`(-1)^n`$ is $`(-1/p)(-1/m)`$ and $`-(-1/p)(-1/m)`$, so
+
+```math
+\theta_{r(k)} = \Bigl(\frac{-1}{p}\Bigr) \sum_{\substack{m \equiv 5 \ (6) \\ m \equiv 6k \ (p)}} \Bigl(\frac{-1}{m}\Bigr)\, e^{\pi i m^2 \tau_R/36p^2}, \qquad \vartheta_{r(k)} = -\Bigl(\frac{-1}{p}\Bigr) \sum_{\substack{m \text{ odd} \\ m \equiv 2k \ (p)}} \Bigl(\frac{-1}{m}\Bigr)\, e^{3\pi i m^2 \tau_R/4p^2}.
+```
+
+**Poisson.** For $`u \ne 1`$, put $`m_1 = m_2 + d`$ in $`X_u`$ and sum over $`m_2`$ by Poisson summation mod $`12p`$. The weights vanish unless $`d = 6d'`$ and $`t = 2t'`$. In $`Y_u`$, mod $`4p`$, they force $`d = 2d'`$ and $`t = 2t'`$. With $`h \equiv (u + 1)/(u - 1) \pmod p`$ odd,
+
+```math
+X_u = 3^{-1/4} \sum_{d', t'} (-1)^{d'}\, e^{-\pi i t'/3}\, e^{\pi i h t'd'/p}\, e^{-\pi |d'\tau_R - pt'|^2/\sqrt3\, p^2}, \qquad Y_u = 3^{-3/4} \sum_{d', t'} (-1)^{d' + t'}\, e^{\pi i h t'd'/p}\, e^{-\pi |3d'\tau_R - pt'|^2/3\sqrt3\, p^2}.
+```
+
+- $`\mathbb{Z}p + \mathbb{Z}\tau_R`$ has index $`p`$ in $`\mathbb{Z}[\omega]`$ and contains $`\tau_R \equiv 0 \pmod{\pi_1}`$, so it is $`\pi_1 \mathbb{Z}[\omega]`$. So $`d'\tau_R - pt' = \pi_1\gamma`$ with $`\gamma \in \mathbb{Z}[\omega]`$. Likewise $`3d'\tau_R - pt' = \pi_1\gamma`$ with $`\gamma \in \mathbb{Z} + 3\mathbb{Z}[\omega] = \mathbb{Z}[3\omega]`$, as $`\pi_1 \equiv 1 \pmod 3`$. The Gaussians are then $`|e^{2\pi i N(\gamma) z/3}|`$ and $`|e^{2\pi i N(\gamma) z_9/9}|`$.
+- $`u \equiv (x + w_1)/(x + w_1^2)`$ and $`b' \equiv 2w_1 + 1 \pmod p`$, so $`hb' \equiv 2x - 1`$. Also $`N(\gamma) = Cd'^2 + b'd't' + pt'^2`$ for $`\theta`$ and $`9Cd'^2 + 3b'd't' + pt'^2`$ for $`\vartheta`$, with $`C = (b'^2 + 3)/4p`$ an odd multiple of $`3p`$. As $`b'^2 \equiv -3 \pmod p`$, $`ht'd'`$ is $`(1 - 2x)N(\gamma)/3`$ or $`(1 - 2x_9)N(\gamma)/9`$ mod $`p`$, and mod 2 the signs cancel. What is left is $`\omega^{t'}`$ times $`\overline{e^{2\pi i N(\gamma) z/3}}`$ for $`\theta`$, and exactly $`\overline{e^{2\pi i N(\gamma) z_9/9}}`$ for $`\vartheta`$.
+- $`t' \equiv -\gamma \pmod{\sqrt{-3}}`$, since $`\tau_R \equiv 0`$ and $`\pi_1 \equiv p \equiv 1`$ there. So $`\omega^{t'} = \omega^{-(\gamma \bmod \sqrt{-3})}`$, which gives $`B`$.
+- For $`\lambda = 1`$, $`u = 1`$ forces $`p \mid d`$ and $`p \mid t`$. The same steps give the factor $`p`$, at $`z = p(\omega - 1)`$ and $`z_9 = z + 6`$.
+
+**Expansion of $`G_5`$.** Write $`\beta = \nu(j + kz)`$. Mod 3, $`\beta \equiv (j + 2k) + k\omega`$, as $`p \equiv 1`$ and $`x \equiv 2`$. So $`\nu G_5`$ is the conjugate of $`\sum \zeta_\beta/(j + kz)`$. By Hecke's expansion over $`j \bmod 3`$, its coefficient of $`e^{2\pi i n z/3}`$ is
+
+```math
+-\frac{4\pi i}{3} \sum_{km = n}\ \sum_{j \bmod 3} \zeta_{(j + 2k) + k\omega}\, \omega^{mj} = \frac{4\pi}{\sqrt3} \sum_{km = n} \chi(k + m), \qquad \chi = (\cdot/3).
+```
+
+- With $`r(n) = \sum_{d \mid n} \chi(d)`$, the sum over $`km = n`$ is $`-r(n)`$ if $`3 \nmid n`$: $`k \equiv m`$ and $`\chi(2k) = -\chi(k)`$ if $`\chi(n) = 1`$, and $`k \equiv -m`$ if $`\chi(n) = -1`$, where $`r(n) = 0`$. If $`3 \mid n`$, only the pairs with one of $`k, m`$ prime to 3 count, and they give $`2r(n/3)`$.
+- Over the six associates of $`\gamma`$, $`\omega^{-(\gamma \bmod \sqrt{-3})}`$ sums to 6 if $`\sqrt{-3} \mid \gamma`$ and to $`-3`$ otherwise. So $`B`$ has coefficients $`-3r(n)`$ for $`3 \nmid n`$ and $`6r(n/3)`$ for $`3 \mid n`$.
+- Constant terms: $`k = 0`$ gives $`2L(1, \chi) = 2\pi/3\sqrt3`$. The constant of the terms at $`\pm k`$ is $`(2\pi/\sqrt3)\, \chi(k)`$. Summed with Hecke's weight $`|k|^{-2s}`$, they give $`(2\pi/\sqrt3)\, L(0, \chi) = 2\pi/3\sqrt3`$.
+
+**Expansion of $`H(\mathfrak{b}_\lambda) - H(\mathfrak{b}_{\lambda'})`$.** As $`\sqrt{-3}\,\mathfrak{b}_{\lambda'} = \mathfrak{b}_\lambda \cap \sqrt{-3}\,\mathbb{Z}[\omega]`$, the difference is $`\sum \kappa(\beta)/\bar\beta`$ over $`\beta \in \mathfrak{b}_\lambda`$. Here $`\kappa(\beta)`$ is $`\zeta^3 + 2\zeta^5`$ at $`\zeta = \zeta_\beta`$ if $`\sqrt{-3} \nmid \beta`$, $`\sqrt{-3}\,(\zeta^3 + 2\zeta^5)`$ at $`\zeta = \zeta_{\beta/\sqrt{-3}}`$ if $`\sqrt{-3} \parallel \beta`$, and 0 if $`3 \mid \beta`$.
+
+- $`\kappa`$ depends on $`\beta \bmod 3\sqrt{-3}`$, is odd, is $`3\chi`$ on $`\mathbb{Z}`$, and is unchanged by integers $`\equiv 1 \pmod 3`$. With $`\beta = \nu(j + kz_9)`$, its Fourier coefficients over $`j \bmod 9`$ are $`3\sqrt3\, i\, f(k, m)`$, with $`f = \chi(k)\,(3[9 \mid m] + 2[m \equiv k \bmod 3])`$ for $`3 \nmid k`$ and $`f = 3\chi(m/3)\,[3 \parallel m]`$ for $`3 \mid k`$. This is a finite check over $`k`$, $`m`$ and $`p \bmod 9`$.
+- $`\sum_{km = n} f(k, m)`$ is the number of $`\gamma \in \mathbb{Z}[3\omega]`$ of norm $`n`$: $`2r(n)`$ if $`3 \nmid n`$, 0 if $`3 \parallel n`$, and $`6r(n/9)`$ if $`9 \mid n`$. For $`3 \nmid n`$, $`k \equiv m`$ exactly when $`\chi(n) = 1`$. For $`3 \mid n`$, the pairs with $`9 \mid m`$ and $`3 \nmid k`$, or $`3 \parallel m`$ and $`3 \mid k`$, give $`3r`$ each.
+- Constant terms: $`k = 0`$ gives $`6L(1, \chi) = 2\pi/\sqrt3`$, and the $`k \ne 0`$ give $`(2\pi/\sqrt3) \cdot 3L(0, \chi) = 2\pi/\sqrt3`$.
+
+So the coefficients are $`(4\pi/\sqrt3)`$ times those of $`\Theta_3`$, and both identities hold at every line. ∎
 
 **Summing against $`\varphi`$.** The left sides sum to $`|\theta_\varphi|^2`$ and $`|\vartheta_\varphi|^2`$. For odd $`\varphi`$ the $`\lambda'`$ term doubles $`H`$.
 
@@ -571,7 +612,7 @@ with $`H = G_3 + 2G_5`$. These are checked at all 420 lines of the primes below 
 - If $`\varphi(w_1) = \omega`$, only $`G_3`$ is left, which gives $`c_\varphi = 3^{3/4}`$.
 - If $`\varphi(w_1) = \omega^2`$, $`H`$ has no part, so $`\vartheta_\varphi = 0`$. As in (19), $`\sum_r \varphi(r)\, (\vartheta_r + \omega^2 \vartheta_{w_1 r} + \omega\, \vartheta_{w_1^2 r})`$ is $`3\vartheta_\varphi`$ there and 0 otherwise, which gives the three-term relation.
 
-With $`q = \bar\pi_1`$, $`\varphi(w) = \varphi(w_1)^2`$, so $`\varphi(w) = \omega^2`$ is $`\varphi(w_1) = \omega`$, where $`L(F \otimes \varphi, s) = L(\chi', s)`$. This gives the relation to (19).
+With $`q = \bar\pi_1`$, $`\varphi(w) = \varphi(w_1)^2`$, so $`\varphi(w) = \omega^2`$ is $`\varphi(w_1) = \omega`$, where $`L(F \otimes \varphi, s) = L(\chi', s)`$. So at odd $`\varphi`$ with $`\varphi(w) = \omega^2`$, $`L(E \otimes \varphi, 1) = \frac32 L(F \otimes \varphi, 1) = 3^{1/4}\, \pi\, |\vartheta_\varphi|^2/(2p)`$, the last case of (19). ∎
 
 ### Law (13)
 
@@ -583,7 +624,6 @@ Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^
 ### Not proved
 
 - (5), (6), (11), (12), (14) and (16)–(18) are checked only.
-- (20) is reduced to its two per-line theta identities, which are checked only. So are its three-term relation and (19) at odd $`\varphi`$ with $`\varphi(w) = \omega^2`$.
 - (9) and (10) are proved but for the claim that $`M_p/\sqrt{c_2}`$ and $`M'_p`$ are integers, which is checked only.
 - (15) holds up to sign by Rodriguez Villegas and Zagier (RVZ). They prove $`\sqrt{S_p} \equiv \pm(\sqrt{-3})^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\, B_{(p-1)/9} \pmod p`$ and $`S_p < p/2`$.
 
@@ -603,7 +643,6 @@ The rest:
 
 - **(6), (11) and (12).** The same question, with base points $`\theta_4(i)`$, $`\theta_4(\sqrt{-3})`$ and $`\theta_3(\sqrt{-3})`$.
 - **Integrality in (9) and (10).** $`M_p/\sqrt{c_2}`$ and $`M'_p`$ are integers at every $`p`$ checked, with no proof.
-- **The theta identities of (20).** Proving them line by line, by Hecke's expansion of $`G_3`$ and $`G_5`$ and Poisson summation as for (19), would prove (20) and the last case of (19).
 - **The sign of $`Q_n`$.** At $`n = pq`$, splitting $`k`$ by $`p \mid k`$ and $`q \mid k`$ with Gauss's lemma gives $`Q_n = (\bar\pi_p/\pi_q)_2\, (\bar\pi_q/\pi_p)_2\, V\, Q_p Q_q`$. Here $`V`$ is the same half product over $`k`$ prime to $`n`$. Its square is the product over all $`k`$ prime to $`n`$, which the proof above makes 1, so $`V = \pm 1`$. $`V = +1`$ at 91 of the 210 pairs below 40,000, with no rule in $`p, q \bmod 12`$.
 - **The sign of $`M_p`$.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
 - **Mod p².** (18) lifts every Taylor law. Its factor is $`(\rho^{p-1})^{-1/2}`$ in the theta laws and $`(\rho^{p-1})^{-1/3}`$ in (15), with the factorial lifted to its Teichmüller value. What sets the exponent?
@@ -625,4 +664,5 @@ The rest:
 - Rodriguez Villegas, Zagier. [Square roots of central values of Hecke L-series](https://people.mpim-bonn.mpg.de/zagier/files/mpim/92-68/fulltext.pdf), §§1, 7, 8.
 - Datskovsky, Guerzhoy. p-adic interpolation of Taylor coefficients of modular forms. Math. Ann. 340 (2008) 465–476, Lemma 1.
 - Peng. [Weber–Hecke L-functions for imaginary quadratic fields](https://math.mit.edu/~hao_peng/Hecke_L_Imaginary_Quadratic.pdf), Definition 0.1.3.1 and Theorem 0.1.3.4.
+- Matsuda. [Differential equations involving cubic theta functions and Eisenstein series](https://arxiv.org/abs/1609.07481), (1.1) and (1.8), after Borwein, Borwein and Garvan.
 - Katz. [p-adic interpolation of real analytic Eisenstein series](https://web.math.princeton.edu/~nmk/old/padicinterp.pdf). Ann. of Math. 104 (1976) 459–571.

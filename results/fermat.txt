@@ -3,4 +3,7 @@
 (20) ϑ_φ at odd φ: φ(w₁) = 1 at 34 of 34, φ(w₁) = ω at 34 of 34, with ϑ_φ̄ (control, where it differs) at 0 and 0; L = 0 at 102 of the 102 φ with φ(w₁) = ω², or φ(w₁) = ω and φ even
 (19) at odd φ with φ(w) = ω², by ϑ_φ with q = π̄₁: 34 of 34
 (20) cubic φ: L(F ⊗ φ) matches one of x³ + y³ = p, p² in a_n prime to 3p, n ≤ 400, at 14 of 14, and in L(1) at 4 of those with φ(w₁) = 1
-(20) proof steps at the 420 lines of the 10 primes p ≡ 1 mod 3 below 80: G_1 = 0 at 420; θ per line at 420, with −u (control) at 0; ϑ per line at 420, with −u (control) at 0; three-term relation at 420 of 420 r, with ω and ω² swapped (control) at 0
+(20) proof steps at the 420 lines of the 10 primes p ≡ 1 mod 3 below 80, each to 1e-10 of its largest value at p: G_1 = 0 at 420; θ per line at 420, with −u (control) at 0; ϑ per line at 420, with −u (control) at 0; three-term relation at 420 of 420 r, with ω and ω² swapped (control) at 0
+(20) closed forms at those lines: Σθθ̄ = 3^(−1/4)(p/ν)·conj B(z/3) at 420, with z + 1 (control) at 8; G_5 = 4π/(3√3ν)·conj B(z/3) at 420; Σϑϑ̄ = 3^(−3/4)(p/ν)·conj Θ₃(z₉/9) at 420, with x₉ ≡ 2 mod 9 (control) at 15; H(λ) − H(λ′) = 4π/(√3ν)·conj Θ₃(z₉/9) at 420
+(20) Poisson phases at 69290 pairs (line u ≠ 1, γ with |g1|, |g2| ≤ 6): h·b′ ≡ 2x − 1 at 410 lines; ω^(−(γ mod √−3)) for θ at 69290, with ω^(+(γ mod √−3)) (control) at 23370; 1 for ϑ at 69290, without (−1)^d′ (control) at 36326
+(20) Hecke's expansions: θ table i√3·χ(m + k) at 9 of 9, with χ(m − k) (control) at 3; ϑ table at 243 of 243 (k, m, p mod 9), with x₉ ≡ 2 (control) at 189; divisor sums to n = 2000: θ at 2000, with χ(k − m) (control) at 1481, ϑ at 2000, control at 1671; constant terms 4π/(3√3) and 4π/√3: 2 of 2

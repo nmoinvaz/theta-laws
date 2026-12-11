@@ -12,17 +12,20 @@ L(F ⊗ φ, s) = Σ β·φ(β/β̄ mod π₁)·Nβ^(−s) over β ≡ 1 mod 3 pr
 Rosu's formula behind (13). By L(E ⊗ φ, s) = (1 + 2·4^(−s))·L(F ⊗ φ, s) at φ(w) = ω², with q = π̄₁, the second line
 gives (19) at its odd φ with φ(w) = ω²: L(E ⊗ φ, 1) = 3^(1/4)·π·|ϑ_φ|²/(2p).
 
-The reduction, with lines λ of Z[ω]/p, u = λ̄/λ mod π̄₁ and 𝔟_λ = Zλ + pZ[ω] as in (19):
+The proof, with lines λ of Z[ω]/p, u = λ̄/λ mod π̄₁, 𝔟_λ = Zλ + pZ[ω] and z, ν as in (19):
 
     Hecke    L(F ⊗ φ, 1) = Σ_λ φ(u)·F(𝔟_λ), F(𝔟) = Σ_{β ∈ 𝔟, β ≡ 1 mod 3} 1/β̄
     split    G_a(𝔟) = Σ_{β ∈ 𝔟, 3 ∤ β} ζ_β^a/β̄ with ζ_β the sixth root of unity ≡ β mod 3; F = (G_1 + G_3 + G_5)/6,
-             G_a(ω𝔟) = ω^(a+1)·G_a(𝔟), and G_1(𝔟_λ) = 0 at every line
-    lines    Σ_{k mod p} θ_{uk}·conj θ_k = (3^(5/4)·p/(4π))·G_5(𝔟_λ)
-             Σ_{k mod p} ϑ_{uk}·conj ϑ_k = (p/(4π·3^(1/4)))·[(G_3 + 2G_5)(𝔟_λ) − (G_3 + 2G_5)(𝔟_λ′)], u(λ′) = −u(λ)
+             G_a(ω𝔟) = ω^(a+1)·G_a(𝔟); G_1 = 0 at every line, by Hecke's sign −1 at φ(w₁) = ω²
+    lines    Σ_k θ_{uk}·conj θ_k = 3^(−1/4)(p/ν)·conj B(z/3) = (3^(5/4)·p/(4π))·G_5(𝔟_λ)
+             Σ_k ϑ_{uk}·conj ϑ_k = 3^(−3/4)(p/ν)·conj Θ₃(z₉/9) = (p/(4π·3^(1/4)))·[H(𝔟_λ) − H(𝔟_λ′)], H = G_3 + 2G_5
+             by Poisson summation on the left and Hecke's expansion on the right; B is the Borweins' cubic theta
+             function, Θ₃ the theta series of Z[3ω], λ′ = √−3·λ, and z₉ = (x₉ + ω)/p with x₉ ≡ 5 mod 9
 
-Controls: φ̄ for φ in the thetas; −u for u in the per-line identities; ω and ω² swapped in the three-term relation.
+Controls: φ̄ for φ in the thetas; the opposite sign; −u for u in the per-line identities; z + 1 and x₉ ≡ 2 mod 9 in
+the closed forms; the other sign of the phases; ω and ω² swapped in the three-term relation.
 
-usage: uv run --with numpy --with mpmath --with cypari2 python laws/fermat.py [--lmax 62] [--smax 80]
+usage: uv run --with numpy --with mpmath --with cypari2 python laws/fermat.py [--lmax 62] [--smax 80] [--dmax 2000]
 """
 
 import argparse
@@ -192,9 +195,43 @@ def split_sum(p):
     return us, [sum(x[u] for x in g) / 6 for u in us]
 
 
+def eta(t):
+    """Dedekind's η by its product"""
+    q = cmath.exp(2j * math.pi * t)
+    n = np.arange(1, int(40 / (2 * math.pi * t.imag)) + 2)
+    return cmath.exp(2j * math.pi * t / 24) * np.prod(1 - q ** n)
+
+
+def borwein(z):
+    """B(z/3), the Borweins' b = η(τ)³/η(3τ) = Σ ω^(−(γ mod √−3)) q^N(γ), at τ = z/3"""
+    return eta(z / 3) ** 3 / eta(z)
+
+
+def theta3(z9):
+    """Θ₃(q) = Σ q^N(γ) over γ ∈ Z[3ω], at q = e^(2πi·z₉/9)"""
+    q = cmath.exp(2j * math.pi * z9 / 9)
+    top = int(80 / -math.log(abs(q))) + 10
+    R = math.isqrt(top) + 2
+    cnt = np.zeros(top + 1)
+    for g2 in range(-R, R + 1):
+        g1 = np.arange(-2 * R - 3 * abs(g2), 2 * R + 3 * abs(g2) + 1)
+        n = g1 * g1 - 3 * g1 * g2 + 9 * g2 * g2                # N(g1 + 3g2·ω)
+        np.add.at(cnt, n[n <= top], 1)
+    return np.polyval(cnt[::-1], q)
+
+
+def z9(p, x, z, shift=5):
+    """z₉ = (x₉ + ω)/p with x₉ ≡ x mod p, x₉ ≡ 5 mod 9; at λ = 1, z + 6"""
+    if x is None:
+        return z + shift + 1
+    x9 = next(y for y in range(x % p, x % p + 9 * p, p) if y % 9 == shift)
+    return complex(x9 - 0.5, S3 / 2) / p
+
+
 def steps(top):
-    """the per-line identities, G_1 = 0, and the three-term relation"""
-    c = dict(p=0, n=0, r=0, g1=0, x=0, x_ctl=0, y=0, y_ctl=0, rel=0, rel_ctl=0)
+    """the per-line identities and their closed forms, G_1 = 0, and the three-term relation"""
+    keys = ("x", "x_ctl", "y", "y_ctl", "bx", "bx_ctl", "bg", "ty", "ty_ctl", "th", "g1")
+    c = dict(p=0, n=0, r=0, rel=0, rel_ctl=0, **{k: 0 for k in keys})
     for p in (p for p in range(7, top, 6) if isprime(p)):
         b, w1 = point(p)
         _, w = base(p)
@@ -202,22 +239,31 @@ def steps(top):
         g1, g3, g5 = (split(p, a) for a in (1, 3, 5))
         e = 1 if w != w1 else -1                              # u keyed mod q = π̄₁ or q = π₁
         c["p"] += 1
-        top5 = max(abs(v) for v in g5.values())
-        for u in g1:
-            c["n"] += 1
 
-            def pair(t, v):
-                return np.sum(t[pow(v, e, p) * np.arange(p) % p] * t.conjugate())
+        def pair(t, v):
+            return np.sum(t[pow(v, e, p) * np.arange(p) % p] * t.conjugate())
 
-            def close(x, y):
-                return abs(x - y) < 1e-8 * max(abs(x), abs(y), 1)
-
+        rows = []
+        for u, x, z, _, nu in lines(p):
             h = g3[u] + 2 * g5[u] - g3[-u % p] - 2 * g5[-u % p]
-            c["g1"] += abs(g1[u]) < 1e-12 * top5
-            c["x"] += close(pair(th, u), 3 ** 1.25 * p / (4 * math.pi) * g5[u])
-            c["x_ctl"] += close(pair(th, -u % p), 3 ** 1.25 * p / (4 * math.pi) * g5[u])
-            c["y"] += close(pair(va, u), p / (4 * math.pi * 3 ** 0.25) * h)
-            c["y_ctl"] += close(pair(va, -u % p), p / (4 * math.pi * 3 ** 0.25) * h)
+            rows.append((u, x, z, nu, pair(th, u), pair(th, -u % p), pair(va, u), pair(va, -u % p), h))
+        sx, sy = max(abs(r[4]) for r in rows), max(abs(r[6]) for r in rows)
+        s5, sh = max(abs(v) for v in g5.values()), max(abs(r[8]) for r in rows)
+        for u, x, z, nu, X, Xc, Y, Yc, h in rows:
+            c["n"] += 1
+            bz, bc = borwein(z).conjugate(), borwein(z + 1).conjugate()
+            t9, tc = theta3(z9(p, x, z)).conjugate(), theta3(z9(p, x, z, 2)).conjugate()
+            c["g1"] += abs(g1[u]) < 1e-12 * s5
+            c["x"] += abs(X - 3 ** 1.25 * p / (4 * math.pi) * g5[u]) < 1e-10 * sx
+            c["x_ctl"] += abs(Xc - 3 ** 1.25 * p / (4 * math.pi) * g5[u]) < 1e-10 * sx
+            c["y"] += abs(Y - p / (4 * math.pi * 3 ** 0.25) * h) < 1e-10 * sy
+            c["y_ctl"] += abs(Yc - p / (4 * math.pi * 3 ** 0.25) * h) < 1e-10 * sy
+            c["bx"] += abs(X - 3 ** -0.25 * p / nu * bz) < 1e-10 * sx
+            c["bx_ctl"] += abs(X - 3 ** -0.25 * p / nu * bc) < 1e-10 * sx
+            c["bg"] += abs(g5[u] - 4 * math.pi / (3 * S3 * nu) * bz) < 1e-10 * s5
+            c["ty"] += abs(Y - 3 ** -0.75 * p / nu * t9) < 1e-10 * sy
+            c["ty_ctl"] += abs(Y - 3 ** -0.75 * p / nu * tc) < 1e-10 * sy
+            c["th"] += abs(h - 4 * math.pi / (S3 * nu) * t9) < 1e-10 * sh
         for r in range(1, p):
             c["r"] += 1
             c["rel"] += abs(va[r] + OM * OM * va[w1 * r % p] + OM * va[w1 * w1 * r % p]) < 1e-9 * abs(va).max()
@@ -225,10 +271,106 @@ def steps(top):
     return c
 
 
+def phases(top, box=6):
+    """the Poisson phases over γ, in exact integers: ω^(−(γ mod √−3)) for θ, 1 for ϑ, at every line u ≠ 1"""
+    c = dict(n=0, h=0, th=0, va=0, th_ctl=0, va_ctl=0)
+    for p in (p for p in range(7, top, 6) if isprime(p)):
+        b, w1 = point(p)
+        _, w = base(p)
+        e = 1 if w != w1 else -1
+        a_, b_ = primary(p)
+        pc, pd = -a_, -b_                                    # π₁ = pc + pd·ω
+        for u, x, z, _, nu in lines(p):
+            if x is None:
+                continue
+            v = pow(u, e, p)
+            h = (v + 1) * pow(v - 1, -1, p) % p
+            h = h if h % 2 else h + p
+            c["h"] += (h * b - (2 * x - 1)) % p == 0
+            x9 = next(y for y in range(x % p, x % p + 9 * p, p) if y % 9 == 5)
+            for g1 in range(-box, box + 1):
+                for g2 in range(-box, box + 1):
+                    c["n"] += 1
+                    n = g1 * g1 - g1 * g2 + g2 * g2
+                    e1, e2 = pc * g1 - pd * g2, pc * g2 + pd * g1 - pd * g2      # π₁γ = e1 + e2·ω = d′τ_R − p·t′
+                    dq, tq = e2, -(2 * e1 - e2 + e2 * b) // (2 * p)
+                    big = 3 * p * dq - p * tq + 3 * h * tq * dq - (1 - 2 * x) * n      # the phase is e^(πi·big/3p)
+                    c["th"] += (big + 2 * p * (g1 + g2)) % (6 * p) == 0
+                    c["th_ctl"] += (big - 2 * p * (g1 + g2)) % (6 * p) == 0
+                    G2 = 3 * g2                                                   # γ = g1 + 3g2·ω ∈ Z[3ω]
+                    n = g1 * g1 - g1 * G2 + G2 * G2
+                    e1, e2 = pc * g1 - pd * G2, pc * G2 + pd * g1 - pd * G2       # π₁γ = 3d′τ_R − p·t′
+                    dq, tq = e2 // 3, -(2 * e1 - e2 + e2 * b) // (2 * p)
+                    big = p * (tq + dq) + h * tq * dq - (1 - 2 * x9) // 9 * n        # the phase is e^(πi·big/p)
+                    c["va"] += big % (2 * p) == 0
+                    c["va_ctl"] += (big - p * dq) % (2 * p) == 0
+    return c
+
+
+def chi(n):
+    return (n % 3 == 1) - (n % 3 == 2)
+
+
+def r(n):
+    return sum(chi(d) for d in range(1, n + 1) if n % d == 0)
+
+
+def kappa(a, b):
+    """κ(β) at β = a + bω: ζ³ + 2ζ⁵ at ζ = ζ_β if 3 ∤ Nβ, √−3·(ζ³ + 2ζ⁵) at ζ = ζ_(β/√−3) if √−3 ‖ β, else 0"""
+    if (a + b) % 3:
+        z = ZETA[a % 3, b % 3]
+        return z ** 3 + 2 * z ** 5
+    a, b = (2 * b - a) // 3, (b - 2 * a) // 3                # β/√−3
+    if (a + b) % 3 == 0:
+        return 0
+    z = ZETA[a % 3, b % 3]
+    return 1j * S3 * (z ** 3 + 2 * z ** 5)
+
+
+def tables(top):
+    """the finite facts behind Hecke's expansions: Fourier tables, divisor sums and constant terms"""
+    c = dict(f=0, f_ctl=0, d=0, d_ctl=0, k=0, k_ctl=0, e=0, e_ctl=0, n=0, const=0)
+    ft = {(k, m): sum(ZETA.get(((j + 2 * k) % 3, k % 3), 0) * OM ** (m * j) for j in range(3))
+          for k in range(3) for m in range(3)}                # Σ over j₀ mod 3 of ζ(β) ω^(m j₀), β ≡ (j₀ + 2k) + kω
+    for (k, m), v in ft.items():
+        c["f"] += abs(v - 1j * S3 * chi(m + k)) < 1e-12
+        c["f_ctl"] += abs(v - 1j * S3 * chi(m - k)) < 1e-12
+
+    def kt(pm, x9):
+        return {(k, m): sum(kappa(pm * j + k * x9, k).conjugate() * cmath.exp(2j * math.pi * m * j / 9)
+                            for j in range(9)) for k in range(9) for m in range(9)}
+
+    def fk(k, m):
+        if k % 3:
+            return chi(k) * (3 * (m % 9 == 0) + 2 * (m % 3 == k % 3))
+        return 3 * chi(m // 3) * (m % 3 == 0 and m % 9 > 0)
+
+    tabs = {pm: kt(pm, 5) for pm in (1, 4, 7)}
+    ctl = kt(1, 2)
+    for pm, t in tabs.items():
+        for (k, m), v in t.items():
+            c["k"] += abs(v - 3j * S3 * fk(k, m)) < 1e-9
+            c["k_ctl"] += abs(ctl[k, m] - 3j * S3 * fk(k, m)) < 1e-9
+    for n in range(1, top + 1):
+        c["n"] += 1
+        divs = [k for k in range(1, n + 1) if n % k == 0]
+        r3 = 2 * r(n) if n % 3 else (6 * r(n // 9) if n % 9 == 0 else 0)
+        c["d"] += sum(chi(k + n // k) for k in divs) == (2 * r(n // 3) if n % 3 == 0 else -r(n))
+        c["d_ctl"] += sum(chi(k - n // k) for k in divs) == (2 * r(n // 3) if n % 3 == 0 else -r(n))
+        c["e"] += all(abs(sum(t[k % 9, n // k % 9] for k in divs) - 3j * S3 * r3) < 1e-9 for t in tabs.values())
+        c["e_ctl"] += abs(sum(ctl[k % 9, n // k % 9] for k in divs) - 3j * S3 * r3) < 1e-9
+    lc = math.pi / (3 * S3)                                  # L(1, χ₋₃); L(0, χ₋₃) = 1/3 by Hurwitz
+    c0 = 2 * lc - 2j * math.pi / 3 * sum(ft[a % 3, 0] * (0.5 - a / 3) for a in range(1, 4))
+    c1 = 6 * lc - 2j * math.pi / 9 * sum(tabs[1][a % 9, 0] * (0.5 - a / 9) for a in range(1, 10))
+    c["const"] = (abs(c0 - 4 * math.pi / (3 * S3)) < 1e-12) + (abs(c1 - 4 * math.pi / S3) < 1e-12)
+    return c
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lmax", type=int, default=62)
     ap.add_argument("--smax", type=int, default=80)
+    ap.add_argument("--dmax", type=int, default=2000)
     args = ap.parse_args()
     pari = cypari2.Pari()
     pari.allocatemem(2 * 10 ** 9)
@@ -248,10 +390,22 @@ def main():
     print(f"(20) cubic φ: L(F ⊗ φ) matches one of x³ + y³ = p, p² in a_n prime to 3p, n ≤ 400, at {c['an']} of "
           f"{c['n']}, and in L(1) at {c['l1']} of those with φ(w₁) = 1")
     c = steps(args.smax)
-    print(f"(20) proof steps at the {c['n']} lines of the {c['p']} primes p ≡ 1 mod 3 below {args.smax}: G_1 = 0 at "
-          f"{c['g1']}; θ per line at {c['x']}, with −u (control) at {c['x_ctl']}; ϑ per line at {c['y']}, with −u "
-          f"(control) at {c['y_ctl']}; three-term relation at {c['rel']} of {c['r']} r, with ω and ω² swapped "
-          f"(control) at {c['rel_ctl']}")
+    print(f"(20) proof steps at the {c['n']} lines of the {c['p']} primes p ≡ 1 mod 3 below {args.smax}, each to 1e-10 "
+          f"of its largest value at p: G_1 = 0 at {c['g1']}; θ per line at {c['x']}, with −u (control) at "
+          f"{c['x_ctl']}; ϑ per line at {c['y']}, with −u (control) at {c['y_ctl']}; three-term relation at "
+          f"{c['rel']} of {c['r']} r, with ω and ω² swapped (control) at {c['rel_ctl']}")
+    print(f"(20) closed forms at those lines: Σθθ̄ = 3^(−1/4)(p/ν)·conj B(z/3) at {c['bx']}, with z + 1 (control) at "
+          f"{c['bx_ctl']}; G_5 = 4π/(3√3ν)·conj B(z/3) at {c['bg']}; Σϑϑ̄ = 3^(−3/4)(p/ν)·conj Θ₃(z₉/9) at {c['ty']}, "
+          f"with x₉ ≡ 2 mod 9 (control) at {c['ty_ctl']}; H(λ) − H(λ′) = 4π/(√3ν)·conj Θ₃(z₉/9) at {c['th']}")
+    c = phases(args.smax)
+    print(f"(20) Poisson phases at {c['n']} pairs (line u ≠ 1, γ with |g1|, |g2| ≤ 6): h·b′ ≡ 2x − 1 at {c['h']} "
+          f"lines; ω^(−(γ mod √−3)) for θ at {c['th']}, with ω^(+(γ mod √−3)) (control) at {c['th_ctl']}; 1 for ϑ "
+          f"at {c['va']}, without (−1)^d′ (control) at {c['va_ctl']}")
+    c = tables(args.dmax)
+    print(f"(20) Hecke's expansions: θ table i√3·χ(m + k) at {c['f']} of 9, with χ(m − k) (control) at {c['f_ctl']}; "
+          f"ϑ table at {c['k']} of 243 (k, m, p mod 9), with x₉ ≡ 2 (control) at {c['k_ctl']}; divisor sums to n = "
+          f"{c['n']}: θ at {c['d']}, with χ(k − m) (control) at {c['d_ctl']}, ϑ at {c['e']}, control at "
+          f"{c['e_ctl']}; constant terms 4π/(3√3) and 4π/√3: {c['const']} of 2")
 
 
 if __name__ == "__main__":
