@@ -7,6 +7,6 @@ n = 37: b = 1252, π_n = -1+6i, rounding with 756 digits to spare; 16^m·E⁺_m 
 n = 41: b = 378, π_n = 5+4i, rounding with 773 digits to spare; 16^m·E⁺_m = 0+0i, 0+0i, 5832960-2764800i, 0+0i, -491836614743040+601367909990400i, …
 n = 65: b = 268, π_n = 1+8i, rounding with 844 digits to spare; 16^m·E⁺_m = 0+0i, 0+0i, -42773760+23224320i, 0+0i, 5277828706698240-8127184126279680i, …
 n = 85: b = 1118, π_n = 7+6i, rounding with 887 digits to spare; 16^m·E⁺_m = 0+0i, 29568-4576i, 0+0i, -5727156454656+2842017427392i, 0+0i, …
-(16) A − 2B at n·p, n in (1, 5, 13, 17, 29, 37, 41, 65, 85), p ≡ 1 mod 4 up to 241, both 𝔭: 128 of 128; 𝔭 divides E and the count is 0 at 284 of 284; without (π_n/𝔭) (control): 61
-(16) C − 2D at n·p, n in (1, 5, 13, 17, 29, 37, 41, 65, 85), p ≡ 1 mod 4 up to 241, both 𝔭: 348 of 348; 𝔭 divides E and the count is 0 at 64 of 64; without (π_n/𝔭) (control): 182
-(16) by CRT: A − 2B and C − 2D at the n < 3,000 with two or more primes, all ≡ 1 mod 4, from the twisted sequences of n/q at each q | n: 210 of 210 exact, 126 of them nonzero; without (π_n/𝔭) (control): 36 of the 126
+(16) A − 2B at n·p, n in (1, 5, 13, 17, 29, 37, 41, 65, 85), p ≡ 1 mod 4 up to 241, both roots r: 128 of 128; p divides E(r) and the count is 0 at 284 of 284; without π_n(r)^(2m) (control): 61
+(16) C − 2D at n·p, n in (1, 5, 13, 17, 29, 37, 41, 65, 85), p ≡ 1 mod 4 up to 241, both roots r: 348 of 348; p divides E(r) and the count is 0 at 64 of 64; without π_n(r)^(2m) (control): 182
+(16) by CRT: A − 2B and C − 2D at the n < 3,000 with two or more primes, all ≡ 1 mod 4, from the twisted sequences of n/q at each q | n: 210 of 210 exact, 126 of them nonzero; without π_n(r)^(2m) (control): 36 of the 126

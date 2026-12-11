@@ -58,7 +58,7 @@ Taylor coefficients:
 | $`w(k)`$ | $`(16\sqrt{3})^{3k}\, T_{\theta_4}(\sqrt{-3})`$ at $`m = 3k`$: $`1, -12, 1728, 767232, \ldots`$ |
 | $`E^+_m(n)`$ | $`-2\, \partial^m\theta(\tau_n) \big/ \bigl((i/\pi_n)_4\, \theta_3(i)\, P_n\, (2\theta_3(i)^4)^m\bigr)`$; by (3), $`E^+_0(n) = A-2B`$, and $`E^+_m(1) = -2\, T_{\theta_3}(i)`$ |
 | $`E^-_m(n)`$ | the same for $`\theta(\tau_n + \frac12)`$, with $`(-2/\pi_n)_4`$ and $`\theta_4(i)`$; $`E^-_0(n) = C-2D`$ |
-| $`(\alpha/\mathfrak{p})_4,\ (\alpha/\mathfrak{p})`$ | the quartic and quadratic residue symbols at a prime $`\mathfrak{p} \mid p`$ of $`\mathbb{Z}[i]`$ |
+| $`r,\ \alpha(r)`$ | $`r^2 \equiv -1 \pmod p`$, either root; $`\alpha(r)`$ is $`\alpha \in \mathbb{Q}(i)`$ with $`i`$ replaced by $`r`$ |
 
 $`16^m E^\pm_m(n)`$ is a Gaussian integer. For $`n = 17`$, $`16^m E^+_m = 8,\ 0,\ 43792 - 65280i,\ 0,\ 174297351136 + 425193323520i, \ldots`$
 
@@ -76,15 +76,15 @@ Zagier's recursion makes $`T_f`$ a rational polynomial in $`\theta_2^4/\theta_3^
 & n^{1/4}\, \theta(\tau_n + \tfrac12) = -\beta_n\, (2i/\pi_n)_4 \cdot \tfrac{\theta_4(i)}{2} \cdot (C-2D) \cdot G_4(\pi_n) \\[6pt]
 \text{(5)}\quad & A - 2B \equiv -2\,(-2)^{(p-1)/8}\, d\bigl(\tfrac{p-1}{8}\bigr) \equiv -2\,(-1)^{(p-1)/8}\, T_{\theta_3}(i) \pmod p, \qquad p \equiv 1 \pmod 8 \\[6pt]
 \text{(6)}\quad & C - 2D \equiv -2 \cdot 2^{-(p-1)/4}\, e\bigl(\tfrac{p-1}{4}\bigr) \pmod p, \qquad p \equiv 1 \pmod 4 \\[6pt]
-\text{(16)}\quad & (A - 2B)_{np} \equiv (i/\mathfrak{p})_4\, (\pi_n/\mathfrak{p})\, E^+_{(p-1)/4}(n) \pmod{\mathfrak{p}} \\
-& (C - 2D)_{np} \equiv (2/\mathfrak{p})_4^{-1}\, (\pi_n/\mathfrak{p})\, E^-_{(p-1)/4}(n) \pmod{\mathfrak{p}}, \qquad p \equiv 1 \pmod 4,\ p \nmid n
+\text{(16)}\quad & (A - 2B)_{np} \equiv r^{m}\, \pi_n(r)^{2m}\, E^+_m(n)(r) \pmod p \\
+& (C - 2D)_{np} \equiv 2^{-m}\, \pi_n(r)^{2m}\, E^-_m(n)(r) \pmod p, \qquad m = \tfrac{p-1}{4},\ p \nmid n
 \end{aligned}
 ```
 
 $`|A-2B|`$ and $`|C-2D|`$ are far below $`p/2`$, so (5) and (6) fix the sign. Example: at $`p = 17`$, $`d(2) = -1`$ and $`-2\,(-2)^2\,(-1) = 8 = A-2B`$.
 
-- In (16), $`n`$ may be 1, a prime or composite, and $`\mathfrak{p}`$ is either prime over $`p`$. At $`n = 1`$, (16) is (5) and (6), since $`(i/\mathfrak{p})_4 = (-1)^{(p-1)/8}`$ and $`(2/\mathfrak{p})_4^{-1} \equiv 8^{(p-1)/4}`$.
-- When $`A - 2B \ne 0`$ at $`n`$, (16) reads $`(A-2B)_{np} \equiv (i/\mathfrak{p})_4\, (\pi_n/\mathfrak{p})\, (A-2B)_n\, T_m`$, with $`T_m`$ the Taylor coefficient of the twisted theta, normalized as $`T_f`$.
+- In (16), $`n`$ may be 1, a prime or composite, and both roots $`r`$ work. $`r^m`$, $`\pi_n(r)^{2m}`$ and $`2^{-m}`$ are the quartic symbol of $`i`$, the quadratic symbol of $`\pi_n`$ and the inverse quartic symbol of 2 at the prime $`(p, i - r)`$. At $`n = 1`$, (16) is (5) and (6).
+- When $`A - 2B \ne 0`$ at $`n`$, (16) reads $`(A-2B)_{np} \equiv r^m\, \pi_n(r)^{2m}\, (A-2B)_n\, T_m(r)`$, with $`T_m`$ the Taylor coefficient of the twisted theta, normalized as $`T_f`$.
 - Applied at each $`q \mid n`$ with base $`n/q`$, (16) gives $`A-2B`$ and $`C-2D`$ mod every prime of $`n`$, so CRT gives them exactly. Example: $`(A-2B)_{697} = -16`$ follows from $`E^+_{10}(17) \bmod 41`$ and $`E^+_4(41) \bmod 17`$.
 
 ### The twists of y² = x³ + 1
@@ -144,7 +144,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (13) | checked | 127 primes < 6,000; $`S_p = 0`$ at all 15 $`n^3 - (n-1)^3`$ | $`(r/\pi_1)_3`$: 12 |
 | (14) | checked | 78 | no $`\omega^{(a+1)/3}`$: 25/78 |
 | (15) | up to sign by RVZ; sign checked | 78; zero 49 | $`\omega \bmod \pi_1`$: 0 |
-| (16) | checked | $`(p, \mathfrak{p})`$ at 9 bases $`n \le 85`$, $`p \le 241`$: 128 for $`A-2B`$, 348 for $`C-2D`$; zero 284, 64. By CRT, both counts at all 210 $`n < 3{,}000`$ with two or more primes | no $`(\pi_n/\mathfrak{p})`$: 61/128, 182/348; by CRT, 36 of the 126 nonzero |
+| (16) | checked | $`(p, r)`$ at 9 bases $`n \le 85`$, $`p \le 241`$: 128 for $`A-2B`$, 348 for $`C-2D`$; zero 284, 64. By CRT, both counts at all 210 $`n < 3{,}000`$ with two or more primes | no $`\pi_n(r)^{2m}`$: 61/128, 182/348; by CRT, 36 of the 126 nonzero |
 
 "zero k": at all k cases where the integer is 0, $`p`$ divides the right side.
 
