@@ -1,0 +1,132 @@
+## proofs/katz/step1_level.py
+primes p = 1 mod 8 below 500: 20
+(a) Ann(1/p²) = (π̄²): 20 of 20; control π²: 0
+(b) brute-force box agrees with (π̄²): 20 of 20; control π²: 0
+(c) canonical prime is i = −b (π̄ ∈ 𝔓): 20 of 20; control i = +b: 0
+(d) order of 1/p² is p²: 20 of 20
+## proofs/katz/hex_lattice_check.py
+(p, b, τ or τ+½) with p = 1 mod 12 below 500: 168; Ann(1/p²) = (q̄²) at 168; control q²: 0
+## proofs/katz/eis_val.py
+(M) Ẽ(γτ) = χ(d)(cτ+d)^k Ẽ(τ): 9 of 9 matrices; control −χ: 0; control γ outside Γ_0(p): 0 of 3
+## proofs/katz/chain_check.py
+{'G': 5, 'Gn': 5, 'D': 15, 'Dn': 15, 'Dc': 0, 'Dc2': 0, 'Dz': 15, 'Dzn': 15}
+## proofs/katz/hex_chain_check.py
+(L) Ann(1/p²) = (q̄²): 12 of 12; control q²: 0
+(D) automorphy of ∂^mΘ at τ, τ+½: 72 of 72; controls q̄*: 0, 2^(−m): 12
+## proofs/katz/eta_check.py
+p = 1 mod 8 below 500: 20; η_p = ±1 at 20; η_p = ((1+r)/p) at 20; ((1+r)/p) = (−1)^(m/2) 2^m at 20
+controls: u without 2s: 20; u with 1−i: 20; −η: 0; u times a non-residue: 0
+## proofs/katz/arith6_check.py
+p = 1 mod 4 below 500: 44 (η not ±1 at 0); symbol (−2/π)_4 = ±i at 24
+η_p = (−1)^m ((1+r)/p) at 44 of 44
+identity (6) holds at 44 of 44; controls: other prime 44, −η 0, no (2/p) 20
+## proofs/katz/hex_arith_check.py
+('ctl11 R without (−i)^n', 'p=1 mod 24', 'i=β') 5/9
+('ctl11 R without (−i)^n', 'p=1 mod 24', 'i=−β') 5/9
+('ctl11 R without (−i)^n', 'p=13 mod 24', 'i=β') 0/12
+('ctl11 R without (−i)^n', 'p=13 mod 24', 'i=−β') 0/12
+('ctl11 no (w/p)', 'p=1 mod 24', 'i=β') 3/9
+('ctl11 no (w/p)', 'p=1 mod 24', 'i=−β') 3/9
+('ctl11 no (w/p)', 'p=13 mod 24', 'i=β') 6/12
+('ctl11 no (w/p)', 'p=13 mod 24', 'i=−β') 6/12
+('ctl11 no ε', 'p=1 mod 24', 'i=β') 2/9
+('ctl11 no ε', 'p=1 mod 24', 'i=−β') 2/9
+('ctl11 no ε', 'p=13 mod 24', 'i=β') 5/12
+('ctl11 no ε', 'p=13 mod 24', 'i=−β') 0/12
+('ctl12 (2/q)₃⁻¹', 'p=1 mod 24', 'i=β') 2/9
+('ctl12 (2/q)₃⁻¹', 'p=1 mod 24', 'i=−β') 2/9
+('ctl12 (2/q)₃⁻¹', 'p=13 mod 24', 'i=β') 5/12
+('ctl12 (2/q)₃⁻¹', 'p=13 mod 24', 'i=−β') 5/12
+('ctl12 no (2w/p)', 'p=1 mod 24', 'i=β') 3/9
+('ctl12 no (2w/p)', 'p=1 mod 24', 'i=−β') 3/9
+('ctl12 no (2w/p)', 'p=13 mod 24', 'i=β') 6/12
+('ctl12 no (2w/p)', 'p=13 mod 24', 'i=−β') 6/12
+('ctl12 no ε', 'p=1 mod 24', 'i=β') 2/9
+('ctl12 no ε', 'p=1 mod 24', 'i=−β') 2/9
+('ctl12 no ε', 'p=13 mod 24', 'i=β') 5/12
+('ctl12 no ε', 'p=13 mod 24', 'i=−β') 5/12
+(11, 'p=1 mod 24', 'i=β') 9/9
+(11, 'p=1 mod 24', 'i=−β') 9/9
+(11, 'p=13 mod 24', 'i=β') 12/12
+(11, 'p=13 mod 24', 'i=−β') 0/12
+(12, 'p=1 mod 24', 'i=β') 9/9
+(12, 'p=1 mod 24', 'i=−β') 9/9
+(12, 'p=13 mod 24', 'i=β') 12/12
+(12, 'p=13 mod 24', 'i=−β') 12/12
+## proofs/katz/hex_lemma_check.py
+(p, b), p = 1 mod 12 below 3000: 396; (a) b ≡ −w/t: 396; (b) (t/p) = 1: 396, (w/p) = (b/p): 396; (c) ε ≡ 2^(4n): 396
+controls: ε ≡ 2^(−4n): 120; (2w/p) = (b/p): 184
+## proofs/katz/hexconst.py
+kap (3.3687059456027215222 - 0.90264203766217080945j) t3 1.0086668417252328855 t4 0.99133315968530036859
+conj(kap)/(2πi θ3²) (0.1412017887754957038261004 - 0.5269722498297587747290692j)  |R|= 0.54556181798586070178  arg/(π/12)= -5.0
+    R^2 = (-0.2577618069372379924469023 - 0.1488188486220187007579724j) -((3**(3/2))/(2**(13/3))) -((3)/(2**(13/3)))
+    R^4 = (0.04429409941036663469884725 + 0.07671963065426166118781761j) (3**2)/(2**(23/3)) (3**(5/2))/(2**(23/3))
+    R^6 = (-5.323721356296338631386832e-53 - 0.0263671875j) -(log(1)) -(((3/32)*sqrt(3))**2)
+    R^12 = (-0.00069522857666015625 + 2.8074311839843973251454e-54j) -((3**6)/(2**20)) log(1)
+kap/(2πi θ3²) (-0.1412017887754957038261004 - 0.5269722498297587747290692j)  |R|= 0.54556181798586070178  arg/(π/12)= -7.0
+    R^2 = (-0.2577618069372379924469023 + 0.1488188486220187007579724j) -((3**(3/2))/(2**(13/3))) (3)/(2**(13/3))
+    R^4 = (0.04429409941036663469884725 - 0.07671963065426166118781761j) (3**2)/(2**(23/3)) -((3**(5/2))/(2**(23/3)))
+    R^6 = (-5.323721356296338631386832e-53 + 0.0263671875j) -(log(1)) ((3/32)*sqrt(3))**2
+    R^12 = (-0.00069522857666015625 - 2.8074311839843973251454e-54j) -((3**6)/(2**20)) -(log(1))
+conj(kap)/(2πi θ4²) (0.1461828485505665299846647 - 0.5455618179858607017800363j)  |R|= 0.5648071551019828153  arg/(π/12)= -5.0
+    R^2 = (-0.27626827203367953047955 - 0.1595035612271976362761698j) None None
+    R^4 = (0.050882772088316770250565 + 0.08813154648691219085690024j) None None
+    R^6 = (-9.546767642897638122745828e-53 - 0.03246393341279350758651448j) -(log(1)) -(((351/8) + (-405/16)*sqrt(3)))
+    R^12 = (-0.001053906972630290716645676 + 6.19851258132881102600447e-54j) -(((351/8) + (-405/16)*sqrt(3))**2) log(1)
+kap/(2πi θ4²) (-0.1461828485505665299846647 - 0.5455618179858607017800363j)  |R|= 0.5648071551019828153  arg/(π/12)= -7.0
+    R^2 = (-0.27626827203367953047955 + 0.1595035612271976362761698j) None None
+    R^4 = (0.050882772088316770250565 - 0.08813154648691219085690024j) None None
+    R^6 = (-9.546767642897638122745828e-53 + 0.03246393341279350758651448j) -(log(1)) ((351/8) + (-405/16)*sqrt(3))
+    R^12 = (-0.001053906972630290716645676 - 6.19851258132881102600447e-54j) -(((351/8) + (-405/16)*sqrt(3))**2) -(log(1))
+## proofs/katz/x_equals_a.py
+p = 1 mod 8 below 500: 20; X_p = a_p at 20; control ((2i/π)_4 for (i/π)_4) at 6
+## ALL4=1 proofs/katz/step1_level.py
+primes p = 1 mod 4 below 500: 44
+(a) Ann(1/p²) = (π̄²): 44 of 44; control π²: 0
+(b) brute-force box agrees with (π̄²): 44 of 44; control π²: 0
+(c) canonical prime is i = −b (π̄ ∈ 𝔓): 44 of 44; control i = +b: 0
+(d) order of 1/p² is p²: 44 of 44
+## proofs/katz/eis_check.py
+13 k=(p-1)/2: True  control k+2: False  control k-2: False
+17 k=(p-1)/2: True  control k+2: False  control k-2: False
+29 k=(p-1)/2: True  control k+2: False  control k-2: False
+37 k=(p-1)/2: True  control k+2: False  control k-2: False
+41 k=(p-1)/2: True  control k+2: False  control k-2: False
+53 k=(p-1)/2: True  control k+2: False  control k-2: False
+61 k=(p-1)/2: True  control k+2: False  control k-2: False
+73 k=(p-1)/2: True  control k+2: False  control k-2: False
+89 k=(p-1)/2: True  control k+2: False  control k-2: False
+97 k=(p-1)/2: True  control k+2: False  control k-2: False
+101 k=(p-1)/2: True  control k+2: False  control k-2: False
+109 k=(p-1)/2: True  control k+2: False  control k-2: False
+113 k=(p-1)/2: True  control k+2: False  control k-2: False
+137 k=(p-1)/2: True  control k+2: False  control k-2: False
+149 k=(p-1)/2: True  control k+2: False  control k-2: False
+157 k=(p-1)/2: True  control k+2: False  control k-2: False
+173 k=(p-1)/2: True  control k+2: False  control k-2: False
+181 k=(p-1)/2: True  control k+2: False  control k-2: False
+193 k=(p-1)/2: True  control k+2: False  control k-2: False
+197 k=(p-1)/2: True  control k+2: False  control k-2: False
+pass 20 of 20 ; control k+2 pass 0 ; k-2 pass 0
+## proofs/katz/eis2_check.py
+5 v_p(c') = 2  v_p(c) = 1
+13 v_p(c') = 2  v_p(c) = 1
+17 v_p(c') = 2  v_p(c) = 1
+29 v_p(c') = 2  v_p(c) = 1
+37 v_p(c') = 2  v_p(c) = 1
+41 v_p(c') = 2  v_p(c) = 1
+53 v_p(c') = 2  v_p(c) = 1
+v_p(c') = 2 at 7 of 7; control (weight (p-1)/2) has v_p >= 2 at 0
+## proofs/katz/qcheck.py 5 13 17 29
+p=  5 b=   18 rational=True Q=(2) + (-11/2)i  denominators prime to p: True  Q≡1 at i=−b: True  at i=+b (control): False
+p= 13 b=   70 rational=True Q=(321261/66926) + (103827/133852)i  denominators prime to p: True  Q≡1 at i=−b: True  at i=+b (control): False
+p= 17 b=   38 rational=True Q=(-1211611149/239607176) + (-265101165/59901794)i  denominators prime to p: True  Q≡1 at i=−b: True  at i=+b (control): False
+p= 29 b=  800 rational=True Q=(-65505695936879233035/178022651019001523512) + (800136688068381301407/356045302038003047024)i  denominators prime to p: True  Q≡1 at i=−b: True  at i=+b (control): False
+Q_p ≡ 1 mod 𝔓 at 4 of 4; control (other prime) 0 of 4
+## proofs/katz/qcheck.py 37 41 53 61 73
+p= 37 b= 1252 rational=True Q=(-192300485583864139332807212487/717155052872180547016780281760) + (9230421682051110827694043713/89644381609022568377097535220)i  denominators prime to p: True  Q≡1 at i=−b: True  at i=+b (control): False
+p= 41 b=  378 rational=True Q=(-26715349055997560350146491018667/4606921837238003462675246594796544) + (-6367113657224124607939426159137345/244166857373614183521788069524216832)i  denominators prime to p: True  Q≡1 at i=−b: True  at i=+b (control): False
+p= 53 b=  500 rational=True Q=(-1477030136258610788986545758147884840907447629791/2473953708837419880585765797138585728307318240489344) + (757685710512665004675945544086880918188305051553/618488427209354970146441449284646432076829560122336)i  denominators prime to p: True  Q≡1 at i=−b: True  at i=+b (control): False
+p= 61 b=  682 rational=True Q=(354922108385008862275830663301593944279813459970080584912431/3638418963255520990963625258161290427614510815457466215084684928) + (-267551626831969694651174805880552363836049281385849934263083/7276837926511041981927250516322580855229021630914932430169369856)i  denominators prime to p: True  Q≡1 at i=−b: True  at i=+b (control): False
+p= 73 b=  776 rational=True Q=(247118994819715944382439048318173906911476445332173222022223213135413678643/357399311464165085878225418858433248496913550291251236456225903949160028849445120) + (-312044154529323580882739894467171579403905529195353168702618688389891915827/1429597245856660343512901675433732993987654201165004945824903615796640115397780480)i  denominators prime to p: True  Q≡1 at i=−b: True  at i=+b (control): False
+Q_p ≡ 1 mod 𝔓 at 5 of 5; control (other prime) 0 of 5

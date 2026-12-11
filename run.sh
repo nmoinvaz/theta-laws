@@ -16,3 +16,18 @@ uv run --with numpy --with mpmath --with cypari2 python laws/ringclass.py > resu
 uv run --with numpy --with mpmath --with cypari2 python laws/fermat.py > results/fermat.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/sextic.py > results/sextic.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/quartic.py > results/quartic.txt
+U="uv run --with cypari2 --with mpmath --with numpy"
+{
+  for f in step1_level hex_lattice_check eis_val chain_check hex_chain_check eta_check arith6_check hex_arith_check \
+      hex_lemma_check hexconst x_equals_a; do
+    echo "## proofs/katz/$f.py"; $U python proofs/katz/$f.py 2>&1 | grep -v "PARI stack\| done$"
+  done
+  echo "## ALL4=1 proofs/katz/step1_level.py"; ALL4=1 $U python proofs/katz/step1_level.py 2>&1
+  echo "## proofs/katz/eis_check.py"; uv run --with cypari2 --with sympy python proofs/katz/eis_check.py 2>&1 | grep -v "PARI stack"
+  echo "## proofs/katz/eis2_check.py"; uv run --with cypari2 python proofs/katz/eis2_check.py 2>&1 | grep -v "PARI stack"
+  echo "## proofs/katz/qcheck.py 5 13 17 29"; $U python proofs/katz/qcheck.py 5 13 17 29 2>&1 | grep -v "PARI stack"
+} > results/proofs_katz.txt
+echo "## proofs/katz/qcheck.py 37 41 53 61 73" >> results/proofs_katz.txt
+$U python proofs/katz/qcheck.py 37 41 53 61 73 2>&1 | grep -v "PARI stack" >> results/proofs_katz.txt
+# slower, one at a time: qcheck_hex.py 13 37 61; DPS=420 qcheck_hex2.py 13 37;
+# propA_check.py 17 41; PROPA_DPS=700 propA_check.py 73; DPS=160 mod_p2_check.py 5; DPS=1000 mod_p2_check.py 13

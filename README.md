@@ -6,7 +6,7 @@ Guo, Ye and Yin write the central L-value of the congruent number curves as $`|\
 - times an integer: Tunnell's count, or $`\sqrt{Ш}`$,
 - times a product of an elliptic function whose square is the prime.
 
-Mod $`p`$, the integer is a Taylor coefficient of the same theta constant at the same CM point. At $`np`$ it is, mod $`p`$, a Taylor coefficient of the theta twisted by $`(\cdot/n)`$ at $`\tau_n`$. So Tunnell's counts at every $`n`$ follow by CRT. Mod $`p^2`$, it is the Taylor coefficient of index $`p(p-1)/4`$, scaled by a power of the unit root of Frobenius.
+Mod $`p`$, the integer is a Taylor coefficient of the same theta constant at the same CM point. For (5), (6), (11) and (12) this is proved on the theta side, through Katz's comparison at a canonical level structure of level $`p^2`$. At $`np`$ it is, mod $`p`$, a Taylor coefficient of the theta twisted by $`(\cdot/n)`$ at $`\tau_n`$. So Tunnell's counts at every $`n`$ follow by CRT. Mod $`p^2`$, it is the Taylor coefficient of index $`p(p-1)/4`$, scaled by a power of the unit root of Frobenius.
 
 Over $`\mathbb{Q}(\sqrt{-7})`$, Rodriguez Villegas's square roots of the twisted L-values are, mod $`p`$, Rodriguez Villegas and Zagier's untwisted square roots. These are Taylor coefficients of the same theta at the same CM point.
 
@@ -281,14 +281,14 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (2) | proved | same | $`\bar\pi_n`$ for $`\pi_n`$: 0 |
 | (3) | proved up to sign, odd and even; $`\theta = 0`$ at $`n \equiv 5 \pmod 8`$ proved | odd: 85 primes, 36 composite; $`\theta = 0`$ at 126, 136; even: 184, 160 | $`\sqrt{\pi_n}`$, no symbol: 44/85, 24/36; even: 39/184 |
 | (4) | $`\Leftrightarrow`$ (3) at primes | odd: 85, 36; even: 184, 160 | no $`\prod (p/q)`$: 16/36 |
-| (5) | checked | 155 primes < 6,000; zero 31; via $`\theta`$ 85 | no $`(-2)^{(p-1)/8}`$: 35/155 |
-| (6) | checked | 340 primes 13–6,000; zero 42; via $`\theta`$ 183 | $`(2/p)`$ for $`2^{-(p-1)/4}`$: 69/340 |
+| (5) | theta side proved | 155 primes < 6,000; zero 31; via $`\theta`$ 85 | no $`(-2)^{(p-1)/8}`$: 35/155 |
+| (6) | theta side proved | 340 primes 13–6,000; zero 42; via $`\theta`$ 183 | $`(2/p)`$ for $`2^{-(p-1)/4}`$: 69/340 |
 | (7) | proved | 384 primes < 6,000; 319 products | $`Q_n^2 = \pi_n`$: 186/384, 155/319; sign without $`(-\sqrt{-3}/\pi_q)_2`$: 224/319 |
 | (8) | proved | 198 $`(p, b)`$ < 3,000; the multiplier at 1,150 $`q^*`$ | $`\bar q^*`$ for $`q^*`$: 0 |
 | (9) | proved | $`L`$ at 198; square and root at 164 | no $`(-12/p)_4`$: 74/164; no $`(2/\mathfrak{P})_{12}`$: 22 |
 | (10) | proved | $`L`$ at 198; square and root at 172 | no $`(-12/p)_4`$: 66/172 |
-| (11) | checked | 82 primes < 3,000; zero 17 | no power of $`-3`$: 7/82 |
-| (12) | checked | 172 $`(p, b)`$; zero 26 | $`\omega \bmod \bar q`$: 80/172 |
+| (11) | proved | 82 primes < 3,000; zero 17 | no power of $`-3`$: 7/82 |
+| (12) | proved | 172 $`(p, b)`$; zero 26 | $`\omega \bmod \bar q`$: 80/172 |
 | (13) | proved, from Rosu, RVZ and Coates–Wiles | 127 primes < 6,000; $`S_p = 0`$ at all 15 $`n^3 - (n-1)^3`$; Ш by PARI at 47 < 2,000 | $`(r/\pi_1)_3`$: 12 |
 | (14) | checked | 78 | no $`\omega^{(a+1)/3}`$: 25/78 |
 | (15) | up to sign by RVZ; sign checked | 78; zero 49 | $`\omega \bmod \pi_1`$: 0 |
@@ -299,7 +299,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (25) | checked | 186 primes < 6,000; Ш by PARI at 68 < 2,000; fourth powers at 300; $`W`$ at 186, its congruence at 123; $`S^+, S'^+`$ mod $`p`$ at 300; zero 72 | curves swapped: 0/49 where their Ш differ; $`\bar\pi`$ for $`\pi`$: 0/300, 0/186; $`-T\,T`$: 0/123; ratio inverted: 0/300 |
 | (16) | checked | $`(p, r)`$ at 9 bases $`n \le 85`$, $`p \le 241`$: 128 for $`A-2B`$, 348 for $`C-2D`$; zero 284, 64. By CRT, both counts at all 210 $`n < 3{,}000`$ with two or more primes | no $`\pi_n(r)^{2m}`$: 61/128, 182/348; by CRT, 36 of the 126 nonzero |
 | (17) | checked | both $`\chi`$ at the 80 primes $`p \equiv 1 \pmod 4`$ below 1,000: 60 split, 88 inert; zero 12. RVZ's table at 21; $`L`$ by PARI at 21 | $`B(2m-1)`$ for $`B(2m+1)`$: 0/148 |
-| (18) | checked | each line at both lifts of its root: (5) 18 and (6) 48 at $`p < 300`$; (11) 14 and (12) 28 at $`p \equiv 1 \pmod{12}`$, $`p < 200`$; (16) 2 and 14 at bases 5, 13, 17 with $`p \le 29`$; (17) 32 at split $`p < 300`$; (15) 9 and (21) 16 at $`p \equiv 1 \pmod 9`$, $`p < 640`$. Zero, with $`p^2`$ dividing: 6, 10, 4, 8, 16, 4, 16, 10, 3 | residue $`\pm 1`$ for $`\rho^{(p-1)/2}`$: 0, but 4/14 for (11), at $`p = 13, 181`$ where $`\rho^{p-1} \equiv 1 \pmod{p^2}`$; $`(2/p)\, H`$ for $`\rho`$: 0. No $`\rho`$ in (15): 1/9, at $`p = 181`$; $`\pm\bigl(\tfrac{p-1}{3}\bigr)!`$ for $`-\Gamma_p(\tfrac23)`$: 0. In (21), no $`\rho`$, and the exponents $`-\tfrac23`$ and $`-\tfrac12`$ for $`-\tfrac13`$: 0/16 each |
+| (18) | first line proved, given Katz at level $`4p^2`$ | each line at both lifts of its root: (5) 18 and (6) 48 at $`p < 300`$; (11) 14 and (12) 28 at $`p \equiv 1 \pmod{12}`$, $`p < 200`$; (16) 2 and 14 at bases 5, 13, 17 with $`p \le 29`$; (17) 32 at split $`p < 300`$; (15) 9 and (21) 16 at $`p \equiv 1 \pmod 9`$, $`p < 640`$. Zero, with $`p^2`$ dividing: 6, 10, 4, 8, 16, 4, 16, 10, 3 | residue $`\pm 1`$ for $`\rho^{(p-1)/2}`$: 0, but 4/14 for (11), at $`p = 13, 181`$ where $`\rho^{p-1} \equiv 1 \pmod{p^2}`$; $`(2/p)\, H`$ for $`\rho`$: 0. No $`\rho`$ in (15): 1/9, at $`p = 181`$; $`\pm\bigl(\tfrac{p-1}{3}\bigr)!`$ for $`-\Gamma_p(\tfrac23)`$: 0. In (21), no $`\rho`$, and the exponents $`-\tfrac23`$ and $`-\tfrac12`$ for $`-\tfrac13`$: 0/16 each |
 | (19) | proved; at odd $`\varphi`$ with $`\varphi(w) = \omega^2`$ through (20) | $`L`$ by PARI at all 197 characters of the primes < 62, the 68 with $`\varphi(w) = \omega^2`$ through $`\chi'`$, and at all 97 for $`E^{(-2)}`$ at those < 38; Hecke's sign $`i\,\tau(\varepsilon)/\sqrt{N\mathfrak{f}}`$ at all 197; each step of the proof at all 420 lines of the primes < 80 | $`\theta_{\bar\varphi}`$ for $`\theta_\varphi`$: 1/58, 0/44; $`-\eta`$ for $`\eta`$: 7/420; $`1/u`$ for $`u`$: 28/420; $`\omega \leftrightarrow \omega^2`$: 0/420; sign $`+\varphi(-1)`$ at $`\varphi(w) = \omega^2`$: 0/68 |
 | (20) | proved | $`L`$ by PARI at all 197 characters of the primes < 62; Hecke's sign at all 197; the odd $`\varphi`$ of (19) with $`\varphi(w) = \omega^2`$: 34; the cubic $`\varphi`$ as $`x^3 + y^3 = p, p^2`$: 14; both identities, their closed forms, $`G_1 = 0`$ and the three-term relation at all 420 lines of the primes < 80; the Poisson phases at all 69,290 (line, $`\gamma`$); Hecke's tables, and the divisor sums to 2,000 | $`\bar\varphi`$ for $`\varphi`$: 0/54, 0/34, 0/34; opposite sign: 0/197; $`-u`$ for $`u`$: 0/420, 0/420; $`z + 1`$: 8/420, all at $`\lambda = 1`$; $`x_9 \equiv 2 \pmod 9`$: 15/420; other phase signs: 23,370/69,290, 36,326/69,290; $`\omega \leftrightarrow \omega^2`$: 0/420 |
 
@@ -315,6 +315,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | [cubic.py](laws/cubic.py) | (13)–(15) and (21), with PARI | [cubic.txt](results/cubic.txt) |
 | [sextic.py](laws/sextic.py) | (22) and (23), with PARI | [sextic.txt](results/sextic.txt) |
 | [quartic.py](laws/quartic.py) | (24) and (25), with PARI | [quartic.txt](results/quartic.txt) |
+| [proofs/katz](proofs/katz) | each step of the proofs of (5), (6), (11) and (12) on the theta side, and of the first line of (18) | [proofs_katz.txt](results/proofs_katz.txt) |
 | [composite.py](laws/composite.py) | (16) | [composite.txt](results/composite.txt) |
 | [lift.py](laws/lift.py) | (18) but its (17) line | [lift.txt](results/lift.txt) |
 | [rvz7.py](laws/rvz7.py) | (17) and the last line of (18), with PARI | [rvz7.txt](results/rvz7.txt) |
@@ -713,29 +714,41 @@ Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^
 - Rosu's Theorem 1.2 makes $`9 S_p`$ the square of an integer. RVZ note that $`S_p`$ is an integer, so $`S_p`$ is a square.
 - If $`p = n^3 - (n-1)^3`$, then $`(n, 1-n)`$ lies on $`E_p`$. The torsion of $`E_p(\mathbb{Q})`$ is trivial, so the point has infinite order, and Coates–Wiles give $`L(E_p, 1) = 0`$. ∎
 
+### Laws (5), (6), (11) and (12) on the theta side
+
+Let $`p \equiv 1 \pmod 4`$, $`m = (p-1)/4`$, $`k = 2m`$, $`\chi = (\cdot/p)`$, $`\Theta = \theta_0`$, and let $`\mathfrak P`$ be a prime over $`\bar\pi_p`$, where $`i \equiv -b`$. Put $`a_p = \theta(\tau_p) \big/ \bigl(-(i/\pi_p)_4\, \tfrac{\theta_3(i)}{2}\, P_p\bigr)`$, so $`a_p = \pm(A - 2B)`$ by (3).
+
+1. **The level structure is canonical.** On $`E = \mathbb{C}/(\mathbb{Z} + \mathbb{Z}\tau_p)`$, $`\alpha = x + yi`$ kills $`1/p^2`$ exactly when $`x \equiv by \pmod{p^2}`$. So the annihilator is $`(b + i, p^2) = (\bar\pi_p^2)`$, and $`1/p^2`$ generates $`E[\bar\pi_p^2]`$. That is the canonical subgroup at $`\mathfrak P`$, and étale at the primes over $`\pi_p`$.
+2. **Equal weights.** $`\theta \equiv D^m\Theta \pmod p`$ coefficientwise, as $`(n/p) \equiv n^{2m}`$. The weights differ by $`k`$. $`\tilde E = E_{k,\chi}`$ with constant term 1 has $`\tilde E \equiv 1 \pmod p`$, because the $`j = 0`$ term of $`B_{k,\chi} = \sum_j \binom kj B_j\, p^{j-1} S_{k-j}`$ gives $`v_p(B_{k,\chi}) = -1`$. So $`\theta\tilde E`$ and $`D^m\Theta`$ have equal weight and congruent $`q`$-expansions.
+3. **Comparison.** Katz's $`q`$-expansion principle at level $`4p^2`$ (2.2.6, 2.5), evaluated at the test object of step 1, and Guerzhoy–Mertens–Rolen Prop. 3.2 at level 4 give $`\theta(\tau_p)\, \tilde E(\tau_p) \equiv \partial^m\Theta(\tau_p) \pmod{\mathfrak P}`$, both divided by $`\theta_3(i)^p`$.
+4. **Automorphy.** The $`\gamma \in \Gamma_0(4)`$ of (2) gives $`\partial^m\Theta(\tau_p) = 2^m\, \pi_p^p\, \theta_3(i)^p\, T_{\theta_3}(i)`$.
+5. **Period.** At a canonical $`\iota: \mu_p \to E`$ with $`\iota^*\omega = c\, dT/T`$, $`\tilde E = c^{-k}`$. Stickelberger, $`(\zeta_p - 1)^k \equiv -k!\sqrt p`$, and the 2-isogeny to the curve of $`\mathrm{sl}`$ give $`\tilde E(\tau_p) \equiv (-i)^m\, \pi_p^{p-1}\, \theta_3(i)^{p-1}\, P_p/\delta_p`$, with $`\delta_p = (-1)^m\bigl(\tfrac{1+r}{p}\bigr)`$.
+6. With $`P_p^2 = \pi_p`$, $`a_p \equiv -2 \cdot 2^m \delta_p\, T_{\theta_3}(i)`$. At $`p \equiv 1 \pmod 8`$, $`\delta_p \equiv 2^m (-1)^{m/2}`$, so $`a_p \equiv -2\, (-1)^{(p-1)/8}\, T_{\theta_3}(i) \pmod p`$. ∎
+
+The same steps at $`\tau_p + \frac12`$ give (6) for $`C - 2D`$ in place of $`A - 2B`$, at every $`p \equiv 1 \pmod 4`$. Over $`\mathbb{Z}[\omega]`$, with (8) for (2), they give (11) and (12), where $`M_p`$ and $`M'_p`$ are defined by the third lines of (9) and (10). There the proof forces $`i \equiv \bigl(\tfrac{p-1}{2}\bigr)!`$ in (11), and reduces the constants to $`(w/p) = (b/p)`$, which follows from $`4p = w^2 + 3t^2`$ and Jacobi reciprocity. The scripts in [proofs/katz](proofs/katz) check each step, output in [proofs_katz.txt](results/proofs_katz.txt). Each identity there has a control that fails. The matrix $`\gamma`$ and the Chowla–Selberg constant $`R^6 = -27i/1024`$ of the hexagonal case are computed directly. $`Q_p = \tilde E(\tau_p)\, (2\pi i)^k \prod_{a \le k} t(a/p)/\sqrt p`$ is a Gaussian rational with $`Q_p \equiv 1 \pmod{\mathfrak P}`$ at nine primes to 73, and $`\not\equiv 1`$ at the other prime.
+
+So (5) holds as stated if and only if the sign in (3) is $`+`$ at $`p`$, and likewise for (6).
+
+### The first line of (18), given Katz's comparison
+
+The same argument with $`E_{pk,\chi} \equiv 1 \pmod{p^2}`$ and $`\theta \equiv D^{pm}\Theta \pmod{p^2}`$ gives the first line of (18), assuming Katz's comparison theorem 8.0.9 and the $`q`$-expansion principle mod $`p^2`$ for $`\Gamma_\infty(4p^2)^{\rm arith}`$ test objects. The period enters only as $`E_{pk,\chi}(\tau_p) \equiv \tilde E(\tau_p)^p \pmod{\mathfrak P^2}`$. Its $`p`$-th power keeps only the Teichmüller signs and $`P_p^{-(p-1)} = \pi_p^{-(p-1)/2}`$, and $`\pi_p`$ acts as $`\rho`$ at $`\mathfrak P^2`$. So the factor is $`\rho^{-(p-1)/2}`$, tied to the weight $`k`$ of the Eisenstein series that matches the weights. The other theta lines of (18) follow the same way.
+
 ### Not proved
 
-- (5), (6), (11), (12), (14), (16)–(18) and (21)–(25) are checked only.
+- The first line of (18) rests on Katz's 8.0.9 at level $`4p^2`$.
+- (5) and (6) need the sign in (3). (14), (16), (17), the rest of (18) and (21)–(25) are checked only.
 - (15) holds up to sign by Rodriguez Villegas and Zagier (RVZ). They prove $`\sqrt{S_p} \equiv \pm(\sqrt{-3})^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\, B_{(p-1)/9} \pmod p`$ and $`S_p < p/2`$.
 
 ## 3. Open questions
 
-**The sign in (3).** At primes it is (5), read on the theta side:
+**The sign in (3).** The theta side of (5) is proved, so at primes the sign in (3) is $`+`$ exactly when (5) holds for Tunnell's $`A - 2B`$. A proof needs the sign of the theta value against Tunnell's ternary forms directly.
 
-```math
-\frac{p^{1/4}\, \theta(\tau_p)}{-\beta\, \tfrac{\theta_3(i)}{2}\, G_4(\pi)} \equiv -2\, (-1)^{(p-1)/8}\, T_{\theta_3}(i) \pmod p.
-```
-
-- Since $`(k/p) \equiv (k^2)^{(p-1)/4} \pmod p`$, the twisted theta equals $`D^m \theta_0`$ coefficientwise mod $`p`$. At $`np`$ it equals $`D^m`$ of the theta twisted by $`(\cdot/n)`$, which is how (16) arises.
-- The open step is p-adic: from $`D^m`$ at $`\tau_p`$ to $`\partial^m`$ at $`i`$. Guerzhoy, Mertens and Rolen (Prop. 3.2, Lemma 3.3, Cor. 2.4) give Katz's comparison in half-integral weight at a split prime. Forms congruent mod $`p^A`$ have CM values congruent mod $`p^A`$, normalized by $`\omega_p^{p-1} = E_{p-1}(\tau_0)`$. Their Prop. 3.2 is Datskovsky and Guerzhoy's lemma at level 1, extended to $`\Gamma_1(N)`$ without detail. The twisted theta has level $`4n^2p^2`$, divisible by $`p^2`$. Closing that gap would prove (5), (6) and (16) on the theta side. (18) says the comparison holds mod $`p^2`$, with the unit root $`\rho`$ as the period instead of $`E_{p-1}(i)`$.
-- $`\tau_{np}`$ and $`\tau_n`$ are Heegner points of discriminant $`-16`$ on $`\Gamma_0(4n^2)`$. As $`h(-16) = 1`$, some $`\gamma \in \Gamma_0(4n^2)`$ maps one to the other, with $`c\tau_n + d`$ a unit times $`\pi_p^2`$. This was checked at 18 pairs with $`n = 17`$.
+- At $`np`$, the twisted theta equals $`D^m`$ of the theta twisted by $`(\cdot/n)`$ mod $`p`$, which is how (16) arises. The proof above has not been run there: its base point is $`\tau_n`$ in place of $`i`$, with $`E^\pm_m(n)`$ in place of $`T`$. $`\tau_{np}`$ and $`\tau_n`$ are Heegner points of discriminant $`-16`$ on $`\Gamma_0(4n^2)`$, and some $`\gamma \in \Gamma_0(4n^2)`$ maps one to the other with $`c\tau_n + d`$ a unit times $`\pi_p^2`$, checked at 18 pairs with $`n = 17`$.
 
 The rest:
-
-- **(6), (11) and (12).** The same question, with base points $`\theta_4(i)`$, $`\theta_4(\sqrt{-3})`$ and $`\theta_3(\sqrt{-3})`$.
 - **The sign of $`M_p`$.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
 - **Sextic signs.** In (23), the sign of $`V_\varphi^6/(4^3 S^3 \bar\pi_1)`$ and the sixth root of unity in $`V_\varphi V_{\bar\varphi}/(4\bar\pi_1)`$ follow none of $`\pi_1 \bmod 4`$, $`(2/p)`$ and the cubic symbols of 2 and 3. At $`p = 739`$ and 811 all of these agree and the signs differ.
-- **Mod p².** Every lift in (18) carries $`(\rho^{p-1})^{-2k/(p-1)}`$ for its Taylor index $`k`$. Why the period $`\Omega^{2k}`$ of the $`k`$-th coefficient enters as $`\rho^{-2k}`$ is the $`p`$-adic step of the first question, at level $`p^2`$.
+- **Mod p².** Every lift in (18) carries $`(\rho^{p-1})^{-2k/(p-1)}`$ for its Taylor index $`k`$. For the theta lines, the proof above derives it from the weight of the Eisenstein series that matches the weights, given Katz's 8.0.9 at level $`4p^2`$. Writing that theorem out for $`\Gamma_\infty(4p^2)^{\rm arith}`$ test objects would make the first line of (18) unconditional. The cubic lines, with $`\Gamma_p`$, are not covered.
 
 ## 4. Sources
 
