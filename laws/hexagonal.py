@@ -1,0 +1,143 @@
+"""Laws 7–10: the hexagonal twin. Products of f = −2℘/℘′ on Z + Zω, and theta values at discriminant −12 that are
+square roots of L(1) for y² = x³ + p³ and y² = x³ − 8p³.
+
+    (7)  Q_n = ∏_{k=1}^{(n−1)/2} κ'·f(k/π_n),  Q_n² = (−√−3/π_n)₂·π_n
+    (8)  θ₀(τ) = q*·θ₄(√−3),  θ₀(τ + ½) = (−2/p)·q*·θ₃(√−3), with Shimura multipliers q* and (−2/p)·q*
+    (9)  L(E^(p), 1) = π·|θ(τ)|²/(√(9 + 6√3)·p),  θ(τ)² = (−12/p)₄·12·c₂·Ш·θ₄(√−3)·θ₀(τ),
+         θ(τ) = 2√3·θ₄(√−3)·(2/𝔓)₁₂·M_p·Q_q,  M_p² = c₂·Ш
+    (10) L(E^(−2p), 1) = π·|θ(τ + ½)|²/(12^(1/4)·p),  θ(τ + ½)² = (−12/p)₄·4·Ш·θ₃(√−3)·θ₀(τ + ½),
+         θ(τ + ½) = 2·θ₃(√−3)·(2/q)₃·M'_p·Q_q,  M'_p² = Ш
+
+Here p ≡ 1 mod 12 is prime, b odd with b² ≡ −3 mod 4p², τ = (b + √−3)/(2p²), q ≡ 1 mod 3 the prime of norm p with
+q² | (b − √−3)/2, q* its associate ≡ 1 mod 2√−3, θ₀ = Σ e^(2πik²τ), θ = Σ (k/p) e^(2πik²τ), E^(p): y² = x³ + p³,
+c₂ its Tamagawa number at 2, Ш the analytic order of the Tate–Shafarevich group, (−12/p)₄ = (−12)^((p−1)/4) mod p,
+(2/𝔓)₁₂ ≡ 2^((p−1)/12) at the prime 𝔓 of Z[ζ₁₂] over q with ζ₁₂ ≡ −βω, β ≡ ((p − 1)/2)!. In (7) n is a product
+of primes ≡ 1 mod 3 and π_n ≡ 1 mod 3 the product of primes of Z[ω] above them, π_p = −(a + bω) with a ≡ 2, b ≡ 0 mod 3.
+
+Controls: (7) Q_n² = π_n; (8) q̄* for q*; (9) and (10) without (−12/p)₄, and (9) without (2/𝔓)₁₂.
+
+usage: uv run --with numpy --with mpmath --with cypari2 python laws/hexagonal.py [--max 3000] [--max7 6000]
+"""
+
+import argparse
+import cmath
+import itertools
+import math
+
+import cypari2
+
+from common import isprime, jacobi
+from hexagon import (S3, T3, T4, W, half_product, multiplier, multiplier_half, omega_mod, prime_over,
+                     primary, star, theta)
+
+
+def twist(pari, e0, n):
+    """L(1), the Tamagawa number at 2 and the analytic order of Ш for the twist of y² = x³ + 1 by n"""
+    e = pari.ellminimalmodel(pari.ellinit(pari.elltwist(e0, pari.quaddisc(n))))
+    lv = float(pari.lfun(e, 1))
+    c2 = int(pari.elllocalred(e, 2)[3])
+    if abs(lv) < 1e-10:
+        return lv, c2, 0
+    om = float(pari.real(e.omega()[0])) * (2 if float(e.disc()) > 0 else 1)
+    return lv, c2, round(lv / om * int(pari.elltors(e)[0]) ** 2 / int(pari.ellglobalred(e)[2]))
+
+
+def law7(top):
+    """(7) at primes p ≡ 1 mod 3 below top and at products of two or three of those below 200"""
+    out = dict(p=0, ok=0, ctl=0, n=0, nok=0, nctl=0)
+    rows = []
+    for p in (p for p in range(7, top, 6) if isprime(p)):
+        a, b = primary(p)
+        pi_ = -(a + b * W)
+        w = (-a * pow(b, -1, p)) % p
+        sym = 1 if pow((-1 - 2 * w) % p, (p - 1) // 2, p) == 1 else -1
+        Q = half_product(p, pi_)
+        out["p"] += 1
+        out["ok"] += abs(Q * Q - sym * pi_) < 1e-8 * p
+        out["ctl"] += abs(Q * Q - pi_) < 1e-8 * p
+        if p < 200:
+            rows.append((p, pi_, sym))
+    for k in (2, 3):
+        for grp in itertools.combinations(rows, k):
+            n = math.prod(r[0] for r in grp)
+            if n > 40000:
+                continue
+            pin, sym = math.prod(r[1] for r in grp), math.prod(r[2] for r in grp)
+            Q = half_product(n, pin)
+            out["n"] += 1
+            out["nok"] += abs(Q * Q - sym * pin) < 1e-6 * n
+            out["nctl"] += abs(Q * Q - pin) < 1e-6 * n
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--max", type=int, default=3000)
+    ap.add_argument("--max7", type=int, default=6000)
+    args = ap.parse_args()
+    s7 = law7(args.max7)
+    print(f"(7) Q_p² = (−√−3/π_p)₂·π_p at {s7['ok']} of {s7['p']} primes p ≡ 1 mod 3 below {args.max7:,}, Q_p² = π_p "
+          f"(control) at {s7['ctl']}; at {s7['nok']} of {s7['n']} products of two or three primes below 200, "
+          f"Q_n² = π_n (control) at {s7['nctl']}")
+    pari = cypari2.Pari(sizemax=2 * 10 ** 9)
+    pari.default("debugmem", 0)
+    pari.set_real_precision(38)
+    e0 = pari.ellinit([0, 0, 0, 0, 1])
+    c = dict(rows=0, g0=0, g0c=0, gh=0, mu=0, muh=0, L=0, Lh=0, nz=0, sq=0, sqc=0, rt=0, rtc=0, nzh=0, sqh=0,
+             sqhc=0, rth=0)
+    for p in (p for p in range(13, args.max, 12) if isprime(p)):
+        lv, c2, sha = twist(pari, e0, p)
+        lh, _, shah = twist(pari, e0, -2 * p)
+        q4 = 1 if pow(-12 % p, (p - 1) // 4, p) == 1 else -1
+        beta = math.factorial((p - 1) // 2) % p
+        for b in (b for b in range(1, 2 * p * p, 2) if (b * b + 3) % (4 * p * p) == 0):
+            q = prime_over(p, b)
+            qs = star(q)
+            w = omega_mod(q, p)
+            Q = half_product(p, q)
+            t, t0 = theta(p, b), theta(p, b, chi=False)
+            th, th0 = theta(p, b, half=True), theta(p, b, chi=False, half=True)
+            c["rows"] += 1
+            c["g0"] += abs(t0 - qs * T4) < 1e-9 * abs(qs)
+            c["g0c"] += abs(t0 - qs.conjugate() * T4) < 1e-9 * abs(qs)
+            c["gh"] += abs(th0 - jacobi(-2, p) * qs * T3) < 1e-9 * abs(qs)
+            c["mu"] += abs(multiplier(qs) - qs) < 1e-9 * abs(qs)
+            c["muh"] += abs(multiplier_half(qs) - jacobi(-2, p) * qs) < 1e-9 * abs(qs)
+            c["L"] += abs(math.pi * abs(t) ** 2 / (math.sqrt(9 + 6 * S3) * p) - lv) < 1e-9 * max(1, lv)
+            c["Lh"] += abs(math.pi * abs(th) ** 2 / (12 ** 0.25 * p) - lh) < 1e-9 * max(1, lh)
+            if sha:
+                c["nz"] += 1
+                c["sq"] += abs(t * t / (12 * c2 * sha * T4 * t0) - q4) < 1e-8
+                c["sqc"] += abs(t * t / (12 * c2 * sha * T4 * t0) - 1) < 1e-8
+                z12 = [pow(-beta * w % p, j, p) for j in range(12)]
+                k2 = z12.index(pow(2, (p - 1) // 12, p))
+                m = t / (2 * S3 * T4 * Q * cmath.exp(1j * math.pi * k2 / 6))
+                r = t / (2 * S3 * T4 * Q)
+                c["rt"] += abs(m.imag) < 1e-8 * abs(m) and abs(m.real ** 2 - c2 * sha) < 1e-6
+                c["rtc"] += abs(r.imag) < 1e-8 * abs(r)
+            if shah:
+                c["nzh"] += 1
+                c["sqh"] += abs(th * th / (4 * shah * T3 * th0) - q4) < 1e-8
+                c["sqhc"] += abs(th * th / (4 * shah * T3 * th0) - 1) < 1e-8
+                c3 = W ** [1, w, w * w % p].index(pow(2, (p - 1) // 3, p))
+                v = th / (2 * T3 * c3 * Q)
+                c["rth"] += abs(v.imag) < 1e-8 and abs(v.real - round(v.real)) < 1e-6 and round(v.real) ** 2 == shah
+    box = [s + t * W for s in range(-61, 62, 2) for t in range(-60, 61, 2) if (s + t) % 3 == 1 and math.gcd(s, t) == 1]
+    mb = sum(abs(multiplier(z) - z) < 1e-9 * abs(z) for z in box)
+    mbh = sum(abs(multiplier_half(z) - jacobi(-2, round(abs(z) ** 2)) * z) < 1e-9 * abs(z) for z in box)
+    print(f"# pairs (p, b) for primes p ≡ 1 mod 12 below {args.max:,}: {c['rows']}")
+    print(f"(8) θ₀(τ) = q*·θ₄(√−3) at {c['g0']}, with q̄* (control) at {c['g0c']}; θ₀(τ + ½) = (−2/p)·q*·θ₃(√−3) at "
+          f"{c['gh']}; multiplier q* at {c['mu']} and (−2/p)·q* at {c['muh']}, and at {mb} and {mbh} of the {len(box)} "
+          f"q* = s + tω ≡ 1 mod 2√−3 with |s|, |t| ≤ 61")
+    print(f"(9) L(E^(p), 1) at {c['L']}; θ(τ)² at {c['sq']} of the {c['nz']} with Ш ≠ 0, without (−12/p)₄ (control) "
+          f"at {c['sqc']}; θ(τ)/(2√3·θ₄(√−3)·(2/𝔓)₁₂·Q_q) real with square c₂·Ш at {c['rt']}, θ/(2√3·θ₄·Q_q) real "
+          f"(control) at {c['rtc']}")
+    print(f"(10) L(E^(−2p), 1) at {c['Lh']}; θ(τ + ½)² at {c['sqh']} of the {c['nzh']} with Ш ≠ 0, without (−12/p)₄ "
+          f"(control) at {c['sqhc']}; θ(τ + ½)/(2·θ₃(√−3)·(2/q)₃·Q_q) an integer with square Ш at {c['rth']}")
+    om = float(pari.real(e0.omega()[0]))
+    print(f"# 6·θ₄(√−3)²/Ω − √(9 + 6√3)/π = {6 * T4 ** 2 / om - math.sqrt(9 + 6 * S3) / math.pi:.1e}, Ω the real "
+          f"period of y² = x³ + 1")
+
+
+if __name__ == "__main__":
+    main()

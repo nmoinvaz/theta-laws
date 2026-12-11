@@ -1,0 +1,4 @@
+# w = 1, -12, 1728, 767232, 5912745984, …; s = 1, -1, 9, 39, 753, -5265, -36423, …
+# (p, b) for primes p ≡ 1 mod 12 below 3,000: 198; M_p/√c₂ and M'_p real integers at 198
+(11) M_p: 82 of 82 primes with M_p ≠ 0; p divides the right side at 17 of the 17 with M_p = 0; without the power of −3 (control): 7
+(12) M'_p: 172 of 172 pairs (p, b) with M'_p ≠ 0; p divides the right side at 26 of the 26 with M'_p = 0; with ω mod q̄ (control): 80

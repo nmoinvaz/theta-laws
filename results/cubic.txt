@@ -1,0 +1,4 @@
+# primes p ≡ 1 mod 9 below 6,000: 127
+(13) S_p a square at 127, with (·/π₁)₃ (control) at 12; S_p = 0 at 15 of the 15 of the form n³ − (n − 1)³ and at 34 others
+(14) R_p·p^(2/3)/(3√−3·ω^((a+1)/3)·g²) an integer t_p with t_p² = S_p at 78 of the 78 with S_p ≠ 0; without ω^((a+1)/3) (control) at 25
+(15) t_p ≡ RVZ mod π̄₁ at 78 of 78; p divides the right side at 49 of the 49 with S_p = 0; with ω mod π₁ (control) at 0
