@@ -5,5 +5,8 @@ H = E_(p−1)(i)/θ₃(i)^(2(p−1)) is a p-adic unit and ρ ≡ (2/p) H mod p a
 (18) lift of (12), M'_p, (p, b) with p ≡ 1 mod 12 below 200, both i: 28 of 28 nonzero; p² divides the right side at 8 of 8 zeros. Controls on the nonzero: residue ±1 for ρ^((p−1)/2): 0
 (18) lift of (15), t_p, p ≡ 1 mod 9 below 640: 9 of 9 nonzero; p² divides the right side at 10 of 10 zeros. Controls on the nonzero: no ρ: 1; ±((p−1)/3)! for −Γ_p(2/3): 0
 (18) lift of (21), t'_p, p ≡ 1 mod 9 below 640: 16 of 16 nonzero; p² divides the right side at 3 of 3 zeros. Controls on the nonzero: no ρ: 0; (ρ^(p−1))^(−2/3) of (15): 0; (ρ^(p−1))^(−1/2) of the theta laws: 0
+(18) lift of (22), T, p ≡ 1 mod 36 below 440: 3 of 3 nonzero; p² divides the right side at 3 of 3 zeros. Controls on the nonzero: no ρ: 0; (ρ^(p−1))^(−1/2) of the theta laws: 0; (ρ^(p−1))^(+1): 0
+(18) lift of (24), 8U, p ≡ 1 mod 8 below 420: 2 of 2 nonzero; p² divides the right side at 15 of 15 zeros. Controls on the nonzero: no ρ: 0; (ρ^(p−1))^(−1/2) of the theta laws: 0; (ρ^(p−1))^(+1): 0
+(18) lift of (25), 2W, p ≡ 1 mod 8 below 420: 10 of 10 nonzero; p² divides the right side at 7 of 7 zeros. Controls on the nonzero: no ρ: 0; (ρ^(p−1))^(−1/2) of the theta laws: 0; (ρ^(p−1))^(+1): 0
 (18) lift of (16), (A − 2B)_np, bases 5,13,17, p in 5,13,17,29, p ∤ n, both r̃: 2 of 2 nonzero; p² divides the right side at 16 of 16 zeros. Controls on the nonzero: residue ±1 for ρ^((p−1)/2): 0
 (18) lift of (16), (C − 2D)_np, bases 5,13,17, p in 5,13,17,29, p ∤ n, both r̃: 14 of 14 nonzero; p² divides the right side at 4 of 4 zeros. Controls on the nonzero: residue ±1 for ρ^((p−1)/2): 0

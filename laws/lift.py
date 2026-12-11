@@ -1,4 +1,4 @@
-"""Law 18: (5), (6), (11), (12), (15), (16) and (21) mod p², with Taylor index pm and the unit root of Frobenius.
+"""Law 18: (5), (6), (11), (12), (15), (16) and (21)–(25) mod p², with Taylor index pm and the unit root of Frobenius.
 
 The rule: replace m = (p − 1)/4 by pm in every exponent and index, lift each root mod p to a root mod p², and multiply
 the Taylor side by ρ^(−(p−1)/2), where ρ is the unit root of Frobenius at p: π(r̃) over Z[i], with π primary of norm p
@@ -14,19 +14,27 @@ any associate gives the same ρ^((p−1)/2). Then, mod p²:
 
     (21)      ε t'_p ≡ −(2ω̃ + 1)^((p(p−1)−18)/6) B_(p(p−1)/18) ρ^((p−1)²/3) / (−Γ_p(2/3))   (mod π̄₁²)
 
+    (22)      9T ≡ B_(p(p−1)/36) B_(5p(p−1)/36) ρ^(−(p−1))   (mod p²),  p ≡ 1 mod 36
+
+    (24), (25)  8U ≡ T_θ₃(i) at pm · T_θ₃(i) at 3pm · ρ^(−(p−1)),  2W ≡ T_θ₄(i) at pm · T_θ₄(i) at 3pm · ρ^(−(p−1))
+                (mod p²),  m = (p − 1)/8
+
 In (15) and (21) the factorial ((p−1)/3)! becomes −Γ_p(2/3), Morita's p-adic Gamma, and ρ = π₁(ω̃) enters as
 (ρ^(p−1))^(−2/3), which is ρ^(2(p−1)²/3) mod p², and as (ρ^(p−1))^(−1/3), which is ρ^((p−1)²/3). In every law the
 exponent is −2k/(p − 1) for the Taylor index k: (p − 1)/4 in the theta laws, (p − 1)/3 for B_((p−1)/9) = a_((p−1)/3)(0)
-in (15), and (p − 1)/6 for B_((p−1)/18) in (21).
+in (15), and (p − 1)/6 for B_((p−1)/18) in (21). In (22) the indices are (p − 1)/12 and 5(p − 1)/12, so the
+exponent is −1, and the factorials of its two factors cancel. In (24) and (25) the indices are (p − 1)/8 and
+3(p − 1)/8, and the exponent is again −1.
 
 Controls: ρ^((p−1)/2) replaced by its residue ±1, and at (15) ρ left out; at (15) also ±((p−1)/3)! for −Γ_p(2/3);
 at (21) ρ left out, and the exponents −2/3 of (15) and −1/2 of the theta laws in place of −1/3;
+at (22), (24) and (25) ρ left out, and the exponents −1/2 and +1 in place of −1;
 at (5) and (6) also ρ replaced by (2/p)·H, with
 H = E_{p−1}(i)/θ₃(i)^(2(p−1)) from the Weierstrass recurrence of Z[i], where G₆ = 0. That is Katz's normalization,
 and it agrees with ρ mod p.
 
-usage: uv run --with numpy --with mpmath python laws/lift.py [--max 300] [--hex 200] [--cubic 640]
-           [--bases 5,13,17] [--primes 5,13,17,29]
+usage: uv run --with numpy --with mpmath --with cypari2 python laws/lift.py [--max 300] [--hex 200] [--cubic 640]
+           [--sextic 440] [--quartic 420] [--bases 5,13,17] [--primes 5,13,17,29]
 """
 
 import argparse
@@ -38,7 +46,9 @@ from cubic import gauss3, rosu, rvz_b
 from hexagon import W, sign4
 from hexagon import primary as primary3
 from hexagonal_sign import integers
-from square import ggcd, primary, tunnell
+from quartic import TH4, point, theta
+from sextic import sums
+from square import TH3, ggcd, primary, tunnell
 from taylor import LOG3, LOG4, at_i, at_r3
 from twisted import sequences
 
@@ -236,11 +246,53 @@ def cubic2(top, t):
               (core * pow(rho, (p - 1) ** 2 // 2, mod) - tq) % mod == 0)
 
 
+def sextic(top, t):
+    for p in (p for p in range(37, top, 36) if isprime(p)):
+        a, b = primary3(p)
+        (r1, r5), pib, _ = sums(p, False)
+        T = round((r1 * r5 / (9 * pib)).real)
+        _, _, w1 = rosu(p, a, b)
+        mod = p * p
+        wt = w1 * w1 % p                                            # ω mod π̄₁
+        for _ in range(3):
+            wt = (wt - (wt * wt + wt + 1) * pow(2 * wt + 1, -1, mod)) % mod
+        rho = next(v for v in ((-(a + b * wt)) % mod, (-(a + b * (-1 - wt))) % mod) if v % p)
+        core = rvz_b(p * (p - 1) // 36, mod) * rvz_b(5 * p * (p - 1) // 36, mod) % mod
+        law = core * pow(rho, -(p - 1), mod) % mod
+        if T == 0:
+            t.add("22", 0, law == 0)
+            continue
+        half = core * pow(rho, -((p - 1) // 2), mod) % mod
+        t.add("22", T, (law - 9 * T) % mod == 0, (core - 9 * T) % mod == 0, (half - 9 * T) % mod == 0,
+              (core * pow(rho, p - 1, mod) - 9 * T) % mod == 0)
+
+
+def quartic(top, t):
+    for p in (p for p in range(17, top, 8) if isprime(p)):
+        b, pi_ = point(p)
+        r = (-pi_[0] * pow(pi_[1], -1, p)) % p                    # i mod π
+        mod, m = p * p, (p - 1) // 8
+        rho = unit_i(p, pi_, r, mod)
+        for key, half, nrm, f, lin in (("24", False, 8 * TH3 ** 2, 8, LOG3), ("25", True, 2 * TH4 ** 2, 2, LOG4)):
+            v = theta(p, b, r, 1, half) * theta(p, b, r, 3, half) / (nrm * complex(*pi_))
+            v = f * round(v.real)
+            core = at_i(p * m, mod, lin) * at_i(3 * p * m, mod, lin) % mod
+            law = core * pow(rho, -(p - 1), mod) % mod
+            if v == 0:
+                t.add(key, 0, law == 0)
+                continue
+            half_ = core * pow(rho, -((p - 1) // 2), mod) % mod
+            t.add(key, v, (law - v) % mod == 0, (core - v) % mod == 0, (half_ - v) % mod == 0,
+                  (core * pow(rho, p - 1, mod) - v) % mod == 0)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=300)
     ap.add_argument("--hex", type=int, default=200)
     ap.add_argument("--cubic", type=int, default=640)
+    ap.add_argument("--sextic", type=int, default=440)
+    ap.add_argument("--quartic", type=int, default=420)
     ap.add_argument("--bases", default="5,13,17")
     ap.add_argument("--primes", default="5,13,17,29")
     args = ap.parse_args()
@@ -249,6 +301,8 @@ def main():
     hexagonal(args.hex, t)
     cubic(args.cubic, t)
     cubic2(args.cubic, t)
+    sextic(args.sextic, t)
+    quartic(args.quartic, t)
     twisted([int(x) for x in args.bases.split(",")], [int(x) for x in args.primes.split(",")], t)
     print(f"H = E_(p−1)(i)/θ₃(i)^(2(p−1)) is a p-adic unit and ρ ≡ (2/p) H mod p at every prime 5 ≤ p < {args.max}")
     res, katz = "residue ±1 for ρ^((p−1)/2)", "(2/p) H for ρ"
@@ -259,6 +313,11 @@ def main():
     print(t.line("lift of (15), t_p", "15", f"p ≡ 1 mod 9 below {args.cubic}", ["no ρ", "±((p−1)/3)! for −Γ_p(2/3)"]))
     print(t.line("lift of (21), t'_p", "21", f"p ≡ 1 mod 9 below {args.cubic}",
                  ["no ρ", "(ρ^(p−1))^(−2/3) of (15)", "(ρ^(p−1))^(−1/2) of the theta laws"]))
+    print(t.line("lift of (22), T", "22", f"p ≡ 1 mod 36 below {args.sextic}",
+                 ["no ρ", "(ρ^(p−1))^(−1/2) of the theta laws", "(ρ^(p−1))^(+1)"]))
+    for key, nm in (("24", "8U"), ("25", "2W")):
+        print(t.line(f"lift of ({key}), {nm}", key, f"p ≡ 1 mod 8 below {args.quartic}",
+                     ["no ρ", "(ρ^(p−1))^(−1/2) of the theta laws", "(ρ^(p−1))^(+1)"]))
     where = f"bases {args.bases}, p in {args.primes}, p ∤ n, both r̃"
     print(t.line("lift of (16), (A − 2B)_np", "16+", where, [res]))
     print(t.line("lift of (16), (C − 2D)_np", "16−", where, [res]))
