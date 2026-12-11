@@ -14,3 +14,4 @@ uv run --with numpy --with mpmath --with cypari2 python laws/lift.py > results/l
 uv run --with numpy --with mpmath --with cypari2 python laws/rvz7.py > results/rvz7.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/ringclass.py > results/ringclass.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/fermat.py > results/fermat.txt
+uv run --with numpy --with mpmath --with cypari2 python laws/sextic.py > results/sextic.txt

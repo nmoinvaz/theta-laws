@@ -12,6 +12,8 @@ Over $`\mathbb{Q}(\sqrt{-7})`$, Rodriguez Villegas's square roots of the twisted
 
 Over $`\mathbb{Q}(\omega)`$, (19) writes $`L(1)`$ of $`y^2 = x^3 + 1`$ and $`y^2 = x^3 - 8`$, twisted by a ring class character of prime conductor, as $`|\theta|^2`$. Its proof matches each theta product to one lattice sum. (20) does the same for $`x^3 + y^3 = 1`$, with Rosu's theta for the characters trivial on the cube roots of unity and an odd theta for the odd ones. It covers the last case of (19). Both proofs match each theta product to one lattice sum, through a single theta series of the line.
 
+With a sextic character, (20) gives the sextic twists $`y^2 = x^3 \mp 432p`$ and $`y^2 = x^3 \mp 432p^5`$. In (22) and (23), their Ш are squares of theta sums. Mod $`p`$, the square roots are RVZ's sequences: the first branch for even characters and the third for odd ones. The product of the two square roots needs no choice of root.
+
 ## 1. Laws
 
 ### Notation
@@ -163,6 +165,30 @@ Let $`p \equiv 1 \pmod 3`$ be prime, with $`\pi_1`$ as above and $`w_1 \equiv \o
 - $`\vartheta_{-r} = -\vartheta_r`$, so $`\vartheta_\varphi = 0`$ for even $`\varphi`$. For even $`\varphi`$ with $`\varphi(w_1) = \omega`$, $`L(F \otimes \varphi, 1) = 0`$ as well.
 - With $`q = \bar\pi_1`$ in (19), $`\varphi(w) = \varphi(w_1)^2`$ and $`L(E \otimes \varphi, s) = (1 + 2 \cdot 4^{-s})\, L(F \otimes \varphi, s)`$ at $`\varphi(w) = \omega^2`$. So the odd $`\varphi`$ there have $`L(E \otimes \varphi, 1) = 3^{1/4}\, \pi\, |\vartheta_\varphi|^2/(2p)`$.
 
+### Sextic twists of x³ + y³ = 1
+
+Let $`p \equiv 1 \pmod{18}`$ be prime, with $`\pi_1`$, $`w_1`$, $`\theta_r`$, $`\vartheta_r`$ and $`r(k)`$ as in (20), and $`\theta_0`$ as in (13). Let $`\varphi = (\cdot/\pi_1)_6`$ be the sextic residue symbol, and
+
+```math
+R_\varphi = \sum_{k \bmod p} \varphi(k)\, \frac{\theta_{r(k)}}{\theta_0}, \qquad V_\varphi = \sum_{k \bmod p} \varphi(k)\, \frac{\vartheta_{r(k)}}{\theta_0}.
+```
+
+```math
+\begin{aligned}
+\text{(22)}\quad & S = \frac{|R_\varphi|^2}{9\, p^{1/6}}, \quad S' = \frac{|R_{\bar\varphi}|^2}{9\, p^{5/6}}, \qquad R_\varphi^6 = \varepsilon\, 3^6 S^3\, \bar\pi_1, \quad R_{\bar\varphi}^6 = \varepsilon\, 3^6 S'^3\, \bar\pi_1^5 \\
+& T = \frac{R_\varphi R_{\bar\varphi}}{9\, \bar\pi_1} \in \mathbb{Z}, \qquad T^2 = S S', \qquad 9T \equiv B_{(p-1)/36}\, B_{5(p-1)/36} \pmod p \\
+& S \equiv (-3)^{(p-25)/12}\, \Bigl(\tfrac{((p-1)/3)!}{((p-1)/6)!}\Bigr)^4 B_{(p-1)/36}^2, \qquad S' \equiv (-3)^{(5p-29)/12}\, \Bigl(\tfrac{((p-1)/6)!}{((p-1)/3)!}\Bigr)^4 B_{5(p-1)/36}^2 \pmod p \\[6pt]
+\text{(23)}\quad & S = \frac{|V_\varphi|^2}{4\, p^{1/6}}, \quad S' = \frac{|V_{\bar\varphi}|^2}{4\, p^{5/6}}, \qquad V_\varphi^6 = \pm 4^3 S^3\, \bar\pi_1, \quad V_{\bar\varphi}^6 = \pm 4^3 S'^3\, \bar\pi_1^5 \\
+& S \equiv (-3)^{(p-19)/12}\, \Bigl(\tfrac{((p-1)/3)!}{((p-1)/6)!}\Bigr)^4 c_{(p-7)/12}^2, \qquad S' \equiv (-3)^{(5p-23)/12}\, \Bigl(\tfrac{((p-1)/6)!}{((p-1)/3)!}\Bigr)^4 c_{(5p-11)/12}^2 \pmod p
+\end{aligned}
+```
+
+- (22) holds at $`p \equiv 1 \pmod{36}`$, where $`\varphi`$ is even, and (23) at $`p \equiv 19 \pmod{36}`$, where it is odd. In both, $`\varphi(w_1) = 1`$, so (20) gives the L-values.
+- $`S`$ and $`S'`$ are squares and the analytic orders of Ш of $`y^2 = x^3 - 432p^5`$ and $`y^2 = x^3 - 432p`$ in (22), and of $`y^2 = x^3 + 432p^5`$ and $`y^2 = x^3 + 432p`$ in (23). These are the quadratic twists of $`x^3 + y^3 = p`$ and $`p^2`$ by $`p^* = \pm p \equiv 1 \pmod 4`$.
+- $`\varepsilon \equiv (-3)^{(p-1)/4} \pmod p`$. In (23) the two signs agree. $`R_\varphi`$ alone is $`3\sqrt S`$ times a sixth root of $`\pm\bar\pi_1`$, so its sign needs a choice of root. $`T`$ needs none, and the second line of (22) gives it mod $`p`$, sign included.
+- $`c_n`$ is $`c_n(0)`$ of RVZ's third branch: $`c_0 = t`$, $`c_1 = 1 + t^3`$ and $`c_{n+1} = (1 - 8t^3)\, c_n' + (16n + 9)\, t^2 c_n - 4n(2n+1)\, t\, c_{n-1}`$ (their Theorem 3, with $`c_{3n+1}(0)^2 = L_{6n+4}`$). This reading of their recursion reproduces their table. The Taylor indices are $`(p-1)/12`$ and $`5(p-1)/12`$ in (22), and $`(p-7)/12`$ and $`(5p-11)/12`$ in (23).
+- Rosu treats $`y^2 = x^3 + 16D^2\alpha^3`$ over $`\mathbb{Q}(\omega)`$ with $`(D, 6\alpha) = 1`$. Over $`\mathbb{Q}(\omega)`$ these curves are $`y^2 = x^3 \pm 16p`$, which needs $`p \mid D`$ and $`p \mid \alpha`$.
+
 ### Q(√−7)
 
 $`\psi`$ is the grössencharacter of $`\mathbb{Q}(\sqrt{-7})`$ with $`\psi((\alpha)) = (a/7)\, \alpha`$ for $`\alpha = (a + b\sqrt{-7})/2`$. $`L(\psi, s)`$ is the L-function of $`y^2 + xy = x^3 - x^2 - 2x - 1`$. Rodriguez Villegas and Zagier (RVZ) proved
@@ -239,6 +265,8 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (14) | checked | 78 | no $`\omega^{(a+1)/3}`$: 25/78 |
 | (15) | up to sign by RVZ; sign checked | 78; zero 49 | $`\omega \bmod \pi_1`$: 0 |
 | (21) | checked | 127 primes < 6,000; Ш by PARI at 47 < 2,000; $`t'_p`$ and its sign at 115; zero 12 | $`(r/\bar\pi_1)_3`$ against PARI: 1/47; $`\omega^{(a+1)/3}`$: 35/115; no $`\varepsilon`$: 57/115 |
+| (22) | checked | 57 primes < 6,000; Ш by PARI at 22 < 2,000; sixth powers 90; $`T`$ at 57, its congruence at 33; $`S, S'`$ mod $`p`$ at 90; zero 24 | curves swapped: 2/22; $`\pi_1`$ for $`\bar\pi_1`$: 0/90, 0/57; $`-B\,B`$: 0/33; ratio inverted: 0/90 |
+| (23) | checked | 70 primes < 6,000; Ш by PARI at 25 < 2,000; sixth powers at 64; $`S, S'`$ mod $`p`$ at 115; zero 25 | curves swapped: 7/25; ratio inverted: 0/115 |
 | (16) | checked | $`(p, r)`$ at 9 bases $`n \le 85`$, $`p \le 241`$: 128 for $`A-2B`$, 348 for $`C-2D`$; zero 284, 64. By CRT, both counts at all 210 $`n < 3{,}000`$ with two or more primes | no $`\pi_n(r)^{2m}`$: 61/128, 182/348; by CRT, 36 of the 126 nonzero |
 | (17) | checked | both $`\chi`$ at the 80 primes $`p \equiv 1 \pmod 4`$ below 1,000: 60 split, 88 inert; zero 12. RVZ's table at 21; $`L`$ by PARI at 21 | $`B(2m-1)`$ for $`B(2m+1)`$: 0/148 |
 | (18) | checked | each line at both lifts of its root: (5) 18 and (6) 48 at $`p < 300`$; (11) 14 and (12) 28 at $`p \equiv 1 \pmod{12}`$, $`p < 200`$; (16) 2 and 14 at bases 5, 13, 17 with $`p \le 29`$; (17) 32 at split $`p < 300`$; (15) 9 and (21) 16 at $`p \equiv 1 \pmod 9`$, $`p < 640`$. Zero, with $`p^2`$ dividing: 6, 10, 4, 8, 16, 4, 16, 10, 3 | residue $`\pm 1`$ for $`\rho^{(p-1)/2}`$: 0, but 4/14 for (11), at $`p = 13, 181`$ where $`\rho^{p-1} \equiv 1 \pmod{p^2}`$; $`(2/p)\, H`$ for $`\rho`$: 0. No $`\rho`$ in (15): 1/9, at $`p = 181`$; $`\pm\bigl(\tfrac{p-1}{3}\bigr)!`$ for $`-\Gamma_p(\tfrac23)`$: 0. In (21), no $`\rho`$, and the exponents $`-\tfrac23`$ and $`-\tfrac12`$ for $`-\tfrac13`$: 0/16 each |
@@ -255,6 +283,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | [hexagonal.py](laws/hexagonal.py) | (7)–(10), with PARI; the sign of $`Q_n`$ and the phases in (9), (10) | [hexagonal.txt](results/hexagonal.txt) |
 | [hexagonal_sign.py](laws/hexagonal_sign.py) | (11), (12) | [hexagonal_sign.txt](results/hexagonal_sign.txt) |
 | [cubic.py](laws/cubic.py) | (13)–(15) and (21), with PARI | [cubic.txt](results/cubic.txt) |
+| [sextic.py](laws/sextic.py) | (22) and (23), with PARI | [sextic.txt](results/sextic.txt) |
 | [composite.py](laws/composite.py) | (16) | [composite.txt](results/composite.txt) |
 | [lift.py](laws/lift.py) | (18) but its (17) line | [lift.txt](results/lift.txt) |
 | [rvz7.py](laws/rvz7.py) | (17) and the last line of (18), with PARI | [rvz7.txt](results/rvz7.txt) |
@@ -655,7 +684,7 @@ Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^
 
 ### Not proved
 
-- (5), (6), (11), (12), (14), (16)–(18) and (21) are checked only.
+- (5), (6), (11), (12), (14), (16)–(18) and (21)–(23) are checked only.
 - (15) holds up to sign by Rodriguez Villegas and Zagier (RVZ). They prove $`\sqrt{S_p} \equiv \pm(\sqrt{-3})^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\, B_{(p-1)/9} \pmod p`$ and $`S_p < p/2`$.
 
 ## 3. Open questions
@@ -674,6 +703,7 @@ The rest:
 
 - **(6), (11) and (12).** The same question, with base points $`\theta_4(i)`$, $`\theta_4(\sqrt{-3})`$ and $`\theta_3(\sqrt{-3})`$.
 - **The sign of $`M_p`$.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
+- **Sextic signs.** In (23), the sign of $`V_\varphi^6/(4^3 S^3 \bar\pi_1)`$ and the sixth root of unity in $`V_\varphi V_{\bar\varphi}/(4\bar\pi_1)`$ follow none of $`\pi_1 \bmod 4`$, $`(2/p)`$ and the cubic symbols of 2 and 3. At $`p = 739`$ and 811 all of these agree and the signs differ.
 - **Mod p².** Every lift in (18) carries $`(\rho^{p-1})^{-2k/(p-1)}`$ for its Taylor index $`k`$. Why the period $`\Omega^{2k}`$ of the $`k`$-th coefficient enters as $`\rho^{-2k}`$ is the $`p`$-adic step of the first question, at level $`p^2`$.
 
 ## 4. Sources
@@ -687,6 +717,7 @@ The rest:
 - Romik. [The Taylor coefficients of the Jacobi theta constant θ₃](https://arxiv.org/abs/1807.06130); [OEIS A317651](https://oeis.org/A317651).
 - On $`d(n) \bmod p`$: Scherer, [arXiv:1904.04509](https://arxiv.org/abs/1904.04509); Guerzhoy, Mertens, Rolen, [arXiv:1904.09040](https://arxiv.org/abs/1904.09040); Krattenthaler, Müller, [arXiv:2304.11471](https://arxiv.org/abs/2304.11471). None ties it to Tunnell.
 - Rosu. [arXiv:1711.03200](https://arxiv.org/abs/1711.03200), Proposition 4.11 and Theorem 1.2.
+- Rosu. [L-series values of sextic twists for elliptic curves over Q(√−3)](https://arxiv.org/abs/2006.13097), Theorems 1.4 and 1.6.
 - [Cubic reciprocity](https://en.wikipedia.org/wiki/Cubic_reciprocity) (Wikipedia): $`(\alpha/\beta)_3 = (\beta/\alpha)_3`$ for primary $`\alpha, \beta`$.
 - Coates, Wiles. [On the conjecture of Birch and Swinnerton-Dyer](https://geodesic.mathdoc.fr/item/IM_1977__39_142468). Invent. Math. 39 (1977) 223–251.
 - Rodriguez Villegas, Zagier. [Which primes are sums of two cubes?](https://people.mpim-bonn.mpg.de/zagier/files/mpim/95-61/fulltext.pdf); [OEIS A206309](https://oeis.org/A206309).
