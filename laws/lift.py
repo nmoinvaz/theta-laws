@@ -1,4 +1,4 @@
-"""Law 18: (5), (6), (11), (12) and (16) mod p², with the Taylor coefficient of index pm and the unit root of Frobenius.
+"""Law 18: (5), (6), (11), (12), (15) and (16) mod p², with Taylor index pm and the unit root of Frobenius.
 
 The rule: replace m = (p − 1)/4 by pm in every exponent and index, lift each root mod p to a root mod p², and multiply
 the Taylor side by ρ^(−(p−1)/2), where ρ is the unit root of Frobenius at p: π(r̃) over Z[i], with π primary of norm p
@@ -10,12 +10,18 @@ any associate gives the same ρ^((p−1)/2). Then, mod p²:
     (12)      2 M'_p ≡ (3/2ĩ)^(pm) ρ^(−(p−1)/2) T_θ₃(√−3) at pm,   s ≡ −i(2ω + 1) mod q, both i
     (16)      (A − 2B)_np ≡ r̃^(pm) π_n(r̃)^(2pm) E⁺_pm(n)(r̃) ρ^(−(p−1)/2)
               (C − 2D)_np ≡ 2^(−pm) π_n(r̃)^(2pm) E⁻_pm(n)(r̃) ρ^(−(p−1)/2)
+    (15)      t_p ≡ −Γ_p(2/3) (2ω̃ + 1)^((p(p−1)−9)/3) B_(p(p−1)/9) ρ^(2(p−1)²/3)   (mod π̄₁²),  m = (p − 1)/9
 
-Controls: ρ^((p−1)/2) replaced by its residue ±1; at (5) and (6) also ρ replaced by (2/p)·H, with
+In (15) the factorial ((p−1)/3)! becomes −Γ_p(2/3), Morita's p-adic Gamma, and ρ = π₁(ω̃) enters as (ρ^(p−1))^(−2/3),
+which is ρ^(2(p−1)²/3) mod p².
+
+Controls: ρ^((p−1)/2) replaced by its residue ±1, and at (15) ρ left out; at (15) also ±((p−1)/3)! for −Γ_p(2/3);
+at (5) and (6) also ρ replaced by (2/p)·H, with
 H = E_{p−1}(i)/θ₃(i)^(2(p−1)) from the Weierstrass recurrence of Z[i], where G₆ = 0. That is Katz's normalization,
 and it agrees with ρ mod p.
 
-usage: uv run --with numpy --with mpmath python laws/lift.py [--max 300] [--hex 200] [--bases 5,13,17] [--primes …]
+usage: uv run --with numpy --with mpmath python laws/lift.py [--max 300] [--hex 200] [--cubic 640]
+           [--bases 5,13,17] [--primes 5,13,17,29]
 """
 
 import argparse
@@ -23,6 +29,9 @@ import math
 from fractions import Fraction
 
 from common import isprime, legendre
+from cubic import gauss3, rosu, rvz_b
+from hexagon import W
+from hexagon import primary as primary3
 from hexagonal_sign import integers
 from square import ggcd, primary, tunnell
 from taylor import LOG3, LOG4, at_i, at_r3
@@ -57,6 +66,15 @@ def unit_i(p, pi_, r, mod):
     """ρ = π(r̃) over Z[i], using π̄ where π(r) ≡ 0 mod p"""
     w = pi_ if (pi_[0] + pi_[1] * r) % p else (pi_[0], -pi_[1])
     return (w[0] + w[1] * hensel(-1, r, mod)) % mod
+
+
+def gamma_p(x, p, mod):
+    """Morita's Γ_p at the integer x ≥ 1, mod p²: (−1)^x times the product of 1 ≤ j < x prime to p"""
+    out = 1
+    for j in range(1, x):
+        if j % p:
+            out = out * j % mod
+    return (-1) ** x * out % mod
 
 
 def factors(rho, p, mod):
@@ -166,16 +184,41 @@ def twisted(bases, primes, t):
                     t.add(key, val, (f * g - val) % mod == 0, (f * res - val) % mod == 0)
 
 
+def cubic(top, t):
+    for p in (p for p in range(19, top, 18) if isprime(p)):
+        a, b = primary3(p)
+        rp, _, w1 = rosu(p, a, b)
+        mod, m = p * p, (p - 1) // 9
+        wb = w1 * w1 % p                                            # ω mod π̄₁
+        wt = wb
+        for _ in range(3):
+            wt = (wt - (wt * wt + wt + 1) * pow(2 * wt + 1, -1, mod)) % mod
+        rho = next(v for v in ((-(a + b * wt)) % mod, (-(a + b * (-1 - wt))) % mod) if v % p)
+        g = -gamma_p(2 * pow(3, -1, mod) % mod, p, mod)
+        core = pow((2 * wt + 1) % mod, (p * (p - 1) - 9) // 3, mod) * rvz_b(p * m, mod) % mod
+        law = g * core * pow(rho, 2 * (p - 1) ** 2 // 3, mod) % mod
+        if round(abs(rp) ** 2 / (27 * p ** (2 / 3))) == 0:
+            t.add("15", 0, law == 0)
+            continue
+        gs = gauss3(p, wb)
+        tp = round((rp * p ** (2 / 3) / (3j * math.sqrt(3) * gs * gs * W ** (((a + 1) // 3) % 3))).real)
+        f = math.factorial((p - 1) // 3) % mod
+        fact = any((sg * f * core * pow(rho, 2 * (p - 1) ** 2 // 3, mod) - tp) % mod == 0 for sg in (1, -1))
+        t.add("15", tp, (law - tp) % mod == 0, (g * core - tp) % mod == 0, fact)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=300)
     ap.add_argument("--hex", type=int, default=200)
+    ap.add_argument("--cubic", type=int, default=640)
     ap.add_argument("--bases", default="5,13,17")
     ap.add_argument("--primes", default="5,13,17,29")
     args = ap.parse_args()
     t = Tally()
     congruent(args.max, t)
     hexagonal(args.hex, t)
+    cubic(args.cubic, t)
     twisted([int(x) for x in args.bases.split(",")], [int(x) for x in args.primes.split(",")], t)
     print(f"H = E_(p−1)(i)/θ₃(i)^(2(p−1)) is a p-adic unit and ρ ≡ (2/p) H mod p at every prime 5 ≤ p < {args.max}")
     res, katz = "residue ±1 for ρ^((p−1)/2)", "(2/p) H for ρ"
@@ -183,6 +226,7 @@ def main():
     print(t.line("lift of (6), C − 2D", "6", f"p ≡ 1 mod 4 below {args.max}, both r̃", [res, katz]))
     print(t.line("lift of (11), M_p", "11", f"p ≡ 1 mod 12 below {args.hex}, both s̃", [res]))
     print(t.line("lift of (12), M'_p", "12", f"(p, b) with p ≡ 1 mod 12 below {args.hex}, both i", [res]))
+    print(t.line("lift of (15), t_p", "15", f"p ≡ 1 mod 9 below {args.cubic}", ["no ρ", "±((p−1)/3)! for −Γ_p(2/3)"]))
     where = f"bases {args.bases}, p in {args.primes}, p ∤ n, both r̃"
     print(t.line("lift of (16), (A − 2B)_np", "16+", where, [res]))
     print(t.line("lift of (16), (C − 2D)_np", "16−", where, [res]))

@@ -160,21 +160,24 @@ Let $`\rho`$ be the unit root of Frobenius at $`p`$, mod $`p^2`$:
 - over $`\mathbb{Z}[\omega]`$, $`\rho = a + b\tilde\omega`$ for $`a + b\omega`$ of norm $`p`$, with $`\tilde\omega = (-1 + \tilde s\, \tilde i)/2`$ from the lifts $`\tilde s`$ of $`\sqrt3`$ and $`\tilde i`$ of $`i`$ in use, and $`a + b\tilde\omega \not\equiv 0 \pmod p`$; every associate gives the same $`\rho^{(p-1)/2}`$;
 - over $`\mathbb{Q}(\sqrt{-7})`$, $`\rho_7 = (a/7)(a + b\tilde s)/2`$ with $`a^2 + 7b^2 = 4p`$ and $`\tilde s^2 \equiv -7 \pmod{p^2}`$, signed so that $`\rho_7 \not\equiv 0 \pmod p`$. This is $`\psi`$ of the prime of norm $`p`$.
 
-In (5), (6), (11), (12), (16) and (17), replace $`m`$ by $`pm`$ in every exponent and index, lift every root mod $`p`$ to a root mod $`p^2`$, and multiply the Taylor side by $`\rho^{-(p-1)/2}`$. Each law then holds mod $`p^2`$:
+In (5), (6), (11), (12), (16) and (17), replace $`m`$ by $`pm`$ in every exponent and index, lift every root mod $`p`$ to a root mod $`p^2`$, and multiply the Taylor side by $`\rho^{-(p-1)/2}`$. Each law then holds mod $`p^2`$. (15) lifts with two more changes, in its line below:
 
 ```math
 \begin{aligned}
 \text{(18)}\quad & A - 2B \equiv -2\, (-1)^{(p-1)/8}\, \rho^{-(p-1)/2}\, T^{(pm)}_{\theta_3}(i), \qquad C - 2D \equiv -2 \cdot 8^{pm}\, \rho^{-(p-1)/2}\, T^{(pm)}_{\theta_4}(i) \\
 & 2\sqrt3\, M_p \equiv (3/i)^{pm}\, \rho^{-(p-1)/2}\, T^{(pm)}_{\theta_4}(\sqrt{-3}), \qquad 2 M'_p \equiv (3/2i)^{pm}\, \rho^{-(p-1)/2}\, T^{(pm)}_{\theta_3}(\sqrt{-3}) \\
 & (A - 2B)_{np} \equiv \tilde r^{pm}\, \pi_n(\tilde r)^{2pm}\, E^+_{pm}(n)(\tilde r)\, \rho^{-(p-1)/2}, \qquad (C - 2D)_{np} \equiv 2^{-pm}\, \pi_n(\tilde r)^{2pm}\, E^-_{pm}(n)(\tilde r)\, \rho^{-(p-1)/2} \\
-& (-2)^{pm}\, S(\chi)(\tilde r)\, B(1, p) \equiv 2\, \rho_7^{-(p-1)/2}\, B(2pm+1), \qquad (-7/p) = 1
+& (-2)^{pm}\, S(\chi)(\tilde r)\, B(1, p) \equiv 2\, \rho_7^{-(p-1)/2}\, B(2pm+1), \qquad (-7/p) = 1 \\
+& t_p \equiv -\Gamma_p(\tfrac23)\, (2\tilde\omega + 1)^{(p(p-1)-9)/3}\, B_{p(p-1)/9}\, \rho^{2(p-1)^2/3} \pmod{\bar\pi_1^2}
 \end{aligned}
 ```
 
 - As $`(k/p) \equiv k^{p(p-1)/2} \pmod{p^2}`$, each twisted theta is $`D^{pm}`$ of the untwisted one mod $`p^2`$, hence the index $`pm`$.
 - Powers such as $`8^{pm}`$ and $`(3/i)^{pm}`$ are the roots of unity mod $`p^2`$ that reduce to $`8^m`$ and $`(3/i)^m`$. $`\rho^{(p-1)/2} \equiv \pm 1 \pmod p`$, so mod $`p^2`$ only its $`p`$-adic part is new.
 - Katz's $`E_{p-1}(i)`$ agrees with $`\rho`$ only mod $`p`$: with $`(2/p)\, H`$ for $`\rho`$, the first line fails.
-- At inert $`p`$ below 200, $`p`$ divides $`B(2pm+1)`$, and the last line has no analog.
+- At inert $`p`$ below 200, $`p`$ divides $`B(2pm+1)`$, and the $`B(1, p)`$ line has no analog.
+- In the (15) line, $`m = (p-1)/9`$, $`\tilde\omega`$ lifts $`\omega \bmod \bar\pi_1`$, and $`\rho = \pi_1(\tilde\omega)`$. The factorial $`\bigl(\tfrac{p-1}{3}\bigr)!`$ becomes $`-\Gamma_p(\tfrac23)`$, Morita's $`p`$-adic Gamma function. Mod $`p^2`$ that is $`-(-1)^N \prod j`$ over $`0 < j < N`$ prime to $`p`$, where $`3N \equiv 2 \pmod{p^2}`$ and $`0 < N < p^2`$.
+- $`\rho^{2(p-1)^2/3}`$ is $`(\rho^{p-1})^{-2/3}`$ mod $`p^2`$. $`\Gamma_p(\tfrac23)`$ carries $`(\rho^{p-1})^{1/3}`$: its $`p`$-adic logarithm is $`-\tfrac13`$ that of $`\rho`$ at all 19 primes $`p \equiv 1 \pmod{18}`$ below 640. So with the Teichmüller lift $`\bigl(\tfrac{p-1}{3}\bigr)!^{\,p}`$ in place of $`-\Gamma_p(\tfrac23)`$, the factor is $`(\rho^{p-1})^{-1/3}`$. The theta laws carry $`(\rho^{p-1})^{-1/2}`$, times a sign.
 
 ### Status
 
@@ -199,7 +202,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (15) | up to sign by RVZ; sign checked | 78; zero 49 | $`\omega \bmod \pi_1`$: 0 |
 | (16) | checked | $`(p, r)`$ at 9 bases $`n \le 85`$, $`p \le 241`$: 128 for $`A-2B`$, 348 for $`C-2D`$; zero 284, 64. By CRT, both counts at all 210 $`n < 3{,}000`$ with two or more primes | no $`\pi_n(r)^{2m}`$: 61/128, 182/348; by CRT, 36 of the 126 nonzero |
 | (17) | checked | both $`\chi`$ at the 80 primes $`p \equiv 1 \pmod 4`$ below 1,000: 60 split, 88 inert; zero 12. RVZ's table at 21; $`L`$ by PARI at 21 | $`B(2m-1)`$ for $`B(2m+1)`$: 0/148 |
-| (18) | checked | each line at both lifts of its root: (5) 18 and (6) 48 at $`p < 300`$; (11) 14 and (12) 28 at $`p \equiv 1 \pmod{12}`$, $`p < 200`$; (16) 2 and 14 at bases 5, 13, 17 with $`p \le 29`$; (17) 32 at split $`p < 300`$. Zero, with $`p^2`$ dividing: 6, 10, 4, 8, 16, 4, 16 | residue $`\pm 1`$ for $`\rho^{(p-1)/2}`$: 0, but 4/14 for (11), at $`p = 13, 181`$ where $`\rho^{p-1} \equiv 1 \pmod{p^2}`$; $`(2/p)\, H`$ for $`\rho`$: 0 |
+| (18) | checked | each line at both lifts of its root: (5) 18 and (6) 48 at $`p < 300`$; (11) 14 and (12) 28 at $`p \equiv 1 \pmod{12}`$, $`p < 200`$; (16) 2 and 14 at bases 5, 13, 17 with $`p \le 29`$; (17) 32 at split $`p < 300`$; (15) 9 at $`p \equiv 1 \pmod 9`$, $`p < 640`$. Zero, with $`p^2`$ dividing: 6, 10, 4, 8, 16, 4, 16, 10 | residue $`\pm 1`$ for $`\rho^{(p-1)/2}`$: 0, but 4/14 for (11), at $`p = 13, 181`$ where $`\rho^{p-1} \equiv 1 \pmod{p^2}`$; $`(2/p)\, H`$ for $`\rho`$: 0. No $`\rho`$ in (15): 1/9, at $`p = 181`$; $`\pm\bigl(\tfrac{p-1}{3}\bigr)!`$ for $`-\Gamma_p(\tfrac23)`$: 0 |
 
 "zero k": at all k cases where the integer is 0, $`p`$ divides the right side.
 
@@ -211,7 +214,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | [hexagonal_sign.py](laws/hexagonal_sign.py) | (11), (12) | [hexagonal_sign.txt](results/hexagonal_sign.txt) |
 | [cubic.py](laws/cubic.py) | (13)–(15) | [cubic.txt](results/cubic.txt) |
 | [composite.py](laws/composite.py) | (16) | [composite.txt](results/composite.txt) |
-| [lift.py](laws/lift.py) | (18) | [lift.txt](results/lift.txt) |
+| [lift.py](laws/lift.py) | (18) but its (17) line | [lift.txt](results/lift.txt) |
 | [rvz7.py](laws/rvz7.py) | (17) and the last line of (18), with PARI | [rvz7.txt](results/rvz7.txt) |
 
 Shared code: [common.py](laws/common.py), [square.py](laws/square.py) for $`\mathbb{Z}[i]`$, [hexagon.py](laws/hexagon.py) for $`\mathbb{Z}[\omega]`$, [taylor.py](laws/taylor.py) for $`T_f`$, mod $`p`$ and exactly, and [twisted.py](laws/twisted.py) for $`E^\pm_m(n)`$.
@@ -355,7 +358,7 @@ The rest:
 - **The even law of (3).** Its phase has no proof.
 - **(7) at composite n.** $`Q_n = \pm Q_p Q_q`$, and no product of sextic symbols gives the sign.
 - **The sign of $`M_p`$.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
-- **Mod p².** (18) lifts every Taylor law but (15). Its factorial $`\bigl(\tfrac{p-1}{3}\bigr)!`$ has no evident lift.
+- **Mod p².** (18) lifts every Taylor law. Its factor is $`(\rho^{p-1})^{-1/2}`$ in the theta laws and $`(\rho^{p-1})^{-1/3}`$ in (15), with the factorial lifted to its Teichmüller value. What sets the exponent?
 
 ## 4. Sources
 
