@@ -191,7 +191,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (4) | $`\Leftrightarrow`$ (3) at primes | odd: 85, 36; even: 184, 160 | no $`\prod (p/q)`$: 16/36 |
 | (5) | checked | 155 primes < 6,000; zero 31; via $`\theta`$ 85 | no $`(-2)^{(p-1)/8}`$: 35/155 |
 | (6) | checked | 340 primes 13–6,000; zero 42; via $`\theta`$ 183 | $`(2/p)`$ for $`2^{-(p-1)/4}`$: 69/340 |
-| (7) | proved at primes | 384 primes < 6,000; 319 products | $`Q_n^2 = \pi_n`$: 186/384, 155/319 |
+| (7) | proved | 384 primes < 6,000; 319 products | $`Q_n^2 = \pi_n`$: 186/384, 155/319 |
 | (8) | proved | 198 $`(p, b)`$ < 3,000; the multiplier at 1,150 $`q^*`$ | $`\bar q^*`$ for $`q^*`$: 0 |
 | (9) | checked | $`L`$ at 198; square and root at 164 | no $`(-12/p)_4`$: 74/164; no $`(2/\mathfrak{P})_{12}`$: 22 |
 | (10) | checked | $`L`$ at 198; square and root at 172 | no $`(-12/p)_4`$: 66/172 |
@@ -211,7 +211,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | [lemniscatic.py](laws/lemniscatic.py) | (1)–(4) | [lemniscatic.txt](results/lemniscatic.txt) |
 | [phase.py](laws/phase.py) | the proof of (3) up to sign, with PARI | [phase.txt](results/phase.txt) |
 | [lemniscatic_sign.py](laws/lemniscatic_sign.py) | (5), (6) | [lemniscatic_sign.txt](results/lemniscatic_sign.txt) |
-| [hexagonal.py](laws/hexagonal.py) | (7)–(10), with PARI | [hexagonal.txt](results/hexagonal.txt) |
+| [hexagonal.py](laws/hexagonal.py) | (7)–(10), with PARI, and the split of $`Q_n`$ | [hexagonal.txt](results/hexagonal.txt) |
 | [hexagonal_sign.py](laws/hexagonal_sign.py) | (11), (12) | [hexagonal_sign.txt](results/hexagonal_sign.txt) |
 | [cubic.py](laws/cubic.py) | (13)–(15) | [cubic.txt](results/cubic.txt) |
 | [composite.py](laws/composite.py) | (16) | [composite.txt](results/composite.txt) |
@@ -353,6 +353,21 @@ This is Matthews's appendix method, carried to $`E_3: Y^2 = 4X^3 - 1`$. Let $`X 
 
 Then $`\kappa'^6/\lambda^6 = -(\sqrt{-3})^9/2^6`$ gives $`Q_p^2 = (-\sqrt{-3}/\pi_1)_2\, \pi_1`$. ∎
 
+### Law (7) at composite n
+
+For $`\alpha \in \mathbb{Z}[\omega]`$ prime to 6, let $`\Pi_\alpha = \prod_t \kappa' f(t/\alpha)`$ over the nonzero residues $`t \bmod \alpha`$. Both $`Y(\alpha u)`$ and $`\prod_{t \bmod \alpha} Y(u + t/\alpha)`$ have simple zeros at $`\alpha^{-1}`$ of the nonzero 2-torsion and triple poles at $`\alpha^{-1}(0)`$. So $`Y(\alpha u) = c_\alpha \prod_t Y(u + t/\alpha)`$ for a constant $`c_\alpha`$. The same holds for $`X`$ with a constant $`c'_\alpha`$, as $`\alpha`$ permutes the two zeros of $`\wp`$, the nonzero $`(1-\omega)`$-torsion.
+
+- Letting $`u \to 0`$ gives $`\alpha^{-3} = c_\alpha \prod_{t \ne 0} Y(t/\alpha)`$ and $`\alpha^{-2} = c'_\alpha \prod_{t \ne 0} X(t/\alpha)`$.
+- Apply the formula for $`\alpha`$ at $`\beta u`$, then the one for $`\beta`$ at each $`u + r/(\alpha\beta)`$. As $`r + s\alpha`$ runs over the residues mod $`\alpha\beta`$, $`c_{\alpha\beta} = c_\alpha\, c_\beta^{N(\alpha)}`$, and the same holds for $`c'`$.
+
+As $`\kappa' f = (\kappa'/\lambda)(-2X/Y)`$, the powers of $`\kappa'/\lambda`$ cancel and
+
+```math
+\frac{\Pi_{\alpha\beta}}{\alpha\beta} = \frac{\Pi_\alpha}{\alpha} \Bigl(\frac{\Pi_\beta}{\beta}\Bigr)^{N(\alpha)}.
+```
+
+Since $`f`$ is odd, $`\Pi_{\pi_n} = (-1)^{(n-1)/2}\, Q_n^2`$. At primes, (7) gives $`\Pi_{\pi_p} = (\sqrt{-3}/\pi_p)_2\, \pi_p`$, and $`N(\alpha)`$ is odd, so $`\Pi_{\pi_n} = (\sqrt{-3}/\pi_n)_2\, \pi_n`$. That is (7) at $`n`$. ∎
+
 ### Law (8)
 
 Let $`q^* = s + t\omega`$, with $`s`$ odd, $`t`$ even and $`s + t \equiv 1 \pmod 3`$. Let $`\tau_0 = (1 + \sqrt{-3})/2`$, so $`\theta_0(\tau_0) = \theta_4(\sqrt{-3})`$.
@@ -391,7 +406,7 @@ The rest:
 
 - **(6), (11) and (12).** The same question, with base points $`\theta_4(i)`$, $`\theta_4(\sqrt{-3})`$ and $`\theta_3(\sqrt{-3})`$.
 - **(9) and (10).** The Fricke route fails. It takes $`\tau`$, of discriminant $`-3`$, to discriminant $`-48`$, and no element of $`\Gamma_0(4p^2)`$ maps it back.
-- **(7) at composite n.** $`Q_n = \pm Q_p Q_q`$, and no product of sextic symbols gives the sign.
+- **The sign of $`Q_n`$.** At $`n = pq`$, splitting $`k`$ by $`p \mid k`$ and $`q \mid k`$ with Gauss's lemma gives $`Q_n = (\bar\pi_p/\pi_q)_2\, (\bar\pi_q/\pi_p)_2\, V\, Q_p Q_q`$. Here $`V`$ is the same half product over $`k`$ prime to $`n`$. Its square is the product over all $`k`$ prime to $`n`$, which the proof above makes 1, so $`V = \pm 1`$. $`V = +1`$ at 91 of the 210 pairs below 40,000, with no rule in $`p, q \bmod 12`$.
 - **The sign of $`M_p`$.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
 - **Mod p².** (18) lifts every Taylor law. Its factor is $`(\rho^{p-1})^{-1/2}`$ in the theta laws and $`(\rho^{p-1})^{-1/3}`$ in (15), with the factorial lifted to its Teichmüller value. What sets the exponent?
 
