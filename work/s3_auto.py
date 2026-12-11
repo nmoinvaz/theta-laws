@@ -9,9 +9,9 @@ W_ = mp.e ** (2j * mp.pi / 3)
 def conjz(z): return (z[0] - z[1], -z[1])
 def norm(z): return z[0] * z[0] - z[0] * z[1] + z[1] * z[1]
 
-cnt = dict(n=0, det=0, pt=0, der=0, dern=0, dc1=0, dc2=0, eps=0)
+cnt = dict(n=0, det=0, pt=0, der=0, dern=0, dc1=0, dc2=0)
 rows = []
-for p in [q for q in range(19, 130, 18) if isprime(q)] + [181]:
+for p in [q for q in range(19, 260, 18) if isprime(q)]:
     S = setup(p); b = S["b"]
     pi1 = S["pi1"]; pi1b = conjz(pi1)
     pb2 = mul(pi1b, pi1b)
@@ -44,9 +44,12 @@ for p in [q for q in range(19, 130, 18) if isprime(q)] + [181]:
             continue
         cnt["dern"] += 1
         cnt["der"] += abs(rz / (x1c ** (2 * k) * rw) - 1) < 1e-20
-        cnt["dc1"] += abs(rz / (mp.conj(x1c) ** (2 * k) * rw) - 1) < 1e-20
+        if k > 0:
+            cnt["dc1"] += abs(rz / (mp.conj(x1c) ** (2 * k) * rw) - 1) < 1e-20
+            cnt["dcn"] = cnt.get("dcn", 0) + 1
         x1w = mul((1, 2), mul(pi1, pi1))
-        cnt["dc2"] += abs(rz / ((x1w[0] + x1w[1] * W_) ** (2 * k) * rw) - 1) < 1e-20
+        if k > 0:
+            cnt["dc2"] += abs(rz / ((x1w[0] + x1w[1] * W_) ** (2 * k) * rw) - 1) < 1e-20
     # multiplier eps = eta(z_R)/(sqrt(x1) eta(w)), principal sqrt
     e = vz[0] / (mp.sqrt(x1c) * vw[0])
     ang = mp.arg(e) / (2 * mp.pi) * 24

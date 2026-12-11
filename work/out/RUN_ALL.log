@@ -1,0 +1,60 @@
+## work/s1_level.py
+Ann(1/p^2) = (pi1^2): 21 of 21; control pibar1^2: 0
+box |x|,|y|<=2p brute force (p<120) agrees with (pi1^2): 4 of 4; control pibar1^2: 0
+index of 6p^2 Lambda in Z[w] is 12p^2: 21 of 21; generator 2 sqrt-3 pi1^2 up to unit: 21; control pibar1: 0
+## work/s1b_formal.py
+terms (k,n) with sign and phase equal: 81702 of 81702; control -c_p: 0; control without chi(6): 27234
+m distinct for distinct (k,n): 17 of 17 primes
+## work/s1c_numeric.py
+181 30.968925204960723 2.0097183471152322e-14 1.8115356374411762e-14
+199 31.963252604039397 5.329070518200751e-15 5.329070518200751e-15
+{'n': 8, 'a': np.int64(8), 'ctl': np.int64(0), 'b': np.int64(8)}
+## work/t_rosu64.py
+379 (-14.5 + 12.9903810568j) (-14.5 + 12.9903810568j)
+397 (-17.0 - 10.3923048454j) (-17.0 - 10.3923048454j)
+{'n': 12, 'pb': 12, 'p1': 0, 'ctl': 0}
+## work/s3_auto.py
+181 (-1, 313, 1, -312) |eps| 1.0 24*arg/2pi 1.0
+199 (386, 277, -85, -61) |eps| 1.0 24*arg/2pi -3.0
+{'n': 8, 'det': 8, 'pt': 8, 'der': 24, 'dern': 24, 'dc1': 0, 'dc2': 0, 'dcn': 16}
+## work/s3_dedekind.py
+181 (-1, 312, 1, -313) c w + d = (-313.5 + 0.8660254j)  eps = zeta_24^ -5.0
+199 (-85, -61, 386, 277) c w + d = (84.0 + 334.28581j)  eps = zeta_24^ -3.0
+{'n': 8, 'ok': 8, 'ctl': 0}
+## work/v_norm.py
+(a) d^k eta(w)/eta(w) = a_k(0) rho^k: 21 of 21 (k = 0,3,...,60); zero at 3 not| k: 40 of 40; controls: |rho| 11, 16n+9 1
+(b) rho_alg = 0.5 (1/2: True); E6(E,dX/Y) = -216.0; |E4(w)| = 2.97e-131; control rho_alg with lambda^6 = 2 g3: False
+## work/v_hasse.py
+{'n': 14, 'kap': 14, 'kap_ctl': 6, 'hasse_pi': 5, 'pi_ctl': 3} (hasse_pi/pi_ctl counted only at p = 1 mod 9: p = 19, 37, 73, 109, 127)
+a_p(y^2=x^3-16) = (3/p)(pi1+pibar1): {'n': 12, 'ap': 12, 'ap_ctl': 5, 'hasse': 12}
+## work/s2_coeff.py
+379
+397
+{'n': 12, 'F1': 12, 'F1c': 0, 'F2': 12, 'F2c': 0, 'Bk': 12, 'Bkc': 0, 'Bk2': 12, 'Bk2c': 0, 'pw': 12, 'pwc': 0, 'qexp': 0, 'qexpn': 0}
+## work/s2_mod.py
+(M2) d 5 (-0.5 + 0.8660254038j) (-0.5 + 0.8660254038j)
+{'n': 3, 'ok': 3, 'inv': 0, 'out': 0, 'outn': 1}
+constant term a0 = L(1-k,psi)/2 = (-1.6357424e+12 + 5.0971243e+12j)  (p*B_{k,psi} =  (7.4589852e+14 - 2.3242887e+15j) )
+## work/s5_theta.py
+T9 N1: t^2 = X^2  [t != 0]                                20 of   20
+T4 B' = 0 when t' = 0 [S'_p=0]                             4 of    4
+primes: 39  largest 1567
+## work/s6_p2.py 330
+181
+199
+271
+307
+GK Gamma_p(2/3)^3 rho = 1 mod p^2                             10 of  10
+GK ctl j!^3 rho = -1 mod p^2 (should fail mod p^2)             0 of  10
+C3 27 t t' = rho^(1-p) B B'  (mod p^2)                        10 of  10
+C2 t'^3 = -rho^(2-p) B'^3/(81 s3)                              7 of   7
+C2 ctl exponent 2-2p                                           0 of   7
+L15 (15) mod p^2                                              10 of  10
+L21 (21) mod p^2                                              10 of  10
+L21 ctl no eps [t'!=0]                                         6 of   7
+L21 ctl exponent of rho -(p-1)^2/6.. -> 2(p-1)^2/3             0 of   7
+C3 ctl exponent 1-2p  [rho^(p-1)!=1, t t' !=0]                 0 of   3
+C1 t^3 = rho^(1-2p) B^3/(81 s3)                                5 of   5
+C1 ctl exponent 1-p                                            0 of   5
+L15 ctl rho -> 1  [rho^(p-1)!=1, t!=0]                         0 of   4
+L15 ctl j! for -Gamma_p [t!=0]                                 0 of   5

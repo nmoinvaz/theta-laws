@@ -1,0 +1,2 @@
+(a) d^k eta(w)/eta(w) = a_k(0) rho^k: 21 of 21 (k = 0,3,...,60); zero at 3 not| k: 40 of 40; controls: |rho| 11, 16n+9 1
+(b) rho_alg = 0.5 (1/2: True); E6(E,dX/Y) = -216.0; |E4(w)| = 2.97e-131; control rho_alg with lambda^6 = 2 g3: False

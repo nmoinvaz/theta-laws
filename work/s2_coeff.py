@@ -12,7 +12,7 @@ pari = cypari2.Pari(); pari.allocatemem(10**9)
 def ebar(p, a, w1):   # psi(a) = chibar(a) = w^(+e), chi(a) = w^(-e), m^((p-1)/3) = w1^e
     return chi_exp(a, p, w1)
 
-res = dict(n=0, F1=0, F1c=0, F2=0, F2c=0, Bk=0, Bkc=0, Bk2=0, Bk2c=0, pw=0, pwc=0, qexp=0, qexpn=0)
+res = dict(n=0, F1=0, F1c=0, F2=0, F2c=0, Bk=0, Bkc=0, Bk2=0, Bk2c=0, pw=0, pwc=0)
 for p in [q for q in range(19, 400, 18) if isprime(q)]:
     S = setup(p); w1 = S["w1"]
     j, jp = (p - 1) // 3, (p - 1) // 6

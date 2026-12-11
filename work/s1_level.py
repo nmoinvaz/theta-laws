@@ -66,6 +66,7 @@ for p in [q for q in range(19, 800, 6) if isprime(q) and q % 9 == 1] + [q for q 
     s3 = (1, 2)
     base = mul((2, 0), mul(s3, pi1sq))
     found = None
+    nunits = 0
     for u in [(1, 0), (-1, 0), (0, 1), (0, -1), (-1, -1), (1, 1)]:
         mu = mul(u, base)
         mub = conj(mu)
@@ -73,6 +74,8 @@ for p in [q for q in range(19, 800, 6) if isprime(q) and q % 9 == 1] + [q for q 
         ok1 = all(mul(v, mub)[0] % n == 0 and mul(v, mub)[1] % n == 0 for v in (v1, v2))
         if ok1:
             found = (u, mu)
+            nunits += 1
+    res["six"] = res.get("six", 0) + (nunits == 6)
     res["gen"] += found is not None
     baseb = mul((2, 0), mul(s3, pibsq))
     res["gen_ctl"] += any(
@@ -83,4 +86,4 @@ for p in [q for q in range(19, 800, 6) if isprime(q) and q % 9 == 1] + [q for q 
 print(res)
 print(f"Ann(1/p^2) = (pi1^2): {res['ann']} of {res['n']}; control pibar1^2: {res['ann_ctl']}")
 print(f"box |x|,|y|<=2p brute force (p<120) agrees with (pi1^2): {res['box']} of {res['box_n']}; control pibar1^2: {res['box_ctl']}")
-print(f"index of 6p^2 Lambda in Z[w] is 12p^2: {res['idx']} of {res['n']}; generator 2 sqrt-3 pi1^2 up to unit: {res['gen']}; control pibar1: {res['gen_ctl']}")
+print(f"index of 6p^2 Lambda in Z[w] is 12p^2: {res['idx']} of {res['n']}; generator 2 sqrt-3 pi1^2 up to unit: {res['gen']} (all six unit multiples: {res['six']}); control pibar1: {res['gen_ctl']}")

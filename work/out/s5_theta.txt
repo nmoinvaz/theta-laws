@@ -1,0 +1,24 @@
+T1 j!^3 pibar1 = -1                                       39 of   39
+T1 ctl +1                                                  0 of   39
+T2 A = (3/p) pibar1                                       39 of   39
+T2 ctl A = pibar1                                         17 of   39
+T2' A^2 = pibar1^2                                        39 of   39
+T3 B = 0 when t = 0 [S_p=0]                               19 of   19
+T4 t'^3 = -pibar1 B'^3/(81 s3)  [t' != 0]                 35 of   35
+T4 ctl sign                                                0 of   35
+T5 27 t t' = B B' (all p)                                 39 of   39
+T6 eps = (s3'/p)                                          39 of   39
+T6 ctl (s3/p)                                             17 of   39
+T7 (15) t = s3'^((p-10)/3) j! B                           39 of   39
+T8 (21) eps t' = -s3'^((p-19)/6) B'/j!                    39 of   39
+T8 ctl no eps [t' != 0]                                   18 of   35
+T10 delta=t/X: X != 0 => delta^3 = 1 (cube)               39 of   39
+T10 primes with B9 = 0 (21 then needs N2)                 19 of   39
+T10 ... and B18 != 0 there                                38 of   39
+T3 t^3 A^2 = pibar1 B^3/(81 s3)  [t != 0]                 20 of   20
+T3 ctl s3 -> -s3                                           0 of   20
+T5 ctl 27 t t' = -B B' [t t' != 0]                         0 of   17
+T7 ctl s3 for s3' [t != 0]                                 0 of   20
+T9 N1: t^2 = X^2  [t != 0]                                20 of   20
+T4 B' = 0 when t' = 0 [S'_p=0]                             4 of    4
+primes: 39  largest 1567

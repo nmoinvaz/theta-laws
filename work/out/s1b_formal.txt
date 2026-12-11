@@ -1,0 +1,2 @@
+terms (k,n) with sign and phase equal: 81702 of 81702; control -c_p: 0; control without chi(6): 27234
+m distinct for distinct (k,n): 17 of 17 primes

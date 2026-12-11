@@ -23,3 +23,10 @@
   s6_p2.py (p<=199): Gamma_p(2/3)^3 rho = 1 mod p^2 (8/8), cube lines C1,C2, product C3, (15),(21) mod p^2 8/8. Running to 330 -> work/s6_p2.log
   Logic: cube level (E_{p-1}^2 repair) + RVZ up-to-sign (N1) => (15) with sign. (21): product with (15) when B9!=0; N2 otherwise.
   Mod p^2: delta~ in mu3(Z/p^2) reduces injectively mod p, so mod-p lines + cube mod p^2 => lines mod p^2 (given GK identity).
+- 23:45 All check scripts run via work/RUN_ALL.sh -> work/out/*.txt (s6_p2 330 still running). Added v_norm (a_k(0)rho^k to k=60: 21/21), v_hasse (E_{p-1}=Hasse 14/14; a_p=(3/p)(pi1+pibar1) 12/12), s3_dedekind (8/8, ctl 0).
+  Decision: verdicts: S1 proved; S2 proved assuming Katz comparison as in proof of (5); S3 proved; S4 cube-level period proved, mu3-phase = N1/N2; S5 (15) proved assuming N1 (RVZ up-to-sign), (21) assuming N1 where B9!=0 else N2; S6 mod p^2 given S5 + Gross-Koblitz identity Gamma_p(2/3)^3 rho=1 (checked) .
+  Next: write ~/out5/REPORT.md (+ copy to work/REPORT.md).
+- 23:50 REPORT.md written (~/out5/REPORT.md, copy in work/REPORT.md). Verdicts: S1 proved; S2 proved assuming N0 (Katz/GMR as in proof of (5)); S3 proved; S4 cube/product level proved, mu3 phase open; S5 (15) proved assuming N1 (RVZ up-to-sign), (21) assuming N1 where B9!=0 (20/39 primes<1600) else N2; S6 mod p^2 given S5 + N3 (Gross-Koblitz, checked 10/10).
+  Not done: pure period (cubic Matthews formula); N4 eps=(sqrt-3/pibar1)_2 only checked 39/39.
+  explore3.py: E~(E,w0,P)^3 in K at p=7 ((27/7)(1+3w)); inconclusive at p=19 (needs >1e20 denominators).
+- 23:58 Final: fixed unit-choice text (all six units of mu work; s1_level now prints it), REPORT.md copied to work/REPORT.md. Done.

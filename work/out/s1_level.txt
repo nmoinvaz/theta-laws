@@ -1,0 +1,10 @@
+19 b 585 pi1 (-2, 3) pi1^2 (-5, -21) unit u (1, 1)
+37 b 1575 pi1 (7, 3) pi1^2 (40, 33) unit u (1, 1)
+73 b 25713 pi1 (1, 9) pi1^2 (-80, -63) unit u (1, 1)
+109 b 999 pi1 (7, 12) pi1^2 (-95, 24) unit u (1, 1)
+127 b 9945 pi1 (13, 6) pi1^2 (133, 120) unit u (1, 1)
+163 b 107697 pi1 (-11, 3) pi1^2 (112, -75) unit u (1, 1)
+{'n': 21, 'ann': 21, 'ann_ctl': 0, 'box': 4, 'box_ctl': 0, 'idx': 21, 'gen': 21, 'gen_ctl': 0, 'box_n': 4, 'six': 21}
+Ann(1/p^2) = (pi1^2): 21 of 21; control pibar1^2: 0
+box |x|,|y|<=2p brute force (p<120) agrees with (pi1^2): 4 of 4; control pibar1^2: 0
+index of 6p^2 Lambda in Z[w] is 12p^2: 21 of 21; generator 2 sqrt-3 pi1^2 up to unit: 21 (all six unit multiples: 21); control pibar1: 0

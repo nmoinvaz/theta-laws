@@ -1,0 +1,2 @@
+{'n': 14, 'kap': 14, 'kap_ctl': 6, 'hasse_pi': 5, 'pi_ctl': 3} (hasse_pi/pi_ctl counted only at p = 1 mod 9: p = 19, 37, 73, 109, 127)
+a_p(y^2=x^3-16) = (3/p)(pi1+pibar1): {'n': 12, 'ap': 12, 'ap_ctl': 5, 'hasse': 12}
