@@ -6,7 +6,7 @@ Guo, Ye and Yin write the central L-value of the congruent number curves as $`|\
 - times an integer: Tunnell's count, or $`\sqrt{Ш}`$,
 - times a product of an elliptic function whose square is the prime.
 
-Mod $`p`$, the integer is a Taylor coefficient of the same theta constant at the same CM point.
+Mod $`p`$, the integer is a Taylor coefficient of the same theta constant at the same CM point. At $`np`$ it is, mod $`p`$, a Taylor coefficient of the theta twisted by $`(\cdot/n)`$ at $`\tau_n`$. So Tunnell's counts at every $`n`$ follow by CRT.
 
 ## 1. Laws
 
@@ -56,6 +56,11 @@ Taylor coefficients:
 | $`e(m)`$ | $`16^m\, T_{\theta_4}(i)`$: $`1, -1, -1, -3, 17, -9, 111, \ldots`$ |
 | $`s(m)`$ | $`(32\sqrt{3})^m\, T_{\theta_3}(\sqrt{-3})`$: $`1, -1, 9, 39, 753, -5265, \ldots`$ |
 | $`w(k)`$ | $`(16\sqrt{3})^{3k}\, T_{\theta_4}(\sqrt{-3})`$ at $`m = 3k`$: $`1, -12, 1728, 767232, \ldots`$ |
+| $`E^+_m(n)`$ | $`-2\, \partial^m\theta(\tau_n) \big/ \bigl((i/\pi_n)_4\, \theta_3(i)\, P_n\, (2\theta_3(i)^4)^m\bigr)`$; by (3), $`E^+_0(n) = A-2B`$, and $`E^+_m(1) = -2\, T_{\theta_3}(i)`$ |
+| $`E^-_m(n)`$ | the same for $`\theta(\tau_n + \frac12)`$, with $`(-2/\pi_n)_4`$ and $`\theta_4(i)`$; $`E^-_0(n) = C-2D`$ |
+| $`(\alpha/\mathfrak{p})_4,\ (\alpha/\mathfrak{p})`$ | the quartic and quadratic residue symbols at a prime $`\mathfrak{p} \mid p`$ of $`\mathbb{Z}[i]`$ |
+
+$`16^m E^\pm_m(n)`$ is a Gaussian integer. For $`n = 17`$, $`16^m E^+_m = 8,\ 0,\ 43792 - 65280i,\ 0,\ 174297351136 + 425193323520i, \ldots`$
 
 Zagier's recursion makes $`T_f`$ a rational polynomial in $`\theta_2^4/\theta_3^4`$ and $`E_2^*/\theta_3^4`$ at $`z_0`$. These are $`(\tfrac12, 0)`$ at $`i`$ and $`(\tfrac12 - \tfrac{\sqrt3}{4}, \tfrac{\sqrt3}{4})`$ at $`\sqrt{-3}`$.
 
@@ -70,11 +75,17 @@ Zagier's recursion makes $`T_f`$ a rational polynomial in $`\theta_2^4/\theta_3^
 \text{(4)}\quad & n^{1/4}\, \theta(\tau_n) = -\beta_n \cdot \tfrac{\theta_3(i)}{2} \cdot (A-2B) \cdot G_4(\pi_n) \\
 & n^{1/4}\, \theta(\tau_n + \tfrac12) = -\beta_n\, (2i/\pi_n)_4 \cdot \tfrac{\theta_4(i)}{2} \cdot (C-2D) \cdot G_4(\pi_n) \\[6pt]
 \text{(5)}\quad & A - 2B \equiv -2\,(-2)^{(p-1)/8}\, d\bigl(\tfrac{p-1}{8}\bigr) \equiv -2\,(-1)^{(p-1)/8}\, T_{\theta_3}(i) \pmod p, \qquad p \equiv 1 \pmod 8 \\[6pt]
-\text{(6)}\quad & C - 2D \equiv -2 \cdot 2^{-(p-1)/4}\, e\bigl(\tfrac{p-1}{4}\bigr) \pmod p, \qquad p \equiv 1 \pmod 4
+\text{(6)}\quad & C - 2D \equiv -2 \cdot 2^{-(p-1)/4}\, e\bigl(\tfrac{p-1}{4}\bigr) \pmod p, \qquad p \equiv 1 \pmod 4 \\[6pt]
+\text{(16)}\quad & (A - 2B)_{np} \equiv (i/\mathfrak{p})_4\, (\pi_n/\mathfrak{p})\, E^+_{(p-1)/4}(n) \pmod{\mathfrak{p}} \\
+& (C - 2D)_{np} \equiv (2/\mathfrak{p})_4^{-1}\, (\pi_n/\mathfrak{p})\, E^-_{(p-1)/4}(n) \pmod{\mathfrak{p}}, \qquad p \equiv 1 \pmod 4,\ p \nmid n
 \end{aligned}
 ```
 
 $`|A-2B|`$ and $`|C-2D|`$ are far below $`p/2`$, so (5) and (6) fix the sign. Example: at $`p = 17`$, $`d(2) = -1`$ and $`-2\,(-2)^2\,(-1) = 8 = A-2B`$.
+
+- In (16), $`n`$ may be 1, a prime or composite, and $`\mathfrak{p}`$ is either prime over $`p`$. At $`n = 1`$, (16) is (5) and (6), since $`(i/\mathfrak{p})_4 = (-1)^{(p-1)/8}`$ and $`(2/\mathfrak{p})_4^{-1} \equiv 8^{(p-1)/4}`$.
+- When $`A - 2B \ne 0`$ at $`n`$, (16) reads $`(A-2B)_{np} \equiv (i/\mathfrak{p})_4\, (\pi_n/\mathfrak{p})\, (A-2B)_n\, T_m`$, with $`T_m`$ the Taylor coefficient of the twisted theta, normalized as $`T_f`$.
+- Applied at each $`q \mid n`$ with base $`n/q`$, (16) gives $`A-2B`$ and $`C-2D`$ mod every prime of $`n`$, so CRT gives them exactly. Example: $`(A-2B)_{697} = -16`$ follows from $`E^+_{10}(17) \bmod 41`$ and $`E^+_4(41) \bmod 17`$.
 
 ### The twists of y² = x³ + 1
 
@@ -133,6 +144,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (13) | checked | 127 primes < 6,000; $`S_p = 0`$ at all 15 $`n^3 - (n-1)^3`$ | $`(r/\pi_1)_3`$: 12 |
 | (14) | checked | 78 | no $`\omega^{(a+1)/3}`$: 25/78 |
 | (15) | up to sign by RVZ; sign checked | 78; zero 49 | $`\omega \bmod \pi_1`$: 0 |
+| (16) | checked | $`(p, \mathfrak{p})`$ at 9 bases $`n \le 85`$, $`p \le 241`$: 128 for $`A-2B`$, 348 for $`C-2D`$; zero 284, 64. By CRT, both counts at all 210 $`n < 3{,}000`$ with two or more primes | no $`(\pi_n/\mathfrak{p})`$: 61/128, 182/348; by CRT, 36 of the 126 nonzero |
 
 "zero k": at all k cases where the integer is 0, $`p`$ divides the right side.
 
@@ -143,8 +155,9 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | [hexagonal.py](laws/hexagonal.py) | (7)–(10), with PARI | [hexagonal.txt](results/hexagonal.txt) |
 | [hexagonal_sign.py](laws/hexagonal_sign.py) | (11), (12) | [hexagonal_sign.txt](results/hexagonal_sign.txt) |
 | [cubic.py](laws/cubic.py) | (13)–(15) | [cubic.txt](results/cubic.txt) |
+| [composite.py](laws/composite.py) | (16) | [composite.txt](results/composite.txt) |
 
-Shared code: [common.py](laws/common.py), [square.py](laws/square.py) for $`\mathbb{Z}[i]`$, [hexagon.py](laws/hexagon.py) for $`\mathbb{Z}[\omega]`$, and [taylor.py](laws/taylor.py) for $`T_f`$, mod $`p`$ and exactly.
+Shared code: [common.py](laws/common.py), [square.py](laws/square.py) for $`\mathbb{Z}[i]`$, [hexagon.py](laws/hexagon.py) for $`\mathbb{Z}[\omega]`$, [taylor.py](laws/taylor.py) for $`T_f`$, mod $`p`$ and exactly, and [twisted.py](laws/twisted.py) for $`E^\pm_m(n)`$.
 
 ## 2. Proofs
 
@@ -263,7 +276,7 @@ maps $`z_1`$ to $`\tau + \tfrac12`$, with $`c = 4at_1`$ and $`d' = a^2 - 3t_1^2 
 
 ### Not proved
 
-- (5), (6) and (9)–(14) are checked only.
+- (5), (6), (9)–(14) and (16) are checked only.
 - (15) holds up to sign by Rodriguez Villegas and Zagier (RVZ). They prove $`\sqrt{S_p} \equiv \pm(\sqrt{-3})^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\, B_{(p-1)/9} \pmod p`$ and $`S_p < p/2`$.
 
 ## 3. Open questions
@@ -274,13 +287,13 @@ maps $`z_1`$ to $`\tau + \tfrac12`$, with $`c = 4at_1`$ and $`d' = a^2 - 3t_1^2 
 \frac{p^{1/4}\, \theta(\tau_p)}{-\beta\, \tfrac{\theta_3(i)}{2}\, G_4(\pi)} \equiv -2\, (-1)^{(p-1)/8}\, T_{\theta_3}(i) \pmod p.
 ```
 
-- Since $`(k/p) \equiv (k^2)^{(p-1)/4} \pmod p`$, the twisted theta equals $`D^m \theta_0`$ coefficientwise mod $`p`$.
-- The open step is p-adic: from $`D^m`$ at $`\tau_p`$ to $`\partial^m`$ at $`i`$. The likely route is Katz's p-adic modular forms at an ordinary CM point, which RVZ used for $`x^3 + y^3 = p`$.
+- Since $`(k/p) \equiv (k^2)^{(p-1)/4} \pmod p`$, the twisted theta equals $`D^m \theta_0`$ coefficientwise mod $`p`$. At $`np`$ it equals $`D^m`$ of the theta twisted by $`(\cdot/n)`$, which is how (16) arises.
+- The open step is p-adic: from $`D^m`$ at $`\tau_p`$ to $`\partial^m`$ at $`i`$. Guerzhoy, Mertens and Rolen (Prop. 3.2, Lemma 3.3, Cor. 2.4) give Katz's comparison in half-integral weight at a split prime. Forms congruent mod $`p^A`$ have CM values congruent mod $`p^A`$, normalized by $`\omega_p^{p-1} = E_{p-1}(\tau_0)`$. Their Prop. 3.2 is Datskovsky and Guerzhoy's lemma at level 1, extended to $`\Gamma_1(N)`$ without detail. The twisted theta has level $`4n^2p^2`$, divisible by $`p^2`$. Closing that gap would prove (5), (6) and (16) on the theta side.
+- $`\tau_{np}`$ and $`\tau_n`$ are Heegner points of discriminant $`-16`$ on $`\Gamma_0(4n^2)`$. As $`h(-16) = 1`$, some $`\gamma \in \Gamma_0(4n^2)`$ maps one to the other, with $`c\tau_n + d`$ a unit times $`\pi_p^2`$. This was checked at 18 pairs with $`n = 17`$.
 
 The rest:
 
 - **(6), (11) and (12).** The same question, with base points $`\theta_4(i)`$, $`\theta_4(\sqrt{-3})`$ and $`\theta_3(\sqrt{-3})`$.
-- **Composite n in (5) and (6).** Mod $`q \mid n`$, the twisted theta is $`D^m`$ of a theta twisted by $`(\cdot/(n/q))`$. Its Taylor coefficients belong to a theta of level $`(n/q)^2`$. No congruence is known.
 - **(9) and (10).** The Fricke route fails. It takes $`\tau`$, of discriminant $`-3`$, to discriminant $`-48`$, and no element of $`\Gamma_0(4p^2)`$ maps it back.
 - **The even law of (3).** Its phase has no proof.
 - **(7) at composite n.** $`Q_n = \pm Q_p Q_q`$, and no product of sextic symbols gives the sign.
@@ -301,4 +314,5 @@ The rest:
 - Rosu. [arXiv:1711.03200](https://arxiv.org/abs/1711.03200).
 - Rodriguez Villegas, Zagier. [Which primes are sums of two cubes?](https://people.mpim-bonn.mpg.de/zagier/files/mpim/95-61/fulltext.pdf); [OEIS A206309](https://oeis.org/A206309).
 - Rodriguez Villegas, Zagier. [Square roots of central values of Hecke L-series](https://people.mpim-bonn.mpg.de/zagier/files/mpim/92-68/fulltext.pdf), §8.
+- Datskovsky, Guerzhoy. p-adic interpolation of Taylor coefficients of modular forms. Math. Ann. 340 (2008) 465–476, Lemma 1.
 - Katz. [p-adic interpolation of real analytic Eisenstein series](https://web.math.princeton.edu/~nmk/old/padicinterp.pdf). Ann. of Math. 104 (1976) 459–571.
