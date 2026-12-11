@@ -39,5 +39,18 @@ $U python proofs/katz/qcheck.py 37 41 53 61 73 2>&1 | grep -v "PARI stack" >> re
     echo "## proofs/np/$a"; $U python proofs/np/$a 2>&1 | grep -v "PARI stack\| done$"
   done
 } > results/proofs_np.txt
+S="uv run --with sympy --with mpmath python"
+{
+  for f in kz_qexp_check arith_lift_check cubic_gamma_check eta_unit_check dP_check; do
+    echo "## proofs/lift/$f.py"; $S proofs/lift/$f.py 2>&1
+  done
+  for D in D-7 D-8 D-11 D-16 D-12 D-19; do
+    echo "## proofs/lift/kz_pcheck.py $D"; $S proofs/lift/kz_pcheck.py $D 5,7,11,13,17,19,23,29,31,37,41,43 2>&1
+  done
+  for f in u g t2 t4; do
+    echo "## proofs/lift/kz_dcheck.py D-16q $f"; $S proofs/lift/kz_dcheck.py D-16q 5,13,17,29,37 5 $f 2>&1
+  done
+  echo "## proofs/lift/kz_dcheck.py D-16 u"; $S proofs/lift/kz_dcheck.py D-16 5,13,17,29 4 u 2>&1
+} > results/proofs_lift.txt
 # slower, one at a time: qcheck_hex.py 13 37 61; DPS=420 qcheck_hex2.py 13 37;
 # propA_check.py 17 41; PROPA_DPS=700 propA_check.py 73; DPS=160 mod_p2_check.py 5; DPS=1000 mod_p2_check.py 13

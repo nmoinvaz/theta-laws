@@ -283,6 +283,48 @@ The scripts in [proofs/np](np) check each step, output in [proofs_np.txt](../res
 
 $`a_N = +(A-2B)_N`$ and $`a'_N = +(C-2D)_N`$ at all 344 cases.
 
-## The first line of (18), given Katz's comparison
+## The theta lines of (18)
 
-The same argument with $`E_{pk,\chi} \equiv 1 \pmod{p^2}`$ and $`\theta \equiv D^{pm}\Theta \pmod{p^2}`$ gives the first line of (18), assuming Katz's comparison theorem 8.0.9 and the $`q`$-expansion principle mod $`p^2`$ for $`\Gamma_\infty(4p^2)^{\rm arith}`$ test objects. The period enters only as $`E_{pk,\chi}(\tau_p) \equiv \tilde E(\tau_p)^p \pmod{\mathfrak P^2}`$. Its $`p`$-th power keeps only the Teichmüller signs and $`P_p^{-(p-1)} = \pi_p^{-(p-1)/2}`$, and $`\pi_p`$ acts as $`\rho`$ at $`\mathfrak P^2`$. So the factor is $`\rho^{-(p-1)/2}`$, tied to the weight $`k`$ of the Eisenstein series that matches the weights. The other theta lines of (18) follow the same way.
+The proof of (5) runs mod $`\mathfrak P^2`$ once Katz's comparison holds mod $`p^2`$ at level $`4p^2`$. Two lemmas give that. Numbers are from Katz, *p-adic properties of modular schemes and modular forms*. He states 2.4 and 5.10 for $`\Gamma(N)^{\rm arith}`$; they are used here for $`\Gamma_\infty(N)^{\rm arith}`$, whose moduli space $`\Gamma(N)^{\rm arith}`$ covers.
+
+**Lemma 1.** Let $`p \nmid N_0`$ and let $`B`$ be a $`p`$-adic ring. Then $`V(B, \Gamma_\infty(p^rN_0)^{\rm arith}) = V(B, \Gamma_\infty(N_0)^{\rm arith})`$, compatibly with $`q`$-expansions, and the $`q`$-expansion map of the latter is injective with $`B`$-flat cokernel.
+
+*Proof.* A trivialized curve has exactly one $`\Gamma_\infty(p^r)^{\rm arith}`$ structure compatible with its trivialization (5.0). So restricting the level structure to $`\mu_{N_0}`$ is a bijection of the functors that both spaces represent (5.1.0, 5.1.2), and it keeps $`q`$-expansions at the Tate curve (5.2.0, 5.2.3). The second part is 5.2.1 with 5.2.3. ∎
+
+So a true form of level $`4p^2`$ and a $`p`$-adic form of level 4 with $`q`$-expansions congruent mod $`p^2`$ have congruent values mod $`p^2`$ at every trivialized test object with compatible level structure (5.4.12, 5.10.1).
+
+**Lemma 2.** Let $`E`$ have CM over a number field and good ordinary reduction at $`\mathfrak P`$, with $`E(\mathbb C) = \mathbb C/(\mathbb Z + \mathbb Z\tau)`$ and $`\omega = \xi \cdot 2\pi i\, dz`$. Then Katz's $`P`$ has $`P(E, \omega) = \xi^{-2} E_2^*(\tau)`$, with $`E_2^* = E_2 - 3/(\pi\, \mathrm{Im}\,\tau)`$.
+
+*Proof.* Katz's 8.0.9 at level 1 and $`F = 1`$, with $`P`$ as in 5.9.3, says that $`P(E, \omega)`$ is the value of his real-analytic Eisenstein series of weight 2. Behind it, $`P`$ is a ratio of de Rham pairings with a vector of the unit-root subspace (5.10.6), the real-analytic series is the same ratio with $`H^{0,1}`$ in its place, and on CM curves the two subspaces agree (8.0.13). The series is $`E_2`$ plus a constant over $`\mathrm{Im}\,\tau`$ (1.3.2, 1.2.13), and invariance under $`SL_2(\mathbb Z)`$ forces the constant to be $`-3/\pi`$. ∎
+
+The text of 5.10.6 and 1.3.7 in the scan is illegible at the sign. The sign above is the one the numbers give: the lemma holds mod $`\mathfrak P^2`$ at 64 of 64 cases, computed from $`q`$-expansions alone, at CM points of discriminant $`-7`$ to $`-19`$.
+
+**Corollary.** Let $`G`$ have weight $`w`$ and level $`N_0`$ prime to $`p`$. The polynomial in $`P`$, $`E_4`$, $`E_6`$ and the Serre derivatives of $`G`$ that gives $`\vartheta^\ell G`$ has $`q`$-expansion $`(q\,d/dq)^\ell G`$. At an ordinary CM test object with $`\omega_0 = \xi \cdot 2\pi i\, dz`$ its value is $`\xi^{-(w+2\ell)}\, \partial^\ell G(\tau)`$, since the same polynomial with $`E_2^*`$ for $`P`$ gives $`\partial^\ell G`$.
+
+**The first line of (18).** Notation as in the proof of (5), with $`\Theta = \theta_3(2\tau)`$ and $`E^{(2)} = E_{pk,\chi}`$.
+
+1. **Test object.** $`(E,\ \omega_0 = \theta_3(i)^2 \cdot 2\pi i\, dz,\ 1/(4p^2))`$ is defined over $`\mathcal O_{\mathfrak P}`$ for a field unramified over $`\mathbb Q(i)`$ at $`\mathfrak P`$, as the canonical subgroup is $`\mu_{p^2}`$ over $`\mathcal O^{\rm ur}_{\mathfrak P}`$. So $`\mathcal O/\mathfrak P^2 = \mathbb Z/p^2`$ with $`i \mapsto \tilde r`$. $`\Theta^2 = \pi_p^2`$ there, a unit, as $`\Theta^{24} = \Delta(2\tau)^5/(\Delta(\tau)^2\Delta(4\tau)^2)`$ and the isogenies have degree prime to $`p`$.
+2. **True form.** $`H_1 = \Theta^{2pm-1}\, \theta\, E^{(2)}`$ has weight $`3pm`$ on $`\Gamma_1(4p^2)`$ and $`p`$-integral coefficients. $`E^{(2)} \equiv 1 \pmod{p^2}`$, since its Eisenstein constant has $`v_p = 2`$.
+3. **$`p`$-adic form.** By Faà di Bruno, $`\Theta^{2pm-1} D^{pm}\Theta`$ is a polynomial in $`\Theta^2`$ and its derivatives with coefficients in $`\mathbb Z[\tfrac12]`$, so the corollary makes it a $`p`$-adic form $`H_2`$ of level 4. As $`(n/p) \equiv n^{2pm} \pmod{p^2}`$, $`\theta \equiv D^{pm}\Theta`$ and $`H_1 \equiv H_2 \pmod{p^2}`$.
+4. **Comparison.** Lemma 1 and the corollary give $`\theta(\tau_p)\, E^{(2)}(\tau_p) \equiv \partial^{pm}\Theta(\tau_p) \pmod{\mathfrak P^2}`$, both divided by $`\theta_3(i)^{1 + p(p-1)}`$.
+5. **Period.** $`E^{(2)}(\tau_p) \equiv \tilde E(\tau_p)^p \pmod{\mathfrak P^2}`$: both are powers of the same constant of the trivialization (5.10.1), and $`x \equiv y \pmod{\mathfrak P}`$ gives $`x^p \equiv y^p \pmod{\mathfrak P^2}`$.
+6. **Assembly.** With the automorphy step at $`pm`$ and the $`p`$-th power of the period of (5), $`a_p \equiv -2 \cdot 2^{pm} \delta_p\, \pi_p^{-2m}\, T^{(pm)}_{\theta_3}(i)`$. $`2^{pm}\delta_p`$ is the $`p`$-th power of $`2^m\delta_p \equiv (-1)^{m/2} \pmod p`$, so it is $`(-1)^{m/2}`$ mod $`p^2`$. At $`\mathfrak P^2`$, $`\pi_p^{-2m} = \rho^{-(p-1)/2}`$. ∎
+
+The only $`p`$-adic quantity that mod $`p`$ does not see is $`P_p^{1-p} = \pi_p^{-(p-1)/2}`$. That is why the factor is $`\rho^{-(p-1)/2}`$, tied to the weight $`k`$ of $`E^{(2)}`$.
+
+The same proof gives the lines of (6) at $`\tau_p + \frac12`$, and of (11) and (12) over $`\mathbb Z[\omega]`$. In each, the constant mod $`p^2`$ is exactly the $`p`$-th power of the constant of the mod $`p`$ proof: the period enters through $`\tilde E^p`$, and the other factors are $`\pm 1`$, roots of unity with $`\zeta^p = \zeta`$ ($`p \equiv 1 \pmod 4`$, and mod 12 over $`\mathbb Z[\omega]`$), or the $`p`$-th powers of fixed numbers such as $`2^m`$. So its residue mod $`p^2`$ is the $`p`$-th power of its residue mod $`p`$, which is what (18) lists.
+
+**(16).** With the proof of (16) above, the lines of (16) follow at tame level $`4n^2`$. Take $`G = \Theta\,\theta_n`$ of weight 1 in the corollary, with $`\Theta^2`$ as the unit. By Leibniz and Faà di Bruno, $`\Theta^{2M+1} D^{pm}\theta_n`$ is a polynomial in the derivatives of $`G`$ and $`\Theta^2`$ once $`M \ge pm`$, and $`\partial`$ obeys the same rules. ($`\theta_n^2`$ is no unit in general: $`\theta_n(\tau_N) = 0`$ when $`(A - 2B)_n = 0`$.) The assembly gives $`a_N \equiv \varepsilon\, \delta_p\, 2^{pm}\, \pi_p^{-(p-1)/2}\, \pi_n^{-p(p-1)}\, E^+_{pm}(n) \pmod{\mathfrak P^2}`$. Here $`\pi_n^{p(p-1)} \equiv 1`$, $`\pi_p^{-(p-1)/2} = \rho^{-(p-1)/2}`$, and $`\varepsilon\delta_p 2^{pm}`$ is the $`p`$-th power of $`\varepsilon\delta_p 2^m \equiv r^m \pi_n(r)^{2m}`$, which is $`\tilde r^{pm}\pi_n(\tilde r)^{2pm}`$ mod $`p^2`$.
+
+The scripts in [proofs/lift](lift) check the inputs, output in [proofs_lift.txt](../results/proofs_lift.txt):
+
+| Check | Cases | Holds | Control |
+|---|---|---|---|
+| Lemma 2 mod $`\mathfrak P^2`$, from $`q`$-expansions | 64, discriminants $`-7`$ to $`-19`$, $`p \le 43`$ | 64 | all five wrong variants fail at 54; at the other 10 one coincides with the model mod $`p^2`$ |
+| corollary, $`\vartheta^\ell`$ against $`\xi^{-(w+2\ell)}\partial^\ell`$, $`\ell \le 5`$ | 232, at $`(1+i)/4`$ and $`i/2`$ | 232 | without the Frobenius term: passes only where $`\partial/\partial P`$ of the polynomial vanishes mod $`p`$ |
+| $`q`$-expansion congruences of the model, $`p \le 19`$ | 24 | 24 | 0 |
+| $`2^{pm}\delta_p \equiv (-1)^{m/2}`$ and the constant of (6) mod $`p^2`$, $`p < 700`$ | 28 and 59 | all | 0 |
+| $`\Theta^{24} = \Delta(2\tau)^5/(\Delta(\tau)^2\Delta(4\tau)^2)`$ | | holds | $`\Delta(2\tau)^4`$ for the right side fails |
+| $`\Gamma_p(\tfrac23)^3\rho`$ a root of unity mod $`p^2`$, $`7 \le p < 460`$ | 42 | 42 | $`\rho^{-1}`$, no $`\rho`$, $`\Gamma_p^2`$: 2 each, where $`\rho^{p-1} \equiv 1 \pmod{p^2}`$ |
+
+[lift.txt](../results/lift.txt) checks each line of (18) end to end.
