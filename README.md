@@ -322,6 +322,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | [quartic.py](laws/quartic.py) | (24) and (25), with PARI | [quartic.txt](results/quartic.txt) |
 | [proofs/rosu](proofs/rosu) | each step of the proofs of (14) and of the first line of (21) | [proofs_rosu.txt](results/proofs_rosu.txt) |
 | [proofs/katz](proofs/katz) | each step of the proofs of (5), (6), (11) and (12) on the theta side, and of the first line of (18) | [proofs_katz.txt](results/proofs_katz.txt) |
+| [proofs/np](proofs/np) | each step of the proof of (16) on the theta side | [proofs_np.txt](results/proofs_np.txt) |
 | [proofs/lift](proofs/lift) | the lemmas behind the theta lines of (18), and their constants mod $`p^2`$ | [proofs_lift.txt](results/proofs_lift.txt) |
 | [composite.py](laws/composite.py) | (16) | [composite.txt](results/composite.txt) |
 | [lift.py](laws/lift.py) | (18) but its (17) line | [lift.txt](results/lift.txt) |
