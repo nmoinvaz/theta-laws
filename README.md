@@ -193,8 +193,8 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (6) | checked | 340 primes 13–6,000; zero 42; via $`\theta`$ 183 | $`(2/p)`$ for $`2^{-(p-1)/4}`$: 69/340 |
 | (7) | proved | 384 primes < 6,000; 319 products | $`Q_n^2 = \pi_n`$: 186/384, 155/319 |
 | (8) | proved | 198 $`(p, b)`$ < 3,000; the multiplier at 1,150 $`q^*`$ | $`\bar q^*`$ for $`q^*`$: 0 |
-| (9) | checked | $`L`$ at 198; square and root at 164 | no $`(-12/p)_4`$: 74/164; no $`(2/\mathfrak{P})_{12}`$: 22 |
-| (10) | checked | $`L`$ at 198; square and root at 172 | no $`(-12/p)_4`$: 66/172 |
+| (9) | phase proved; $`L`$ checked | $`L`$ at 198; square and root at 164 | no $`(-12/p)_4`$: 74/164; no $`(2/\mathfrak{P})_{12}`$: 22 |
+| (10) | phase proved; $`L`$ checked | $`L`$ at 198; square and root at 172 | no $`(-12/p)_4`$: 66/172 |
 | (11) | checked | 82 primes < 3,000; zero 17 | no power of $`-3`$: 7/82 |
 | (12) | checked | 172 $`(p, b)`$; zero 26 | $`\omega \bmod \bar q`$: 80/172 |
 | (13) | proved, from Rosu, RVZ and Coates–Wiles | 127 primes < 6,000; $`S_p = 0`$ at all 15 $`n^3 - (n-1)^3`$; Ш by PARI at 47 < 2,000 | $`(r/\pi_1)_3`$: 12 |
@@ -211,7 +211,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | [lemniscatic.py](laws/lemniscatic.py) | (1)–(4) | [lemniscatic.txt](results/lemniscatic.txt) |
 | [phase.py](laws/phase.py) | the proof of (3) up to sign, with PARI | [phase.txt](results/phase.txt) |
 | [lemniscatic_sign.py](laws/lemniscatic_sign.py) | (5), (6) | [lemniscatic_sign.txt](results/lemniscatic_sign.txt) |
-| [hexagonal.py](laws/hexagonal.py) | (7)–(10), with PARI, and the split of $`Q_n`$ | [hexagonal.txt](results/hexagonal.txt) |
+| [hexagonal.py](laws/hexagonal.py) | (7)–(10), with PARI; the split of $`Q_n`$ and the phases in (9), (10) | [hexagonal.txt](results/hexagonal.txt) |
 | [hexagonal_sign.py](laws/hexagonal_sign.py) | (11), (12) | [hexagonal_sign.txt](results/hexagonal_sign.txt) |
 | [cubic.py](laws/cubic.py) | (13)–(15), with PARI | [cubic.txt](results/cubic.txt) |
 | [composite.py](laws/composite.py) | (16) | [composite.txt](results/composite.txt) |
@@ -385,6 +385,31 @@ For $`\tau + \tfrac12`$, let $`q^* = a + t_1\sqrt{-3}`$ and $`z_1 = \sqrt{-3}/2`
 
 maps $`z_1`$ to $`\tau + \tfrac12`$, with $`c = 4at_1`$ and $`d' = a^2 - 3t_1^2 \equiv 1 \pmod 4`$. Reciprocity gives $`(c/d') = \mathrm{sign}(a)\, (-2/p)`$, so the multiplier is $`(-2/p)\, q^*`$. ∎
 
+### The phases in (9) and (10)
+
+Let $`w = (B + \sqrt{-3})/(2p^2)`$, with $`B = b`$ for $`\tau`$ and $`B = b + p^2`$ for $`\tau + \tfrac12`$, and let $`m = (B^2 + 3)/p^2`$. The form $`p^2e^2 + 4Bef + 4mf^2`$ is primitive of discriminant $`-48`$ and properly represents $`p^2`$. So its class is that of $`\mathfrak{p}^2`$ for a prime $`\mathfrak{p}`$ over $`p`$. That class is a square in a class group of order 2, so the form represents 1. Then
+
+```math
+M = \begin{pmatrix} p^2 e & -mf - Be \\ 4p^2 f & p^2 e \end{pmatrix}, \qquad \det M = p^2,
+```
+
+maps $`w`$ to $`-\bar w`$. The identity in the proof of the even law of (3), with $`n = p`$, gives
+
+```math
+\frac{\bar\theta(w)}{\theta(w)} = \frac{(2f/p)}{\sqrt p} \cdot \frac{\bar\theta_0(w)}{\theta_0(p^2 w)}.
+```
+
+- $`\theta_0(p^2 w)`$ is $`\theta_4(\sqrt{-3})`$ for $`B`$ odd and $`\theta_3(\sqrt{-3})`$ for $`B`$ even. By (8), $`\theta_0(w)`$ is $`q^*\, \theta_4(\sqrt{-3})`$ or $`(-2/p)\, q^*\, \theta_3(\sqrt{-3})`$.
+- $`4p^2 f w + p^2 e`$ has norm $`p^2`$ and is divisible by $`\bar q^2`$, so it is a unit times $`\bar q^2`$. Mod $`q`$ it is $`4f\sqrt{-3}`$. As $`p \equiv 1 \pmod{12}`$, every unit of $`\mathbb{Z}[\omega]`$ is a square mod $`q`$. So $`(f/p) = (\sqrt{-3}/q)_2 \equiv (-3)^{(p-1)/4}`$, and $`(2f/p) = (-12/p)_4`$.
+
+Hence
+
+```math
+\theta(\tau)^2 = (-12/p)_4\, \frac{q^*}{\sqrt p}\, |\theta(\tau)|^2, \qquad \theta(\tau + \tfrac12)^2 = (-12/p)_4\, (-2/p)\, \frac{q^*}{\sqrt p}\, |\theta(\tau + \tfrac12)|^2.
+```
+
+These are the phases of the second lines of (9) and (10). Their moduli are the first lines, with Ш the analytic order and $`6\, \theta_4(\sqrt{-3})^2/\Omega = \sqrt{9 + 6\sqrt3}/\pi`$ for the real period $`\Omega`$ of $`y^2 = x^3 + 1`$. ∎
+
 ### Law (13)
 
 Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^3 + y^3 = p`$, with $`c_{3p} = 9`$. This is the analytic order of Ш. PARI's $`L(E_p, 1)/\mathrm{ellbsd}(E_p)`$ agrees at the 47 primes below 2,000.
@@ -394,7 +419,8 @@ Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^
 
 ### Not proved
 
-- (5), (6), (9)–(12), (14) and (16)–(18) are checked only.
+- (5), (6), (11), (12), (14) and (16)–(18) are checked only.
+- In (9) and (10), the phases are proved. The $`L`$-value formulas are checked only, and so are the moduli and the third lines that rest on them.
 - (15) holds up to sign by Rodriguez Villegas and Zagier (RVZ). They prove $`\sqrt{S_p} \equiv \pm(\sqrt{-3})^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\, B_{(p-1)/9} \pmod p`$ and $`S_p < p/2`$.
 
 ## 3. Open questions
@@ -412,7 +438,7 @@ Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^
 The rest:
 
 - **(6), (11) and (12).** The same question, with base points $`\theta_4(i)`$, $`\theta_4(\sqrt{-3})`$ and $`\theta_3(\sqrt{-3})`$.
-- **(9) and (10).** The Fricke route fails. It takes $`\tau`$, of discriminant $`-3`$, to discriminant $`-48`$, and no element of $`\Gamma_0(4p^2)`$ maps it back.
+- **(9) and (10).** The $`L`$-value formulas, the first lines, are the analog of Guo–Ye–Yin at discriminant $`-3`$. With them, the second lines follow from the phases.
 - **The sign of $`Q_n`$.** At $`n = pq`$, splitting $`k`$ by $`p \mid k`$ and $`q \mid k`$ with Gauss's lemma gives $`Q_n = (\bar\pi_p/\pi_q)_2\, (\bar\pi_q/\pi_p)_2\, V\, Q_p Q_q`$. Here $`V`$ is the same half product over $`k`$ prime to $`n`$. Its square is the product over all $`k`$ prime to $`n`$, which the proof above makes 1, so $`V = \pm 1`$. $`V = +1`$ at 91 of the 210 pairs below 40,000, with no rule in $`p, q \bmod 12`$.
 - **The sign of $`M_p`$.** No classical rule gives it. Factorial symbols, characters of 2 and 3, 1,594 ternary forms, and weight 3/2 forms of level 36 to 576 all fail. (11) gives the sign only mod $`p`$.
 - **Mod p².** (18) lifts every Taylor law. Its factor is $`(\rho^{p-1})^{-1/2}`$ in the theta laws and $`(\rho^{p-1})^{-1/3}`$ in (15), with the factorial lifted to its Teichmüller value. What sets the exponent?

@@ -9,6 +9,11 @@ square roots of L(1) for y² = x³ + p³ and y² = x³ − 8p³.
     (10) L(E^(−2p), 1) = π·|θ(τ + ½)|²/(12^(1/4)·p),  θ(τ + ½)² = (−12/p)₄·4·Ш·θ₃(√−3)·θ₀(τ + ½),
          θ(τ + ½) = 2·θ₃(√−3)·(2/q)₃·M'_p·Q_q,  M'_p² = Ш
 
+The phases of the second lines of (9) and (10) follow from an Atkin–Lehner matrix: for w = (B + √−3)/(2p²), with
+B = b for τ and b + p² for τ + ½, and m = (B² + 3)/p², take x, z with p²x² + 4Bxz + 4mz² = 1. Then
+M = (p²x, −mz − Bx; 4p²z, p²x) maps w to −w̄, (2z/p) = (−12/p)₄, and θ(w)/θ̄(w) = (−12/p)₄ q*/√p, times (−2/p) at
+τ + ½. The script finds M by search and checks the last two.
+
 Here p ≡ 1 mod 12 is prime, b odd with b² ≡ −3 mod 4p², τ = (b + √−3)/(2p²), q ≡ 1 mod 3 the prime of norm p with
 q² | (b − √−3)/2, q* its associate ≡ 1 mod 2√−3, θ₀ = Σ e^(2πik²τ), θ = Σ (k/p) e^(2πik²τ), E^(p): y² = x³ + p³,
 c₂ its Tamagawa number at 2, Ш the analytic order of the Tate–Shafarevich group, (−12/p)₄ = (−12)^((p−1)/4) mod p,
@@ -16,7 +21,7 @@ c₂ its Tamagawa number at 2, Ш the analytic order of the Tate–Shafarevich g
 of primes ≡ 1 mod 3 and π_n ≡ 1 mod 3 the product of primes of Z[ω] above them, π_p = −(a + bω) with a ≡ 2, b ≡ 0 mod 3.
 
 Controls: (7) Q_n² = π_n, and Q_n = V·Q_p Q_q at n = pq; (8) q̄* for q*; (9) and (10) without (−12/p)₄, and (9)
-without (2/𝔓)₁₂.
+without (2/𝔓)₁₂; the phases without (−12/p)₄.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/hexagonal.py [--max 3000] [--max7 6000]
 """
@@ -91,6 +96,37 @@ def sym2(z, q, piq):
     return jacobi((x + y * omega_mod(piq, q)) % q, q)
 
 
+def atkin_lehner(p, B):
+    """(x, z, m) with p²x² + 4Bxz + 4mz² = 1, m = (B² + 3)/p²"""
+    m = (B * B + 3) // (p * p)
+    for z in range(-p, p + 1):
+        disc = 16 * B * B * z * z - 4 * p * p * (4 * m * z * z - 1)
+        r = math.isqrt(max(disc, 0))
+        if disc >= 0 and r * r == disc:
+            for sg in (1, -1):
+                if (-4 * B * z + sg * r) % (2 * p * p) == 0:
+                    return (-4 * B * z + sg * r) // (2 * p * p), z, m
+    return None
+
+
+def phase(p, b, half, t, qs, q4, c):
+    """the phase of θ(w) by the Atkin–Lehner matrix, w = τ or τ + ½"""
+    B = b + p * p if half else b
+    sol = atkin_lehner(p, B)
+    if sol is None:
+        return
+    x, z, m = sol
+    assert (p * p * x) ** 2 + (m * z + x * B) * 4 * p * p * z == p * p     # det M = p²
+    c["am"] += 1
+    c["asym"] += jacobi(2 * z % p, p) == q4
+    if abs(t) > 1e-9:
+        r = t / t.conjugate() * math.sqrt(p) / qs * (jacobi(-2, p) if half else 1)
+        k = "a10" if half else "a9"
+        c[k + "n"] += 1
+        c[k] += abs(r - q4) < 1e-8
+        c[k + "c"] += abs(r - 1) < 1e-8
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=3000)
@@ -107,7 +143,7 @@ def main():
     pari.set_real_precision(38)
     e0 = pari.ellinit([0, 0, 0, 0, 1])
     c = dict(rows=0, g0=0, g0c=0, gh=0, mu=0, muh=0, L=0, Lh=0, nz=0, sq=0, sqc=0, rt=0, rtc=0, nzh=0, sqh=0,
-             sqhc=0, rth=0)
+             sqhc=0, rth=0, am=0, asym=0, a9=0, a9c=0, a9n=0, a10=0, a10c=0, a10n=0)
     for p in (p for p in range(13, args.max, 12) if isprime(p)):
         lv, c2, sha = twist(pari, e0, p)
         lh, _, shah = twist(pari, e0, -2 * p)
@@ -121,6 +157,8 @@ def main():
             t, t0 = theta(p, b), theta(p, b, chi=False)
             th, th0 = theta(p, b, half=True), theta(p, b, chi=False, half=True)
             c["rows"] += 1
+            phase(p, b, False, t, qs, q4, c)
+            phase(p, b, True, th, qs, q4, c)
             c["g0"] += abs(t0 - qs * T4) < 1e-9 * abs(qs)
             c["g0c"] += abs(t0 - qs.conjugate() * T4) < 1e-9 * abs(qs)
             c["gh"] += abs(th0 - jacobi(-2, p) * qs * T3) < 1e-9 * abs(qs)
@@ -157,6 +195,10 @@ def main():
           f"(control) at {c['rtc']}")
     print(f"(10) L(E^(−2p), 1) at {c['Lh']}; θ(τ + ½)² at {c['sqh']} of the {c['nzh']} with Ш ≠ 0, without (−12/p)₄ "
           f"(control) at {c['sqhc']}; θ(τ + ½)/(2·θ₃(√−3)·(2/q)₃·Q_q) an integer with square Ш at {c['rth']}")
+    print(f"(9), (10) phases: M found at {c['am']} of {2 * c['rows']} (p, b, w), (2z/p) = (−12/p)₄ at {c['asym']}; "
+          f"θ(τ)/θ̄(τ) = (−12/p)₄ q*/√p at {c['a9']} of {c['a9n']} with θ ≠ 0, without (−12/p)₄ (control) at "
+          f"{c['a9c']}; θ(τ + ½)/θ̄(τ + ½) = (−12/p)₄ (−2/p) q*/√p at {c['a10']} of {c['a10n']}, without (control) at "
+          f"{c['a10c']}")
     om = float(pari.real(e0.omega()[0]))
     print(f"# 6·θ₄(√−3)²/Ω − √(9 + 6√3)/π = {6 * T4 ** 2 / om - math.sqrt(9 + 6 * S3) / math.pi:.1e}, Ω the real "
           f"period of y² = x³ + 1")

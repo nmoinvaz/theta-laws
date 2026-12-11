@@ -4,4 +4,5 @@
 (8) θ₀(τ) = q*·θ₄(√−3) at 198, with q̄* (control) at 0; θ₀(τ + ½) = (−2/p)·q*·θ₃(√−3) at 198; multiplier q* at 198 and (−2/p)·q* at 198, and at 1150 and 1150 of the 1150 q* = s + tω ≡ 1 mod 2√−3 with |s|, |t| ≤ 61
 (9) L(E^(p), 1) at 198; θ(τ)² at 164 of the 164 with Ш ≠ 0, without (−12/p)₄ (control) at 74; θ(τ)/(2√3·θ₄(√−3)·(2/𝔓)₁₂·Q_q) real with square c₂·Ш at 164, θ/(2√3·θ₄·Q_q) real (control) at 22
 (10) L(E^(−2p), 1) at 198; θ(τ + ½)² at 172 of the 172 with Ш ≠ 0, without (−12/p)₄ (control) at 66; θ(τ + ½)/(2·θ₃(√−3)·(2/q)₃·Q_q) an integer with square Ш at 172
+(9), (10) phases: M found at 396 of 396 (p, b, w), (2z/p) = (−12/p)₄ at 396; θ(τ)/θ̄(τ) = (−12/p)₄ q*/√p at 164 of 164 with θ ≠ 0, without (−12/p)₄ (control) at 74; θ(τ + ½)/θ̄(τ + ½) = (−12/p)₄ (−2/p) q*/√p at 172 of 172, without (control) at 66
 # 6·θ₄(√−3)²/Ω − √(9 + 6√3)/π = -2.2e-16, Ω the real period of y² = x³ + 1
