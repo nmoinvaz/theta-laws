@@ -8,15 +8,65 @@ import ThetaLaws.Poisson
 /-!
 # The finite arithmetic behind law (19)
 
-Core Lean only, no Mathlib. The proof of law (19) in `README.md` ("### Law (19)") has analytic steps and
-finite ones. This library formalizes the finite ones, where a sign or a constant could slip.
+Core Lean only, no Mathlib. `README.md`, "### Law (19)", proves (19) through Hecke's limit, Hecke's Fourier
+expansion and Poisson summation. Those analytic steps stay hypotheses. This library proves the finite facts
+they rest on, where a sign or a constant could slip. `ℤ[ω]` is modeled as integer pairs `a + bω` with
+`ω² = -1 - ω`, `ℤ[√3]` as pairs `a + b√3`, and `ℤ[ζ₂₄]` as `ℤ[x]/(x⁸ - x⁴ + 1)`.
 
-Formalized so far, in `ThetaLaws/Eisenstein.lean` (`ℤ[ω]` as integer pairs):
+## Formalized, by README step
 
-* `norm_mul`, `norm_add_two`, `norm_comb`, `conj_mul_comb`, `norm_alpha`: the norm identities of the Poisson
-  bullets, `N(γ + 2δ) = N(γ) + 2 Tr(γ̄δ) + 4N(δ)`, `α = q̄γ` and `N(α) = pN(γ)`.
-* `parity_odd`: for odd `m`, `(-1)^t = (-1)^{(N(γ) - p)/2}`.
-* `parity_even`: for even `m`, `(-1)^t = +1` exactly on `γ/2 ∈ 2ℤ[ω] ∪ (q + 2ℤ[ω])`.
-* `w_permutes_odd_classes`: multiplying by `ω` permutes the three odd classes mod 2 and keeps the norm.
-* `cube_sum`, `three_term_sum`, `orbit_sum`, `conj_w`: the cube-root sums of "Summing against φ".
+**Poisson, first bullet** (`α = q̄γ`, `N(α) = pN(γ)`, the phase):
+
+* `ZW.norm_mul`, `ZW.conj_mul_self`, `ZW.norm_comb`, `ZW.conj_mul_comb`, `ZW.norm_alpha`.
+* `basis_of_beta0`: if `q̄γ₀ = (b + √-3)/2` with `b` odd, then `{q, γ₀}` is a basis and `Tr(q̄γ₀) = b`.
+* `h_over_b`: `3h = (1 - 2x) b` in `ℤ[ω]/q`, from `u = (x + w²)/(x + w)` and `h = (1 + u)/(1 - u)`.
+* `poisson_phase`: `e^{πi htm/p} = e^{πi (1-2x)(N(γ) - pm²)/(6p)}` for every `m, t`, given `h` odd.
+
+**Poisson, second bullet** (odd `m` carry `η`; the odd classes sum alike):
+
+* `phase_exponent`, `phase_eta`: `i^{(2x-1)/3} = (-1)^x i = η` for `x ≡ 2 (mod 3)`.
+* `ZW.w_permutes_odd_classes`: multiplying by `ω` keeps the norm and cycles the three odd classes mod 2.
+
+**Poisson, third bullet** (the sign `(-1)^t` in `T'_u`):
+
+* `ZW.norm_add_two`: `N(γ + 2δ) = N(γ) + 2 Tr(γ̄δ) + 4N(δ)`.
+* `ZW.parity_odd`: odd `m` give `(N(γ) - p)/2 ≡ t (mod 2)`.
+* `ZW.parity_even`: `m'q + tγ₀ ∈ 2ℤ[ω] ∪ (q + 2ℤ[ω])` iff `t` is even.
+
+**Expansion** (Hecke's coefficients, checked exactly):
+
+* `bracket_a`, `bracket_b`, `bracket_c`: the 2-adic brackets of the divisor sums, for every `e ≥ 1`.
+* `inS_iff`: the test for `β ≡ ζ (mod 2√-3)`.
+* `coef_periodic`, `cTw_periodic`: the class weights depend only on `p, x, j, k` mod 6 (mod 24 for `E'`), so
+  the checks at `p = 7` (and 13, 19, 73 for `E'`) and `x < 24` cover every prime and every line.
+* `expansion_E1_E2`: `(2√3ν/π) E_{1,2} = a ± √3 ηα` coefficient by coefficient for `M ≤ 200`.
+* `expansion_E0`: `(2√3ν/π) E_0 = conj Θ_K(z/3)`, the closing remark.
+* `expansion_constant`, `expansion_twist_constant`: the constant terms, given the cotangent values.
+* `expansion_sum_S`: the weights enter through `sin(πnj/3)` over `j ∈ {1, 4}`, and `S(M) = 3r(M)` for even `M`.
+* `chi8_line`, `chi8_one`: `(-2/Nβ)` is `+1` for `8 ∣ k`, `-1` for `k ≡ 4 (mod 8)` and
+  `-(-1/(k/2) j p (2x - 1))` for `k ≡ 2 (mod 4)`; `chi8_line_eta` rewrites the last as `(-1/p)(-1)^x (-1/(k/2) j)`.
+* `expansion_twist`: `(2√3ν/π) E' = a' + (-1/p) ηα'` coefficient by coefficient for `M ≤ 200`, in `ℤ[ζ₂₄]`.
+
+**Per-line identity and summing against `φ`:**
+
+* `line_comb`: `(√3 + 1)(a + √3 h) + (√3 - 1)(a - √3 h) = 2√3 (a + h)`, in any commutative ring.
+* `ZS.c_one`, `ZS.c_w`, `ZS.c_ratio`, `ZS.c_w_pos`: `3(√3 + 1)/√(2√3) = √(9 + 6√3)` and
+  `3(√3 - 1)/√(2√3) = √(6√3 - 9)`, with `6√3 - 9 > 0`.
+* `ZW.cube_sum`, `ZW.orbit_sum`: `Σ_λ φ(u) E_m(𝔟_λ) = 0` unless `φ(w) = ω^{m-1}`.
+* `ZW.three_term_sum`, `ZW.conj_cube_root`, `ZW.conj_w`: `Σ_r φ(r) R(r) = 3θ_φ(τ)` iff `φ(w) = ω²`, and
+  `ω̄/ω = ω`.
+
+**The instance `p = 13`** (`ThetaLaws/Poisson.lean`): `b9_fails` (`b = 9` has `b² + 3 = 84 ≢ 0 mod 676`),
+`b13` (the odd roots are 45, 293, 383, 631), `setup13` (`q = 4 + ω`, `γ₀ = 7 + 2ω`, `q̄γ₀ = 23 + ω`,
+`q̄² ∣ β₀`), and `parity_odd13`, `parity_even13`.
+
+## Not formalized
+
+* Hecke's limit at `s = 1`, and the reduction of `L(E ⊗ φ, 1)` to `Σ_λ φ(u) E(𝔟_λ)`: that each `β` prime to `p`
+  lies in one `𝔟_λ`, that `λ ↦ u` is onto, and the cancellation of `β ∈ pℤ[ω]`.
+* Hecke's Fourier expansion of `Σ c(j, k)/(j + kz)`. Its coefficient formula is taken as given, with
+  `cot(π/6) = √3` and `Σ_{a ≡ 1 (6)} cot(πa/24) = 4√3` for the constant terms.
+* Poisson summation, its Gaussian factor, and `|θ_φ|² = Σ_u φ(u) T_u`.
+* The coefficient checks stop at `M ≤ 200`. The brackets are proved for every `e`, but the multiplicativity
+  that joins them to `r(M)` at every `M` is not.
 -/
