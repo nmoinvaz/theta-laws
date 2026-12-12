@@ -59,5 +59,6 @@ S="uv run --with sympy --with mpmath python"
   echo "## proofs/cubic_theta/epsilon.py"; $U python proofs/cubic_theta/epsilon.py 2>&1 | grep -v "PARI stack"
   echo "## proofs/cubic_theta/lift.py 330"; $U python proofs/cubic_theta/lift.py 330 2>&1 | grep -v "PARI stack"
 } > results/proofs_cubic_theta.txt
+{ echo "## proofs/quartic/comparison.py 17 41 73 89 97 113"; $U python proofs/quartic/comparison.py 17 41 73 89 97 113 2>&1 | grep -v "PARI stack"; } > results/proofs_quartic.txt
 # slower, one at a time: qcheck_hex.py 13 37 61; DPS=420 qcheck_hex2.py 13 37;
 # propA_check.py 17 41; PROPA_DPS=700 propA_check.py 73; DPS=160 mod_p2_check.py 5; DPS=1000 mod_p2_check.py 13

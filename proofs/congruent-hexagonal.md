@@ -283,6 +283,27 @@ The scripts in [proofs/np](np) check each step, output in [proofs_np.txt](../res
 
 $`a_N = +(A-2B)_N`$ and $`a'_N = +(C-2D)_N`$ at all 344 cases.
 
+## The U and W congruences of (24) and (25)
+
+Let $`p \equiv 1 \pmod 8`$, $`m = (p-1)/8`$, $`\varphi = (\cdot/\pi_p)_4`$, and notation as in the proof of (5), with $`\mathfrak P`$ over $`\bar\pi_p`$. $`U`$ and $`W`$ are the theta quotients of (24) and (25).
+
+1. **Characters.** $`(k/\pi_p)_4 \equiv k^{2m} \pmod{\pi_p}`$, and for rational $`k`$ the symbol mod $`\bar\pi_p`$ is its conjugate, so $`\varphi(k) \equiv k^{6m}`$ and $`\bar\varphi(k) \equiv k^{2m} \pmod{\mathfrak P}`$. Hence $`\vartheta_\varphi \vartheta_{\bar\varphi} \equiv D^{3m}\Theta \cdot D^m\Theta`$ coefficientwise. The product has integer coefficients, as conjugation swaps its two factors.
+2. **Comparison.** $`\vartheta_\varphi\vartheta_{\bar\varphi}\, E_{p-1}^{4m+1}`$ on $`\Gamma_1(4p^2)`$ and $`\nabla^{3m}\Theta \cdot \nabla^m\Theta`$ at level 4 both have weight $`1 + 4m(p+1)`$ and congruent $`q`$-expansions. As in step 2 of the proof of (16), Katz at level $`4p^2`$ and Guerzhoy–Mertens–Rolen Prop. 3.2 give $`\vartheta_\varphi\vartheta_{\bar\varphi}(\tau_p)\, E_{p-1}(\tau_p) \equiv \partial^{3m}\Theta(\tau_p)\, \partial^m\Theta(\tau_p) \pmod{\mathfrak P}`$, both divided by $`\theta_3(i)^{2p}`$. The weight repair is the level 1 form $`E_{p-1}`$, so no character and no Gauss sum enters.
+3. **Automorphy.** Step 4 of the proof of (5) at index $`j`$: $`\partial^j\Theta(\tau_p) = 2^j\, \pi_p^{1+4j}\, \theta_3(i)^{1+4j}\, T^{(j)}_{\theta_3}(i)`$.
+4. **Period.** $`E_{p-1}`$ and $`\tilde E^2`$ are $`\equiv 1 \pmod p`$ of weight $`p - 1`$, so at the test object both are $`c^{-(p-1)}`$ mod $`\mathfrak P`$ (Katz 5.10.1). By step 5 of the proof of (5), with $`P_p^2 = \pi_p`$ and $`(-i)^{4m} = 1`$, $`E_{p-1}(\tau_p) \equiv \pi_p^{2(p-1)}\, \theta_3(i)^{2(p-1)}\, \pi_p`$.
+5. **Assembly.** $`8U = \vartheta_\varphi\vartheta_{\bar\varphi}(\tau_p) / (\theta_3(i)^2\pi_p) \equiv 2^{4m}\, T^{(m)}_{\theta_3}(i)\, T^{(3m)}_{\theta_3}(i)`$, and $`2^{4m} \equiv (2/p) = 1`$. ∎
+
+At $`\tau_p + \frac12`$ the steps run as for (6): $`\partial^j\Theta(\tau_p + \frac12) = 2^j\, \pi_p^{1+4j}\, \theta_4(i)\, \theta_3(i)^{4j}\, T^{(j)}_{\theta_4}(i)`$, and $`E_{p-1}`$ has the same value mod $`\mathfrak P`$ there. That gives $`2W \equiv T^{(m)}_{\theta_4}(i)\, T^{(3m)}_{\theta_4}(i)`$. Both congruences hold mod $`\mathfrak P`$. Where $`U`$ and $`W`$ are integers, as at every prime checked, they hold mod $`p`$.
+
+[comparison.py](quartic/comparison.py) checks each step at the 6 primes $`p \equiv 1 \pmod 8`$ from 17 to 113, at $`\tau_p`$ and $`\tau_p + \frac12`$, output in [proofs_quartic.txt](../results/proofs_quartic.txt):
+
+| Step | Cases | Holds | Control |
+|---|---|---|---|
+| 1, $`\varphi \equiv k^{6m}`$ | 6 primes | 6 | the other prime: 0 |
+| 3, $`\partial^j\Theta`$ over its factors is $`T^{(j)}`$, computed at $`i`$ | 12 | 12 | $`\theta_3 \leftrightarrow \theta_4`$: 0 |
+| 4, $`E_{p-1}(z) / (\theta_3(i)\pi_p)^{2(p-1)}`$ rational and $`\equiv \pi_p`$ | 12 | 12 | the other prime: 0 |
+| 2, the comparison | 12 | 12 | the other prime: 8, all where $`U`$ or $`W`$ is 0 |
+
 ## The theta lines of (18)
 
 The proof of (5) runs mod $`\mathfrak P^2`$ once Katz's comparison holds mod $`p^2`$ at level $`4p^2`$. Two lemmas give that. Numbers are from Katz, *p-adic properties of modular schemes and modular forms*. He states 2.4 and 5.10 for $`\Gamma(N)^{\rm arith}`$; they are used here for $`\Gamma_\infty(N)^{\rm arith}`$, whose moduli space $`\Gamma(N)^{\rm arith}`$ covers.
@@ -313,6 +334,9 @@ The text of 5.10.6 and 1.3.7 in the scan is illegible at the sign. The sign abov
 The only $`p`$-adic quantity that mod $`p`$ does not see is $`P_p^{1-p} = \pi_p^{-(p-1)/2}`$. That is why the factor is $`\rho^{-(p-1)/2}`$, tied to the weight $`k`$ of $`E^{(2)}`$.
 
 The same proof gives the lines of (6) at $`\tau_p + \frac12`$, and of (11) and (12) over $`\mathbb Z[\omega]`$. In each, the constant mod $`p^2`$ is exactly the $`p`$-th power of the constant of the mod $`p`$ proof: the period enters through $`\tilde E^p`$, and the other factors are $`\pm 1`$, roots of unity with $`\zeta^p = \zeta`$ ($`p \equiv 1 \pmod 4`$, and mod 12 over $`\mathbb Z[\omega]`$), or the $`p`$-th powers of fixed numbers such as $`2^m`$. So its residue mod $`p^2`$ is the $`p`$-th power of its residue mod $`p`$, which is what (18) lists.
+
+
+**(24) and (25).** The proof of their $`U`$ and $`W`$ congruences runs mod $`\mathfrak P^2`$ with index $`pm`$, as $`\varphi(k) = \varphi(k)^p \equiv k^{6pm} \pmod{\mathfrak P^2}`$, and with $`E_{p-1}^p \equiv 1 \pmod{p^2}`$ as the weight repair. Its value is $`E_{p-1}(\tau_p)^p`$, and step 4 gives $`E_{p-1}(\tau_p)^p \equiv \bigl(\pi_p^{2(p-1)}\theta_3(i)^{2(p-1)}\bigr)^p \pi_p^p \pmod{\mathfrak P^2}`$. The assembly leaves $`8U \equiv 2^{4pm}\, \pi_p^{-(p-1)}\, T^{(pm)}_{\theta_3}(i)\, T^{(3pm)}_{\theta_3}(i)`$ with $`2^{4pm} \equiv 1 \pmod{p^2}`$, and $`\pi_p^{-(p-1)} = \rho^{-(p-1)}`$ at $`\mathfrak P^2`$: the line of (18). $`W`$ is the same.
 
 **(16).** With the proof of (16) above, the lines of (16) follow at tame level $`4n^2`$. Take $`G = \Theta\,\theta_n`$ of weight 1 in the corollary, with $`\Theta^2`$ as the unit. By Leibniz and Faà di Bruno, $`\Theta^{2M+1} D^{pm}\theta_n`$ is a polynomial in the derivatives of $`G`$ and $`\Theta^2`$ once $`M \ge pm`$, and $`\partial`$ obeys the same rules. ($`\theta_n^2`$ is no unit in general: $`\theta_n(\tau_N) = 0`$ when $`(A - 2B)_n = 0`$.) The assembly gives $`a_N \equiv \varepsilon\, \delta_p\, 2^{pm}\, \pi_p^{-(p-1)/2}\, \pi_n^{-p(p-1)}\, E^+_{pm}(n) \pmod{\mathfrak P^2}`$. Here $`\pi_n^{p(p-1)} \equiv 1`$, $`\pi_p^{-(p-1)/2} = \rho^{-(p-1)/2}`$, and $`\varepsilon\delta_p 2^{pm}`$ is the $`p`$-th power of $`\varepsilon\delta_p 2^m \equiv r^m \pi_n(r)^{2m}`$, which is $`\tilde r^{pm}\pi_n(\tilde r)^{2pm}`$ mod $`p^2`$.
 
