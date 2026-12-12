@@ -1,0 +1,3 @@
+(31) J′(m) − 3K′(m) = J(2m) − I(2m) at every m < 4,000,000: m ≡ 1 mod 3 at 1,333,333 of 1,333,333, with the sign flipped (control) at 725,811; m ≡ 2 mod 3 (control) at 111,128 of 1,333,333
+# squarefree n < 30,000, n ≡ 3 mod 4, with 1 to 3 prime factors, all ≡ 1 mod 3: 1336 n, 3888 (n, b); by factors mod 12: 7: 1636, 1·7: 1892, 1·1·7: 200, 7·7·7: 160; I(2n) = J(2n) at 724
+(31) Σ (−4/k)(k/n) e^(πik²τ/2) = ¼·θ₃(√−3)·(2/q)₃·i^((b+1)/2)·(−1)^((v−1)/2)·∏ν_p·(I(2n) − J(2n))·Q_q at 3888 of 3888; without (−1)^((v−1)/2) (control) at 2306; with ∏(−1)^((v_p−1)/2) (control) at 3024; without (h_p + 2)(v_p − 1)/4 (control) at 3230
