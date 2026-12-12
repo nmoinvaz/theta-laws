@@ -121,7 +121,9 @@ def theta(n, b, chi=True, half=False):
     m = 2 * n * n
     k = np.arange(1, 7 * n + 1, dtype=np.int64)
     ch = np.array([jacobi(j, n) for j in range(n)])[k % n] if chi else np.ones(len(k))
-    ph = (k * k % m) * (b % m) % m
+    x = k * k % m
+    b1, b0 = divmod(b % m, 1 << 20)                                     # split so k²·b mod m fits in int64
+    ph = ((x * b1 % m) * (1 << 20) + x * b0) % m
     t = ch * (-1.0) ** (k * half) * np.exp(1j * np.pi * ph / (n * n)) * np.exp(-np.pi * S3 * k.astype(float) ** 2
                                                                              / (n * n))
     return complex(2 * np.sum(t) + (0 if chi else 1))
