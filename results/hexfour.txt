@@ -1,0 +1,7 @@
+# products n < 400,000 of four primes ≡ 1 mod 3 with nonzero counts: 12 at n ≡ 1 mod 4, 21 at n ≡ 3 mod 4; the smallest 3 of each
+(30) n = 144,781 = 7·13·37·43: first line at 16 of 16 b, second at 16; controls 8, 0, 8, 8, 8
+(30) n = 205,933 = 7·13·31·73: first line at 16 of 16 b, second at 16; controls 8, 0, 16, 0, 16
+(30) n = 271,453 = 7·13·19·157: first line at 16 of 16 b, second at 16; controls 8, 0, 8, 8, 8
+(31) n = 53,599 = 7·13·19·31: at 16 of 16 b; controls 8, 16, 8
+(31) n = 74,347 = 7·13·19·43: at 16 of 16 b; controls 8, 16, 8
+(31) n = 115,843 = 7·13·19·67: at 16 of 16 b; controls 8, 16, 8
