@@ -29,6 +29,7 @@ uv run --with numpy --with mpmath --with cypari2 python laws/lift.py --odd 800 >
 uv run --with numpy --with mpmath --with cypari2 python laws/rvz7.py > results/rvz7.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/rvz7b.py --lmax 10000 > results/rvz7b.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/rvz7c.py > results/rvz7c.txt
+uv run --with numpy --with mpmath --with cypari2 python laws/rvz7d.py > results/rvz7d.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/ringclass.py > results/ringclass.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/fermat.py > results/fermat.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/sextic.py > results/sextic.txt

@@ -1,0 +1,5 @@
+(41) at the odd k ≤ 161: 8^m C(2m + 1) = 1, -5, 89, -573, 204785, 5902155, 432848073, -32265257325, …
+  8^m C(2m + 1) an integer: 81/81; its square = PARI's c² at 81/81 (c² to relative error 6.3e-77, functional equations to 2^-283)
+  controls: θ₄ for θ₃ at 1, θ₂ at 1, z₇ for √−7 at 1
+(38) with its sign, at the 1125 primes p ≡ 1 mod 4 below 20000: B₂(p) = 0 at 74, p | C(2m + 1) exactly there at 1125/1125
+  S(χ)(r) B₂(p) ≡ ε C(2m + 1): 1125/1125; controls: ε = 1 at 600, (−2)^m for ε at 326
