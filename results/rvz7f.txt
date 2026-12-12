@@ -10,6 +10,11 @@
   p     573/573    499/499                        205       131/242
   2p    573/573    498/498                        210       138/246
 
+  third line, (p/7) = −1, at Θ(d) ≢ 0 mod p
+  d    sign       controls: square root that is a square  no (−1)^m
+  p     509/509                                  249           
+  2p    523/523                                  255        245
+
   fourth line, at Θ(p) Θ(2p) ≢ 0 mod p
   (p/7)  holds      control: no (−1)^{m+1}
   +       430/430                      213

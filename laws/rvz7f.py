@@ -13,17 +13,20 @@ representations. For p ≡ 3 mod 4 prime, p ≥ 11, m = (p − 3)/4, and Z₄(m)
     (45) L(d) = (3 − (p/7))/2 · Θ(d)²                                      d = p, 2p
          Z₄(m)² ≡ (p/7) (−7)^m L(p),   Z₈(m)² ≡ (p/7) (−7)^m L(2p)         (mod p)
          Z₄(m) ≡ −(−1)^{Θ(p)/2} σ Θ(p),   Z₈(m) ≡ −(−1)^{Θ(2p)/2} σ Θ(2p)   at (p/7) = 1
+         Z₄(m) ≡ −σ Θ(p),                 Z₈(m) ≡ (−1)^m σ Θ(2p)             at (p/7) = −1
          Z₄(m) Θ(2p) ≡ (−1)^{m+1} Z₈(m) Θ(p)
 
-with σ = (−7)^{m/2} at even m, and σ = (−7)^{(m−1)/2} (x/7) x/y at odd m, where p = x² + 7y², y ≡ 1 mod 4. Θ(d) is
-even at (p/7) = 1. With (44) at k = (p + 1)/2, the second line says the central values of ψ^p ⊗ (−4/·) and
-ψ^p ⊗ (−8/·) are, mod p, those of E^(p) and E^(2p).
+with σ = (−7)^{m/2} at even m, and σ = (−7)^{(m−1)/2} (x/7) x/y at odd m, where p = x² + 7y², y ≡ 1 mod 4, at
+(p/7) = 1. At (p/7) = −1, σ = (α²/√−7)^{(p+1)/4} in Z[α]/p = F_p², α = (1 + √−7)/2; σ lies in F_p and does not
+change with α ↦ ᾱ. Θ(d) is even at (p/7) = 1. With (44) at k = (p + 1)/2, the second line says the central values
+of ψ^p ⊗ (−4/·) and ψ^p ⊗ (−8/·) are, mod p, those of E^(p) and E^(2p).
 
 The script takes Z₄(m), Z₈(m) mod p from taylor_quad() over F_p[√−7] and F_p[√7], L(E^(d), 1) from PARI's ellL1,
 and r_Q(d) from the theta series of the four forms, at every prime p ≡ 3 mod 4 with 11 ≤ p < --max.
 
 Controls: the count with the other class's forms; the second line without (−7)^m, without (p/7), and with the other
-twist; the third without (−1)^{Θ/2}, and without (x/7); the fourth without (−1)^{m+1}.
+twist; the third without (−1)^{Θ/2}, and without (x/7); at (p/7) = −1, the square root (−2(−7)^m)^{(p+1)/4} that is a
+square mod p for σ, and Z₈ without (−1)^m; the fourth without (−1)^{m+1}.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/rvz7f.py [--max 20000] [--jobs 4]
 """
@@ -106,6 +109,24 @@ def sigma(p, m, sign7=True):
     return pow(-7, (m - 1) // 2, p) * (legendre(x, 7) if sign7 else 1) * x * pow(y, -1, p) % p
 
 
+def sigma_inert(p):
+    """σ of (45) at (p/7) = −1: (α²/√−7)^((p+1)/4) in F_p[√−7], α = (1 + √−7)/2"""
+    def mul(u, v):
+        return (u[0] * v[0] - 7 * u[1] * v[1]) % p, (u[0] * v[1] + u[1] * v[0]) % p
+
+    h = pow(2, -1, p)
+    a2 = mul((h, h), (h, h))
+    x = mul(a2, (0, -pow(7, -1, p)))                                    # 1/√−7 = −√−7/7
+    r, e = (1, 0), (p + 1) // 4
+    while e:
+        if e & 1:
+            r = mul(r, x)
+        x = mul(x, x)
+        e >>= 1
+    assert r[1] == 0
+    return r[0]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=20000)
@@ -156,6 +177,14 @@ def main():
                     if m % 2:
                         c[key, "sign n odd"] += 1
                         c[key, "sign no (x/7)"] += (zz + (-1) ** (t // 2) * sigma(p, m, False) * t) % p == 0
+            elif t % p:
+                s = sigma_inert(p)
+                e = -1 if i == 0 else (-1) ** m
+                qr = pow(-2 * pow(-7, m, p), (p + 1) // 4, p)
+                c[key, "sign n"] += 1
+                c[key, "sign"] += (zz - e * s * t) % p == 0
+                c[key, "sign qr"] += (zz - e * qr * t) % p == 0
+                c[key, "sign no (-1)^m"] += (zz + s * t) % p == 0
         if T[0] % p and T[1] % p:
             c[cl, "prod n"] += 1
             c[cl, "prod"] += (Z[p][0] * T[1] - (-1) ** (m + 1) * Z[p][1] * T[0]) % p == 0
@@ -176,6 +205,12 @@ def main():
         k = (i, "+")
         print(f"  {['p', '2p'][i]:3s}  {c[k, 'Θ even']:4d}/{c[k]:<4d}  {c[k, 'sign']:4d}/{c[k, 'sign n']:<4d}"
               f"  {c[k, 'sign no 2']:24d}  {c[k, 'sign no (x/7)']:8d}/{c[k, 'sign n odd']}")
+    print("\n  third line, (p/7) = −1, at Θ(d) ≢ 0 mod p")
+    print("  d    sign       controls: square root that is a square  no (−1)^m")
+    for i in (0, 1):
+        k = (i, "−")
+        print(f"  {['p', '2p'][i]:3s}  {c[k, 'sign']:4d}/{c[k, 'sign n']:<4d}  {c[k, 'sign qr']:34d}  "
+              f"{c[k, 'sign no (-1)^m'] if i else '':>9}")
     print("\n  fourth line, at Θ(p) Θ(2p) ≢ 0 mod p")
     print("  (p/7)  holds      control: no (−1)^{m+1}")
     for cl in "+−":
