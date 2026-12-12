@@ -21,6 +21,7 @@ $py laws/hexrv3.py > results/hexrv3.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/hexwt.py > results/hexwt.txt
 $py laws/hexeta.py > results/hexeta.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/hexsq.py > results/hexsq.txt
+$py laws/hexsq_sign.py > results/hexsq_sign.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/lemsq.py > results/lemsq.txt
 $py laws/hexfour.py > results/hexfour.txt
 $py laws/lemrv.py > results/lemrv.txt

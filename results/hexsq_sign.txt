@@ -1,0 +1,18 @@
+(46) at the 1125 primes p ≡ 1 mod 4 below 20000, at both primary μ of each
+
+  I(p) − J(p): line 1
+  class           (p, μ)  count 0  (46)          p | the integer exactly at 0  controls: no Δ  Δ = (μ*/3)  no (2/p)
+  p ≡ 1 mod 12      1110       94   1110/1110     1110/1110                           614         554       590
+  p ≡ 5 mod 12      1140        0   1140/1140     1140/1140                           568        1140       578
+
+  I(2p) − J(2p): line 2
+  class           (p, μ)  count 0  (46)          p | the integer exactly at 0  controls: no Δ  Δ = (μ*/3)  no (p/3)
+  p ≡ 1 mod 12      1110      136   1110/1110     1110/1110                           629         620      1110
+  p ≡ 5 mod 12      1140        0   1140/1140     1140/1140                           568        1140         0
+
+  J(p) − 2K(p): line 3
+  class           (p, μ)  count 0  (46)          p | the integer exactly at 0  controls: no Δ₃  no (−1)^⌊p/8⌋  neither
+  p ≡ 1 mod 24       534       92    534/534       534/534                            297         308       315
+  p ≡ 13 mod 24      576       62    576/576       576/576                            309         318       329
+  p ≡ 5 mod 24       562        0    562/562       562/562                            562         268       268
+  p ≡ 17 mod 24      578        0    578/578       578/578                            578         286       286
