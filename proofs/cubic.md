@@ -262,9 +262,68 @@ Where $`T`$ is an integer, as at every prime checked, this holds mod $`p`$. At $
 
 [sextic.py](cubic_theta/sextic.py) checks the rewriting of $`R_\varphi`$, $`R_{\bar\varphi}`$ and $`T`$ through $`\eta_\varphi`$ at all 17 primes $`p \equiv 1 \pmod{36}`$ below 1,600 (control without $`\varphi(6)`$: 2, both where $`\varphi(6) = 1`$), $`w_1 \equiv \omega \pmod{\pi_1}`$ (control $`\bar\pi_1`$: 0), and the congruence, at the 10 with $`T \ne 0`$ (control $`-B B`$: 0).
 
+## Law (47)
+
+Let $`a(\tau) = \sum_{m,n} q^{m^2 + mn + n^2}`$, $`b = \eta(\tau)^3/\eta(3\tau)`$ and $`c = 3\eta(3\tau)^3/\eta(\tau)`$ be the Borweins' cubic theta functions. They satisfy
+
+```math
+a^2 = \tfrac12\bigl(3E_2(3\tau) - E_2(\tau)\bigr), \qquad a^3 = b^3 + c^3, \qquad E_4 = a\,(a^3 + 8c^3), \qquad a(\tau) = b(\tau) + 3c(3\tau),
+```
+
+and $`a(-1/3\tau) = -i\sqrt3\, \tau\, a(\tau)`$ by Poisson summation. Put
+
+```math
+t = \frac{a}{2c}, \qquad G = \frac{c^2}{6}, \qquad \Psi = E_2 - a^2, \qquad F_b = \eta(3\tau)^3, \qquad F_c = t F_b = \tfrac16\, a\, \eta,
+```
+
+on $`\Gamma_0(3)`$. $`\Psi`$ transforms as $`E_2`$ does, and $`\Psi^* = E_2^* - a^2`$ has weight 2. On weight $`k`$ let $`\mathcal D = D - \tfrac{k}{12}\Psi`$. Define $`\mathcal D^{[n]}`$ as Zagier's $`\vartheta^{[n]}`$ with $`\Psi`$ for $`E_2`$: $`\mathcal D^{[0]} f = f`$, $`\mathcal D^{[1]} f = \mathcal D f`$ and
+
+```math
+\mathcal D^{[n+1]} f = \mathcal D\, \mathcal D^{[n]} f - n(k + n - 1)\, \frac{\Psi^2 - 12 D\Psi}{144}\, \mathcal D^{[n-1]} f.
+```
+
+Let $`\rho_3 = (\omega - 1)/3`$, so $`\tau_1 = 9\rho_3 + 4`$.
+
+1. **Derivatives.** From $`24\, D\eta = E_2\, \eta`$ and the first identity, $`12\, Dc = c\,(E_2 + 3a^2)`$ and $`8\, DF_b = F_b\,(E_2 + 2a^2)`$. With $`a^3 = b^3 + c^3`$, $`12\, Da = a\Psi + 4c^3`$. With Ramanujan's $`12\, DE_2 = E_2^2 - E_4`$ and the third identity, $`\Psi^2 - 12D\Psi = 16ac^3`$. Hence
+
+```math
+Dt = (1 - 8t^3)\, G, \qquad \mathcal D G = 16t^2 G^2, \qquad \mathcal D F_b = 9t^2 G\, F_b, \qquad \frac{\Psi^2 - 12D\Psi}{144} = 8tG^2.
+```
+
+2. **Recursion.** For a polynomial $`x`$, $`\mathcal D\bigl(x(t)\, G^n F_b\bigr) = \bigl((1 - 8t^3)\, x' + (16n + 9)\, t^2 x\bigr)\, G^{n+1} F_b`$. As $`n(n + \tfrac12) \cdot 8t = 4n(2n + 1)\, t`$, RVZ's recursion gives
+
+```math
+\mathcal D^{[n]} F_b = b_n(t)\, G^n F_b, \qquad \mathcal D^{[n]} F_c = c_n(t)\, G^n F_b.
+```
+
+3. **Zagier's formula.** On weight $`k`$, $`\partial = \mathcal D + \tfrac{k}{12}\Psi^*`$, and $`\partial \Psi^* = \tfrac{1}{12}\Psi^{*2} - \tfrac{1}{12}(\Psi^2 - 12D\Psi)`$. By induction on $`n`$, as in Zagier §5.2 for $`E_2^*`$,
+
+```math
+\partial^n f = \sum_{r=0}^{n} \binom{n}{r} (k + r)_{n-r} \Bigl(\frac{\Psi^*}{12}\Bigr)^{n-r} \mathcal D^{[r]} f,
+```
+
+with $`(x)_m`$ the rising factorial. In the step from $`n`$ to $`n + 1`$, the terms in $`\Psi^2 - 12D\Psi`$ cancel, and the rest is Pascal's rule.
+4. **At $`\rho_3`$.** $`\gamma = \bigl(\begin{smallmatrix} -1 & -1 \\ 3 & 2 \end{smallmatrix}\bigr) \in \Gamma_0(3)`$ fixes $`\rho_3`$, and $`a(\gamma\tau) = (2/3)(3\tau + 2)\, a(\tau)`$ with $`(2/3)(3\rho_3 + 2) = -e^{\pi i/3} \ne 1`$. So $`a(\rho_3) = 0`$. $`\rho_3 = -1/(\omega + 2)`$ is equivalent to $`\omega`$ under $`SL_2(\mathbb{Z})`$, so $`E_2^*(\rho_3) = 0`$. Hence $`t`$ and $`\Psi^*`$ vanish at $`\rho_3`$, and steps 2 and 3 give, for $`f = F_b - 2F_c`$,
+
+```math
+\frac{\partial^n f}{f}(\rho_3) = \bigl(b_n(0) - 2c_n(0)\bigr)\, G(\rho_3)^n.
+```
+
+5. **Fricke.** $`\eta(-1/\tau) = \sqrt{-i\tau}\, \eta(\tau)`$, the law of $`a`$ under $`\tau \mapsto -1/3\tau`$ and the fourth identity give $`f(-1/3\tau) = -9\, (-i\tau)^{3/2}\, \eta(9\tau)^3`$. $`\partial`$ commutes with the weight-$`k`$ action of $`GL_2^+(\mathbb{R})`$ (RVZ §4). Apply it to $`\tau \mapsto -1/3\tau`$, $`\tau \mapsto 9\tau`$ and $`\tau \mapsto \tau + 5`$. As $`-1/(3(\rho_3 + 1)) = \rho_3`$ and $`9(\rho_3 + 1) = \tau_1 + 5`$,
+
+```math
+\frac{\partial^n \eta^3}{\eta^3}(\tau_1) = \Bigl(\frac{G(\rho_3)}{27\, (\rho_3 + 1)^2}\Bigr)^{n} \bigl(b_n(0) - 2c_n(0)\bigr).
+```
+
+6. **Normalization.** $`\partial\eta^3/\eta^3 = E_2/8 - 3/(8\pi y) = E_2^*/8`$ everywhere, and $`b_1(0) - 2c_1(0) = -2`$. So $`G(\rho_3)/(27(\rho_3 + 1)^2) = -E_2^*(\tau_1)/16`$. By the recursion, $`b_n`$ has only powers $`t^j`$ with $`j \equiv -n \pmod 3`$ and $`c_n`$ only $`j \equiv 1 - n`$. So $`b_n(0) = 0`$ unless $`n \equiv 0 \pmod 3`$, and $`c_n(0) = 0`$ unless $`n \equiv 1`$. This is (47). ∎
+
+The same steps for $`F_b`$ alone give $`\partial^n\eta^3/\eta^3(\omega) = (G(\rho_3)/3)^n\, b_n(0)`$, RVZ's second branch as their Theorem 4 has it.
+
+[branch.py](cubic_theta/branch.py) checks each step, each with a failing control. The four identities hold as $`q`$-series to $`q^{599}`$, past Sturm's bound, so they are proved. The law of $`a`$ and of $`f`$ under $`\tau \mapsto -1/3\tau`$ hold at 20 random points, and the derivatives of step 1 at 20 more. Step 2 is checked as polynomials to $`n = 24`$, and step 3 formally to $`n = 6`$, with $`k`$ a variable. $`a(\rho_3)`$, $`E_2^*(\rho_3)`$ and the constant of step 6 are checked to 40 digits. Steps 2 to 4 together are checked through RVZ's Proposition 1: the Taylor coefficients of $`(1 - w)^{-3/2} f\bigl((\rho_3 - \bar\rho_3 w)/(1 - w)\bigr)`$ give $`\partial^n f/f(\rho_3)`$ for $`n \le 24`$, for $`F_b`$ and $`F_b - 2F_c`$. [eta27.py](../laws/eta27.py) checks (47) exactly to $`n = 240`$.
+
 ## The T congruence of (23)
 
-This proof rests on (47), which is checked only. Let $`p \equiv 19 \pmod{36}`$, $`\varphi = (\cdot/\pi_1)_6`$ and $`e = (p-1)/6`$, which is odd, so $`\varphi(-1) = -1`$. Let $`\mathfrak P`$ be a prime over $`\pi_1`$ and $`s_3 = 1 + 2w_1`$, the image of $`\sqrt{-3}`$. With $`b' \equiv 9 \pmod{36}`$, put $`w_R = \tau_R/3`$ and $`z_V = 3\tau_R/p^2`$. Let
+This proof uses (47). Let $`p \equiv 19 \pmod{36}`$, $`\varphi = (\cdot/\pi_1)_6`$ and $`e = (p-1)/6`$, which is odd, so $`\varphi(-1) = -1`$. Let $`\mathfrak P`$ be a prime over $`\pi_1`$ and $`s_3 = 1 + 2w_1`$, the image of $`\sqrt{-3}`$. With $`b' \equiv 9 \pmod{36}`$, put $`w_R = \tau_R/3`$ and $`z_V = 3\tau_R/p^2`$. Let
 
 ```math
 g(\tau) = \eta(8\tau)^3 = \sum_{m > 0} \Bigl(\frac{-4}{m}\Bigr) m\, q^{m^2}, \qquad f_\varphi(\tau) = \sum_{m > 0} \varphi(m) \Bigl(\frac{-4}{m}\Bigr) q^{m^2},

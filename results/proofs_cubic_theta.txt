@@ -138,6 +138,16 @@ p=1549: T = 10, 9T mod p = 90, B B' mod p = 90
 (R) R_φ, R_φ̄ and T through η_φ at z_R: 17 of 17; control: 2 of 17
 (Q) w1 ≡ ω mod π_1, so φ(k) ≡ k^((p−1)/6) mod π_1: 17 of 17; control: 0 of 17
 (A) 9T ≡ B_((p−1)/36) B_(5(p−1)/36) mod p: 17 of 17; control: 0 of 17
+## proofs/cubic_theta/branch.py 24
+(I) a² = (3E_2(3τ) − E_2)/2; a³ = b³ + c³; E_4 = a(a³ + 8c³); a(τ) = b(τ) + 3c(3τ), to q^599: 4 of 4; control: 0 of 4
+(W) a and F_b − 2F_c under τ ↦ −1/3τ, at 20 random τ: 40 of 40; control: 0 of 40
+(D) the four derivative identities at 20 random τ: 80 of 80; control: 0 of 80
+(Z) ∂^n f in terms of ϑ^[r] f and φ*, formally for n ≤ 6: 6 of 6; control from n = 2: 0 of 5
+(X) ϑ^[n] F_b/(G^n F_b) = b_n(t), ϑ^[n] F_c/(G^n F_b) = c_n(t), n ≤ 24: 50 of 50; control from n = 2: 0 of 46
+(V) a(ρ_3) = 0 and E_2*(ρ_3) = 0: 2 of 2; control a(ω) = 0: 0 of 1
+(E) ∂^n F/F(ρ_3) = x_n(0) G(ρ_3)^n for F_b and F_b − 2F_c, 1 ≤ n ≤ 24: 48 of 48; control at ρ_3 + i/20: 0 of 48
+(N) G(ρ_3)/(27(ρ_3 + 1)²) = −E_2*(τ_1)/16: 1 of 1; control: 0 of 1
+x_n(0) for b − 2c, n ≤ 12: ['1', '-2', '0', '6', '16', '0', '-216', '-2480', '0', '-119232', '1242880', '0', '24105600']
 ## proofs/cubic_theta/sextic23.py
 p=19: T = 2, T mod p = 2, s3⁻³ c_a c_b mod p = 2, σ = -1
 p=127: T = 2, T mod p = 2, s3⁻³ c_a c_b mod p = 2, σ = -1

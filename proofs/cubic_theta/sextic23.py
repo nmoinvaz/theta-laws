@@ -1,4 +1,4 @@
-"""The T congruence of (23), at p ≡ 19 mod 36, given law (47). 𝔓 | π_1, ω ↦ w1, s3 = 1 + 2 w1 is √−3 at 𝔓.
+"""The T congruence of (23), at p ≡ 19 mod 36, using law (47). 𝔓 | π_1, ω ↦ w1, s3 = 1 + 2 w1 is √−3 at 𝔓.
 
     (R) T = f_φ f_φ̄(z_V/8)/(π̄_1 η(w_R)²), f_φ = Σ_{m>0} φ(m)(−4/m) q^(m²), w_R = τ_R/3, z_V = 3τ_R/p².
     (L) z_V = M_V τ_1 with M_V ∈ SL2(Z) and j(M_V, τ_1) = π̄_1², w_R = M_W ω with M_W = [[a, 2a − 1], [1, 2]],

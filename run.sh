@@ -82,6 +82,7 @@ S="uv run --with sympy --with mpmath python"
   done
   echo "## proofs/cubic_theta/epsilon.py"; $U python proofs/cubic_theta/epsilon.py 2>&1 | grep -v "PARI stack"
   echo "## proofs/cubic_theta/sextic.py"; $U python proofs/cubic_theta/sextic.py 2>&1 | grep -v "PARI stack"
+  echo "## proofs/cubic_theta/branch.py 24"; $S proofs/cubic_theta/branch.py 24 2>&1
   echo "## proofs/cubic_theta/sextic23.py"; $U python proofs/cubic_theta/sextic23.py 2>&1 | grep -v "PARI stack"
   echo "## proofs/cubic_theta/lift.py 330"; $U python proofs/cubic_theta/lift.py 330 2>&1 | grep -v "PARI stack"
 } > results/proofs_cubic_theta.txt
