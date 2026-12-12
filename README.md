@@ -3,7 +3,7 @@
 Guo, Ye and Yin write the central L-value of the congruent number curves as $`|\theta|^2`$, for a theta sum $`\theta`$ at a CM point over $`\mathbb{Q}(i)`$. Rosu does the same for $`x^3+y^3=p`$ over $`\mathbb{Q}(\omega)`$. The laws below give $`\theta`$ itself, sign included, and add the twists of $`y^2=x^3+1`$. Each $`\theta`$ is:
 
 - a theta constant at $`i`$ or $`\sqrt{-3}`$,
-- times an integer: Tunnell's count, or $`\sqrt{Ш}`$,
+- times an integer: Tunnell's count, or $`\sqrt{Ш}`$, which (28) writes as a count of the same kind,
 - times a product of an elliptic function whose square is the prime.
 
 Mod $`p`$, the integer is a Taylor coefficient of the same theta constant at the same CM point. For (5), (6), (11) and (12) this is proved on the theta side, through Katz's comparison at a canonical level structure of level $`p^2`$. At $`np`$ it is, mod $`p`$, a Taylor coefficient of the theta twisted by $`(\cdot/n)`$ at $`\tau_n`$. So Tunnell's counts at every $`n`$ follow by CRT. Mod $`p^2`$, it is the Taylor coefficient of index $`p(p-1)/4`$, scaled by a power of the unit root of Frobenius. That is proved on the theta side too.
@@ -11,6 +11,8 @@ Mod $`p`$, the integer is a Taylor coefficient of the same theta constant at the
 Over $`\mathbb{Q}(\sqrt{-7})`$, Rodriguez Villegas's square roots of the twisted L-values are, mod $`p`$, Rodriguez Villegas and Zagier's untwisted square roots. These are Taylor coefficients of the same theta at the same CM point.
 
 Over $`\mathbb{Q}(\omega)`$, (19) writes $`L(1)`$ of $`y^2 = x^3 + 1`$ and $`y^2 = x^3 - 8`$, twisted by a ring class character of prime conductor, as $`|\theta|^2`$. Its proof matches each theta product to one lattice sum. (20) does the same for $`x^3 + y^3 = 1`$, with Rosu's theta for the characters trivial on the cube roots of unity and an odd theta for the odd ones. It covers the last case of (19). Both proofs match each theta product to one lattice sum, through a single theta series of the line.
+
+(28) writes $`M_p`$ and $`M'_p`$, the integers of (9) and (10), as differences of ternary counts, signs included.
 
 With a sextic character, (20) gives the sextic twists $`y^2 = x^3 \mp 432p`$ and $`y^2 = x^3 \mp 432p^5`$. In (22) and (23), their Ш are squares of theta sums. Mod $`p`$, the square roots are RVZ's sequences: the first branch for even characters and the third for odd ones. The product of the two square roots needs no choice of root.
 
@@ -53,6 +55,7 @@ The twists of $`y^2 = x^3+1`$:
 | $`(-12/p)_4`$ | $`(-12)^{(p-1)/4} \bmod p`$, which is $`\pm 1`$ |
 | $`(2/q)_3`$ | $`\equiv 2^{(p-1)/3} \pmod q`$ |
 | $`(2/\mathfrak{P})_{12}`$ | $`\equiv 2^{(p-1)/12}`$ at the prime $`\mathfrak{P} \mid q`$ of $`\mathbb{Z}[\zeta_{12}]`$ with $`\zeta_{12} \equiv -\beta\omega`$, where $`\beta \equiv \bigl(\tfrac{p-1}{2}\bigr)! \pmod p`$ |
+| $`J,\ K,\ J',\ K'`$ | the numbers of solutions of $`p = x^2+4y^2+9z^2`$, $`p = x^2+9y^2+16z^2`$, $`p = x^2+3y^2+6z^2`$ and $`p = x^2+2y^2+9z^2`$ |
 
 Taylor coefficients:
 
@@ -122,6 +125,10 @@ $`|A-2B|`$ and $`|C-2D|`$ are far below $`p/2`$, so (5) and (6) fix the sign. Ex
 & \qquad \text{and of } h^{(p-1)/4}\, \bigl((h - v + 2iv)/p\bigr) \in \{\pm i\} \ \text{ at } p \equiv 13 \pmod{24} \\
 & M'_p \equiv 2 \pmod 4 \iff (2/p)_4\, \bigl((h + |v|)/p\bigr)_4\, \bigl(2/|h - |v||\bigr) = -1 \ \text{ at } p \equiv 1 \pmod{24} \\
 & \qquad \text{and} \iff \bigl((h + |v|)/p\bigr)_4\, \bigl(-1/\tfrac{|v|}{2}\bigr) = -1 \ \text{ at } p \equiv 13 \pmod{24}, \qquad \text{when } (3/p)_4 = 1 \\[6pt]
+\text{(28)}\quad & M_p/\sqrt{c_2} = \delta\, \tfrac{J - 2K}{4}, \qquad \delta = (6/p)_4 \ \text{ at } p \equiv 1 \pmod{24}, \quad \delta = i\, (6/p)_4 \ \text{ at } p \equiv 13 \pmod{24} \\
+& M'_p = \delta'\, \tfrac{J' - 3K'}{8}, \qquad \delta' = -(2/p)\, \bigl((h + v - 2iv)/p\bigr)\, (-1)^{(h-1)/2} \\
+& \theta(\tau) = \tfrac{\sqrt3}{2} \sqrt{c_2}\, \theta_4(\sqrt{-3}) \cdot (2/q)_3\, (3/p)_4\, \iota \cdot (J - 2K)\, Q_q, \qquad \iota = 1 \ \text{ at } p \equiv 1, \quad \iota = i \ \text{ at } p \equiv 13 \pmod{24} \\
+& \theta(\tau + \tfrac12) = \tfrac14\, \theta_3(\sqrt{-3}) \cdot (2/q)_3\, \delta' \cdot (J' - 3K')\, Q_q \\[6pt]
 \text{(19)}\quad & L(E \otimes \varphi, 1) = \frac{\pi\, |\theta_\varphi(\tau)|^2}{c_\varphi\, p}, \qquad c_\varphi = \sqrt{9 + 6\sqrt3} \ \text{ if } \varphi(w) = 1, \qquad c_\varphi = \sqrt{6\sqrt3 - 9} \ \text{ if } \varphi(w) = \omega \\
 & \theta_r(\tau) + \omega^2\, \theta_{wr}(\tau) + \omega\, \theta_{w^2 r}(\tau) = 0, \qquad L(E \otimes \varphi, 1) = 0 \ \text{ if } \varphi(w) = \omega^2 \text{ and } \varphi(-1) = 1 \\
 & L(E^{(-2)} \otimes \varphi, 1) = \frac{\pi\, |\theta_\varphi(\tau + \frac12)|^2}{12^{1/4}\, p}
@@ -137,6 +144,8 @@ $`|A-2B|`$ and $`|C-2D|`$ are far below $`p/2`$, so (5) and (6) fix the sign. Ex
 - Since $`(M_p/\sqrt{c_2})^2 = Ш`$, the first line says Ш is odd exactly when $`(2h/p) = -1`$. The first and third lines certify $`L(E^{(p)}, 1) \ne 0`$ at 2,597 of the 3,431 primes below 150,000. The second gives the sign of $`M_p`$ whenever $`M_p/\sqrt{c_2}`$ is odd.
 - In (27), $`v`$ takes the sign with $`q = (h + v\sqrt{-3})`$. Replacing $`q`$ by $`\bar q`$ multiplies $`M'_p`$ by $`(2/p)`$, and at $`p \equiv 13 \pmod{24}`$ it negates the right side of the second line too. Replacing $`i`$ by $`-i`$ negates that right side alone, so $`i`$ must be the factorial. The third line uses $`|v|`$, and $`|v| \equiv 2 \pmod 4`$ at $`p \equiv 13 \pmod{24}`$.
 - As $`-3 \equiv (h/v)^2 \pmod p`$ and $`(v/p) = (2/p)`$, $`(2h/p) = (-3/p)_4`$. So the first lines of (26) and (27) read $`(-3/p)_4 = -1`$ and $`(3/p)_4 = -1`$. At $`p \equiv 1 \pmod{24}`$ the third line of (27) is that of (26) times $`(2/p)_4`$. The first and third lines of (27) do not depend on $`q`$, and they certify $`L(E^{(-2p)}, 1) \ne 0`$ at 2,543 of the 3,431 primes below 150,000.
+- In (28), $`i`$ and the sign of $`v`$ are as in (27). $`(6/p)_4`$ is $`\pm 1`$ at $`p \equiv 1 \pmod{24}`$ and $`\pm i`$ at $`p \equiv 13 \pmod{24}`$, so $`\delta = \pm 1`$. Replacing $`q`$ by $`\bar q`$ multiplies $`\delta'`$ by $`(2/p)`$, as it does $`M'_p`$. So $`M_p = 0 \iff J = 2K`$ and $`M'_p = 0 \iff J' = 3K'`$, as $`A = 2B`$ in Tunnell's theorem, and $`\delta`$ and $`\delta'`$ give the signs that (26) and (27) leave open. At $`p \equiv 1 \pmod 3`$, $`p = x^2 + 2y^2 + 9z^2`$ forces $`3 \mid y`$, so $`K'`$ also counts $`p = x^2 + 9y^2 + 18z^2`$.
+- With (9) and (10), the first two lines of (28) give the last two. As $`\zeta_{12} \equiv -i\omega`$ at the $`\mathfrak{P}`$ of (9), $`(2/\mathfrak{P})_{12}\, (2/p)_4 = (2/\mathfrak{P})_{12}^4 = (2/q)_3`$. In the last two lines $`i`$ is complex. The twelfth-root symbol of (9) drops out, and (9) takes the shape of (10) and (3).
 
 ### Sums of two cubes
 
@@ -310,6 +319,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (12) | proved | 172 $`(p, b)`$; zero 26 | $`\omega \bmod \bar q`$: 80/172 |
 | (26) | checked | 3,431 primes < 150,000; odd at 1,726; $`(2h/p) = 1`$ at 1,705; zero 333 | $`c_2`$ swapped: 0; $`(h/p)`$ for $`(2h/p)`$: 1,691/3,431; $`-i`$ for $`i`$: 869/1,726; $`-h`$ for $`h`$: 857/1,726; without $`(2/\lvert h - v\rvert)`$: 850/1,705 |
 | (27) | checked | 3,431 primes < 150,000 at both $`q`$: 6,862; odd at 3,456; $`(3/p)_4 = 1`$ at 3,406; zero 614 | $`(-3/p)_4`$ for $`(3/p)_4`$: 3,382/6,862; without the quadratic symbols: 1,723/3,456; without $`(2/p)_4`$: 812/1,668; without $`(-1/\tfrac{\lvert v\rvert}{2})`$: 890/1,738 |
+| (28) | checked | 3,431 primes < 150,000; $`M'_p`$ at both $`q`$: 6,862; zero 333, 614; the $`\theta`$ lines at 99 primes and 198 $`(p, q)`$ < 3,000 | $`(3/p)_4`$ for $`(6/p)_4`$: 935/3,431; $`x^2+4y^2+36z^2`$ for $`K`$'s form: 431/3,431; without $`(-1)^{(h-1)/2}`$: 3,406/6,862; $`x^2+y^2+18z^2`$ for $`K'`$'s form, in the zero test: 6,248/6,862, wrong at all 614 zeros; $`\iota = 1`$: 54/99 |
 | (13) | proved, from Rosu, RVZ and Coates–Wiles | 127 primes < 6,000; $`S_p = 0`$ at all 15 $`n^3 - (n-1)^3`$; Ш by PARI at 47 < 2,000 | $`(r/\pi_1)_3`$: 12 |
 | (14) | proved, citing Rosu | 78 | no $`\omega^{(a+1)/3}`$: 25/78 |
 | (15) | proved: up to sign by RVZ, the sign on the theta side | 78; zero 49; each step of the theta side at 39 primes < 1,600 | $`\omega \bmod \pi_1`$: 0 |
@@ -335,6 +345,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | [hexagonal_sign.py](laws/hexagonal_sign.py) | (11), (12) | [hexagonal_sign.txt](results/hexagonal_sign.txt) |
 | [hexsign.py](laws/hexsign.py) | (26) | [hexsign.txt](results/hexsign.txt) |
 | [hexsign_twist.py](laws/hexsign_twist.py) | (27) | [hexsign_twist.txt](results/hexsign_twist.txt) |
+| [hexsign_count.py](laws/hexsign_count.py) | (28) | [hexsign_count.txt](results/hexsign_count.txt) |
 | [cubic.py](laws/cubic.py) | (13)–(15) and (21), with PARI | [cubic.txt](results/cubic.txt) |
 | [sextic.py](laws/sextic.py) | (22) and (23), with PARI | [sextic.txt](results/sextic.txt) |
 | [quartic.py](laws/quartic.py) | (24) and (25), with PARI | [quartic.txt](results/quartic.txt) |
@@ -372,8 +383,7 @@ Shared code: [common.py](laws/common.py), [square.py](laws/square.py) for $`\mat
 
 The rest:
 - **(17).** At split $`p`$, $`E_{p-1}(z_7)`$ is a unit and the comparison of Katz and Guerzhoy–Mertens–Rolen applies. But the theta side of (17) sums over points of conductor $`p`$, with weights $`\chi(n^2+7)`$ whose Fourier transform mod $`p`$ is not a character, so one comparison does not cover it. At inert $`p`$, $`p`$ divides $`E_{p-1}(z_7)`$, and Guerzhoy–Mertens–Rolen note that their Prop. 3.2 fails there.
-- **The sign of $`M_p`$ and $`M'_p`$ where they are even.** (26) and (27) give the sign where $`M_p/\sqrt{c_2}`$ and $`M'_p`$ are odd. At the 1,372 primes below 150,000 where $`M_p/\sqrt{c_2}`$ is even and nonzero, no product of up to four of about 2,000 invariants of $`p`$ gives the class of its odd part mod 4. The invariants: residue symbols of order up to 12 of small integers, the coordinates of $`p`$ in 23 binary forms, factorial and binomial symbols, class numbers and units of fields built from $`p`$, the arguments of Gauss sums of order 3, 4, 6 and 12, and $`a_p`$ of 38 curves. Nor does the quartic symbol of any product of up to three of 34 residues of $`p`$, the form that gives the odd case. The same invariants give nothing for $`M'_p/2 \bmod 4`$ or the sign of even $`M'_p`$ below 150,000, with $`q`$ primary. Earlier, ternary forms and weight 3/2 forms of level 36 to 576 failed for the sign as a whole. (11) gives it only mod $`p`$.
-- **The next 2-adic level.** Nothing splits $`v_2 = 2`$ from $`v_2 \ge 3`$, for $`M_p/\sqrt{c_2}`$ or $`M'_p`$, with or without the zeros: no product of up to four of the 94 to 119 distinct bits per class mod 24. The bits: quartic and octic symbols of small residues, and binary digits of the coordinates of $`p`$, of ten class numbers and of the units of $`\mathbb{Q}(\sqrt{p})`$, $`\mathbb{Q}(\sqrt{2p})`$, $`\mathbb{Q}(\sqrt{3p})`$ and $`\mathbb{Q}(\sqrt{6p})`$.
+- **The next 2-adic level as a character.** (28) gives it through $`J - 2K`$ and $`J' - 3K'`$, but nothing simpler does. Nothing splits $`v_2 = 2`$ from $`v_2 \ge 3`$, for $`M_p/\sqrt{c_2}`$ or $`M'_p`$, with or without the zeros: no product of up to four of the 94 to 119 distinct bits per class mod 24. The bits: quartic and octic symbols of small residues, and binary digits of the coordinates of $`p`$, of ten class numbers and of the units of $`\mathbb{Q}(\sqrt{p})`$, $`\mathbb{Q}(\sqrt{2p})`$, $`\mathbb{Q}(\sqrt{3p})`$ and $`\mathbb{Q}(\sqrt{6p})`$.
 - **Mod p².** Every lift in (18) carries $`(\rho^{p-1})^{-2k/(p-1)}`$ for its Taylor index $`k`$. For the theta lines, the [proof](proofs/congruent-hexagonal.md#the-theta-lines-of-18) derives it from the weight of the Eisenstein series that matches the weights. The [cubic lines](proofs/cubic.md#law-15-and-the-second-line-of-21) follow from their mod $`p`$ laws, Gross–Koblitz and the cube. So are the products [(22)](proofs/cubic.md#the-t-congruence-of-22), [(24) and (25)](proofs/congruent-hexagonal.md#the-u-and-w-congruences-of-24-and-25), whose weight repair is $`E_{p-1}^p`$. The other lines are not covered: (17), whose mod $`p`$ law is open, and the product (23).
 
 ## 4. Sources
