@@ -117,6 +117,27 @@ primes: 39  largest 1567
 (P) ±{ω^k, ω^k(1 + 2ω)} partition the 12 units mod 4: True
 (T) (1 + 2ω, u)_2 = ε(ū), constant on each class: 12 of 12
 (E) ε = ((1 + 2ω)/π̄_1)_2 = (s3'/p) at the primes p ≡ 1 mod 9 below 6000: 127 of 127; control (s3/p): 57 of 127
+## proofs/cubic_theta/sextic.py
+p=37: T = -2, 9T mod p = 19, B B' mod p = 19
+p=73: T = -1, 9T mod p = 64, B B' mod p = 64
+p=109: T = 0, 9T mod p = 0, B B' mod p = 0
+p=181: T = 0, 9T mod p = 0, B B' mod p = 0
+p=397: T = 0, 9T mod p = 0, B B' mod p = 0
+p=433: T = -2, 9T mod p = 415, B B' mod p = 415
+p=541: T = 5, 9T mod p = 45, B B' mod p = 45
+p=577: T = 1, 9T mod p = 9, B B' mod p = 9
+p=613: T = 13, 9T mod p = 117, B B' mod p = 117
+p=757: T = -7, 9T mod p = 694, B B' mod p = 694
+p=829: T = -10, 9T mod p = 739, B B' mod p = 739
+p=937: T = -8, 9T mod p = 865, B B' mod p = 865
+p=1009: T = 0, 9T mod p = 0, B B' mod p = 0
+p=1117: T = 0, 9T mod p = 0, B B' mod p = 0
+p=1153: T = 0, 9T mod p = 0, B B' mod p = 0
+p=1297: T = 0, 9T mod p = 0, B B' mod p = 0
+p=1549: T = 10, 9T mod p = 90, B B' mod p = 90
+(R) R_φ, R_φ̄ and T through η_φ at z_R: 17 of 17; control: 2 of 17
+(Q) w1 ≡ ω mod π_1, so φ(k) ≡ k^((p−1)/6) mod π_1: 17 of 17; control: 0 of 17
+(A) 9T ≡ B_((p−1)/36) B_(5(p−1)/36) mod p: 17 of 17; control: 0 of 17
 ## proofs/cubic_theta/lift.py 330
 19
 37

@@ -241,3 +241,23 @@ The scripts in [proofs/cubic_theta](cubic_theta) check each step, output in [pro
 | 5 | (15) and (21) as stated; $`t_p^2 \equiv \xi^2`$ | 39; 20 | all | $`-\sigma`$ for $`\sigma`$: 0 of 20; no $`\varepsilon`$: 18 of 35 |
 | ε | $`\varepsilon = (\sigma/p)`$; the 12 classes mod 4 | 127 primes < 6,000; 12 | 127; 12 | $`(-\sigma/p)`$: 57 |
 | $`p^2`$ | $`\Gamma_p(\tfrac23)^3\rho = 1`$; the cubes; the lines of (18) | 10 primes ≤ 307 | all | $`\ell!`$ for $`-\Gamma_p(\tfrac23)`$: 0; exponents changed: 0 |
+
+## The T congruence of (22)
+
+Let $`p \equiv 1 \pmod{36}`$ and $`\varphi = (\cdot/\pi_1)_6`$, with the notation of the proof of (15). Step 1 of that proof holds for any character in place of $`\chi`$, as $`m \equiv 6k \pmod p`$. So $`R_\varphi = -\varphi(6)^{-1}\, \bar\pi_1\, \eta_\varphi/\eta`$ at $`z_R`$, the same holds for $`\bar\varphi`$, and
+
+```math
+9T = \bar\pi_1\, \frac{\eta_\varphi\, \eta_{\bar\varphi}}{\eta^2}(z_R).
+```
+
+At $`\mathfrak P`$, $`\varphi(k) \equiv k^{(p-1)/6}`$, so $`f_\varphi \equiv D^{(p-1)/12} f`$ and $`f_{\bar\varphi} \equiv D^{5(p-1)/12} f`$. The indices add to $`(p-1)/2`$, so $`f^2 f_\varphi f_{\bar\varphi} E_{p-1}`$ matches $`f^2\, D^{(p-1)/12} f\, D^{5(p-1)/12} f`$ as in step 3. The indices are $`3 \cdot \tfrac{p-1}{36}`$ and $`3 \cdot \tfrac{5(p-1)}{36}`$, so
+
+```math
+\frac{\eta_\varphi\, \eta_{\bar\varphi}}{\eta^2}\, E_{p-1}(\mathcal C) \equiv \Bigl(\frac3p\Bigr) B_{(p-1)/36}\, B_{5(p-1)/36} \pmod{\mathfrak P},
+```
+
+and step 4 gives $`9T \equiv B_{(p-1)/36}\, B_{5(p-1)/36}`$. ∎
+
+Where $`T`$ is an integer, as at every prime checked, this holds mod $`p`$. At $`\mathfrak P^2`$, $`\varphi(k) \equiv k^{p(p-1)/6}`$, and the weight repair $`E_{p-1}^p`$ has value $`\equiv (3/p)\rho^p`$. The same steps give $`9T \equiv \rho^{-(p-1)}\, B_{p(p-1)/36}\, B_{5p(p-1)/36} \pmod{p^2}`$, the line of (18).
+
+[sextic.py](cubic_theta/sextic.py) checks the rewriting of $`R_\varphi`$, $`R_{\bar\varphi}`$ and $`T`$ through $`\eta_\varphi`$ at all 17 primes $`p \equiv 1 \pmod{36}`$ below 1,600 (control without $`\varphi(6)`$: 2, both where $`\varphi(6) = 1`$), $`w_1 \equiv \omega \pmod{\pi_1}`$ (control $`\bar\pi_1`$: 0), and the congruence, at the 10 with $`T \ne 0`$ (control $`-B B`$: 0).
