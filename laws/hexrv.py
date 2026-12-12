@@ -8,29 +8,31 @@ character χ mod p times θ½ at the points (n + √−7)/(2p). The same sum ove
 with θ½(z) = Σ_{n odd ≥ 1} e^(πin²z/4), z₃ = (1 + √−3)/2, G(χ) the Gauss sum, and S(χ) = 2, 1 − i, 2i or 1 + i as
 χ(3) = 1, i, −1 or −i. Then
 
-    (32) B₃(1, p) = ±(I(p) − J(p))/4,   the sign −((μ₁ − μ₂)/3)·(−1)^[12 | μ₂]·(−1)^⌊μ₁μ₂/4⌋ at p ≡ 1 mod 12
+    (32) B₃(1, p) = ±(I(p) − J(p))/4,   ± = (μ*/3)·(−1)^⌊μ₁μ₂/4⌋·ρ
 
 with I(p) and J(p) the counts of p = x² + y² + 36z² and p = x² + 4y² + 9z². By (29), B₃(1, p)² gives L(E^(−p), 1)
 up to the constant there. The points (n + √−3)/(2p) exist at every p, so the line holds at p ≡ 5 mod 12, where p is
 inert in Q(√−3) and the CM points of (9) do not exist, as well as at p ≡ 1 mod 12. At p ≡ 5 mod 12
 B₃(1, p) is the same at both quartic characters; at p ≡ 1 mod 12 the one at χ̄ is χ(3) = ±1 times the one at
-χ. There the sign is a function of μ = μ₁ + μ₂i with χ = (·/μ)₄, where [12 | μ₂] is 1 if 12 divides μ₂ and
-0 otherwise; at p ≡ 5 mod 12 it is not found.
+χ. The sign is a function of μ = μ₁ + μ₂i with χ = (·/μ)₄ at every p: μ* is μ₁ if 3 ∤ μ₁ and μ₂ otherwise, ρ = 1
+at p ≡ 1 mod 8, and ρ = (−1)^⌊k/2⌋ at p ≡ 5 mod 8, where χ(3) = i^k. At p ≡ 1 mod 12 this is
+−((μ₁ − μ₂)/3)·(−1)^[12 | μ₂]·(−1)^⌊μ₁μ₂/4⌋, by quartic reciprocity for χ(3).
 
 χ is (·/μ)₄ for each primary Gaussian prime μ = μ₁ + μ₂i of norm p (μ₁ odd, μ₂ even, μ₁ + μ₂ ≡ 1 mod 4), so
 χ(x) ≡ x^((p−1)/4) with i ≡ −μ₁/μ₂ mod μ.
 
-The script checks the line at every prime p ≡ 1 mod 4 below --max, at both χ.
+The script checks the line and its sign at every prime p ≡ 1 mod 4 below --max, at both χ.
 
-Controls: the sign without (−1)^[12 | μ₂]; S(χ) = 1 − i throughout; without √p θ½(p z₃), which is below 10⁻⁸
-of the sum from p = 29 on, so this control fails only at the smallest p; J(p) − 2K(p) for I(p) − J(p).
+Controls: the sign without ρ, and with (μ₂/3) for (μ*/3); S(χ) = 1 − i throughout; without √p θ½(p z₃), which
+is below 10⁻⁸ of the sum from p = 29 on, so this control fails only at the smallest p; J(p) − 2K(p) for I(p) − J(p).
 
-usage: uv run --with numpy --with mpmath python laws/hexrv.py [--max 5000]
+usage: uv run --with numpy --with mpmath python laws/hexrv.py [--max 20000] [--jobs 4]
 """
 
 import argparse
 import itertools
 import math
+import multiprocessing
 from collections import Counter
 
 import numpy as np
@@ -74,42 +76,57 @@ def trace(p, a, b):
     return complex(sigma), math.sqrt(p) * half(p * Z3), S, complex(G)
 
 
+def j3(x):
+    return (0, 1, -1)[x % 3]
+
+
+def tally(p):
+    """the counters of main at one prime p"""
+    c = Counter()
+    cls = "1" if p % 12 == 1 else "5"
+    A = count(p, 1, 36) - count(p, 4, 9)
+    D = count(p, 4, 9) - 2 * count(p, 9, 16)
+    vals, chi3 = [], None
+    for a, b in primary(p):
+        sigma, corr, S, G = trace(p, a, b)
+        B = (sigma + corr) / (S * G * H3)
+        vals.append(round(B.real))
+        chi3 = {2: 1, 1 - 1j: 1j, 2j: -1, 1 + 1j: -1j}[S]
+        fits = lambda x, t: abs(x.imag) < 1e-6 and abs(abs(x.real) - abs(t) / 4) < 1e-6   # noqa: E731
+        c[cls] += 1
+        c[cls, "zero"] += A == 0
+        c[cls, "law"] += fits(B, A)
+        c[cls, "cS"] += fits((sigma + corr) / ((1 - 1j) * G * H3), A)
+        c[cls, "cc"] += fits(sigma / (S * G * H3), A)
+        c[cls, "cD"] += (A != 0 or D != 0) and fits(B, D)
+        if A:
+            k = [1, 1j, -1, -1j].index(chi3)
+            rho = 1 if p % 8 == 1 else (-1) ** (k // 2)
+            base = (-1) ** (a * b // 4 % 2)
+            star = a if a % 3 else b
+            c["sign", p % 24] += 1
+            c["sign law", p % 24] += round(B.real) * 4 == A * j3(star) * base * rho
+            c["sign rho"] += round(B.real) * 4 == A * j3(star) * base
+            c["sign mu2"] += round(B.real) * 4 == A * j3(b) * base * rho
+    c[cls, "same"] += vals[1] == (chi3 if cls == "1" else 1) * vals[0]
+    c[cls, "primes"] += 1
+    return c
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--max", type=int, default=5000)
+    ap.add_argument("--max", type=int, default=20000)
+    ap.add_argument("--jobs", type=int, default=4)
     args = ap.parse_args()
-    c = Counter()
-    for p in range(5, args.max, 4):
-        if not isprime(p):
-            continue
-        cls = "1" if p % 12 == 1 else "5"
-        A = count(p, 1, 36) - count(p, 4, 9)
-        D = count(p, 4, 9) - 2 * count(p, 9, 16)
-        vals, chi3 = [], None
-        for a, b in primary(p):
-            sigma, corr, S, G = trace(p, a, b)
-            B = (sigma + corr) / (S * G * H3)
-            vals.append(round(B.real))
-            chi3 = {2: 1, 2j: -1}.get(S, 1)
-            fits = lambda x, t: abs(x.imag) < 1e-6 and abs(abs(x.real) - abs(t) / 4) < 1e-6   # noqa: E731
-            c[cls] += 1
-            c[cls, "zero"] += A == 0
-            c[cls, "law"] += fits(B, A)
-            nz = A != 0 or D != 0
-            c[cls, "cS"] += fits((sigma + corr) / ((1 - 1j) * G * H3), A)
-            c[cls, "cc"] += fits(sigma / (S * G * H3), A)
-            c[cls, "cD"] += nz and fits(B, D)
-            if cls == "1" and A:
-                s3 = (a - b) % 3
-                base = -(1 if s3 == 1 else -1) * (-1) ** (a * b // 4 % 2)
-                c["sign"] += 1
-                c["sign law"] += round(B.real) * 4 == A * base * (-1 if b % 12 == 0 else 1)
-                c["sign c12"] += round(B.real) * 4 == A * base
-        c[cls, "same"] += vals[1] == chi3 * vals[0]
-        c[cls, "primes"] += 1
+    ps = [p for p in range(5, args.max, 4) if isprime(p)]
+    with multiprocessing.Pool(args.jobs) as pool:
+        c = sum(pool.map(tally, ps, chunksize=1), Counter())
+    n = sum(c["sign", r] for r in (1, 5, 13, 17))
+    law = sum(c["sign law", r] for r in (1, 5, 13, 17))
     print(f"# primes p ≡ 1 mod 4 below {args.max:,}, both quartic characters")
-    print(f"(32) sign at p ≡ 1 mod 12: −((μ₁ − μ₂)/3)·(−1)^[12 | μ₂]·(−1)^⌊μ₁μ₂/4⌋ at {c['sign law']} of "
-          f"{c['sign']} (p, χ) with I(p) ≠ J(p); without (−1)^[12 | μ₂] (control) at {c['sign c12']}")
+    print(f"(32) sign (μ*/3)·(−1)^⌊μ₁μ₂/4⌋·ρ at {law} of {n} (p, χ) with I(p) ≠ J(p); by p mod 24: "
+          + ", ".join(f"{r}: {c['sign law', r]} of {c['sign', r]}" for r in (1, 5, 13, 17))
+          + f"; without ρ (control) at {c['sign rho']}; (μ₂/3) for (μ*/3) (control) at {c['sign mu2']}")
     for cls in ("1", "5"):
         print(f"(32) p ≡ {cls} mod 12: B₃(1, p) = ±(I(p) − J(p))/4 at {c[cls, 'law']} of {c[cls]} (p, χ), "
               f"I(p) = J(p) at {c[cls, 'zero']}; B₃ at χ̄ = {'χ(3)' if cls == '1' else '1'} times "
