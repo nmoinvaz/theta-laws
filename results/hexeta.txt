@@ -1,0 +1,6 @@
+(40) at the primes p ≡ 3 mod 4: u(m) exactly to p < 1000, an integer for every m ≤ 249; u(m) mod p to p < 20000
+  u(m)   class          primes  zero  first line  p | u(m) exactly at the zeros  second line  controls: θ₃³  u(m − 1)  3 + (2p/3)  ε = 1
+  exact  p ≡ 7 mod 12       44     8     44/44        44/44                         36/36                  1         0           8     15
+  exact  p ≡ 11 mod 12      42    12     42/42        42/42                         30/30                  0         2          12     22
+  mod p  p ≡ 7 mod 12      569    66    569/569      569/569                       503/503                 –         –          66    254
+  mod p  p ≡ 11 mod 12     566    79    566/566      566/566                       487/487                 –         –          79    283
