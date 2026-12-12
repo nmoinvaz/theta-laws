@@ -16,6 +16,7 @@ $py laws/hexcomposite.py > results/hexcomposite.txt
 $py laws/hexnu.py > results/hexnu.txt
 $py laws/hexodd.py > results/hexodd.txt
 $py laws/hexrv.py > results/hexrv.txt
+$py laws/hexrv2.py > results/hexrv2.txt
 $py laws/hexfour.py > results/hexfour.txt
 $py laws/lemrv.py > results/lemrv.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/hexcount.py > results/hexcount.txt

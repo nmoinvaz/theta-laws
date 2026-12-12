@@ -1,0 +1,4 @@
+# primes p ≡ 1 mod 4 below 100,000, both χ: (35) ζ₈⁻¹·T₁ − (√6 − √2)·T₄ + √p·c(p) = ε·(√6 − √2)·θ₃(√−3)·G(χ)·(I(2p) − J(2p))/(8·S(χ)), ε = (μ*/3)·(2/μ₁)·(2/p)·ρ·χ(3)
+p ≡ 1 mod 12: 4748 of 4748 (p, χ), I(2p) = J(2p) at 444; ζ₈ for ζ₈⁻¹ (control) at 506; √6 + √2 for √6 − √2 (control) at 52; without (2/μ₁) (control) at 2608; without (2/p) (control) at 2586; 1/2 for 1/S(χ) (control) at 2362; without √p·c(p) (control) at 4746; I(p) − J(p) for I(2p) − J(2p) (control) at 96
+p ≡ 5 mod 12: 4818 of 4818 (p, χ), I(2p) = J(2p) at 0; ζ₈ for ζ₈⁻¹ (control) at 0; √6 + √2 for √6 − √2 (control) at 0; without (2/μ₁) (control) at 2412; without (2/p) (control) at 2406; 1/2 for 1/S(χ) (control) at 0; without √p·c(p) (control) at 4816; I(p) − J(p) for I(2p) − J(2p) (control) at 264
+to 40 digits at the 14 primes p ≡ 1 mod 4 up to 113, both χ: |lhs − rhs| at most 4.08e-38 at 28 (p, χ); without √p·c(p) (control) off by more than 10⁻³⁵ at 14; without its second term (control) at 4
