@@ -1,0 +1,7 @@
+(47) at τ₁ = (−1 + 3√−3)/2, exactly, n ≤ 240
+  x₁, e₁ against mpmath: 9.29e-70, 9.27e-70
+  b_n(0), n ≡ 0      mod 3: 81/81
+  −2 c_n(0), n ≡ 1   mod 3: 80/80
+  0, n ≡ 2           mod 3: 80/80
+  b₃ₙ(0): [1, 6, -216, -119232, 24105600]; c₃ₙ₊₁(0): [1, -8, 1240, -621440, -515196800]
+controls: +16/e₁ for −16/e₁: 161/241 (n even and the zeros); η for η³: 1/241; η³ at z₃ nonzero at n ≡ 1 mod 3: 0
