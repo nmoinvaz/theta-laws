@@ -1,0 +1,186 @@
+"""Law 45: L(E^(p), 1) and L(E^(2p), 1) of 49a1 mod p at p ≡ 3 mod 4, from the square roots Z₄, Z₈ of (44).
+
+E is 49a1, Ω is RVZ's period of (17), and Ω_E = 2πΩ/√7 is the real period of E. For d = p, 2p let
+L(d) = √D L(E^(d), 1)/(2Ω_E), with D = 4p, 8p the discriminant of Q(√d), so L(p) = √(7p) L(E^(p), 1)/(2πΩ) and
+L(2p) = √(14p) L(E^(2p), 1)/(2πΩ). With Dombrowsky's ternary forms (arXiv:2510.25251, Theorem 1.1)
+
+    Q₄ = 28x² + y² + 14z² + 14xz,                Q₇ = 49x² + 2y² + 4z² + 2yz,
+    Q₁₂ = 12x² + 3y² + 12z² + 2xy + 10xz + 2yz,  Q₁₃ = 17x² + 5y² + 5z² + 2xy − 2xz + 4yz,
+
+let Θ(d) = (r_Q₄(d) − r_Q₇(d))/2 at (p/7) = 1 and (r_Q₁₂(d) − r_Q₁₃(d))/2 at (p/7) = −1, r_Q(d) the number of
+representations. For p ≡ 3 mod 4 prime, p ≥ 11, m = (p − 3)/4, and Z₄(m), Z₈(m) the integers of (44),
+
+    (45) L(d) = (3 − (p/7))/2 · Θ(d)²                                      d = p, 2p
+         Z₄(m)² ≡ (p/7) (−7)^m L(p),   Z₈(m)² ≡ (p/7) (−7)^m L(2p)         (mod p)
+         Z₄(m) ≡ −(−1)^{Θ(p)/2} σ Θ(p),   Z₈(m) ≡ −(−1)^{Θ(2p)/2} σ Θ(2p)   at (p/7) = 1
+         Z₄(m) Θ(2p) ≡ (−1)^{m+1} Z₈(m) Θ(p)
+
+with σ = (−7)^{m/2} at even m, and σ = (−7)^{(m−1)/2} (x/7) x/y at odd m, where p = x² + 7y², y ≡ 1 mod 4. Θ(d) is
+even at (p/7) = 1. With (44) at k = (p + 1)/2, the second line says the central values of ψ^p ⊗ (−4/·) and
+ψ^p ⊗ (−8/·) are, mod p, those of E^(p) and E^(2p).
+
+The script takes Z₄(m), Z₈(m) mod p from taylor_quad() over F_p[√−7] and F_p[√7], L(E^(d), 1) from PARI's ellL1,
+and r_Q(d) from the theta series of the four forms, at every prime p ≡ 3 mod 4 with 11 ≤ p < --max.
+
+Controls: the count with the other class's forms; the second line without (−7)^m, without (p/7), and with the other
+twist; the third without (−1)^{Θ/2}, and without (x/7); the fourth without (−1)^{m+1}.
+
+usage: uv run --with numpy --with mpmath --with cypari2 python laws/rvz7f.py [--max 20000] [--jobs 4]
+"""
+
+import argparse
+import math
+import multiprocessing
+from collections import Counter
+from fractions import Fraction
+
+import numpy as np
+
+from common import isprime, legendre
+from rvz7d import E7, X7
+from rvz7e import E34, X34
+from taylor import taylor_quad
+
+FORMS = {                                                               # a x² + b y² + c z² + d xy + e xz + f yz
+    "Q4": (28, 1, 14, 0, 14, 0), "Q7": (49, 2, 4, 0, 0, 2),
+    "Q12": (12, 3, 12, 2, 10, 2), "Q13": (17, 5, 5, 2, -2, 4),
+}
+
+
+def theta(form, N):
+    """r_Q(n) for n ≤ N"""
+    a, b, c, d, e, f = form
+    G = np.array([[a, d / 2, e / 2], [d / 2, b, f / 2], [e / 2, f / 2, c]])
+    Gi = np.linalg.inv(G)
+    B = [math.isqrt(int(N * Gi[i, i])) + 2 for i in range(3)]           # |x_i| ≤ √(N (G⁻¹)_ii) on Q ≤ N
+    Y, Z = np.meshgrid(np.arange(-B[1], B[1] + 1), np.arange(-B[2], B[2] + 1), indexing="ij")
+    Y, Z = Y.ravel(), Z.ravel()
+    base = b * Y * Y + c * Z * Z + f * Y * Z
+    r = np.zeros(N + 1, dtype=np.int64)
+    for x in range(-B[0], B[0] + 1):
+        q = a * x * x + d * x * Y + e * x * Z + base
+        r += np.bincount(q[q <= N], minlength=N + 1)[: N + 1]
+    return r
+
+
+def lalg(p):
+    """L(d) for d = p, 2p, as fractions"""
+    try:
+        import cypari2
+        pari = cypari2.Pari(sizemax=4 * 10**9)
+        pari.set_real_precision(40)
+        E = pari.ellinit([1, -1, 0, -2, -1])
+        om = pari.real(E.omega()[0])
+        rvz = pari("gamma(1/7)*gamma(2/7)*gamma(4/7)/(4*Pi^2)")
+        assert abs(float(om - 2 * pari.Pi() * rvz / pari.sqrt(7))) < 1e-30
+        out = []
+        for d in (p, 2 * p):
+            D = pari.quaddisc(d)
+            Ed = pari.ellinit(pari.elltwist(E, D))
+            v = pari.ellL1(Ed) * pari.sqrt(D) / (2 * om)
+            q = pari.bestappr(v, 10**9)
+            assert abs(float(v - q)) < 1e-25, (d, v)
+            out.append(str(q))
+        return p, out
+    except Exception as e:                                              # PARI errors do not unpickle in the pool
+        return p, str(e)
+
+
+def z(p):
+    """Z₄(m), Z₈(m) mod p"""
+    m = (p - 3) // 4
+    a, b = taylor_quad(m, p, -7, X34, E34, (0, 0), Fraction(3, 2))
+    z4 = pow(8, m, p) * (pow(-7, m // 2, p) * a if m % 2 == 0 else pow(-7, (m + 1) // 2, p) * b) % p
+    a, b = taylor_quad(m, p, 7, X7, E7, (0, 0), Fraction(3, 2))
+    z8 = pow(128, m, p) * (pow(7, m // 2, p) * a if m % 2 == 0 else pow(7, (m + 1) // 2, p) * b) % p
+    return z4, z8
+
+
+def sigma(p, m, sign7=True):
+    """σ of (45) at (p/7) = 1"""
+    if m % 2 == 0:
+        return pow(-7, m // 2, p)
+    y = next(y for y in range(1, math.isqrt(p // 7) + 1) if math.isqrt(p - 7 * y * y) ** 2 == p - 7 * y * y)
+    x = math.isqrt(p - 7 * y * y)
+    y = y if y % 4 == 1 else -y
+    return pow(-7, (m - 1) // 2, p) * (legendre(x, 7) if sign7 else 1) * x * pow(y, -1, p) % p
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--max", type=int, default=20000)
+    ap.add_argument("--jobs", type=int, default=4)
+    args = ap.parse_args()
+    ps = [p for p in range(11, args.max, 4) if isprime(p)]
+    with multiprocessing.Pool(args.jobs) as pool:
+        L = dict(pool.map(lalg, ps))
+        Z = dict(zip(ps, pool.map(z, ps)))
+    bad = [p for p in ps if isinstance(L[p], str)]
+    assert not bad, (bad[:3], L[bad[0]] if bad else None)
+    th = {k: theta(v, 2 * args.max) for k, v in FORMS.items()}
+    c = Counter()
+    for p in ps:
+        m = (p - 3) // 4
+        cls = legendre(p, 7)
+        cl = "+" if cls == 1 else "−"
+        own, other = (("Q4", "Q7"), ("Q12", "Q13")) if cls == 1 else (("Q12", "Q13"), ("Q4", "Q7"))
+        T = [(int(th[own[0]][d]) - int(th[own[1]][d])) // 2 for d in (p, 2 * p)]
+        To = [(int(th[other[0]][d]) - int(th[other[1]][d])) // 2 for d in (p, 2 * p)]
+        k = Fraction(3 - cls, 2)
+        for i in (0, 1):
+            x, zz, t = Fraction(L[p][i]), Z[p][i], T[i]
+
+            def mod(q):
+                return q.numerator * pow(q.denominator, -1, p) % p
+
+            def sq(lv, sign=cls, g=-7):
+                return (zz * zz - sign * pow(g, m, p) * mod(lv)) % p == 0
+
+            key = (i, cl)
+            c[key] += 1
+            c[key, "L = 0"] += x == 0
+            c[key, "count"] += x == k * t * t
+            c[key, "count other"] += x == k * To[i] ** 2
+            c[key, "sq"] += sq(x)
+            c[key, "sq zeros"] += (x == 0) == (zz == 0)
+            c[key, "sq no g"] += sq(x, g=1)
+            c[key, "sq no sign"] += sq(x, sign=1)
+            c[key, "sq other"] += sq(Fraction(L[p][1 - i]))
+            if cls == 1:
+                c[key, "Θ even"] += t % 2 == 0
+                if t % p:
+                    s = sigma(p, m)
+                    c[key, "sign n"] += 1
+                    c[key, "sign"] += (zz + (-1) ** (t // 2) * s * t) % p == 0
+                    c[key, "sign no 2"] += (zz + s * t) % p == 0
+                    if m % 2:
+                        c[key, "sign n odd"] += 1
+                        c[key, "sign no (x/7)"] += (zz + (-1) ** (t // 2) * sigma(p, m, False) * t) % p == 0
+        if T[0] % p and T[1] % p:
+            c[cl, "prod n"] += 1
+            c[cl, "prod"] += (Z[p][0] * T[1] - (-1) ** (m + 1) * Z[p][1] * T[0]) % p == 0
+            c[cl, "prod no sign"] += (Z[p][0] * T[1] - Z[p][1] * T[0]) % p == 0
+    print(f"(45) at the {len(ps)} primes p ≡ 3 mod 4 with 11 ≤ p < {args.max}")
+    print("  d    (p/7)  primes  L = 0  count      control  second line  Z = 0 exactly at L = 0  "
+          "controls: no (−7)^m  no (p/7)  other twist")
+    for i in (0, 1):
+        for cl in "+−":
+            k = (i, cl)
+            n = c[k]
+            print(f"  {['p', '2p'][i]:3s}  {cl:5s}  {n:6d}  {c[k, 'L = 0']:5d}  {c[k, 'count']:4d}/{n:<4d}  "
+                  f"{c[k, 'count other']:7d}  {c[k, 'sq']:5d}/{n:<5d}  {c[k, 'sq zeros']:5d}/{n:<5d}             "
+                  f"{c[k, 'sq no g']:19d}  {c[k, 'sq no sign']:8d}  {c[k, 'sq other']:11d}")
+    print("\n  third line, (p/7) = 1, at Θ(d) ≢ 0 mod p")
+    print("  d    Θ(d) even  sign       controls: no (−1)^{Θ/2}  no (x/7), odd m")
+    for i in (0, 1):
+        k = (i, "+")
+        print(f"  {['p', '2p'][i]:3s}  {c[k, 'Θ even']:4d}/{c[k]:<4d}  {c[k, 'sign']:4d}/{c[k, 'sign n']:<4d}"
+              f"  {c[k, 'sign no 2']:24d}  {c[k, 'sign no (x/7)']:8d}/{c[k, 'sign n odd']}")
+    print("\n  fourth line, at Θ(p) Θ(2p) ≢ 0 mod p")
+    print("  (p/7)  holds      control: no (−1)^{m+1}")
+    for cl in "+−":
+        print(f"  {cl:5s}  {c[cl, 'prod']:4d}/{c[cl, 'prod n']:<4d}  {c[cl, 'prod no sign']:22d}")
+
+
+if __name__ == "__main__":
+    main()

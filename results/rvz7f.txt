@@ -1,0 +1,16 @@
+(45) at the 1134 primes p ≡ 3 mod 4 with 11 ≤ p < 20000
+  d    (p/7)  primes  L = 0  count      control  second line  Z = 0 exactly at L = 0  controls: no (−7)^m  no (p/7)  other twist
+  p    +         573     74   573/573        74    573/573      573/573                                74       573           84
+  p    −         561     52   561/561        52    561/561      561/561                                52        52          117
+  2p   +         573     75   573/573        75    573/573      573/573                                75       573           84
+  2p   −         561     38   561/561        38    561/561      561/561                                38        38          117
+
+  third line, (p/7) = 1, at Θ(d) ≢ 0 mod p
+  d    Θ(d) even  sign       controls: no (−1)^{Θ/2}  no (x/7), odd m
+  p     573/573    499/499                        205       131/242
+  2p    573/573    498/498                        210       138/246
+
+  fourth line, at Θ(p) Θ(2p) ≢ 0 mod p
+  (p/7)  holds      control: no (−1)^{m+1}
+  +       430/430                      213
+  −       479/479                      201
