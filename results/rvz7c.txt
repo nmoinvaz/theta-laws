@@ -1,0 +1,5 @@
+(38) at the primes p ≡ 1 mod 4 below 1000, k = (p + 1)/2 ≤ 499
+  X(p)·8^(k−1) a square of an integer: worst relative error 4.4e-77; functional equation to 2^-311
+  class        primes  B₂ = 0  (38)   p | X at B₂ = 0  controls: no 7^(−m)  3 − (p/7)  B(1, p)
+  (p/7) = +1      36       2   36/36     2/2             16/36          2/36    16/36 
+  (p/7) = −1      44       4   44/44     4/4              4/44          4/44    10/44 
