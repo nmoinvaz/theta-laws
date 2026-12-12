@@ -261,3 +261,58 @@ and step 4 gives $`9T \equiv B_{(p-1)/36}\, B_{5(p-1)/36}`$. ∎
 Where $`T`$ is an integer, as at every prime checked, this holds mod $`p`$. At $`\mathfrak P^2`$, $`\varphi(k) \equiv k^{p(p-1)/6}`$, and the weight repair $`E_{p-1}^p`$ has value $`\equiv (3/p)\rho^p`$. The same steps give $`9T \equiv \rho^{-(p-1)}\, B_{p(p-1)/36}\, B_{5p(p-1)/36} \pmod{p^2}`$, the line of (18).
 
 [sextic.py](cubic_theta/sextic.py) checks the rewriting of $`R_\varphi`$, $`R_{\bar\varphi}`$ and $`T`$ through $`\eta_\varphi`$ at all 17 primes $`p \equiv 1 \pmod{36}`$ below 1,600 (control without $`\varphi(6)`$: 2, both where $`\varphi(6) = 1`$), $`w_1 \equiv \omega \pmod{\pi_1}`$ (control $`\bar\pi_1`$: 0), and the congruence, at the 10 with $`T \ne 0`$ (control $`-B B`$: 0).
+
+## The T congruence of (23)
+
+This proof rests on (47), which is checked only. Let $`p \equiv 19 \pmod{36}`$, $`\varphi = (\cdot/\pi_1)_6`$ and $`e = (p-1)/6`$, which is odd, so $`\varphi(-1) = -1`$. Let $`\mathfrak P`$ be a prime over $`\pi_1`$ and $`s_3 = 1 + 2w_1`$, the image of $`\sqrt{-3}`$. With $`b' \equiv 9 \pmod{36}`$, put $`w_R = \tau_R/3`$ and $`z_V = 3\tau_R/p^2`$. Let
+
+```math
+g(\tau) = \eta(8\tau)^3 = \sum_{m > 0} \Bigl(\frac{-4}{m}\Bigr) m\, q^{m^2}, \qquad f_\varphi(\tau) = \sum_{m > 0} \varphi(m) \Bigl(\frac{-4}{m}\Bigr) q^{m^2},
+```
+
+of weights $`\tfrac32`$ and $`\tfrac12`$ and levels 64 and $`64p^2`$.
+
+1. **Rewriting.** Put $`m = 2pj + 2r + p`$ in $`\vartheta_r`$, with $`r`$ odd. As $`p \equiv 3 \pmod 4`$, $`(-1)^j = (-4/m)`$, and $`(k, j) \mapsto m`$ is a bijection onto the odd $`m`$ prime to $`p`$, with $`m \equiv 2k`$. The terms of $`\pm m`$ agree, as $`\varphi`$ and $`(-4/\cdot)`$ are odd. So $`\sum_k \varphi(k)\, \vartheta_{r(k)} = 2\varphi(2)^{-1} f_\varphi(z_V/8)`$. By Euler's pentagonal theorem $`\theta_0 = \eta(w_R)`$, and $`\varphi\bar\varphi = 1`$, so
+
+```math
+T = \frac{V_\varphi V_{\bar\varphi}}{4\bar\pi_1} = \frac{f_\varphi f_{\bar\varphi}(z_V/8)}{\bar\pi_1\, \eta(w_R)^2}.
+```
+
+2. **Level.** Let $`\tau_1 = (-1 + 3\sqrt{-3})/2`$, so $`\mathbb{Z}[\tau_1] = \mathbb{Z}[3\omega]`$, which holds $`\pi_1`$ as $`\pi_1 \equiv 1 \pmod 3`$. Write $`\pi_1^2 = u + v\tau_1`$. With $`h = (1 - 3b')/2`$, $`z_V = (\tau_1 + h)/p^2`$, and the lattice $`p^2\mathbb{Z} + (\tau_1 + h)\mathbb{Z}`$ is $`\pi_1^2\, \mathbb{Z}[3\omega]`$. So $`\mathbb{Z} + \mathbb{Z} z_V = p^{-2}\pi_1^2\, \mathbb{Z}[3\omega]`$, the annihilator of $`1/p^2`$ is $`(\pi_1^2)`$, and $`1/p^2`$ generates the canonical subgroup at $`\mathfrak P`$. Dividing $`\bigl(\begin{smallmatrix} 1 & h \\ 0 & p^2 \end{smallmatrix}\bigr)`$ by the matrix of $`\pi_1^2`$, which fixes $`\tau_1`$, gives
+
+```math
+z_V = M_V\tau_1, \qquad M_V = \begin{pmatrix} (u - hv)/p^2 & (7v + h(u - v))/p^2 \\ -v & u - v \end{pmatrix} \in SL_2(\mathbb{Z}), \qquad -v\tau_1 + u - v = \bar\pi_1^2.
+```
+
+Also $`w_R = M_W\,\omega`$ with $`M_W = \bigl(\begin{smallmatrix} (3 - b')/6 & -b'/3 \\ 1 & 2 \end{smallmatrix}\bigr)`$.
+
+3. **Multiplier.** Let $`\chi(M) = \eta(M\tau)^2/\bigl((c\tau + d)\,\eta(\tau)^2\bigr)`$. The weight is 1, so $`\chi`$ is a character of $`SL_2(\mathbb{Z})`$. As $`\eta(4\tau)^6`$ has character $`(-4/\cdot)`$ on $`\Gamma_0(16)`$ and $`\eta(3\tau)^8`$ is a form on $`\Gamma_0(9)`$, $`\chi^3`$ is trivial on $`\Gamma(4)`$ and $`\chi^4`$ on $`\Gamma(3)`$. As $`p^2 \equiv 1 \pmod 8`$, $`M_V \bmod 4`$ depends only on $`\pi_1 \bmod 4`$ and $`b' \bmod 8`$, and $`M_W \bmod 12`$ on $`b' \bmod 72`$, which is 9 or 45. On the 12 pairs of classes, Rademacher's formula gives $`\chi(M_V)^3/\chi(M_W) = e^{-\pi i/6}`$. With $`\omega + 2 = e^{-\pi i/3}\sqrt{-3}`$,
+
+```math
+\frac{\eta(z_V)^6}{\eta(w_R)^2} = e^{-\pi i/6}\, \frac{\bar\pi_1^6}{\omega + 2}\, \frac{\eta(\tau_1)^6}{\eta(\omega)^2} = \frac{\bar\pi_1^6\, \lambda^2}{\sqrt{-3}}, \qquad \lambda^2 = e^{\pi i/6}\, \frac{\eta(\tau_1)^6}{\eta(\omega)^2}.
+```
+
+4. **Model.** At $`\tau_1`$, $`E_4 = 1440\lambda^4`$, $`E_6 = 54648\lambda^6`$ and $`E_2^* = 24\lambda^2`$. Let $`\mathcal C_1: Y^2 = 4X^3 - 120X + 253`$, which is 27a4: $`(2y + 1)^2`$ for $`y^2 + y = x^3 - 30x + 63`$. Then $`E_4(\mathcal C_1, dX/Y) = 12 \cdot 120`$ and $`E_6(\mathcal C_1, dX/Y) = -216 \cdot (-253)`$, so the curve of $`z_V`$ with the differential $`(\bar\pi_1^2\lambda)^{-1}\, 2\pi i\, dz`$ is $`(\mathcal C_1, dX/Y)`$ by step 2. By (47), $`\partial^n\eta^3/\eta^3(\tau_1) = -2c_n\, (-3\lambda^2/2)^n`$ at $`n \equiv 1 \pmod 3`$. As $`\partial^n g/g\,(\tau) = 8^n\, \partial^n\eta^3/\eta^3\,(8\tau)`$, the values at $`z_V/8`$ moved to $`(\mathcal C_1, dX/Y)`$ are
+
+```math
+\Bigl[\frac{\partial^n g}{g}\Bigr] = \frac{8^n\, \bar\pi_1^{4n}}{(\bar\pi_1^2\lambda)^{2n}}\, (-2c_n) \Bigl(-\frac{3\lambda^2}{2}\Bigr)^n = -2c_n\, (-12)^n.
+```
+
+5. **Comparison.** At $`\mathfrak P`$, $`\varphi(m) \equiv m^e`$, so $`f_\varphi \equiv D^a g`$ and $`f_{\bar\varphi} \equiv D^b g`$ coefficientwise, with $`a = (e-1)/2 = (p-7)/12`$ and $`b = (5e-1)/2 = (5p-11)/12`$. Both are $`\equiv 1 \pmod 3`$, and $`a + b = (p-3)/2`$. Then $`g^2 f_\varphi f_{\bar\varphi} E_{p-1}`$ is a form of weight $`p + 3`$ and level $`64p^2`$ with the multiplier of $`g^4`$, as $`\varphi\bar\varphi = 1`$, congruent to $`g^2\, D^a g\, D^b g`$. As in step 3 of the proof of (15), Katz at the test object of step 2 and Guerzhoy–Mertens–Rolen Prop. 3.2 at level 64 replace $`D`$ by $`\partial`$ at $`z_V/8`$, whose curve is 8-isogenous to that of $`z_V`$. Divide by $`g^4`$. With $`(-12)^{(p-1)/2} \equiv (-3/p) = 1`$, step 4 gives, at $`(\mathcal C_1, dX/Y)`$ and mod $`\mathfrak P`$,
+
+```math
+\Bigl[\frac{f_\varphi f_{\bar\varphi}}{g^2}\Bigr] E_{p-1} \equiv 4c_a c_b\, (-12)^{(p-3)/2} \equiv -\frac{c_a c_b}{3}.
+```
+
+6. **Period.** $`E_{p-1}(\mathcal C_1, dX/Y)`$ is the Hasse invariant mod $`p`$. 27a4 is isogenous to $`x^3 + y^3 = 1`$, so its $`a_p`$ is $`\pi_1 + \bar\pi_1`$, with $`\pi_1 \equiv 1 \pmod 3`$ (RVZ §2), and $`E_{p-1}(\mathcal C_1, dX/Y) \equiv \bar\pi_1 \pmod{\mathfrak P}`$.
+7. **Assembly.** The value of $`f_\varphi f_{\bar\varphi}/g^2`$ at $`z_V/8`$ is $`(\bar\pi_1^2\lambda)^{-2}`$ times its value at $`(\mathcal C_1, dX/Y)`$. So steps 1 and 3 give $`T = [f_\varphi f_{\bar\varphi}/g^2]\, \bar\pi_1/\sqrt{-3}`$, and steps 5 and 6 give
+
+```math
+T \equiv -\frac{c_a c_b}{3\sqrt{-3}} = s_3^{-3}\, c_a c_b \pmod{\mathfrak P}.
+```
+
+8. **Sign.** $`(-3)^{(p-7)/4} = s_3^{(p-7)/2} = (s_3/p)\, s_3^{-3}`$. By the product formula, $`(s_3/p) = ((1 + 2\omega)/\pi_1)_2`$ is the Hilbert symbol $`(1 + 2\omega, \pi_1)`$ at 2 times that at $`\sqrt{-3}`$. As in the proof of $`\varepsilon`$ in (21), the second is 1 and the first depends only on $`\pi_1 \bmod 4`$. On each class it is $`\sigma`$. So $`T \equiv \sigma\, (-3)^{(p-7)/4}\, c_a c_b \pmod{\mathfrak P}`$. ∎
+
+Where $`T`$ is an integer, as at every prime checked, this holds mod $`p`$. At $`\mathfrak P^2`$, $`\varphi(m) \equiv m^{pe}`$, the indices become $`(p(p-1) - 6)/12`$ and $`(5p(p-1) - 6)/12`$, and the weight repair $`E_{p-1}^p`$ has value $`\equiv (\pi_1 + \bar\pi_1)^p \equiv \rho^p`$ with $`\rho = \bar\pi_1(\tilde w_1)`$, $`\tilde w_1 \equiv \omega \pmod{\pi_1^2}`$. The same steps give $`T \equiv \tilde s_3^{-3}\, \rho^{-(p-1)}\, c_{(p(p-1)-6)/12}\, c_{(5p(p-1)-6)/12} \pmod{p^2}`$, with $`\tilde s_3 = 1 + 2\tilde w_1`$. As $`\sigma(-3)^{(p(p-1)-6)/4} \equiv \tilde s_3^{-3} \pmod{p^2}`$, this is the line of (18).
+
+[sextic23.py](cubic_theta/sextic23.py) checks each step at all 22 primes $`p \equiv 19 \pmod{36}`$ below 1,600, each with a failing control. The steps are the rewriting, the matrices and the annihilator, the multiplier at each $`p`$ and on all 12 pairs of classes, the constants at $`\tau_1`$ and 27a4, the Hasse invariant, $`\sigma`$ on all 6 classes of $`\pi_1 \bmod 4`$, and the congruence. The lift holds at the 6 primes below 560 where $`p \nmid T`$. $`\chi`$ matches $`\eta`$ at 100 random points and is trivial on 200 random elements of $`\Gamma(12)`$.
