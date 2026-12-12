@@ -1,0 +1,6 @@
+# 1,000 random primes p ≡ 1 mod 12 from 150,000 to 1,000,000, seed 1: 1000; M_p/√c₂ an integer at 1000; M_p = 0 at 62; M′_p at both q: 2000, an integer at 2000, zero at 122
+(28) M_p = 0 ⇔ J = 2K at 1000 of 1000
+(28) M_p/√c₂ = δ·(J − 2K)/4 at 1000 of 1000; with (3/p)₄ for (6/p)₄ (control) at 273; with x² + 4y² + 36z² for x² + 9y² + 16z² (control) at 77
+(28) M′_p = 0 ⇔ J′ = 3K′ at 2000 of 2000; with x² + y² + 18z² for x² + 2y² + 9z² (control) at 1878
+(28) M′_p = δ′·(J′ − 3K′)/8 at 2000 of 2000; without (−1)^((h−1)/2) (control) at 916
+(28) θ(τ) = (√3/2)·√c₂·θ₄(√−3)·(2/q)₃·(3/p)₄·ι·(J − 2K)·Q_q at 0 of the 0 primes below 3,000; with ι = 1 (control) at 0

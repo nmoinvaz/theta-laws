@@ -11,6 +11,7 @@ $py laws/hexagonal_sign.py > results/hexagonal_sign.txt
 $py laws/hexsign.py > results/hexsign.txt
 $py laws/hexsign_twist.py > results/hexsign_twist.txt
 $py laws/hexsign_count.py > results/hexsign_count.txt
+$py laws/hexsign_count.py --min 150000 --max 1000000 --sample 1000 --jobs 4 > results/hexsign_count_wide.txt
 $py laws/hexcomposite.py > results/hexcomposite.txt
 $py laws/hexnu.py > results/hexnu.txt
 $py laws/hexodd.py > results/hexodd.txt
