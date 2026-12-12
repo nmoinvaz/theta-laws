@@ -1,0 +1,8 @@
+# primes p ≡ 1 mod 4 below 100,000, both χ: (33) Σ χ(n² + 1)·θ½((n + i)/(2p)) + √p·θ½(p z₄) = −(1/√2)·e^(πi/8)·θ½(i)·G(χ)·(A − 2B)
+p ≡ 1 mod 8: 4768 of 4768 (p, χ), A = 2B at 492; without √p·θ½(p z₄) (control) at 4764; θ½(i + ½) for e^(πi/8)·θ½(i) (control) at 492; n ≡ 9 mod 16 (control) at 490; C − 2D for A − 2B (control) at 296
+p ≡ 5 mod 8: 4798 of 4798 (p, χ), A = 2B at 4798; without √p·θ½(p z₄) (control) at 4790; θ½(i + ½) for e^(πi/8)·θ½(i) (control) at 4798; n ≡ 9 mod 16 (control) at 4790; C − 2D for A − 2B (control) at 0
+(33) to 45 digits at the 14 primes p ≡ 1 mod 4 up to 113, both χ: |lhs − rhs| at most 1.51e-42 at 28 (p, χ); without √p·θ½(p z₄) (control) off by more than 10⁻⁴⁰ at 28
+(34) Σ i^(−n)·χ(n² + 1)·θ₄((n + i)/(2p)) − 8√p·θ½(2pi) = 4·i^(−(p−1)/4)·θ½(2i)·G(χ)·(C − 2D), n mod 4p
+p ≡ 1 mod 8: 4768 of 4768 (p, χ), C = 2D at 596; i^n for i^(−n) (control) at 596; θ₃ for θ₄ (control) at 596; without i^(−(p−1)/4) (control) at 2376; without 8√p·θ½(2pi) (control) at 4768; A − 2B for C − 2D (control) at 296
+p ≡ 5 mod 8: 4798 of 4798 (p, χ), C = 2D at 0; i^n for i^(−n) (control) at 0; θ₃ for θ₄ (control) at 0; without i^(−(p−1)/4) (control) at 0; without 8√p·θ½(2pi) (control) at 4796; A − 2B for C − 2D (control) at 0
+(34) to 45 digits at the same 28 (p, χ): |lhs − rhs| at most 1.06e-42; without 8√p·θ½(2pi) (control) off by more than 10⁻⁴⁰ at 16
