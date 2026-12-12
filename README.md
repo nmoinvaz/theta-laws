@@ -117,6 +117,11 @@ $`|A-2B|`$ and $`|C-2D|`$ are far below $`p/2`$, so (5) and (6) fix the sign. Ex
 \text{(26)}\quad & M_p/\sqrt{c_2} \text{ is odd} \iff (2h/p) = -1, \qquad p = h^2 + 3v^2, \quad h \equiv 1 \pmod 3 \\
 & M_p/\sqrt{c_2} \equiv \pm 1 \pmod 4 \ \text{ when it is odd, with the sign of } h^{(p-1)/4} \in \{\pm 1, \pm i\} \pmod p \\
 & M_p/\sqrt{c_2} \equiv 2 \pmod 4 \iff \bigl((h + v)/p\bigr)_4\, \bigl(2/|h - v|\bigr) = -1, \qquad \text{when } (2h/p) = 1 \\[6pt]
+\text{(27)}\quad & M'_p \text{ is odd} \iff (3/p)_4 = -1 \\
+& M'_p \equiv \pm 1 \pmod 4 \ \text{ when it is odd, with the sign of } -h^{(p-1)/4}\, \bigl((h + iv)/p\bigr) \in \{\pm i\} \ \text{ at } p \equiv 1 \pmod{24} \\
+& \qquad \text{and of } h^{(p-1)/4}\, \bigl((h - v + 2iv)/p\bigr) \in \{\pm i\} \ \text{ at } p \equiv 13 \pmod{24} \\
+& M'_p \equiv 2 \pmod 4 \iff (2/p)_4\, \bigl((h + |v|)/p\bigr)_4\, \bigl(2/|h - |v||\bigr) = -1 \ \text{ at } p \equiv 1 \pmod{24} \\
+& \qquad \text{and} \iff \bigl((h + |v|)/p\bigr)_4\, \bigl(-1/\tfrac{|v|}{2}\bigr) = -1 \ \text{ at } p \equiv 13 \pmod{24}, \qquad \text{when } (3/p)_4 = 1 \\[6pt]
 \text{(19)}\quad & L(E \otimes \varphi, 1) = \frac{\pi\, |\theta_\varphi(\tau)|^2}{c_\varphi\, p}, \qquad c_\varphi = \sqrt{9 + 6\sqrt3} \ \text{ if } \varphi(w) = 1, \qquad c_\varphi = \sqrt{6\sqrt3 - 9} \ \text{ if } \varphi(w) = \omega \\
 & \theta_r(\tau) + \omega^2\, \theta_{wr}(\tau) + \omega\, \theta_{w^2 r}(\tau) = 0, \qquad L(E \otimes \varphi, 1) = 0 \ \text{ if } \varphi(w) = \omega^2 \text{ and } \varphi(-1) = 1 \\
 & L(E^{(-2)} \otimes \varphi, 1) = \frac{\pi\, |\theta_\varphi(\tau + \frac12)|^2}{12^{1/4}\, p}
@@ -130,6 +135,8 @@ $`|A-2B|`$ and $`|C-2D|`$ are far below $`p/2`$, so (5) and (6) fix the sign. Ex
 - In terms of $`T`$, (11) reads $`2\sqrt3\, M_p \equiv (3/i)^{(p-1)/4}\, T_{\theta_4}(\sqrt{-3})`$ at either $`\sqrt3`$. (12) reads $`2 M'_p \equiv (3/2i)^{(p-1)/4}\, T_{\theta_3}(\sqrt{-3})`$ with $`\sqrt3 \equiv -i(2\omega+1) \pmod q`$.
 - In (26), $`i \equiv \bigl(\tfrac{p-1}{2}\bigr)!`$ as in (11). As $`(h - v)^2 \equiv -2v(h + v) \pmod p`$ and $`(-2v/p) = 1`$, $`h + v`$ is a square mod $`p`$, so $`\bigl((h + v)/p\bigr)_4 = (h + v)^{(p-1)/4} = \pm 1`$. $`(2/|h - v|)`$ is a Jacobi symbol, and either sign of $`v`$ gives the same product.
 - Since $`(M_p/\sqrt{c_2})^2 = Ш`$, the first line says Ш is odd exactly when $`(2h/p) = -1`$. The first and third lines certify $`L(E^{(p)}, 1) \ne 0`$ at 2,597 of the 3,431 primes below 150,000. The second gives the sign of $`M_p`$ whenever $`M_p/\sqrt{c_2}`$ is odd.
+- In (27), $`v`$ takes the sign with $`q = (h + v\sqrt{-3})`$. Replacing $`q`$ by $`\bar q`$ multiplies $`M'_p`$ by $`(2/p)`$, and at $`p \equiv 13 \pmod{24}`$ it negates the right side of the second line too. Replacing $`i`$ by $`-i`$ negates that right side alone, so $`i`$ must be the factorial. The third line uses $`|v|`$, and $`|v| \equiv 2 \pmod 4`$ at $`p \equiv 13 \pmod{24}`$.
+- As $`-3 \equiv (h/v)^2 \pmod p`$ and $`(v/p) = (2/p)`$, $`(2h/p) = (-3/p)_4`$. So the first lines of (26) and (27) read $`(-3/p)_4 = -1`$ and $`(3/p)_4 = -1`$. At $`p \equiv 1 \pmod{24}`$ the third line of (27) is that of (26) times $`(2/p)_4`$. The first and third lines of (27) do not depend on $`q`$, and they certify $`L(E^{(-2p)}, 1) \ne 0`$ at 2,543 of the 3,431 primes below 150,000.
 
 ### Sums of two cubes
 
@@ -302,6 +309,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (11) | proved | 82 primes < 3,000; zero 17 | no power of $`-3`$: 7/82 |
 | (12) | proved | 172 $`(p, b)`$; zero 26 | $`\omega \bmod \bar q`$: 80/172 |
 | (26) | checked | 3,431 primes < 150,000; odd at 1,726; $`(2h/p) = 1`$ at 1,705; zero 333 | $`c_2`$ swapped: 0; $`(h/p)`$ for $`(2h/p)`$: 1,691/3,431; $`-i`$ for $`i`$: 869/1,726; $`-h`$ for $`h`$: 857/1,726; without $`(2/\lvert h - v\rvert)`$: 850/1,705 |
+| (27) | checked | 3,431 primes < 150,000 at both $`q`$: 6,862; odd at 3,456; $`(3/p)_4 = 1`$ at 3,406; zero 614 | $`(-3/p)_4`$ for $`(3/p)_4`$: 3,382/6,862; without the quadratic symbols: 1,723/3,456; without $`(2/p)_4`$: 812/1,668; without $`(-1/\tfrac{\lvert v\rvert}{2})`$: 890/1,738 |
 | (13) | proved, from Rosu, RVZ and Coates–Wiles | 127 primes < 6,000; $`S_p = 0`$ at all 15 $`n^3 - (n-1)^3`$; Ш by PARI at 47 < 2,000 | $`(r/\pi_1)_3`$: 12 |
 | (14) | proved, citing Rosu | 78 | no $`\omega^{(a+1)/3}`$: 25/78 |
 | (15) | proved: up to sign by RVZ, the sign on the theta side | 78; zero 49; each step of the theta side at 39 primes < 1,600 | $`\omega \bmod \pi_1`$: 0 |
@@ -326,6 +334,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | [hexagonal.py](laws/hexagonal.py) | (7)–(10), with PARI; the sign of $`Q_n`$ and the phases in (9), (10) | [hexagonal.txt](results/hexagonal.txt) |
 | [hexagonal_sign.py](laws/hexagonal_sign.py) | (11), (12) | [hexagonal_sign.txt](results/hexagonal_sign.txt) |
 | [hexsign.py](laws/hexsign.py) | (26) | [hexsign.txt](results/hexsign.txt) |
+| [hexsign_twist.py](laws/hexsign_twist.py) | (27) | [hexsign_twist.txt](results/hexsign_twist.txt) |
 | [cubic.py](laws/cubic.py) | (13)–(15) and (21), with PARI | [cubic.txt](results/cubic.txt) |
 | [sextic.py](laws/sextic.py) | (22) and (23), with PARI | [sextic.txt](results/sextic.txt) |
 | [quartic.py](laws/quartic.py) | (24) and (25), with PARI | [quartic.txt](results/quartic.txt) |
@@ -363,7 +372,8 @@ Shared code: [common.py](laws/common.py), [square.py](laws/square.py) for $`\mat
 
 The rest:
 - **(17).** At split $`p`$, $`E_{p-1}(z_7)`$ is a unit and the comparison of Katz and Guerzhoy–Mertens–Rolen applies. But the theta side of (17) sums over points of conductor $`p`$, with weights $`\chi(n^2+7)`$ whose Fourier transform mod $`p`$ is not a character, so one comparison does not cover it. At inert $`p`$, $`p`$ divides $`E_{p-1}(z_7)`$, and Guerzhoy–Mertens–Rolen note that their Prop. 3.2 fails there.
-- **The sign of $`M_p`$ where $`M_p/\sqrt{c_2}`$ is even.** (26) gives the sign where $`M_p/\sqrt{c_2}`$ is odd. At the 1,372 primes below 150,000 where it is even and nonzero, no product of up to four of about 2,000 invariants of $`p`$ gives the class of its odd part mod 4. The invariants: residue symbols of order up to 12 of small integers, the coordinates of $`p`$ in 23 binary forms, factorial and binomial symbols, class numbers and units of fields built from $`p`$, the arguments of Gauss sums of order 3, 4, 6 and 12, and $`a_p`$ of 38 curves. Nor does the quartic symbol of any product of up to three of 34 residues of $`p`$, the form that gives the odd case. Earlier, ternary forms and weight 3/2 forms of level 36 to 576 failed for the sign as a whole. (11) gives it only mod $`p`$.
+- **The sign of $`M_p`$ and $`M'_p`$ where they are even.** (26) and (27) give the sign where $`M_p/\sqrt{c_2}`$ and $`M'_p`$ are odd. At the 1,372 primes below 150,000 where $`M_p/\sqrt{c_2}`$ is even and nonzero, no product of up to four of about 2,000 invariants of $`p`$ gives the class of its odd part mod 4. The invariants: residue symbols of order up to 12 of small integers, the coordinates of $`p`$ in 23 binary forms, factorial and binomial symbols, class numbers and units of fields built from $`p`$, the arguments of Gauss sums of order 3, 4, 6 and 12, and $`a_p`$ of 38 curves. Nor does the quartic symbol of any product of up to three of 34 residues of $`p`$, the form that gives the odd case. The same invariants give nothing for $`M'_p/2 \bmod 4`$ or the sign of even $`M'_p`$ below 150,000, with $`q`$ primary. Earlier, ternary forms and weight 3/2 forms of level 36 to 576 failed for the sign as a whole. (11) gives it only mod $`p`$.
+- **The next 2-adic level.** Nothing splits $`v_2 = 2`$ from $`v_2 \ge 3`$, for $`M_p/\sqrt{c_2}`$ or $`M'_p`$, with or without the zeros: no product of up to four of the 94 to 119 distinct bits per class mod 24. The bits: quartic and octic symbols of small residues, and binary digits of the coordinates of $`p`$, of ten class numbers and of the units of $`\mathbb{Q}(\sqrt{p})`$, $`\mathbb{Q}(\sqrt{2p})`$, $`\mathbb{Q}(\sqrt{3p})`$ and $`\mathbb{Q}(\sqrt{6p})`$.
 - **Mod p².** Every lift in (18) carries $`(\rho^{p-1})^{-2k/(p-1)}`$ for its Taylor index $`k`$. For the theta lines, the [proof](proofs/congruent-hexagonal.md#the-theta-lines-of-18) derives it from the weight of the Eisenstein series that matches the weights. The [cubic lines](proofs/cubic.md#law-15-and-the-second-line-of-21) follow from their mod $`p`$ laws, Gross–Koblitz and the cube. So are the products [(22)](proofs/cubic.md#the-t-congruence-of-22), [(24) and (25)](proofs/congruent-hexagonal.md#the-u-and-w-congruences-of-24-and-25), whose weight repair is $`E_{p-1}^p`$. The other lines are not covered: (17), whose mod $`p`$ law is open, and the product (23).
 
 ## 4. Sources

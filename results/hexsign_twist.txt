@@ -1,0 +1,5 @@
+# primes p ≡ 1 mod 12 below 150,000: 3431, each at both b: 6862 values of M′_p, an integer at 6862; M′_p = 0 at 614
+(27) M′_p odd ⇔ (3/p)₄ = −1 at 6862 of 6862; with (−3/p)₄ (control) at 3382
+(27) M′_p ≡ ±1 mod 4 with the sign of −h^((p−1)/4)·((h + iv)/p) at p ≡ 1 mod 24 and of h^((p−1)/4)·((h − v + 2iv)/p) at p ≡ 13 mod 24 at 3456 of the 3456 odd; without the quadratic symbols (control) at 1723
+(27) M′_p ≡ 2 mod 4 ⇔ (2/p)₄·((h + |v|)/p)₄·(2/|h − |v||) = −1 at p ≡ 1 mod 24 and ((h + |v|)/p)₄·(−1/(|v|/2)) = −1 at p ≡ 13 mod 24, at 3406 of the 3406 with (3/p)₄ = 1; without (2/p)₄ (control) at 812 of 1668; without (−1/(|v|/2)) (control) at 890 of 1738
+(27) its first or third line certifies L(E^(−2p), 1) ≠ 0 at 5086 of 6862; M′_p ≠ 0 at 5086 of them
