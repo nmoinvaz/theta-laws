@@ -12,7 +12,7 @@ Over $`\mathbb{Q}(\sqrt{-7})`$, Rodriguez Villegas's square roots of the twisted
 
 Over $`\mathbb{Q}(\omega)`$, (19) writes $`L(1)`$ of $`y^2 = x^3 + 1`$ and $`y^2 = x^3 - 8`$, twisted by a ring class character of prime conductor, as $`|\theta|^2`$. Its proof matches each theta product to one lattice sum. (20) does the same for $`x^3 + y^3 = 1`$, with Rosu's theta for the characters trivial on the cube roots of unity and an odd theta for the odd ones. It covers the last case of (19). Both proofs match each theta product to one lattice sum, through a single theta series of the line.
 
-(28) writes $`M_p`$ and $`M'_p`$, the integers of (9) and (10), as differences of ternary counts, signs included. (29) gives $`L(1)`$ of every quadratic twist of $`y^2 = x^3 + 1`$ by such counts, as Tunnell's theorem does for the congruent number curves.
+(28) writes $`M_p`$ and $`M'_p`$, the integers of (9) and (10), as differences of ternary counts, signs included. (29) gives $`L(1)`$ of every quadratic twist of $`y^2 = x^3 + 1`$ by such counts, as Tunnell's theorem does for the congruent number curves. (30) carries the theta lines of (28) to squarefree $`n`$, signs included.
 
 With a sextic character, (20) gives the sextic twists $`y^2 = x^3 \mp 432p`$ and $`y^2 = x^3 \mp 432p^5`$. In (22) and (23), their Ш are squares of theta sums. Mod $`p`$, the square roots are RVZ's sequences: the first branch for even characters and the third for odd ones. The product of the two square roots needs no choice of root.
 
@@ -56,7 +56,7 @@ The twists of $`y^2 = x^3+1`$:
 | $`(2/q)_3`$ | $`\equiv 2^{(p-1)/3} \pmod q`$ |
 | $`(2/\mathfrak{P})_{12}`$ | $`\equiv 2^{(p-1)/12}`$ at the prime $`\mathfrak{P} \mid q`$ of $`\mathbb{Z}[\zeta_{12}]`$ with $`\zeta_{12} \equiv -\beta\omega`$, where $`\beta \equiv \bigl(\tfrac{p-1}{2}\bigr)! \pmod p`$ |
 | $`I(m),\ J(m),\ K(m)`$ | the numbers of solutions of $`m = x^2+y^2+36z^2`$, $`m = x^2+4y^2+9z^2`$ and $`m = x^2+9y^2+16z^2`$; $`J = J(p)`$ and $`K = K(p)`$ |
-| $`J',\ K'`$ | the numbers of solutions of $`p = x^2+3y^2+6z^2`$ and $`p = x^2+2y^2+9z^2`$ |
+| $`J'(m),\ K'(m)`$ | the numbers of solutions of $`m = x^2+3y^2+6z^2`$ and $`m = x^2+2y^2+9z^2`$; $`J' = J'(p)`$ and $`K' = K'(p)`$ |
 | $`E^{(d)}`$ | $`y^2 = x^3+d^3`$, for squarefree $`d`$ |
 
 Taylor coefficients:
@@ -134,6 +134,9 @@ $`|A-2B|`$ and $`|C-2D|`$ are far below $`p/2`$, so (5) and (6) fix the sign. Ex
 \text{(29)}\quad & L(E^{(d)}, 1) = \frac{3\pi\, \theta_4(\sqrt{-3})^2}{2\sqrt{9 + 6\sqrt3}} \cdot \frac{c_2\, \bigl(J(d) - 2K(d)\bigr)^2}{\bigl(3 - (d/3)\bigr) \sqrt d}, \qquad d > 0, \quad d \equiv 1 \pmod 4 \\
 & L(E^{(d)}, 1) = \frac{\sqrt3\, \pi\, \theta_4(\sqrt{-3})^2}{2\sqrt{9 + 6\sqrt3}} \cdot \frac{\bigl(I(|d|) - J(|d|)\bigr)^2}{\bigl(3 - (|d|/3)\bigr) \sqrt{|d|}}, \qquad d < 0, \quad d \not\equiv 1 \pmod 4 \\
 & L(E^{(d)}, 1) = 0 \ \text{ at the other } d \text{ prime to } 3, \qquad L(E^{(3d)}, 1) = L(E^{(-d)}, 1) \\[6pt]
+\text{(30)}\quad & \theta(\tau) = \tfrac{\sqrt3}{2} \sqrt{c_2}\, \theta_4(\sqrt{-3}) \cdot (2/q)_3\, (-1)^{(h-1)/2}\, \iota \cdot \bigl(J(n) - 2K(n)\bigr)\, Q_q \\
+& \theta(\tau + \tfrac12) = -\tfrac14\, \theta_3(\sqrt{-3}) \cdot (2/q)_3 \prod_{p \mid n} \nu_p \cdot \bigl(J'(n) - 3K'(n)\bigr)\, Q_q \\
+& \nu_p = (2/p)\, \bigl((h_p + v_p - 2i_p v_p)/p\bigr)\, (-1)^{(h_p-1)/2} \ \text{ at } p \equiv 1, \quad \nu_p = i\, (-1)^{(h_p^2 + 2h_p)/8 + (v_p^2-1)/8 + (h_p+2)(v_p-1)/4} \ \text{ at } p \equiv 7 \pmod{12} \\[6pt]
 \text{(19)}\quad & L(E \otimes \varphi, 1) = \frac{\pi\, |\theta_\varphi(\tau)|^2}{c_\varphi\, p}, \qquad c_\varphi = \sqrt{9 + 6\sqrt3} \ \text{ if } \varphi(w) = 1, \qquad c_\varphi = \sqrt{6\sqrt3 - 9} \ \text{ if } \varphi(w) = \omega \\
 & \theta_r(\tau) + \omega^2\, \theta_{wr}(\tau) + \omega\, \theta_{w^2 r}(\tau) = 0, \qquad L(E \otimes \varphi, 1) = 0 \ \text{ if } \varphi(w) = \omega^2 \text{ and } \varphi(-1) = 1 \\
 & L(E^{(-2)} \otimes \varphi, 1) = \frac{\pi\, |\theta_\varphi(\tau + \frac12)|^2}{12^{1/4}\, p}
@@ -153,6 +156,8 @@ $`|A-2B|`$ and $`|C-2D|`$ are far below $`p/2`$, so (5) and (6) fix the sign. Ex
 - With (9) and (10), the first two lines of (28) give the last two. As $`\zeta_{12} \equiv -i\omega`$ at the $`\mathfrak{P}`$ of (9), $`(2/\mathfrak{P})_{12}\, (2/p)_4 = (2/\mathfrak{P})_{12}^4 = (2/q)_3`$. In the last two lines $`i`$ is complex. The twelfth-root symbol of (9) drops out, and (9) takes the shape of (10) and (3).
 - In (29), $`d \ne 1`$ is squarefree, $`c_2 = 3`$ if $`d \equiv 1 \pmod 8`$ and 1 otherwise, as in (9), and $`(d/3) = \pm 1`$. The constant $`6\pi\, \theta_4(\sqrt{-3})^2/\sqrt{9 + 6\sqrt3} = \sqrt3\, \Gamma(\tfrac13)^3/(2^{4/3}\pi)`$ is the real period of $`y^2 = x^3 + 1`$. Like Tunnell's theorem, (29) holds at composite $`d`$ as well. At the other $`d`$ prime to 3 the root number is $`-1`$. At $`d = 1`$ the first line fails, as $`L(E, 1)`$ is a sixth of the period. At $`d = p`$ the first line is (9) with (28), and at $`d = -2p`$ the second gives $`\bigl(I(2p) - J(2p)\bigr)^2 = (J' - 3K')^2`$.
 - Purkait proves the first line of (29) in another form. His Theorem 11 makes $`L(E^{(d)}, 1)\sqrt d`$ the period times the square of a coefficient of a form of weight 3/2 and level 576. His Example 2 writes that form with 33 theta series of 30 ternary forms, weighted by $`1/\sqrt6`$, $`\sqrt2`$ and $`\sqrt3`$. Forms of level 72 give him the second line at odd $`|d|`$, up to a constant for each class mod 24. At even $`|d|`$ he checked it to $`|d| \le 1000`$ and left it unproved. The last line holds as $`E^{(3d)}`$ and $`E^{(-d)}`$ are 3-isogenous. (29) puts each line in one difference of two diagonal counts, with one constant.
+- In (30), $`n \equiv 1 \pmod 4`$ is squarefree and every $`p \mid n`$ is $`\equiv 1 \pmod 3`$. $`b`$, $`\tau`$, $`\theta`$ and $`Q_q`$ are as in (9) with $`n`$ for $`p`$: $`b`$ is odd with $`b^2 \equiv -3 \pmod{4n^2}`$, $`\tau = (b + \sqrt{-3})/(2n^2)`$, $`q = \prod_{p \mid n} q_p`$ with $`q_p`$ the prime over $`p`$ with $`q_p^2 \mid (b - \sqrt{-3})/2`$, and $`Q_q = \prod_{k=1}^{(n-1)/2} \kappa' f(k/q)`$. As ideals $`q = (h + v\sqrt{-3})`$ and $`q_p = (h_p + v_p\sqrt{-3})`$, with $`h, h_p \equiv 1 \pmod 3`$. $`c_2 = 3`$ if $`n \equiv 1 \pmod 8`$ and 1 otherwise, $`\iota = 1`$ at $`n \equiv 1`$ and $`\iota = i`$ at $`n \equiv 13 \pmod{24}`$, $`(2/q)_3 = \prod (2/q_p)_3`$, and $`i_p \equiv \bigl(\tfrac{p-1}{2}\bigr)! \pmod p`$. Otherwise $`i`$ is complex.
+- At $`n = p`$, (30) is the last two lines of (28), as $`(-1)^{(h-1)/2} = (h/p) = (3/p)_4`$ and $`\nu_p = -\delta'`$. At composite $`n`$, $`(-1)^{(h-1)/2} = (h/n)`$ is the Jacobi symbol. At $`p \equiv 7 \pmod{12}`$ there is no $`i_p`$, and $`\nu_p/i`$ depends only on $`h_p`$ and $`v_p`$ mod 8. As $`n \equiv 1 \pmod 4`$, there is an even number of these $`p`$, so $`\prod \nu_p`$ is real. Replacing $`q_p`$ by $`\bar q_p`$ multiplies $`\nu_p`$ by $`(2/p)`$ at either kind of $`p`$. With (29), the first line gives $`L(E^{(n)}, 1)`$ through $`\theta(\tau)`$, as (9) does at primes. Guo, Ye and Yin prove the square of the corresponding theta value for the congruent number curves at composite $`n`$; the signs here have no counterpart there.
 
 ### Sums of two cubes
 
@@ -328,6 +333,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (27) | checked | 3,431 primes < 150,000 at both $`q`$: 6,862; odd at 3,456; $`(3/p)_4 = 1`$ at 3,406; zero 614 | $`(-3/p)_4`$ for $`(3/p)_4`$: 3,382/6,862; without the quadratic symbols: 1,723/3,456; without $`(2/p)_4`$: 812/1,668; without $`(-1/\tfrac{\lvert v\rvert}{2})`$: 890/1,738 |
 | (28) | checked | 3,431 primes < 150,000; $`M'_p`$ at both $`q`$: 6,862; zero 333, 614; the $`\theta`$ lines at 99 primes and 198 $`(p, q)`$ < 3,000 | $`(3/p)_4`$ for $`(6/p)_4`$: 935/3,431; $`x^2+4y^2+36z^2`$ for $`K`$'s form: 431/3,431; without $`(-1)^{(h-1)/2}`$: 3,406/6,862; $`x^2+y^2+18z^2`$ for $`K'`$'s form, in the zero test: 6,248/6,862, wrong at all 614 zeros; $`\iota = 1`$: 54/99 |
 | (29) | checked, with PARI | squarefree $`d \ne 1`$, $`\lvert d\rvert`$ < 6,000: 904 with $`d > 0`$ (521 composite, zero 137), 1,816 with $`d < 0`$ (1,431 composite, zero 245); $`L = 0`$ and root number $`-1`$ at the other 2,747; $`3 \mid d`$: 1,824 | without $`c_2`$: 541/904; $`3 - (\lvert d\rvert/3) = 4`$: 1,046/1,816; $`J - 2K`$ for $`I - J`$, no $`\sqrt3`$: 39/1,816 |
+| (30) | checked | squarefree $`n`$ < 70,000 with 2 to 4 prime factors: 1,267 $`n`$, 5,652 $`(n, b)`$; factors mod 12: 1·1: 1,496; 1·1·1: 40; 1·7·7: 1,104; 7·7: 2,996; 1·1·7·7: 16; $`J = 2K`$ at 1,308, $`J' = 3K'`$ at 1,088 | first line without $`(-1)^{(h-1)/2}`$: 3,456; $`\iota = 1`$: 3,372; second line without $`(h_p+2)(v_p-1)/4`$: 4,564; $`\nu_p = i`$ at $`p \equiv 7 \pmod{12}`$: 3,956; $`\nu_p`$ at $`p \equiv 1 \pmod{12}`$ from $`h, v`$: 4,572; all of 5,652, each holding at the zeros |
 | (13) | proved, from Rosu, RVZ and Coates–Wiles | 127 primes < 6,000; $`S_p = 0`$ at all 15 $`n^3 - (n-1)^3`$; Ш by PARI at 47 < 2,000 | $`(r/\pi_1)_3`$: 12 |
 | (14) | proved, citing Rosu | 78 | no $`\omega^{(a+1)/3}`$: 25/78 |
 | (15) | proved: up to sign by RVZ, the sign on the theta side | 78; zero 49; each step of the theta side at 39 primes < 1,600 | $`\omega \bmod \pi_1`$: 0 |
@@ -355,6 +361,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | [hexsign_twist.py](laws/hexsign_twist.py) | (27) | [hexsign_twist.txt](results/hexsign_twist.txt) |
 | [hexsign_count.py](laws/hexsign_count.py) | (28) | [hexsign_count.txt](results/hexsign_count.txt) |
 | [hexcount.py](laws/hexcount.py) | (29), with PARI | [hexcount.txt](results/hexcount.txt) |
+| [hexcomposite.py](laws/hexcomposite.py) | (30) | [hexcomposite.txt](results/hexcomposite.txt) |
 | [cubic.py](laws/cubic.py) | (13)–(15) and (21), with PARI | [cubic.txt](results/cubic.txt) |
 | [sextic.py](laws/sextic.py) | (22) and (23), with PARI | [sextic.txt](results/sextic.txt) |
 | [quartic.py](laws/quartic.py) | (24) and (25), with PARI | [quartic.txt](results/quartic.txt) |
