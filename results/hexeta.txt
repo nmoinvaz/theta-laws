@@ -4,3 +4,6 @@
   exact  p ≡ 11 mod 12      42    12     42/42        42/42                         30/30                  0         2          12     22
   mod p  p ≡ 7 mod 12      569    66    569/569      569/569                       503/503                 –         –          66    254
   mod p  p ≡ 11 mod 12     566    79    566/566      566/566                       487/487                 –         –          79    283
+
+(18), lift of (40) mod p² at m′ = pm + (p − 1)/2, at the 20 primes p ≡ 7 mod 12 below 400: 18/18 with D ≠ 0; p² | u(m′) at 2/2 with D = 0
+  controls: without ρ at 0, s̃^(pm+1) for s̃^(m′+1) at 0; at p ≡ 11 mod 12, p | u(m′) at 19/19

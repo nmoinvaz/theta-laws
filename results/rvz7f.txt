@@ -19,3 +19,10 @@
   (p/7)  holds      control: no (−1)^{m+1}
   +       430/430                      213
   −       479/479                      201
+
+  (18), lift mod p² at m′ = pm + (p − 1)/2, (p/7) = 1, below 500: 25 primes; ρ₇^((p−1)/2) ≡ 1 mod p at 573/573 below 20000
+  d    holds    p² | Z(m′) at Θ(d) = 0   controls: no ρ₇  −(−1)^m s̃^(pm) for s̃^m′
+  p     21/21           4/4                         0                         0
+  2p    18/18           7/7                         0                         0
+  (p/7) = −1, below 500: p | Z₄(m′) at 23/23, p | Z₈(m′) at 23/23
+  fourth line mod p², Z₄(m′) Θ(2p) ≡ (−1)^m Z₈(m′) Θ(p), at Θ(p) Θ(2p) ≠ 0: (p/7) = +1: 14/14, (p/7) = −1: 1/16

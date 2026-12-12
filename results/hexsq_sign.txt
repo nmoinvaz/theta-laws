@@ -16,3 +16,10 @@
   p ≡ 13 mod 24      576       62    576/576       576/576                            309         318       329
   p ≡ 5 mod 24       562        0    562/562       562/562                            562         268       268
   p ≡ 17 mod 24      578        0    578/578       578/578                            578         286       286
+
+(18), lift of (46) mod p² at the 18 primes p ≡ 1 mod 12 below 420, both μ
+  line  (p, μ) with count ≠ 0  holds    p² divides at count 0   controls: no ρ  ρ over Z[i]
+  1                       30    30/30           6/6                         0            0
+  2                       30    30/30           6/6                         0            0
+  3                       28    28/28           8/8                         0            0
+  p ≡ 5 mod 12 below 420: p divides v(pm), s(pm) and g(pm) at 21/21

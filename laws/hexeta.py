@@ -11,17 +11,25 @@ with a the squarefree part of (3 − (2p/3))·3^(m+1)/2, so a = 1, 3, 2 or 6, an
 ε = 1 if D ≡ 8 mod 16 and −1 if D ≡ 0 mod 16, so the sign is the 2-adic level of D. At p ≡ 7 mod 12,
 ε = (−1)^(h(h−2)/8) for p = h² + 3v² with h ≡ 1 mod 3.
 
+Mod p², at p ≡ 7 mod 12, with m′ = pm + (p − 1)/2, so that 2m′ + 1 = p(2m + 1),
+
+    (18) D ≡ (−1)^(⌊(m+1)/2⌋ + m) ε · 2^(1−m′) s̃^(m′+1) γ̃ · (ρ/p) ρ^(−(p−1)/2) · u(m′)   (mod p²)
+
+where s̃² ≡ −3 and γ̃² ≡ 2 (2/p) mod p² lift the square roots mod p that are squares, and ρ is the unit root of
+Frobenius over Z[ω], as in lift.py. At p ≡ 11 mod 12, p divides u(m′).
+
 The script computes u(m) exactly and checks both lines at every prime p ≡ 3 mod 4 with 7 ≤ p < --max. Below --wide
-it checks them again with u(m) mod p, from taylor_quad() over F_p[√3].
+it checks them again with u(m) mod p, from taylor_quad() over F_p[√3], and below --lift the lift with u(m′) mod p².
 
 Controls: θ₃³ for η³, with ϑ log θ₃³ = (X − Y)/8; u(m − 1) for u(m); 3 + (2p/3) for 3 − (2p/3); in the second line,
-ε = 1 throughout.
+ε = 1 throughout; in the lift, without ρ, and with s̃^(pm+1) for s̃^(m′+1), which agrees mod p.
 
-usage: uv run --with numpy --with mpmath python laws/hexeta.py [--max 1000] [--wide 20000]
+usage: uv run --with numpy --with mpmath python laws/hexeta.py [--max 1000] [--wide 20000] [--lift 400] [--jobs 4]
 """
 
 import argparse
 import math
+import multiprocessing
 from collections import Counter
 from fractions import Fraction
 
@@ -83,11 +91,45 @@ def check(c, tag, p, D, u, extra=()):
         c[tag, cls, "sign1"] += (D - rhs) % p == 0
 
 
+def hensel(c, r, mod):
+    """the root mod `mod` of x² = c lifted from r mod p"""
+    return (r - (r * r - c) * pow(2 * r, -1, mod)) % mod
+
+
+def lifted(p):
+    """the lift at p ≡ 7 mod 12: (D = 0, holds, without ρ, with s̃^(pm+1)); at p ≡ 11 mod 12, whether p | u(m′)"""
+    mod, m = p * p, (p - 3) // 4
+    n = p * m + (p - 1) // 2
+    u = u_mod(n, mod)
+    if p % 12 == 11:
+        return p, u % p == 0
+    D = count(2 * p, 1, 36) - count(2 * p, 4, 9)
+    if D == 0:
+        return p, True, u % mod == 0, False, False
+    s = hensel(-3, pow(-3, (p + 1) // 4, p), mod)
+    c2 = 2 * (-1) ** (m + 1)
+    r = hensel(c2, pow(c2, (p + 1) // 4, p), mod)
+    w = next(w for w in range(2, p) if (w * w + w + 1) % p == 0)
+    w = (w - (w * w + w + 1) * pow(2 * w + 1, -1, mod)) % mod            # ω̃, a cube root of 1 mod p²
+    a, b = next((a, b) for a in range(-p, p) for b in range(p) if a * a - a * b + b * b == p)
+    rho = next(t for t in ((a + b * w) % mod, (a - b - b * w) % mod) if t % p)
+    g = pow(rho, -((p - 1) // 2), mod) * legendre(rho, p) % mod
+    sg = (-1) ** (((m + 1) // 2 + m) % 2) * epsilon(p, D)
+
+    def rhs(e):
+        return sg * pow(2, 1 - n, mod) * pow(s, e, mod) * r * u % mod
+    return p, False, (D - rhs(n + 1) * g) % mod == 0, (D - rhs(n + 1)) % mod == 0, (D - rhs(p * m + 1) * g) % mod == 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=1000)
     ap.add_argument("--wide", type=int, default=20000)
+    ap.add_argument("--lift", type=int, default=400)
+    ap.add_argument("--jobs", type=int, default=4)
     args = ap.parse_args()
+    with multiprocessing.Pool(args.jobs) as pool:
+        lf = pool.map(lifted, sorted((p for p in range(7, args.lift, 4) if isprime(p)), reverse=True), 1)
     top = (args.max - 3) // 4
     u = scaled(top, (0, 0))
     v = scaled(top, (3, -3))
@@ -117,6 +159,14 @@ def main():
             print(f"  {tag:5s}  {cls:13s}  {n:6d}  {c[tag, cls, 'zero']:4d}  {c[tag, cls, 'ok']:5d}/{n:<5d}  "
                   f"{c[tag, cls, 'zeros']:5d}/{n:<5d}                   {c[tag, cls, 'sign']:5d}/{s:<5d}            "
                   f"{t3}  {sh}  {c[tag, cls, 'plus']:10d}  {c[tag, cls, 'sign1']:5d}")
+    split = [x for x in lf if len(x) == 5]
+    nz, zs = [x for x in split if not x[1]], [x for x in split if x[1]]
+    inert = [x for x in lf if len(x) == 2]
+    print(f"\n(18), lift of (40) mod p² at m′ = pm + (p − 1)/2, at the {len(split)} primes p ≡ 7 mod 12 below "
+          f"{args.lift}: {sum(x[2] for x in nz)}/{len(nz)} with D ≠ 0; p² | u(m′) at {sum(x[2] for x in zs)}/{len(zs)} "
+          "with D = 0")
+    print(f"  controls: without ρ at {sum(x[3] for x in nz)}, s̃^(pm+1) for s̃^(m′+1) at {sum(x[4] for x in nz)}; "
+          f"at p ≡ 11 mod 12, p | u(m′) at {sum(x[1] for x in inert)}/{len(inert)}")
 
 
 if __name__ == "__main__":

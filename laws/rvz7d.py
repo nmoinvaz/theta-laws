@@ -13,22 +13,28 @@ and (38) holds with its sign: for p ≡ 1 mod 4 and m = (p − 1)/4,
 
          S(χ)(r) B₂(p) ≡ ε C(2m + 1)   (mod p),   ε = 1 at p ≡ 1, 5 mod 16,  ε = −1 at p ≡ 9, 13 mod 16
 
+    (18) S(χ)(r̃) B₂(p) ≡ ε ρ₇^(−(p−1)/2) C(2pm + 1)   (mod p²),  (p/7) = 1
+
+with r̃ and ρ₇ as in the lift of (17) in rvz7.py. At (p/7) = −1, p divides C(2pm + 1).
+
 The script computes C(k) exactly and L(ψ^(2k−1) ⊗ (8/·), k) by PARI, as in rvz7c.py, at every odd k ≤ --kmax. It
 checks the signed (38) with T_m(θ₃) mod p, from taylor_quad() over F_p[√7], at every prime p ≡ 1 mod 4 below --max,
-at the first χ, with B₂(p) from (37).
+at the first χ, with B₂(p) from (37), and its lift with T_pm(θ₃) mod p² at every such p below --lift.
 
 Controls: in (41), θ₄ and θ₂ for θ₃, and the point z₇ = (1 + √−7)/2 of (17) for √−7; in (38), ε = 1 throughout,
-and (−2)^m, the factor of (17), for ε.
+and (−2)^m, the factor of (17), for ε; in the lift, the residue ±1 for ρ₇^((p−1)/2).
 
-usage: uv run --with numpy --with mpmath --with cypari2 python laws/rvz7d.py [--kmax 161] [--max 20000] [--jobs 4]
+usage: uv run --with numpy --with mpmath --with cypari2 python laws/rvz7d.py [--kmax 161] [--max 20000] [--lift 600]
+       [--jobs 4]
 """
 
 import argparse
+import math
 import multiprocessing
 from collections import Counter
 from fractions import Fraction
 
-from common import isprime
+from common import isprime, legendre
 from hexrv import primary
 from taylor import exact, taylor_quad
 
@@ -98,10 +104,38 @@ def signed(p):
     return p, b2 == 0, c == 0, (lhs - eps * c) % p == 0, (lhs - c) % p == 0, (lhs - pow(-2, m, p) * c) % p == 0
 
 
+def lifted(p):
+    """the lift of (38) at p: (B₂(p) = 0, holds, holds with ±1 for ρ₇^((p−1)/2)) at (p/7) = 1, p | C(2pm + 1) at −1"""
+    from rvz7c import theta
+    mod, m = p * p, (p - 1) // 4
+    k = p * m
+    a, b = taylor_quad(k, mod, 7, X7, E7, LIN["θ₃"])
+    c = pow(16, k, mod) * (pow(7, k // 2, mod) * a if k % 2 == 0 else pow(7, (k + 1) // 2, mod) * b) % mod
+    if legendre(p, 7) == -1:
+        return p, c % p == 0
+    _, b2 = theta(p)
+    x, y = primary(p)[0]
+    r = -x * pow(y, -1, p) % p
+    rt = (r - (r * r + 1) * pow(2 * r, -1, mod)) % mod                  # Hensel step from mod p to mod p²
+    j = next(j for j in range(4) if pow(r, j, p) == pow(7, m, p))
+    lhs = (2, 1 - rt, 2 * rt, 1 + rt)[j] * b2 % mod
+    b7 = next(b for b in range(1, math.isqrt(4 * p // 7) + 1)
+              if math.isqrt(4 * p - 7 * b * b) ** 2 == 4 * p - 7 * b * b)
+    a7 = math.isqrt(4 * p - 7 * b7 * b7)
+    s0 = next(t for t in range(p) if (t * t + 7) % p == 0)
+    st = (s0 - (s0 * s0 + 7) * pow(2 * s0, -1, mod)) % mod
+    rho = next(v for v in (legendre(a7, 7) * (a7 + e * b7 * st) * pow(2, -1, mod) % mod for e in (1, -1)) if v % p)
+    g = pow(rho, (p - 1) // 2, mod)
+    res = 1 if g % p == 1 else mod - 1
+    eps = 1 if p % 16 in (1, 5) else -1
+    return p, b2 == 0, (lhs * g - eps * c) % mod == 0, (lhs * res - eps * c) % mod == 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kmax", type=int, default=161)
     ap.add_argument("--max", type=int, default=20000)
+    ap.add_argument("--lift", type=int, default=600)
     ap.add_argument("--jobs", type=int, default=4)
     args = ap.parse_args()
     top = (args.kmax - 1) // 2
@@ -111,6 +145,7 @@ def main():
     with multiprocessing.Pool(args.jobs) as pool:
         Ls = {k: v for k, *v in pool.imap_unordered(central, range(args.kmax - (args.kmax + 1) % 2, 0, -2))}
         sg = pool.map(signed, ps)
+        lf = pool.map(lifted, sorted((p for p in ps if p < args.lift), reverse=True), 1)
     bad = [(k, v[1]) for k, v in Ls.items() if v[0] is None]
     assert not bad, bad
     c = Counter()
@@ -138,6 +173,13 @@ def main():
           f"p | C(2m + 1) exactly there at {sum(s[1] == s[2] for s in sg)}/{n}")
     print(f"  S(χ)(r) B₂(p) ≡ ε C(2m + 1): {sum(s[3] for s in sg)}/{n}; controls: ε = 1 at {sum(s[4] for s in sg)}, "
           f"(−2)^m for ε at {sum(s[5] for s in sg)}")
+    sp, ip = [x for x in lf if len(x) == 4], [x for x in lf if len(x) == 2]
+    nz, zs = [x for x in sp if not x[1]], [x for x in sp if x[1]]
+    print(f"(18), lift of (38) mod p² at the {len(sp)} primes p ≡ 1 mod 4 below {args.lift} with (p/7) = 1, first χ: "
+          f"{sum(x[2] for x in nz)}/{len(nz)} with B₂(p) ≠ 0; p² | C(2pm + 1) at {sum(x[2] for x in zs)}/{len(zs)} "
+          f"with B₂(p) = 0")
+    print(f"  control: the residue ±1 for ρ₇^((p−1)/2) at {sum(x[3] for x in nz)}/{len(nz)}; at (p/7) = −1, "
+          f"p | C(2pm + 1) at {sum(x[1] for x in ip)}/{len(ip)}")
 
 
 if __name__ == "__main__":

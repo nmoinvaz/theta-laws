@@ -3,3 +3,5 @@
   controls: θ₄ for θ₃ at 1, θ₂ at 1, z₇ for √−7 at 1
 (38) with its sign, at the 1125 primes p ≡ 1 mod 4 below 20000: B₂(p) = 0 at 74, p | C(2m + 1) exactly there at 1125/1125
   S(χ)(r) B₂(p) ≡ ε C(2m + 1): 1125/1125; controls: ε = 1 at 600, (−2)^m for ε at 326
+(18), lift of (38) mod p² at the 23 primes p ≡ 1 mod 4 below 600 with (p/7) = 1, first χ: 22/22 with B₂(p) ≠ 0; p² | C(2pm + 1) at 1/1 with B₂(p) = 0
+  control: the residue ±1 for ρ₇^((p−1)/2) at 0/22; at (p/7) = −1, p | C(2pm + 1) at 28/28

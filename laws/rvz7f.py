@@ -21,14 +21,23 @@ with σ = (−7)^{m/2} at even m, and σ = (−7)^{(m−1)/2} (x/7) x/y at odd m
 change with α ↦ ᾱ. Θ(d) is even at (p/7) = 1. With (44) at k = (p + 1)/2, the second line says the central values
 of ψ^p ⊗ (−4/·) and ψ^p ⊗ (−8/·) are, mod p, those of E^(p) and E^(2p).
 
+Mod p², at (p/7) = 1, with m′ = pm + (p − 1)/2, so that 2m′ + 1 = p(2m + 1),
+
+    (18) ρ₇^(−(p−1)/2) Z₄(m′) ≡ (−1)^(m + Θ(p)/2) s̃^m′ Θ(p),   ρ₇^(−(p−1)/2) Z₈(m′) ≡ −(−1)^(m + Θ(2p)/2) s̃^m′ Θ(2p)
+
+where s̃ ≡ (x/7) x/y mod p, the root in σ, lifts to s̃² ≡ −7 mod p², and ρ₇ = (a/7)(a + b s̃)/2 with a² + 7b² = 4p,
+signed so that ρ₇ ≢ 0 mod p. At (p/7) = −1, p divides Z₄(m′) and Z₈(m′).
+
 The script takes Z₄(m), Z₈(m) mod p from taylor_quad() over F_p[√−7] and F_p[√7], L(E^(d), 1) from PARI's ellL1,
-and r_Q(d) from the theta series of the four forms, at every prime p ≡ 3 mod 4 with 11 ≤ p < --max.
+and r_Q(d) from the theta series of the four forms, at every prime p ≡ 3 mod 4 with 11 ≤ p < --max; Z₄(m′), Z₈(m′)
+mod p² below --lift.
 
 Controls: the count with the other class's forms; the second line without (−7)^m, without (p/7), and with the other
 twist; the third without (−1)^{Θ/2}, and without (x/7); at (p/7) = −1, the square root (−2(−7)^m)^{(p+1)/4} that is a
-square mod p for σ, and Z₈ without (−1)^m; the fourth without (−1)^{m+1}.
+square mod p for σ, and Z₈ without (−1)^m; the fourth without (−1)^{m+1}; the lift without ρ₇, and with
+−(−1)^m s̃^(pm) for s̃^m′, which agrees mod p; the fourth line mod p² at (p/7) = −1.
 
-usage: uv run --with numpy --with mpmath --with cypari2 python laws/rvz7f.py [--max 20000] [--jobs 4]
+usage: uv run --with numpy --with mpmath --with cypari2 python laws/rvz7f.py [--max 20000] [--lift 500] [--jobs 4]
 """
 
 import argparse
@@ -89,24 +98,49 @@ def lalg(p):
         return p, str(e)
 
 
+def zk(k, mod):
+    """Z₄(k), Z₈(k) mod `mod`"""
+    a, b = taylor_quad(k, mod, -7, X34, E34, (0, 0), Fraction(3, 2))
+    z4 = pow(8, k, mod) * (pow(-7, k // 2, mod) * a if k % 2 == 0 else pow(-7, (k + 1) // 2, mod) * b) % mod
+    a, b = taylor_quad(k, mod, 7, X7, E7, (0, 0), Fraction(3, 2))
+    z8 = pow(128, k, mod) * (pow(7, k // 2, mod) * a if k % 2 == 0 else pow(7, (k + 1) // 2, mod) * b) % mod
+    return z4, z8
+
+
 def z(p):
     """Z₄(m), Z₈(m) mod p"""
-    m = (p - 3) // 4
-    a, b = taylor_quad(m, p, -7, X34, E34, (0, 0), Fraction(3, 2))
-    z4 = pow(8, m, p) * (pow(-7, m // 2, p) * a if m % 2 == 0 else pow(-7, (m + 1) // 2, p) * b) % p
-    a, b = taylor_quad(m, p, 7, X7, E7, (0, 0), Fraction(3, 2))
-    z8 = pow(128, m, p) * (pow(7, m // 2, p) * a if m % 2 == 0 else pow(7, (m + 1) // 2, p) * b) % p
-    return z4, z8
+    return zk((p - 3) // 4, p)
+
+
+def zlift(p):
+    """Z₄(m′), Z₈(m′) mod p² at m′ = pm + (p − 1)/2"""
+    return zk((p * p - p - 2) // 4, p * p)
+
+
+def xy(p):
+    """p = x² + 7y² with y ≡ 1 mod 4, at (p/7) = 1"""
+    y = next(y for y in range(1, math.isqrt(p // 7) + 1) if math.isqrt(p - 7 * y * y) ** 2 == p - 7 * y * y)
+    return math.isqrt(p - 7 * y * y), (y if y % 4 == 1 else -y)
 
 
 def sigma(p, m, sign7=True):
     """σ of (45) at (p/7) = 1"""
     if m % 2 == 0:
         return pow(-7, m // 2, p)
-    y = next(y for y in range(1, math.isqrt(p // 7) + 1) if math.isqrt(p - 7 * y * y) ** 2 == p - 7 * y * y)
-    x = math.isqrt(p - 7 * y * y)
-    y = y if y % 4 == 1 else -y
+    x, y = xy(p)
     return pow(-7, (m - 1) // 2, p) * (legendre(x, 7) if sign7 else 1) * x * pow(y, -1, p) % p
+
+
+def roots(p):
+    """s̃ ≡ (x/7) x/y with s̃² ≡ −7 mod p², and ρ₇ = (a/7)(a + b s̃)/2 ≢ 0 mod p with a² + 7b² = 4p"""
+    mod = p * p
+    x, y = xy(p)
+    r = legendre(x, 7) * x * pow(y, -1, p) % p
+    s = (r - (r * r + 7) * pow(2 * r, -1, mod)) % mod                    # Hensel step from mod p to mod p²
+    b = next(b for b in range(1, math.isqrt(4 * p // 7) + 1) if math.isqrt(4 * p - 7 * b * b) ** 2 == 4 * p - 7 * b * b)
+    a = math.isqrt(4 * p - 7 * b * b)
+    rho = next(v for v in (legendre(a, 7) * (a + c * s) * pow(2, -1, mod) % mod for c in (b, -b)) if v % p)
+    return s, rho
 
 
 def sigma_inert(p):
@@ -130,12 +164,15 @@ def sigma_inert(p):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=20000)
+    ap.add_argument("--lift", type=int, default=500)
     ap.add_argument("--jobs", type=int, default=4)
     args = ap.parse_args()
     ps = [p for p in range(11, args.max, 4) if isprime(p)]
+    lp = sorted((p for p in ps if p < args.lift), reverse=True)           # the largest first, as they take longest
     with multiprocessing.Pool(args.jobs) as pool:
         L = dict(pool.map(lalg, ps))
         Z = dict(zip(ps, pool.map(z, ps)))
+        Zl = dict(zip(lp, pool.map(zlift, lp, 1)))
     bad = [p for p in ps if isinstance(L[p], str)]
     assert not bad, (bad[:3], L[bad[0]] if bad else None)
     th = {k: theta(v, 2 * args.max) for k, v in FORMS.items()}
@@ -189,6 +226,39 @@ def main():
             c[cl, "prod n"] += 1
             c[cl, "prod"] += (Z[p][0] * T[1] - (-1) ** (m + 1) * Z[p][1] * T[0]) % p == 0
             c[cl, "prod no sign"] += (Z[p][0] * T[1] - Z[p][1] * T[0]) % p == 0
+    for p in ps:
+        if legendre(p, 7) == 1:
+            c["ρ₇ n"] += 1
+            c["ρ₇ ≡ 1"] += pow(roots(p)[1], (p - 1) // 2, p) == 1
+    for p in sorted(lp):
+        P2, m, k = p * p, (p - 3) // 4, (p * p - p - 2) // 4
+        cls = legendre(p, 7)
+        cl = "+" if cls == 1 else "−"
+        own = ("Q4", "Q7") if cls == 1 else ("Q12", "Q13")
+        T = [(int(th[own[0]][d]) - int(th[own[1]][d])) // 2 for d in (p, 2 * p)]
+        z4, z8 = Zl[p]
+        c["lift", cl] += 1
+        if T[0] and T[1]:
+            c["lift prod n", cl] += 1
+            c["lift prod", cl] += (z4 * T[1] - (-1) ** m * z8 * T[0]) % P2 == 0
+        if cls == -1:
+            c["lift p |", 0] += z4 % p == 0
+            c["lift p |", 1] += z8 % p == 0
+            continue
+        s, rho = roots(p)
+        rf = pow(rho, -((p - 1) // 2), P2)
+        for i, (zz, t, e) in enumerate(((z4, T[0], 1), (z8, T[1], -1))):
+            sg = e * (-1) ** ((m + t // 2) % 2)
+            key = ("lift", i)
+            if t == 0:
+                c[key, "zero n"] += 1
+                c[key, "zero"] += zz % P2 == 0
+                continue
+            law = sg * pow(s, k, P2) * t % P2
+            c[key, "n"] += 1
+            c[key, "holds"] += (rf * zz - law) % P2 == 0
+            c[key, "no ρ"] += (zz - law) % P2 == 0
+            c[key, "pm"] += (rf * zz + (-1) ** m * sg * pow(s, p * m, P2) * t) % P2 == 0
     print(f"(45) at the {len(ps)} primes p ≡ 3 mod 4 with 11 ≤ p < {args.max}")
     print("  d    (p/7)  primes  L = 0  count      control  second line  Z = 0 exactly at L = 0  "
           "controls: no (−7)^m  no (p/7)  other twist")
@@ -215,6 +285,17 @@ def main():
     print("  (p/7)  holds      control: no (−1)^{m+1}")
     for cl in "+−":
         print(f"  {cl:5s}  {c[cl, 'prod']:4d}/{c[cl, 'prod n']:<4d}  {c[cl, 'prod no sign']:22d}")
+    print(f"\n  (18), lift mod p² at m′ = pm + (p − 1)/2, (p/7) = 1, below {args.lift}: {c['lift', '+']} primes; "
+          f"ρ₇^((p−1)/2) ≡ 1 mod p at {c['ρ₇ ≡ 1']}/{c['ρ₇ n']} below {args.max}")
+    print("  d    holds    p² | Z(m′) at Θ(d) = 0   controls: no ρ₇  −(−1)^m s̃^(pm) for s̃^m′")
+    for i in (0, 1):
+        k = ("lift", i)
+        print(f"  {['p', '2p'][i]:3s}  {c[k, 'holds']:3d}/{c[k, 'n']:<3d}  {c[k, 'zero']:9d}/{c[k, 'zero n']:<10d}"
+              f"  {c[k, 'no ρ']:15d}  {c[k, 'pm']:24d}")
+    print(f"  (p/7) = −1, below {args.lift}: p | Z₄(m′) at {c['lift p |', 0]}/{c['lift', '−']}, "
+          f"p | Z₈(m′) at {c['lift p |', 1]}/{c['lift', '−']}")
+    print("  fourth line mod p², Z₄(m′) Θ(2p) ≡ (−1)^m Z₈(m′) Θ(p), at Θ(p) Θ(2p) ≠ 0: "
+          + ", ".join(f"(p/7) = {cl}1: {c['lift prod', cl]}/{c['lift prod n', cl]}" for cl in "+−"))
 
 
 if __name__ == "__main__":
