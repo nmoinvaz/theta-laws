@@ -2,6 +2,7 @@
 
 ψ₇ is the character of 49a1 over Q(√−7): ψ₇((α)) = (a/7)·α for α = (a + b√−7)/2.
 ψ₃ is that of 36a1, y² = x³ + 1, over Q(ω): ψ₃((α)) = α for the generator α ≡ 1 mod 2√−3.
+ψ₄ is that of 32a2, y² = x³ − x, over Q(i): ψ₄((α)) = α for the generator α ≡ 1 mod 2 + 2i.
 ψ^(2k−1) ⊗ χ, with χ a Dirichlet character, is a form of weight 2k, and s = k is its center.
 """
 
@@ -62,16 +63,32 @@ def psi3(top, e, chi):
     return out
 
 
-FIELDS = {7: (psi7, lambda e: pari(2) ** e), 3: (psi3, lambda e: pari(12))}
+def psi4(top, e, chi):
+    """a_n for n ≤ top, a_n the coefficients of ψ₄^e ⊗ χ"""
+    out = [0] * (top + 1)
+    r = math.isqrt(top) + 1
+    for a in range(-r, r + 1):
+        for b in range(-r, r + 1):
+            n = a * a + b * b
+            if n == 0 or n > top or a % 2 == 0 or b % 2 or (a + b) % 4 != 1 or chi(n) == 0:
+                continue                                                # one generator ≡ 1 mod 2 + 2i per ideal
+            x, y = 1, 0                                                 # x + yi = (a + bi)^e
+            for _ in range(e):
+                x, y = x * a - y * b, x * b + y * a
+            out[n] += chi(n) * x                                        # α and ᾱ both appear: the sum is real
+    return out
 
 
-def central(d, k, chi, cond, bits, top=3000):
-    """L(ψ_d^(2k−1) ⊗ χ, k) and log₂ of the error of its functional equation, root number +1"""
+FIELDS = {7: (psi7, lambda e: pari(2) ** e), 3: (psi3, lambda e: pari(12)), 4: (psi4, lambda e: pari(1))}
+
+
+def central(d, k, chi, cond, bits, top=3000, root=1):
+    """L(ψ_d^(2k−1) ⊗ χ, k) and log₂ of the error of its functional equation, with the given root number"""
     gen, den = FIELDS[d]
     e = 2 * k - 1
     while True:
         a = gen(top, e, CHI[chi])
-        L = pari.lfuncreate([pari.vector(top, [pari(v) / den(e) for v in a[1:]]), 0, [0, 1], 2 * k, cond, 1])
+        L = pari.lfuncreate([pari.vector(top, [pari(v) / den(e) for v in a[1:]]), 0, [0, 1], 2 * k, cond, root])
         need = int(pari.lfuncost(L, [k, 0, 0], precision=bits)[0])
         if need <= top:
             return pari.lfun(L, k, precision=bits), int(pari.lfuncheckfeq(L, precision=bits))

@@ -6,7 +6,7 @@ Guo, Ye and Yin write the central L-value of the congruent number curves as $`|\
 - times an integer: Tunnell's count, or $`\sqrt{Ш}`$, which (28) writes as a count of the same kind,
 - times a product of an elliptic function whose square is the prime.
 
-Mod $`p`$, the integer is a Taylor coefficient of the same theta constant at the same CM point. For (5), (6), (11) and (12) this is proved on the theta side, through Katz's comparison at a canonical level structure of level $`p^2`$. At $`np`$ it is, mod $`p`$, a Taylor coefficient of the theta twisted by $`(\cdot/n)`$ at $`\tau_n`$. So Tunnell's counts at every $`n`$ follow by CRT. Mod $`p^2`$, it is the Taylor coefficient of index $`p(p-1)/4`$, scaled by a power of the unit root of Frobenius. That is proved on the theta side too.
+Mod $`p`$, the integer is a Taylor coefficient of the same theta constant at the same CM point. For (5), (6), (11) and (12) this is proved on the theta side, through Katz's comparison at a canonical level structure of level $`p^2`$. At $`np`$ it is, mod $`p`$, a Taylor coefficient of the theta twisted by $`(\cdot/n)`$ at $`\tau_n`$. So Tunnell's counts at every $`n`$ follow by CRT. Mod $`p^2`$, it is the Taylor coefficient of index $`p(p-1)/4`$, scaled by a power of the unit root of Frobenius. That is proved on the theta side too. (43) and (42) hold at every weight, exactly. The Taylor coefficients at $`i`$ and $`\sqrt{-3}`$ are square roots of the central values of $`\psi^{2k-1}`$ and its twists, as Rodriguez Villegas and Zagier found over $`\mathbb{Q}(\sqrt{-7})`$.
 
 Over $`\mathbb{Q}(\sqrt{-7})`$, Rodriguez Villegas's square roots of the twisted L-values are, mod $`p`$, Rodriguez Villegas and Zagier's untwisted square roots. These are Taylor coefficients of the same theta at the same CM point. (37) splits his theta sum in two parts, as (35) and (36) do over $`\mathbb Q(\sqrt{-3})`$. One part gives his square root again, and a weighting of both gives the square root for the twist by $`2p`$. (41) gives Rodriguez Villegas and Zagier's square roots for the twist of $`\psi`$ by $`(8/\cdot)`$, from $`\theta_3`$ at $`\sqrt{-7}`$. Mod $`p`$ they give the square root for $`2p`$ with its sign, as (17) does for his: that is (38).
 
@@ -66,6 +66,7 @@ Taylor coefficients:
 | $`\partial f`$ | $`\frac{1}{2\pi i} f' - \frac{k f}{4\pi \mathrm{Im}\tau}`$ on weight $`k`$; each step of $`\partial^m`$ raises the weight by 2 |
 | $`T_f`$ | $`\partial^m f(z_0) / \bigl(f(z_0)\,\theta_3(z_0)^{4m}\bigr)`$, with $`m = (p-1)/4`$ unless stated, and $`z_0 = i`$, $`\sqrt{-3}`$ or $`\sqrt{-7}`$ |
 | $`d(n)`$ | $`2^{7n}\, T_{\theta_3}(i)`$ at $`m = 2n`$: $`1, 1, -1, 51, 849, -26199, \ldots`$ (Romik, OEIS A317651) |
+| $`d'(n)`$ | $`2^{7n}\, T_{\eta^3}(i)`$ at $`m = 2n`$, with $`\eta^3`$ as in $`u(m)`$: $`1, -1, -9, 69, 321, 160839, \ldots`$ |
 | $`e(m)`$ | $`16^m\, T_{\theta_4}(i)`$: $`1, -1, -1, -3, 17, -9, 111, \ldots`$ |
 | $`s(m)`$ | $`(32\sqrt{3})^m\, T_{\theta_3}(\sqrt{-3})`$: $`1, -1, 9, 39, 753, -5265, \ldots`$ |
 | $`u(m)`$ | $`(32\sqrt{3})^m\, T_{\eta^3}(\sqrt{-3})`$, $`\eta^3 = \theta_2\theta_3\theta_4/2`$ of weight 3/2: $`1, 3, -15, 3, 513, -25245, \ldots`$ |
@@ -98,7 +99,9 @@ Zagier's recursion makes $`T_f`$ a rational polynomial in $`\theta_2^4/\theta_3^
 \text{(16)}\quad & (A - 2B)_{np} \equiv r^{m}\, \pi_n(r)^{2m}\, E^+_m(n)(r) \pmod p \\
 & (C - 2D)_{np} \equiv 2^{-m}\, \pi_n(r)^{2m}\, E^-_m(n)(r) \pmod p, \qquad m = \tfrac{p-1}{4},\ p \nmid n \\[6pt]
 \text{(33)}\quad & \sum_j \chi(j^2+1)\, \theta_{1/2}\bigl(\tfrac{j + i}{2p}\bigr) + \sqrt p\, \theta_{1/2}(p z_4) = -\tfrac{1}{\sqrt2}\, e^{\pi i/8}\, \theta_{1/2}(i)\, G(\chi)\, (A - 2B), \qquad p \equiv 1 \pmod 4, \quad j \equiv 1 \ (\mathrm{mod}\ 16) \\[6pt]
-\text{(34)}\quad & \sum_j i^{-j}\, \chi(j^2+1)\, \theta_4\bigl(\tfrac{j + i}{2p}\bigr) - 8\sqrt p\, \theta_{1/2}(2pi) = 4\, i^{-(p-1)/4}\, \theta_{1/2}(2i)\, G(\chi)\, (C - 2D), \qquad p \equiv 1 \pmod 4, \quad j \bmod 4p
+\text{(34)}\quad & \sum_j i^{-j}\, \chi(j^2+1)\, \theta_4\bigl(\tfrac{j + i}{2p}\bigr) - 8\sqrt p\, \theta_{1/2}(2pi) = 4\, i^{-(p-1)/4}\, \theta_{1/2}(2i)\, G(\chi)\, (C - 2D), \qquad p \equiv 1 \pmod 4, \quad j \bmod 4p \\[6pt]
+\text{(43)}\quad & Y_1(4n+1) = 4^{n-1}\, d(n)^2, \qquad Y_1(4n+2) = 4^{n-1}\, d'(n)^2, \qquad Y_8(2m+1) = \frac{e(m)^2}{2\sqrt2} \\
+& Y_\chi(k) = \frac{(k-1)!\, \pi^{k-1}}{\Omega^{2k-1}}\, L(\psi^{2k-1} \otimes \chi, k), \qquad \chi = 1,\ (8/\cdot)
 \end{aligned}
 ```
 
@@ -110,6 +113,9 @@ $`|A-2B|`$ and $`|C-2D|`$ are far below $`p/2`$, so (5) and (6) fix the sign. Ex
 - In (33), $`p \equiv 1 \pmod 4`$ is prime, $`\chi`$ is either quartic character mod $`p`$, $`j`$ runs over $`j \equiv 1 \pmod{16}`$ mod $`16p`$, $`z_4 = (1 + i)/2`$, and $`A`$, $`B`$ are at $`p`$. $`\theta_{1/2}`$ and $`G(\chi)`$ are as in (17). So the left side of (33) is the sum in RVZ's $`B(1, p)`$ with $`i`$ for $`\sqrt{-7}`$ and $`z_4`$ for $`z_7`$, and the right side gives $`A - 2B`$, so $`L(E_p, 1)`$ by Tunnell. Unlike (32), it needs no sign rule: the constant is the same at every $`p`$ and both $`\chi`$. At $`p \equiv 5 \pmod 8`$ both sides vanish. The term $`\sqrt p\, \theta_{1/2}(p z_4)`$ is below $`10^{-8}\sqrt p`$ from $`p = 53`$ on. $`e^{\pi i/8}\, \theta_{1/2}(i)`$ is not $`\theta_{1/2}(i + \tfrac12)`$, which is 0.4% smaller, as $`k^2 \equiv 9 \pmod{16}`$ at $`k \equiv \pm 3 \pmod 8`$.
 - (34) takes $`\theta_4`$ at the same points, over all $`j \bmod 4p`$ with weight $`i^{-j}`$. Its sign is $`i^{-(p-1)/4}`$ and its constant $`\theta_{1/2}(2i) = e^{-\pi/2}(1 + e^{-4\pi} + \cdots)`$, the same at both $`\chi`$. The sum over one class $`j \equiv r \pmod 4`$ is $`X + i^r Y`$, and $`X`$ does not vanish where $`C = 2D`$; the weight $`i^{-j}`$ keeps $`4Y`$. $`C = 2D`$ only at $`p \equiv 1 \pmod{16}`$: at 298 of the 1,188 such $`p`$ below 100,000. The term $`8\sqrt p\, \theta_{1/2}(2pi)`$ is below $`10^{-8}\sqrt p`$ from $`p = 17`$ on.
 - Guo, Ye and Yin write $`L(E_p, 1)`$ and $`L(E_{2p}, 1)`$ as $`|\theta|^2`$ at one CM point, and (3) gives those $`\theta`$ with their signs. They note that the earlier square-root formulas, Rodriguez Villegas's among them, take discriminants below $`-4`$. No source found gives (33) or (34).
+- In (43), $`\psi`$ is the Hecke character of $`y^2 = x^3 - x`$ over $`\mathbb Q(i)`$, $`\psi((\alpha)) = \alpha`$ for $`\alpha \equiv 1 \pmod{2 + 2i}`$, and $`\Omega = 2.62205\ldots`$ is the real period of that curve. $`\psi^{2k-1}`$ has level 32, and $`\psi^{2k-1} \otimes (8/\cdot)`$ level 64. At the other $`k`$ the root number is $`-1`$. So (43) gives every central value of both, from $`\theta_3`$, $`\eta^3`$ and $`\theta_4`$ at $`i`$.
+- With (5), the first line gives $`Y_1(\tfrac{p+1}{2}) \equiv (A - 2B)^2/16 \pmod p`$ at $`p \equiv 1 \pmod 8`$: mod $`p`$, the central value of weight $`p + 1`$ is that of $`E_p`$ by Tunnell.
+- (43) came from (42): the sequences of (5) and (6) were compared with $`Y_\chi(k)`$ at every $`k`$, and $`\eta^3`$ was tried at the $`k`$ that $`\theta_3`$ misses. Romik, Wakhare, Scherer and Guerzhoy–Mertens–Rolen study $`d(n)`$ mod primes, and none relates it to L-values. No source found gives (43).
 
 ### The twists of y² = x³ + 1
 
@@ -419,6 +425,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (39) | checked | primes 5 ≤ p < 600: 51 $`p \equiv 1 \pmod 4`$ in each of the first three lines, zero 5, 4 and 3; 56 $`p \equiv 3 \pmod 4`$ in the last, zero 13; $`p \mid X_\chi(p)`$ at every zero, and every $`X_\chi(p)`$ has denominator $`2^a 3^b`$ | without the power of 3: 14, 14, 11, 13; $`2\pi`$ for $`\pi`$: 27, 27, 26, 36; $`s_\chi`$ for $`s_\chi^{2k-1}`$: 23, 26, 36 at $`\chi \ne 1`$; the counts of another line: 20, 20, 13, 13 |
 | (40) | checked | primes $`p \equiv 3 \pmod 4`$ < 20,000: 569 at $`p \equiv 7`$, 566 at $`p \equiv 11 \pmod{12}`$; $`I(2p) = J(2p)`$ at 66 and 79, where $`p \mid u(m)`$ exactly; the sign at all 503 and 487 others; $`u(m)`$ exactly at $`m \le 249`$, mod $`p`$ above | $`\theta_3^3`$ for $`\eta^3`$, below 1,000: 1/44, 0/42; $`u(m-1)`$: 0, 2; $`3 + (2p/3)`$: 66, 79, only the zeros; $`\varepsilon = 1`$: 254/503, 283/487 |
 | (42) | checked | every $`k \le 161`$ with root number $`+1`$, exactly: 54, 81, 81 and 80 values; functional equations to $`2^{-421}`$ | another line's Taylor side: 1, 0, 0, 1, only at $`m = 0`$; $`\varepsilon_m = 1`$: 27/54, only at $`m \equiv 0 \pmod 3`$; $`\theta_3`$ at $`\sqrt{-3}`$ for $`z_3`$ in the second line, and at $`z_3`$ for $`\sqrt{-3}`$ in the third: 1/81 each, only at $`m = 0`$ |
+| (43) | checked | every $`k \le 161`$ with root number $`+1`$: 41, 40 and 81 values, to the digits of PARI's value; root number $`-1`$ at the other 160; functional equations to $`2^{-284}`$ | the Taylor side of the other line of $`Y_1`$: 2 and 2, at $`n \le 1`$; $`16^m\, T_{\theta_3}(i)`$ for $`e(m)`$: 1/81; 2 for $`2\sqrt2`$: 0 |
 | (13) | proved, from Rosu, RVZ and Coates–Wiles | 127 primes < 6,000; $`S_p = 0`$ at all 15 $`n^3 - (n-1)^3`$; Ш by PARI at 47 < 2,000 | $`(r/\pi_1)_3`$: 12 |
 | (14) | proved, citing Rosu | 78 | no $`\omega^{(a+1)/3}`$: 25/78 |
 | (15) | proved: up to sign by RVZ, the sign on the theta side | 78; zero 49; each step of the theta side at 39 primes < 1,600 | $`\omega \bmod \pi_1`$: 0 |
@@ -459,6 +466,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | [hexwt.py](laws/hexwt.py) | (39), with PARI | [hexwt.txt](results/hexwt.txt) |
 | [hexeta.py](laws/hexeta.py) | (40) | [hexeta.txt](results/hexeta.txt) |
 | [hexsq.py](laws/hexsq.py) | (42), with PARI | [hexsq.txt](results/hexsq.txt) |
+| [lemsq.py](laws/lemsq.py) | (43), with PARI | [lemsq.txt](results/lemsq.txt) |
 | [lemrv.py](laws/lemrv.py) | (33) and (34) | [lemrv.txt](results/lemrv.txt) |
 | [cubic.py](laws/cubic.py) | (13)–(15) and (21), with PARI | [cubic.txt](results/cubic.txt) |
 | [sextic.py](laws/sextic.py) | (22) and (23), with PARI | [sextic.txt](results/sextic.txt) |
