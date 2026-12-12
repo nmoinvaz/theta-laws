@@ -8,6 +8,7 @@ uv run --with numpy --with mpmath --with cypari2 python laws/phase.py > results/
 $py laws/lemniscatic_sign.py > results/lemniscatic_sign.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/hexagonal.py > results/hexagonal.txt
 $py laws/hexagonal_sign.py > results/hexagonal_sign.txt
+$py laws/hexsign.py > results/hexsign.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/cubic.py > results/cubic.txt
 $py laws/composite.py > results/composite.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/lift.py --odd 800 > results/lift.txt
