@@ -1,0 +1,6 @@
+(44) at k ≤ 160; functional equations to 2^-281, with root number −1 at the 80 odd k, and for the twists by 1 and (8/·) at the 80 even k; worst relative error 10^-66
+  Z₄(m) = 1, -3, -55, -987, 15057, -416115, 24148761, …
+  Z₈(m) = 1, 27, 25, -14301, 456561, 1053675, -1583139831, …
+  line                    even k   matches  controls: θ₃³ for η³  the other sequence
+  ψ^(2k−1) ⊗ (−4/·)           80    80/80                    1                   1
+  ψ^(2k−1) ⊗ (−8/·)           80    80/80                    1                   1
