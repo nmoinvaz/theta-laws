@@ -4,14 +4,14 @@
 k ≥ 1. With T_f(z₀) at index m as in taylor.py, z₃ = (1 + √−3)/2, and
 
     s(m) = (32√3)^m T_θ₃(√−3),  u(m) = (32√3)^m T_η³(√−3),  v(m) = (8√−3)^m T_θ₃(z₃),
-    e(m) = (16√3)^m T_θ₂(√−3),  f(m) = (16√3)^m T_θ₄(√−3) = ē(m),
+    g(m) = (16√3)^m T_θ₂(√−3),  ḡ(m) = (16√3)^m T_θ₄(√−3),
 
-    (42) X_1(2m + 1)   = ε_m e(m) f(m) / (6 · 36^m),   ε_m = 1 at m ≡ 0, −1 at m ≡ 1 mod 3; e(m) = 0 at m ≡ 2 mod 3
+    (42) X_1(2m + 1)   = ε_m g(m) ḡ(m) / (6 · 36^m),   ε_m = 1 at m ≡ 0, −1 at m ≡ 1 mod 3; g(m) = 0 at m ≡ 2 mod 3
          X_−4(2m + 1)  = v(m)² / (2 · 4^m)
          X_−8(2m + 1)  = s(m)² / 4^m
          X_8(2m + 2)   = u(m)² / (6 · 36^m)
 
-s, u, v are integers. e(m) is an integer at m ≡ 0 and an integer times 1 + √3 at m ≡ 1 mod 3. The other
+s, u, v are integers. g(m) is an integer at m ≡ 0 and an integer times 1 + √3 at m ≡ 1 mod 3. The other
 parities have root number −1, so L = 0 there.
 
 The script computes the Taylor sides exactly and X_χ(k) from PARI's lfun, as hexwt.py does, at every k ≤ --kmax with
@@ -90,7 +90,7 @@ def main():
     assert all(x.denominator == 1 for x in s + u + v + [t.a for t in e] + [t.b for t in e])
     assert all(a.a == b.a and a.b == -b.b for a, b in zip(e, f))
     assert all(e[m].b == 0 if m % 3 == 0 else e[m].a == e[m].b if m % 3 == 1 else e[m].a == e[m].b == 0
-               for m in range(top + 1))                           # e(m) in Q, Q·(1 + √3), 0 by m mod 3
+               for m in range(top + 1))                           # g(m) in Z, Z·(1 + √3), 0 by m mod 3
 
     def eps(m):
         return 1 if m % 3 == 0 else -1
@@ -122,7 +122,7 @@ def main():
     print(f"  s(m) = {', '.join(str(x) for x in s[:7])}, …")
     print(f"  u(m) = {', '.join(str(x) for x in u[:7])}, …")
     print(f"  v(m) = {', '.join(str(x) for x in v[:7])}, …")
-    print(f"  e(m) = {', '.join(f'{t.a} + {t.b}√3' if t.b else str(t.a) for t in e[:8])}, …")
+    print(f"  g(m) = {', '.join(f'{t.a} + {t.b}√3' if t.b else str(t.a) for t in e[:8])}, …")
     print("  line             k       matches  controls: another line  other")
     for chi, label, par in (("1", "X_1(2m + 1)", "odd, ≢ 5 mod 6"), ("-4", "X_−4(2m + 1)", "odd"),
                             ("-8", "X_−8(2m + 1)", "odd"), ("8", "X_8(2m + 2)", "even")):
