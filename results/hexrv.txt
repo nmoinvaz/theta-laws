@@ -1,0 +1,4 @@
+# primes p ≡ 1 mod 4 below 5,000, both quartic characters
+(32) sign at p ≡ 1 mod 12: −((μ₁ − μ₂)/3)·(−1)^[12 | μ₂]·(−1)^⌊μ₁μ₂/4⌋ at 276 of 276 (p, χ) with I(p) ≠ J(p); without (−1)^[12 | μ₂] (control) at 220
+(32) p ≡ 1 mod 12: B₃(1, p) = ±(I(p) − J(p))/4 at 318 of 318 (p, χ), I(p) = J(p) at 42; B₃ at χ̄ = χ(3) times B₃ at χ at 159 of 159 p; S(χ) = 1 − i (control) at 42; without √p θ½(p z₃) (control) at 316; J(p) − 2K(p) for I(p) − J(p) (control) at 80
+(32) p ≡ 5 mod 12: B₃(1, p) = ±(I(p) − J(p))/4 at 340 of 340 (p, χ), I(p) = J(p) at 0; B₃ at χ̄ = 1 times B₃ at χ at 170 of 170 p; S(χ) = 1 − i (control) at 170; without √p θ½(p z₃) (control) at 336; J(p) − 2K(p) for I(p) − J(p) (control) at 82
