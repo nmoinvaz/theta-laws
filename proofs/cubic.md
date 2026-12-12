@@ -184,3 +184,60 @@ The same chain with $`\bar\chi`$ gives the phase in the first line of (21). For 
 
 - Rosu's text read with her $`\pi`$ as $`\bar\pi_1`$ fits every number. Her Lemma 4.13(ii) and (24) need $`\bar\chi(n_a)`$ for $`\chi(n_a)`$, as her Proposition 5.6 gives. Her Lemma 4.13(i) holds only after summing against $`\chi`$, and $`f_r`$ has period $`3p^2`$.
 - Lemma 6.4 is checked at 47 primes, Proposition 5.6 at 517 samples, and each step of the chain with a failing control, by [proofs/rosu](rosu), output in [proofs_rosu.txt](../results/proofs_rosu.txt). $`S'_p = L(E', 1)/(9\Omega_{p^2})`$ matches PARI at 47 primes, with Tamagawa product 9. The $`\theta_0`$ value holds at all 47, and $`L(E', 1)`$ is the value of (20) at $`(\cdot/\pi_1)_3`$ at all 43 nonzero, and at $`(\cdot/\bar\pi_1)_3`$ at none.
+
+## Law (15) and the second line of (21)
+
+Let $`p \equiv 1 \pmod 9`$, $`\ell = (p-1)/3`$, $`z_R = \tau_R/(3p^2)`$, and let $`\mathfrak P`$ be a prime over $`\pi_1`$. Let $`\sigma \in \mathbb{F}_p`$ be $`2\omega + 1 \bmod \bar\pi_1`$, so $`\sqrt{-3} = 2\omega + 1 \equiv -\sigma \pmod{\mathfrak P}`$. The right sides of (15) and of the second line of (21) are
+
+```math
+\xi = \sigma^{(p-10)/3}\, \ell!\, B_{(p-1)/9}, \qquad \xi' = -\sigma^{(p-19)/6}\, B_{(p-1)/18} \big/ \ell!.
+```
+
+Let $`\eta_\chi(z) = \sum_{m \equiv -1\ (6)} \chi(m)\, (-1)^{(m+1)/6}\, e^{\pi i m^2 z/12}`$, so that $`\eta_1 = \eta`$ by Euler's pentagonal theorem. Let $`\mathcal C: y^2 = 4x^3 - 1`$ with the differential $`dx/y`$. It is the twist of $`F`$ by 3.
+
+1. **Rewriting.** Put $`m = 6pn + 6r - p`$ in $`\theta_r`$, with $`r \equiv 1 \pmod 6`$ and $`r \equiv k \pmod p`$. Then $`(k, n) \mapsto m`$ is a bijection onto the $`m \equiv -1 \pmod 6`$ prime to $`p`$, and term by term $`\sum_k \chi(k)\, \theta_{r(k)}(\tau_R) = -(-1)^{(p-1)/6}\, \chi(6)^{-1}\, \eta_\chi(z_R)`$. Rosu's Lemma 6.4 gives $`\theta_0(\tau_R) = (-1)^{(p-1)/6}\, \bar\pi_1^{-1}\, \eta(z_R)`$. With $`g^3 = -p\bar\pi_1`$ and $`\omega^{a+1} = 1`$, the cubes and the product of the first lines of (14) and (21) are, at $`z_R`$,
+
+```math
+81\sqrt{-3}\; t_p^3 = \bar\pi_1 \Bigl(\frac{\eta_\chi}{\eta}\Bigr)^3, \qquad -81\sqrt{-3}\; t'^3_p = \bar\pi_1^2 \Bigl(\frac{\eta_{\bar\chi}}{\eta}\Bigr)^3, \qquad 27\, t_p t'_p = \bar\pi_1\, \frac{\eta_\chi\, \eta_{\bar\chi}}{\eta^2}.
+```
+
+No root of $`p`$ is left in them.
+
+2. **Level.** $`x + y\omega`$ kills $`1/p^2`$ on $`\mathbb{C}/(\mathbb{Z} + \mathbb{Z} z_R)`$ exactly when $`x \equiv y(1 - b')/2 \pmod{p^2}`$, so the annihilator is $`(p^2, \omega - w_2) = (\pi_1^2)`$. Hence $`1/p^2`$ generates the canonical subgroup at $`\mathfrak P`$. The lattice is $`\mu^{-1}\mathbb{Z}[\omega]`$ with $`\mu = \omega\sqrt{-3}\, \bar\pi_1^2`$, so $`z_R = M\omega`$ with $`M \in SL_2(\mathbb{Z})`$ and $`\partial^k\eta(z_R)/\eta(z_R) = \mu^{2k}\, \partial^k\eta(\omega)/\eta(\omega)`$. The multiplier of $`\eta`$ cancels in the ratio.
+3. **Comparison.** Let $`f(\tau) = \eta(24\tau)`$ and $`f_\chi(\tau) = \eta_\chi(24\tau)`$, of weight $`\tfrac12`$ and levels 576 and $`576p^2`$. At $`\mathfrak P`$, $`\chi(k) \equiv k^{2\ell}`$ and $`\bar\chi(k) \equiv k^\ell`$, so $`f_\chi \equiv D^\ell f`$ and $`f_{\bar\chi} \equiv D^{\ell/2} f`$ coefficientwise. Then $`f f_\chi^3 E_{p-1}^2`$, $`f f_{\bar\chi}^3 E_{p-1}`$ and $`f^2 f_\chi f_{\bar\chi} E_{p-1}`$ are forms of level $`576p^2`$ with the multiplier of $`f^4`$, as $`\chi^3 = \chi\bar\chi = 1`$, congruent to $`f (D^\ell f)^3`$, $`f (D^{\ell/2} f)^3`$ and $`f^2 D^\ell f\, D^{\ell/2} f`$. As in step 3 of the proof of (5), Katz at the test object of step 2 and Guerzhoy–Mertens–Rolen Prop. 3.2 at level 576 replace $`D`$ by $`\partial`$ at $`z_R/24`$, whose curve is 24-isogenous to that of $`z_R`$. Divide by $`f^4`$ and move the values to $`(\mathcal C, dx/y)`$ with step 2. RVZ's Theorem 3 gives $`\partial^k\eta(\omega)/\eta(\omega) = a_k(0)\, \bigl(-\Gamma(\tfrac13)^6/32\pi^4\bigr)^k`$ with $`a_{3n}(0) = B_n`$, so $`[\partial^k f/f](\mathcal C, dx/y) = 12^k\, a_k(0)`$. With $`12^{p-1} \equiv 1`$ and $`12^{(p-1)/2} \equiv (3/p)`$, at $`z_R`$ and mod $`\mathfrak P`$:
+
+```math
+\Bigl(\frac{\eta_\chi}{\eta}\Bigr)^3 E_{p-1}(\mathcal C)^2 \equiv B_{(p-1)/9}^3, \qquad \Bigl(\frac{\eta_{\bar\chi}}{\eta}\Bigr)^3 E_{p-1}(\mathcal C) \equiv \Bigl(\frac3p\Bigr) B_{(p-1)/18}^3, \qquad \frac{\eta_\chi\, \eta_{\bar\chi}}{\eta^2}\, E_{p-1}(\mathcal C) \equiv \Bigl(\frac3p\Bigr) B_{(p-1)/9}\, B_{(p-1)/18}.
+```
+
+4. **Period.** $`E_{p-1}(\mathcal C)`$ is the Hasse invariant of $`\mathcal C`$ mod $`p`$, which is $`a_p(\mathcal C) = (3/p)(\pi_1 + \bar\pi_1) \equiv (3/p)\, \bar\pi_1 \pmod{\mathfrak P}`$. At $`\mathfrak P`$, $`\chi`$ is the $`(-\ell)`$-th power of the Teichmüller character, so Stickelberger gives $`g \equiv -(\zeta_p - 1)^\ell/\ell!`$. Cubed, with $`(\zeta_p - 1)^{p-1} \equiv -p`$ and $`g^3 = -p\bar\pi_1`$, this is $`\ell!^3\, \bar\pi_1 \equiv -1 \pmod{\mathfrak P}`$.
+5. **Assembly.** At $`\mathfrak P`$, $`\sigma^2 = -3`$, $`\sigma^9 = 81\sigma`$ and $`\sigma^{p-1} = 1`$. Steps 1, 3 and 4 give
+
+```math
+t_p^3 \equiv \frac{\ell!^3\, B_{(p-1)/9}^3}{81\sigma} = \xi^3, \qquad t'^3_p \equiv \frac{\bar\pi_1\, B_{(p-1)/18}^3}{81\sigma} = \Bigl(\frac\sigma p\Bigr) \xi'^3, \qquad 27\, t_p t'_p \equiv B_{(p-1)/9}\, B_{(p-1)/18} = 27 \Bigl(\frac\sigma p\Bigr) \xi\, \xi'.
+```
+
+RVZ prove $`t_p^2 = S_p \equiv \xi^2`$. If $`\xi \not\equiv 0`$, then $`t_p = t_p^3/t_p^2 \equiv \xi`$, and if $`\xi \equiv 0`$, then $`t_p^3 \equiv 0`$. That is (15). If $`S_p \ne 0`$, then $`p \nmid t_p`$, as $`S_p < p/2`$, and the product gives $`t'_p \equiv (\sigma/p)\, \xi'`$. With $`\varepsilon = (\sigma/p)`$, below, that is the second line of (21). ∎
+
+**The sign ε.** $`(\sigma/p) = ((2\omega + 1)/\bar\pi_1)_2`$. By the product formula, this is the Hilbert symbol $`(2\omega + 1, \bar\pi_1)`$ at 2 times that at $`\sqrt{-3}`$. At $`\sqrt{-3}`$ it is $`(\bar\pi_1 \bmod \sqrt{-3} \,/\, 3) = 1`$, as $`\bar\pi_1 \equiv 1 \pmod 3`$. At 2, $`\mathbb{Z}[\omega]`$ is unramified and both are units. A unit $`1 + 4c`$ has an unramified square root, so units are norms from it, and the symbol depends only on $`\bar\pi_1 \bmod 4`$. On each of the 12 classes of $`(\mathbb{Z}[\omega]/4)^\times`$ it equals the $`\varepsilon`$ of (21) at the conjugate class. ∎
+
+Where $`S_p = 0`$, the cube leaves $`\varepsilon t'_p/\xi'`$ a cube root of unity, and RVZ do not state the square for (21).
+
+**Mod $`p^2`$.** At $`\mathfrak P^2`$, $`\chi(k) \equiv k^{2p\ell}`$, as cube roots of unity are fixed by the $`p`$-th power. So the steps run with index $`p\ell`$ and weight repair $`E_{p(p-1)} \equiv E_{p-1}^p \equiv 1 \pmod{p^2}`$, whose value is $`E_{p-1}(\mathcal C)^p \equiv ((3/p)\rho)^p`$ with $`\rho = \pi_1(\tilde\omega)`$ as in (18). Gross–Koblitz, with $`g^3 = -p\bar\pi_1`$ and $`\Gamma_p(\tfrac13)\Gamma_p(\tfrac23) = -1`$, gives $`\Gamma_p(\tfrac23)^3\rho = 1`$, and the cubes of the (15) and (21) lines of (18) become those of step 5 mod $`p^2`$. Where $`p \nmid t_p`$, the ratio of $`t_p`$ to its line is a cube root of unity mod $`p^2`$ that is 1 mod $`p`$, so it is 1. Where $`t_p = 0`$ and $`p \nmid t'_p`$, the product forces $`p^2 \mid B_{p(p-1)/9}`$, which is the line. The same holds for $`t'_p`$ where $`S_p \ne 0`$. So the (15) line of (18) holds except where $`t_p = t'_p = 0`$, at $`p = 271`$ below 1,600, and the (21) line holds where $`S_p \ne 0`$.
+
+The scripts in [proofs/cubic_theta](cubic_theta) check each step, output in [proofs_cubic_theta.txt](../results/proofs_cubic_theta.txt). The 39 primes below 1,600 have exact $`t_p`$ and $`t'_p`$ in [values.json](cubic_theta/values.json), from [values.py](cubic_theta/values.py).
+
+| Step | Check | Cases | Holds | Control |
+|---|---|---|---|---|
+| 1 | bijection, sign and phase of each term | 81,702 terms at 17 primes | all | opposite sign: 0; no $`\chi(6)`$: 27,234 |
+| 1 | the rewriting at $`\tau_R`$, and Lemma 6.4 | 8; 12 | 8; 12 | opposite sign: 0; $`\pi_1`$: 0 |
+| 2 | annihilator $`(\pi_1^2)`$, and $`\mu`$ | 21; 21 | 21; 21 | $`\bar\pi_1^2`$: 0 |
+| 2 | $`\partial^k\eta`$ ratio at $`z_R`$, $`k \le 6`$ | 24 | 24 | $`\bar\mu`$: 0 of 16 |
+| 3 | $`f_\chi \equiv D^\ell f`$, $`f_{\bar\chi} \equiv D^{\ell/2} f`$, Eisenstein constants | 12 primes | 12 each | $`\bar\chi`$ for $`\chi`$: 0 |
+| 3 | characters on $`\Gamma_0(576p^2)`$ and $`\Gamma_0(p)`$ at $`p = 19`$ | 5; 3 | 5; 3 | $`\bar\chi`$: 0; outside $`\Gamma_0(p)`$: 0 of 1 |
+| 3 | RVZ's Theorem 3, $`k \le 60`$ | 21 | 21 | absolute value of the constant: 11 |
+| 4 | $`E_{p-1}(\mathcal C) \equiv (3/p)\bar\pi_1`$, $`\ell!^3\bar\pi_1 \equiv -1`$ | 39 | 39; 39 | $`\bar\pi_1`$: 17; $`+1`$: 0 |
+| 5 | the cubes and the product | 20; 35; 39 | all | $`\sigma \mapsto -\sigma`$: 0; sign: 0; $`-B B`$: 0 of 17 |
+| 5 | (15) and (21) as stated; $`t_p^2 \equiv \xi^2`$ | 39; 20 | all | $`-\sigma`$ for $`\sigma`$: 0 of 20; no $`\varepsilon`$: 18 of 35 |
+| ε | $`\varepsilon = (\sigma/p)`$; the 12 classes mod 4 | 127 primes < 6,000; 12 | 127; 12 | $`(-\sigma/p)`$: 57 |
+| $`p^2`$ | $`\Gamma_p(\tfrac23)^3\rho = 1`$; the cubes; the lines of (18) | 10 primes ≤ 307 | all | $`\ell!`$ for $`-\Gamma_p(\tfrac23)`$: 0; exponents changed: 0 |

@@ -52,5 +52,12 @@ S="uv run --with sympy --with mpmath python"
   done
   echo "## proofs/lift/kz_dcheck.py D-16 u"; $S proofs/lift/kz_dcheck.py D-16 5,13,17,29 4 u 2>&1
 } > results/proofs_lift.txt
+{
+  for f in level bijection rewrite rosu64 coefficients characters automorphy multiplier eta_taylor hasse assembly; do
+    echo "## proofs/cubic_theta/$f.py"; $U python proofs/cubic_theta/$f.py 2>&1 | grep -v "PARI stack"
+  done
+  echo "## proofs/cubic_theta/epsilon.py"; $U python proofs/cubic_theta/epsilon.py 2>&1 | grep -v "PARI stack"
+  echo "## proofs/cubic_theta/lift.py 330"; $U python proofs/cubic_theta/lift.py 330 2>&1 | grep -v "PARI stack"
+} > results/proofs_cubic_theta.txt
 # slower, one at a time: qcheck_hex.py 13 37 61; DPS=420 qcheck_hex2.py 13 37;
 # propA_check.py 17 41; PROPA_DPS=700 propA_check.py 73; DPS=160 mod_p2_check.py 5; DPS=1000 mod_p2_check.py 13

@@ -1,0 +1,144 @@
+## proofs/cubic_theta/level.py
+19 b 585 pi1 (-2, 3) pi1^2 (-5, -21) unit u (1, 1)
+37 b 1575 pi1 (7, 3) pi1^2 (40, 33) unit u (1, 1)
+73 b 25713 pi1 (1, 9) pi1^2 (-80, -63) unit u (1, 1)
+109 b 999 pi1 (7, 12) pi1^2 (-95, 24) unit u (1, 1)
+127 b 9945 pi1 (13, 6) pi1^2 (133, 120) unit u (1, 1)
+163 b 107697 pi1 (-11, 3) pi1^2 (112, -75) unit u (1, 1)
+{'n': 21, 'ann': 21, 'ann_ctl': 0, 'box': 4, 'box_ctl': 0, 'idx': 21, 'gen': 21, 'gen_ctl': 0, 'box_n': 4, 'six': 21}
+Ann(1/p^2) = (pi1^2): 21 of 21; control pibar1^2: 0
+box |x|,|y|<=2p brute force (p<120) agrees with (pi1^2): 4 of 4; control pibar1^2: 0
+index of 6p^2 Lambda in Z[w] is 12p^2: 21 of 21; generator 2 sqrt-3 pi1^2 up to unit: 21 (all six unit multiples: 21); control pibar1: 0
+## proofs/cubic_theta/bijection.py
+terms (k,n) with sign and phase equal: 81702 of 81702; control -c_p: 0; control without chi(6): 27234
+m distinct for distinct (k,n): 17 of 17 primes
+## proofs/cubic_theta/rewrite.py
+19 1.1226435567921847e-15 1.1226435567921577e-15 1.0655090971772888e-15
+37 1.902067138807519e-15 1.9020671388074438e-15 1.8052656407099648e-15
+73 22.880959281792613 5.0242958677880805e-15 2.5121479338940403e-15
+109 26.152232838119584 1.7763568394002505e-14 2.0097183471152322e-14
+127 2.6658359842250048e-15 2.6658359842246668e-15 2.5301641608226227e-15
+163 6.3126699315982915e-15 6.312669931599101e-15 5.9914005642323754e-15
+181 30.968925204960723 2.2748467065386707e-14 1.9131948672901813e-14
+199 31.96325260403939 8.881784197001252e-15 1.0658141036401503e-14
+{'n': 8, 'a': np.int64(8), 'ctl': np.int64(0), 'b': np.int64(8)}
+## proofs/cubic_theta/rosu64.py
+19 (3.5 + 2.59807621135j) (3.5 + 2.59807621135j)
+37 (5.5 - 2.59807621135j) (5.5 - 2.59807621135j)
+73 (-3.5 - 7.79422863406j) (-3.5 - 7.79422863406j)
+109 (1.0 - 10.3923048454j) (1.0 - 10.3923048454j)
+127 (-10.0 + 5.19615242271j) (-10.0 + 5.19615242271j)
+163 (12.5 + 2.59807621135j) (12.5 + 2.59807621135j)
+181 (-3.5 - 12.9903810568j) (-3.5 - 12.9903810568j)
+199 (-5.5 + 12.9903810568j) (-5.5 + 12.9903810568j)
+271 (-14.5 + 7.79422863406j) (-14.5 + 7.79422863406j)
+307 (8.0 + 15.5884572681j) (8.0 + 15.5884572681j)
+379 (-14.5 + 12.9903810568j) (-14.5 + 12.9903810568j)
+397 (-17.0 - 10.3923048454j) (-17.0 - 10.3923048454j)
+{'n': 12, 'pb': 12, 'p1': 0, 'ctl': 0}
+## proofs/cubic_theta/coefficients.py
+19
+37
+73
+109
+127
+163
+181
+199
+271
+307
+379
+397
+{'n': 12, 'F1': 12, 'F1c': 0, 'F2': 12, 'F2c': 0, 'Bk': 12, 'Bkc': 0, 'Bk2': 12, 'Bk2c': 0, 'pw': 12, 'pwc': 0}
+## proofs/cubic_theta/characters.py
+d 5 ratio (-0.499999991 - 0.8660253902j) chi(d) (-0.5 - 0.8660254038j)
+d 13 ratio (-0.5 + 0.8660254038j) chi(d) (-0.5 + 0.8660254038j)
+d 17 ratio (-0.5 - 0.8660254038j) chi(d) (-0.5 - 0.8660254038j)
+d 23 ratio (-0.5 + 0.8660254038j) chi(d) (-0.5 + 0.8660254038j)
+d 29 ratio (-0.5 + 0.8660254038j) chi(d) (-0.5 + 0.8660254038j)
+{'M1': 5, 'M1n': 5, 'M1c': 0, 'M1m': 0}
+(M2) d 2 (-0.5 + 0.8660254038j) (-0.5 + 0.8660254038j)
+(M2) d 3 (-0.5 + 0.8660254038j) (-0.5 + 0.8660254038j)
+(M2) d 5 (-0.5 + 0.8660254038j) (-0.5 + 0.8660254038j)
+{'n': 3, 'ok': 3, 'inv': 0, 'out': 0, 'outn': 1}
+constant term a0 = L(1-k,psi)/2 = (-1.6357424e+12 + 5.0971243e+12j)  (p*B_{k,psi} =  (7.4589852e+14 - 2.3242887e+15j) )
+## proofs/cubic_theta/automorphy.py
+19 (-37, -11, 10, 3) |eps| 1.0 24*arg/2pi 4.0
+37 (26, -47, -5, 9) |eps| 1.0 24*arg/2pi -5.0
+73 (-46, 97, 37, -78) |eps| 1.0 24*arg/2pi 4.0
+109 (143, 214, -2, -3) |eps| 1.0 24*arg/2pi -5.0
+127 (107, -146, -11, 15) |eps| 1.0 24*arg/2pi 4.0
+163 (-262, -299, 177, 202) |eps| 1.0 24*arg/2pi 8.0
+181 (-1, 313, 1, -312) |eps| 1.0 24*arg/2pi 1.0
+199 (386, 277, -85, -61) |eps| 1.0 24*arg/2pi -3.0
+{'n': 8, 'det': 8, 'pt': 8, 'der': 24, 'dern': 24, 'dc1': 0, 'dc2': 0, 'dcn': 16}
+## proofs/cubic_theta/multiplier.py
+19 (-10, -3, 37, 11) c w + d = (-7.5 + 32.04294j)  eps = zeta_24^ -2.0
+37 (-5, 9, 26, -47) c w + d = (-60.0 + 22.51666j)  eps = zeta_24^ -5.0
+73 (-37, 78, 46, -97) c w + d = (-120.0 + 39.837169j)  eps = zeta_24^ -2.0
+109 (-2, -3, 143, 214) c w + d = (142.5 + 123.84163j)  eps = zeta_24^ -5.0
+127 (-11, 15, 107, -146) c w + d = (-199.5 + 92.664718j)  eps = zeta_24^ 4.0
+163 (-177, -202, 262, 299) c w + d = (168.0 + 226.89866j)  eps = zeta_24^ 2.0
+181 (-1, 312, 1, -313) c w + d = (-313.5 + 0.8660254j)  eps = zeta_24^ -5.0
+199 (-85, -61, 386, 277) c w + d = (84.0 + 334.28581j)  eps = zeta_24^ -3.0
+{'n': 8, 'ok': 8, 'ctl': 0}
+## proofs/cubic_theta/eta_taylor.py
+(a) d^k eta(w)/eta(w) = a_k(0) rho^k: 21 of 21 (k = 0,3,...,60); zero at 3 not| k: 40 of 40; controls: |rho| 11, 16n+9 1
+(b) rho_alg = 0.5 (1/2: True); E6(E,dX/Y) = -216.0; |E4(w)| = 2.97e-131; control rho_alg with lambda^6 = 2 g3: False
+## proofs/cubic_theta/hasse.py
+{'n': 14, 'kap': 14, 'kap_ctl': 6, 'hasse_pi': 5, 'pi_ctl': 3} (hasse_pi/pi_ctl counted only at p = 1 mod 9: p = 19, 37, 73, 109, 127)
+a_p(y^2=x^3-16) = (3/p)(pi1+pibar1): {'n': 12, 'ap': 12, 'ap_ctl': 5, 'hasse': 12}
+## proofs/cubic_theta/assembly.py
+j!^3 pibar1 = -1                                          39 of   39
+ctl +1                                                     0 of   39
+A = (3/p) pibar1                                          39 of   39
+ctl A = pibar1                                            17 of   39
+A^2 = pibar1^2                                            39 of   39
+B = 0 when t = 0 [S_p=0]                                  19 of   19
+t'^3 = -pibar1 B'^3/(81 s3)  [t' != 0]                    35 of   35
+ctl sign                                                   0 of   35
+27 t t' = B B' (all p)                                    39 of   39
+eps = (s3'/p)                                             39 of   39
+ctl (s3/p)                                                17 of   39
+(15) t = s3'^((p-10)/3) j! B                              39 of   39
+(21) eps t' = -s3'^((p-19)/6) B'/j!                       39 of   39
+ctl no eps [t' != 0]                                      18 of   35
+delta=t/X: X != 0 => delta^3 = 1 (cube)                   39 of   39
+primes with B9 = 0 (where (21) rests on its square)       19 of   39
+... and B18 != 0 there                                    38 of   39
+t^3 A^2 = pibar1 B^3/(81 s3)  [t != 0]                    20 of   20
+ctl s3 -> -s3                                              0 of   20
+ctl 27 t t' = -B B' [t t' != 0]                            0 of   17
+ctl s3 for s3' [t != 0]                                    0 of   20
+RVZ: t^2 = X^2  [t != 0]                                  20 of   20
+B' = 0 when t' = 0 [S'_p=0]                                4 of    4
+primes: 39  largest 1567
+## proofs/cubic_theta/epsilon.py
+(P) ±{ω^k, ω^k(1 + 2ω)} partition the 12 units mod 4: True
+(T) (1 + 2ω, u)_2 = ε(ū), constant on each class: 12 of 12
+(E) ε = ((1 + 2ω)/π̄_1)_2 = (s3'/p) at the primes p ≡ 1 mod 9 below 6000: 127 of 127; control (s3/p): 57 of 127
+## proofs/cubic_theta/lift.py 330
+19
+37
+73
+109
+127
+163
+181
+199
+271
+307
+GK Gamma_p(2/3)^3 rho = 1 mod p^2                             10 of  10
+GK ctl j!^3 rho = -1 mod p^2 (should fail mod p^2)             0 of  10
+C3 27 t t' = rho^(1-p) B B'  (mod p^2)                        10 of  10
+C2 t'^3 = -rho^(2-p) B'^3/(81 s3)                              7 of   7
+C2 ctl exponent 2-2p                                           0 of   7
+L15 (15) mod p^2                                              10 of  10
+L21 (21) mod p^2                                              10 of  10
+L21 ctl no eps [t'!=0]                                         6 of   7
+L21 ctl exponent of rho -(p-1)^2/6.. -> 2(p-1)^2/3             0 of   7
+C3 ctl exponent 1-2p  [rho^(p-1)!=1, t t' !=0]                 0 of   3
+C1 t^3 = rho^(1-2p) B^3/(81 s3)                                5 of   5
+C1 ctl exponent 1-p                                            0 of   5
+L15 ctl rho -> 1  [rho^(p-1)!=1, t!=0]                         0 of   4
+L15 ctl j! for -Gamma_p [t!=0]                                 0 of   5
