@@ -1,0 +1,30 @@
+# primes p ≡ 3 mod 4 split in Q(√−d) below 8,000 (p ≡ 3 mod 8 at d = 2), j ≤ 3
+# κ_d = G₂* G₄/G₆: 2: 5/4, 7: 5/6, 11: 16/11, 19: 112/57, 43: 320/129, 67: 16720/6231, 163: 38632640/12979527
+(56) d = 2: 252 p, L within 3e-13
+    j = 1: Q_j G_k ≡ (−8ε a_p)^j δ^j G_k at 252 of 252; controls ε flipped 0, no a_p 0, G₂* = 0 0, e_(k+2j) 0; X_j within 1e-10 of an integer, Q_j U within 2e-10
+    j = 2: Q_j G_k ≡ (−8ε a_p)^j δ^j G_k at 252 of 252; controls no a_p 0, G₂* = 0 0, e_(k+2j) 0; X_j within 2e-08 of an integer, Q_j U within 4e-08
+    j = 3: Q_j G_k ≡ (−8ε a_p)^j δ^j G_k at 252 of 252; controls ε flipped 0, no a_p 1, G₂* = 0 0, e_(k+2j) 0; X_j within 6e-06 of an integer, Q_j U within 7e-05
+(56) d = 7: 255 p, L within 2e-13
+    j = 1: Q_j G_k ≡ (−8ε a_p)^j δ^j G_k at 255 of 255; controls ε flipped 1, no a_p 1, G₂* = 0 0, e_(k+2j) 0; X_j² ≡ 64^j a_p^(2j) (−d)^(−k/2) (δ^j G_k)² at 255 of 255, X_j = 0 at 1 (δ^j G_k ≡ 0 there at 1); X_j within 1e-09 of an integer, Q_j U within 1e-09
+    j = 2: Q_j G_k ≡ (−8ε a_p)^j δ^j G_k at 255 of 255; controls no a_p 0, G₂* = 0 1, e_(k+2j) 0; X_j² ≡ 64^j a_p^(2j) (−d)^(−k/2) (δ^j G_k)² at 255 of 255, X_j = 0 at 0 (δ^j G_k ≡ 0 there at 0); X_j within 4e-08 of an integer, Q_j U within 2e-07
+    j = 3: Q_j G_k ≡ (−8ε a_p)^j δ^j G_k at 255 of 255; controls ε flipped 1, no a_p 1, G₂* = 0 0, e_(k+2j) 1; X_j² ≡ 64^j a_p^(2j) (−d)^(−k/2) (δ^j G_k)² at 255 of 255, X_j = 0 at 0 (δ^j G_k ≡ 0 there at 0); X_j within 9e-06 of an integer, Q_j U within 1e-05
+(56) d = 11: 253 p, L within 2e-13
+    j = 1: Q_j G_k ≡ (−8ε a_p)^j δ^j G_k at 234 of 234; controls ε flipped 0, no a_p 0, G₂* = 0 0, e_(k+2j) 1; X_j² ≡ 64^j a_p^(2j) (−d)^(−k/2) (δ^j G_k)² at 253 of 253, X_j = 0 at 0 (δ^j G_k ≡ 0 there at 0); X_j within 1e-10 of an integer, Q_j U within 8e-10
+    j = 2: Q_j G_k ≡ (−8ε a_p)^j δ^j G_k at 234 of 234; controls no a_p 2, G₂* = 0 0, e_(k+2j) 0; X_j² ≡ 64^j a_p^(2j) (−d)^(−k/2) (δ^j G_k)² at 253 of 253, X_j = 0 at 0 (δ^j G_k ≡ 0 there at 0); X_j within 8e-08 of an integer, Q_j U within 6e-07
+    j = 3: Q_j G_k ≡ (−8ε a_p)^j δ^j G_k at 234 of 234; controls ε flipped 0, no a_p 0, G₂* = 0 0, e_(k+2j) 0; X_j² ≡ 64^j a_p^(2j) (−d)^(−k/2) (δ^j G_k)² at 253 of 253, X_j = 0 at 0 (δ^j G_k ≡ 0 there at 0); X_j within 5e-05 of an integer, Q_j U within 2e-04
+(56) d = 19: 249 p, L within 1e-13
+    j = 1: Q_j G_k ≡ (−8ε a_p)^j δ^j G_k at 238 of 238; controls ε flipped 0, no a_p 0, G₂* = 0 0, e_(k+2j) 0; X_j² ≡ 64^j a_p^(2j) (−d)^(−k/2) (δ^j G_k)² at 249 of 249, X_j = 0 at 0 (δ^j G_k ≡ 0 there at 0); X_j within 2e-10 of an integer, Q_j U within 6e-10
+    j = 2: Q_j G_k ≡ (−8ε a_p)^j δ^j G_k at 238 of 238; controls no a_p 3, G₂* = 0 1, e_(k+2j) 0; X_j² ≡ 64^j a_p^(2j) (−d)^(−k/2) (δ^j G_k)² at 249 of 249, X_j = 0 at 0 (δ^j G_k ≡ 0 there at 0); X_j within 1e-07 of an integer, Q_j U within 4e-07
+    j = 3: Q_j G_k ≡ (−8ε a_p)^j δ^j G_k at 238 of 238; controls ε flipped 0, no a_p 0, G₂* = 0 0, e_(k+2j) 0; X_j² ≡ 64^j a_p^(2j) (−d)^(−k/2) (δ^j G_k)² at 249 of 249, X_j = 0 at 0 (δ^j G_k ≡ 0 there at 0); X_j within 1e-04 of an integer, Q_j U within 3e-03
+(56) d = 43: 249 p, L within 4e-13
+    j = 1: Q_j G_k ≡ (−8ε a_p)^j δ^j G_k at 238 of 238; controls ε flipped 0, no a_p 0, G₂* = 0 0, e_(k+2j) 0; X_j² ≡ 64^j a_p^(2j) (−d)^(−k/2) (δ^j G_k)² at 249 of 249, X_j = 0 at 0 (δ^j G_k ≡ 0 there at 0); X_j within 8e-10 of an integer, Q_j U within 4e-09
+    j = 2: Q_j G_k ≡ (−8ε a_p)^j δ^j G_k at 238 of 238; controls no a_p 2, G₂* = 0 1, e_(k+2j) 0; X_j² ≡ 64^j a_p^(2j) (−d)^(−k/2) (δ^j G_k)² at 249 of 249, X_j = 0 at 0 (δ^j G_k ≡ 0 there at 0); X_j within 4e-06 of an integer, Q_j U within 1e-05
+    j = 3: Q_j G_k ≡ (−8ε a_p)^j δ^j G_k at 238 of 238; controls ε flipped 0, no a_p 0, G₂* = 0 1, e_(k+2j) 0; X_j² ≡ 64^j a_p^(2j) (−d)^(−k/2) (δ^j G_k)² at 249 of 249, X_j = 0 at 0 (δ^j G_k ≡ 0 there at 0); X_j within 6e-03 of an integer, Q_j U within 1e-02
+(56) d = 67: 253 p, L within 1e-13
+    j = 1: Q_j G_k ≡ (−8ε a_p)^j δ^j G_k at 250 of 250; controls ε flipped 0, no a_p 0, G₂* = 0 1, e_(k+2j) 3; X_j² ≡ 64^j a_p^(2j) (−d)^(−k/2) (δ^j G_k)² at 253 of 253, X_j = 0 at 0 (δ^j G_k ≡ 0 there at 0); X_j within 1e-08 of an integer, Q_j U within 1e-07
+    j = 2: Q_j G_k ≡ (−8ε a_p)^j δ^j G_k at 250 of 250; controls no a_p 4, G₂* = 0 1, e_(k+2j) 0; X_j² ≡ 64^j a_p^(2j) (−d)^(−k/2) (δ^j G_k)² at 253 of 253, X_j = 0 at 0 (δ^j G_k ≡ 0 there at 0); X_j within 4e-05 of an integer, Q_j U within 2e-04
+    j = 3: Q_j G_k ≡ (−8ε a_p)^j δ^j G_k at 222 of 222 (X_j resolved in double precision at 246 of 253 p); controls ε flipped 0, no a_p 0, G₂* = 0 2, e_(k+2j) 1; X_j² ≡ 64^j a_p^(2j) (−d)^(−k/2) (δ^j G_k)² at 246 of 246, X_j = 0 at 0 (δ^j G_k ≡ 0 there at 0); X_j within 5e-02 of an integer, Q_j U within 5e-02
+(56) d = 163: 250 p, L within 1e-13
+    j = 1: Q_j G_k ≡ (−8ε a_p)^j δ^j G_k at 250 of 250; controls ε flipped 0, no a_p 0, G₂* = 0 0, e_(k+2j) 0; X_j² ≡ 64^j a_p^(2j) (−d)^(−k/2) (δ^j G_k)² at 250 of 250, X_j = 0 at 0 (δ^j G_k ≡ 0 there at 0); X_j within 7e-07 of an integer, Q_j U within 2e-06
+    j = 2: Q_j G_k ≡ (−8ε a_p)^j δ^j G_k at 250 of 250; controls no a_p 3, G₂* = 0 0, e_(k+2j) 0; X_j² ≡ 64^j a_p^(2j) (−d)^(−k/2) (δ^j G_k)² at 250 of 250, X_j = 0 at 0 (δ^j G_k ≡ 0 there at 0); X_j within 2e-02 of an integer, Q_j U within 4e-02
+    j = 3: Q_j G_k ≡ (−8ε a_p)^j δ^j G_k at 7 of 7 (X_j resolved in double precision at 10 of 250 p); controls ε flipped 0, no a_p 0, G₂* = 0 0, e_(k+2j) 0; X_j² ≡ 64^j a_p^(2j) (−d)^(−k/2) (δ^j G_k)² at 10 of 10, X_j = 0 at 0 (δ^j G_k ≡ 0 there at 0); X_j within 4e-02 of an integer, Q_j U within 4e-02

@@ -74,3 +74,26 @@ Over $`K = \mathbb Q(\sqrt{-2})`$, let $`p \equiv 3 \pmod 8`$, $`\mathfrak p = (
 - The sign depends on $`\pi_{\mathfrak p} \bmod 8`$ alone, as in (52), where 2 splits. Here 2 ramifies, and no quadratic symbol at $`\mathfrak p`$ of $`1 \pm \sqrt{-2}`$ or $`2 + \sqrt{-2}`$ gives it.
 - With the twist of $`E`$ by 2 the constant of (53) becomes $`-1/2`$, as its lattice is $`\sqrt 2`$ times the other.
 - (55) came from asking whether (53) holds over the last field of class number 1 with units $`\pm 1`$, and the sign from the classes of $`\pi_{\mathfrak p} \bmod 8`$ below 50,000. No source found gives (54) or (55).
+
+In the setting of (53), and of (55) at $`d = 2`$ with $`z_2 = \sqrt{-2}`$, let $`\varphi_j((\beta)) = (\beta/\mathfrak p)\, \beta^{2j+1}`$, of conductor $`\mathfrak p`$ and weight $`2j + 2`$, so that $`\varphi_0 = \varphi`$. Let $`\pi_{\mathfrak p}`$ be the generator of $`\mathfrak p`$ of trace $`a_p`$, and
+
+```math
+X_j(p) = \frac{j!\, p^{(2j+1)/4}\, |L(\varphi_j, j+1)|}{\pi^{j+1}\, |\eta(z_d)|^{4j+2}}, \qquad Q_j(p) = \frac{j!\, \bar\pi_{\mathfrak p}^{\,j}\, L(\varphi_j, j+1)}{\pi^j\, |\eta(z_d)|^{4j}\, L(\varphi, 1)}
+```
+
+Let $`\delta`$ be the derivation of $`\mathbb Q[G_2^*, G_4, G_6]`$ with $`\delta G_2^* = G_2^{*2}/4 - 5G_4/4`$, $`\delta G_4 = G_2^* G_4 - 7G_6/2`$ and $`\delta G_6 = 3G_2^* G_6/2 - 15G_4^2/7`$, Ramanujan's equations for the Maass–Shimura derivative. Take the values at the lattice of $`E`$: $`G_4 = c_4/720`$, $`G_6 = c_6/30240`$ and $`G_2^* = \kappa_d\, G_6/G_4`$, with $`G_2^*`$ the nonholomorphic Eisenstein series of weight 2. Then $`X_j(p) \in \mathbb Z`$ at $`d \ne 2`$, $`Q_j(p) \in \mathbb Q`$, and
+
+```math
+\text{(56)}\quad Q_j(p)\, G_k \equiv (-8\varepsilon\, a_p)^j\, \delta^j G_k \pmod p, \qquad \varepsilon = \mathrm{sgn}\, c_6
+```
+
+| $`d`$ | 2 | 7 | 11 | 19 | 43 | 67 | 163 |
+|---|---|---|---|---|---|---|---|
+| $`\kappa_d`$ | 5/4 | 5/6 | 16/11 | 112/57 | 320/129 | 16720/6231 | 38632640/12979527 |
+
+- $`\varepsilon = 1`$ at $`d = 7`$ only. At $`d = 2`$, $`X_j/\sqrt 2`$ is the integer, as $`n(p)`$ is in (55).
+- $`Q_j = \pm X_j/U`$. With (53) it gives $`X_j^2 \equiv 64^j a_p^{2j} (-d)^{-k/2} (\delta^j G_k)^2 \pmod p`$. That line also holds where $`U = 0`$. So $`L(\varphi_j, j+1) = 0`$ forces $`p \mid \delta^j G_k`$. At $`d = 7`$, $`L(\varphi_1, 2) = 0`$ at $`p = 1471`$, the one zero below 8,000, and there $`U`$ is odd by (52).
+- On the lattice, $`\delta^j G_k = (k)_j\, (-4A)^{-j} \sum' \bar\lambda^j \lambda^{-k-j}`$, with $`A`$ the area over $`\pi`$. That sum is the Eisenstein–Kronecker number of the character $`\beta^{k+2j}`$, to which $`\varphi_j`$ is congruent mod $`\mathfrak p`$, as $`(\beta/\mathfrak p) \equiv \beta^{(p-1)/2}`$. Mod $`\mathfrak p`$, $`\bar\pi_{\mathfrak p} \equiv a_p`$. So $`j!\, L(\varphi_j, j+1)/\bigl((-8\varepsilon \pi |\eta(z_d)|^4)^j L(\varphi, 1)\bigr) \equiv \delta^j G_k/G_k`$: the ratio of central values is a ratio of Maass–Shimura derivatives at the CM point.
+- The central point is outside the range of Katz's interpolation, as at $`j = 0`$. $`\kappa_d = 7E_2^*(z_d) E_4(z_d)/(2E_6(z_d))`$ is rational, as values of $`E_2^*`$ at CM points are algebraic. The table is from PARI to 60 digits.
+- The root number of $`\varphi_j`$ is that of $`\varphi`$ times $`(\pi_{\mathfrak p}/\bar\pi_{\mathfrak p})^j`$, so $`Q_j`$ is real. That fixes the sign of $`X_j/U`$, which the squared line leaves open.
+- (56) came from asking for (53) at weight 4. $`e_{k+2j}`$ fails. $`X_1 = 0`$ and $`\delta G_k \equiv 0`$ at the same prime, 1471, led to $`\delta^j G_k`$. No source found gives (56): not Hopkins, nor Rodriguez Villegas and Yang, whose twists go through the norm, nor Tanaka (2026), whose conductors are prime to $`p`$.
