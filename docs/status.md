@@ -100,6 +100,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | [rvz7e.py](../laws/rvz7e.py) | (44), with PARI | [rvz7e.txt](../results/rvz7e.txt) |
 | [rvz7f.py](../laws/rvz7f.py) | (45), with PARI | [rvz7f.txt](../results/rvz7f.txt) |
 | [eta27.py](../laws/eta27.py) | (47), exactly | [eta27.txt](../results/eta27.txt) |
+| [cmuniv.py](../laws/cmuniv.py) | (48), with PARI | [cmuniv.txt](../results/cmuniv.txt) |
 | [ringclass.py](../laws/ringclass.py) | (19), with PARI, and each step of its proof | [ringclass.txt](../results/ringclass.txt) |
 | [fermat.py](../laws/fermat.py) | (20) and the last case of (19), with PARI, and each step of the proof of (20) | [fermat.txt](../results/fermat.txt) |
 
