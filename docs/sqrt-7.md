@@ -14,7 +14,7 @@ with $`B(2m+1) = \tfrac12, 1, -1, -3, 7, -315, -609, \ldots`$ from their recursi
 B(1, p) = \frac{\sum_n \chi(n^2+7)\, \theta_{1/2}\bigl(\tfrac{n + \sqrt{-7}}{2p}\bigr) + \sqrt p\, \theta_{1/2}(p z_7)}{S(\chi)\, G(\chi)\, \theta_{1/2}(z_7)}, \qquad n \equiv 1 \ (\mathrm{mod}\ 16), \quad 0 < n < 16p.
 ```
 
-Here $`\theta_{1/2}(z) = \sum_{n \ge 1 \text{ odd}} e^{\pi i n^2 z/4}`$, $`z_7 = (1 + \sqrt{-7})/2`$, $`G(\chi)`$ is the Gauss sum, and $`S(\chi) = 2,\ 1-i,\ 2i,\ 1+i`$ as $`\chi(7) = 1,\ i,\ -1,\ -i`$. RVZ found no weight 3/2 form with these coefficients. Let $`\chi(k) \equiv k^m \pmod p`$ once $`i \mapsto r`$. Then:
+Here $`\theta_{1/2}(z) = \sum_{n \ge 1 \text{ odd}} e^{\pi i n^2 z/4}`$, $`z_7 = (1 + \sqrt{-7})/2`$, $`G(\chi)`$ is the Gauss sum, and $`S(\chi) = 2,\ 1-i,\ 2i,\ 1+i`$ as $`\chi(7) = 1,\ i,\ -1,\ -i`$. RVZ found no weight 3/2 form with these coefficients; (51) below gives $`B(1, p)`$ as one, with a sign. Let $`\chi(k) \equiv k^m \pmod p`$ once $`i \mapsto r`$. Then:
 
 ```math
 \text{(17)}\quad (-2)^m\, S(\chi)(r)\, B(1, p) \equiv 2\, B(2m+1) \pmod p, \qquad m = \tfrac{p-1}{4}
@@ -68,3 +68,19 @@ With $`T_{\theta_3}(\sqrt{-7})`$ as in the notation, at any $`m \ge 0`$:
 - As $`S(\chi)(r)^2 \equiv (3 + (p/7))\, 7^{-m}`$, (38) reads $`C(2m+1)^2 \equiv (3 + (p/7))\, 7^{-m}\, B_2(p)^2`$, which does not depend on $`\chi`$. By (37) its right side is $`7^{-m} \sqrt{14p}\, L(E^{(2p)}, 1)/(2\pi\Omega)`$. So mod $`p`$ the central value of weight $`p + 1`$ is that of weight 2, up to $`7^{-m}`$.
 - (38) holds at split and inert $`p`$, and $`p \mid C(2m+1)`$ exactly where $`B_2(p) = 0`$: at 5, 61, 113, …. Where (17) has $`(-2)^m`$, (38) has $`\varepsilon`$, which depends only on $`p \bmod 16`$.
 - RVZ (§8) relate $`B(1, p)`$ to $`B(2m+1)`$; Nomoto and Goto do the same for other curves. No source found gives (38).
+
+With Dombrowsky's forms of (45), let $`D(p) = r_{Q_4}(p) - r_{Q_7}(p)`$ at $`(p/7) = 1`$ and $`r_{Q_{12}}(p) - r_{Q_{13}}(p)`$ at $`(p/7) = -1`$, for $`Q_4 = 28x^2 + y^2 + 14z^2 + 14xz`$, $`Q_7 = 49x^2 + 2y^2 + 4z^2 + 2yz`$, $`Q_{12} = 12x^2 + 3y^2 + 12z^2 + 2xy + 10xz + 2yz`$ and $`Q_{13} = 17x^2 + 5y^2 + 5z^2 + 2xy - 2xz + 4yz`$. Then, at every prime $`p \equiv 1 \pmod 4`$:
+
+```math
+\begin{aligned}
+\text{(51)}\quad & B(1, p) = \varepsilon\, \frac{D(p)}{k}, \qquad k = \tfrac12\, \bigl(3 + (p/7)\bigr) \bigl(3 - (2/p)\bigr), \qquad \varepsilon = \pm 1 \\
+& \varepsilon\, S(\chi)(r) \equiv 2\, (2/p)\, \chi(2)\, \chi(s)^{-1}\, \lambda^{(p-1)/2} \pmod p, \qquad s^2 \equiv -7, \quad \lambda = \tfrac{1 + s}{2}, \qquad (p/7) = 1 \\
+& \varepsilon\, S(\chi)(r) = (-1)^{\lfloor (p-1)/8 \rfloor}\, \chi(7)^{[p \equiv 5 \ (8)]}\, \chi(2)\, \lambda^{(p+1)/2}\, \Psi_8(\sqrt{-7})^{-1} \ \text{ in } \mathbb F_p[\sqrt{-7}], \qquad \lambda = \tfrac{1 + \sqrt{-7}}{2}, \qquad (p/7) = -1
+\end{aligned}
+```
+
+- $`\chi(x) \equiv x^m \pmod p`$ once $`i \mapsto r`$, as in (17), and $`S(\chi)(r)`$ is $`S(\chi)`$ with $`i \mapsto r`$. $`\Psi_8(x) = x^{(p^2-1)/8}`$ is the character of order 8 of $`\mathbb F_{p^2}^*`$; on $`\mathbb F_p^*`$ it is $`\chi^{(p+1)/2}`$. $`[p \equiv 5 \ (8)]`$ is 1 or 0. Either root $`s`$, and either sign of $`\sqrt{-7}`$, gives the same line.
+- $`D(p) = 2\,\Theta(p)`$ in the notation of (45). Dombrowsky's case (ii) excludes $`p \equiv 5 \pmod 8`$, but its forms give $`|B(1, p)|`$ there too. His case (iii), for $`d \equiv 1 \pmod 4`$, prints $`13x^2 + 12y^2 + 12z^2 + 8xy - 8xz - 4yz`$, whose determinant differs from that of its partner $`17x^2 + 5y^2 + 17z^2 + 2xy + 6xz + 2yz`$. With $`+4yz`$ the two are in one genus, and their difference is $`\pm 2\, B(1, p)`$ at every inert $`p`$ below 2,500.
+- RVZ found no weight 3/2 form with coefficients $`B(1, p)`$. By (51), $`|B(1, p)|`$ is one, and the sign is not a congruence on $`p`$. $`\chi(s)`$ and $`\Psi_8(\sqrt{-7})`$ are residue symbols of $`\sqrt{-7}`$ at the prime over $`p`$ of $`\mathbb Q(\sqrt{-7})`$, of order 4 at split $`p`$ and 8 at inert $`p`$, and $`\lambda^{(p \mp 1)/2}`$ carries the prime over 2. Unlike the sign of (32) over $`\mathbb Q(\sqrt{-3})`$, $`\varepsilon`$ is not a function of the Gaussian prime $`\mu`$ with $`\chi = (\cdot/\mu)_4`$ through $`\mu \bmod 7`$: with $`p \bmod 16`$, $`\chi(7)`$ and $`(p/7)`$, 191 of the 192 classes that occur below 20,000 hold both signs.
+- At $`(p/7) = 1`$, with $`p = A^2 + 7B^2`$, $`A, B > 0`$ and $`s \equiv -A/B`$, the line reads $`\varepsilon = (2/p)\, \chi(A^2 + 3AB)\, S(\chi)/2`$, as $`A(A + 3B) \equiv 2B^2 s \lambda^2`$ and $`(B/p) = (2/p)^{v_2(B)}`$. $`\bigl((A + 3B)/p\bigr) = 1`$ and $`(A/p) = \chi(7)`$.
+- (51) came from the 49a1 eigenspace of $`S_{3/2}(196, (28/\cdot))`$ in PARI, whose coefficients at $`p`$ are $`\pm B(1, p)`$ or $`\pm 2B(1, p)`$, and from searches at the primes below 2,500: over $`\chi(A + jB)`$ at split $`p`$, and over $`\Psi_8`$ of small elements of $`\mathbb Z[\lambda]`$ at inert $`p`$, with a unit per class of $`p \bmod 16`$ and $`\chi(7)`$. It then held at all primes from 2,500 to 50,000, which the searches never saw. No source found gives (51).

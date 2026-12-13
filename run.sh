@@ -35,6 +35,7 @@ uv run --with numpy --with mpmath --with cypari2 python laws/rvz7c.py > results/
 uv run --with numpy --with mpmath --with cypari2 python laws/rvz7d.py > results/rvz7d.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/rvz7e.py > results/rvz7e.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/rvz7f.py > results/rvz7f.txt
+uv run --with numpy python laws/rvz7g.py --max 50000 --jobs 4 > results/rvz7g.txt
 $py laws/eta27.py > results/eta27.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/ringclass.py > results/ringclass.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/fermat.py > results/fermat.txt

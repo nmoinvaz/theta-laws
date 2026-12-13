@@ -1,0 +1,5 @@
+# primes p ≡ 1 mod 4 below 50,000, both quartic characters; B(1, p) within 3.2e-14 of an integer
+(51) (p/7) = 1, 1274 p: |B(1, p)| = |D(p)|/k from Q₄, Q₇ at 2548 of 2548 (p, χ), B(1, p) = 0 at 196; from Q₁₂, Q₁₃ (control) at 196
+(51) (p/7) = -1, 1275 p: |B(1, p)| = |D(p)|/k from Q₁₂, Q₁₃ at 2550 of 2550 (p, χ), B(1, p) = 0 at 0; from Q₄, Q₇ (control) at 0
+(51) (p/7) = 1: the sign at 4704 of 4704 (p, χ, s) with B(1, p) ≠ 0; χ(s) for χ(s)⁻¹ (control) at 2108; without λ^((p−1)/2) (control) at 2324
+(51) (p/7) = −1: the sign at 5100 of 5100 (p, χ, √−7); Ψ₈(3√−7) for Ψ₈(√−7) (control) at 1332; without χ(7)^[p ≡ 5 mod 8] (control) at 2544; without (−1)^⌊(p−1)/8⌋ (control) at 2524
