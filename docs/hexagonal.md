@@ -3,8 +3,8 @@
 Notation is on [notation.md](notation.md). What is proved, what is checked, the controls and the scripts are on [status.md](status.md).
 
 ```math
-\begin{flalign*}
-\text{(7)}\quad & Q_n = \prod_{k=1}^{(n-1)/2} \kappa' f(k/\pi_n), \qquad Q_n^2 = (-\sqrt{-3}/\pi_n)_2\, \pi_n && \\
+\begin{aligned}
+\text{(7)}\quad & Q_n = \prod_{k=1}^{(n-1)/2} \kappa' f(k/\pi_n), \qquad Q_n^2 = (-\sqrt{-3}/\pi_n)_2\, \pi_n \\
 & Q_n = \prod_{p \mid n} Q_p \prod_{\{p, q\}} (\bar\pi_p/\pi_q)_2\, (-\sqrt{-3}/\pi_q)_2^{(p-1)/2} \\[6pt]
 \text{(8)}\quad & \theta_0(\tau) = q^*\, \theta_4(\sqrt{-3}), \qquad \theta_0(\tau + \tfrac12) = (-2/p)\, q^*\, \theta_3(\sqrt{-3}) \\[6pt]
 \text{(9)}\quad & L(E^{(p)}, 1) = \frac{\pi\, |\theta(\tau)|^2}{\sqrt{9 + 6\sqrt3}\; p} \\
@@ -12,112 +12,123 @@ Notation is on [notation.md](notation.md). What is proved, what is checked, the 
 & \theta(\tau) = 2\sqrt3\, \theta_4(\sqrt{-3}) \cdot (2/\mathfrak{P})_{12} \cdot M_p\, Q_q, \qquad M_p^2 = c_2\, Ш \\[6pt]
 \text{(10)}\quad & L(E^{(-2p)}, 1) = \frac{\pi\, |\theta(\tau + \frac12)|^2}{12^{1/4}\, p} \\
 & \theta(\tau + \tfrac12)^2 = (-12/p)_4 \cdot 4\, Ш \cdot \theta_3(\sqrt{-3})\, \theta_0(\tau + \tfrac12) \\
-& \theta(\tau + \tfrac12) = 2\, \theta_3(\sqrt{-3}) \cdot (2/q)_3 \cdot M'_p\, Q_q, \qquad (M'_p)^2 = Ш
-\end{flalign*}
+& \theta(\tau + \tfrac12) = 2\, \theta_3(\sqrt{-3}) \cdot (2/q)_3 \cdot M'_p\, Q_q, \qquad (M'_p)^2 = Ш \\
+& \hspace{46em}
+\end{aligned}
 ```
 
 ```math
-\begin{flalign*}
-\text{(11)}\quad & 6 M_p/\sqrt3 \equiv (-3)^{(p-1)/8}\, w\bigl(\tfrac{p-1}{12}\bigr) \pmod p, \qquad p \equiv 1 \pmod{24} && \\
+\begin{aligned}
+\text{(11)}\quad & 6 M_p/\sqrt3 \equiv (-3)^{(p-1)/8}\, w\bigl(\tfrac{p-1}{12}\bigr) \pmod p, \qquad p \equiv 1 \pmod{24} \\
 & 2i\, M_p \equiv (-3)^{(p-5)/8}\, w\bigl(\tfrac{p-1}{12}\bigr) \pmod p, \qquad p \equiv 13 \pmod{24}, \quad i \equiv \bigl(\tfrac{p-1}{2}\bigr)! \\[6pt]
-\text{(12)}\quad & 2 M'_p \equiv (2/p)\, \bigl(-(2\omega + 1)\bigr)^{(p-1)/4}\, s\bigl(\tfrac{p-1}{4}\bigr) \pmod q
-\end{flalign*}
+\text{(12)}\quad & 2 M'_p \equiv (2/p)\, \bigl(-(2\omega + 1)\bigr)^{(p-1)/4}\, s\bigl(\tfrac{p-1}{4}\bigr) \pmod q \\
+& \hspace{46em}
+\end{aligned}
 ```
 
 ```math
-\begin{flalign*}
-\text{(26)}\quad & M_p/\sqrt{c_2} \text{ is odd} \iff (2h/p) = -1, \qquad p = h^2 + 3v^2, \quad h \equiv 1 \pmod 3 && \\
+\begin{aligned}
+\text{(26)}\quad & M_p/\sqrt{c_2} \text{ is odd} \iff (2h/p) = -1, \qquad p = h^2 + 3v^2, \quad h \equiv 1 \pmod 3 \\
 & M_p/\sqrt{c_2} \equiv \pm 1 \pmod 4 \ \text{ when it is odd, with the sign of } h^{(p-1)/4} \in \{\pm 1, \pm i\} \pmod p \\
 & M_p/\sqrt{c_2} \equiv 2 \pmod 4 \iff \bigl((h + v)/p\bigr)_4\, \bigl(2/|h - v|\bigr) = -1, \qquad \text{when } (2h/p) = 1 \\[6pt]
 \text{(27)}\quad & M'_p \text{ is odd} \iff (3/p)_4 = -1 \\
 & M'_p \equiv \pm 1 \pmod 4 \ \text{ when it is odd, with the sign of } -h^{(p-1)/4}\, \bigl((h + iv)/p\bigr) \in \{\pm i\} \ \text{ at } p \equiv 1 \pmod{24} \\
 & \qquad \text{and of } h^{(p-1)/4}\, \bigl((h - v + 2iv)/p\bigr) \in \{\pm i\} \ \text{ at } p \equiv 13 \pmod{24} \\
 & M'_p \equiv 2 \pmod 4 \iff (2/p)_4\, \bigl((h + |v|)/p\bigr)_4\, \bigl(2/|h - |v||\bigr) = -1 \ \text{ at } p \equiv 1 \pmod{24} \\
-& \qquad \text{and} \iff \bigl((h + |v|)/p\bigr)_4\, \bigl(-1/\tfrac{|v|}{2}\bigr) = -1 \ \text{ at } p \equiv 13 \pmod{24}, \qquad \text{when } (3/p)_4 = 1
-\end{flalign*}
+& \qquad \text{and} \iff \bigl((h + |v|)/p\bigr)_4\, \bigl(-1/\tfrac{|v|}{2}\bigr) = -1 \ \text{ at } p \equiv 13 \pmod{24}, \qquad \text{when } (3/p)_4 = 1 \\
+& \hspace{46em}
+\end{aligned}
 ```
 
 ```math
-\begin{flalign*}
-\text{(28)}\quad & M_p/\sqrt{c_2} = \delta\, \tfrac{J - 2K}{4}, \qquad \delta = (6/p)_4 \ \text{ at } p \equiv 1 \pmod{24}, \quad \delta = i\, (6/p)_4 \ \text{ at } p \equiv 13 \pmod{24} && \\
+\begin{aligned}
+\text{(28)}\quad & M_p/\sqrt{c_2} = \delta\, \tfrac{J - 2K}{4}, \qquad \delta = (6/p)_4 \ \text{ at } p \equiv 1 \pmod{24}, \quad \delta = i\, (6/p)_4 \ \text{ at } p \equiv 13 \pmod{24} \\
 & M'_p = \delta'\, \tfrac{J' - 3K'}{8}, \qquad \delta' = -(2/p)\, \bigl((h + v - 2iv)/p\bigr)\, (-1)^{(h-1)/2} \\
 & \theta(\tau) = \tfrac{\sqrt3}{2} \sqrt{c_2}\, \theta_4(\sqrt{-3}) \cdot (2/q)_3\, (3/p)_4\, \iota \cdot (J - 2K)\, Q_q, \qquad \iota = 1 \ \text{ at } p \equiv 1, \quad \iota = i \ \text{ at } p \equiv 13 \pmod{24} \\
 & \theta(\tau + \tfrac12) = \tfrac14\, \theta_3(\sqrt{-3}) \cdot (2/q)_3\, \delta' \cdot (J' - 3K')\, Q_q \\[6pt]
 \text{(29)}\quad & L(E^{(d)}, 1) = \frac{3\pi\, \theta_4(\sqrt{-3})^2}{2\sqrt{9 + 6\sqrt3}} \cdot \frac{c_2\, \bigl(J(d) - 2K(d)\bigr)^2}{\bigl(3 - (d/3)\bigr) \sqrt d}, \qquad d > 0, \quad d \equiv 1 \pmod 4 \\
 & L(E^{(d)}, 1) = \frac{\sqrt3\, \pi\, \theta_4(\sqrt{-3})^2}{2\sqrt{9 + 6\sqrt3}} \cdot \frac{\bigl(I(|d|) - J(|d|)\bigr)^2}{\bigl(3 - (|d|/3)\bigr) \sqrt{|d|}}, \qquad d < 0, \quad d \not\equiv 1 \pmod 4 \\
-& L(E^{(d)}, 1) = 0 \ \text{ at the other } d \text{ prime to } 3, \qquad L(E^{(3d)}, 1) = L(E^{(-d)}, 1)
-\end{flalign*}
+& L(E^{(d)}, 1) = 0 \ \text{ at the other } d \text{ prime to } 3, \qquad L(E^{(3d)}, 1) = L(E^{(-d)}, 1) \\
+& \hspace{46em}
+\end{aligned}
 ```
 
 ```math
-\begin{flalign*}
-\text{(30)}\quad & \theta(\tau) = \tfrac{\sqrt3}{2} \sqrt{c_2}\, \theta_4(\sqrt{-3}) \cdot (2/q)_3\, (-1)^{(h-1)/2}\, \iota \cdot \bigl(J(n) - 2K(n)\bigr)\, Q_q && \\
+\begin{aligned}
+\text{(30)}\quad & \theta(\tau) = \tfrac{\sqrt3}{2} \sqrt{c_2}\, \theta_4(\sqrt{-3}) \cdot (2/q)_3\, (-1)^{(h-1)/2}\, \iota \cdot \bigl(J(n) - 2K(n)\bigr)\, Q_q \\
 & \theta(\tau + \tfrac12) = -\tfrac14\, \theta_3(\sqrt{-3}) \cdot (2/q)_3 \prod_{p \mid n} \nu_p \cdot \bigl(J'(n) - 3K'(n)\bigr)\, Q_q \\
 & \nu_p = (2/p)\, \bigl((h_p + v_p - 2i_p v_p)/p\bigr)\, (-1)^{(h_p-1)/2} \ \text{ at } p \equiv 1 \pmod{12} \\
 & \nu_p = i\, (-1)^{(h_p^2 + 2h_p)/8 + (v_p^2-1)/8 + (h_p+2)(v_p-1)/4} \ \text{ at } p \equiv 7 \pmod{12} \\[6pt]
 \text{(31)}\quad & \sum_{k \in \mathbb Z} (-4/k)(k/n)\, e^{\pi i k^2 \tau/2} \\
 & \qquad = \tfrac14\, \theta_3(\sqrt{-3}) \cdot (2/q)_3\, i^{(b+1)/2} (-1)^{(v-1)/2} \prod_{p \mid n} \nu_p \cdot \bigl(I(2n) - J(2n)\bigr)\, Q_q, \qquad n \equiv 3 \pmod 4 \\
-& J'(m) - 3K'(m) = J(2m) - I(2m), \qquad m \equiv 1 \pmod 3
-\end{flalign*}
+& J'(m) - 3K'(m) = J(2m) - I(2m), \qquad m \equiv 1 \pmod 3 \\
+& \hspace{46em}
+\end{aligned}
 ```
 
 ```math
-\begin{flalign*}
-\text{(32)}\quad & B_3(1, p) = \frac{\sum_n \chi(n^2+3)\, \theta_{1/2}\bigl(\tfrac{n + \sqrt{-3}}{2p}\bigr) + \sqrt p\, \theta_{1/2}(p z_3)}{S(\chi)\, G(\chi)\, \theta_{1/2}(z_3)} = \pm \frac{I(p) - J(p)}{4}, \qquad p \equiv 1 \pmod 4 && \\
+\begin{aligned}
+\text{(32)}\quad & B_3(1, p) = \frac{\sum_n \chi(n^2+3)\, \theta_{1/2}\bigl(\tfrac{n + \sqrt{-3}}{2p}\bigr) + \sqrt p\, \theta_{1/2}(p z_3)}{S(\chi)\, G(\chi)\, \theta_{1/2}(z_3)} = \pm \frac{I(p) - J(p)}{4}, \qquad p \equiv 1 \pmod 4 \\
 & n \equiv 1 \ (\mathrm{mod}\ 16), \qquad \pm = (\mu^*/3)\, (-1)^{\lfloor \mu_1 \mu_2/4 \rfloor}\, \rho, \qquad \chi(3) = i^k, \quad \chi = (\cdot/\mu)_4 \\
 & \rho = 1 \ \text{ at } p \equiv 1 \pmod 8, \quad \rho = (-1)^{\lfloor k/2 \rfloor} \ \text{ at } p \equiv 5 \pmod 8 \\[6pt]
 \text{(35)}\quad & \zeta_8^{-1} \sum_n \chi(n^2+3)\, \theta_{1/2}\bigl(\tfrac{n + \sqrt{-3}}{p}\bigr) - (\sqrt6 - \sqrt2) \sum_n \chi(n^2+3)\, \theta_{1/2}\bigl(\tfrac{4(n + \sqrt{-3})}{p}\bigr) + \sqrt p\, c(p) \\
 & \qquad = \frac{\varepsilon\, (\sqrt6 - \sqrt2)\, \theta_3(\sqrt{-3})\, G(\chi)}{8\, S(\chi)} \bigl(I(2p) - J(2p)\bigr), \qquad p \equiv 1 \pmod 4, \quad n \equiv 1 \ (\mathrm{mod}\ 8) \\
-& \varepsilon = (\mu^*/3)\, (2/\mu_1)\, (2/p)\, \rho\, \chi(3), \qquad c(p) = \theta_{1/2}(p\sqrt{-3}) - (\sqrt6 - \sqrt2)\, \theta_{1/2}(4p\sqrt{-3})
-\end{flalign*}
+& \varepsilon = (\mu^*/3)\, (2/\mu_1)\, (2/p)\, \rho\, \chi(3), \qquad c(p) = \theta_{1/2}(p\sqrt{-3}) - (\sqrt6 - \sqrt2)\, \theta_{1/2}(4p\sqrt{-3}) \\
+& \hspace{46em}
+\end{aligned}
 ```
 
 ```math
-\begin{flalign*}
-\text{(36)}\quad & \sum_n \chi(n^2+3)\, \theta_{1/2}\bigl(\tfrac{n + \sqrt{-3}}{p}\bigr) + \zeta_8 \sqrt p\, \theta_{1/2}(p\sqrt{-3}) && \\
-& \qquad = \pm\, \chi(2)\, \zeta_8^{(2/p)} \cdot \tfrac{\sqrt3}{8}\, \theta_2(\sqrt{-3})\, \sqrt{c_2}\, S(\chi)\, G(\chi) \bigl(J(p) - 2K(p)\bigr), \qquad p \equiv 1 \pmod 4, \quad n \equiv 1 \ (\mathrm{mod}\ 8)
-\end{flalign*}
+\begin{aligned}
+\text{(36)}\quad & \sum_n \chi(n^2+3)\, \theta_{1/2}\bigl(\tfrac{n + \sqrt{-3}}{p}\bigr) + \zeta_8 \sqrt p\, \theta_{1/2}(p\sqrt{-3}) \\
+& \qquad = \pm\, \chi(2)\, \zeta_8^{(2/p)} \cdot \tfrac{\sqrt3}{8}\, \theta_2(\sqrt{-3})\, \sqrt{c_2}\, S(\chi)\, G(\chi) \bigl(J(p) - 2K(p)\bigr), \qquad p \equiv 1 \pmod 4, \quad n \equiv 1 \ (\mathrm{mod}\ 8) \\
+& \hspace{46em}
+\end{aligned}
 ```
 
 ```math
-\begin{flalign*}
-\text{(39)}\quad & X_1(p) \equiv 3^{-t}\, \frac{c_2\, \bigl(J(p) - 2K(p)\bigr)^2}{4\, (3 - (p/3))}, \quad X_{-4}(p) \equiv 3^{-t}\, \frac{\bigl(I(p) - J(p)\bigr)^2}{4\, (3 - (p/3))}, && \\
+\begin{aligned}
+\text{(39)}\quad & X_1(p) \equiv 3^{-t}\, \frac{c_2\, \bigl(J(p) - 2K(p)\bigr)^2}{4\, (3 - (p/3))}, \quad X_{-4}(p) \equiv 3^{-t}\, \frac{\bigl(I(p) - J(p)\bigr)^2}{4\, (3 - (p/3))}, \\
 & X_{-8}(p) \equiv 3^{-t}\, \frac{\bigl(I(2p) - J(2p)\bigr)^2}{4\, (3 - (2p/3))} \pmod p, \qquad p \equiv 1 \pmod 4, \quad t = \tfrac{p-1}{4} \\
 & X_8(p) \equiv 3^{(p-3)/4}\, \frac{\bigl(I(2p) - J(2p)\bigr)^2}{4\, (3 - (2p/3))} \pmod p, \qquad p \equiv 3 \pmod 4 \\
 & X_\chi(p) = \frac{(k-1)!\, (\pi/\sqrt3)^{k-1}\, s_\chi^{2k-1}}{\Omega^{2k-1}}\, L(\psi^{2k-1} \otimes \chi, k), \qquad k = \tfrac{p+1}{2} \\[6pt]
 \text{(40)}\quad & \bigl(I(2p) - J(2p)\bigr)^2 \equiv 6\, \bigl(3 - (2p/3)\bigr) \bigl(\tfrac34\bigr)^m u(m)^2 \pmod p, \qquad p \equiv 3 \pmod 4, \quad m = \tfrac{p-3}{4} \\
 & I(2p) - J(2p) \equiv \varepsilon\, 2^{1-m}\, 3^{\lfloor (m+1)/2 \rfloor} \sqrt a\; u(m) \pmod p, \qquad \sqrt a \equiv a^{(p+1)/4} \\
-& \varepsilon = \pm 1 \text{ as } I(2p) - J(2p) \equiv 8 \text{ or } 0 \pmod{16} \text{ at } p \equiv 11, \qquad \varepsilon = (-1)^{h(h-2)/8} \text{ at } p \equiv 7 \pmod{12}
-\end{flalign*}
+& \varepsilon = \pm 1 \text{ as } I(2p) - J(2p) \equiv 8 \text{ or } 0 \pmod{16} \text{ at } p \equiv 11, \qquad \varepsilon = (-1)^{h(h-2)/8} \text{ at } p \equiv 7 \pmod{12} \\
+& \hspace{46em}
+\end{aligned}
 ```
 
 ```math
-\begin{flalign*}
-\text{(42)}\quad & X_1(2m+1) = \varepsilon_m\, \frac{g(m)\, \bar g(m)}{6 \cdot 36^m}, \qquad X_{-4}(2m+1) = \frac{v(m)^2}{2 \cdot 4^m}, && \\
+\begin{aligned}
+\text{(42)}\quad & X_1(2m+1) = \varepsilon_m\, \frac{g(m)\, \bar g(m)}{6 \cdot 36^m}, \qquad X_{-4}(2m+1) = \frac{v(m)^2}{2 \cdot 4^m}, \\
 & X_{-8}(2m+1) = \frac{s(m)^2}{4^m}, \qquad X_8(2m+2) = \frac{u(m)^2}{6 \cdot 36^m} \\
-& \varepsilon_m = 1 \text{ at } m \equiv 0, \quad \varepsilon_m = -1 \text{ at } m \equiv 1, \quad g(m) = 0 \text{ at } m \equiv 2 \pmod 3
-\end{flalign*}
+& \varepsilon_m = 1 \text{ at } m \equiv 0, \quad \varepsilon_m = -1 \text{ at } m \equiv 1, \quad g(m) = 0 \text{ at } m \equiv 2 \pmod 3 \\
+& \hspace{46em}
+\end{aligned}
 ```
 
 ```math
-\begin{flalign*}
-\text{(46)}\quad & I(p) - J(p) \equiv (2/p)\, \Delta(\mu)\, \Lambda_1(r)\, v(m), \qquad I(2p) - J(2p) \equiv (p/3)\, \Delta(\mu)\, \Lambda_2(r)\, s(m) \pmod p && \\
+\begin{aligned}
+\text{(46)}\quad & I(p) - J(p) \equiv (2/p)\, \Delta(\mu)\, \Lambda_1(r)\, v(m), \qquad I(2p) - J(2p) \equiv (p/3)\, \Delta(\mu)\, \Lambda_2(r)\, s(m) \pmod p \\
 & p \equiv 1 \pmod 4, \quad m = \tfrac{p-1}{4}, \qquad \Delta(\mu) = (\mu^*/3) \text{ if } 3 \nmid \mu_1, \quad -(\mu^*/3) \text{ if } 3 \mid \mu_1 \\
 & \Lambda_1(r) = 2,\ 2r,\ 2(1+r),\ 2(1-r) \ \text{ as } (2/p)\, 3^m \equiv 1, -1, r, -r, \qquad \Lambda_2 = \tfrac12 \bigl(3 + (p/3)\bigr) \Lambda_1 \\
 & J(p) - 2K(p) \equiv (-1)^{\lfloor p/8 \rfloor}\, \Delta_3(\mu)\, \Lambda_3\, g_0(m) \pmod p \\
 & g_0(m) = g(m) \text{ at } m \equiv 0, \quad g_0(m) = \frac{g(m)}{1 + \sqrt3} \text{ at } m \equiv 1 \pmod 3 \\
 & \Lambda_3 = \frac{4 \cdot 3^{\lfloor (m-1)/2 \rfloor}}{6^m}, \quad \Delta_3 = 1 \ \text{ at } p \equiv 5 \pmod{12} \\
 & \Lambda_3 = \frac{2}{3 \cdot 6^m} \text{ or } \frac{2r}{3 \cdot 6^m}, \quad \Delta_3 = (\mu^*/3)\, (-1)^{[8 \nmid v]} \ \text{ at } p \equiv 1 \pmod{24} \\
-& \Lambda_3 = \frac{2rv}{h \cdot 6^m} \text{ or } \frac{2v}{h \cdot 6^m}, \quad \Delta_3 = \bigl(-1/\tfrac v2\bigr)\, \Delta(\mu) \ \text{ at } p \equiv 13 \pmod{24}, \qquad \text{as } 3^m \equiv 1 \text{ or } -1
-\end{flalign*}
+& \Lambda_3 = \frac{2rv}{h \cdot 6^m} \text{ or } \frac{2v}{h \cdot 6^m}, \quad \Delta_3 = \bigl(-1/\tfrac v2\bigr)\, \Delta(\mu) \ \text{ at } p \equiv 13 \pmod{24}, \qquad \text{as } 3^m \equiv 1 \text{ or } -1 \\
+& \hspace{46em}
+\end{aligned}
 ```
 
 ```math
-\begin{flalign*}
-\text{(19)}\quad & L(E \otimes \varphi, 1) = \frac{\pi\, |\theta_\varphi(\tau)|^2}{c_\varphi\, p}, \qquad c_\varphi = \sqrt{9 + 6\sqrt3} \ \text{ if } \varphi(w) = 1, \qquad c_\varphi = \sqrt{6\sqrt3 - 9} \ \text{ if } \varphi(w) = \omega && \\
+\begin{aligned}
+\text{(19)}\quad & L(E \otimes \varphi, 1) = \frac{\pi\, |\theta_\varphi(\tau)|^2}{c_\varphi\, p}, \qquad c_\varphi = \sqrt{9 + 6\sqrt3} \ \text{ if } \varphi(w) = 1, \qquad c_\varphi = \sqrt{6\sqrt3 - 9} \ \text{ if } \varphi(w) = \omega \\
 & \theta_r(\tau) + \omega^2\, \theta_{wr}(\tau) + \omega\, \theta_{w^2 r}(\tau) = 0, \qquad L(E \otimes \varphi, 1) = 0 \ \text{ if } \varphi(w) = \omega^2 \text{ and } \varphi(-1) = 1 \\
-& L(E^{(-2)} \otimes \varphi, 1) = \frac{\pi\, |\theta_\varphi(\tau + \frac12)|^2}{12^{1/4}\, p}
-\end{flalign*}
+& L(E^{(-2)} \otimes \varphi, 1) = \frac{\pi\, |\theta_\varphi(\tau + \frac12)|^2}{12^{1/4}\, p} \\
+& \hspace{46em}
+\end{aligned}
 ```
 
 - In (7), $`n`$ is squarefree with primes $`\equiv 1 \pmod 3`$, and $`\pi_n \equiv 1 \pmod 3`$ is a product of one prime over each. At a prime, $`\pi_p = -(a + b\omega)`$ with $`a \equiv 2`$ and $`b \equiv 0 \pmod 3`$. The second line takes each pair of primes of $`n`$ once, in either order.
