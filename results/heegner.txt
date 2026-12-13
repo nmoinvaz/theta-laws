@@ -1,0 +1,21 @@
+# primes p ≡ 3 mod 4 split in Q(√−d) below 50,000, at both primes over p; U(p) = p^¼ |L(φ, 1)| / (π |η(z_d)|²), k = (p + 1)/2
+d = 7, E = [1, -1, 0, -2, -1]: 1288 p; U(p) within 8.8e-11 of an integer, the same at 𝔭 and 𝔭̄ at 1288, odd at 1288, largest 43
+(53) d = 7: U² ≡ (−d)^(−k/2) e_k² at 1288 of 1288; where U ≠ 0, e_(k−2) (control) at 1, e_(k+2) (control) at 0 and (−d)^(1−k/2) (control) at 0 of 1288; |U| < p/2 at 1288; U = 0 at 0, p | e_k at 0, both or neither at 1288; U ≡ +s₊^(−k/2) e_k at 625 of 1288
+d = 11, E = [0, -1, 1, -7, 10]: 1292 p; U(p) within 1.4e-10 of an integer, the same at 𝔭 and 𝔭̄ at 1292, even at 1292, ≡ 0 mod 4 at 427, largest 90
+(53) d = 11: U² ≡ (−d)^(−k/2) e_k² at 1292 of 1292; where U ≠ 0, e_(k−2) (control) at 1, e_(k+2) (control) at 1 and (−d)^(1−k/2) (control) at 0 of 1217; |U| < p/2 at 1292; U = 0 at 75, p | e_k at 75, both or neither at 1292; U ≡ +s₊^(−k/2) e_k at 585 of 1217
+d = 19, E = [0, 0, 1, -38, 90]: 1285 p; U(p) within 1.7e-10 of an integer, the same at 𝔭 and 𝔭̄ at 1285, even at 1285, ≡ 0 mod 4 at 431, largest 134
+(53) d = 19: U² ≡ (−d)^(−k/2) e_k² at 1285 of 1285; where U ≠ 0, e_(k−2) (control) at 0, e_(k+2) (control) at 0 and (−d)^(1−k/2) (control) at 0 of 1244; |U| < p/2 at 1285; U = 0 at 41, p | e_k at 41, both or neither at 1285; U ≡ +s₊^(−k/2) e_k at 627 of 1244
+d = 43, E = [0, 0, 1, -860, 9707]: 1285 p; U(p) within 4.1e-10 of an integer, the same at 𝔭 and 𝔭̄ at 1285, even at 1285, ≡ 0 mod 4 at 1285, largest 200
+(53) d = 43: U² ≡ (−d)^(−k/2) e_k² at 1285 of 1285; where U ≠ 0, e_(k−2) (control) at 0, e_(k+2) (control) at 2 and (−d)^(1−k/2) (control) at 1 of 1247; |U| < p/2 at 1285; U = 0 at 38, p | e_k at 38, both or neither at 1285; U ≡ +s₊^(−k/2) e_k at 611 of 1247
+d = 67, E = [0, 0, 1, -7370, 243528]: 1290 p; U(p) within 5.7e-10 of an integer, the same at 𝔭 and 𝔭̄ at 1290, even at 1290, ≡ 0 mod 4 at 429, largest 312
+(53) d = 67: U² ≡ (−d)^(−k/2) e_k² at 1290 of 1290; where U ≠ 0, e_(k−2) (control) at 2, e_(k+2) (control) at 0 and (−d)^(1−k/2) (control) at 0 of 1278; |U| < p/2 at 1289; U = 0 at 12, p | e_k at 12, both or neither at 1290; U ≡ +s₊^(−k/2) e_k at 643 of 1278
+d = 163, E = [0, 0, 1, -2174420, 1234136692]: 1296 p; U(p) within 2.6e-09 of an integer, the same at 𝔭 and 𝔭̄ at 1296, even at 1296, ≡ 0 mod 4 at 1296, largest 1112
+(53) d = 163: U² ≡ (−d)^(−k/2) e_k² at 1296 of 1296; where U ≠ 0, e_(k−2) (control) at 2, e_(k+2) (control) at 0 and (−d)^(1−k/2) (control) at 0 of 1293; |U| < p/2 at 1293; U = 0 at 3, p | e_k at 3, both or neither at 1296; U ≡ +s₊^(−k/2) e_k at 627 of 1293
+(53) all six: U² ≡ (−d)^(−k/2) e_k² at 7736 of 7736
+(53) e_k ≡ (−1)^((p−3)/4) h*(−p) E_k(c₄, c₆), h* = ±h(−p) ≡ 1 mod 4, exactly at 118 of 118 (d, p) below 400
+(53) d = 7: U(p)² = 4 t_𝔭 Ш/|E_γ(K)_tors|² at 25 of 25 p below 500, by PARI
+(53) d = 11: U(p)² = 4 t_𝔭 Ш/|E_γ(K)_tors|² at 24 of 24 p below 500, by PARI
+(53) d = 19: U(p)² = 4 t_𝔭 Ш/|E_γ(K)_tors|² at 26 of 26 p below 500, by PARI
+(53) d = 43: U(p)² = 4 t_𝔭 Ш/|E_γ(K)_tors|² at 27 of 27 p below 500, by PARI
+(53) d = 67: U(p)² = 4 t_𝔭 Ш/|E_γ(K)_tors|² at 27 of 27 p below 500, by PARI
+(53) d = 163: U(p)² = 4 t_𝔭 Ш/|E_γ(K)_tors|² at 23 of 23 p below 500, by PARI
