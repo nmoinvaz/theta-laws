@@ -1,0 +1,70 @@
+# Q(√−7)
+
+Notation is on [notation.md](notation.md). What is proved, what is checked, the controls and the scripts are on [status.md](status.md).
+
+$`\psi`$ is the grössencharacter of $`\mathbb{Q}(\sqrt{-7})`$ with $`\psi((\alpha)) = (a/7)\, \alpha`$ for $`\alpha = (a + b\sqrt{-7})/2`$. $`L(\psi, s)`$ is the L-function of $`y^2 + xy = x^3 - x^2 - 2x - 1`$. Rodriguez Villegas and Zagier (RVZ) proved
+
+```math
+L(\psi^{2k-1}, k) = \frac{2\, (2\pi/\sqrt7)^k\, \Omega^{2k-1}}{(k-1)!}\, B(k)^2, \qquad \Omega = \frac{\Gamma(\tfrac17)\, \Gamma(\tfrac27)\, \Gamma(\tfrac47)}{4\pi^2},
+```
+
+with $`B(2m+1) = \tfrac12, 1, -1, -3, 7, -315, -609, \ldots`$ from their recursion. For $`p \equiv 1 \pmod 4`$ and each quartic character $`\chi`$ mod $`p`$, Rodriguez Villegas's formula gives an integer $`B(1, p)`$:
+
+```math
+B(1, p) = \frac{\sum_n \chi(n^2+7)\, \theta_{1/2}\bigl(\tfrac{n + \sqrt{-7}}{2p}\bigr) + \sqrt p\, \theta_{1/2}(p z_7)}{S(\chi)\, G(\chi)\, \theta_{1/2}(z_7)}, \qquad n \equiv 1 \ (\mathrm{mod}\ 16), \quad 0 < n < 16p.
+```
+
+Here $`\theta_{1/2}(z) = \sum_{n \ge 1 \text{ odd}} e^{\pi i n^2 z/4}`$, $`z_7 = (1 + \sqrt{-7})/2`$, $`G(\chi)`$ is the Gauss sum, and $`S(\chi) = 2,\ 1-i,\ 2i,\ 1+i`$ as $`\chi(7) = 1,\ i,\ -1,\ -i`$. RVZ found no weight 3/2 form with these coefficients. Let $`\chi(k) \equiv k^m \pmod p`$ once $`i \mapsto r`$. Then:
+
+```math
+\text{(17)}\quad (-2)^m\, S(\chi)(r)\, B(1, p) \equiv 2\, B(2m+1) \pmod p, \qquad m = \tfrac{p-1}{4}
+```
+
+- $`B(1, p)`$ is the square root of the twist: $`L(\psi \otimes (\cdot/p), 1) = \tfrac{3 + (p/7)}{2} \cdot \tfrac{2\pi}{\sqrt7} \cdot \tfrac{\Omega}{\sqrt p} \cdot B(1, p)^2`$, checked with PARI.
+- RVZ (§7) get $`B(2m+1)`$ from $`\partial^m \theta_{1/2}(z_7)`$: $`B(2m+1) = 2^{m-1}\, 7^m\, T^{(7)}_m`$, where $`T^{(7)}_m = \partial^m\theta_{1/2}(z_7) / \bigl(\theta_{1/2}(z_7)\, \Omega^{2m}\bigr)`$. So (17) reads $`S(\chi)(r)\, B(1, p) \equiv (-7)^m\, T^{(7)}_m`$, the analog of (5).
+- (17) holds at split and inert $`p`$ alike, for both $`\chi`$. $`|B(1, p)| \le 7`$ below 1,000, so (17) fixes $`B(1, p)`$.
+
+With $`\zeta_8 = e^{\pi i/4}`$ and the sums over $`n \equiv 1 \pmod 8`$, $`0 < n < 8p`$:
+
+```math
+\begin{aligned}
+\text{(37)}\quad & \sum_n \chi(n^2+7)\, \theta_{1/2}\bigl(\tfrac{n + \sqrt{-7}}{p}\bigr) + \zeta_8 \sqrt p\, \theta_{1/2}(p\sqrt{-7}) = U\, c\, \theta_{1/2}(\sqrt{-7})\, B(1, p) \\
+& \sum_n \chi(n^2+7) \Bigl(\theta_{1/2}\bigl(\tfrac{n + \sqrt{-7}}{p}\bigr) - (1+i)\, w\, \theta_{1/2}\bigl(\tfrac{4(n + \sqrt{-7})}{p}\bigr)\Bigr) + \sqrt p\, \bigl(\zeta_8\, \theta_{1/2}(p\sqrt{-7}) - (1+i)\, w\, \theta_{1/2}(4p\sqrt{-7})\bigr) = U\, w\, |\theta_{1/2}(z_7)|\, B_2(p) \\[6pt]
+& U = \chi(2)\, \zeta_8^{2 - (2/p)}\, S(\chi)\, G(\chi), \qquad w = \frac{\sqrt7 - 1}{\sqrt7 + 2\,(2/p)}, \qquad c = 1 \text{ at } p \equiv 1 \ (\mathrm{mod}\ 8), \quad c = 2 + \sqrt7 \text{ at } p \equiv 5 \ (\mathrm{mod}\ 8)
+\end{aligned}
+```
+
+- $`B_2(p)`$ is an integer, and $`L(E^{(2p)}, 1) = (3 + (p/7)) \cdot \tfrac{2\pi}{\sqrt7} \cdot \tfrac{\Omega}{\sqrt{2p}} \cdot B_2(p)^2`$ for $`E: y^2 + xy = x^3 - x^2 - 2x - 1`$, checked with PARI. The twists by $`-p`$ and $`-2p`$ have root number $`-1`$, so $`B(1, p)`$ and $`B_2(p)`$ cover the prime twists with $`L(1) \ne 0`$. $`(2/p) = \pm 1`$, and $`|\theta_{1/2}(z_7)| = \theta_3(\sqrt{-7})/(2\sqrt2)`$.
+- The first line gives RVZ's $`B(1, p)`$ from $`\theta_{1/2}`$ at $`(n + \sqrt{-7})/p`$ in place of $`(n + \sqrt{-7})/(2p)`$. Where $`B(1, p) = 0`$, the sum with $`4(n + \sqrt{-7})/p`$ alone gives $`B_2(p)`$.
+- Each left side $`V`$ has $`V(\bar\chi) = i\, \overline{V(\chi)}`$, while $`U(\bar\chi) = \pm i\, \overline{U(\chi)}`$ with $`-`$ exactly when $`\chi(7) = -1`$. So $`B(1, p)`$ and $`B_2(p)`$ change sign from $`\chi`$ to $`\bar\chi`$ exactly there.
+- (37) came from the rank test of (36), with $`L`$ by PARI. Below 3,000, the sparsest parts that vanish at the zeros of $`L(E^{(p)}, 1)`$ are the odd parts at $`N = 2, 4, 8`$; $`N = 8`$ is RVZ's sum. At the zeros of $`L(E^{(2p)}, 1)`$ it is the weighting of the second line, whose $`w`$ matched $`(\sqrt7 - 1)/(\sqrt7 \pm 2)`$ to 30 digits. The $`\sqrt p`$ terms are below $`10^{-11}`$ from $`p = 13`$ on, and the one with $`\theta_{1/2}(4p\sqrt{-7})`$ is below $`10^{-35}`$ past $`p = 5`$.
+- RVZ (§8) twist only by $`(\cdot/p)`$. Pacetti and Hopkins twist $`\psi`$ by characters of $`\mathbb Q(\sqrt{-7})`$ of conductor $`\sqrt{-7}\, \mathfrak D`$, not by $`(8p/\cdot)`$. No source found gives (37).
+
+With $`T_{\theta_3}(\sqrt{-7})`$ as in the notation, at any $`m \ge 0`$:
+
+```math
+\begin{aligned}
+\text{(41)}\quad & L(\psi^{2k-1} \otimes (8/\cdot), k) = \frac{(2\pi/\sqrt7)^k\, \Omega^{2k-1}}{\sqrt2\, (k-1)!}\, C(k)^2, \qquad C(2m+1) = (16\sqrt7)^m\, T_{\theta_3}(\sqrt{-7}) \\[6pt]
+\text{(44)}\quad & L(\psi^{2k-1} \otimes (-4/\cdot), k) = \frac{(2\pi/\sqrt7)^k\, \Omega^{2k-1}}{(k-1)!}\, \frac{\sqrt7\, Z_4(m)^2}{4 \cdot 16^m}, \qquad L(\psi^{2k-1} \otimes (-8/\cdot), k) = \frac{(2\pi/\sqrt7)^k\, \Omega^{2k-1}}{(k-1)!}\, \frac{\sqrt{14}\, Z_8(m)^2}{16 \cdot 64^m}, \qquad k = 2m + 2 \\[6pt]
+\text{(45)}\quad & \frac{\sqrt{7p}\, L(E^{(p)}, 1)}{2\pi\Omega} = \tfrac{3 - (p/7)}{2}\, \Theta(p)^2, \qquad \frac{\sqrt{14p}\, L(E^{(2p)}, 1)}{2\pi\Omega} = \tfrac{3 - (p/7)}{2}\, \Theta(2p)^2, \qquad p \equiv 3 \pmod 4, \quad m = \tfrac{p-3}{4} \\
+& Z_4(m)^2 \equiv (p/7)\, (-7)^m\, \frac{\sqrt{7p}\, L(E^{(p)}, 1)}{2\pi\Omega}, \qquad Z_8(m)^2 \equiv (p/7)\, (-7)^m\, \frac{\sqrt{14p}\, L(E^{(2p)}, 1)}{2\pi\Omega} \pmod p \\
+& Z_4(m) \equiv -(-1)^{\Theta(p)/2}\, \sigma\, \Theta(p), \qquad Z_8(m) \equiv -(-1)^{\Theta(2p)/2}\, \sigma\, \Theta(2p) \pmod p \ \text{ at } (p/7) = 1 \\
+& Z_4(m) \equiv -\sigma\, \Theta(p), \qquad Z_8(m) \equiv (-1)^m\, \sigma\, \Theta(2p) \pmod p \ \text{ at } (p/7) = -1, \qquad Z_4(m)\, \Theta(2p) \equiv (-1)^{m+1}\, Z_8(m)\, \Theta(p) \pmod p \\
+& \sigma = (-7)^{m/2} \text{ at even } m, \qquad \sigma = (-7)^{(m-1)/2}\, (x/7)\, x/y \text{ at odd } m, \quad p = x^2 + 7y^2, \quad y \equiv 1 \pmod 4, \quad \text{at } (p/7) = 1 \\
+& \sigma = \Bigl(\frac{7 + 3\sqrt{-7}}{14}\Bigr)^{(p+1)/4} \in \mathbb F_p[\sqrt{-7}] \quad \text{at } (p/7) = -1 \\[6pt]
+\text{(38)}\quad & S(\chi)(r)\, B_2(p) \equiv \varepsilon\, C(2m+1) \pmod p, \qquad m = \tfrac{p-1}{4}, \quad \varepsilon = 1 \text{ at } p \equiv 1, 5, \quad \varepsilon = -1 \text{ at } p \equiv 9, 13 \pmod{16}
+\end{aligned}
+```
+
+- At $`\sqrt{-7}`$, $`\theta_2^4/\theta_3^4 = \tfrac12 - \tfrac{3\sqrt7}{16}`$ and $`E_2^*/\theta_3^4 = \tfrac{27\sqrt7}{112}`$. So $`8^m C(2m+1)`$ is an integer: $`1, -5, 89, -573, 204785, 5902155, \ldots`$. (41) is RVZ's formula for $`L(\psi^{2k-1}, k)`$ with $`\theta_3`$ at $`\sqrt{-7}`$ in place of $`\theta_{1/2}`$ at $`z_7`$: their factor 2 becomes $`1/\sqrt2`$, and $`2^{m-1} 7^m`$ becomes $`(16\sqrt7)^m`$.
+- (41) came from the zeros of (38). Of $`\theta_2`$, $`\theta_3`$ and $`\theta_4`$ at five CM points of $`\mathbb Q(\sqrt{-7})`$, only $`\theta_3`$ at $`\sqrt{-7}`$ and $`\theta_2`$ at $`(1 + \sqrt{-7})/8`$ have $`p \mid T`$ exactly where $`B_2(p) = 0`$. All the others have it exactly where $`B(1, p) = 0`$. The first matches $`C(k)^2`$ from PARI exactly.
+- Rodriguez Villegas's square roots take characters of conductor $`\sqrt{-d}`$; $`\psi \otimes (8/\cdot)`$ has conductor $`8\sqrt{-7}`$. No source found gives (41).
+- In (44), $`Z_4(m) = (8\sqrt{-7})^m\, T_{\eta^3}\bigl(\tfrac{3 + \sqrt{-7}}{4}\bigr)`$ and $`Z_8(m) = (128\sqrt7)^m\, T_{\eta^3}(\sqrt{-7})`$, with $`\eta^3`$ of weight 3/2 as in $`u(m)`$. Both are integers: $`1, -3, -55, -987, 15057, \ldots`$ and $`1, 27, 25, -14301, 456561, \ldots`$. At $`(3 + \sqrt{-7})/4`$, $`\theta_2^4/\theta_3^4 = \tfrac12 + \tfrac32 \sqrt{-7}`$ and $`E_2^*/\theta_3^4 = \tfrac37 \sqrt{-7}`$. At odd $`k`$ both twists have root number $`-1`$, and at even $`k`$ so do the twists by 1 and $`(8/\cdot)`$. So RVZ, (41) and (44) give every central value of the four.
+- (44) came from (42), where $`\eta^3`$ gives the twist by $`(8/\cdot)`$ at even $`k`$. Of the ten products of three of $`\theta_2, \theta_3, \theta_4`$ at five CM points of $`\mathbb Q(\sqrt{-7})`$, only $`\eta^3`$ has squares in a geometric ratio to these L-values: at $`(3 + \sqrt{-7})/4`$, $`z_7`$ and $`(1 + \sqrt{-7})/4`$ for $`(-4/\cdot)`$, and at $`\sqrt{-7}`$ and $`(1 + \sqrt{-7})/8`$ for $`(-8/\cdot)`$. The first of each has a rational ratio.
+- In (45), $`E`$ is 49a1 as in (37), and $`p \ge 11`$ is prime. $`\Theta(d)`$ is half the difference of the numbers of representations of $`d`$ by Dombrowsky's ternary forms $`28x^2 + y^2 + 14z^2 + 14xz`$ and $`49x^2 + 2y^2 + 4z^2 + 2yz`$ at $`(p/7) = 1`$, and $`12x^2 + 3y^2 + 12z^2 + 2xy + 10xz + 2yz`$ and $`17x^2 + 5y^2 + 5z^2 + 2xy - 2xz + 4yz`$ at $`(p/7) = -1`$. Through Waldspurger, Dombrowsky gives the first line up to its constant, which was fitted here.
+- With (44) at $`k = (p+1)/2`$, the second line says that mod $`p`$ the central values of $`\psi^p \otimes (-4/\cdot)`$ and $`\psi^p \otimes (-8/\cdot)`$ are those of $`E^{(p)}`$ and $`E^{(2p)}`$, as (38) does for $`(8/\cdot)`$ at $`p \equiv 1 \pmod 4`$. Each twist $`\chi`$ pairs with the twist by $`\chi \cdot (-p/\cdot)`$, as in (39). The second line's constant came from a fit over $`c\, g^m`$, as in (39), in each class of $`p`$ by $`(p/7)`$.
+- (45) holds at split and inert $`p`$, and $`p \mid Z(m)`$ exactly where the L-value vanishes. $`\Theta(d)`$ is even at $`(p/7) = 1`$, so the sign there is the 2-adic level of $`\Theta(d)`$, as in the second line of (40). $`(x/7)\, x/y`$ is a square root of $`-7`$ mod $`p`$ that does not depend on the sign of $`x`$. These signs came from searches over products of bits and Legendre symbols at the primes below 3,000.
+- At $`(p/7) = -1`$, $`p`$ is inert in $`\mathbb Q(\sqrt{-7})`$, and $`\mathbb F_p[\sqrt{-7}]`$ is the field of $`p^2`$ elements. $`(7 + 3\sqrt{-7})/14`$ is $`\bigl((1 + \sqrt{-7})/2\bigr)^2/\sqrt{-7}`$, of norm $`4/7`$. Its power $`\sigma`$ lies in $`\mathbb F_p`$, does not change with the sign of $`\sqrt{-7}`$, and has $`\sigma^2 = -2(-7)^m`$. No 2-adic level enters, and $`\Theta(d)`$ may be odd. Against the square root of $`-2(-7)^m`$ that is a square mod $`p`$, $`\sigma`$ differs by a quartic symbol over $`\mathbb F_{p^2}`$. So earlier searches over Legendre symbols and bits of $`p`$, of its coordinates as a norm from $`\mathbb Q(\sqrt{-2})`$, and of $`\Theta(d)`$ missed it. $`\sigma`$ came from the square roots in $`\mathbb F_p`$ built from $`(1 + \sqrt{-7})/2`$ and $`\sqrt{-7}`$, at the primes below 6,000.
+- As $`S(\chi)(r)^2 \equiv (3 + (p/7))\, 7^{-m}`$, (38) reads $`C(2m+1)^2 \equiv (3 + (p/7))\, 7^{-m}\, B_2(p)^2`$, which does not depend on $`\chi`$. By (37) its right side is $`7^{-m} \sqrt{14p}\, L(E^{(2p)}, 1)/(2\pi\Omega)`$. So mod $`p`$ the central value of weight $`p + 1`$ is that of weight 2, up to $`7^{-m}`$.
+- (38) holds at split and inert $`p`$, and $`p \mid C(2m+1)`$ exactly where $`B_2(p) = 0`$: at 5, 61, 113, …. Where (17) has $`(-2)^m`$, (38) has $`\varepsilon`$, which depends only on $`p \bmod 16`$.
+- RVZ (§8) relate $`B(1, p)`$ to $`B(2m+1)`$; Nomoto and Goto do the same for other curves. No source found gives (38).

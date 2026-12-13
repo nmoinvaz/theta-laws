@@ -1,0 +1,82 @@
+# x³ + y³ and its twists
+
+Notation is on [notation.md](notation.md). What is proved, what is checked, the controls and the scripts are on [status.md](status.md).
+
+## Sums of two cubes
+
+Let $`p \equiv 1 \pmod 9`$ be prime and $`\pi_1 = -(a + b\omega)`$ primary of norm $`p`$. Rosu's sum $`R_p = \sum_r (r/\bar\pi_1)_3\, \theta_r/\theta_0`$ gives $`L(1)`$ of $`x^3 + y^3 = p`$. $`g = \sum_k (k/\bar\pi_1)_3\, e^{2\pi i k/p}`$ is the cubic Gauss sum. $`B_k`$ is Rodriguez Villegas and Zagier's sequence (OEIS A206309).
+
+```math
+\begin{aligned}
+\text{(13)}\quad & S_p = |R_p|^2 / (27\, p^{2/3}) \text{ is a square, and } S_p = 0 \text{ when } p = n^3 - (n-1)^3 \\[6pt]
+\text{(14)}\quad & R_p\, p^{2/3} / g^2 = 3\sqrt{-3}\; \omega^{(a+1)/3}\, t_p, \qquad t_p \in \mathbb{Z}, \quad t_p^2 = S_p \\[6pt]
+\text{(15)}\quad & t_p \equiv (2\omega + 1)^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\; B_{(p-1)/9} \pmod{\bar\pi_1} \\[6pt]
+\text{(21)}\quad & S'_p = |R'_p|^2 / (27\, p^{1/3}), \qquad R'_p\, p^{1/3} / g = 3\sqrt{-3}\; \omega^{-(a+1)/3}\, t'_p, \qquad t'_p \in \mathbb{Z}, \quad t'^2_p = S'_p \\
+& \varepsilon\, t'_p \equiv -(2\omega + 1)^{(p-19)/6}\, B_{(p-1)/18} \big/ \bigl(\tfrac{p-1}{3}\bigr)! \pmod{\bar\pi_1}
+\end{aligned}
+```
+
+$`g^2`$ replaces Rosu's $`\pi^{2/3}`$, and $`\omega^{(a+1)/3}`$ replaces her chosen cube root of unity. $`S_p < p/2`$, so (15) fixes the sign of $`t_p`$.
+
+- In (21), $`R'_p = \sum_r (r/\pi_1)_3\, \theta_r/\theta_0`$ takes the conjugate character, and $`S'_p`$ is the analytic order of Ш of $`x^3 + y^3 = p^2`$. $`t'_p`$ is RVZ's integer $`R_{\mathcal{A}}`$ at an ideal of norm $`p^2`$ (their Remark 2).
+- $`\varepsilon = \pm 1`$ with $`\varepsilon\, \pi_1 \equiv \omega^k`$ or $`\omega^k (1 + 2\omega) \pmod 4`$ for some $`k`$.
+- (15) uses $`L_{(2p+1)/3} = B_{(p-1)/9}^2`$ and (21) uses $`L_{(p+2)/3} = B_{(p-1)/18}^2`$, in RVZ's notation $`L_k`$ for $`L(\psi^{2k-1}, k)`$.
+
+## Ring class twists of x³ + y³ = 1
+
+Let $`p \equiv 1 \pmod 3`$ be prime, with $`\pi_1`$ as above and $`w_1 \equiv \omega \pmod{\pi_1}`$. Let $`b'`$ be odd with $`b' \equiv 0 \pmod 3`$ and $`b' \equiv 2w_2 + 1 \pmod{p^2}`$, where $`w_2 \equiv \omega \pmod{\pi_1^2}`$, and $`\tau_R = (-b' + \sqrt{-3})/2`$. These are Rosu's CM point and theta:
+
+```math
+\theta_r = \sum_n (-1)^n\, e^{\pi i (n + r/p - 1/6)^2 \tau_R} \ \ (r \equiv 1 \bmod 6), \qquad \vartheta_r = \sum_n (-1)^n\, e^{\pi i (n + r/p + 1/2)^2\, 3\tau_R} \ \ (r \text{ odd}).
+```
+
+```math
+\begin{aligned}
+\text{(20)}\quad & L(F \otimes \varphi, 1) = \frac{2\pi\, |\theta_\varphi|^2}{9 \cdot 3^{1/4}\, p} \ \text{ if } \varphi(w_1) = 1 \\
+& L(F \otimes \varphi, 1) = \frac{\pi\, |\vartheta_\varphi|^2}{c_\varphi\, p} \ \text{ for odd } \varphi, \qquad c_\varphi = 2 \cdot 3^{3/4} \ \text{ if } \varphi(w_1) = 1, \qquad c_\varphi = 3^{3/4} \ \text{ if } \varphi(w_1) = \omega \\
+& \vartheta_r + \omega^2\, \vartheta_{w_1 r} + \omega\, \vartheta_{w_1^2 r} = 0, \qquad L(F \otimes \varphi, 1) = 0 \ \text{ if } \varphi(w_1) = \omega^2
+\end{aligned}
+```
+
+- $`F`$ is $`x^3 + y^3 = 1`$, of conductor 27. $`\varphi`$ is any nontrivial character of $`(\mathbb{Z}/p)^\times`$, and $`L(F \otimes \varphi, s) = \sum_\beta \beta\, \varphi(\beta/\bar\beta \bmod \pi_1)\, N\beta^{-s}`$, over $`\beta \equiv 1 \pmod 3`$ prime to $`p`$. $`\theta_\varphi = \sum_{k \bmod p} \varphi(k)\, \theta_{r(k)}`$ with $`r(k) \equiv k \pmod p`$, and $`\vartheta_\varphi`$ the same.
+- For the two cubic $`\varphi`$, the coefficients prime to $`3p`$ are those of $`x^3 + y^3 = p`$ and $`x^3 + y^3 = p^2`$. At $`p \equiv 1 \pmod 9`$ both have $`\varphi(w_1) = 1`$, and the first line is Rosu's formula behind (13). At $`p \equiv 4, 7 \pmod 9`$ they have $`\varphi(w_1) = \omega`$ and $`\omega^2`$ and are even, so both L-values are 0.
+- $`\vartheta_{-r} = -\vartheta_r`$, so $`\vartheta_\varphi = 0`$ for even $`\varphi`$. For even $`\varphi`$ with $`\varphi(w_1) = \omega`$, $`L(F \otimes \varphi, 1) = 0`$ as well.
+- With $`q = \bar\pi_1`$ in (19), $`\varphi(w) = \varphi(w_1)^2`$ and $`L(E \otimes \varphi, s) = (1 + 2 \cdot 4^{-s})\, L(F \otimes \varphi, s)`$ at $`\varphi(w) = \omega^2`$. So the odd $`\varphi`$ there have $`L(E \otimes \varphi, 1) = 3^{1/4}\, \pi\, |\vartheta_\varphi|^2/(2p)`$.
+
+## Sextic twists of x³ + y³ = 1
+
+Let $`p \equiv 1 \pmod{18}`$ be prime, with $`\pi_1`$, $`w_1`$, $`\theta_r`$, $`\vartheta_r`$ and $`r(k)`$ as in (20), and $`\theta_0`$ as in (13). Let $`\varphi = (\cdot/\pi_1)_6`$ be the sextic residue symbol, and
+
+```math
+R_\varphi = \sum_{k \bmod p} \varphi(k)\, \frac{\theta_{r(k)}}{\theta_0}, \qquad V_\varphi = \sum_{k \bmod p} \varphi(k)\, \frac{\vartheta_{r(k)}}{\theta_0}.
+```
+
+```math
+\begin{aligned}
+\text{(22)}\quad & S = \frac{|R_\varphi|^2}{9\, p^{1/6}}, \quad S' = \frac{|R_{\bar\varphi}|^2}{9\, p^{5/6}}, \qquad R_\varphi^6 = \varepsilon\, 3^6 S^3\, \bar\pi_1, \quad R_{\bar\varphi}^6 = \varepsilon\, 3^6 S'^3\, \bar\pi_1^5 \\
+& T = \frac{R_\varphi R_{\bar\varphi}}{9\, \bar\pi_1} \in \mathbb{Z}, \qquad T^2 = S S', \qquad 9T \equiv B_{(p-1)/36}\, B_{5(p-1)/36} \pmod p \\
+& S \equiv (-3)^{(p-25)/12}\, \Bigl(\tfrac{((p-1)/3)!}{((p-1)/6)!}\Bigr)^4 B_{(p-1)/36}^2, \qquad S' \equiv (-3)^{(5p-29)/12}\, \Bigl(\tfrac{((p-1)/6)!}{((p-1)/3)!}\Bigr)^4 B_{5(p-1)/36}^2 \pmod p \\[6pt]
+\text{(23)}\quad & S = \frac{|V_\varphi|^2}{4\, p^{1/6}}, \quad S' = \frac{|V_{\bar\varphi}|^2}{4\, p^{5/6}}, \qquad V_\varphi^6 = \sigma\, 4^3 S^3\, \bar\pi_1, \quad V_{\bar\varphi}^6 = \sigma\, 4^3 S'^3\, \bar\pi_1^5 \\
+& T = \frac{V_\varphi V_{\bar\varphi}}{4\, \bar\pi_1} \in \mathbb{Z}, \qquad T^2 = S S', \qquad T \equiv \sigma\, (-3)^{(p-7)/4}\, c_{(p-7)/12}\, c_{(5p-11)/12} \pmod p \\
+& S \equiv (-3)^{(p-19)/12}\, \Bigl(\tfrac{((p-1)/3)!}{((p-1)/6)!}\Bigr)^4 c_{(p-7)/12}^2, \qquad S' \equiv (-3)^{(5p-23)/12}\, \Bigl(\tfrac{((p-1)/6)!}{((p-1)/3)!}\Bigr)^4 c_{(5p-11)/12}^2 \pmod p
+\end{aligned}
+```
+
+- (22) holds at $`p \equiv 1 \pmod{36}`$, where $`\varphi`$ is even, and (23) at $`p \equiv 19 \pmod{36}`$, where it is odd. In both, $`\varphi(w_1) = 1`$, so (20) gives the L-values.
+- $`S`$ and $`S'`$ are squares and the analytic orders of Ш of $`y^2 = x^3 - 432p^5`$ and $`y^2 = x^3 - 432p`$ in (22), and of $`y^2 = x^3 + 432p^5`$ and $`y^2 = x^3 + 432p`$ in (23). These are the quadratic twists of $`x^3 + y^3 = p`$ and $`p^2`$ by $`p^* = \pm p \equiv 1 \pmod 4`$.
+- In (22), $`\varepsilon \equiv (-3)^{(p-1)/4} \pmod p`$. In (23), $`b' \equiv 9 \pmod{36}`$, and $`\sigma = \pm 1`$ with $`-\sigma\pi_1 \equiv \omega^k`$ or $`\omega^k (1 + 2\omega) \pmod 4`$, the $`-\varepsilon`$ of (21). $`R_\varphi`$ alone is $`3\sqrt S`$ times a sixth root of $`\pm\bar\pi_1`$, so its sign needs a choice of root. $`T`$ needs none, and the second lines give it mod $`p`$, sign included.
+- $`b'`$ is fixed mod $`6p^2`$. Moving it by $`6p^2`$ moves $`\tau_R`$ by $`-3p^2`$. In the expansions in the [proof of (20)](../proofs/cubic.md#law-20), $`m^2 \equiv 1 \pmod{24}`$ for $`\theta_r`$ and $`m^2 \equiv 1 \pmod 8`$ for $`\vartheta_r`$, so each $`\theta_r`$ turns by $`e^{-\pi i/12}`$ and each $`\vartheta_r`$ by $`e^{-9\pi i/4}`$. $`R_\varphi`$ is unchanged, but $`V_\varphi`$ turns by $`e^{-\pi i/6}`$: the sign of $`V_\varphi^6`$ flips and $`T`$ in (23) turns by $`e^{-\pi i/3}`$. $`b' \equiv 9 \pmod{36}`$ picks one of the six choices.
+- $`c_n`$ is $`c_n(0)`$ of RVZ's third branch: $`c_0 = t`$, $`c_1 = 1 + t^3`$ and $`c_{n+1} = (1 - 8t^3)\, c_n' + (16n + 9)\, t^2 c_n - 4n(2n+1)\, t\, c_{n-1}`$ (their Theorem 3, with $`c_{3n+1}(0)^2 = L_{6n+4}`$). This reading of their recursion reproduces their table. The Taylor indices are $`(p-1)/12`$ and $`5(p-1)/12`$ in (22), and $`(p-7)/12`$ and $`(5p-11)/12`$ in (23).
+
+The third branch is itself a Taylor expansion, of $`\eta^3`$ at $`\tau_1 = (-1 + 3\sqrt{-3})/2`$, of discriminant $`-27`$:
+
+```math
+\text{(47)}\quad \Bigl(-\frac{16}{E_2^*(\tau_1)}\Bigr)^{n}\, \frac{\partial^n \eta^3}{\eta^3}(\tau_1) = -2c_n \quad (n \equiv 1 \bmod 3), \qquad 0 \quad (n \equiv 2 \bmod 3)
+```
+
+- At $`n \equiv 0 \pmod 3`$ the left side is RVZ's second branch, which their Theorem 4 makes the expansion of $`\eta^3`$ at $`\omega`$. They say each branch is a derivative of a fixed form at a fixed CM point, but name only $`\eta`$ at $`\omega`$.
+- [Proof](../proofs/cubic.md#law-47): with the cubic theta functions on $`\Gamma_0(3)`$, RVZ's recursion is Zagier's for $`\vartheta^{[n]}`$. Both $`a`$ and $`E_2^*`$ vanish at $`(\omega - 1)/3`$, where $`\partial^n`$ becomes $`\vartheta^{[n]}`$. The Fricke involution of level 3 takes $`\eta(3\tau)^3 - a\eta/3`$ there to $`\eta(9\tau)^3`$ at the same point, and so to $`\eta^3`$ at $`\tau_1`$.
+- At $`\tau_1`$, $`E_2^* = 24\, e^{\pi i/6}\, \eta(\tau_1)^6/\eta(\omega)^2`$, $`E_4 = \tfrac52 E_2^{*2}`$ and $`E_6 = \tfrac{253}{64} E_2^{*3}`$. These are the invariants of 27a4, $`(2y + 1)^2 = 4x^3 - 120x + 253`$. $`\theta_2^4/\theta_3^4`$ and $`E_2^*/\theta_3^4`$ lie in $`\mathbb{Q}(\omega, \sqrt[3]{2})`$ there, so (47) is also checked exactly.
+- With (47), the [proof](../proofs/cubic.md#the-t-congruence-of-23) of the $`T`$ congruence of (23) follows that of (22). $`\eta^3`$ at $`z_V = 3\tau_R/p^2`$, of discriminant $`-27`$, takes the place of $`\eta`$ at a point of discriminant $`-3`$. $`\sigma`$ comes from the multiplier of $`\eta`$ and the Hasse invariant of 27a4.
+
+- Rosu treats $`y^2 = x^3 + 16D^2\alpha^3`$ over $`\mathbb{Q}(\omega)`$ with $`(D, 6\alpha) = 1`$. Over $`\mathbb{Q}(\omega)`$ these curves are $`y^2 = x^3 \pm 16p`$, which needs $`p \mid D`$ and $`p \mid \alpha`$.

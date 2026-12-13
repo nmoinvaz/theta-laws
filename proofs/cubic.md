@@ -1,6 +1,6 @@
 # Proofs: sums of two cubes
 
-The statements and notation are in the [README](../README.md#1-laws).
+The statements are on the pages listed in the [README](../README.md#1-laws), and the notation is on [notation.md](../docs/notation.md).
 
 ## Law (19)
 

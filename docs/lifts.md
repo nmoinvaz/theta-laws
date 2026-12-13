@@ -1,0 +1,47 @@
+# Lifts to p²
+
+Notation is on [notation.md](notation.md). What is proved, what is checked, the controls and the scripts are on [status.md](status.md).
+
+Let $`\rho`$ be the unit root of Frobenius at $`p`$, mod $`p^2`$:
+
+- over $`\mathbb{Z}[i]`$, $`\rho = \pi(\tilde r)`$ as in the notation;
+- over $`\mathbb{Z}[\omega]`$, $`\rho = a + b\tilde\omega`$ for $`a + b\omega`$ of norm $`p`$, with $`\tilde\omega = (-1 + \tilde s\, \tilde i)/2`$ from the lifts $`\tilde s`$ of $`\sqrt3`$ and $`\tilde i`$ of $`i`$ in use, and $`a + b\tilde\omega \not\equiv 0 \pmod p`$; at $`p \equiv 1 \pmod{12}`$ every associate gives the same $`\rho^{(p-1)/2}`$, and at $`p \equiv 7 \pmod{12}`$ every associate gives the same $`(\rho/p)\, \rho^{(p-1)/2}`$, the square root of $`\rho^{p-1}`$ that is $`\equiv 1 \pmod p`$;
+- over $`\mathbb{Q}(\sqrt{-7})`$, $`\rho_7 = (a/7)(a + b\tilde s)/2`$ with $`a^2 + 7b^2 = 4p`$ and $`\tilde s^2 \equiv -7 \pmod{p^2}`$, signed so that $`\rho_7 \not\equiv 0 \pmod p`$. This is $`\psi`$ of the prime of norm $`p`$.
+
+In (5), (6), (11), (12), (16), (17), (38) and (46), replace $`m`$ by $`pm`$ in every exponent and index, lift every root mod $`p`$ to a root mod $`p^2`$, and multiply the Taylor side by $`\rho^{-(p-1)/2}`$. Each law then holds mod $`p^2`$. (15) and (21) lift with two more changes, and (40) and (45) at another index, in their lines below:
+
+```math
+\begin{aligned}
+\text{(18)}\quad & A - 2B \equiv -2\, (-1)^{(p-1)/8}\, \rho^{-(p-1)/2}\, T^{(pm)}_{\theta_3}(i), \qquad C - 2D \equiv -2 \cdot 8^{pm}\, \rho^{-(p-1)/2}\, T^{(pm)}_{\theta_4}(i) \\
+& 2\sqrt3\, M_p \equiv (3/i)^{pm}\, \rho^{-(p-1)/2}\, T^{(pm)}_{\theta_4}(\sqrt{-3}), \qquad 2 M'_p \equiv (3/2i)^{pm}\, \rho^{-(p-1)/2}\, T^{(pm)}_{\theta_3}(\sqrt{-3}) \\
+& (A - 2B)_{np} \equiv \tilde r^{pm}\, \pi_n(\tilde r)^{2pm}\, E^+_{pm}(n)(\tilde r)\, \rho^{-(p-1)/2}, \qquad (C - 2D)_{np} \equiv 2^{-pm}\, \pi_n(\tilde r)^{2pm}\, E^-_{pm}(n)(\tilde r)\, \rho^{-(p-1)/2} \\
+& (-2)^{pm}\, S(\chi)(\tilde r)\, B(1, p) \equiv 2\, \rho_7^{-(p-1)/2}\, B(2pm+1), \qquad (-7/p) = 1 \\
+& S(\chi)(\tilde r)\, B_2(p) \equiv \varepsilon\, \rho_7^{-(p-1)/2}\, C(2pm+1), \qquad (p/7) = 1 \\
+& I(p) - J(p) \equiv (2/p)\, \Delta(\mu)\, \Lambda_1(\tilde r)\, \rho^{-(p-1)/2}\, v(pm), \qquad I(2p) - J(2p) \equiv (p/3)\, \Delta(\mu)\, \Lambda_2(\tilde r)\, \rho^{-(p-1)/2}\, s(pm), \qquad p \equiv 1 \pmod{12} \\
+& J(p) - 2K(p) \equiv (-1)^{\lfloor p/8 \rfloor}\, \Delta_3(\mu)\, \Lambda_3\, \rho^{-(p-1)/2}\, g(pm), \qquad p \equiv 1 \pmod{12} \\
+& \rho_7^{-(p-1)/2}\, Z_4(m') \equiv (-1)^{m + \Theta(p)/2}\, \tilde s^{m'}\, \Theta(p), \qquad \rho_7^{-(p-1)/2}\, Z_8(m') \equiv -(-1)^{m + \Theta(2p)/2}\, \tilde s^{m'}\, \Theta(2p), \qquad (p/7) = 1 \\
+& I(2p) - J(2p) \equiv (-1)^{\lfloor (m+1)/2 \rfloor + m}\, \varepsilon\, 2^{1-m'}\, \tilde s^{m'+1}\, \tilde\gamma\, (\rho/p)\, \rho^{-(p-1)/2}\, u(m'), \qquad p \equiv 7 \pmod{12} \\
+& m' = \tfrac{p(p-1) - 2}{4} = pm + \tfrac{p-1}{2}, \quad m = \tfrac{p-3}{4} \ \text{ in these two lines} \\
+& V(K) \equiv (-1/p)\, \rho^{p-1}\, \frac{\sqrt p\, L(E^{(p^*)}, 1)}{\Omega}, \qquad K - 1 = p\, \tfrac{p-1}{2}, \quad p \text{ split} \\
+& t_p \equiv -\Gamma_p(\tfrac23)\, (2\tilde\omega + 1)^{(p(p-1)-9)/3}\, B_{p(p-1)/9}\, \rho^{2(p-1)^2/3} \pmod{\bar\pi_1^2} \\
+& \varepsilon\, t'_p \equiv -(2\tilde\omega + 1)^{(p(p-1)-18)/6}\, B_{p(p-1)/18}\, \rho^{(p-1)^2/3} \big/ \bigl(-\Gamma_p(\tfrac23)\bigr) \pmod{\bar\pi_1^2} \\
+& 9T \equiv \rho^{-(p-1)}\, B_{p(p-1)/36}\, B_{5p(p-1)/36}, \qquad p \equiv 1 \pmod{36} \\
+& T \equiv \sigma\, (-3)^{3n}\, \rho^{-(p-1)}\, c_n\, c_{5n+2}, \qquad n = \tfrac{p(p-1) - 6}{12}, \quad p \equiv 19 \pmod{36} \\
+& 8U \equiv \rho^{-(p-1)}\, T^{(pm)}_{\theta_3}(i)\, T^{(3pm)}_{\theta_3}(i), \qquad 2W \equiv \rho^{-(p-1)}\, T^{(pm)}_{\theta_4}(i)\, T^{(3pm)}_{\theta_4}(i), \qquad m = \tfrac{p-1}{8}
+\end{aligned}
+```
+
+- As $`(k/p) \equiv k^{p(p-1)/2} \pmod{p^2}`$, each twisted theta is $`D^{pm}`$ of the untwisted one mod $`p^2`$, hence the index $`pm`$.
+- Powers such as $`8^{pm}`$ and $`(3/i)^{pm}`$ are the roots of unity mod $`p^2`$ that reduce to $`8^m`$ and $`(3/i)^m`$. $`\rho^{(p-1)/2} \equiv \pm 1 \pmod p`$, so mod $`p^2`$ only its $`p`$-adic part is new.
+- Katz's $`E_{p-1}(i)`$ agrees with $`\rho`$ only mod $`p`$: with $`(2/p)\, H`$ for $`\rho`$, the first line fails.
+- At inert $`p`$, $`p`$ divides the Taylor side of each line: $`B(2pm+1)`$ below 200, $`C(2pm+1)`$ at all 28 below 600, $`v(pm)`$, $`s(pm)`$ and $`g(pm)`$ at all 21 $`p \equiv 5 \pmod{12}`$ below 420, $`Z_4(m')`$ and $`Z_8(m')`$ at all 23 with $`(p/7) = -1`$ below 500, and $`u(m')`$ at all 19 $`p \equiv 11 \pmod{12}`$ below 400. So these lines have no analog there. Vanishing of this kind is what Romik asked about for $`\theta_3`$ at $`i`$ and $`p \equiv 3 \pmod 4`$; [Kim and Lee](https://arxiv.org/abs/2109.08778) prove that high Taylor coefficients vanish mod $`p^m`$ for half-integral weight on $`\Gamma_1(4)`$, after [Larson and Smith](https://arxiv.org/abs/1406.2999) for $`\mathrm{SL}_2(\mathbb Z)`$. At $`(p/7) = -1`$ the fourth line of (45) holds mod $`p^2`$ at 1 of 16.
+- In (40) and (45), $`m = \tfrac{(p-1) - 2}{4}`$, and $`p - 1`$ becomes $`p(p-1)`$, as in (23). Their character $`(\cdot/p)`$ is $`k^{2m+1}`$ mod $`p`$ and $`k^{p(2m+1)} = k^{2m'+1}`$ mod $`p^2`$. With $`2m + 1`$ as the index, the rule gives $`(\rho^{p-1})^{-1/2}`$. The roots enter as powers of a root of $`-7`$ or $`-3`$, which lifts to a root mod $`p^2`$. In (45), $`\tilde s \equiv (x/7)\, x/y`$, so $`\sigma \equiv \tilde s^m \pmod p`$. In (40), $`3^{\lfloor (m+1)/2 \rfloor} \sqrt a = \pm\, \tilde s^{m+1} \tilde\gamma`$ mod $`p`$, with $`\tilde s^2 \equiv -3`$ and $`\tilde\gamma^2 \equiv 2\, (2/p)`$, each the root that is a square mod $`p`$, and $`\tilde\omega`$ in $`\rho`$ is either cube root of 1 mod $`p^2`$. $`\rho_7^{(p-1)/2} \equiv 1 \pmod p`$ at all 573 primes with $`(p/7) = 1`$ below 20,000.
+- Against the Teichmüller lift of its factor mod $`p`$, (45) needs a further $`(7^{p-1})^{1/4}`$ and (40) a further $`(2^{p-1})^{-2} (3^{p-1})^{-1/4}`$. Fits over the $`p`$-adic parts of $`\rho`$, 2, 3 and 7 found these first. They are the $`p`$-adic parts of the powers and roots in the two lines.
+- In the (48) line, $`V`$, $`E`$ and $`\Omega`$ are those of (48), and $`\rho`$ is the unit root of $`x^2 - a_p x + p`$ mod $`p^2`$, with $`a_p`$ of $`E`$. $`K - 1 = p(k - 1)`$ is the index $`pm`$ of the rule, and $`\rho^{p-1}`$ is the square of its $`\rho^{(p-1)/2}`$, moved to the other side. $`(-1/p)`$ is $`-1`$ exactly where $`k - 1`$ is odd. At inert $`p`$, $`p^2 \mid V(K)`$, as $`p`$ divides the Taylor side of each lifted line. Over $`\mathbb Q(\sqrt{-3})`$ every inert $`p`$ has $`3 \mid 2K - 1`$, where the conductor of $`\psi^{2K-1}`$ drops; these are not checked.
+- In the (46) lines $`\rho`$ is over $`\mathbb Z[\omega]`$: with the unit root over $`\mathbb Z[i]`$ they fail. $`\Lambda_3`$ takes $`pm`$ for $`m`$ and $`\tilde r`$ for $`r`$. At $`p \equiv 13 \pmod{24}`$ its $`v/h`$, a root of $`3x^2 + 1`$ mod $`p`$, lifts to a root mod $`p^2`$.
+- In the (15) and (21) lines, $`m = (p-1)/9`$ and $`(p-1)/18`$, $`\tilde\omega`$ lifts $`\omega \bmod \bar\pi_1`$, and $`\rho = \pi_1(\tilde\omega)`$. The factorial $`\bigl(\tfrac{p-1}{3}\bigr)!`$ becomes $`-\Gamma_p(\tfrac23)`$, Morita's $`p`$-adic Gamma function. Mod $`p^2`$ that is $`-(-1)^N \prod j`$ over $`0 < j < N`$ prime to $`p`$, where $`3N \equiv 2 \pmod{p^2}`$ and $`0 < N < p^2`$.
+- Mod $`p^2`$, $`\rho^{2(p-1)^2/3}`$ is $`(\rho^{p-1})^{-2/3}`$ and $`\rho^{(p-1)^2/3}`$ is $`(\rho^{p-1})^{-1/3}`$. The theta laws carry $`(\rho^{p-1})^{-1/2}`$, times a sign.
+- Each line carries $`(\rho^{p-1})^{-2k/(p-1)}`$, where $`k`$ is the index of its Taylor coefficient. That index is $`(p-1)/4`$ in the theta laws. $`B_n = a_{3n}(0)`$ is the $`3n`$-th Taylor coefficient of $`\eta`$ at $`\omega`$ (RVZ, Theorems 3 and 4), so the index is $`(p-1)/3`$ in (15) and $`(p-1)/6`$ in (21). The rule gave $`-\tfrac13`$ for (21) before it was checked.
+- The products of (22), (24) and (25) have two Taylor indices, $`\tfrac{p-1}{12}`$ and $`\tfrac{5(p-1)}{12}`$, or $`\tfrac{p-1}{8}`$ and $`\tfrac{3(p-1)}{8}`$. Their exponents add to $`-1`$, and the rule gave $`\rho^{-(p-1)}`$ for all three before they were checked. The factorials of their factors cancel, so no $`\Gamma_p`$ enters. In (22), $`\rho = \pi_1(\tilde\omega)`$; in (24) and (25), $`\rho = \pi(\tilde r)`$ as for the theta laws.
+- In (23), mod $`p`$, the indices $`\tfrac{p-7}{12} = \tfrac{(p-1) - 6}{12}`$ and $`\tfrac{5p-11}{12} = \tfrac{5(p-1) - 6}{12}`$ and the exponent $`\tfrac{p-7}{4}`$ of $`-3`$ contain $`p - 1`$, which becomes $`p(p-1)`$. The exponent of $`\rho^{p-1}`$ is again $`-1`$. That is the rule if each index $`k`$ of the odd character counts as $`2k + 1`$: $`\tfrac{p-1}{6} + \tfrac{5(p-1)}{6} = p - 1`$. A search over small rational exponents of $`\rho^{p-1}`$ and $`(-3)^{p-1}`$ at the four nonzero primes below 440 found this line alone. It then held at the four nonzero primes from 440 to 800. The [proof](../proofs/cubic.md#the-t-congruence-of-23) of the $`T`$ congruence gives it.
+- $`\Gamma_p(\tfrac23)`$ carries $`(\rho^{p-1})^{1/3}`$: its $`p`$-adic logarithm is $`-\tfrac13`$ that of $`\rho`$ at all 19 primes $`p \equiv 1 \pmod{18}`$ below 640. With the Teichmüller lift $`\bigl(\tfrac{p-1}{3}\bigr)!^{\,p}`$ in place of $`-\Gamma_p(\tfrac23)`$, the exponents become $`-\tfrac13`$ in (15) and $`-\tfrac23`$ in (21).
