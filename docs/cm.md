@@ -63,3 +63,14 @@ In the setting of (53), let $`f(u) = u^3 - 27c_4 u - 54c_6`$, the 2-division cub
 - Where $`f`$ has three roots, whether $`8 \mid U(p)`$ is no function of $`\pi_{\mathfrak p} \bmod 8`$.
 - $`U(p)/2 \le h(-p)`$ at $`d = 11`$ and 19, and $`U(p)/4 \le h(-p)`$ at 43, with equality at some $`p`$, as $`|H(p)| \le h(-p)`$ at $`d = 7`$. No such bound holds at 67 and 163.
 
+Over $`K = \mathbb Q(\sqrt{-2})`$, let $`p \equiv 3 \pmod 8`$, $`\mathfrak p = (A + B\sqrt{-2})`$ a prime over $`p`$, $`\varphi`$ as in (53), and $`E: y^2 = x^3 + x^2 - 3x + 1`$, the minimal model of $`y^2 = x^3 + 4x^2 + 2x`$, of conductor 256. Let $`k`$ and $`e_k`$ be as in (53), $`s \equiv \sqrt{-2} \pmod{\mathfrak p}`$, $`\chi_{-4}(A) = (-1)^{(A-1)/2}`$, and $`\chi_{-8}(B) = 1`$ at $`B \equiv 1, 3`$ and $`-1`$ at $`B \equiv 5, 7 \pmod 8`$. Then
+
+```math
+\text{(55)}\quad n(p) = \frac{p^{1/4}\, |L(\varphi, 1)|}{\sqrt 2\, \pi\, |\eta(\sqrt{-2})|^2} \text{ is an odd integer}, \qquad 2n^* \equiv -\chi_{-4}(A)\, \chi_{-8}(B)\, s^{-k/2}\, e_k \pmod{\mathfrak p}, \qquad n^* = \pm n(p) \equiv 1 \ (\mathrm{mod}\ 4)
+```
+
+- $`A`$ and $`B`$ are odd, and the sign does not change with $`\pm(A + B\sqrt{-2})`$. Squared, (55) is (53) with $`d = 2`$ and $`U = 2n`$.
+- As at $`d = 7`$, $`n(p)`$ is odd, so $`L(\varphi, 1) \ne 0`$. The twist of $`E`$ over $`K`$ by $`\pm\sqrt{-2}\, \pi_{\mathfrak p}`$ of conductor $`\mathfrak p^2`$ has analytic Ш $`= n(p)^2`$ at all 43 primes below 1,000, by PARI. So (55) gives $`\sqrt{Ш}`$ with its sign.
+- The sign depends on $`\pi_{\mathfrak p} \bmod 8`$ alone, as in (52), where 2 splits. Here 2 ramifies, and no quadratic symbol at $`\mathfrak p`$ of $`1 \pm \sqrt{-2}`$ or $`2 + \sqrt{-2}`$ gives it.
+- With the twist of $`E`$ by 2 the constant of (53) becomes $`-1/2`$, as its lattice is $`\sqrt 2`$ times the other.
+- (55) came from asking whether (53) holds over the last field of class number 1 with units $`\pm 1`$, and the sign from the classes of $`\pi_{\mathfrak p} \bmod 8`$ below 50,000. No source found gives (54) or (55).
