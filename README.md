@@ -18,7 +18,7 @@ With a sextic character, (20) gives the sextic twists $`y^2 = x^3 \mp 432p`$ and
 
 Over $`\mathbb{Q}(i)`$, (24) and (25) do the same with a quartic character in the theta of (3). The sums give $`Ш`$ of $`y^2 = x^3 \mp px`$ and $`y^2 = x^3 \mp p^3x`$, and mod $`p`$ their square roots are Taylor coefficients of $`\theta_3`$ and $`\theta_4`$ at $`i`$ of index $`(p-1)/8`$ and $`3(p-1)/8`$.
 
-(48) puts the squares of these laws in one form, for every elliptic curve over $`\mathbb Q`$ with complex multiplication. Mod $`p`$, $`\sqrt p\, L(E^{(p^*)}, 1)/\Omega`$ is $`(k-1)!\, \pi^{k-1} L(\psi^p, k)/\Omega^p`$ at $`k = (p+1)/2`$, with no constant and no sign, at split and inert $`p`$ alike. $`\Omega`$ is the period of the sign of $`p^*`$. (49) extends it to every weight at split $`p`$.
+(48) puts the squares of these laws in one form, for every elliptic curve over $`\mathbb Q`$ with complex multiplication. Mod $`p`$, $`\sqrt p\, L(E^{(p^*)}, 1)/\Omega`$ is $`(k-1)!\, \pi^{k-1} L(\psi^p, k)/\Omega^p`$ at $`k = (p+1)/2`$, with no constant and no sign, at split and inert $`p`$ alike. $`\Omega`$ is the period of the sign of $`p^*`$. (49) extends it to every weight at split $`p`$. At inert $`p`$ where $`L(E^{(p^*)}, 1)`$ vanishes by its sign, (50) gives the $`p`$-adic logarithm of a rational point on $`E^{(p^*)}`$ from the next central value, with $`E_{p+1}`$ at $`E`$ as the period.
 
 ## 1. Laws
 
@@ -28,7 +28,7 @@ Over $`\mathbb{Q}(i)`$, (24) and (25) do the same with a quartic character in th
 - [The twists of y² = x³ + 1](docs/hexagonal.md): (7)–(12), (19), (26)–(32), (35), (36), (39), (40), (42) and (46).
 - [x³ + y³ and its twists](docs/cubes.md): sums of two cubes, (13)–(15) and (21), ring class twists, (20), and sextic twists, (22), (23) and (47).
 - [Q(√−7)](docs/sqrt-7.md): (17), (37), (38), (41), (44) and (45).
-- [Every CM curve over Q](docs/cm.md): (48), (49).
+- [Every CM curve over Q](docs/cm.md): (48)–(50).
 - [Lifts to p²](docs/lifts.md): (18).
 - [Status](docs/status.md): what is proved, what is checked and where, the controls, and the scripts.
 

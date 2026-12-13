@@ -1,0 +1,15 @@
+(50) at inert 5 ≤ p < 60, twists 1,-4,8,-8,-3,5,-7, E^(p*) of root number −1; functional equations to 2^-461; errors 0
+  D      cases  (50)       p | V at right side 0   E_(p−1) ≡ 0   controls: no E_(p+1)²   no (Ω/Ω')²   +(−1/p)/16
+  -3       30    30/30       0/0                  30/30                    5           2            0   unread 0, not units 0, bad feq 0
+  -4       32    32/32       0/0                  32/32                    9           0            0   unread 0, not units 0, bad feq 0
+  -7       28    28/28       0/0                  28/28                    4           0            0   unread 0, not units 0, bad feq 0
+  -8       29    29/29       0/0                  29/29                    3           0            0   unread 0, not units 0, bad feq 0
+  -11      23    23/23       0/0                  23/23                    2           3            0   unread 0, not units 0, bad feq 0
+  -12      30    30/30       0/0                  30/30                    4           0            0   unread 0, not units 0, bad feq 0
+  -16      36    36/36       0/0                  36/36                    2           0            0   unread 0, not units 0, bad feq 0
+  -19      23    22/22       1/1                  22/22                    2           0            0   unread 0, not units 0, bad feq 0
+  -27      36    35/35       1/1                  35/35                    5           3            0   unread 0, not units 0, bad feq 0
+  -28      28    28/28       0/0                  28/28                    3           0            0   unread 0, not units 0, bad feq 0
+  -43      15    14/14       1/1                  14/14                    3           0            0   unread 0, not units 0, bad feq 0
+  -67      26    25/25       1/1                  25/25                    4           3            0   unread 0, not units 0, bad feq 0
+  -163     37    34/34       3/3                  34/34                    6           0            0   unread 0, not units 0, bad feq 0

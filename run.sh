@@ -42,6 +42,7 @@ uv run --with numpy --with mpmath --with cypari2 python laws/sextic.py > results
 uv run --with numpy --with mpmath --with cypari2 python laws/quartic.py > results/quartic.txt
 uv run --with numpy --with cypari2 python laws/cmuniv.py > results/cmuniv.txt
 uv run --with numpy --with cypari2 python laws/cmweights.py > results/cmweights.txt
+uv run --with numpy --with cypari2 python laws/cmrank1.py > results/cmrank1.txt
 U="uv run --with cypari2 --with mpmath --with numpy"
 { for f in chk14 chk21 chk21_sha chk21_line2 t12 chk21_L; do echo "## proofs/rosu/$f.py"; $U python proofs/rosu/$f.py 2>&1 | grep -v "PARI stack"; done; } > results/proofs_rosu.txt
 {

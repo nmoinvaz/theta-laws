@@ -23,4 +23,15 @@ At split $`p`$, (48) holds at every weight. For $`j \ge 0`$ let $`\Omega_j = \Om
 
 - $`j = 0`$ is (48). $`\psi^{2j+1} \otimes (\cdot/p)`$ has weight $`2j + 2`$ and level $`Np^2`$, and both values are central. Both sides are rational.
 - $`a_p^{-2j}`$ is $`\rho^{-2j}`$ mod $`p`$, with $`\rho`$ the unit root of the (18) line of (48). Katz's $`p`$-adic $`L`$-function gives congruences of this shape at split $`p`$.
-- At inert $`p`$, $`\alpha^p \equiv \bar\alpha`$ pairs $`\psi^{p+2j}`$ with $`\psi^{2j-1} \otimes (\cdot/p)`$ in place of $`\psi^{2j+1} \otimes (\cdot/p)`$.
+- At inert $`p`$, $`\alpha^p \equiv \bar\alpha`$ pairs $`\psi^{p+2j}`$ with $`\psi^{2j-1} \otimes (\cdot/p)`$ in place of $`\psi^{2j+1} \otimes (\cdot/p)`$. (50) is the case $`j = 1`$ where $`E^{(p^*)}`$ has root number $`-1`$.
+
+At inert $`p`$ where $`E^{(p^*)}`$ has root number $`-1`$, $`L(E^{(p^*)}, 1) = 0`$, but $`V(k + 1)`$ is not, and it gives the $`p`$-adic logarithm of a rational point. Let $`\Omega`$ be the period of (48) and $`\Omega'`$ the other one, $`c_4`$ and $`c_6`$ those of a minimal model of $`E`$, and $`E^{(p^*)} : y^2 = x^3 - 27 c_4 p^{*2} x - 54 c_6 p^{*3}`$. $`P \in E^{(p^*)}(\mathbb Q)`$ has infinite order and canonical height $`\hat h(P)`$, and $`\log_p`$ is the $`p`$-adic logarithm of $`dx/2y`$. $`E_{p+1}(c_4, c_6)`$ is the Eisenstein series of weight $`p + 1`$, written in $`E_4`$ and $`E_6`$, at $`E_4 = c_4`$ and $`E_6 = c_6`$. Then, with $`k = (p+1)/2`$,
+
+```math
+\text{(50)}\quad \frac{k!\, \pi^k\, L(\psi^{p+2}, k+1)}{\Omega'^{\,p+2}} \equiv -\frac{1}{16} \Bigl(\frac{-1}{p}\Bigr) \Bigl(\frac{\Omega}{\Omega'}\Bigr)^{2} E_{p+1}(c_4, c_6)^2\, \frac{\sqrt p\, L'(E^{(p^*)}, 1)}{\Omega\, \hat h(P)}\, \log_p(P)^2 \pmod p
+```
+
+- All factors but $`\log_p(P)`$ are rational, and the right side does not depend on $`P`$. $`\hat h`$ is PARI's `ellheight`, and $`P`$ comes from `ellheegner`.
+- $`E_{p+1}(c_4, c_6)`$ plays the part of the $`p`$-adic period. $`E_{p-1}(c_4, c_6) \equiv 0`$ at every case, as $`E`$ is supersingular at $`p`$. A change of model by a rational scale multiplies both sides mod $`p`$ by the same fourth power of it, which is why $`E_{p+1}`$ enters squared.
+- Where $`p \mid \log_p(P)`$, and where $`E^{(p^*)}`$ has analytic rank 3, the right side is 0 mod $`p`$; so is the left at every such case checked.
+- Formally, at inert $`p`$, $`\psi^{p+2} N^{-(k+1)} \equiv \psi\, (N(\cdot)/p)\, N^{-1}`$ mod $`p`$, so $`V(k + 1)`$ stands at the character of $`E^{(p^*)}`$, where the complex value vanishes. Burungale, Kobayashi and Ota prove that Rubin's $`p`$-adic $`L`$-function, at such characters, gives the logarithm of a rational point, for curves with good supersingular reduction at $`p`$ and root number $`-1`$. Here the curve of rank 1 is $`E^{(p^*)}`$, whose reduction at $`p`$ is additive, and both sides are classical values. No source found gives (50).
