@@ -97,3 +97,18 @@ Let $`\delta`$ be the derivation of $`\mathbb Q[G_2^*, G_4, G_6]`$ with $`\delta
 - The central point is outside the range of Katz's interpolation, as at $`j = 0`$. $`\kappa_d = 7E_2^*(z_d) E_4(z_d)/(2E_6(z_d))`$ is rational, as values of $`E_2^*`$ at CM points are algebraic. The table is from PARI to 60 digits.
 - The root number of $`\varphi_j`$ is that of $`\varphi`$ times $`(\pi_{\mathfrak p}/\bar\pi_{\mathfrak p})^j`$, so $`Q_j`$ is real. That fixes the sign of $`X_j/U`$, which the squared line leaves open.
 - (56) came from asking for (53) at weight 4. $`e_{k+2j}`$ fails. $`X_1 = 0`$ and $`\delta G_k \equiv 0`$ at the same prime, 1471, led to $`\delta^j G_k`$. No source found gives (56): not Hopkins, nor Rodriguez Villegas and Yang, whose twists go through the norm, nor Tanaka (2026), whose conductors are prime to $`p`$.
+
+At $`p \equiv 1 \pmod 4`$, $`(\beta/\mathfrak p)\, \beta`$ is not a character, as $`(-1/\mathfrak p) = 1`$. Let $`2^v \,\|\, p - 1`$, and $`\chi`$ a character of $`(\mathcal O_K/\mathfrak p)^\times = \mathbb F_p^\times`$ of order $`2^v`$. It is odd, so for each odd $`e < 2^v`$, $`\varphi_e((\beta)) = \chi(\beta)^e\, \beta`$ is a Hecke character of conductor $`\mathfrak p`$. Mod $`\mathfrak p`$ it is $`\beta^{k_e}`$, with $`k_e = e(p-1)/2^v + 1`$ even. Let $`U_e(p) = p^{1/4}\, |L(\varphi_e, 1)|/(\pi\, |\eta(z_d)|^2)`$, $`\sqrt 2`$ times this at $`d = 2`$, and $`N(p) = \prod_e U_e(p)`$. Then $`N(p) \in \mathbb Z`$, and
+
+```math
+\text{(57)}\quad N(p)^2 \equiv \prod_e (-d)^{-k_e/2}\, e_{k_e}^2 \equiv 4^{2^{v-1} - 1}\, h^-(F_v)^2 \prod_e (-d)^{-k_e/2}\, E_{k_e}(c_4, c_6)^2 \pmod p
+```
+
+with $`F_v`$ the imaginary subfield of $`\mathbb Q(\zeta_p)`$ of degree $`2^v`$, and $`h^-`$ its relative class number.
+
+- At $`v = 1`$, (57) is (53): $`N = U`$ and $`h^- = h(-p)`$. With it, (57) covers every split $`p`$, and the 2-part of $`p - 1`$ picks the field $`F_v`$.
+- $`N`$ is a norm. $`U_e`$ alone is not rational: $`U_1^2 = 6.3013\ldots`$ at $`d = 7`$, $`p = 29`$, where $`N = 2`$.
+- The second form follows from the first. $`e_k = \pm (B_k/k!)\, E_k(c_4, c_6)`$, as in (53). The odd characters of $`F_v`$ are the $`2^{v-1}`$ characters $`\chi^e`$, so $`h^- = 2 \prod_e (-B_{1, \chi^e}/2)`$. Then $`B_{1, \omega^{k-1}} \equiv B_k/k`$, and Wilson's theorem gives $`\prod_e (k_e - 1)! \equiv 1`$, as $`e`$ and $`2^v - e`$ pair.
+- $`v_2(N) \ge 2^{v-1} + c`$, with $`c = -1`$ at $`d = 7`$, 0 at $`d = 11, 19, 67`$, 1 at $`d = 43, 163`$ and $`2^{v-2}`$ at $`d = 2`$, as at $`v = 1`$ by (52) and (54). At $`d = 7`$ it is equal at every $`p`$. At $`d = 11, 19, 67`$ it is equal exactly where $`f`$ of (54) has no root mod $`p`$. So there $`L(\varphi_e, 1) \ne 0`$ for every $`e`$, and at $`d = 7`$ for every split $`p`$, as (52) gives at $`p \equiv 3 \pmod 4`$.
+- Zeros come in orbits of $`\mathrm{Gal}(K(\zeta_{2^v})/K)`$. At $`d = 2`$, $`K \subset \mathbb Q(\zeta_8)`$, and one of the pairs $`e = 1, 3`$ and $`e = 5, 7`$ vanishes at a quarter of the primes $`p \equiv 9 \pmod{16}`$.
+- (57) came from asking for (53) at $`p \equiv 1 \pmod 4`$. $`|U_\chi|^2`$ was not rational, and the norm was. No source found gives (57). Asai treats the quartic twists of $`y^2 = x^3 - x`$ over $`\mathbb Q(i)`$, where $`\chi`$ is a twist of $`E`$ itself.
