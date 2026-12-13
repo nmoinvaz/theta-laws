@@ -1,0 +1,4 @@
+# primes p ≡ 3 mod 4 with (p/7) = 1 below 50,000, at both primes over p; H(p) within 4.7e-12 of an integer, odd at 2576 of 2576, largest 43
+(52) 1288 p: H* ≡ (λ/𝔭) s^(−(m+1)) e_(2m+2) at 2576 of 2576 (p, 𝔭); λ̄ for λ (control) at 1286; without (λ/𝔭) (control) at 1293; H for H* (control) at 1426; e_(2m) (control) at 0; e_(2m+4) (control) at 0
+(52) H(p) = |h^ε(−p)| of Hopkins's Table 1 at 24 of 24 (p, 𝔭)
+(52) the analytic Ш of the twist of 49a1 over Q(√−7) by γ ≡ 1 mod 4 is H(p)² at 56 of 56 p below 1,400, by PARI
