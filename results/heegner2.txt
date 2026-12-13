@@ -1,0 +1,7 @@
+# primes p ≡ 3 mod 4 split in Q(√−d) below 50,000; U(p) as in (53), f the 2-division cubic of E
+(54) d = 7: 1288 p; f has no root at 0 (), three at 1288 (odd at 1288)
+(54) d = 11: 1292 p; f has no root at 865 (2 mod 4 at 865), three at 427 (0 mod 4 at 352, zero at 75); U ≡ 2 mod 4 exactly where the cubic of d = 19 has no root (control) at 571 of 1292
+(54) d = 19: 1285 p; f has no root at 854 (2 mod 4 at 854), three at 431 (0 mod 4 at 390, zero at 41); U ≡ 2 mod 4 exactly where the cubic of d = 67 has no root (control) at 591 of 1285
+(54) d = 43: 1285 p; f has no root at 868 (0 mod 4 at 840, zero at 28), three at 417 (0 mod 4 at 407, zero at 10)
+(54) d = 67: 1290 p; f has no root at 861 (2 mod 4 at 861), three at 429 (0 mod 4 at 417, zero at 12); U ≡ 2 mod 4 exactly where the cubic of d = 11 has no root (control) at 562 of 1290
+(54) d = 163: 1296 p; f has no root at 860 (0 mod 4 at 857, zero at 3), three at 436 (0 mod 4 at 436)

@@ -38,6 +38,7 @@ uv run --with numpy --with mpmath --with cypari2 python laws/rvz7f.py > results/
 uv run --with numpy python laws/rvz7g.py --max 50000 --jobs 4 > results/rvz7g.txt
 uv run --with numpy --with cypari2 python laws/hopkins7.py --max 50000 --jobs 4 --sha 1400 > results/hopkins7.txt
 uv run --with numpy --with cypari2 python laws/heegner.py --max 50000 --jobs 4 --sha 500 > results/heegner.txt
+uv run --with numpy python laws/heegner2.py --max 50000 --jobs 4 > results/heegner2.txt
 $py laws/eta27.py > results/eta27.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/ringclass.py > results/ringclass.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/fermat.py > results/fermat.txt

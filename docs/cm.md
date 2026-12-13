@@ -50,3 +50,16 @@ Over the six fields $`K = \mathbb Q(\sqrt{-d})`$ of class number 1 with $`d \equ
 - (53) is the square of $`U(p) \equiv \pm (\sqrt{-d})^{-k/2}\, e_k \pmod{\mathfrak p}`$. (52) gives the sign at $`d = 7`$, where 2 splits; there it depends on $`\pi_{\mathfrak p} \bmod 8`$ alone.
 - At the other five fields, where 2 is inert, the sign against the root $`\sqrt{-d}`$ that is a square mod $`p`$ is $`+`$ at 3,093 of the 6,279 cases with $`U \ne 0`$. Below 6,000 at $`d = 11`$ and 19, it is not a function of $`\pi_{\mathfrak p} \bmod 16`$ and $`U(p) \bmod 8`$. Multiplying by up to two Legendre symbols of $`a + b\, z_d`$, with $`|a| \le 6`$ and $`0 \le b \le 3`$, or of 2, 3, 5, 7, 11 and 13 does not help. At $`d = 11`$, nor does multiplying by $`h(-qp) \bmod 8`$ for $`q \mid 6d`$, or by up to three parities of the counts of non-residues below $`jp/n`$, for $`n = 4, 8, 11, 22, 44`$.
 - (53) came from asking whether (52) holds beyond $`d = 7`$. Its fourth power held at all 1,181 primes below 6,000 in the six fields, then (53) at all 7,736 below 50,000. No source found gives (53). Ônishi and Asai treat $`\mathbb Q(i)`$ and Goto $`\mathbb Q(\sqrt{-3})`$. Hopkins writes $`L(\varphi, 1)`$ as a theta sum, with no congruence.
+
+In the setting of (53), let $`f(u) = u^3 - 27c_4 u - 54c_6`$, the 2-division cubic of $`E`$. Mod $`p`$ it has no root or three, and $`t_{\mathfrak p} = 1 + \#\{\text{roots}\}`$. Then
+
+```math
+\text{(54)}\quad U(p) \equiv 2 \pmod 4 \ \text{ if } f \text{ has no root mod } p, \qquad 4 \mid U(p) \ \text{ if it has three}, \qquad d = 11, 19, 67
+```
+
+- At $`d = 43`$ and 163, $`4 \mid U(p)`$ at every $`p`$. At $`d = 7`$, $`f`$ has three roots and $`U(p)`$ is odd, as in (52).
+- So at $`d = 11, 19, 67`$, $`L(\varphi, 1) \ne 0`$ wherever $`f`$ has no root mod $`p`$, and all 128 zeros below 50,000 lie where it has three. $`f`$ has three roots exactly where $`\pi_{\mathfrak p} = a + b\, z_d`$ has $`b`$ even, so $`\pi_{\mathfrak p} \equiv \pm 1 \pmod 2`$. That is where $`\mathfrak p`$ splits in $`K(E[2])`$, the ray class field of $`K`$ mod 2, of degree 3 over $`K`$.
+- By the BSD line of (53), Ш is odd where $`t_{\mathfrak p} = 1`$ at $`d = 11, 19, 67`$, and even there at $`d = 43, 163`$. The two groups differ 2-adically: $`v_2(c_4) = 5`$ at 11, 19, 67 and 6 at 43, 163, so $`v_2(j) = 15`$ against 18.
+- Where $`f`$ has three roots, whether $`8 \mid U(p)`$ is no function of $`\pi_{\mathfrak p} \bmod 8`$.
+- $`U(p)/2 \le h(-p)`$ at $`d = 11`$ and 19, and $`U(p)/4 \le h(-p)`$ at 43, with equality at some $`p`$, as $`|H(p)| \le h(-p)`$ at $`d = 7`$. No such bound holds at 67 and 163.
+

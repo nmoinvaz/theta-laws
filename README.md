@@ -18,7 +18,7 @@ With a sextic character, (20) gives the sextic twists $`y^2 = x^3 \mp 432p`$ and
 
 Over $`\mathbb{Q}(i)`$, (24) and (25) do the same with a quartic character in the theta of (3). The sums give $`Ш`$ of $`y^2 = x^3 \mp px`$ and $`y^2 = x^3 \mp p^3x`$, and mod $`p`$ their square roots are Taylor coefficients of $`\theta_3`$ and $`\theta_4`$ at $`i`$ of index $`(p-1)/8`$ and $`3(p-1)/8`$.
 
-(48) puts the squares of these laws in one form, for every elliptic curve over $`\mathbb Q`$ with complex multiplication. Mod $`p`$, $`\sqrt p\, L(E^{(p^*)}, 1)/\Omega`$ is $`(k-1)!\, \pi^{k-1} L(\psi^p, k)/\Omega^p`$ at $`k = (p+1)/2`$, with no constant and no sign, at split and inert $`p`$ alike. $`\Omega`$ is the period of the sign of $`p^*`$. (49) extends it to every weight at split $`p`$. At inert $`p`$ where $`L(E^{(p^*)}, 1)`$ vanishes by its sign, (50) gives the $`p`$-adic logarithm of a rational point on $`E^{(p^*)}`$ from the next central value, with $`E_{p+1}`$ at $`E`$ as the period. (53) does the same for Hopkins's characters $`\varphi`$ of conductor a prime over $`p`$, over the six fields $`\mathbb Q(\sqrt{-d})`$ of class number 1 with $`d \equiv 3 \pmod 4`$ prime. Mod $`p`$, $`\sqrt p\, |L(\varphi, 1)|^2/(\pi^2 |\eta(z_d)|^4)`$ is $`(-d)^{-(p+1)/4}\, h(-p)^2\, E_{(p+1)/2}(c_4, c_6)^2`$ for the curve of conductor $`d^2`$, in all six. That is Ш of a twist of the curve, mod $`p`$, as Ônishi and Goto have it over $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-3})`$. The square root's sign is (52) at $`d = 7`$, where 2 splits.
+(48) puts the squares of these laws in one form, for every elliptic curve over $`\mathbb Q`$ with complex multiplication. Mod $`p`$, $`\sqrt p\, L(E^{(p^*)}, 1)/\Omega`$ is $`(k-1)!\, \pi^{k-1} L(\psi^p, k)/\Omega^p`$ at $`k = (p+1)/2`$, with no constant and no sign, at split and inert $`p`$ alike. $`\Omega`$ is the period of the sign of $`p^*`$. (49) extends it to every weight at split $`p`$. At inert $`p`$ where $`L(E^{(p^*)}, 1)`$ vanishes by its sign, (50) gives the $`p`$-adic logarithm of a rational point on $`E^{(p^*)}`$ from the next central value, with $`E_{p+1}`$ at $`E`$ as the period. (53) does the same for Hopkins's characters $`\varphi`$ of conductor a prime over $`p`$, over the six fields $`\mathbb Q(\sqrt{-d})`$ of class number 1 with $`d \equiv 3 \pmod 4`$ prime. Mod $`p`$, $`\sqrt p\, |L(\varphi, 1)|^2/(\pi^2 |\eta(z_d)|^4)`$ is $`(-d)^{-(p+1)/4}\, h(-p)^2\, E_{(p+1)/2}(c_4, c_6)^2`$ for the curve of conductor $`d^2`$, in all six. That is Ш of a twist of the curve, mod $`p`$, as Ônishi and Goto have it over $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-3})`$. The square root's sign is (52) at $`d = 7`$, where 2 splits. (54) gives its power of 2 from the 2-division cubic of the curve: at $`d = 11, 19, 67`$, $`L(\varphi, 1) \ne 0`$ wherever the cubic has no root mod $`p`$.
 
 ## 1. Laws
 
@@ -28,7 +28,7 @@ Over $`\mathbb{Q}(i)`$, (24) and (25) do the same with a quartic character in th
 - [The twists of y² = x³ + 1](docs/hexagonal.md): (7)–(12), (19), (26)–(32), (35), (36), (39), (40), (42) and (46).
 - [x³ + y³ and its twists](docs/cubes.md): sums of two cubes, (13)–(15) and (21), ring class twists, (20), and sextic twists, (22), (23) and (47).
 - [Q(√−7)](docs/sqrt-7.md): (17), (37), (38), (41), (44), (45), (51) and (52).
-- [Every CM curve over Q](docs/cm.md): (48)–(50) and (53).
+- [Every CM curve over Q](docs/cm.md): (48)–(50), (53) and (54).
 - [Lifts to p²](docs/lifts.md): (18).
 - [Status](docs/status.md): what is proved, what is checked and where, the controls, and the scripts.
 
