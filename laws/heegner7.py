@@ -52,7 +52,7 @@ def orders(q, top_phi):
 
 
 def lvals_mp(d, p, T, n, es, dps):
-    """|L(χ^e β, 1)| for e in es by mpmath, at inert p, with the largest third-cut distance relative to |L|"""
+    """L(χ^e β, 1) for e in es by mpmath, at inert p, with the largest third-cut distance relative to |L|"""
     import mpmath as mp
     mp.mp.dps = dps
     z, b1, c, D = field(d)
@@ -80,7 +80,7 @@ def lvals_mp(d, p, T, n, es, dps):
         (a1, c1), (a2, c2), (a3, c3) = h
         w = (a1 - a2) / (c2 - c1)
         L = a1 + w * c1
-        out.append(abs(L))
+        out.append(L)
         chk = abs(a3 + w * c3 - L)
         worst = max(worst, chk / abs(L) if abs(L) > mp.mpf(10) ** (-dps // 2) else chk)
     return out, worst
@@ -153,7 +153,7 @@ def inert_job(job):
         E2m = abs(mp.exp(2j * mp.pi * z2 / 24) * mp.qp(mp.exp(2j * mp.pi * z2))) ** 2
         Nm = mp.mpf(1)
         for L in Ls:
-            Nm *= mp.sqrt(p) * L / (mp.pi * E2m) * (mp.sqrt(2) if d == 2 else 1)
+            Nm *= mp.sqrt(p) * abs(L) / (mp.pi * E2m) * (mp.sqrt(2) if d == 2 else 1)
         N = int(mp.nint(Nm))
         if float(abs(Nm - N)) > 0.01 or float(Nm * err) > 0.01:
             return "inert", d, n, o

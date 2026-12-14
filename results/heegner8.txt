@@ -1,0 +1,16 @@
+# split p < 3,000 with 4 | φ(n) ≤ 8, inert p < 150 with 4 | φ(n) ≤ 16; Ñ = (−1)^(φ(n)/4) (π̄/π)^(φ(n)/4) Π_e V_e, R = (−d)^(−Σk_e/4) Π_e e_(k_e)
+(61) split, n = 8, φ(n) = 4: 186 (d, p), Ñ within 0.01 of an integer at 186; e_k not p-integral at 0; Ñ ≡ +R at 186 of 186, ≡ −R at 13 (control), both at 13; Ñ > 0 at 91; with (π̄/π)^(φ(n)/4+1), off the real line at 174 of 186 (control)
+(61) split, n = 10, φ(n) = 4: 180 (d, p), Ñ within 0.01 of an integer at 180; e_k not p-integral at 0; Ñ ≡ +R at 180 of 180, ≡ −R at 1 (control), both at 1; Ñ > 0 at 110; with (π̄/π)^(φ(n)/4+1), off the real line at 179 of 180 (control)
+(61) split, n = 12, φ(n) = 4: 153 (d, p), Ñ within 0.01 of an integer at 153; e_k not p-integral at 0; Ñ ≡ +R at 153 of 153, ≡ −R at 3 (control), both at 3; Ñ > 0 at 85; with (π̄/π)^(φ(n)/4+1), off the real line at 152 of 153 (control)
+(61) split, n = 16, φ(n) = 8: 90 (d, p), Ñ within 0.01 of an integer at 68; e_k not p-integral at 0; Ñ ≡ +R at 68 of 68, ≡ −R at 1 (control), both at 1; Ñ > 0 at 34; with (π̄/π)^(φ(n)/4+1), off the real line at 67 of 68 (control)
+(61) split, n = 20, φ(n) = 8: 81 (d, p), Ñ within 0.01 of an integer at 55; e_k not p-integral at 0; Ñ ≡ +R at 55 of 55, ≡ −R at 0 (control), both at 0; Ñ > 0 at 28; with (π̄/π)^(φ(n)/4+1), off the real line at 55 of 55 (control)
+(61) split, n = 24, φ(n) = 8: 79 (d, p), Ñ within 0.01 of an integer at 60; e_k not p-integral at 0; Ñ ≡ +R at 60 of 60, ≡ −R at 1 (control), both at 1; Ñ > 0 at 37; with (π̄/π)^(φ(n)/4+1), off the real line at 60 of 60 (control)
+(61) split, n = 30, φ(n) = 8: 98 (d, p), Ñ within 0.01 of an integer at 76; e_k not p-integral at 0; Ñ ≡ +R at 76 of 76, ≡ −R at 0 (control), both at 0; Ñ > 0 at 43; with (π̄/π)^(φ(n)/4+1), off the real line at 76 of 76 (control)
+(61) inert, n = 8, φ(n) = 4: 62 (d, p), Ñ within 0.01 of an integer at 62; e_k not p-integral at 0; Ñ ≡ +R at 62 of 62, ≡ −R at 7 (control), both at 7; Ñ > 0 at 0
+(61) inert, n = 16, φ(n) = 8: 24 (d, p), Ñ within 0.01 of an integer at 24, 9 by mpmath; e_k not p-integral at 0; Ñ ≡ +R at 24 of 24, ≡ −R at 0 (control), both at 0; Ñ > 0 at 24
+(61) inert, n = 24, φ(n) = 8: 62 (d, p), Ñ within 0.01 of an integer at 60, 15 by mpmath; e_k not p-integral at 0; Ñ ≡ +R at 60 of 60, ≡ −R at 4 (control), both at 4; Ñ > 0 at 58
+(61) inert, n = 32, φ(n) = 16: 13 (d, p), Ñ within 0.01 of an integer at 12, 11 by mpmath; e_k not p-integral at 0; Ñ ≡ +R at 12 of 12, ≡ −R at 4 (control), both at 4; Ñ > 0 at 12
+(61) inert, n = 40, φ(n) = 16: 40 (d, p), Ñ within 0.01 of an integer at 34, 35 by mpmath; e_k not p-integral at 0; Ñ ≡ +R at 34 of 34, ≡ −R at 7 (control), both at 7; Ñ > 0 at 34
+(61) inert, n = 48, φ(n) = 16: 24 (d, p), Ñ within 0.01 of an integer at 19, 21 by mpmath; e_k not p-integral at 0; Ñ ≡ +R at 19 of 19, ≡ −R at 0 (control), both at 0; Ñ > 0 at 19
+(61) split in all: Ñ ≡ +R at 778 of 778 (d, p, n), −R at 19, both at 19; Ñ > 0 at 428
+(61) inert in all: Ñ ≡ +R at 211 of 211 (d, p, n), −R at 22, both at 22; Ñ > 0 at 147

@@ -152,3 +152,17 @@ In the setting of (57) and (59), let $`\mathfrak p`$ be a prime of $`K`$ prime t
 - The script skips $`n = q - 1`$, where $`\chi`$ is the Teichmüller character and $`k_e = p - 1`$ at $`e = n - 1`$. There $`e_{p-1}`$ has $`p`$ in its denominator, as $`B_{p-1}`$ does.
 - Controls: a factor $`-d`$ matches at 26 of the 1,415 cases, the 13 with $`N = 0`$ and the 13 with $`p \mid N`$, where both sides vanish. $`e_{k_e + 2}`$ for $`e_{k_e}`$ matches at 12.
 - (60) came from asking whether (57) needs $`n`$ to be a power of 2. No source found gives it. Tanaka (2026) and Kundu and Lei assume $`p`$ split and twist by characters of $`\ell`$-power conductor.
+
+In the setting of (60), keep the phase of each $`L`$-value: $`V_e = q^{1/4} L(\varphi_e, 1)/(\pi |\eta(z_d)|^2)`$, $`\sqrt 2`$ times this at $`d = 2`$, so that $`|V_e| = U_e`$. Let $`\pi_{\mathfrak p}`$ generate $`\mathfrak p`$. Where $`4 \mid \varphi(n)`$,
+
+```math
+\text{(61)}\quad \tilde N = (-1)^{\varphi(n)/4} \Bigl(\frac{\bar\pi_{\mathfrak p}}{\pi_{\mathfrak p}}\Bigr)^{\varphi(n)/4} \prod_e V_e \in \mathbb Z, \qquad \tilde N \equiv (-d)^{-\sum_e k_e/4} \prod_e e_{k_e} \pmod p
+```
+
+- $`\tilde N = \pm N`$, and it does not depend on the generator. So (61) is (60) with its sign. $`4 \mid \varphi(n)`$ at every $`n = 2^v \ge 8`$, so (61) covers (57) where $`8 \mid p - 1`$, and all of (59).
+- At inert $`p`$, $`\bar\pi_{\mathfrak p}/\pi_{\mathfrak p} = 1`$, and $`\prod_e V_e > 0`$ at every case with $`N \ne 0`$. That is the fixed sign $`(-1)^{\varphi(n)/4}`$ of (59) and (60).
+- At split $`p`$, both signs occur: $`\tilde N > 0`$ at 428 of the 778 cases. The sign of (57) there is decided by no class of $`\pi_{\mathfrak p}`$ mod 32 or of $`p`$ mod 128, by no 2-, 4- or 8-th power residue symbol of $`2, -1, \pm d, 3, 5, 7, 11`$, and by no class number mod 16 of eight quadratic fields built from $`p`$ and $`d`$, at the 457 primes below 6,000. (61) gives it: it is the sign of the real number $`(\bar\pi_{\mathfrak p}/\pi_{\mathfrak p})^{\varphi(n)/4} \prod_e L(\varphi_e, 1)`$.
+- That number is real because $`L(\varphi_e, 1) = W_e\, \overline{L(\varphi_e, 1)}`$ and $`\prod_e W_e = (\pi_{\mathfrak p}/\bar\pi_{\mathfrak p})^{\varphi(n)/2}`$, which holds numerically to $`10^{-12}`$. So $`\arg \prod_e L(\varphi_e, 1) \equiv \tfrac{\varphi(n)}{2} \arg \pi_{\mathfrak p} \pmod \pi`$, and the content of (61) is the sign.
+- Where $`\varphi(n) \equiv 2 \pmod 4`$, the power $`\varphi(n)/4`$ is not an integer, and (61) does not apply.
+- Controls: $`-R`$ for $`R`$ matches only where both sides vanish, at 19 split and 22 inert cases. The power $`\varphi(n)/4 + 1`$ leaves $`\tilde N`$ off the real line at 763 of the 778 split cases.
+- (61) came from asking what decides the sign of (57) at split $`p`$, after the local invariants above failed. No source found gives it. Nomoto and Vatsal fix the sign of an algebraic part through $`\chi(-1)`$ and Gauss sums, not through $`\bar\pi_{\mathfrak p}/\pi_{\mathfrak p}`$.
