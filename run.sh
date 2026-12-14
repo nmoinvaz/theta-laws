@@ -45,6 +45,7 @@ uv run --with numpy --with sympy python laws/heegner4.py --max 8000 --v 4 --jobs
 uv run --with numpy --with sympy --with cypari2 python laws/heegner5.py --max 8000 --jobs 4 --sha 400 > results/heegner5.txt
 uv run --with numpy --with sympy --with cypari2 --with mpmath python laws/heegner6.py --max 250 --w 6 --jobs 4 --mp > results/heegner6.txt
 uv run --with numpy --with sympy --with cypari2 --with mpmath python laws/heegner6.py --max 0 --split 6000 --jobs 4 >> results/heegner6.txt
+uv run --with numpy --with sympy --with cypari2 --with mpmath python laws/heegner7.py --max 3000 --phi 12 --imax 150 --jobs 4 --mp > results/heegner7.txt
 $py laws/eta27.py > results/eta27.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/ringclass.py > results/ringclass.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/fermat.py > results/fermat.txt

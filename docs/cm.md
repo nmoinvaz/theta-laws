@@ -139,3 +139,16 @@ In the setting of (57), now with $`d = 2`$ again, let $`p \ge 11`$ be inert in $
 - $`v_2(N) = 2^{w-1} - 1`$ at every $`p`$ at $`d = 7`$, so $`L(\varphi_e, 1) \ne 0`$ there, as at split $`p`$ by (52) and (57). $`v_2(N) \ge 2^{w-1} + 1`$ at $`d = 11, 19, 43, 67, 163`$. At $`d = 2`$, $`N = 0`$ at 7 of the 13 primes $`p \equiv 5 \pmod 8`$, where one of the pairs $`e = 1, 3`$ and $`e = 5, 7`$ vanishes.
 - $`p \mid N`$ with $`N \ne 0`$ at 8 cases, all with $`p \mid e_{k_e}`$ for some $`e`$.
 - (59) came from asking whether (57) holds at inert $`p`$, from the reduction $`\chi(\beta) \equiv \beta^{(p^2-1)/2^w}`$ on $`\mathbb F_{p^2}^*`$. No source found gives (59). Bannai and Kobayashi, and Burungale, He, Kobayashi and Ota, study the $`p`$-divisibility of Hecke $`L`$-values at inert $`p`$, and Guerzhoy Kummer congruences at supersingular primes, not congruences of this kind.
+
+In the setting of (57) and (59), let $`\mathfrak p`$ be a prime of $`K`$ prime to $`2d`$, of norm $`q`$, and $`\chi`$ a character of $`(\mathcal O_K/\mathfrak p)^\times = \mathbb F_q^\times`$ of order $`n`$ with $`(q-1)/n`$ odd. Then $`\chi`$ is odd, so $`\varphi_e = \chi^e \beta`$ is a Hecke character of conductor $`\mathfrak p`$ for each $`e`$ prime to $`n`$, and mod $`\mathfrak p`$ it is $`\beta^{k_e}`$, $`k_e = e(q-1)/n + 1`$. Let $`U_e = q^{1/4} |L(\varphi_e, 1)|/(\pi |\eta(z_d)|^2)`$, $`\sqrt 2`$ times this at $`d = 2`$, and $`N = \prod_e U_e`$ over the $`\varphi(n)`$ residues $`e`$ prime to $`n`$. Then $`N`$ is an integer, and
+
+```math
+\text{(60)}\quad N^2 \equiv \prod_e (-d)^{-k_e/2}\, e_{k_e}^2 \pmod p
+```
+
+- At $`n = 2^v`$ this is (57) and (59). The odd part of $`n`$ is free: the 2-part of $`q - 1`$ is all that $`\chi(-1) = -1`$ needs.
+- At inert $`p`$, with $`p \nmid N`$, $`N \equiv \varepsilon\, (-d)^{-\sum_e k_e/4} \prod_e e_{k_e}`$ with $`\varepsilon = (-1)^{\varphi(n)/4}`$. This is (59)'s sign: $`-1`$ only at $`n = 8`$.
+- $`v_2(N) \ge \varphi(n)`$ at every case, $`d = 7`$ included, where (57) and (59) have $`v_2(N) = \varphi(2^v) - 1`$. $`v_2(N) - \varphi(n)`$ is a multiple of the residue degree of 2 in $`\mathbb Q(\zeta_m)^+`$, $`m`$ the odd part of $`n`$: steps of 3 at $`m = 7`$, 5 at $`m = 11`$, 4 at $`m = 15`$.
+- The script skips $`n = q - 1`$, where $`\chi`$ is the Teichmüller character and $`k_e = p - 1`$ at $`e = n - 1`$. There $`e_{p-1}`$ has $`p`$ in its denominator, as $`B_{p-1}`$ does.
+- Controls: a factor $`-d`$ matches at 26 of the 1,415 cases, the 13 with $`N = 0`$ and the 13 with $`p \mid N`$, where both sides vanish. $`e_{k_e + 2}`$ for $`e_{k_e}`$ matches at 12.
+- (60) came from asking whether (57) needs $`n`$ to be a power of 2. No source found gives it. Tanaka (2026) and Kundu and Lei assume $`p`$ split and twist by characters of $`\ell`$-power conductor.
