@@ -1,0 +1,98 @@
+# split p < 3,000, even characters of order n ≥ 3, φ(n) ≤ 8; Ñ = μ(π) (π̄/√p)^(φ(n)/2) Π_e V_e, R = (√−d)^(−Σ(k_e+1)/2) Π_e T_(k_e) mod 𝔭
+(63) d = 7, n = 3: 99 p, N resolved at 99; Ñ an integer at 99, ≡ +R at 99, −R at 1, both at 1; controls iπ̄ at 1 of 99, μ = 1 at 55 of 99; the square at 99, with S_(k_e+2) at 1, −d at 1; N = 0 at 1, p | N at 0
+(63) d = 7, n = 4: 45 p, N resolved at 45; Ñ an integer at 45, ≡ +R at 45, −R at 1, both at 1; controls iπ̄ at 1 of 45, μ = 1 at 22 of 45; the square at 45, with S_(k_e+2) at 0, −d at 1; N = 0 at 1, p | N at 0
+(63) d = 7, n = 5: 50 p, N resolved at 50; Ñ an integer at 50, ≡ +R at 50, −R at 1, both at 1; controls iπ̄ at 1 of 50; the square at 50, with S_(k_e+2) at 0, −d at 1; N = 0 at 0, p | N at 1
+(63) d = 7, n = 6: 48 p, N resolved at 48; Ñ an integer at 48, ≡ +R at 48, −R at 0, both at 0; controls iπ̄ at 0 of 48, μ = 1 at 31 of 48; the square at 48, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 7, n = 7: 70 p, N resolved at 70; Ñ an integer at 70, ≡ +R at 70, −R at 7, both at 7; controls iπ̄ at 7 of 70, μ = 1 at 43 of 70; the square at 70, with S_(k_e+2) at 0, −d at 7; N = 0 at 7, p | N at 0
+(63) d = 7, n = 8: 21 p, N resolved at 21; Ñ an integer at 21, ≡ +R at 21, −R at 1, both at 1; controls iπ̄ at 1 of 21; the square at 21, with S_(k_e+2) at 0, −d at 1; N = 0 at 1, p | N at 0
+(63) d = 7, n = 9: 37 p, N resolved at 37; Ñ an integer at 37, ≡ +R at 37, −R at 0, both at 0; controls iπ̄ at 0 of 37, μ = 1 at 26 of 37; the square at 37, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 7, n = 10: 20 p, N resolved at 20; Ñ an integer at 20, ≡ +R at 20, −R at 0, both at 0; controls iπ̄ at 0 of 20; the square at 20, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 7, n = 12: 19 p, N resolved at 19; Ñ an integer at 19, ≡ +R at 19, −R at 0, both at 0; controls iπ̄ at 0 of 19; the square at 19, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 7, n = 14: 35 p, N resolved at 35; Ñ an integer at 35, ≡ +R at 35, −R at 0, both at 0; controls iπ̄ at 0 of 35, μ = 1 at 22 of 35; the square at 35, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 7, n = 15: 25 p, N resolved at 25; Ñ an integer at 25, ≡ +R at 25, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 25, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 7, n = 16: 10 p, N resolved at 10; Ñ an integer at 9, ≡ +R at 10, −R at 1, both at 1; controls iπ̄ at 0 of 0; the square at 10, with S_(k_e+2) at 0, −d at 1; N = 0 at 0, p | N at 1
+(63) d = 7, n = 18: 18 p, N resolved at 18; Ñ an integer at 18, ≡ +R at 18, −R at 0, both at 0; controls iπ̄ at 0 of 18, μ = 1 at 16 of 18; the square at 18, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 7, n = 20: 9 p, N resolved at 8; Ñ an integer at 8, ≡ +R at 8, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 8, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 7, n = 24: 9 p, N resolved at 9; Ñ an integer at 9, ≡ +R at 9, −R at 1, both at 1; controls iπ̄ at 0 of 0; the square at 9, with S_(k_e+2) at 1, −d at 1; N = 0 at 0, p | N at 1
+(63) d = 7, n = 30: 8 p, N resolved at 8; Ñ an integer at 8, ≡ +R at 8, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 8, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 11, n = 3: 99 p, N resolved at 99; Ñ an integer at 99, ≡ +R at 99, −R at 3, both at 3; controls iπ̄ at 3 of 99, μ = 1 at 43 of 99; the square at 99, with S_(k_e+2) at 1, −d at 3; N = 0 at 3, p | N at 0
+(63) d = 11, n = 4: 44 p, N resolved at 44; Ñ an integer at 44, ≡ +R at 44, −R at 3, both at 3; controls iπ̄ at 3 of 44, μ = 1 at 21 of 44; the square at 44, with S_(k_e+2) at 0, −d at 3; N = 0 at 3, p | N at 0
+(63) d = 11, n = 5: 48 p, N resolved at 48; Ñ an integer at 48, ≡ +R at 48, −R at 0, both at 0; controls iπ̄ at 0 of 48; the square at 48, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 11, n = 6: 44 p, N resolved at 44; Ñ an integer at 44, ≡ +R at 44, −R at 0, both at 0; controls iπ̄ at 0 of 44, μ = 1 at 17 of 44; the square at 44, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 11, n = 7: 29 p, N resolved at 29; Ñ an integer at 29, ≡ +R at 29, −R at 1, both at 1; controls iπ̄ at 0 of 29, μ = 1 at 16 of 29; the square at 29, with S_(k_e+2) at 0, −d at 1; N = 0 at 0, p | N at 1
+(63) d = 11, n = 8: 23 p, N resolved at 23; Ñ an integer at 23, ≡ +R at 23, −R at 0, both at 0; controls iπ̄ at 0 of 23; the square at 23, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 11, n = 9: 36 p, N resolved at 36; Ñ an integer at 36, ≡ +R at 36, −R at 0, both at 0; controls iπ̄ at 0 of 36, μ = 1 at 15 of 36; the square at 36, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 11, n = 10: 22 p, N resolved at 22; Ñ an integer at 22, ≡ +R at 22, −R at 0, both at 0; controls iπ̄ at 0 of 22; the square at 22, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 11, n = 12: 19 p, N resolved at 19; Ñ an integer at 19, ≡ +R at 19, −R at 1, both at 1; controls iπ̄ at 1 of 19; the square at 19, with S_(k_e+2) at 0, −d at 1; N = 0 at 1, p | N at 0
+(63) d = 11, n = 14: 14 p, N resolved at 14; Ñ an integer at 14, ≡ +R at 14, −R at 0, both at 0; controls iπ̄ at 0 of 14, μ = 1 at 5 of 14; the square at 14, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 11, n = 15: 25 p, N resolved at 23; Ñ an integer at 23, ≡ +R at 23, −R at 1, both at 1; controls iπ̄ at 0 of 0; the square at 23, with S_(k_e+2) at 1, −d at 1; N = 0 at 0, p | N at 1
+(63) d = 11, n = 16: 14 p, N resolved at 14; Ñ an integer at 14, ≡ +R at 14, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 14, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 11, n = 18: 18 p, N resolved at 18; Ñ an integer at 18, ≡ +R at 18, −R at 0, both at 0; controls iπ̄ at 0 of 18, μ = 1 at 5 of 18; the square at 18, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 11, n = 20: 8 p, N resolved at 6; Ñ an integer at 6, ≡ +R at 6, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 6, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 11, n = 24: 10 p, N resolved at 9; Ñ an integer at 9, ≡ +R at 9, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 9, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 11, n = 30: 10 p, N resolved at 9; Ñ an integer at 9, ≡ +R at 9, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 9, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 19, n = 3: 97 p, N resolved at 97; Ñ an integer at 97, ≡ +R at 97, −R at 3, both at 3; controls iπ̄ at 3 of 97, μ = 1 at 41 of 97; the square at 97, with S_(k_e+2) at 0, −d at 3; N = 0 at 3, p | N at 0
+(63) d = 19, n = 4: 46 p, N resolved at 46; Ñ an integer at 46, ≡ +R at 46, −R at 0, both at 0; controls iπ̄ at 0 of 46, μ = 1 at 27 of 46; the square at 46, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 19, n = 5: 50 p, N resolved at 50; Ñ an integer at 50, ≡ +R at 50, −R at 1, both at 1; controls iπ̄ at 1 of 50; the square at 50, with S_(k_e+2) at 1, −d at 1; N = 0 at 0, p | N at 1
+(63) d = 19, n = 6: 46 p, N resolved at 46; Ñ an integer at 46, ≡ +R at 46, −R at 2, both at 2; controls iπ̄ at 2 of 46, μ = 1 at 20 of 46; the square at 46, with S_(k_e+2) at 0, −d at 2; N = 0 at 2, p | N at 0
+(63) d = 19, n = 7: 32 p, N resolved at 32; Ñ an integer at 32, ≡ +R at 32, −R at 1, both at 1; controls iπ̄ at 0 of 32, μ = 1 at 14 of 32; the square at 32, with S_(k_e+2) at 1, −d at 1; N = 0 at 0, p | N at 1
+(63) d = 19, n = 8: 22 p, N resolved at 22; Ñ an integer at 22, ≡ +R at 22, −R at 0, both at 0; controls iπ̄ at 0 of 22; the square at 22, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 19, n = 9: 35 p, N resolved at 35; Ñ an integer at 35, ≡ +R at 35, −R at 1, both at 1; controls iπ̄ at 0 of 35, μ = 1 at 11 of 35; the square at 35, with S_(k_e+2) at 0, −d at 1; N = 0 at 0, p | N at 1
+(63) d = 19, n = 10: 22 p, N resolved at 22; Ñ an integer at 22, ≡ +R at 22, −R at 1, both at 1; controls iπ̄ at 1 of 22; the square at 22, with S_(k_e+2) at 0, −d at 1; N = 0 at 0, p | N at 1
+(63) d = 19, n = 12: 19 p, N resolved at 19; Ñ an integer at 19, ≡ +R at 19, −R at 0, both at 0; controls iπ̄ at 0 of 19; the square at 19, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 19, n = 14: 16 p, N resolved at 16; Ñ an integer at 16, ≡ +R at 16, −R at 0, both at 0; controls iπ̄ at 0 of 16, μ = 1 at 10 of 16; the square at 16, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 19, n = 15: 21 p, N resolved at 18; Ñ an integer at 17, ≡ +R at 18, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 18, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 19, n = 16: 11 p, N resolved at 8; Ñ an integer at 7, ≡ +R at 8, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 8, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 19, n = 18: 15 p, N resolved at 15; Ñ an integer at 15, ≡ +R at 15, −R at 2, both at 2; controls iπ̄ at 0 of 15, μ = 1 at 6 of 15; the square at 15, with S_(k_e+2) at 0, −d at 2; N = 0 at 0, p | N at 2
+(63) d = 19, n = 20: 7 p, N resolved at 5; Ñ an integer at 5, ≡ +R at 5, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 5, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 19, n = 24: 8 p, N resolved at 6; Ñ an integer at 5, ≡ +R at 6, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 6, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 19, n = 30: 7 p, N resolved at 6; Ñ an integer at 6, ≡ +R at 6, −R at 1, both at 1; controls iπ̄ at 0 of 0; the square at 6, with S_(k_e+2) at 1, −d at 1; N = 0 at 0, p | N at 1
+(63) d = 43, n = 3: 101 p, N resolved at 101; Ñ an integer at 101, ≡ +R at 101, −R at 2, both at 2; controls iπ̄ at 2 of 101, μ = 1 at 50 of 101; the square at 101, with S_(k_e+2) at 0, −d at 2; N = 0 at 2, p | N at 0
+(63) d = 43, n = 4: 46 p, N resolved at 46; Ñ an integer at 46, ≡ +R at 46, −R at 0, both at 0; controls iπ̄ at 0 of 46, μ = 1 at 22 of 46; the square at 46, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 43, n = 5: 49 p, N resolved at 49; Ñ an integer at 49, ≡ +R at 49, −R at 0, both at 0; controls iπ̄ at 0 of 49; the square at 49, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 43, n = 6: 45 p, N resolved at 45; Ñ an integer at 45, ≡ +R at 45, −R at 3, both at 3; controls iπ̄ at 3 of 45, μ = 1 at 21 of 45; the square at 45, with S_(k_e+2) at 0, −d at 3; N = 0 at 3, p | N at 0
+(63) d = 43, n = 7: 31 p, N resolved at 25; Ñ an integer at 21, ≡ +R at 25, −R at 0, both at 0; controls iπ̄ at 0 of 25, μ = 1 at 7 of 25; the square at 25, with S_(k_e+2) at 1, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 43, n = 8: 26 p, N resolved at 26; Ñ an integer at 26, ≡ +R at 26, −R at 0, both at 0; controls iπ̄ at 0 of 26; the square at 26, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 43, n = 9: 35 p, N resolved at 28; Ñ an integer at 26, ≡ +R at 28, −R at 0, both at 0; controls iπ̄ at 0 of 28, μ = 1 at 11 of 28; the square at 28, with S_(k_e+2) at 1, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 43, n = 10: 26 p, N resolved at 26; Ñ an integer at 26, ≡ +R at 26, −R at 0, both at 0; controls iπ̄ at 0 of 26; the square at 26, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 43, n = 12: 21 p, N resolved at 21; Ñ an integer at 21, ≡ +R at 21, −R at 0, both at 0; controls iπ̄ at 0 of 21; the square at 21, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 43, n = 14: 13 p, N resolved at 9; Ñ an integer at 9, ≡ +R at 9, −R at 0, both at 0; controls iπ̄ at 0 of 9, μ = 1 at 3 of 9; the square at 9, with S_(k_e+2) at 1, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 43, n = 15: 21 p, N resolved at 4; Ñ an integer at 3, ≡ +R at 4, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 4, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 43, n = 16: 13 p, N resolved at 2; Ñ an integer at 2, ≡ +R at 2, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 2, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 43, n = 18: 15 p, N resolved at 11; Ñ an integer at 11, ≡ +R at 11, −R at 0, both at 0; controls iπ̄ at 0 of 11, μ = 1 at 4 of 11; the square at 11, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 43, n = 20: 12 p, N resolved at 2; Ñ an integer at 2, ≡ +R at 2, −R at 1, both at 1; controls iπ̄ at 0 of 0; the square at 2, with S_(k_e+2) at 1, −d at 1; N = 0 at 0, p | N at 1
+(63) d = 43, n = 24: 13 p, N resolved at 0; Ñ an integer at 0, ≡ +R at 0, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 0, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 43, n = 30: 8 p, N resolved at 0; Ñ an integer at 0, ≡ +R at 0, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 0, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 67, n = 3: 103 p, N resolved at 103; Ñ an integer at 103, ≡ +R at 103, −R at 1, both at 1; controls iπ̄ at 1 of 103, μ = 1 at 49 of 103; the square at 103, with S_(k_e+2) at 1, −d at 1; N = 0 at 1, p | N at 0
+(63) d = 67, n = 4: 51 p, N resolved at 51; Ñ an integer at 51, ≡ +R at 51, −R at 0, both at 0; controls iπ̄ at 0 of 51, μ = 1 at 24 of 51; the square at 51, with S_(k_e+2) at 1, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 67, n = 5: 50 p, N resolved at 50; Ñ an integer at 50, ≡ +R at 50, −R at 1, both at 1; controls iπ̄ at 1 of 50; the square at 50, with S_(k_e+2) at 0, −d at 1; N = 0 at 0, p | N at 1
+(63) d = 67, n = 6: 48 p, N resolved at 48; Ñ an integer at 48, ≡ +R at 48, −R at 0, both at 0; controls iπ̄ at 0 of 48, μ = 1 at 20 of 48; the square at 48, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 67, n = 7: 35 p, N resolved at 14; Ñ an integer at 12, ≡ +R at 14, −R at 0, both at 0; controls iπ̄ at 0 of 14, μ = 1 at 6 of 14; the square at 14, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 67, n = 8: 27 p, N resolved at 27; Ñ an integer at 27, ≡ +R at 27, −R at 0, both at 0; controls iπ̄ at 0 of 27; the square at 27, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 67, n = 9: 33 p, N resolved at 16; Ñ an integer at 12, ≡ +R at 16, −R at 0, both at 0; controls iπ̄ at 0 of 16, μ = 1 at 7 of 16; the square at 16, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 67, n = 10: 23 p, N resolved at 23; Ñ an integer at 23, ≡ +R at 23, −R at 0, both at 0; controls iπ̄ at 0 of 23; the square at 23, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 67, n = 12: 23 p, N resolved at 23; Ñ an integer at 23, ≡ +R at 23, −R at 0, both at 0; controls iπ̄ at 0 of 23; the square at 23, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 67, n = 14: 18 p, N resolved at 7; Ñ an integer at 7, ≡ +R at 7, −R at 0, both at 0; controls iπ̄ at 0 of 7, μ = 1 at 3 of 7; the square at 7, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 67, n = 15: 24 p, N resolved at 0; Ñ an integer at 0, ≡ +R at 0, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 0, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 67, n = 16: 12 p, N resolved at 1; Ñ an integer at 1, ≡ +R at 1, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 1, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 67, n = 18: 15 p, N resolved at 8; Ñ an integer at 8, ≡ +R at 8, −R at 1, both at 1; controls iπ̄ at 0 of 8, μ = 1 at 4 of 8; the square at 8, with S_(k_e+2) at 1, −d at 1; N = 0 at 0, p | N at 1
+(63) d = 67, n = 20: 12 p, N resolved at 0; Ñ an integer at 0, ≡ +R at 0, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 0, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 67, n = 24: 14 p, N resolved at 0; Ñ an integer at 0, ≡ +R at 0, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 0, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 67, n = 30: 9 p, N resolved at 0; Ñ an integer at 0, ≡ +R at 0, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 0, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 163, n = 3: 91 p, N resolved at 91; Ñ an integer at 91, ≡ +R at 91, −R at 0, both at 0; controls iπ̄ at 0 of 91, μ = 1 at 40 of 91; the square at 91, with S_(k_e+2) at 1, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 163, n = 4: 42 p, N resolved at 42; Ñ an integer at 42, ≡ +R at 42, −R at 0, both at 0; controls iπ̄ at 0 of 42, μ = 1 at 21 of 42; the square at 42, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 163, n = 5: 46 p, N resolved at 38; Ñ an integer at 34, ≡ +R at 38, −R at 1, both at 1; controls iπ̄ at 1 of 38; the square at 38, with S_(k_e+2) at 0, −d at 1; N = 0 at 0, p | N at 1
+(63) d = 163, n = 6: 41 p, N resolved at 41; Ñ an integer at 41, ≡ +R at 41, −R at 0, both at 0; controls iπ̄ at 0 of 41, μ = 1 at 18 of 41; the square at 41, with S_(k_e+2) at 1, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 163, n = 7: 36 p, N resolved at 0; Ñ an integer at 0, ≡ +R at 0, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 0, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 163, n = 8: 21 p, N resolved at 13; Ñ an integer at 13, ≡ +R at 13, −R at 1, both at 1; controls iπ̄ at 1 of 13; the square at 13, with S_(k_e+2) at 0, −d at 1; N = 0 at 0, p | N at 1
+(63) d = 163, n = 9: 30 p, N resolved at 0; Ñ an integer at 0, ≡ +R at 0, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 0, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 163, n = 10: 24 p, N resolved at 23; Ñ an integer at 22, ≡ +R at 23, −R at 0, both at 0; controls iπ̄ at 0 of 23; the square at 23, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 163, n = 12: 17 p, N resolved at 12; Ñ an integer at 11, ≡ +R at 12, −R at 0, both at 0; controls iπ̄ at 0 of 12; the square at 12, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 163, n = 14: 19 p, N resolved at 0; Ñ an integer at 0, ≡ +R at 0, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 0, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 163, n = 15: 17 p, N resolved at 0; Ñ an integer at 0, ≡ +R at 0, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 0, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 163, n = 16: 10 p, N resolved at 0; Ñ an integer at 0, ≡ +R at 0, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 0, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 163, n = 18: 10 p, N resolved at 0; Ñ an integer at 0, ≡ +R at 0, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 0, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 163, n = 20: 8 p, N resolved at 0; Ñ an integer at 0, ≡ +R at 0, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 0, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 163, n = 24: 9 p, N resolved at 0; Ñ an integer at 0, ≡ +R at 0, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 0, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) d = 163, n = 30: 7 p, N resolved at 0; Ñ an integer at 0, ≡ +R at 0, −R at 0, both at 0; controls iπ̄ at 0 of 0; the square at 0, with S_(k_e+2) at 0, −d at 0; N = 0 at 0, p | N at 0
+(63) in all: Ñ an integer at 2425 of 2448 (d, p, n), ≡ +R at 2448, −R at 45, both at 45; controls iπ̄ at 34 of 2275, μ = 1 at 776 of 1609; the square at 2448, S_(k+2) at 16, −d at 45; N = 0 at 28, p | N at 17
