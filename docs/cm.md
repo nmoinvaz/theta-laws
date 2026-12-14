@@ -166,3 +166,24 @@ In the setting of (60), keep the phase of each $`L`$-value: $`V_e = q^{1/4} L(\v
 - Where $`\varphi(n) \equiv 2 \pmod 4`$, the power $`\varphi(n)/4`$ is not an integer, and (61) does not apply.
 - Controls: $`-R`$ for $`R`$ matches only where both sides vanish, at 19 split and 22 inert cases. The power $`\varphi(n)/4 + 1`$ leaves $`\tilde N`$ off the real line at 763 of the 778 split cases.
 - (61) came from asking what decides the sign of (57) at split $`p`$, after the local invariants above failed. No source found gives it. Nomoto and Vatsal fix the sign of an algebraic part through $`\chi(-1)`$ and Gauss sums, not through $`\bar\pi_{\mathfrak p}/\pi_{\mathfrak p}`$.
+
+Where $`\varphi(n) \equiv 2 \pmod 4`$, $`n = 4`$ or $`n = 2\ell^a`$ with $`\ell \equiv 3 \pmod 4`$ prime, and $`\mathfrak p`$ is split, with $`p \equiv 5 \pmod 8`$ at $`n = 4`$ and $`p \equiv 3 \pmod 4`$ otherwise. Let $`\pi = \pi_{\mathfrak p} = A + B z_d`$. At $`d \ne 2`$, $`\pi^3 \equiv \pm 1 \pmod 4`$ at $`p \equiv 1 \pmod 4`$ and $`\pi^3 \equiv \pm\sqrt{-d} \pmod 4`$ at $`p \equiv 3 \pmod 4`$. Let
+
+```math
+\mu(\pi) \equiv -\Bigl(\frac{-d}{2}\Bigr) \pi^3 \quad (p \equiv 1 \bmod 4), \qquad \mu(\pi) \equiv \Bigl(\frac{-d}{2}\Bigr) \frac{\pi^3}{\sqrt{-d}} \quad (p \equiv 3 \bmod 4) \pmod 4
+```
+
+with $`(-d/2)`$ the Kronecker symbol, and $`\mu(A + B\sqrt{-2}) = (-1)^{(B-1)/2}`$ at $`d = 2`$. With $`V_e`$ as in (61),
+
+```math
+\text{(62)}\quad \tilde N = \mu(\pi) \Bigl(\frac{i \bar\pi}{\sqrt p}\Bigr)^{\varphi(n)/2} \prod_e V_e \in \mathbb Z, \qquad \tilde N \equiv (\sqrt{-d})^{-\sum_e k_e/2} \prod_e e_{k_e} \pmod{\mathfrak p}
+```
+
+with $`\sqrt{-d} \equiv 2r - 1 \pmod{\mathfrak p}`$ where $`z_d \equiv r`$, and $`\sqrt{-2} \equiv r`$.
+
+- $`\mu(-\pi) = -\mu(\pi)`$, so $`\tilde N`$ does not depend on the generator. Where $`4 \mid \varphi(n)`$, (61) is the same formula with $`\mu = 1`$, as $`(i\bar\pi/\sqrt q)^{\varphi(n)/2} = (-1)^{\varphi(n)/4} (\bar\pi/\pi)^{\varphi(n)/4}`$. So (61) and (62) give the sign of (57), (59) and (60) at every $`n \ge 3`$. Only $`n = 2`$, which is (53), is left, where the power would be $`1/2`$.
+- $`\sum_e k_e \equiv 0 \pmod 4`$ at $`p \equiv 3 \pmod 4`$, where the right side is $`(-d)^{-\sum_e k_e/4} \prod_e e_{k_e}`$ as in (61). At $`n = 4`$ it is $`\equiv 2 \pmod 4`$, and the orientation of $`\sqrt{-d}`$ mod $`\mathfrak p`$ enters.
+- $`\mu`$ is read from $`\pi^3`$ mod 4, the class that decides the 2-adic level in (58). $`(-d/2) = +1`$ at $`d = 7`$, where 2 splits, and $`-1`$ at the five fields where 2 is inert.
+- At split $`p`$ both signs occur: $`\tilde N > 0`$ at 611 of the 1,271 cases.
+- Controls: $`-R`$ for $`R`$ matches only where both sides vanish, at 16 cases. $`\mu`$ without the factor $`(-d/2)`$ is the same at $`d = 2`$ and 7, and in the five fields where 2 is inert it matches only at the 10 of 916 cases where both sides vanish. $`\mu = 1`$, with the generator of $`B > 0`$, matches at 592 of 1,271.
+- (62) came from the phase of the product, which is $`\pi/2`$ off (61)'s where $`\varphi(n) \equiv 2 \pmod 4`$. The sign of the rest was a function of $`\pi \bmod 4`$ in each field. No source found gives it.
