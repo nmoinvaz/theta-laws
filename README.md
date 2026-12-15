@@ -28,7 +28,7 @@ Over $`\mathbb{Q}(i)`$, (24) and (25) do the same with a quartic character in th
 - [The twists of y² = x³ + 1](docs/hexagonal.md): (7)–(12), (19), (26)–(32), (35), (36), (39), (40), (42) and (46).
 - [x³ + y³ and its twists](docs/cubes.md): sums of two cubes, (13)–(15) and (21), ring class twists, (20), and sextic twists, (22), (23) and (47).
 - [Q(√−7)](docs/sqrt-7.md): (17), (37), (38), (41), (44), (45), (51) and (52).
-- [Every CM curve over Q](docs/cm.md): (48)–(50) and (53)–(65).
+- [Every CM curve over Q](docs/cm.md): (48)–(50) and (53)–(66).
 - [Lifts to p²](docs/lifts.md): (18).
 - [Status](docs/status.md): what is proved, what is checked and where, the controls, and the scripts.
 
@@ -36,7 +36,7 @@ Over $`\mathbb{Q}(i)`$, (24) and (25) do the same with a quartic character in th
 
 - [The congruent number curves and y² = x³ + 1](proofs/congruent-hexagonal.md): laws (1)–(4), (7) and (8), the phases and third lines of (9) and (10), the theta side of (5), (6), (11), (12) and (16), and of their lines in (18), and the $`U`$ and $`W`$ congruences of (24) and (25).
 - [Sums of two cubes](proofs/cubic.md): laws (19), (20) and (13), (14) with the first line of (21), (15) with the second line of (21) where $`S_p \ne 0`$, the $`T`$ congruences of (22) and (23), and their lines in (18). Also (47), RVZ's third branch.
-- [cm-twists-mod-8](https://github.com/nmoinvaz/cm-twists-mod-8), a separate repository: (54), (65) and the line of (64) at $`p \equiv 3 \pmod 4`$, and at $`d \ne 7`$ the integrality and BSD line of (53). A 2-descent decides $`\mathrm{Sel}_2`$ of the twist, and the BSD formula of Burungale and Flach, with the 2-converse of Burungale and Tian, turns it into $`U(p)`$ mod 8.
+- [cm-twists-mod-8](https://github.com/nmoinvaz/cm-twists-mod-8), a separate repository: (54), (65) and the line of (64) at $`p \equiv 3 \pmod 4`$, and at $`d \ne 7`$ the integrality and BSD line of (53); (66) follows from its theorems. A 2-descent decides $`\mathrm{Sel}_2`$ of the twist, and the BSD formula of Burungale and Flach, with the 2-converse of Burungale and Tian, turns it into $`U(p)`$ mod 8.
 
 ### Not proved
 
