@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md), the setting on [cm.md](cm.md), and $`\mathfrak n`$, $`\lambda_i`$, $`k_3`$, $`n`$, $`U(\mathfrak n)`$ and $`W(\mathfrak n)`$ on [cm2.md](cm2.md). What is checked, the controls and the scripts are on [status2.md](status2.md).
 
-(93)–(124) twist (72), (73), (83) and (84) by the S-units of $`K`$, the units outside the primes over 2 and $`d`$. At $`d = 7`$ the floor and equality come from a Rédei matrix with borders for the primes over 2, and the next power from quartic symbols, as in (86) and (87). At the five inert fields they come from the count $`n`$ of (72). Over $`\mathbb Q(\sqrt{-3})`$ they come from a Rédei matrix over $`\mathbb F_4`$, and over $`\mathbb Q(i)`$ from one over $`\mathbb F_2`$. (123) and (124) give the floor and equality at every unit at $`d = 7`$ and over $`\mathbb Q(\sqrt{-3})`$ by the 2-Selmer group.
+(93)–(125) twist (72), (73), (83) and (84) by the S-units of $`K`$, the units outside the primes over 2 and $`d`$. At $`d = 7`$ the floor and equality come from a Rédei matrix with borders for the primes over 2, and the next power from quartic symbols, as in (86) and (87). At the five inert fields they come from the count $`n`$ of (72). Over $`\mathbb Q(\sqrt{-3})`$ they come from a Rédei matrix over $`\mathbb F_4`$, and over $`\mathbb Q(i)`$ from one over $`\mathbb F_2`$. (123)–(125) give the floor and equality at every unit at $`d = 7`$, over $`\mathbb Q(\sqrt{-3})`$ and at the inert fields by the 2-Selmer group.
 
 ## S-unit twists over Q(√−7)
 
@@ -85,7 +85,7 @@ So the rule at $`k_3 \equiv b`$ is $`\sigma = -\mathrm{sgn}\, u`$, except $`\pm 
 
 - Checked at 19,917 $`\mathfrak n`$: every prime below 20,000, and products of two and three primes below 20,000 and 100,000 at every choice of conjugates but the first, at the five fields. All 114,134 values in the table pass, (72) and (73) among them; $`\sigma`$ is defined at every $`\mathfrak n`$.
 - Controls, against the same bound: the other rule, $`\sigma`$ flipped where there is one and $`\sigma = 1`$ for "always", passes at 32% to 72% of the values of each line. The rule without $`n = 0`$ passes at 79% to 85% where the rule has a sign.
-- The bound fails at $`\pm 2\sqrt{-d}`$ at 11 and 67 where $`k_3`$ is even, at $`\pm 2`$ at 19, and at $`\pm 1, \pm\sqrt{-d}`$ at 43 and 163, where (74) holds for $`u = 1`$. In the first case one three-root prime adds no power of 2 and two add one.
+- The bound fails at $`\pm 2\sqrt{-d}`$ at 11 and 67 where $`k_3`$ is even, at $`\pm 2`$ at 19, and at $`\pm 1, \pm\sqrt{-d}`$ at 43 and 163, where (74) holds for $`u = 1`$. In the first case one three-root prime adds no power of 2 and two add one. (125) gives them: there $`\rho \ge 1`$ wherever $`n = 0`$.
 - [Cai, Li and Zhai](https://arxiv.org/abs/1712.01271) find $`v_2 = r - 1`$ for twists over $`\mathbb Q`$ by products of $`r`$ primes from a set. No source found gives (103)–(107).
 
 ## Twists over Q(√−3)
@@ -301,3 +301,20 @@ at all 8 units and both parities. $`f_u`$ is $`g - 2k`$ of (111)–(115) at the 
 - The script builds $`\mathrm{Sel}_2(E_D/K)`$ at every value, in coordinates on $`-1, 2, \sqrt{-3}, \lambda_1, \ldots, \lambda_k`$ for each of $`x + D`$ and $`x + D\omega^2`$. At $`\mathfrak p_i`$ the local image is that of $`E_D[2]`$. At 2 and $`\sqrt{-3}`$ it is found by a search for points for each class of $`D`$ in $`K_v^*/K_v^{*2}`$, and checked to be a group of order 16 and 4. $`\varphi_u`$ is the character of $`E_D`$ at all 112,200 traces checked, at the split $`q < 1500`$.
 - Checked at the 22,094 $`\mathfrak n`$ of (111): all 176,752 values of the 8 units pass, within $`9.0 \cdot 10^{-10}`$ of an integer, relative to their square root. 104,027 are at the floor and 18,679 are 0. At $`\rho \ge 1`$ the bound is attained at 35,695 of 72,725. At $`\pm\sqrt{-3}`$ with $`k_3`$ even, $`\rho \ge 1`$ at all 4,096 values with no $`p_i \equiv 7 \pmod{12}`$.
 - Controls: $`w = 1`$ passes at 128,426 of 176,752, and at every value of $`\pm 1`$ and $`\pm\sqrt{-3}`$ where $`k_3`$ is even, where the sign of $`w`$ does not change the Selmer group. The image at 2 cut to the 2-torsion passes at 127,427, and $`4\rho`$ for $`2\rho`$ at 140,647.
+
+### The 2-Selmer group at the inert fields
+
+With $`d`$, $`\mathfrak n`$, $`\pi_{\mathfrak n}`$, $`k_3`$, $`n`$ and $`V_u`$ of (103)–(107), and $`u = \pm 2^a\sqrt{-d}^{\,b}`$, let $`E: y^2 = g(x)`$ be the curve of (72) at $`d`$ and $`L = K(E[2])`$, a cubic extension of $`K`$ with class number 1 in which 2 is totally ramified and $`\sqrt{-d}`$ splits. Let $`w = \pm 1`$ where $`k_3`$ is even and $`w = \pm\sqrt{-d}`$ where it is odd, with the sign that makes $`w\pi_{\mathfrak n}^3 \equiv 1 \pmod 4`$, and $`D = uw\pi_{\mathfrak n}`$. Then $`\varphi_u`$ is the character of the twist $`E_D: y^2 = D^3 g(x/D)`$ over $`K`$. As $`E_D(K)[2] = 0`$, let $`\rho = \dim \mathrm{Sel}_2(E_D/K)/2`$. With $`k_3`$ taken mod 2,
+
+```math
+\text{(125)}\quad v_2(V_u(\mathfrak n)) \ge 1 + a + [k_3 \equiv b] + n + \rho, \qquad v_2(V_u(\mathfrak n)) = 1 + a + [k_3 \equiv b] + n \iff \rho = 0
+```
+
+at all five fields, all 8 units and both parities. The constant does not depend on $`d`$, and is $`c`$ of the table above wherever it gives one. $`n`$ counts the Tamagawa numbers 4 at the $`\mathfrak p_i`$ where $`g`$ has three roots. So (125) decides equality at $`n > 0`$ too.
+
+The 24 classes the table leaves out are exactly those where $`\rho \ge 1`$ at every $`\mathfrak n`$ with $`n = 0`$: $`\pm 2\sqrt{-d}`$ at 11 and 67 where $`k_3`$ is even, $`\pm 2`$ at 19, and $`\pm 1, \pm\sqrt{-d}`$ at 43 and 163. There the least value at $`n = 0`$ is one power of 2 above the floor, the same as at $`n = 1`$ with $`\rho = 0`$, so no constant $`c`$ fits. (125) is (123) at the inert fields, a shape repeat.
+
+- $`\mathrm{Sel}_2(E_D/K)`$ is the group of $`\alpha \in L^*/L^{*2}`$, unramified outside 2, $`\sqrt{-d}`$ and $`\mathfrak n`$, with $`N_{L/K}(\alpha)`$ a square, in the local images. As $`L`$ has class number 1, $`\alpha`$ runs over the S-units of $`L`$. At a $`\mathfrak p_i`$ where $`g`$ has one root the local condition follows from the norm, and where it has three the image is that of $`E_D[2]`$. At 2 and $`\sqrt{-d}`$ it is found by a search for points for each class of $`D`$, and checked to be a group of order 4. $`\varphi_u`$ is the character of $`E_D`$ at all 185,600 traces checked, at the split $`q < 1500`$.
+- Checked at the 19,917 $`\mathfrak n`$ of (103): all 159,336 values pass, within $`3.8 \cdot 10^{-9}`$ of an integer. 90,779 are at the floor, 37,434 of them with $`n > 0`$, and 5,398 are 0. At $`\rho \ge 1`$ the bound is attained at 34,985 of 68,557.
+- $`\rho = 0`$ at 69% to 70% of the values of $`\pm 1`$ and $`\pm\sqrt{-d}`$ at 11, 19 and 67, but at 26% and 19% at 43 and 163, where (74) holds.
+- Controls: $`w = 1`$ passes at 110,128 of 159,336, no condition at 2 at 61,590, and $`n`$ dropped from the floor at 121,902.
