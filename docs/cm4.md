@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md), the setting on [cm.md](cm.md), and $`\mathfrak n`$, $`\lambda_i`$, $`k_3`$, $`n`$, $`U(\mathfrak n)`$ and $`W(\mathfrak n)`$ on [cm2.md](cm2.md). What is checked, the controls and the scripts are on [status2.md](status2.md).
 
-(93)–(109) twist (72), (73), (83) and (84) by the S-units of $`K`$, the units outside the primes over 2 and $`d`$. At $`d = 7`$ the floor and equality come from a Rédei matrix with borders for the primes over 2, at the five inert fields from the count $`n`$ of (72), and over $`\mathbb Q(i)`$ from a Rédei matrix.
+(93)–(110) twist (72), (73), (83) and (84) by the S-units of $`K`$, the units outside the primes over 2 and $`d`$. At $`d = 7`$ the floor and equality come from a Rédei matrix with borders for the primes over 2, and the next power from quartic symbols, as in (86) and (87). At the five inert fields they come from the count $`n`$ of (72), and over $`\mathbb Q(i)`$ from a Rédei matrix.
 
 ## S-unit twists over Q(√−7)
 
@@ -48,6 +48,21 @@ Each law holds for the conjugate unit $`\bar u`$ with $`a, b, \ell`$ and $`a', b
 - The forms were found by searching every $`R`$ with $`t`$, $`s`$ and up to two pairs over 15 bits of $`\lambda_i \bmod 8`$ and the symbols of $`z_7`$, $`\bar z_7`$ and 2, against one floor for each $`k`$. Most laws have several forms that agree at every $`\mathfrak n`$; the table lists one.
 - Open: 8 of the 20 classes of $`(u, k_3 \bmod 2)$ up to conjugation. They are $`u = z_7\sqrt{-7}`$ and $`u = -1`$ at both parities, and $`u = z_7, -2, 2, -2\sqrt{-7}`$ at the other parity. The floors are still $`k + f`$. At one prime, six of them reach the floor by a product of two bits rather than a sum, for example $`u = z_7`$ at $`k_3`$ even, $`(a + b)(1 + a' + b' + [p \equiv 5, 7 \bmod 8])`$. No rank of an $`R`$ above fits them.
 - [Li, Ouyang and Xu](https://arxiv.org/abs/2009.13262) give 4-ranks by Rédei matrices, and [Tian, Yuan and Zhang](https://arxiv.org/abs/1411.4728) the congruent number case over $`\mathbb Q`$. No source found gives a law for twists by non-rational units over $`K`$.
+
+### The next power of 2
+
+Let $`R`$ be the matrix of (94)–(97) or (100)–(102) at $`u`$, of rank $`k + q - \delta - 1`$, one less than in the law. Let $`y \ne 0`$ with $`yR = 0`$ and $`y = 0`$ at the pairs of $`B`$, and let every $`p_i`$ with $`y_i = 1`$ be $`\equiv 1 \pmod 4`$. Let $`\mu_j = (-1)^{t_j} \lambda_j`$ and $`\mu_y = \prod_{y_j = 0} \mu_j`$. Then the arguments below are squares mod $`\mathfrak p_i`$, and
+
+```math
+\text{(110)}\quad v_2(V_u(\mathfrak n)) = k + f + 1 \iff \prod_{y_i = 1} \Bigl(\frac{X \mu_y}{\mathfrak p_i}\Bigr)_4 \Bigl(\frac{Z}{\mathfrak p_i}\Bigr) = -1
+```
+
+with $`X = u`$ and $`Z = \bar z_7`$ where $`k_3`$ is odd, and $`X = u\sqrt{-7}`$ and $`Z = z_7\sqrt{-7}`$ where it is even. At (97), where $`t = a'`$, $`z_7`$ and $`\bar z_7`$ swap in $`Z`$. So $`V_u(\mathfrak n) \ne 0`$ wherever the product is $`-1`$. (110) is (86) and (87) for the twists by S-units, a shape repeat: at $`u = 1`$, with $`M`$ of (83) and (84) for $`R`$ and $`t = a`$, it agrees with them.
+
+- Checked at the 4,724 $`\mathfrak n`$ in this setting among 12,298: those of (93)–(102), and products of two, three and four primes $`\equiv 1 \pmod 4`$ alone below 300,000, 1,000,000 and 10,000,000. All 5,449 nonzero values at $`u \ne 1`$ pass, 3,032 of them at $`k + f + 1`$, and the product is $`1`$ at all 560 zeros. At $`u = 1`$ all 4,806 values pass.
+- Controls: $`u`$ dropped from $`X`$ passes at 1,208 of the 2,511 values where its argument is a square. Swapping $`z_7`$ and $`\bar z_7`$ in $`Z`$ passes at 1,786 of 4,573 at (94), (95), (97) and (101). At (96), (100) and (102) $`Z`$ is free: the swap passes at all 876.
+- Found by searching $`X`$ and $`Z`$ over the 16 products of $`-1`$, $`z_7`$, $`\bar z_7`$ and $`\sqrt{-7}`$.
+- Open: (93), (98) and (99), where no such $`X`$ and $`Z`$ fit, and every law where $`y`$ meets a pair of $`B`$, where none fits with a third quartic factor at the pair either.
 
 ## S-unit twists at the inert fields
 

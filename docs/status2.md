@@ -21,11 +21,13 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | (107) | checked | the same; at 11, 67, both signs, $`k_3`$ odd: all 6,674 | $`\sigma = 1`$ for "always": 4,598 |
 | (108) | checked | 30,917 $`\mathfrak n`$ over $`\mathbb Q(i)`$: primes $`\equiv 1 \pmod 4`$ below 50,000, products of two, three and four below 50,000, 300,000, 3,000,000; at $`1 \pm i`$ all 61,834 values, 29,939 at the floor, 6,494 zeros | $`s = 0`$: 31,895; $`s`$ of $`1 \mp i`$: 30,676 |
 | (109) | checked | the same at $`k_5`$ odd; $`i`$ and $`1`$: all 31,020, 16,808 at the floor, 2,539 zeros | at $`i`$, $`s = 0`$: 7,014 of 15,510; $`s`$ of $`1 + i`$: 8,191. At 1, rank $`k`$: 7,198; $`\det(L + \mathrm{diag}\, m) = 1`$: 9,642 |
+| (110) | checked | 4,724 $`\mathfrak n`$ at $`d = 7`$ at corank 1: those of (93), and products of two, three and four primes $`\equiv 1 \pmod 4`$ below 300,000, 1,000,000, 10,000,000; all 5,449 nonzero values, 3,032 at the next power, and all 560 zeros; at $`u = 1`$ all 4,806 | $`u`$ dropped: 1,208 of 2,511; $`z_7, \bar z_7`$ swapped: 1,786 of 4,573, and all 876 where $`Z`$ is free |
 
 | Script | Laws | Output |
 |---|---|---|
 | [heegner22.py](../laws/heegner22.py) | (93)–(102) | [heegner22.txt](../results/heegner22.txt) |
 | [heegner23.py](../laws/heegner23.py) | (103)–(107), with (72) and (73) | [heegner23.txt](../results/heegner23.txt) |
 | [heegner24.py](../laws/heegner24.py) | (108), (109) | [heegner24.txt](../results/heegner24.txt) |
+| [heegner25.py](../laws/heegner25.py) | (110), with (86) and (87) | [heegner25.txt](../results/heegner25.txt) |
 
 Shared code: [twist.py](../laws/twist.py) for twists over $`\mathbb Q(\sqrt{-d})`$, $`d \equiv 3 \pmod 4`$, by S-units and Rédei matrices, and [gaussian.py](../laws/gaussian.py) for twists of $`y^2 = x^3 - x`$ over $`\mathbb Q(i)`$.
