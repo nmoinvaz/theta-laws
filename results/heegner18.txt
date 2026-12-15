@@ -1,0 +1,12 @@
+# K = Q(√−2); split p < 3000: ε_u(λ) = (u/𝔭) at 627 of 627; ε_E(λ)·2a = a_p(E) at 209 of 209
+#   u = 1: conductor (√−2)^0 for ε_u, (√−2)^5 for ε_E ε_u
+#   u = -1: conductor (√−2)^2 for ε_u, (√−2)^5 for ε_E ε_u
+#   u = sqrt-2: conductor (√−2)^5 for ε_u, (√−2)^4 for ε_E ε_u
+#   u = -sqrt-2: conductor (√−2)^5 for ε_u, (√−2)^4 for ε_E ε_u
+# 37201 𝔫: one prime below 500,000, two below 150,000, three below 400,000, four below 3,000,000; V within 3.2e-10 of an integer
+(77) the floor and the determinant: 1 primes: 20668 of 20668, v₂ = floor at 10384, zeros 746; 2 primes: 7952 of 7952, v₂ = floor at 6850, zeros 156; 3 primes: 5240 of 5240, v₂ = floor at 2616, zeros 360; 4 primes: 3360 of 3360, v₂ = floor at 2052, zeros 178; controls, s = 0 20390 of 37220; s = α 22684 of 37220
+(78) the floor and the determinant: 1 primes: 20834 of 20834, v₂ = floor at 20834, zeros 0; 2 primes: 7924 of 7924, v₂ = floor at 3950, zeros 600; 3 primes: 5064 of 5064, v₂ = floor at 3622, zeros 292; 4 primes: 3360 of 3360, v₂ = floor at 1656, zeros 250; controls, s = 0 28766 of 37182; s = α 31222 of 37182
+(79) the floor and the determinant: 1 primes: 20834 of 20834, v₂ = floor at 20834, zeros 0; 2 primes: 7924 of 7924, v₂ = floor at 3946, zeros 571; 3 primes: 5064 of 5064, v₂ = floor at 3622, zeros 292; 4 primes: 3360 of 3360, v₂ = floor at 1612, zeros 261; controls, s = β 28474 of 37182
+(80) the floor and the determinant: 1 primes: 20668 of 20668, v₂ = floor at 10387, zeros 1143; 2 primes: 7952 of 7952, v₂ = floor at 3919, zeros 769; 3 primes: 5240 of 5240, v₂ = floor at 3120, zeros 450; 4 primes: 3360 of 3360, v₂ = floor at 1714, zeros 374; controls, R_β 25062 of 37220; the other z 15796 of 37220
+(81) class A, u = 1: below 150,000 746 of 746, from 150,000 1592 of 1592; V ≡ 8 mod 16 at 1282; the symbol the same at all four ζ at 2338; control 1056
+(82) class B, u = 1: below 150,000 750 of 750, from 150,000 1565 of 1565; V ≡ 8 mod 16 at 1289; control 1026

@@ -30,6 +30,7 @@ Over $`\mathbb{Q}(i)`$, (24) and (25) do the same with a quartic character in th
 - [Q(√−7)](docs/sqrt-7.md): (17), (37), (38), (41), (44), (45), (51) and (52).
 - [Every CM curve over Q](docs/cm.md): (48)–(50) and (53)–(66).
 - [Every CM curve over Q, continued](docs/cm2.md): (67)–(76), the next power of 2 and twists by products of primes.
+- [Every CM curve over Q: Rédei matrices](docs/cm3.md): (77)–(87), twists by products of primes at $`d = 2`$ and $`d = 7`$ by a determinant over $`\mathbb F_2`$.
 - [Lifts to p²](docs/lifts.md): (18).
 - [Status](docs/status.md): what is proved, what is checked and where, the controls, and the scripts.
 

@@ -1,0 +1,7 @@
+# d = 7: 34568 𝔫, one prime below 300,000, two, three and four below 100,000, 300,000, 4,000,000, and over primes ≡ 1 mod 4 alone below 1,000,000, 3,000,000, 30,000,000; values within 7.4e-11 of an integer
+(83) U(𝔫): 1 primes: 6508 of 6508, v₂ = floor at 6508, zeros 0; 2 primes: 2414 of 2414, v₂ = floor at 1236, zeros 107; 3 primes: 1388 of 1388, v₂ = floor at 634, zeros 125; 4 primes: 1544 of 1544, v₂ = floor at 595, zeros 176; controls, s = 0 2881 of 11854, other s 5917 of 11854
+(84) W(𝔫): 1 primes: 6470 of 6470, v₂ = floor at 3247, zeros 172; 2 primes: 10988 of 10988, v₂ = floor at 5705, zeros 591; 3 primes: 3424 of 3424, v₂ = floor at 1616, zeros 302; 4 primes: 1832 of 1832, v₂ = floor at 788, zeros 229; controls, s = 0 11358 of 22714, other s 11355 of 22714
+(85) U(𝔫): the bound at 11854 of 11854, attained at 36 of 113 with corank ≥ 2; control, the corank with s = 0: 2333
+(85) W(𝔫): the bound at 22714 of 22714, attained at 442 of 1141 with corank ≥ 2; control, the corank with s = 0: 9222
+(86) W(𝔫), corank 1, kernel on primes ≡ 1 mod 4: 1 primes: 3051 of 3051; 2 primes: 2971 of 2971; 3 primes: 832 of 832; 4 primes: 164 of 164; v₂ = floor + 1 at 3764; kernel on a prime ≡ 3 mod 4 at 2203; controls, the other prime over 2 3289 of 7018, the quartic symbols alone 3423 of 7018
+(87) U(𝔫), corank 1, kernel on primes ≡ 1 mod 4: 2 primes: 1071 of 1071; 3 primes: 203 of 203; 4 primes: 109 of 109; v₂ = floor + 1 at 765; kernel on a prime ≡ 3 mod 4 at 1034; controls, the other prime over 2 530 of 1383, the quartic symbols alone 612 of 1383
