@@ -1,0 +1,6 @@
+# p < 300,000, p ≡ 1 mod 4 split in K, f with three roots, G_d with four; signs fitted below 100,000
+(91) d = 11: 266 p, ν''_11 on 32 classes mod 4, 0 generators against in the fit; from 100,000, 171 p, 16 | W at 171; the spin equals ν''_11 at 101, 32 | W at 101 of them; where it differs at 31 of 70; unseen 0; control, the spin alone 79 of 98
+(91) d = 19: 256 p, ν''_19 on 32 classes mod 4, 0 generators against in the fit; from 100,000, 158 p, 16 | W at 158; the spin equals ν''_19 at 75, 32 | W at 75 of them; where it differs at 48 of 83; unseen 0; control, the spin alone 73 of 88
+(91) d = 67: 266 p, ν''_67 on 32 classes mod 4, 0 generators against in the fit; from 100,000, 174 p, 16 | W at 174; the spin equals ν''_67 at 89, 32 | W at 89 of them; where it differs at 43 of 85; unseen 0; control, the spin alone 77 of 86
+(92) d = 43: 67 p, μ''_43 on 8 classes mod 4, 0 generators against in the fit; from 100,000, 39 p, 32 | W at 39; the spin equals μ''_43 at 18, 64 | W at 18 of them; where it differs at 8 of 21; unseen 0; control, the spin alone 8 of 21
+(92) d = 163: 61 p, μ''_163 on 8 classes mod 4, 0 generators against in the fit; from 100,000, 34 p, 32 | W at 34; the spin equals μ''_163 at 15, 64 | W at 15 of them; where it differs at 4 of 19; unseen 0; control, the spin alone 4 of 19

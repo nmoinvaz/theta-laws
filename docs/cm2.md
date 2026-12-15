@@ -137,3 +137,43 @@ At $`d = 43`$ and 163, with an odd number of $`p_i \equiv 3 \pmod 4`$, let $`g`$
 - Controls: the other orientation of $`X`$, $`(\lambda_j/\mathfrak p_i)`$ for $`(\lambda_i/\mathfrak p_j)`$, has 384, 1,264 and 664 generators against in the fit of $`\nu^+_d`$, and matches at 655, 1,361 and 989. The spin alone, $`X = 1`$, matches at 819, 1,265 and 803. In (76), they give $`16 \mid U`$ at 132 of 169 and 46 of 52, and at 100 of 135 and 55 of 68.
 - Open: $`n = 2`$, two three-root primes. Neither the symbols $`(\lambda_i/\mathfrak p_j)`$ nor those at the primes of $`L`$ decide it.
 - (72)–(76) came from asking what the laws at one prime become at two. [Cai, Li and Zhai](https://arxiv.org/abs/1712.01271) find $`v_2 = r - 1`$ for twists over $`\mathbb Q`$ by products of $`r`$ primes from a set. Here the twists are over $`K`$, and only the three-root primes add a power of 2. No source found gives (72)–(76).
+
+## The next power at products, and past (70) and (71)
+
+With $`\mathfrak n`$, $`\pi_{\mathfrak n}`$ and $`W(\mathfrak n)`$ as above, let an even number of the $`p_i`$ be $`\equiv 3 \pmod 4`$. At $`d = 11, 19, 67`$ let $`f`$ have three roots mod exactly one of them, $`p_i`$, so that $`8 \mid W(\mathfrak n)`$ by (73). With $`G_d`$ of (70),
+
+```math
+\text{(88)}\quad W(\mathfrak n) \equiv 8 \pmod{16} \text{ if } G_d \text{ has no root mod } p_i, \quad 16 \mid W(\mathfrak n) \text{ if it has four}, \qquad \pi_{\mathfrak n}^3 \equiv 1 \pmod 4
+```
+
+With $`\mathfrak P`$ over $`\mathfrak p_i`$, $`\varpi`$ and $`X`$ as in (75), and $`\nu'_d`$ of (69), there are signs $`\nu'^+_d(\varpi)`$ and $`\nu'^3_d(\varpi)`$ that depend only on $`\varpi \bmod 4\sqrt{-d}`$, such that where $`\pi_{\mathfrak n}^3 \equiv -1 \pmod 4`$, for every generator $`\varpi`$
+
+```math
+\text{(89)}\quad W(\mathfrak n) \equiv 8 \pmod{16} \iff \Bigl(\frac{\sigma\varpi}{\mathfrak P}\Bigr) X = \begin{cases} \nu'_d(\varpi), & p_i \equiv 1 \pmod 4,\ \lambda_i^3 \equiv -1 \\ \nu'^+_d(\varpi), & p_i \equiv 1 \pmod 4,\ \lambda_i^3 \equiv 1 \\ \nu'^3_d(\varpi), & p_i \equiv 3 \pmod 4 \end{cases}
+```
+
+At $`d = 43`$ and 163, let $`g`$ have four roots mod $`p_i`$ and one mod the others. Then
+
+```math
+\text{(90)}\quad 32 \mid W(\mathfrak n) \text{ wherever } G_d \text{ has four roots mod } p_i, \qquad \pi_{\mathfrak n}^3 \equiv -1 \pmod 4
+```
+
+- At one prime, $`X = 1`$, and these are (70), (69) and the second line of (71). (88) and (90) need no fit, and (89) none where $`\lambda_i^3 \equiv -1`$: there $`X`$ carries $`\nu'_d`$ to products, as it carries $`\nu_d`$ in (75). So (88) and (89) decide $`W(\mathfrak n) \bmod 16`$ at every even $`\mathfrak n`$ with $`n = 1`$ at 11, 19, 67.
+- Below $`p_1p_2 < 150{,}000`$ at both conjugates and $`p_1p_2p_3 < 300{,}000`$: (88) at all 1,001, 1,553 and 875 $`\mathfrak n`$ at 11, 19, 67, where $`G_d`$ has no root at 826, 1,300 and 739. The 49, 38 and 2 zeros all lie where it has four.
+- $`\nu'_d`$ is the table of (69), fitted at single primes below 100,000. $`\nu'^+_d`$ and $`\nu'^3_d`$ were fitted at the pairs below 50,000, over all eight generators, with none against: 128, 104 and 16 classes for $`\nu'^+_d`$, and 112, 256 and 168 for $`\nu'^3_d`$. Outside the fit (89) holds at all 564, 1,162 and 707 $`\mathfrak n`$ with $`W \ne 0`$, of which 92, 339 and 296 need no fit. The 95, 101 and 10 zeros all lie where the sides differ. 49, 8 and 53 $`\mathfrak n`$ have classes the fit did not see.
+- (90): $`G_d`$ has four roots mod $`p_i`$ at 39 of the 191 $`\mathfrak n`$ with $`\pi_{\mathfrak n}^3 \equiv -1`$ at 43, and at 22 of 67 at 163, and $`32 \mid W`$ at all.
+- Controls: in (88), $`\lambda_i^3 \equiv 1`$ for $`\pi_{\mathfrak n}^3 \equiv 1`$ holds at 369 of 572, 428 of 553 and 220 of 244, and $`G`$ of the next field, 11 → 19 → 67 → 11, at 247, 450 and 320. In (89), classes mod 4 for mod $`4\sqrt{-d}`$ have 624, 584 and 128 generators against in the fit, and match at 348 of 519, 607 of 831 and 390 of 442; the spin alone at 264 of 564, 551 of 1,162 and 354 of 707. In (90), the same line where $`\pi_{\mathfrak n}^3 \equiv 1`$ gives $`32 \mid W`$ at 27 of 36 and 16 of 22.
+
+At one prime $`p \equiv 1 \pmod 4`$ with three roots, let $`G_d`$ have four roots. There are signs $`\nu''_d(\varpi)`$ and $`\mu''_d(\varpi)`$ that depend only on $`\varpi \bmod 4`$, such that
+
+```math
+\begin{aligned}
+&\text{(91)}\quad 32 \mid W(p) \text{ wherever } (\sigma\varpi/\mathfrak P) = \nu''_d(\varpi), && d = 11, 19, 67, \ \pi_{\mathfrak p}^3 \equiv 1 \pmod 4 \\
+&\text{(92)}\quad 64 \mid W(p) \text{ wherever } (\sigma\varpi/\mathfrak P) = \mu''_d(\varpi), && d = 43, 163, \ \pi_{\mathfrak p}^3 \equiv -1 \pmod 4, \ g \text{ with four roots}
+\end{aligned}
+```
+
+- There $`16 \mid W`$ by (70), and $`32 \mid W`$ by (71). (91) and (92) give the next power where the spin matches, as (66) and (71) do. Where it differs, both residues occur.
+- $`\nu''_d`$ and $`\mu''_d`$ were fitted below 100,000, over all eight generators, from the primes with $`W \equiv 16 \pmod{32}`$ in (91) and $`W \equiv 32 \pmod{64}`$ in (92), which force the sign to be minus the spin: 32 classes at each $`d`$ for $`\nu''_d`$, 8 for $`\mu''_d`$, with none against. From 100,000 to 300,000 the spin matches at 101, 75 and 89 primes at 11, 19, 67, and $`32 \mid W`$ at all. It matches at 18 and 15 at 43 and 163, and $`64 \mid W`$ at all. Where it differs, $`32 \mid W`$ at 31 of 70, 48 of 83 and 43 of 85, and $`64 \mid W`$ at 8 of 21 and 4 of 19.
+- Controls: the spin alone gives $`32 \mid W`$ at 79 of 98, 73 of 88 and 77 of 86, and $`64 \mid W`$ at 8 of 21 and 4 of 19.
+- (88)–(92) came from asking what (69)–(71) become at two primes, and what lies past (70) and (71). The sources of (69)–(76) cover none of them.
