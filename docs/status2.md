@@ -28,6 +28,7 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | (114) | checked | the same; $`\pm 2`$, both parities: all 44,188, 25,513, 5,404 zeros | $`\omega m`$ dropped: 21,660; $`s`$ toggled: 27,167; no border: 24,613 |
 | (115) | checked | the same; $`\pm 2\sqrt{-3}`$, both parities: all 44,188, 26,892, 5,156 zeros | $`\omega m`$ dropped: 23,706; $`s`$ toggled: 23,876; no border: 23,238 |
 | (116) | checked | 7,893 $`\mathfrak n`$ over $`\mathbb Q(\sqrt{-3})`$ at corank 1: those of (111), and products of two, three and four primes $`\equiv 1 \pmod{12}`$ below 300,000, 1,000,000, 10,000,000; all 16,530 nonzero values, 10,062 at $`g + 2`$, and all 3,706 zeros | $`a`$ dropped: 8,164; $`u`$ dropped: 3,356 of 8,031; $`Z = 1`$: 3,281 of 8,920; $`\mu = \lambda`$: 5,976 of 9,118 |
+| (117) | checked | 8,297 $`\mathfrak n`$ over $`\mathbb Q(i)`$ at corank 1: products of two, three and four primes below 100,000, 1,000,000, 10,000,000; all 7,224 nonzero values, 4,192 at the next power, and all 1,073 zeros | $`b`$ dropped: 3,119; $`\mu = \lambda`$: 3,836 |
 
 | Script | Laws | Output |
 |---|---|---|
@@ -37,5 +38,6 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | [heegner25.py](../laws/heegner25.py) | (110), with (86) and (87) | [heegner25.txt](../results/heegner25.txt) |
 | [heegner26.py](../laws/heegner26.py) | (111)–(115) | [heegner26.txt](../results/heegner26.txt) |
 | [heegner27.py](../laws/heegner27.py) | (116) | [heegner27.txt](../results/heegner27.txt) |
+| [heegner28.py](../laws/heegner28.py) | (117) | [heegner28.txt](../results/heegner28.txt) |
 
 Shared code: [twist.py](../laws/twist.py) for twists over $`\mathbb Q(\sqrt{-d})`$, $`d \equiv 3 \pmod 4`$, by S-units and Rédei matrices, [gaussian.py](../laws/gaussian.py) for twists of $`y^2 = x^3 - x`$ over $`\mathbb Q(i)`$, and [eisenstein.py](../laws/eisenstein.py) for twists of $`y^2 = x^3 + 1`$ over $`\mathbb Q(\sqrt{-3})`$.

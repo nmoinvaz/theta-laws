@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md), the setting on [cm.md](cm.md), and $`\mathfrak n`$, $`\lambda_i`$, $`k_3`$, $`n`$, $`U(\mathfrak n)`$ and $`W(\mathfrak n)`$ on [cm2.md](cm2.md). What is checked, the controls and the scripts are on [status2.md](status2.md).
 
-(93)–(116) twist (72), (73), (83) and (84) by the S-units of $`K`$, the units outside the primes over 2 and $`d`$. At $`d = 7`$ the floor and equality come from a Rédei matrix with borders for the primes over 2, and the next power from quartic symbols, as in (86) and (87). At the five inert fields they come from the count $`n`$ of (72). Over $`\mathbb Q(\sqrt{-3})`$ they come from a Rédei matrix over $`\mathbb F_4`$, and over $`\mathbb Q(i)`$ from one over $`\mathbb F_2`$.
+(93)–(117) twist (72), (73), (83) and (84) by the S-units of $`K`$, the units outside the primes over 2 and $`d`$. At $`d = 7`$ the floor and equality come from a Rédei matrix with borders for the primes over 2, and the next power from quartic symbols, as in (86) and (87). At the five inert fields they come from the count $`n`$ of (72). Over $`\mathbb Q(\sqrt{-3})`$ they come from a Rédei matrix over $`\mathbb F_4`$, and over $`\mathbb Q(i)`$ from one over $`\mathbb F_2`$.
 
 ## S-unit twists over Q(√−7)
 
@@ -165,5 +165,19 @@ and $`V_u \ne 0`$ wherever they give equality.
 - Checked at 30,917 $`\mathfrak n`$: every prime $`\equiv 1 \pmod 4`$ below 50,000, and products of two, three and four below 50,000, 300,000 and 3,000,000 at every choice of conjugates but the first. All 92,844 values pass, within $`7.3 \cdot 10^{-10}`$ of an integer: 61,834 of (108) and 31,020 of (109), with 29,939 and 16,808 at the floor and 6,494 and 2,539 zeros.
 - $`c_{ij} = c_{ji}`$ at every pair, as primary elements have quadratic reciprocity without sign. So $`L`$ is the Laplacian of a graph on the $`\mathfrak p_i`$, and (109) at $`u = 1`$ says the graph has an odd number of spanning trees.
 - Controls, against the same floor: $`s = 0`$ passes at 31,895 of 61,834 values of (108) and 7,014 of 15,510 of (109) at $`u = i`$. The $`s`$ of the other unit, $`1 \mp i`$ for $`1 \pm i`$ and $`1 + i`$ for $`i`$, passes at 30,676 and 8,191. At $`u = 1`$, $`\mathrm{rank}\, L = k`$ for $`k - 1`$ passes at 7,198 of 15,510, and $`\det(L + \mathrm{diag}\, m) = 1`$, with $`m_i = [p_i \equiv 5 \pmod 8]`$, at 9,642.
-- Open: $`u = 1`$ and $`u = i`$ at $`k_5`$ even. No rank of a matrix with up to one border fits them.
+- Open: $`u = 1`$ and $`u = i`$ at $`k_5`$ even. No rank of a matrix with up to two borders fits them, against floors per $`k`$ and $`k_5`$. There the floor of $`u = i`$ is $`k + 1`$ where $`k_5 = 0`$ and $`k`$ where $`k_5 > 0`$.
 - [Zhao](https://doi.org/10.1017/S0305004102006436) gives a lower bound and a combinatorial criterion for the lowest power of 2 in $`L(1)`$ of $`y^2 = x^3 - (2D)^2 x`$, $`D`$ a product of distinct odd Gaussian primes. As $`4D^2/(-D^2) = (1 + i)^4`$, that curve is the twist by $`i\pi_{\mathfrak n}`$, so (109) at $`u = i`$ is probably the case $`k_5`$ odd of his criterion. We could not read the paper to compare. His earlier paper treats $`D = (\pi_1 \cdots \pi_n)^2`$ with every $`\pi_i \equiv 1 \pmod 4`$: $`u = 1`$ at $`k_5 = 0`$, inside the open case and outside (109). [Nomoto](https://arxiv.org/abs/2207.10380) gives a lower bound for $`y^2 = x^3 + Dx`$ with $`D`$ prime to 2, outside (108).
+
+### The next power of 2 over Q(i)
+
+Let $`u = i`$, $`k_5`$ odd, $`L + \mathrm{diag}\, s`$ of corank 1 with $`y \ne 0`$ in its kernel, and every $`p_i`$ with $`y_i = 1`$ $`\equiv 1 \pmod 8`$. With $`\lambda_i = A_i + B_i i`$, let $`a_j = [A_j \equiv 3 \pmod 4]`$, $`b_i = [B_i \equiv 4 \pmod 8]`$, $`\mu_j = i^{a_j} \lambda_j`$ and $`\mu_y = \prod_{y_j = 0} \mu_j`$. Then $`i\mu_y`$ is a square mod $`\mathfrak p_i`$, and
+
+```math
+\text{(117)}\quad v_2(V_i(\mathfrak n)) = k + 1 \iff \prod_{y_i = 1} (-1)^{b_i} \Bigl(\frac{i \mu_y}{\mathfrak p_i}\Bigr)_4 = -1
+```
+
+So $`V_i(\mathfrak n) \ne 0`$ wherever the product is $`-1`$. This is (110) and (116) over $`\mathbb Q(i)`$, with $`i`$ in the normalization of $`\mu_j`$ where they have $`-1`$.
+
+- Checked at the 8,297 $`\mathfrak n`$ in this setting among 113,090 products of two, three and four primes below 100,000, 1,000,000 and 10,000,000. All 7,224 nonzero values pass, 4,192 of them at $`k + 1`$, and the product is $`1`$ at all 1,073 zeros.
+- Controls: dropping the $`b_i`$ passes at 3,119 of 7,224, and $`\mu_j = \lambda_j`$ at 3,836.
+- Open: kernels that meet a $`p_i \equiv 5 \pmod 8`$, where $`i\mu_y`$ need not be a square; (108); and $`u = 1`$. For (108) no product of quartic symbols of $`X\mu_y`$ and Legendre symbols, with $`X`$ and $`Z`$ among $`i^a(1 + i)^b`$, $`\mu_j = i^{t_j}\lambda_j`$ or $`(2i)^{t_j}\lambda_j`$, and a local bit, fits more than 73%.
