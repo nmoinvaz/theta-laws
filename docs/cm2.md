@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md), and the setting on [cm.md](cm.md): $`K = \mathbb Q(\sqrt{-d})`$, $`E`$, $`f`$ and $`g`$, $`U(p)`$ of (53) and $`W(p)`$ of (58), and $`L`$, $`\sigma`$, $`\mathfrak P`$ and the spin of (65). What is checked, the controls and the scripts are on [status.md](status.md).
 
-(67) and (68) give the next power of 2 at $`d = 7`$, past (52) and (58), at one prime and at two. (72)–(76) carry (54), (58) and (64)–(66) to twists by products of primes.
+(67)–(71) give the next power of 2 past (52), (58) and (64), at one prime and, at $`d = 7`$, at two. (72)–(76) carry (54), (58) and (64)–(66) to twists by products of primes.
 
 ## Products of primes
 
@@ -44,6 +44,47 @@ At $`d = 7`$, with $`\mathfrak n = \mathfrak p\mathfrak q`$ over two primes $`p`
 - Controls: $`(\lambda_q/\mathfrak p)`$ for $`(\lambda_p/\mathfrak q)`$ in the first line holds at 1,046 of 2,414. The second line where $`\pi_{\mathfrak n} \equiv 1`$ holds at 406 of 812 and 202 of 410.
 - Open: $`p \equiv q \equiv 1`$ with $`\pi_{\mathfrak n} \equiv 1`$, where $`v_2(W) = 2`$ at 278 of 410; and three primes, where $`v_2(U) \ge 2`$ and the rank of the matrix of $`(\lambda_i/\mathfrak p_j)`$ does not decide equality.
 - (68) came from asking what (52) becomes at two primes. $`(\lambda_p/\mathfrak q)`$ is an entry of a matrix of Legendre symbols, as in Monsky's matrices for the congruent number curves. [Cai, Li and Zhai](https://arxiv.org/abs/1712.01271) and [Zhai](https://arxiv.org/abs/2102.11798) treat twists over $`\mathbb Q`$ by products of primes. No source found gives (67) or (68).
+
+## The next power of 2 at three-root primes
+
+With $`d`$, $`p \equiv 1 \pmod 4`$, $`\mathfrak p`$, $`\pi_{\mathfrak p}`$ and $`W(p)`$ as in (58), let $`f`$ have three roots mod $`p`$. The twist of (58) is bad at $`\sqrt{-d}`$, and the class of $`\varpi`$ that matters is the one mod $`4\sqrt{-d}`$, not mod 4 as in (65).
+
+Let $`F`$ be the cubic field of $`f`$, where $`d = \mathfrak a^2 \mathfrak b`$, and $`\alpha`$ a generator of $`\mathfrak a`$ with conjugates $`\alpha_1, \alpha_2, \alpha_3`$. Its quartic has the roots $`\sum_{i<j} \varepsilon_i \varepsilon_j \sqrt{\alpha_i \alpha_j}`$, over the four $`\varepsilon \in \{\pm 1\}^3`$ with $`\varepsilon_1 \varepsilon_2 \varepsilon_3 = 1`$. Up to sign and squares, $`\mathfrak a`$ has two generators, $`\alpha`$ and $`\alpha\upsilon`$ with $`\upsilon`$ the unit of $`F`$. Let $`G_d`$ be the quartic of the one whose discriminant has the lower power of 2. At 43 and 163 both give one field. Reduced,
+
+```math
+\begin{aligned}
+G_{11} &= x^4 - 2x^3 - 4x^2 - 6x - 2, & G_{19} &= x^4 - x^3 - 2x^2 - 6x - 2, & G_{67} &= x^4 - 2x^3 - 32x^2 - 34x - 46 \\
+G_{43} &= x^4 - x^3 - 5x^2 - 35x + 64, & G_{163} &= x^4 - x^3 - 20x^2 + 112x - 170
+\end{aligned}
+```
+
+$`S_4`$ quartics of discriminant $`-2^4 \cdot 11^3`$, $`-2^2 \cdot 19^3`$, $`-2^4 \cdot 67^3`$, $`-2^2 \cdot 43^3`$ and $`-2^2 \cdot 163^3`$, with cubic resolvent $`F`$ and quadratic subfield $`K`$, as $`g`$ is in (64). Where $`f`$ has three roots mod $`p`$, $`G_d`$ has none or four, and four exactly where $`\mathfrak P`$ splits in $`L(\sqrt{\alpha_1}, \sqrt{\alpha_2})`$.
+
+At $`d = 11, 19, 67`$, $`v_2(W) \ge 3`$ by (58). There is a sign $`\nu'_d(\varpi)`$ that depends only on $`\varpi \bmod 4\sqrt{-d}`$, such that for every generator $`\varpi`$ of $`\mathfrak P`$
+
+```math
+\begin{aligned}
+&\text{(69)}\quad W(p) \equiv 8 \pmod{16} \iff \Bigl(\frac{\sigma\varpi}{\mathfrak P}\Bigr) = \nu'_d(\varpi), && \pi_{\mathfrak p}^3 \equiv -1 \pmod 4 \\
+&\text{(70)}\quad W(p) \equiv 8 \pmod{16} \text{ if } G_d \text{ has no root mod } p, \quad 16 \mid W(p) \text{ if it has four}, && \pi_{\mathfrak p}^3 \equiv 1 \pmod 4
+\end{aligned}
+```
+
+At $`d = 43`$ and 163, let $`g`$ have four roots mod $`p`$, so that $`16 \mid W(p)`$ by (64). There is a sign $`\mu'_d(\varpi)`$ that depends only on $`\varpi \bmod 4\sqrt{-d}`$, such that for every generator $`\varpi`$ of $`\mathfrak P`$
+
+```math
+\text{(71)}\quad 32 \mid W(p) \quad \text{wherever} \quad \begin{cases} (\sigma\varpi/\mathfrak P) = \mu'_d(\varpi), & \pi_{\mathfrak p}^3 \equiv 1 \pmod 4 \\ G_d \text{ has four roots mod } p, & \pi_{\mathfrak p}^3 \equiv -1 \pmod 4 \end{cases}
+```
+
+- (69) and (70) settle $`W \bmod 16`$ at every three-root $`p \equiv 1 \pmod 4`$ at 11, 19, 67, as (65) settles $`U \bmod 8`$ at $`p \equiv 3`$. $`L(\varphi, 1) \ne 0`$ at the half where (69) gives $`W \equiv 8 \pmod{16}`$, and at the three quarters where $`G_d`$ has no root. With (58), that shows $`L(\varphi, 1) \ne 0`$ at about 13/24 of the primes $`p \equiv 1 \pmod 4`$, against a third by (58) alone. Open are the primes where $`f`$ has no root and $`\pi_{\mathfrak p}^3 \equiv 1 \pmod 4`$, a third of all, where $`v_2(W) \ge 3`$.
+- (70) is a Frobenius class, as (64) is: the roots of a fixed quartic mod $`p`$, with no generator of $`\mathfrak P`$. It is the first such law for the next power of 2 at 11, 19, 67, where (65) and (69) need spins.
+- (70) was found as a set of classes mod $`4\sqrt{-d}`$, fitted below 100,000, which held at all eight generators. The classes with $`16 \mid W`$ form a coset of index 4. Its two conditions are the symbols at $`\mathfrak P`$ of generators of two of the three primes of $`L`$ over $`\sqrt{-d}`$. The product of two of these generates a conjugate of $`\mathfrak a`$.
+- $`G_d`$ decides nothing else tried: not $`U \bmod 16`$ at $`p \equiv 3 \pmod 4`$ where the spin differs from $`\nu_d`$ or $`\mu_d`$, and not (69)'s family. Where $`G_d`$ has no root in the second line of (71), no spin law mod $`4\sqrt{-d}`$ fits either.
+- $`\nu'_d`$ was fitted below 100,000, over all eight generators of each $`\mathfrak P`$, with none against: 128 classes at each $`d`$. From 100,000 to 300,000, (69) holds at all 625, 638 and 668 primes with $`W \ne 0`$ at 11, 19, 67, with $`W \equiv 8 \pmod{16}`$ at 345, 361 and 339. The 78, 47 and 5 zeros all lie where the spin differs from $`\nu'_d`$.
+- (70) needs no fit. Below 300,000 it holds at all 1,066, 1,063 and 1,098 primes, where $`G_d`$ has no root at 800, 807 and 832. The 65, 37 and 5 zeros all lie where it has four.
+- $`\mu'_d`$ was fitted at the 94 and 82 four-root primes below 100,000 with $`\pi_{\mathfrak p}^3 \equiv 1`$, each with $`W \equiv 16 \pmod{32}`$ forcing it to be minus the spin, with none against. From 100,000 to 300,000 the spin equals $`\mu'_d`$ at 82 primes at each of 43 and 163, and $`32 \mid W`$ at all. Where it differs, $`W \equiv 16 \pmod{32}`$ at 52 of 89 and 50 of 87. Where $`\pi_{\mathfrak p}^3 \equiv -1`$, below 300,000, $`G_d`$ has four roots at 67 and 61 primes, and $`32 \mid W`$ at all. Where it has none, $`W \equiv 16 \pmod{32}`$ at 92 of 195 and 99 of 208.
+- Controls, for (69) and the first line of (71): classes mod 4 for mod $`4\sqrt{-d}`$, fitted the same way, have 1,248, 1,056, 1,496, 40 and 64 generators against in the fit. They match at 319, 408 and 332 primes, and give $`32 \mid W`$ at 66 of 82 and 71 of 82. The spin alone matches at 269, 287 and 279, and gives $`32 \mid W`$ at 53 of 89 and 48 of 87.
+- Controls, for (70): the other quartic of $`\mathfrak a`$ holds at 655, 669 and 693 primes, and $`G`$ of the next field, 11 → 19 → 67 → 11, at 769, 784 and 806. For the second line of (71): the same line where $`\pi_{\mathfrak p}^3 \equiv 1`$ gives $`32 \mid W`$ at 33 of 54 and 47 of 66.
+- (69)–(71) came from asking what (65) and (66) become at $`p \equiv 1 \pmod 4`$. [Nomoto](https://arxiv.org/abs/2207.10380), and [Adachi, Nomoto and Shii](https://arxiv.org/abs/2403.11474), give lower bounds for $`v_2`$ of central values. [Kezuka and Li](https://arxiv.org/abs/2305.08689) prove non-vanishing in the Gross family at inert primes. No source found gives (69)–(71), or ties $`L`$-values to the quartics $`G_d`$.
 
 ## Roots and spins at products of primes
 
