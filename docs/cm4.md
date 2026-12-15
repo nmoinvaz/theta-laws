@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md), the setting on [cm.md](cm.md), and $`\mathfrak n`$, $`\lambda_i`$, $`k_3`$, $`n`$, $`U(\mathfrak n)`$ and $`W(\mathfrak n)`$ on [cm2.md](cm2.md). What is checked, the controls and the scripts are on [status2.md](status2.md).
 
-(93)–(117) twist (72), (73), (83) and (84) by the S-units of $`K`$, the units outside the primes over 2 and $`d`$. At $`d = 7`$ the floor and equality come from a Rédei matrix with borders for the primes over 2, and the next power from quartic symbols, as in (86) and (87). At the five inert fields they come from the count $`n`$ of (72). Over $`\mathbb Q(\sqrt{-3})`$ they come from a Rédei matrix over $`\mathbb F_4`$, and over $`\mathbb Q(i)`$ from one over $`\mathbb F_2`$.
+(93)–(118) twist (72), (73), (83) and (84) by the S-units of $`K`$, the units outside the primes over 2 and $`d`$. At $`d = 7`$ the floor and equality come from a Rédei matrix with borders for the primes over 2, and the next power from quartic symbols, as in (86) and (87). At the five inert fields they come from the count $`n`$ of (72). Over $`\mathbb Q(\sqrt{-3})`$ they come from a Rédei matrix over $`\mathbb F_4`$, and over $`\mathbb Q(i)`$ from one over $`\mathbb F_2`$.
 
 ## S-unit twists over Q(√−7)
 
@@ -180,4 +180,19 @@ So $`V_i(\mathfrak n) \ne 0`$ wherever the product is $`-1`$. This is (110) and 
 
 - Checked at the 8,297 $`\mathfrak n`$ in this setting among 113,090 products of two, three and four primes below 100,000, 1,000,000 and 10,000,000. All 7,224 nonzero values pass, 4,192 of them at $`k + 1`$, and the product is $`1`$ at all 1,073 zeros.
 - Controls: dropping the $`b_i`$ passes at 3,119 of 7,224, and $`\mu_j = \lambda_j`$ at 3,836.
+- [Zhao](https://doi.org/10.1017/S0305004101005242) gives a combinatorial criterion for the second lowest power of 2 in $`L(1)`$ of $`y^2 = x^3 - D^2 x`$, $`D`$ a product of rational primes $`\equiv 1 \pmod 8`$. There $`\mathfrak n`$ holds both primes over each $`p_i`$, outside (117). His sequel (Acta Math. Sinica 21, 2005) counts Gaussian prime factors of $`D`$ and may meet (117) as (109) meets his lowest-power criterion. We could not read either to compare.
 - Open: kernels that meet a $`p_i \equiv 5 \pmod 8`$, where $`i\mu_y`$ need not be a square; (108); and $`u = 1`$. For (108) no product of quartic symbols of $`X\mu_y`$ and Legendre symbols, with $`X`$ and $`Z`$ among $`i^a(1 + i)^b`$, $`\mu_j = i^{t_j}\lambda_j`$ or $`(2i)^{t_j}\lambda_j`$, and a local bit, fits more than 73%.
+
+## The corank bound
+
+Each dimension of the kernel raises the floor of (93)–(115) by one power of 2 in $`V`$ and two in $`Y`$. With $`R`$, $`q`$ and $`\delta`$ of each line of (93)–(102), and $`M`$ or $`\hat M`$ and $`q`$ of each line of (111)–(115),
+
+```math
+\text{(118)}\quad v_2(V_u(\mathfrak n)) \ge k + f + \mathrm{corank}\, R, \qquad v_2(Y_u(\mathfrak n)) \ge g + 2\, \mathrm{corank}\, M
+```
+
+with $`\mathrm{corank}\, R = k + q - \delta - \mathrm{rank}\, R`$ over $`\mathbb F_2`$ and $`\mathrm{corank}\, M = k + q - \mathrm{rank}\, M`$ over $`\mathbb F_4`$. This is (85) for the twists by S-units, so a shape repeat. (110) and (116) decide its first step.
+
+- Checked at the 9,602 $`\mathfrak n`$ of (93) and the 22,094 of (111). All 96,064 values at $`d = 7`$ and all 154,736 over $`\mathbb Q(\sqrt{-3})`$ meet it. At corank 2 or 3 it is attained at 1,442 of 3,472 values at $`d = 7`$, with 1,475 zeros, and at 2,933 of 5,235 over $`\mathbb Q(\sqrt{-3})`$, with 2,005 zeros.
+- Controls: the corank with no border, and $`s = 0`$ at $`d = 7`$ or $`s`$ toggled over $`\mathbb Q(\sqrt{-3})`$, fails the bound at 51,867 and 38,620 values. Over $`\mathbb Q(i)`$ the corank of $`L + \mathrm{diag}\, s`$ in (108), and of $`L + \mathrm{diag}\, s`$ or $`L`$ in (109), fails it at 4,644 of 92,854 values among the 30,917 $`\mathfrak n`$ of (108). That matrix has no row for $`1 + i`$.
+- Open: equality at corank 2. In a separate search at $`d = 7`$, take the 106 $`\mathfrak n`$ where the three nonzero kernel vectors avoid the borders and the $`p_i \equiv 3 \pmod 4`$. There $`v_2 = k + f + 2`$ at all 12 where the product of (110) is $`-1`$ on all three, and at none of the 46 where it is $`-1`$ on one. Where it is $`-1`$ on none or two, no bilinear form on the kernel tried, with that product on the diagonal, decides it.
