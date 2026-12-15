@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md), the setting on [cm.md](cm.md), and $`\mathfrak n`$, $`\lambda_i`$, $`k_3`$, $`n`$, $`U(\mathfrak n)`$ and $`W(\mathfrak n)`$ on [cm2.md](cm2.md). What is checked, the controls and the scripts are on [status2.md](status2.md).
 
-(93)–(118) twist (72), (73), (83) and (84) by the S-units of $`K`$, the units outside the primes over 2 and $`d`$. At $`d = 7`$ the floor and equality come from a Rédei matrix with borders for the primes over 2, and the next power from quartic symbols, as in (86) and (87). At the five inert fields they come from the count $`n`$ of (72). Over $`\mathbb Q(\sqrt{-3})`$ they come from a Rédei matrix over $`\mathbb F_4`$, and over $`\mathbb Q(i)`$ from one over $`\mathbb F_2`$.
+(93)–(119) twist (72), (73), (83) and (84) by the S-units of $`K`$, the units outside the primes over 2 and $`d`$. At $`d = 7`$ the floor and equality come from a Rédei matrix with borders for the primes over 2, and the next power from quartic symbols, as in (86) and (87). At the five inert fields they come from the count $`n`$ of (72). Over $`\mathbb Q(\sqrt{-3})`$ they come from a Rédei matrix over $`\mathbb F_4`$, and over $`\mathbb Q(i)`$ from one over $`\mathbb F_2`$.
 
 ## S-unit twists over Q(√−7)
 
@@ -181,7 +181,21 @@ So $`V_i(\mathfrak n) \ne 0`$ wherever the product is $`-1`$. This is (110) and 
 - Checked at the 8,297 $`\mathfrak n`$ in this setting among 113,090 products of two, three and four primes below 100,000, 1,000,000 and 10,000,000. All 7,224 nonzero values pass, 4,192 of them at $`k + 1`$, and the product is $`1`$ at all 1,073 zeros.
 - Controls: dropping the $`b_i`$ passes at 3,119 of 7,224, and $`\mu_j = \lambda_j`$ at 3,836.
 - [Zhao](https://doi.org/10.1017/S0305004101005242) gives a combinatorial criterion for the second lowest power of 2 in $`L(1)`$ of $`y^2 = x^3 - D^2 x`$, $`D`$ a product of rational primes $`\equiv 1 \pmod 8`$. There $`\mathfrak n`$ holds both primes over each $`p_i`$, outside (117). His sequel (Acta Math. Sinica 21, 2005) counts Gaussian prime factors of $`D`$ and may meet (117) as (109) meets his lowest-power criterion. We could not read either to compare.
-- Open: kernels that meet a $`p_i \equiv 5 \pmod 8`$, where $`i\mu_y`$ need not be a square; (108); and $`u = 1`$. For (108) no product of quartic symbols of $`X\mu_y`$ and Legendre symbols, with $`X`$ and $`Z`$ among $`i^a(1 + i)^b`$, $`\mu_j = i^{t_j}\lambda_j`$ or $`(2i)^{t_j}\lambda_j`$, and a local bit, fits more than 73%.
+- Open: kernels that meet a $`p_i \equiv 5 \pmod 8`$, where $`i\mu_y`$ need not be a square; and (108). For (108) no product of quartic symbols of $`X\mu_y`$ and Legendre symbols, with $`X`$ and $`Z`$ among $`i^a(1 + i)^b`$, $`\mu_j = i^{t_j}\lambda_j`$ or $`(2i)^{t_j}\lambda_j`$, and a local bit, fits more than 73%.
+
+### The next power of 2 at u = 1 over Q(i)
+
+Let $`u = 1`$, $`k_5`$ odd and $`\mathrm{rank}\, L = k - 2`$, so that the kernel of $`L`$ holds a $`y`$ other than 0 and $`(1, \ldots, 1)`$. Of $`y`$ and its complement at most one avoids the $`p_i \equiv 5 \pmod 8`$; let $`y`$ be that one. With $`b_i`$ as in (117) and $`\lambda_y = \prod_{y_j = 0} \lambda_j`$, $`i\lambda_y`$ is a square mod $`\mathfrak p_i`$ at every $`y_i = 1`$, and
+
+```math
+\text{(119)}\quad v_2(V_1(\mathfrak n)) = k + 1 \iff \prod_{y_i = 1} (-1)^{b_i} \Bigl(\frac{i \lambda_y}{\mathfrak p_i}\Bigr)_4 = -1
+```
+
+This is (117) at $`u = 1`$, a shape repeat, with $`\lambda_j`$ in place of $`\mu_j`$.
+
+- Checked at the 8,106 $`\mathfrak n`$ in this setting among 113,090 products of two, three and four primes below 100,000, 1,000,000 and 10,000,000. All 7,002 nonzero values pass, 4,073 of them at $`k + 1`$, and the product is $`1`$ at all 1,104 zeros.
+- Controls: dropping the $`b_i`$ passes at 3,042 of 7,002, and dropping $`i`$ at 3,734.
+- Open: $`\mathfrak n`$ where both $`y`$ and its complement meet a $`p_i \equiv 5 \pmod 8`$.
 
 ## The corank bound
 
