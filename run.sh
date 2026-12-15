@@ -70,6 +70,7 @@ uv run --with numpy --with cypari2 python laws/heegner28.py --max2 100000 --max3
 uv run --with numpy --with cypari2 python laws/heegner29.py --jobs 4 > results/heegner29.txt
 uv run --with numpy --with cypari2 python laws/heegner30.py --jobs 4 > results/heegner30.txt
 uv run --with numpy --with cypari2 python laws/heegner31.py --jobs 4 > results/heegner31.txt
+uv run --with numpy --with cypari2 python laws/heegner32.py --jobs 4 > results/heegner32.txt
 $py laws/eta27.py > results/eta27.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/ringclass.py > results/ringclass.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/fermat.py > results/fermat.txt

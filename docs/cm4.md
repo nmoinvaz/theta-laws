@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md), the setting on [cm.md](cm.md), and $`\mathfrak n`$, $`\lambda_i`$, $`k_3`$, $`n`$, $`U(\mathfrak n)`$ and $`W(\mathfrak n)`$ on [cm2.md](cm2.md). What is checked, the controls and the scripts are on [status2.md](status2.md).
 
-(93)–(121) twist (72), (73), (83) and (84) by the S-units of $`K`$, the units outside the primes over 2 and $`d`$. At $`d = 7`$ the floor and equality come from a Rédei matrix with borders for the primes over 2, and the next power from quartic symbols, as in (86) and (87). At the five inert fields they come from the count $`n`$ of (72). Over $`\mathbb Q(\sqrt{-3})`$ they come from a Rédei matrix over $`\mathbb F_4`$, and over $`\mathbb Q(i)`$ from one over $`\mathbb F_2`$.
+(93)–(122) twist (72), (73), (83) and (84) by the S-units of $`K`$, the units outside the primes over 2 and $`d`$. At $`d = 7`$ the floor and equality come from a Rédei matrix with borders for the primes over 2, and the next power from quartic symbols, as in (86) and (87). At the five inert fields they come from the count $`n`$ of (72). Over $`\mathbb Q(\sqrt{-3})`$ they come from a Rédei matrix over $`\mathbb F_4`$, and over $`\mathbb Q(i)`$ from one over $`\mathbb F_2`$.
 
 ## S-unit twists over Q(√−7)
 
@@ -181,7 +181,7 @@ So $`V_i(\mathfrak n) \ne 0`$ wherever the product is $`-1`$. This is (110) and 
 - Checked at the 8,297 $`\mathfrak n`$ in this setting among 113,090 products of two, three and four primes below 100,000, 1,000,000 and 10,000,000. All 7,224 nonzero values pass, 4,192 of them at $`k + 1`$, and the product is $`1`$ at all 1,073 zeros.
 - Controls: dropping the $`b_i`$ passes at 3,119 of 7,224, and $`\mu_j = \lambda_j`$ at 3,836.
 - [Zhao](https://doi.org/10.1017/S0305004101005242) gives a combinatorial criterion for the second lowest power of 2 in $`L(1)`$ of $`y^2 = x^3 - D^2 x`$, $`D`$ a product of rational primes $`\equiv 1 \pmod 8`$. There $`\mathfrak n`$ holds both primes over each $`p_i`$, outside (117). His sequel (Acta Math. Sinica 21, 2005) counts Gaussian prime factors of $`D`$ and may meet (117) as (109) meets his lowest-power criterion. We could not read either to compare.
-- Open: kernels that meet a $`p_i \equiv 5 \pmod 8`$, where $`i\mu_y`$ need not be a square; and (108). For (108) no product of quartic symbols of $`X\mu_y`$ and Legendre symbols, with $`X`$ and $`Z`$ among $`i^a(1 + i)^b`$, $`\mu_j = i^{t_j}\lambda_j`$ or $`(2i)^{t_j}\lambda_j`$, and a local bit, fits more than 73%.
+- Open: kernels that meet a $`p_i \equiv 5 \pmod 8`$, where $`i\mu_y`$ need not be a square. (122) gives (108) and $`k_5`$ even.
 
 ### The next power of 2 at u = 1 over Q(i)
 
@@ -236,3 +236,24 @@ with $`f_u = 1`$ at $`u = 1 \pm i`$ and at $`u = 1`$, $`k_5`$ even, and $`f_u = 
 - Checked at the 30,917 $`\mathfrak n`$ of (108). All 15,407 values of (120) pass, 8,047 of them at $`k + 1`$, with 1,740 zeros. All 123,668 values meet (121); at $`\sigma \ge 2`$ it is attained at 30,736 of 61,196, with 12,070 zeros.
 - Controls: in (120) the corner 0 in place of $`\sum_i \alpha_i`$ passes at 11,270 of 15,407, and $`\mathrm{rank}\, L = k - 1`$ at 7,261. In (121), one power per dimension, $`\sigma - 1`$ for $`\lfloor \sigma/2 \rfloor`$, fails at 5,642 values.
 - Zhao's earlier paper, cited at (109), treats $`u = 1`$ at $`k_5 = 0`$, where (120) reduces to the condition above. We could not read it to compare.
+
+### The next power of 2 at u = 1 ± i over Q(i)
+
+Let $`u = 1 \pm i`$ and $`L + \mathrm{diag}\, s`$ of corank 1, so that $`\sigma = 2`$ in (121), with $`y \ne 0`$ in its kernel and every $`p_i`$ with $`y_i = 1`$ $`\equiv 1 \pmod 8`$. Let $`\lambda_y = \prod_{y_j = 0} \lambda_j`$. Then $`u\lambda_y`$ is a square mod $`\mathfrak p_i`$ at every $`y_i = 1`$, and
+
+```math
+\text{(122)}\quad v_2(V_u(\mathfrak n)) = k + 2 \iff \prod_{y_i = 1} \Bigl(\frac{u \lambda_y}{\mathfrak p_i}\Bigr)_4 = -1
+```
+
+at both parities of $`k_5`$. At $`u = i`$, $`k_5`$ even, in the same setting and with $`b_i`$ of (117),
+
+```math
+v_2(V_i(\mathfrak n)) = k + 1 \iff \prod_{y_i = 1} (-1)^{b_i} \Bigl(\frac{\lambda_y}{\mathfrak p_i}\Bigr)_4 = -1
+```
+
+At $`k_5`$ odd this is (117): there $`\sum_{y_j = 0} a_j`$ is odd, so $`(i\mu_y/\mathfrak p_i)_4 = (\lambda_y/\mathfrak p_i)_4`$. At $`k_5 = 0`$ the setting is $`\mathrm{rank}\, L = k - 1`$ with $`y = (1, \ldots, 1)`$, and the product is $`(-1)^{\sum_i b_i}`$. At one prime $`p \equiv 1 \pmod 8`$ with $`(u/\mathfrak p) = 1`$, (122) says $`v_2(V_u(\mathfrak p)) = 3 \iff (u/\mathfrak p)_4 = -1`$. So the values are nonzero wherever the product is $`-1`$. (122) is (110), (116) and (117) at $`u = 1 \pm i`$, a shape repeat, the first of them with no term at the prime over 2.
+
+- Checked at the 16,470 $`\mathfrak n`$ in a setting among 117,873: every prime below 100,000, and products of two, three and four below 100,000, 1,000,000 and 10,000,000. At $`u = 1 \pm i`$ all 11,101 nonzero values pass, 6,485 of them at $`k + 2`$, and the product is $`1`$ at all 1,824 zeros. At $`u = i`$, $`k_5`$ even, all 9,106 pass, 5,193 at $`k + 1`$, and all 1,283 zeros.
+- Controls: at $`1 \pm i`$, the conjugate unit passes at 5,043 of 11,101, $`u`$ dropped at 4,005 of the 7,905 values where $`\lambda_y`$ is a square, the $`b_i`$ of (117) added at 5,043, and $`\mu_j = i^{a_j}\lambda_j`$ at 2,109 of the 4,748 at $`k_5`$ odd; at $`k_5`$ even it agrees. At $`u = i`$, the $`b_i`$ dropped passes at 3,961 of 9,106, and (117) as stated at 4,746.
+- Found by solving over $`\mathbb F_2`$ for a rule affine in the quartic symbol of $`D/d`$ over the support of the second Selmer element $`d`$, and in bits of the $`\lambda_j`$ mod 16 summed over the support and over its complement, with their products.
+- Open: kernels that meet a $`p_i \equiv 5 \pmod 8`$, at every $`u`$; and $`u = 1`$ at $`k_5`$ even, where the Selmer element can be $`i`$ times a product of $`\lambda_j`$. There no rule in that span fits, nor with the Legendre terms $`\sum f_i g_j c_{ij}`$ over the support and its complement added. One fit, at $`u = i`$, $`k_5`$ odd, failed on new $`\mathfrak n`$ at 1,837 of 6,010.

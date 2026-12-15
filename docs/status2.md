@@ -33,6 +33,7 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | (119) | checked | 8,106 $`\mathfrak n`$ over $`\mathbb Q(i)`$ at $`\mathrm{rank}\, L = k - 2`$: products of two, three and four primes below 100,000, 1,000,000, 10,000,000; all 7,002 nonzero values, 4,073 at the next power, and all 1,104 zeros | $`b`$ dropped: 3,042; $`i`$ dropped: 3,734 |
 | (120) | checked | the 30,917 $`\mathfrak n`$ of (108); at $`u = 1`$, $`k_5`$ even, all 15,407 values, 8,047 at the floor, 1,740 zeros; the kernel of $`S_u`$ is the local Selmer group at all 123,668 values | corner 0: 11,270; $`\mathrm{rank}\, L = k - 1`$: 7,261 |
 | (121) | checked | the same; all 123,668 values at every $`u`$, attained at $`\sigma \ge 2`$ at 30,736 of 61,196, 12,070 zeros | $`\sigma - 1`$ for $`\lfloor \sigma/2 \rfloor`$: 5,642 fail |
+| (122) | checked | 16,470 $`\mathfrak n`$ over $`\mathbb Q(i)`$ at $`\sigma = 2`$: primes below 100,000, products of two, three and four below 100,000, 1,000,000, 10,000,000; at $`1 \pm i`$ all 11,101 nonzero values, 6,485 at the next power, and all 1,824 zeros; at $`i`$, $`k_5`$ even, all 9,106, 5,193, and all 1,283 zeros | conjugate unit: 5,043 of 11,101; $`u`$ dropped: 4,005 of 7,905; at $`i`$, $`b`$ dropped: 3,961 of 9,106 |
 
 | Script | Laws | Output |
 |---|---|---|
@@ -46,5 +47,6 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | [heegner29.py](../laws/heegner29.py) | (118) | [heegner29.txt](../results/heegner29.txt) |
 | [heegner30.py](../laws/heegner30.py) | (119) | [heegner30.txt](../results/heegner30.txt) |
 | [heegner31.py](../laws/heegner31.py) | (120), (121) | [heegner31.txt](../results/heegner31.txt) |
+| [heegner32.py](../laws/heegner32.py) | (122) | [heegner32.txt](../results/heegner32.txt) |
 
 Shared code: [twist.py](../laws/twist.py) for twists over $`\mathbb Q(\sqrt{-d})`$, $`d \equiv 3 \pmod 4`$, by S-units and Rédei matrices, [gaussian.py](../laws/gaussian.py) for twists of $`y^2 = x^3 - x`$ over $`\mathbb Q(i)`$, and [eisenstein.py](../laws/eisenstein.py) for twists of $`y^2 = x^3 + 1`$ over $`\mathbb Q(\sqrt{-3})`$.
