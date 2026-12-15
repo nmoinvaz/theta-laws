@@ -1,0 +1,12 @@
+# K = Q(i): 30917 𝔫, one prime below 50,000, two, three and four below 50,000, 300,000, 3,000,000, all conjugates but the first; values within 7.3e-10 of an integer; conductors 2^c, c = 1 odd 3, 1 even 3, 1+i odd 5, 1+i even 5, 1−i odd 5, 1−i even 5, i odd 4, i even 4
+# the kernel of S_u is the local (1 + i)-Selmer group at 123668 of 123668 values
+(120) u = 1, k₅ even, v₂ ≥ k + 1, equality ⟺ σ = 1: 1: 1257 of 1257, at the floor 631, zeros 59, k₅ = 0 at 1257; 2: 1826 of 1826, at the floor 1153, zeros 119, k₅ = 0 at 444; 3: 4324 of 4324, at the floor 2234, zeros 522, k₅ = 0 at 124; 4: 8000 of 8000, at the floor 4029, zeros 1040, k₅ = 0 at 0; controls, corner 0 11270, rank L = k − 1 7261 of 15407
+(109) at u = i, k₅ even, v₂ ≥ k, equality ⟺ det(L + diag s) = 1: 15407 of 15407, at the floor 7678, of them at k₅ = 0 0
+(121) u = 1, k₅ even, v₂ ≥ k + 1 + ⌊σ/2⌋: 15407 of 15407; at σ ≥ 2 attained at 3753 of 7360, zeros 1740; controls, corank of L + diag s 5423, σ − 1 14720
+(121) u = 1, k₅ odd, v₂ ≥ k + 0 + ⌊σ/2⌋: 15510 of 15510; at σ ≥ 2 attained at 3673 of 7198, zeros 1288; controls, corank of L + diag s 3270, σ − 1 14784
+(121) u = i, k₅ even, v₂ ≥ k + 0 + ⌊σ/2⌋: 15407 of 15407; at σ ≥ 2 attained at 3646 of 7729, zeros 1297; controls, corank of L + diag s 15096, σ − 1 15096
+(121) u = i, k₅ odd, v₂ ≥ k + 0 + ⌊σ/2⌋: 15510 of 15510; at σ ≥ 2 attained at 3475 of 7014, zeros 1251; controls, corank of L + diag s 14882, σ − 1 14882
+(121) u = 1+i, k₅ even, v₂ ≥ k + 1 + ⌊σ/2⌋: 15407 of 15407; at σ ≥ 2 attained at 3984 of 7609, zeros 1492; controls, corank of L + diag s 14605, σ − 1 14605
+(121) u = 1+i, k₅ odd, v₂ ≥ k + 1 + ⌊σ/2⌋: 15510 of 15510; at σ ≥ 2 attained at 3825 of 7637, zeros 1590; controls, corank of L + diag s 14816, σ − 1 14816
+(121) u = 1−i, k₅ even, v₂ ≥ k + 1 + ⌊σ/2⌋: 15407 of 15407; at σ ≥ 2 attained at 4353 of 8265, zeros 1674; controls, corank of L + diag s 14306, σ − 1 14306
+(121) u = 1−i, k₅ odd, v₂ ≥ k + 1 + ⌊σ/2⌋: 15510 of 15510; at σ ≥ 2 attained at 4027 of 8384, zeros 1738; controls, corank of L + diag s 14817, σ − 1 14817

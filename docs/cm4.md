@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md), the setting on [cm.md](cm.md), and $`\mathfrak n`$, $`\lambda_i`$, $`k_3`$, $`n`$, $`U(\mathfrak n)`$ and $`W(\mathfrak n)`$ on [cm2.md](cm2.md). What is checked, the controls and the scripts are on [status2.md](status2.md).
 
-(93)–(119) twist (72), (73), (83) and (84) by the S-units of $`K`$, the units outside the primes over 2 and $`d`$. At $`d = 7`$ the floor and equality come from a Rédei matrix with borders for the primes over 2, and the next power from quartic symbols, as in (86) and (87). At the five inert fields they come from the count $`n`$ of (72). Over $`\mathbb Q(\sqrt{-3})`$ they come from a Rédei matrix over $`\mathbb F_4`$, and over $`\mathbb Q(i)`$ from one over $`\mathbb F_2`$.
+(93)–(121) twist (72), (73), (83) and (84) by the S-units of $`K`$, the units outside the primes over 2 and $`d`$. At $`d = 7`$ the floor and equality come from a Rédei matrix with borders for the primes over 2, and the next power from quartic symbols, as in (86) and (87). At the five inert fields they come from the count $`n`$ of (72). Over $`\mathbb Q(\sqrt{-3})`$ they come from a Rédei matrix over $`\mathbb F_4`$, and over $`\mathbb Q(i)`$ from one over $`\mathbb F_2`$.
 
 ## S-unit twists over Q(√−7)
 
@@ -165,8 +165,8 @@ and $`V_u \ne 0`$ wherever they give equality.
 - Checked at 30,917 $`\mathfrak n`$: every prime $`\equiv 1 \pmod 4`$ below 50,000, and products of two, three and four below 50,000, 300,000 and 3,000,000 at every choice of conjugates but the first. All 92,844 values pass, within $`7.3 \cdot 10^{-10}`$ of an integer: 61,834 of (108) and 31,020 of (109), with 29,939 and 16,808 at the floor and 6,494 and 2,539 zeros.
 - $`c_{ij} = c_{ji}`$ at every pair, as primary elements have quadratic reciprocity without sign. So $`L`$ is the Laplacian of a graph on the $`\mathfrak p_i`$, and (109) at $`u = 1`$ says the graph has an odd number of spanning trees.
 - Controls, against the same floor: $`s = 0`$ passes at 31,895 of 61,834 values of (108) and 7,014 of 15,510 of (109) at $`u = i`$. The $`s`$ of the other unit, $`1 \mp i`$ for $`1 \pm i`$ and $`1 + i`$ for $`i`$, passes at 30,676 and 8,191. At $`u = 1`$, $`\mathrm{rank}\, L = k`$ for $`k - 1`$ passes at 7,198 of 15,510, and $`\det(L + \mathrm{diag}\, m) = 1`$, with $`m_i = [p_i \equiv 5 \pmod 8]`$, at 9,642.
-- Open: $`u = 1`$ and $`u = i`$ at $`k_5`$ even. No rank of a matrix with up to two borders fits them, against floors per $`k`$ and $`k_5`$. There the floor of $`u = i`$ is $`k + 1`$ where $`k_5 = 0`$ and $`k`$ where $`k_5 > 0`$.
-- [Zhao](https://doi.org/10.1017/S0305004102006436) gives a lower bound and a combinatorial criterion for the lowest power of 2 in $`L(1)`$ of $`y^2 = x^3 - (2D)^2 x`$, $`D`$ a product of distinct odd Gaussian primes. As $`4D^2/(-D^2) = (1 + i)^4`$, that curve is the twist by $`i\pi_{\mathfrak n}`$, so (109) at $`u = i`$ is probably the case $`k_5`$ odd of his criterion. We could not read the paper to compare. His earlier paper treats $`D = (\pi_1 \cdots \pi_n)^2`$ with every $`\pi_i \equiv 1 \pmod 4`$: $`u = 1`$ at $`k_5 = 0`$, inside the open case and outside (109). [Nomoto](https://arxiv.org/abs/2207.10380) gives a lower bound for $`y^2 = x^3 + Dx`$ with $`D`$ prime to 2, outside (108).
+- At $`k_5`$ even, (120) gives $`u = 1`$, and (109) at $`u = i`$ holds as stated, never at $`k_5 = 0`$, where the floor is $`k + 1`$ by (121).
+- [Zhao](https://doi.org/10.1017/S0305004102006436) gives a lower bound and a combinatorial criterion for the lowest power of 2 in $`L(1)`$ of $`y^2 = x^3 - (2D)^2 x`$, $`D`$ a product of distinct odd Gaussian primes. As $`4D^2/(-D^2) = (1 + i)^4`$, that curve is the twist by $`i\pi_{\mathfrak n}`$, so (109) at $`u = i`$ is probably the case $`k_5`$ odd of his criterion. We could not read the paper to compare. His earlier paper treats $`D = (\pi_1 \cdots \pi_n)^2`$ with every $`\pi_i \equiv 1 \pmod 4`$: $`u = 1`$ at $`k_5 = 0`$, a case of (120). [Nomoto](https://arxiv.org/abs/2207.10380) gives a lower bound for $`y^2 = x^3 + Dx`$ with $`D`$ prime to 2, outside (108).
 
 ### The next power of 2 over Q(i)
 
@@ -208,5 +208,31 @@ Each dimension of the kernel raises the floor of (93)–(115) by one power of 2 
 with $`\mathrm{corank}\, R = k + q - \delta - \mathrm{rank}\, R`$ over $`\mathbb F_2`$ and $`\mathrm{corank}\, M = k + q - \mathrm{rank}\, M`$ over $`\mathbb F_4`$. This is (85) for the twists by S-units, so a shape repeat. (110) and (116) decide its first step.
 
 - Checked at the 9,602 $`\mathfrak n`$ of (93) and the 22,094 of (111). All 96,064 values at $`d = 7`$ and all 154,736 over $`\mathbb Q(\sqrt{-3})`$ meet it. At corank 2 or 3 it is attained at 1,442 of 3,472 values at $`d = 7`$, with 1,475 zeros, and at 2,933 of 5,235 over $`\mathbb Q(\sqrt{-3})`$, with 2,005 zeros.
-- Controls: the corank with no border, and $`s = 0`$ at $`d = 7`$ or $`s`$ toggled over $`\mathbb Q(\sqrt{-3})`$, fails the bound at 51,867 and 38,620 values. Over $`\mathbb Q(i)`$ the corank of $`L + \mathrm{diag}\, s`$ in (108), and of $`L + \mathrm{diag}\, s`$ or $`L`$ in (109), fails it at 4,644 of 92,854 values among the 30,917 $`\mathfrak n`$ of (108). That matrix has no row for $`1 + i`$.
+- Controls: the corank with no border, and $`s = 0`$ at $`d = 7`$ or $`s`$ toggled over $`\mathbb Q(\sqrt{-3})`$, fails the bound at 51,867 and 38,620 values. Over $`\mathbb Q(i)`$ the corank of $`L + \mathrm{diag}\, s`$ in (108), and of $`L + \mathrm{diag}\, s`$ or $`L`$ in (109), fails it at 4,644 of 92,854 values among the 30,917 $`\mathfrak n`$ of (108). That matrix has no row for $`1 + i`$; (121) gives the bound there.
 - Open: equality at corank 2. In a separate search at $`d = 7`$, take the 106 $`\mathfrak n`$ where the three nonzero kernel vectors avoid the borders and the $`p_i \equiv 3 \pmod 4`$. There $`v_2 = k + f + 2`$ at all 12 where the product of (110) is $`-1`$ on all three, and at none of the 46 where it is $`-1`$ on one. Where it is $`-1`$ on none or two, no bilinear form on the kernel tried, with that product on the diagonal, decides it.
+
+## The Selmer matrix over Q(i)
+
+With $`L`$, $`s`$ and $`k_5`$ of (108) and (109), let $`m_i = [(i/\mathfrak p_i) = -1]`$, that is $`p_i \equiv 5 \pmod 8`$, and $`\alpha_i = [((1 - i)/\mathfrak p_i) = -1]`$. Let $`S_u`$ be the matrix over $`\mathbb F_2`$ with one more column than rows
+
+```math
+S_u = (L + \mathrm{diag}\, s \mid s) \ \ \text{at } u = i, 1 \pm i, \qquad S_1 = (L \mid m) \ \ \text{at } k_5 \text{ odd}, \qquad S_1 = \begin{pmatrix} L & m \\ m^{\mathsf T} & \sum_i \alpha_i \end{pmatrix} \ \ \text{at } k_5 \text{ even}
+```
+
+and $`\sigma = k + 1 - \mathrm{rank}\, S_u`$. With $`V_1`$ at $`k_5`$ even normalized by $`(c, t) = (3, 3)`$,
+
+```math
+\begin{aligned}
+&\text{(120)}\quad v_2(V_1(\mathfrak n)) \ge k + 1, \quad v_2(V_1(\mathfrak n)) = k + 1 \iff \sigma = 1, && u = 1, \ k_5 \text{ even} \\
+&\text{(121)}\quad v_2(V_u(\mathfrak n)) \ge k + f_u + \lfloor \sigma/2 \rfloor, && \text{every } u \text{ and } k_5
+\end{aligned}
+```
+
+with $`f_u = 1`$ at $`u = 1 \pm i`$ and at $`u = 1`$, $`k_5`$ even, and $`f_u = 0`$ at $`u = i`$ and at $`u = 1`$, $`k_5`$ odd. So $`V_1(\mathfrak n) \ne 0`$ wherever $`\sigma = 1`$ in (120).
+
+- $`S_u`$ is the Selmer matrix of the descent by $`1 + i`$ on the twist $`y^2 = x^3 - D^2 x`$, $`D = u\pi_{\mathfrak n}`$. Its kernel is the Selmer group in coordinates on $`\lambda_1, \ldots, \lambda_k`$ and one unit, $`u`$ at $`u \ne 1`$ and $`i`$ at $`u = 1`$, so $`\sigma`$ is its dimension and $`D`$ lies in it. The script builds the group from the local conditions at every value: $`d`$ a square mod $`\mathfrak p_i`$ where $`\mathfrak p_i \nmid d`$ and $`D/d`$ a square where $`\mathfrak p_i \mid d`$, and $`d`$ in the image of $`x \mapsto x`$ mod squares on the twist over $`\mathbb Q_2(i)`$, found by a search for points. The kernel of $`S_u`$ is that group at all 123,668 values. The row of $`S_1`$ at $`k_5`$ even is the one condition at $`1 + i`$ that the rows at the $`\mathfrak p_i`$ do not imply.
+- At $`u \ne 1`$, $`(L + \mathrm{diag}\, s)\mathbf 1 = s`$, so $`\sigma = 1 \iff \det(L + \mathrm{diag}\, s) = 1`$: (108) and (109). At $`u = 1`$, $`k_5`$ odd, $`\sigma = 1 \iff \mathrm{rank}\, L = k - 1`$: (109). At $`k_5 = 0`$, $`m = 0`$, and (120) asks $`\mathrm{rank}\, L = k - 1`$ and $`\sum_i \alpha_i`$ odd.
+- (121) is (118) over $`\mathbb Q(i)`$, a shape repeat at half the rate: two dimensions of the Selmer group add one power of 2. It explains the floor $`k + 1`$ of $`u = i`$ at $`k_5 = 0`$: there $`s = m = 0`$, so $`\sigma \ge 2`$.
+- Checked at the 30,917 $`\mathfrak n`$ of (108). All 15,407 values of (120) pass, 8,047 of them at $`k + 1`$, with 1,740 zeros. All 123,668 values meet (121); at $`\sigma \ge 2`$ it is attained at 30,736 of 61,196, with 12,070 zeros.
+- Controls: in (120) the corner 0 in place of $`\sum_i \alpha_i`$ passes at 11,270 of 15,407, and $`\mathrm{rank}\, L = k - 1`$ at 7,261. In (121), one power per dimension, $`\sigma - 1`$ for $`\lfloor \sigma/2 \rfloor`$, fails at 5,642 values.
+- Zhao's earlier paper, cited at (109), treats $`u = 1`$ at $`k_5 = 0`$, where (120) reduces to the condition above. We could not read it to compare.
