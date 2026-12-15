@@ -1,0 +1,10 @@
+# 15442 𝔫, |W| within 2.4e-12 of 1
+(132) u = 1, k₃ even, c = -1: 7750 of 7750, zeros 785; controls, no (√−2/𝔫) 3874, −(−1)^v throughout 7750, D for D̄ 0
+(132) u = -1, k₃ even, c = -1: 7750 of 7750, zeros 687; controls, no (√−2/𝔫) 3874, −(−1)^v throughout 7750, D for D̄ 0
+(132) u = sqrt-2, k₃ even, c = +1: 7750 of 7750, zeros 364; controls, no (√−2/𝔫) 3874, −(−1)^v throughout 7750, D for D̄ 0
+(132) u = -sqrt-2, k₃ even, c = +1: 7750 of 7750, zeros 357; controls, no (√−2/𝔫) 3874, −(−1)^v throughout 7750, D for D̄ 0
+(132) u = 1, k₃ odd, c = -1: 7692 of 7692, zeros 519; controls, no (√−2/𝔫) 3844, −(−1)^v throughout 0, D for D̄ 0
+(132) u = -1, k₃ odd, c = +1: 7692 of 7692, zeros 289; controls, no (√−2/𝔫) 3844, −(−1)^v throughout 7692, D for D̄ 0
+(132) u = sqrt-2, k₃ odd, c = -1: 7692 of 7692, zeros 387; controls, no (√−2/𝔫) 3844, −(−1)^v throughout 7692, D for D̄ 0
+(132) u = -sqrt-2, k₃ odd, c = -1: 7692 of 7692, zeros 372; controls, no (√−2/𝔫) 3844, −(−1)^v throughout 7692, D for D̄ 0
+# all: 61768 of 61768, zeros 3760; controls, no (√−2/𝔫) 30872, −(−1)^v throughout 54076, D for D̄ 0

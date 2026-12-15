@@ -117,7 +117,7 @@ def init():
     ETA2 = abs(e) ** 2                                                   # |η(√−2)|²
 
 
-def lval(ps, rs, t, c):
+def lval(ps, rs, t, c, phase=False):
     sq = math.sqrt(8 * 2 ** c * math.prod(ps))
     M = int(12 * sq) + 10
     an = np.zeros(M + 1, dtype=complex)
@@ -144,7 +144,7 @@ def lval(ps, rs, t, c):
     a1, b1 = half(1.0)
     a2, b2 = half(1.25)
     w = (a1 - a2) / (b2 - b1)                                            # the root number, from two cuts
-    return a1 + w * b1
+    return (a1 + w * b1, w) if phase else a1 + w * b1
 
 
 def job(w):

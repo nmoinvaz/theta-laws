@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md). What is checked, the controls and the scripts are on [status2.md](status2.md).
 
-(131) gives the root number of the twists of (93)–(125) in closed form, at $`L = 0`$ too. As $`L(\varphi, 1) = W\, \overline{L(\varphi, 1)}`$, it fixes the phase of every value: $`L(\varphi, 1)^2 = W \lvert L(\varphi, 1) \rvert^2`$. It is a root-number law, not the shape of BSD.
+(131) and (132) give the root number of the twists of (93)–(125) and of (77)–(80) in closed form, at $`L = 0`$ too. As $`L(\varphi, 1) = W\, \overline{L(\varphi, 1)}`$, they fix the phase of every value: $`L(\varphi, 1)^2 = W \lvert L(\varphi, 1) \rvert^2`$. They are root-number laws, not the shape of BSD, and (132) is (131) over $`\mathbb Q(\sqrt{-2})`$, a shape repeat.
 
 ## S-unit twists at d = 7 and the inert fields
 
@@ -28,3 +28,17 @@ with $`(-d/2)`$ the Kronecker symbol, $`+1`$ at $`d = 7`$ and $`-1`$ at the iner
 
 - Controls: without $`(z_7/\bar z_7)^s`$ fails at all 15,756 values with $`s \ne 0`$. Without $`(-1)^{[d \mid N(D)]}`$ passes at 50,352 of 201,352, the values with $`d \nmid N(D)`$. $`D`$ for $`\bar D`$ passes at none.
 - It should follow from Tate's local root numbers at the primes over 2 and $`d`$, which the script does not compute.
+
+## S-unit twists over Q(√−2)
+
+With $`\mathfrak n`$, $`k_3`$, $`u`$, $`\varphi_u`$ and its conductor $`(\sqrt{-2})^t \mathfrak n`$ of (77)–(80), let $`\lambda_i`$ be the generator of $`\mathfrak p_i`$ with $`\varepsilon_E(\lambda_i) = 1`$, so that $`\lambda_i`$ is the Frobenius of $`E`$ at $`\mathfrak p_i`$. Let $`D = u \sqrt{-2}^{\,[k_3 \text{ odd}]} \lambda_1 \cdots \lambda_k`$ and $`W`$ the root number of $`\varphi_u`$. Then
+
+```math
+\text{(132)}\quad W\, \frac{\bar D}{\lvert D \rvert} = -(-1)^{[t > 0]\, v_{\sqrt{-2}}(D)} \left(\frac{\sqrt{-2}}{\mathfrak n}\right)
+```
+
+$`t = 0`$ only at $`u = 1`$ with $`k_3`$ odd, the one character unramified at $`\sqrt{-2}`$. So the constant is $`-1`$ at $`u = \pm 1`$ with $`k_3`$ even and at $`u = 1, \pm\sqrt{-2}`$ with $`k_3`$ odd, and $`+1`$ at $`u = \pm\sqrt{-2}`$ with $`k_3`$ even and $`u = -1`$ with $`k_3`$ odd.
+
+- $`\mathfrak n`$ runs over one prime below 100,000 and products of two, three and four below 100,000, 300,000 and 2,000,000, with all choices of conjugates but the first. $`\lvert W \rvert`$ is within $`2.4 \cdot 10^{-12}`$ of 1.
+- Checked at 15,442 $`\mathfrak n`$: all 61,768 values of the 4 units at both parities pass, 3,760 of them 0.
+- Controls: without $`(\sqrt{-2}/\mathfrak n)`$ passes at 30,872. Without $`[t > 0]`$ fails at all 7,692 values of $`u = 1`$, $`k_3`$ odd. $`D`$ for $`\bar D`$ passes at none.

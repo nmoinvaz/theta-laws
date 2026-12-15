@@ -43,6 +43,7 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | (129) | checked | the same; all 171,046 nonzero, 116,632 at the floor | $`2 v_2(Nu)`$ for $`v_2(Nu)`$: 166,043; $`2 \sum v_2(c_v)`$: 149,399; torsion dropped: 170,292 |
 | (130) | checked | the same; $`W^3`$ at all 190,960, the sixth power at all 171,046 nonzero; $`\psi_D`$ against point counts at all 790,900 traces | $`(-1)^{f_3 + 1}`$: 0; $`(-1)^{f_2}`$: 74,992; $`\bar D`$ for $`D`$: 2,174 |
 | (131) | checked | 22,543 $`\mathfrak n`$ at $`d = 7, 11, 19, 43, 67, 163`$: one prime below 20,000, products of two below 20,000 and of three below 100,000; all 201,352 values of every unit at both parities, 9,669 zeros | without $`(z_7/\bar z_7)^s`$: 0 of 15,756 with $`s \ne 0`$; without $`(-1)^{[d \mid N(D)]}`$: 50,352; $`D`$ for $`\bar D`$: 0 |
+| (132) | checked | 15,442 $`\mathfrak n`$ over $`\mathbb Q(\sqrt{-2})`$: one prime below 100,000, products of two, three and four below 100,000, 300,000 and 2,000,000; all 61,768 values of the 4 units at both parities, 3,760 zeros | without $`(\sqrt{-2}/\mathfrak n)`$: 30,872; without $`[t > 0]`$: 0 of 7,692 at $`u = 1`$, $`k_3`$ odd; $`D`$ for $`\bar D`$: 0 |
 
 | Script | Laws | Output |
 |---|---|---|
@@ -63,5 +64,6 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | [heegner36.py](../laws/heegner36.py) | (126), (127) | [heegner36.txt](../results/heegner36.txt) |
 | [heegner37.py](../laws/heegner37.py) | (128), (129), (130) | [heegner37.txt](../results/heegner37.txt) |
 | [heegner38.py](../laws/heegner38.py) | (131) | [heegner38.txt](../results/heegner38.txt) |
+| [heegner39.py](../laws/heegner39.py) | (132) | [heegner39.txt](../results/heegner39.txt) |
 
 Shared code: [twist.py](../laws/twist.py) for twists over $`\mathbb Q(\sqrt{-d})`$, $`d \equiv 3 \pmod 4`$, by S-units and Rédei matrices, [gaussian.py](../laws/gaussian.py) for twists of $`y^2 = x^3 - x`$ over $`\mathbb Q(i)`$, [eisenstein.py](../laws/eisenstein.py) for twists of $`y^2 = x^3 + 1`$ over $`\mathbb Q(\sqrt{-3})`$, [qtwist.py](../laws/qtwist.py) for quartic twists of $`y^2 = x^3 - x`$ over $`\mathbb Q(i)`$, and [stwist.py](../laws/stwist.py) for sextic twists of $`y^2 = x^3 + 1`$ over $`\mathbb Q(\sqrt{-3})`$.
