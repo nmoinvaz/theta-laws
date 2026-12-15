@@ -33,6 +33,7 @@ Over $`\mathbb{Q}(i)`$, (24) and (25) do the same with a quartic character in th
 - [Every CM curve over Q: Rédei matrices](docs/cm3.md): (77)–(87), twists by products of primes at $`d = 2`$ and $`d = 7`$ by a determinant over $`\mathbb F_2`$.
 - [Every CM curve over Q: twists by S-units](docs/cm4.md): (93)–(125), twists by units outside 2 and $`d`$ at $`d = 7`$, at the inert fields, over $`\mathbb Q(\sqrt{-3})`$ and over $`\mathbb Q(i)`$.
 - [Quartic and sextic twists](docs/cm5.md): (126) and (127), every quartic twist of $`y^2 = x^3 - x`$ over $`\mathbb Q(i)`$, its floor by the $`(1+i)`$-Selmer group and its root number.
+- [Root numbers of the S-unit twists](docs/cm6.md): (131), the root number of every twist of (93)–(125) in closed form, at $`L = 0`$ too.
 - [Lifts to p²](docs/lifts.md): (18).
 - [Status](docs/status.md): what is proved, what is checked and where, the controls, and the scripts; (93) on are on [status2.md](docs/status2.md).
 

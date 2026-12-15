@@ -208,8 +208,9 @@ def legtab(p):
     return TABS[p]
 
 
-def values(F, ps, rs, fams, j=0):
-    """X_j for each family (T, ex₂, e) at 𝔫 = Π (p_i, ω − r_i)"""
+def values(F, ps, rs, fams, j=0, phase=False):
+    """X_j for each family (T, ex₂, e) at 𝔫 = Π (p_i, ω − r_i); with phase, (X_j as a complex number, the root
+    number)"""
     d, c = F.d, F.c
     sd = math.sqrt(d)
     Nn = math.prod(ps)
@@ -259,8 +260,8 @@ def values(F, ps, rs, fams, j=0):
         a1, b1 = half(1.0)
         a2, b2 = half(1.25)
         w_ = (a1 - a2) / (b2 - b1)
-        out.append(math.factorial(j) * N ** ((2 * j + 1) / 4) * abs(a1 + w_ * b1)
-                   / (math.pi ** (j + 1) * F.eta2 ** (2 * j + 1)))
+        x = math.factorial(j) * N ** ((2 * j + 1) / 4) * (a1 + w_ * b1) / (math.pi ** (j + 1) * F.eta2 ** (2 * j + 1))
+        out.append((x, w_) if phase else abs(x))
     return out
 
 
