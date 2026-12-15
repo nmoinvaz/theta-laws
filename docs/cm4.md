@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md), the setting on [cm.md](cm.md), and $`\mathfrak n`$, $`\lambda_i`$, $`k_3`$, $`n`$, $`U(\mathfrak n)`$ and $`W(\mathfrak n)`$ on [cm2.md](cm2.md). What is checked, the controls and the scripts are on [status2.md](status2.md).
 
-(93)–(115) twist (72), (73), (83) and (84) by the S-units of $`K`$, the units outside the primes over 2 and $`d`$. At $`d = 7`$ the floor and equality come from a Rédei matrix with borders for the primes over 2, and the next power from quartic symbols, as in (86) and (87). At the five inert fields they come from the count $`n`$ of (72). Over $`\mathbb Q(\sqrt{-3})`$ they come from a Rédei matrix over $`\mathbb F_4`$, and over $`\mathbb Q(i)`$ from one over $`\mathbb F_2`$.
+(93)–(116) twist (72), (73), (83) and (84) by the S-units of $`K`$, the units outside the primes over 2 and $`d`$. At $`d = 7`$ the floor and equality come from a Rédei matrix with borders for the primes over 2, and the next power from quartic symbols, as in (86) and (87). At the five inert fields they come from the count $`n`$ of (72). Over $`\mathbb Q(\sqrt{-3})`$ they come from a Rédei matrix over $`\mathbb F_4`$, and over $`\mathbb Q(i)`$ from one over $`\mathbb F_2`$.
 
 ## S-unit twists over Q(√−7)
 
@@ -126,6 +126,21 @@ So $`L(\varphi_u, 1) \ne 0`$ wherever the determinant is not 0. At one prime $`p
 - The forms were found by searching every $`M`$ and $`\hat M`$ over bits of $`\lambda_i \bmod 8`$ and $`p_i \bmod 12`$, the quadratic and cubic symbols of 2 and their sums, with up to one border and $`e \in \mathbb F_4`$, against one floor for each $`k`$. The four lines of (115) are two pairs of conjugates. Conjugation fixes $`c_{ij}`$, takes $`\ell`$ to $`\ell + m`$, and acts on $`\mathcal O/2`$ as $`x \mapsto x^2`$.
 - Open: $`u = \pm\sqrt{-3}`$ where $`k_3`$ is even. There the floor depends on whether some $`p_i \equiv 7 \pmod{12}`$: it is $`2k + 2`$ where none is and $`2k`$ where one is.
 - Qiu ([arXiv:1003.5289](https://arxiv.org/abs/1003.5289), and Proc. Roy. Soc. Edinburgh 2003) bounds $`L(1)`$ of $`y^2 = x^3 + D^3`$ from below, for $`D = \pi_1 \cdots \pi_n`$ with $`\pi_i \equiv 1 \pmod{12}`$: the twist by $`\pi_{\mathfrak n}`$ at $`k_3 = 0`$, a case of (111). No source found gives a criterion for equality or the twists by $`u \ne 1`$.
+
+### The next power of 2 over Q(√−3)
+
+Let $`M`$, or $`\hat M`$ where the law has a border, have rank one less than full, with its left kernel spanned by $`y \in \{0, 1\}^k`$, extended by 0 at the border. Let every $`p_i`$ with $`y_i = 1`$ be $`\equiv 1 \pmod{12}`$. Let $`a_i = [A_i \equiv \pm 3 \pmod 8]`$, $`\mu_j = (-1)^{\ell_j} \lambda_j`$ and $`\mu_y = \prod_{y_j = 0} \mu_j`$. Then the arguments below are squares mod $`\mathfrak p_i`$, and
+
+```math
+\text{(116)}\quad v_2(Y_u(\mathfrak n)) = g + 2 \iff \prod_{y_i = 1} (-1)^{a_i} \Bigl(\frac{X \mu_y}{\mathfrak p_i}\Bigr)_4 \Bigl(\frac{Z}{\mathfrak p_i}\Bigr) = -1
+```
+
+with $`X = u`$ and $`Z = 2`$ where $`k_3`$ is odd, and $`X = u\sqrt{-3}`$ and $`Z = \sqrt{-3}`$ where it is even. So $`Y_u(\mathfrak n) \ne 0`$ wherever the product is $`-1`$. This is (110) with the inert prime 2 for $`\bar z_7`$ and $`\sqrt{-3}`$ for $`\sqrt{-7}`$, and one new term, $`a_i`$, a bit of $`\lambda_i`$ at 2. At one prime it says $`v_2(Y_{\pm 1}(\mathfrak p)) = g + 2 \iff (-1)^{a}(\pm\sqrt{-3}/\mathfrak p)_4 = -1`$, for $`p \equiv 1 \pmod{12}`$ with $`(\sqrt{-3}/\mathfrak p) = 1`$.
+
+- Checked at the 7,893 $`\mathfrak n`$ in this setting among 26,118: those of (111)–(115), and products of two, three and four primes $`\equiv 1 \pmod{12}`$ alone below 300,000, 1,000,000 and 10,000,000. All 16,530 nonzero values pass, 10,062 of them at $`g + 2`$, and the product is $`1`$ at all 3,706 zeros.
+- Controls: dropping the $`a_i`$ passes at 8,164 of 16,530. At $`u \ne 1`$, dropping $`u`$ from $`X`$ passes at 3,356 of the 8,031 values where its argument is a square. $`Z = 1`$ passes at 3,281 of the 8,920 values of (112), (113) and (115) at $`k_3`$ even; at the other lines $`Z`$ is free. $`\mu_j = \lambda_j`$ passes at 5,976 of the 9,118 values of (111)–(113); at (114) and (115) the sign is free.
+- Found by searching $`X`$ and $`Z`$ over the products of $`-1`$, $`\sqrt{-3}`$ and 2, with and without the $`a_i`$ and with $`\mu_j = (-1)^{t_j}\lambda_j`$ for seven bits $`t`$.
+- Open: kernels not spanned by a vector of 0s and 1s, or meeting a prime $`\equiv 7 \pmod{12}`$, where the quartic symbols are not defined.
 
 ## Twists over Q(i)
 
