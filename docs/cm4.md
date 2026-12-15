@@ -1,0 +1,100 @@
+# Every CM curve over Q: twists by S-units
+
+Notation is on [notation.md](notation.md), the setting on [cm.md](cm.md), and $`\mathfrak n`$, $`\lambda_i`$, $`k_3`$, $`n`$, $`U(\mathfrak n)`$ and $`W(\mathfrak n)`$ on [cm2.md](cm2.md). What is checked, the controls and the scripts are on [status2.md](status2.md).
+
+(93)–(109) twist (72), (73), (83) and (84) by the S-units of $`K`$, the units outside the primes over 2 and $`d`$. At $`d = 7`$ the floor and equality come from a Rédei matrix with borders for the primes over 2, at the five inert fields from the count $`n`$ of (72), and over $`\mathbb Q(i)`$ from a Rédei matrix.
+
+## S-unit twists over Q(√−7)
+
+Let $`d = 7`$, $`z_7 = (1 + \sqrt{-7})/2`$, $`z_7 \bar z_7 = 2`$, and $`\mathfrak n = \mathfrak p_1 \cdots \mathfrak p_k`$ with $`\mathfrak p_i = (p_i, z_7 - r_i) = (\lambda_i)`$, $`(\lambda_i/\sqrt{-7}) = 1`$. For $`u \in \langle -1, z_7, \bar z_7, \sqrt{-7} \rangle`$ let $`\varepsilon_u`$ be the even quadratic character with $`\varepsilon_u(\lambda) = (u/\mathfrak p)`$ at every split $`\mathfrak p = (\lambda)`$. Let $`\varepsilon = \varepsilon_u`$ where $`k_3`$ is odd and $`\varepsilon = (\cdot/\sqrt{-7})\, \varepsilon_u`$ where it is even. Then $`\varphi_u((\beta)) = \varepsilon(\beta)(\beta/\mathfrak n)\, \beta`$ is a Hecke character of conductor $`\mathfrak f \mathfrak n`$, and
+
+```math
+V_u(\mathfrak n) = \frac{(N\mathfrak f\, N\mathfrak n)^{1/4}\, |L(\varphi_u, 1)|}{\pi\, |\eta(z_7)|^2}
+```
+
+is an integer at every $`\mathfrak n`$ computed. $`V_1`$ is $`U(\mathfrak n)`$ where $`k_3`$ is odd and $`W(\mathfrak n)`$ where it is even.
+
+At each $`\mathfrak p_i`$ let $`m_i = [p_i \equiv 3 \pmod 4]`$. Read $`\lambda_i`$ in $`K_{z_7} = \mathbb Q_2`$, and let $`a_i = [\lambda_i \equiv -1 \pmod{z_7^2}]`$ and $`b_i = [\lambda_i \equiv \pm 3 \pmod{z_7^3}]`$. Let $`a'_i`$ and $`b'_i`$ be the same at $`\bar z_7`$. Let $`\ell_i = [(z_7/\mathfrak p_i) = -1]`$, $`\ell'_i = [(\bar z_7/\mathfrak p_i) = -1]`$ and $`c_{ij} = [(\lambda_j/\mathfrak p_i) = -1]`$.
+
+For bits $`t`$ and $`s`$ and a list $`B`$ of $`q`$ pairs of bits $`(x, y)`$, let $`R`$ be the matrix over $`\mathbb F_2`$ indexed by the $`\mathfrak p_i`$ and by the pairs, with
+
+```math
+R_{ij} = c_{ij} + m_i t_j \ (i \ne j), \qquad R_{ib} = x_i, \quad R_{bi} = y_i, \quad R_{bb'} = 1, \qquad R_{xx} = s_x + \sum_{y \ne x} R_{xy}
+```
+
+where $`s = 0`$ at the pairs. Off the diagonal $`R_{ij} = [(\mu_j/\mathfrak p_i) = -1]`$ with $`\mu_j = (-1)^{t_j} \lambda_j`$. Then
+
+```math
+v_2(V_u(\mathfrak n)) \ge k + f, \qquad v_2(V_u(\mathfrak n)) = k + f \iff \mathrm{rank}\, R = k + q - \delta
+```
+
+| Law | $`u`$ | $`k_3`$ | $`f`$ | $`t`$ | $`s`$ | $`B`$ | $`\delta`$ |
+|---|---|---|---|---|---|---|---|
+| (93) | $`\sqrt{-7}`$ | even | 0 | $`a`$ | 0 | $`(m, b)`$ | 1 |
+| (94) | $`-\bar z_7`$ | odd | 0 | $`a`$ | $`b'`$ | none | 0 |
+| (95) | $`-z_7\sqrt{-7}`$ | even | 0 | $`a`$ | $`\ell`$ | none | 0 |
+| (96) | $`-2`$ | odd | 1 | $`a`$ | $`\ell`$ | $`(b', \ell')`$ | 0 |
+| (97) | $`-z_7\sqrt{-7}`$ | odd | 1 | $`a'`$ | $`a`$ | $`(b, \ell)`$ | 0 |
+| (98) | $`\sqrt{-7}`$ | odd | 1 | $`a`$ | 0 | $`(a', a), (m, b)`$ | 1 |
+| (99) | $`z_7`$ | odd | 1 | $`a`$ | $`m`$ | $`(0, b'), (\ell, \ell)`$ | 0 |
+| (100) | $`2`$ | odd | 1 | 0 | $`m`$ | $`(b, b), (b', b')`$ | 0 |
+| (101) | $`-\bar z_7`$ | even | 1 | $`a`$ | 0 | $`(a', a), (b', b')`$ | 1 |
+| (102) | $`-2\sqrt{-7}`$ | even | 1 | $`a`$ | 0 | $`(b, b), (b', \ell')`$ | 1 |
+
+Each law holds for the conjugate unit $`\bar u`$ with $`a, b, \ell`$ and $`a', b', \ell'`$ swapped. So $`V_u(\mathfrak n) \ne 0`$ wherever the rank is $`k + q - \delta`$. With $`u = 1`$, (83) and (84) are the plain case $`B = \emptyset`$, $`t = 0`$.
+
+- Checked at 9,602 $`\mathfrak n`$: every prime below 50,000, and products of two, three and four primes below 50,000, 300,000 and 3,000,000 at every choice of conjugates but the first. Each law is checked at $`u`$ and $`\bar u`$: all 96,064 values pass, within $`2.2 \cdot 10^{-10}`$ of an integer. 43,686 are at the floor and 8,888 are 0.
+- Controls, against the same floor: the plain Laplacian, $`s = 0`$ and $`B = \emptyset`$, passes at 2,185 to 3,186 of the about 4,800 values of each $`u`$. Toggling $`t`$ between 0 and $`a`$ passes at 3,306 to 4,505, and at all 4,812 in (100), where $`t`$ is free. Dropping the last pair of $`B`$, or setting $`s = 0`$ where $`B`$ is empty, passes at 2,534 to 3,482.
+- The forms were found by searching every $`R`$ with $`t`$, $`s`$ and up to two pairs over 15 bits of $`\lambda_i \bmod 8`$ and the symbols of $`z_7`$, $`\bar z_7`$ and 2, against one floor for each $`k`$. Most laws have several forms that agree at every $`\mathfrak n`$; the table lists one.
+- Open: 8 of the 20 classes of $`(u, k_3 \bmod 2)$ up to conjugation. They are $`u = z_7\sqrt{-7}`$ and $`u = -1`$ at both parities, and $`u = z_7, -2, 2, -2\sqrt{-7}`$ at the other parity. The floors are still $`k + f`$. At one prime, six of them reach the floor by a product of two bits rather than a sum, for example $`u = z_7`$ at $`k_3`$ even, $`(a + b)(1 + a' + b' + [p \equiv 5, 7 \bmod 8])`$. No rank of an $`R`$ above fits them.
+- [Li, Ouyang and Xu](https://arxiv.org/abs/2009.13262) give 4-ranks by Rédei matrices, and [Tian, Yuan and Zhang](https://arxiv.org/abs/1411.4728) the congruent number case over $`\mathbb Q`$. No source found gives a law for twists by non-rational units over $`K`$.
+
+## S-unit twists at the inert fields
+
+Let $`d = 11, 19, 43, 67, 163`$, with $`\mathfrak n`$, $`\pi_{\mathfrak n} = \lambda_1 \cdots \lambda_k`$, $`k_3`$ and $`n`$ as in (72), and $`(\lambda_i/\sqrt{-d}) = 1`$. Let $`u = \pm 2^a \sqrt{-d}^{\,b}`$ and $`V_u(\mathfrak n)`$ as in (93), with $`(\cdot/\sqrt{-d})`$ for $`(\cdot/\sqrt{-7})`$ and $`\eta(\omega)`$ for $`\eta(z_7)`$. Then $`\pi_{\mathfrak n}^3 \equiv \sigma \sqrt{-d}^{\,k_3} \pmod 4`$ with a sign $`\sigma`$, at every $`\mathfrak n`$. With $`k_3`$ taken mod 2,
+
+```math
+v_2(V_u(\mathfrak n)) \ge c + n, \qquad v_2(V_u(\mathfrak n)) = c \iff n = 0 \text{ and the rule holds}
+```
+
+| Law | $`u`$ | $`d`$ | $`k_3 \not\equiv b`$: $`c`$, rule | $`k_3 \equiv b`$: $`c`$, rule |
+|---|---|---|---|---|
+| (72), (73) | $`1`$ | 11, 19, 67 | 1, always | 2, $`\sigma = -1`$ |
+| (103) | $`-1`$ | 11, 19, 67 | 1, always | 2, $`\sigma = 1`$ |
+| (104) | $`\pm\sqrt{-d}`$ | 11, 19, 67 | 1, always | 2, $`\sigma = \mp 1`$ |
+| (105) | $`\pm 2`$ | 11, 43, 67, 163 | 2, always | 3, $`\sigma = \mp 1`$ |
+| (106) | $`\pm 2\sqrt{-d}`$ | 19, 43, 163 | 2, always | 3, $`\sigma = \mp 1`$; $`\pm 1`$ at $`d = 19`$ |
+| (107) | $`\pm 2\sqrt{-d}`$ | 11, 67 | open | 3, always |
+
+So the rule at $`k_3 \equiv b`$ is $`\sigma = -\mathrm{sgn}\, u`$, except $`\pm 2\sqrt{-d}`$ at $`d = 19`$. (103)–(107) are (72) and (73) with a shifted constant: one statement for each $`u`$, shape repeats of the laws at $`u = 1`$.
+
+- Checked at 19,917 $`\mathfrak n`$: every prime below 20,000, and products of two and three primes below 20,000 and 100,000 at every choice of conjugates but the first, at the five fields. All 114,134 values in the table pass, (72) and (73) among them; $`\sigma`$ is defined at every $`\mathfrak n`$.
+- Controls, against the same bound: the other rule, $`\sigma`$ flipped where there is one and $`\sigma = 1`$ for "always", passes at 32% to 72% of the values of each line. The rule without $`n = 0`$ passes at 79% to 85% where the rule has a sign.
+- The bound fails at $`\pm 2\sqrt{-d}`$ at 11 and 67 where $`k_3`$ is even, at $`\pm 2`$ at 19, and at $`\pm 1, \pm\sqrt{-d}`$ at 43 and 163, where (74) holds for $`u = 1`$. In the first case one three-root prime adds no power of 2 and two add one.
+- [Cai, Li and Zhai](https://arxiv.org/abs/1712.01271) find $`v_2 = r - 1`$ for twists over $`\mathbb Q`$ by products of $`r`$ primes from a set. No source found gives (103)–(107).
+
+## Twists over Q(i)
+
+Let $`K = \mathbb Q(i)`$, $`E: y^2 = x^3 - x`$, and $`\chi_0(\beta) = \zeta^{-1}`$ for $`\beta \equiv \zeta \pmod{2 + 2i}`$, $`\zeta`$ a unit, so that $`\chi_0(\beta)\beta`$ is the Hecke character of $`E`$, of conductor $`(1 + i)^3`$. Let $`\mathfrak n = \mathfrak p_1 \cdots \mathfrak p_k`$ for distinct $`p_i \equiv 1 \pmod 4`$, $`\mathfrak p_i = (\lambda_i)`$ with $`\lambda_i \equiv 1 \pmod{2 + 2i}`$, and $`k_5`$ the number of $`p_i \equiv 5 \pmod 8`$. For $`u = 1, i, 1 + i, 1 - i`$ let $`\varepsilon_u`$ be the quadratic character of $`(\mathcal O/8)^*`$ with $`\varepsilon_u(\lambda) = (u/\mathfrak p)`$ at every primary $`\lambda`$ and $`\varepsilon_u(i) = (i/\mathfrak n)`$. Then $`\varphi_u((\beta)) = \chi_0(\beta)\varepsilon_u(\beta)(\beta/\mathfrak n)\, \beta`$ is the character of the twist of $`E`$ over $`K`$ by $`u\pi_{\mathfrak n}`$, of conductor $`(1 + i)^c \mathfrak n`$, and
+
+```math
+V_u(\mathfrak n) = \frac{2^{t/4}\, (2^c N\mathfrak n)^{1/4}\, |L(\varphi_u, 1)|}{\pi\, |\eta(i)|^2}
+```
+
+is an integer, with $`(c, t) = (5, 2)`$ at $`u = 1 \pm i`$, $`(4, 0)`$ at $`u = i`$ and $`(3, 1)`$ at $`u = 1`$, $`k_5`$ odd. Let $`c_{ij} = [(\lambda_j/\mathfrak p_i) = -1]`$, $`L`$ the $`k \times k`$ matrix over $`\mathbb F_2`$ with $`L_{ij} = c_{ij}`$ and $`L_{ii} = \sum_{j \ne i} c_{ij}`$, and $`s_i = [(u/\mathfrak p_i) = -1]`$. Then
+
+```math
+\begin{aligned}
+&\text{(108)}\quad v_2(V_u) \ge k + 1, \quad v_2(V_u) = k + 1 \iff \det(L + \mathrm{diag}\, s) = 1, && u = 1 \pm i \\
+&\text{(109)}\quad v_2(V_u) \ge k, \quad v_2(V_u) = k \iff \det(L + \mathrm{diag}\, s) = 1, && u = i, \ k_5 \text{ odd} \\
+&\phantom{\text{(109)}}\quad v_2(V_u) \ge k, \quad v_2(V_u) = k \iff \mathrm{rank}\, L = k - 1, && u = 1, \ k_5 \text{ odd}
+\end{aligned}
+```
+
+and $`V_u \ne 0`$ wherever they give equality.
+
+- Checked at 30,917 $`\mathfrak n`$: every prime $`\equiv 1 \pmod 4`$ below 50,000, and products of two, three and four below 50,000, 300,000 and 3,000,000 at every choice of conjugates but the first. All 92,844 values pass, within $`7.3 \cdot 10^{-10}`$ of an integer: 61,834 of (108) and 31,020 of (109), with 29,939 and 16,808 at the floor and 6,494 and 2,539 zeros.
+- $`c_{ij} = c_{ji}`$ at every pair, as primary elements have quadratic reciprocity without sign. So $`L`$ is the Laplacian of a graph on the $`\mathfrak p_i`$, and (109) at $`u = 1`$ says the graph has an odd number of spanning trees.
+- Controls, against the same floor: $`s = 0`$ passes at 31,895 of 61,834 values of (108) and 7,014 of 15,510 of (109) at $`u = i`$. The $`s`$ of the other unit, $`1 \mp i`$ for $`1 \pm i`$ and $`1 + i`$ for $`i`$, passes at 30,676 and 8,191. At $`u = 1`$, $`\mathrm{rank}\, L = k`$ for $`k - 1`$ passes at 7,198 of 15,510, and $`\det(L + \mathrm{diag}\, m) = 1`$, with $`m_i = [p_i \equiv 5 \pmod 8]`$, at 9,642.
+- Open: $`u = 1`$ and $`u = i`$ at $`k_5`$ even. No rank of a matrix with up to one border fits them.
+- [Zhao](https://doi.org/10.1017/S0305004102006436) gives a lower bound and a combinatorial criterion for the lowest power of 2 in $`L(1)`$ of $`y^2 = x^3 - (2D)^2 x`$, $`D`$ a product of distinct odd Gaussian primes. As $`4D^2/(-D^2) = (1 + i)^4`$, that curve is the twist by $`i\pi_{\mathfrak n}`$, so (109) at $`u = i`$ is probably the case $`k_5`$ odd of his criterion. We could not read the paper to compare. His earlier paper treats $`D = (\pi_1 \cdots \pi_n)^2`$ with every $`\pi_i \equiv 1 \pmod 4`$: $`u = 1`$ at $`k_5 = 0`$, inside the open case and outside (109). [Nomoto](https://arxiv.org/abs/2207.10380) gives a lower bound for $`y^2 = x^3 + Dx`$ with $`D`$ prime to 2, outside (108).

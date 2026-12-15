@@ -60,6 +60,9 @@ uv run --with numpy --with cypari2 python laws/heegner18.py --max 500000 --max2 
 uv run --with numpy --with sympy --with cypari2 python laws/heegner19.py --max 300000 --max2 100000 --max3 300000 --max4 4000000 --one2 1000000 --one3 3000000 --one4 30000000 --jobs 4 > results/heegner19.txt
 uv run --with numpy --with sympy --with cypari2 python laws/heegner20.py --max 150000 --max3 300000 --fit 100000 --fit2 50000 --jobs 4 > results/heegner20.txt
 uv run --with numpy --with sympy --with cypari2 python laws/heegner21.py --max 300000 --fit 100000 --jobs 4 > results/heegner21.txt
+uv run --with numpy --with cypari2 python laws/heegner22.py --max 50000 --max2 50000 --max3 300000 --max4 3000000 --jobs 4 > results/heegner22.txt
+uv run --with numpy --with cypari2 python laws/heegner23.py --max 20000 --max2 20000 --max3 100000 --jobs 4 > results/heegner23.txt
+uv run --with numpy --with cypari2 python laws/heegner24.py --max 50000 --max2 50000 --max3 300000 --max4 3000000 --jobs 4 > results/heegner24.txt
 $py laws/eta27.py > results/eta27.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/ringclass.py > results/ringclass.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/fermat.py > results/fermat.txt

@@ -1,6 +1,6 @@
 # Status
 
-The laws are listed in the [README](../README.md#1-laws), and their notation is on [notation.md](notation.md).
+The laws are listed in the [README](../README.md#1-laws), and their notation is on [notation.md](notation.md). (93) on are on [status2.md](status2.md).
 
 Each script checks its laws against a control, a nearby variant that must fail. `./run.sh` reruns all of them into `results/`; it needs only [uv](https://docs.astral.sh/uv/). Claude (Anthropic) wrote the code, the derivations and this text as an agent on the author's machine. No expert has reviewed them.
 

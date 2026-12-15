@@ -1,0 +1,31 @@
+# Status, (93) on
+
+The laws are listed in the [README](../README.md#1-laws), and their notation is on [notation.md](notation.md). (1)–(92) are on [status.md](status.md), which also says how the scripts and controls work.
+
+| Law | Status | Holds at, all of | Control holds at |
+|---|---|---|---|
+| (93) | checked | 9,602 $`\mathfrak n`$ at $`d = 7`$: primes below 50,000, products of two, three and four below 50,000, 300,000, 3,000,000; at $`\pm\sqrt{-7}`$ all 9,580 values, 4,020 at the floor, 993 zeros | plain Laplacian: 5,560; $`t`$ toggled: 7,423; no border: 5,468 |
+| (94) | checked | the same; $`-\bar z_7`$ and $`-z_7`$: all 9,624, 4,326 at the floor, 876 zeros | plain: 5,298; $`t`$ toggled: 7,348; $`s = 0`$: 5,298 |
+| (95) | checked | the same; $`-z_7\sqrt{-7}`$ and $`\bar z_7\sqrt{-7}`$: all 9,580, 3,722, 920 zeros | plain: 5,858; $`t`$ toggled: 7,054; $`s = 0`$: 5,858 |
+| (96) | checked | the same; $`-2`$ and its second form: all 9,624, 3,252, 934 zeros | plain: 6,372; $`t`$ toggled: 7,662; no last border: 6,570 |
+| (97) | checked | the same; $`-z_7\sqrt{-7}`$ and $`\bar z_7\sqrt{-7}`$: all 9,624, 3,448, 1,028 zeros | plain: 6,176; $`t`$ toggled: 6,988; no last border: 6,477 |
+| (98) | checked | the same; $`\pm\sqrt{-7}`$: all 9,624, 4,983, 994 zeros | plain: 4,641; $`t`$ toggled: 7,359; no last border: 6,725 |
+| (99) | checked | the same; $`z_7`$ and $`\bar z_7`$: all 9,624, 4,944, 877 zeros | plain: 4,680; $`t`$ toggled: 9,002; no last border: 6,307 |
+| (100) | checked | the same; $`2`$ and its second form: all 9,624, 5,254, 696 zeros | plain: 4,370; no last border: 5,838; $`t`$ is free |
+| (101) | checked | the same; $`-\bar z_7`$ and $`-z_7`$: all 9,580, 4,913, 843 zeros | plain: 4,667; $`t`$ toggled: 7,001; no last border: 6,525 |
+| (102) | checked | the same; $`\mp 2\sqrt{-7}`$: all 9,580, 4,824, 727 zeros | plain: 4,756; $`t`$ toggled: 6,840; no last border: 5,215 |
+| (103) | checked | 19,917 $`\mathfrak n`$ at 11, 19, 43, 67, 163: primes below 20,000, products of two and three below 20,000 and 100,000; at 11, 19, 67 all 13,896 values | the other rule: 7,596; without $`n = 0`$: 5,590 of 6,947 at $`k_3`$ even |
+| (104) | checked | the same; at 11, 19, 67, both signs: all 27,792 | the other rule: 15,124; without $`n = 0`$: 11,182 of 13,898 |
+| (105) | checked | the same; at 11, 43, 67, 163, both signs: all 25,388 | the other rule: 13,460; without $`n = 0`$: 10,336 of 12,694 |
+| (106) | checked | the same; at 19, 43, 163, both signs: all 26,488 | the other rule: 14,498; without $`n = 0`$: 10,645 of 13,244 |
+| (107) | checked | the same; at 11, 67, both signs, $`k_3`$ odd: all 6,674 | $`\sigma = 1`$ for "always": 4,598 |
+| (108) | checked | 30,917 $`\mathfrak n`$ over $`\mathbb Q(i)`$: primes $`\equiv 1 \pmod 4`$ below 50,000, products of two, three and four below 50,000, 300,000, 3,000,000; at $`1 \pm i`$ all 61,834 values, 29,939 at the floor, 6,494 zeros | $`s = 0`$: 31,895; $`s`$ of $`1 \mp i`$: 30,676 |
+| (109) | checked | the same at $`k_5`$ odd; $`i`$ and $`1`$: all 31,020, 16,808 at the floor, 2,539 zeros | at $`i`$, $`s = 0`$: 7,014 of 15,510; $`s`$ of $`1 + i`$: 8,191. At 1, rank $`k`$: 7,198; $`\det(L + \mathrm{diag}\, m) = 1`$: 9,642 |
+
+| Script | Laws | Output |
+|---|---|---|
+| [heegner22.py](../laws/heegner22.py) | (93)–(102) | [heegner22.txt](../results/heegner22.txt) |
+| [heegner23.py](../laws/heegner23.py) | (103)–(107), with (72) and (73) | [heegner23.txt](../results/heegner23.txt) |
+| [heegner24.py](../laws/heegner24.py) | (108), (109) | [heegner24.txt](../results/heegner24.txt) |
+
+Shared code: [twist.py](../laws/twist.py) for twists over $`\mathbb Q(\sqrt{-d})`$, $`d \equiv 3 \pmod 4`$, by S-units and Rédei matrices, and [gaussian.py](../laws/gaussian.py) for twists of $`y^2 = x^3 - x`$ over $`\mathbb Q(i)`$.
