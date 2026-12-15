@@ -1,0 +1,7 @@
+# d = 7: W(p) at p ≡ 1 mod 4 below 300,000; U(𝔫) and W(𝔫) at 𝔭𝔮 and 𝔭𝔮̄ over pq < 100,000
+(58) d = 7: π_𝔭 ≡ −1 mod 4 at 3247 p, W ≡ 2 mod 4 at all but 0
+(67) d = 7: π_𝔭 ≡ 1 mod 4 at 3223 p, W ≡ 4 mod 8 at 1612, W = 0 at 172; (√−7/𝔭)₄ = −(ω/𝔭) exactly where W ≡ 4 mod 8 at 3223 of 3223; controls, (ω̄/𝔭) for (ω/𝔭) 1594, the quartic symbol alone 1598
+(68) d = 7, U: 2414 𝔫 with p ≢ q mod 4, U even at 2414; U ≡ 2 mod 4 at 1236, and exactly where (λ_p/𝔮) = −1 at 2414 (λ_p of the prime ≡ 3 mod 4); control, (λ_q/𝔭): 1046
+(68) d = 7, W, p ≡ q ≡ 3 mod 4: 1624 𝔫; π_𝔫 ≡ −1 mod 4 at 812, W ≡ 4 mod 8 at 404, and exactly where (λ_p/𝔮) = −1 at 812; π_𝔫 ≡ 1 at 812, 8 | W at 812; control, the law at π_𝔫 ≡ 1: 406 of 812
+(68) d = 7, W, p ≡ q ≡ 1 mod 4: 812 𝔫; π_𝔫 ≡ −1 mod 4 at 402, W ≡ 4 mod 8 at 197, and exactly where (λ_p/𝔮) = −1 at 402; π_𝔫 ≡ 1 at 410, 8 | W at 132; control, the law at π_𝔫 ≡ 1: 202 of 410
+(68) d = 7: 4 | W at 2436 of 2436

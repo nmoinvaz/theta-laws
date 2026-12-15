@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md), and the setting on [cm.md](cm.md): $`K = \mathbb Q(\sqrt{-d})`$, $`E`$, $`f`$ and $`g`$, $`U(p)`$ of (53) and $`W(p)`$ of (58), and $`L`$, $`\sigma`$, $`\mathfrak P`$ and the spin of (65). What is checked, the controls and the scripts are on [status.md](status.md).
 
-(72)–(76) carry (54), (58) and (64)–(66) to twists by products of primes.
+(67) and (68) give the next power of 2 at $`d = 7`$, past (52) and (58), at one prime and at two. (72)–(76) carry (54), (58) and (64)–(66) to twists by products of primes.
 
 ## Products of primes
 
@@ -13,6 +13,37 @@ U(\mathfrak n) = \frac{N(\mathfrak n)^{1/4}\, |L(\varphi, 1)|}{\pi\, |\eta(z_d)|
 ```
 
 At one prime they are $`U(p)`$ and $`W(p)`$. Both are integers at every $`\mathfrak n`$ computed. Let $`n`$ be the number of $`p_i`$ mod which $`f`$ has three roots.
+
+## The next power of 2 at d = 7
+
+At $`d = 7`$, $`z_7 = (1 + \sqrt{-7})/2`$ is a prime over 2, with $`z_7 \bar z_7 = 2`$. Let $`p \equiv 1 \pmod 4`$ split in $`K`$, $`\mathfrak p = (p, z_7 - r)`$ and $`\pi_{\mathfrak p} \equiv 1 \pmod 4`$, so that $`4 \mid W(p)`$ by (58). Then $`(\sqrt{-7}/\mathfrak p) = 1`$, so the quartic symbol $`(\sqrt{-7}/\mathfrak p)_4 \equiv (\sqrt{-7})^{(p-1)/4} \pmod{\mathfrak p}`$ is $`\pm 1`$, and
+
+```math
+\text{(67)}\quad W(p) \equiv 4 \pmod 8 \quad \Longleftrightarrow \quad \Bigl(\frac{\sqrt{-7}}{\mathfrak p}\Bigr)_4 = -\Bigl(\frac{z_7}{\mathfrak p}\Bigr)
+```
+
+- By (58), $`W(p) \equiv 2 \pmod 4`$ where $`\pi_{\mathfrak p} \equiv -1 \pmod 4`$. (67) settles the next power at the other half. So $`L(\varphi, 1) \ne 0`$ at three quarters of the primes $`p \equiv 1 \pmod 4`$, by two powers mod $`p`$: $`(2r - 1)^{(p-1)/4}`$ and $`r^{(p-1)/2}`$, with $`\sqrt{-7} \equiv 2r - 1`$.
+- At $`\bar{\mathfrak p}`$ both sides change by $`(-1/p)_4 = (2/p)`$, so (67) does not depend on the prime over $`p`$.
+- Below 300,000: $`\pi_{\mathfrak p} \equiv 1 \pmod 4`$ at 3,223 primes, $`W \equiv 4 \pmod 8`$ at 1,612, and (67) holds at all 3,223. The 172 zeros of $`L(\varphi, 1)`$ all lie where the symbols differ. $`W \equiv 2 \pmod 4`$ at all 3,247 primes with $`\pi_{\mathfrak p} \equiv -1`$.
+- Controls: $`(\bar z_7/\mathfrak p)`$ for $`(z_7/\mathfrak p)`$ holds at 1,594 of 3,223, and the quartic symbol alone at 1,598.
+- At the other five fields, the quartic symbols of $`\sqrt{-d}`$, $`-1`$ and 2 decide nothing. At $`d = 7`$, no quartic symbol of these with $`p \bmod 16`$ decides the next power.
+
+At $`d = 7`$, with $`\mathfrak n = \mathfrak p\mathfrak q`$ over two primes $`p`$ and $`q`$,
+
+```math
+\text{(68)}\quad \begin{aligned}
+& U(\mathfrak p\mathfrak q) \equiv 2 \pmod 4 \iff (\lambda_p/\mathfrak q) = -1, \text{ else } 4 \mid U(\mathfrak p\mathfrak q), && p \equiv 3,\ q \equiv 1 \pmod 4 \\
+& W(\mathfrak p\mathfrak q) \equiv 4 \pmod 8 \iff (\lambda_p/\mathfrak q) = -1, \text{ where } \pi_{\mathfrak n} \equiv -1 \pmod 4, && p \equiv q \pmod 4 \\
+& 8 \mid W(\mathfrak p\mathfrak q) \text{ where } \pi_{\mathfrak n} \equiv 1 \pmod 4, && p \equiv q \equiv 3 \pmod 4
+\end{aligned}
+```
+
+- $`U(p)`$ is odd at $`d = 7`$ by (52). At two primes every value is even, and (68) gives the next power: $`L(\varphi, 1) \ne 0`$ at half the pairs of mixed class and a quarter of those of one class. It takes one Legendre symbol.
+- In the second line $`(\lambda_p/\mathfrak q) = (\lambda_q/\mathfrak p)`$, so the order of the primes does not matter.
+- Below $`pq < 100{,}000`$, at both $`\mathfrak p\mathfrak q`$ and $`\mathfrak p\bar{\mathfrak q}`$: mixed class at 2,414 $`\mathfrak n`$, $`U \equiv 2 \pmod 4`$ at 1,236, and the first line at all. At $`p \equiv q \equiv 3`$, $`\pi_{\mathfrak n} \equiv -1`$ at 812, the second line at all, with $`W \equiv 4 \pmod 8`$ at 404, and $`8 \mid W`$ at all 812 with $`\pi_{\mathfrak n} \equiv 1`$. At $`p \equiv q \equiv 1`$, the second line holds at all 402 with $`\pi_{\mathfrak n} \equiv -1`$.
+- Controls: $`(\lambda_q/\mathfrak p)`$ for $`(\lambda_p/\mathfrak q)`$ in the first line holds at 1,046 of 2,414. The second line where $`\pi_{\mathfrak n} \equiv 1`$ holds at 406 of 812 and 202 of 410.
+- Open: $`p \equiv q \equiv 1`$ with $`\pi_{\mathfrak n} \equiv 1`$, where $`v_2(W) = 2`$ at 278 of 410; and three primes, where $`v_2(U) \ge 2`$ and the rank of the matrix of $`(\lambda_i/\mathfrak p_j)`$ does not decide equality.
+- (68) came from asking what (52) becomes at two primes. $`(\lambda_p/\mathfrak q)`$ is an entry of a matrix of Legendre symbols, as in Monsky's matrices for the congruent number curves. [Cai, Li and Zhai](https://arxiv.org/abs/1712.01271) and [Zhai](https://arxiv.org/abs/2102.11798) treat twists over $`\mathbb Q`$ by products of primes. No source found gives (67) or (68).
 
 ## Roots and spins at products of primes
 
