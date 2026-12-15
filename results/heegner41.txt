@@ -1,0 +1,53 @@
+# 4087 𝔫; X₁ within 4.7e-06 of an integer up to 8.3e+06, X₂ within 5.4e-02 up to 1.5e+11; farther than 0.2 from an integer, 0 and 0
+(134) u = 1, k₃ even, e = 1: X₁ 2027 of 2027 nonzero, at the floor 745, zeros 25; X₂ 2052 of 2052, at the floor 210, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2052 of 2052; controls, 1 − e 2027 and 2052, X₂(u) 1201
+(134) u = 1, k₃ odd, e = 0: X₁ 2032 of 2032 nonzero, at the floor 967, zeros 3; X₂ 2035 of 2035, at the floor 298, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2035 of 2035; controls, 1 − e 1065 and 1737, X₂(u) 894
+(134) u = z̄₇, k₃ even, e = 1: X₁ 2051 of 2051 nonzero, at the floor 501, zeros 1; X₂ 2052 of 2052, at the floor 807, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2052 of 2052; controls, 1 − e 2051 and 2052, X₂(u) 1232
+(135) u = z̄₇, k₃ even, e = 1: floor of X₀(u) ⟺ floor of X₁(−u) 2052 of 2052, X₀ at the floor 807; control, X₁(u) 1232
+(134) u = z̄₇, k₃ odd, e = 0: X₁ 2034 of 2034 nonzero, at the floor 426, zeros 1; X₂ 2035 of 2035, at the floor 1015, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2035 of 2035; controls, 1 − e 1608 and 1020, X₂(u) 926
+(135) u = z̄₇, k₃ odd, e = 0: floor of X₀(u) ⟺ floor of X₁(−u) 2035 of 2035, X₀ at the floor 1015; control, X₁(u) 926
+(134) u = z̄₇·√−7, k₃ even, e = 0: X₁ 2050 of 2050 nonzero, at the floor 664, zeros 2; X₂ 2052 of 2052, at the floor 368, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2052 of 2052; controls, 1 − e 1386 and 1684, X₂(u) 1562
+(134) u = z̄₇·√−7, k₃ odd, e = 1: X₁ 2030 of 2030 nonzero, at the floor 926, zeros 5; X₂ 2034 of 2034, at the floor 415, zeros 1; floor of X₁(u) ⟺ floor of X₂(−u) 2035 of 2035; controls, 1 − e 2030 and 2034, X₂(u) 1312
+(134) u = z₇, k₃ even, e = 1: X₁ 2052 of 2052 nonzero, at the floor 503, zeros 0; X₂ 2052 of 2052, at the floor 808, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2052 of 2052; controls, 1 − e 2052 and 2052, X₂(u) 1251
+(135) u = z₇, k₃ even, e = 1: floor of X₀(u) ⟺ floor of X₁(−u) 2052 of 2052, X₀ at the floor 808; control, X₁(u) 1251
+(134) u = z₇, k₃ odd, e = 0: X₁ 2034 of 2034 nonzero, at the floor 508, zeros 1; X₂ 2035 of 2035, at the floor 993, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2035 of 2035; controls, 1 − e 1526 and 1042, X₂(u) 904
+(135) u = z₇, k₃ odd, e = 0: floor of X₀(u) ⟺ floor of X₁(−u) 2035 of 2035, X₀ at the floor 993; control, X₁(u) 904
+(134) u = z₇·z̄₇, k₃ even, e = 1: X₁ 2052 of 2052 nonzero, at the floor 648, zeros 0; X₂ 2052 of 2052, at the floor 722, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2052 of 2052; controls, 1 − e 2052 and 2052, X₂(u) 1270
+(135) u = z₇·z̄₇, k₃ even, e = 1: floor of X₀(u) ⟺ floor of X₁(−u) 2052 of 2052, X₀ at the floor 722; control, X₁(u) 1270
+(134) u = z₇·z̄₇, k₃ odd, e = 0: X₁ 2034 of 2034 nonzero, at the floor 714, zeros 1; X₂ 2035 of 2035, at the floor 1121, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2035 of 2035; controls, 1 − e 1320 and 914, X₂(u) 974
+(135) u = z₇·z̄₇, k₃ odd, e = 0: floor of X₀(u) ⟺ floor of X₁(−u) 2035 of 2035, X₀ at the floor 1121; control, X₁(u) 974
+(134) u = z₇·z̄₇·√−7, k₃ even, e = 0: X₁ 2052 of 2052 nonzero, at the floor 998, zeros 0; X₂ 2052 of 2052, at the floor 984, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2052 of 2052; controls, 1 − e 1054 and 1068, X₂(u) 1410
+(135) u = z₇·z̄₇·√−7, k₃ even, e = 0: floor of X₀(u) ⟺ floor of X₁(−u) 2052 of 2052, X₀ at the floor 984; control, X₁(u) 1410
+(134) u = z₇·z̄₇·√−7, k₃ odd, e = 1: X₁ 2033 of 2033 nonzero, at the floor 858, zeros 2; X₂ 2035 of 2035, at the floor 920, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2035 of 2035; controls, 1 − e 2033 and 2035, X₂(u) 1419
+(135) u = z₇·z̄₇·√−7, k₃ odd, e = 1: floor of X₀(u) ⟺ floor of X₁(−u) 2035 of 2035, X₀ at the floor 920; control, X₁(u) 1419
+(134) u = z₇·√−7, k₃ even, e = 0: X₁ 2051 of 2051 nonzero, at the floor 387, zeros 1; X₂ 2052 of 2052, at the floor 745, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2052 of 2052; controls, 1 − e 1664 and 1307, X₂(u) 1364
+(135) u = z₇·√−7, k₃ even, e = 0: floor of X₀(u) ⟺ floor of X₁(−u) 2052 of 2052, X₀ at the floor 745; control, X₁(u) 1364
+(134) u = z₇·√−7, k₃ odd, e = 1: X₁ 2033 of 2033 nonzero, at the floor 329, zeros 2; X₂ 2035 of 2035, at the floor 768, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2035 of 2035; controls, 1 − e 2033 and 2035, X₂(u) 1294
+(135) u = z₇·√−7, k₃ odd, e = 1: floor of X₀(u) ⟺ floor of X₁(−u) 2035 of 2035, X₀ at the floor 768; control, X₁(u) 1294
+(134) u = −1, k₃ even, e = 1: X₁ 2046 of 2046 nonzero, at the floor 210, zeros 6; X₂ 2052 of 2052, at the floor 745, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2052 of 2052; controls, 1 − e 2046 and 2052, X₂(u) 1201
+(135) u = −1, k₃ even, e = 1: floor of X₀(u) ⟺ floor of X₁(−u) 2052 of 2052, X₀ at the floor 745; control, X₁(u) 1201
+(134) u = −1, k₃ odd, e = 0: X₁ 2033 of 2033 nonzero, at the floor 298, zeros 2; X₂ 2035 of 2035, at the floor 967, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2035 of 2035; controls, 1 − e 1735 and 1068, X₂(u) 894
+(135) u = −1, k₃ odd, e = 0: floor of X₀(u) ⟺ floor of X₁(−u) 2035 of 2035, X₀ at the floor 967; control, X₁(u) 894
+(134) u = −1·z̄₇, k₃ even, e = 1: X₁ 2050 of 2050 nonzero, at the floor 807, zeros 2; X₂ 2052 of 2052, at the floor 501, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2052 of 2052; controls, 1 − e 2050 and 2052, X₂(u) 1232
+(134) u = −1·z̄₇, k₃ odd, e = 0: X₁ 2031 of 2031 nonzero, at the floor 1015, zeros 4; X₂ 2035 of 2035, at the floor 426, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2035 of 2035; controls, 1 − e 1016 and 1609, X₂(u) 926
+(134) u = −1·z̄₇·√−7, k₃ even, e = 0: X₁ 2052 of 2052 nonzero, at the floor 368, zeros 0; X₂ 2052 of 2052, at the floor 664, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2052 of 2052; controls, 1 − e 1684 and 1388, X₂(u) 1562
+(135) u = −1·z̄₇·√−7, k₃ even, e = 0: floor of X₀(u) ⟺ floor of X₁(−u) 2052 of 2052, X₀ at the floor 664; control, X₁(u) 1562
+(134) u = −1·z̄₇·√−7, k₃ odd, e = 1: X₁ 2034 of 2034 nonzero, at the floor 415, zeros 1; X₂ 2035 of 2035, at the floor 926, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2035 of 2035; controls, 1 − e 2034 and 2035, X₂(u) 1312
+(135) u = −1·z̄₇·√−7, k₃ odd, e = 1: floor of X₀(u) ⟺ floor of X₁(−u) 2035 of 2035, X₀ at the floor 926; control, X₁(u) 1312
+(134) u = −1·z₇, k₃ even, e = 1: X₁ 2047 of 2047 nonzero, at the floor 808, zeros 5; X₂ 2052 of 2052, at the floor 503, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2052 of 2052; controls, 1 − e 2047 and 2052, X₂(u) 1251
+(134) u = −1·z₇, k₃ odd, e = 0: X₁ 2031 of 2031 nonzero, at the floor 993, zeros 4; X₂ 2035 of 2035, at the floor 508, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2035 of 2035; controls, 1 − e 1038 and 1527, X₂(u) 904
+(134) u = −1·z₇·z̄₇, k₃ even, e = 1: X₁ 2050 of 2050 nonzero, at the floor 722, zeros 2; X₂ 2052 of 2052, at the floor 648, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2052 of 2052; controls, 1 − e 2050 and 2052, X₂(u) 1270
+(135) u = −1·z₇·z̄₇, k₃ even, e = 1: floor of X₀(u) ⟺ floor of X₁(−u) 2052 of 2052, X₀ at the floor 648; control, X₁(u) 1270
+(134) u = −1·z₇·z̄₇, k₃ odd, e = 0: X₁ 2033 of 2033 nonzero, at the floor 1121, zeros 2; X₂ 2035 of 2035, at the floor 714, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2035 of 2035; controls, 1 − e 912 and 1321, X₂(u) 974
+(135) u = −1·z₇·z̄₇, k₃ odd, e = 0: floor of X₀(u) ⟺ floor of X₁(−u) 2035 of 2035, X₀ at the floor 714; control, X₁(u) 974
+(134) u = −1·z₇·z̄₇·√−7, k₃ even, e = 0: X₁ 2052 of 2052 nonzero, at the floor 984, zeros 0; X₂ 2052 of 2052, at the floor 998, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2052 of 2052; controls, 1 − e 1068 and 1054, X₂(u) 1410
+(135) u = −1·z₇·z̄₇·√−7, k₃ even, e = 0: floor of X₀(u) ⟺ floor of X₁(−u) 2052 of 2052, X₀ at the floor 998; control, X₁(u) 1410
+(134) u = −1·z₇·z̄₇·√−7, k₃ odd, e = 1: X₁ 2034 of 2034 nonzero, at the floor 920, zeros 1; X₂ 2035 of 2035, at the floor 858, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2035 of 2035; controls, 1 − e 2034 and 2035, X₂(u) 1419
+(135) u = −1·z₇·z̄₇·√−7, k₃ odd, e = 1: floor of X₀(u) ⟺ floor of X₁(−u) 2035 of 2035, X₀ at the floor 858; control, X₁(u) 1419
+(134) u = −1·z₇·√−7, k₃ even, e = 0: X₁ 2050 of 2050 nonzero, at the floor 745, zeros 2; X₂ 2052 of 2052, at the floor 387, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2052 of 2052; controls, 1 − e 1305 and 1665, X₂(u) 1364
+(134) u = −1·z₇·√−7, k₃ odd, e = 1: X₁ 2027 of 2027 nonzero, at the floor 768, zeros 8; X₂ 2035 of 2035, at the floor 329, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2035 of 2035; controls, 1 − e 2027 and 2035, X₂(u) 1294
+(134) u = −1·√−7, k₃ even, e = 0: X₁ 2046 of 2046 nonzero, at the floor 464, zeros 6; X₂ 2052 of 2052, at the floor 382, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2052 of 2052; controls, 1 − e 1582 and 1670, X₂(u) 1590
+(134) u = −1·√−7, k₃ odd, e = 1: X₁ 2021 of 2021 nonzero, at the floor 501, zeros 14; X₂ 2035 of 2035, at the floor 528, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2035 of 2035; controls, 1 − e 2021 and 2035, X₂(u) 1198
+(134) u = √−7, k₃ even, e = 0: X₁ 2045 of 2045 nonzero, at the floor 382, zeros 7; X₂ 2052 of 2052, at the floor 464, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2052 of 2052; controls, 1 − e 1663 and 1588, X₂(u) 1590
+(134) u = √−7, k₃ odd, e = 1: X₁ 2022 of 2022 nonzero, at the floor 528, zeros 13; X₂ 2035 of 2035, at the floor 501, zeros 0; floor of X₁(u) ⟺ floor of X₂(−u) 2035 of 2035; controls, 1 − e 2022 and 2035, X₂(u) 1198
+# (134): X₁ 65269 of 65269 nonzero, 21223 at the floor, 123 zeros; X₂ 65391 of 65391, 21223 at the floor, 1 zeros; the floor reached in 32 and 32 of 32 classes; equivalence 65392 of 65392; controls, 1 − e 54235 and 54357, X₂(u) for X₂(−u) 39602
+# (135): 36783 of 36783 at the nine units; controls, the other seven 21806 of 28609, X₁(u) for X₁(−u) 22086

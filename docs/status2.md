@@ -45,6 +45,9 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | (131) | checked | 22,543 $`\mathfrak n`$ at $`d = 7, 11, 19, 43, 67, 163`$: one prime below 20,000, products of two below 20,000 and of three below 100,000; all 201,352 values of every unit at both parities, 9,669 zeros | without $`(z_7/\bar z_7)^s`$: 0 of 15,756 with $`s \ne 0`$; without $`(-1)^{[d \mid N(D)]}`$: 50,352; $`D`$ for $`\bar D`$: 0 |
 | (132) | checked | 15,442 $`\mathfrak n`$ over $`\mathbb Q(\sqrt{-2})`$: one prime below 100,000, products of two, three and four below 100,000, 300,000 and 2,000,000; all 61,768 values of the 4 units at both parities, 3,760 zeros | without $`(\sqrt{-2}/\mathfrak n)`$: 30,872; without $`[t > 0]`$: 0 of 7,692 at $`u = 1`$, $`k_3`$ odd; $`D`$ for $`\bar D`$: 0 |
 | (133) | checked | 41,215 $`\mathfrak n`$ over $`\mathbb Q(i)`$ and 33,176 over $`\mathbb Q(\sqrt{-3})`$: one prime below 20,000, products of two and three below 100,000 and 1,000,000; all 430,268 values of every unit at both parities, 34,355 zeros | without the symbol at $`u = 1`$: 37,239 of 74,391; without $`(-\sqrt{-3}/\mathfrak n)`$: 132,728 of 265,408; $`D`$ for $`\bar D`$: 0 |
+| (134) | checked | 4,087 $`\mathfrak n`$ at $`d = 7`$: one prime below 10,000, products of two and three below 40,000 and 200,000; all 65,269 nonzero $`X_1`$ and 65,391 nonzero $`X_2`$ above the floor, 21,223 of each at it, 123 and 1 zeros; the floor in all 32 classes; the equivalence at all 65,392 | $`1 - e`$ for $`e`$: 54,235 and 54,357; $`X_2(u)`$ for $`X_2(-u)`$: 39,602 |
+| (135) | checked | the same; all 36,783 values of the nine units | $`X_1(u)`$ for $`X_1(-u)`$: 22,086; the other seven units: 21,806 of 28,609 |
+| (136) | checked | 10,665 $`\mathfrak n`$ at the six fields of (131): one prime below 10,000, products of two and three below 10,000 and 50,000; all 95,168 values at each of weights 4 and 6, 128 and 2 zeros | without $`(-1)^j`$: 0 at weight 4; $`(z_7/\bar z_7)^s`$ for $`(z_7/\bar z_7)^{(2j+1)s}`$: 0 of 7,386 with $`s \ne 0`$; $`D`$ for $`\bar D`$: 0 |
 
 | Script | Laws | Output |
 |---|---|---|
@@ -67,5 +70,7 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | [heegner38.py](../laws/heegner38.py) | (131) | [heegner38.txt](../results/heegner38.txt) |
 | [heegner39.py](../laws/heegner39.py) | (132) | [heegner39.txt](../results/heegner39.txt) |
 | [heegner40.py](../laws/heegner40.py) | (133) | [heegner40.txt](../results/heegner40.txt) |
+| [heegner41.py](../laws/heegner41.py) | (134), (135) | [heegner41.txt](../results/heegner41.txt) |
+| [heegner42.py](../laws/heegner42.py) | (136) | [heegner42.txt](../results/heegner42.txt) |
 
 Shared code: [twist.py](../laws/twist.py) for twists over $`\mathbb Q(\sqrt{-d})`$, $`d \equiv 3 \pmod 4`$, by S-units and Rédei matrices, [gaussian.py](../laws/gaussian.py) for twists of $`y^2 = x^3 - x`$ over $`\mathbb Q(i)`$, [eisenstein.py](../laws/eisenstein.py) for twists of $`y^2 = x^3 + 1`$ over $`\mathbb Q(\sqrt{-3})`$, [qtwist.py](../laws/qtwist.py) for quartic twists of $`y^2 = x^3 - x`$ over $`\mathbb Q(i)`$, and [stwist.py](../laws/stwist.py) for sextic twists of $`y^2 = x^3 + 1`$ over $`\mathbb Q(\sqrt{-3})`$.

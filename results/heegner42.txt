@@ -1,0 +1,21 @@
+# d = 7: 1231 𝔫, |W| within 1.8e-12 of 1
+(136) d = 7, weight 4: 19696 of 19696, zeros 76; controls, without (−1)^j 0, (z₇/z̄₇)^s 12310, D for D̄ 0
+(136) d = 7, weight 6: 19696 of 19696, zeros 1; controls, without (−1)^j 19696, (z₇/z̄₇)^s 12310, D for D̄ 0
+# d = 11: 1721 𝔫, |W| within 2.5e-12 of 1
+(136) d = 11, weight 4: 13768 of 13768, zeros 22; controls, without (−1)^j 0, (z₇/z̄₇)^s 13768, D for D̄ 0
+(136) d = 11, weight 6: 13768 of 13768, zeros 1; controls, without (−1)^j 13768, (z₇/z̄₇)^s 13768, D for D̄ 0
+# d = 19: 3490 𝔫, |W| within 2.6e-12 of 1
+(136) d = 19, weight 4: 27920 of 27920, zeros 26; controls, without (−1)^j 0, (z₇/z̄₇)^s 27920, D for D̄ 0
+(136) d = 19, weight 6: 27920 of 27920, zeros 0; controls, without (−1)^j 27920, (z₇/z̄₇)^s 27920, D for D̄ 0
+# d = 43: 2118 𝔫, |W| within 4.2e-12 of 1
+(136) d = 43, weight 4: 16944 of 16944, zeros 3; controls, without (−1)^j 0, (z₇/z̄₇)^s 16944, D for D̄ 0
+(136) d = 43, weight 6: 16944 of 16944, zeros 0; controls, without (−1)^j 16944, (z₇/z̄₇)^s 16944, D for D̄ 0
+# d = 67: 1372 𝔫, |W| within 3.3e-11 of 1
+(136) d = 67, weight 4: 10976 of 10976, zeros 1; controls, without (−1)^j 0, (z₇/z̄₇)^s 10976, D for D̄ 0
+(136) d = 67, weight 6: 10976 of 10976, zeros 0; controls, without (−1)^j 10976, (z₇/z̄₇)^s 10976, D for D̄ 0
+# d = 163: 733 𝔫, |W| within 2.4e-12 of 1
+(136) d = 163, weight 4: 5864 of 5864, zeros 0; controls, without (−1)^j 0, (z₇/z̄₇)^s 5864, D for D̄ 0
+(136) d = 163, weight 6: 5864 of 5864, zeros 0; controls, without (−1)^j 5864, (z₇/z̄₇)^s 5864, D for D̄ 0
+# weight 4: 95168 of 95168, zeros 128; controls, without (−1)^j 0, (z₇/z̄₇)^s 87782, D for D̄ 0
+# weight 6: 95168 of 95168, zeros 2; controls, without (−1)^j 95168, (z₇/z̄₇)^s 87782, D for D̄ 0
+# all: 10665 𝔫

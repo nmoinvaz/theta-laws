@@ -34,6 +34,7 @@ Over $`\mathbb{Q}(i)`$, (24) and (25) do the same with a quartic character in th
 - [Every CM curve over Q: twists by S-units](docs/cm4.md): (93)–(125), twists by units outside 2 and $`d`$ at $`d = 7`$, at the inert fields, over $`\mathbb Q(\sqrt{-3})`$ and over $`\mathbb Q(i)`$.
 - [Quartic and sextic twists](docs/cm5.md): (126)–(130), every quartic twist of $`y^2 = x^3 - x`$ over $`\mathbb Q(i)`$ and every sextic twist of $`y^2 = x^3 + 1`$ over $`\mathbb Q(\sqrt{-3})`$, their floors by Tamagawa numbers and Selmer groups, and their root numbers.
 - [Root numbers of the S-unit twists](docs/cm6.md): (131)–(133), the root number of every twist of (77)–(80) and (93)–(125) in closed form, at $`L = 0`$ too, at all nine fields of class number 1.
+- [S-unit twists at weights 4 and 6](docs/cm7.md): (134)–(136), the 2-adic floors at $`d = 7`$ at weights 4 and 6, linked to each other and to the 2-Selmer group at weight 2, and the root numbers at these weights.
 - [Lifts to p²](docs/lifts.md): (18).
 - [Status](docs/status.md): what is proved, what is checked and where, the controls, and the scripts; (93) on are on [status2.md](docs/status2.md).
 
