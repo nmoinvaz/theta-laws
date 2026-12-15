@@ -159,7 +159,7 @@ class Eisen:
         return out
 
 
-def values(E, ps, rs, fams):
+def values(E, ps, rs, fams, phase=False):
     """V for each family (T, N𝔣) at 𝔫 = Π (p_i, ω − r_i)"""
     Nn = math.prod(ps)
     conds = [c * Nn for T, c in fams]
@@ -198,5 +198,6 @@ def values(E, ps, rs, fams):
         a1, b1 = half(1.0)
         a2, b2 = half(1.25)
         w_ = (a1 - a2) / (b2 - b1)
-        out.append(N ** 0.25 * abs(a1 + w_ * b1) / (math.pi * E.eta2))
+        x = N ** 0.25 * (a1 + w_ * b1) / (math.pi * E.eta2)
+        out.append((x, w_) if phase else abs(x))
     return out

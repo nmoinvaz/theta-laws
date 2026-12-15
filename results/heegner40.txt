@@ -1,0 +1,27 @@
+# Q(i): 41215 𝔫, |W| within 4.9e-12 of 1
+(133) Q(i), u = 1, (i/𝔫) = -1, c = -0.000-1.000i: 20543 of 20543, zeros 1199; controls, no symbol at u = 1 10262, D for D̄ 0
+(133) Q(i), u = 1, (i/𝔫) = +1, c = +1.000+0.000i: 20672 of 20672, zeros 1742; controls, no symbol at u = 1 10348, D for D̄ 0
+(133) Q(i), u = 1+i, (i/𝔫) = -1, c = +1.000+0.000i: 20543 of 20543, zeros 1681; controls, no symbol at u = 1 20543, D for D̄ 0
+(133) Q(i), u = 1+i, (i/𝔫) = +1, c = +1.000+0.000i: 20672 of 20672, zeros 1558; controls, no symbol at u = 1 20672, D for D̄ 0
+(133) Q(i), u = 1−i, (i/𝔫) = -1, c = +1.000+0.000i: 20543 of 20543, zeros 1926; controls, no symbol at u = 1 20543, D for D̄ 0
+(133) Q(i), u = 1−i, (i/𝔫) = +1, c = +1.000+0.000i: 20672 of 20672, zeros 1767; controls, no symbol at u = 1 20672, D for D̄ 0
+(133) Q(i), u = i, (i/𝔫) = -1, c = +0.000+1.000i: 20543 of 20543, zeros 1184; controls, no symbol at u = 1 20543, D for D̄ 0
+(133) Q(i), u = i, (i/𝔫) = +1, c = -0.000-1.000i: 20672 of 20672, zeros 1396; controls, no symbol at u = 1 20672, D for D̄ 0
+# Q(√−3): 33176 𝔫, |W| within 8.2e-12 of 1
+(133) Q(√−3), u = 1, k₃ even, c = +1.000+0.000i: 16651 of 16651, zeros 1545; controls, no symbol at u = 1 8385, no (−√−3/𝔫) 8348, D for D̄ 0
+(133) Q(√−3), u = 1, k₃ odd, c = +0.000+1.000i: 16525 of 16525, zeros 1173; controls, no symbol at u = 1 8244, no (−√−3/𝔫) 8243, D for D̄ 0
+(133) Q(√−3), u = 2, k₃ even, c = -1.000+0.000i: 16651 of 16651, zeros 1775; controls, no symbol at u = 1 16651, no (−√−3/𝔫) 8348, D for D̄ 0
+(133) Q(√−3), u = 2, k₃ odd, c = +0.000+1.000i: 16525 of 16525, zeros 1471; controls, no symbol at u = 1 16525, no (−√−3/𝔫) 8243, D for D̄ 0
+(133) Q(√−3), u = 2√−3, k₃ even, c = +1.000+0.000i: 16651 of 16651, zeros 1289; controls, no symbol at u = 1 16651, no (−√−3/𝔫) 8348, D for D̄ 0
+(133) Q(√−3), u = 2√−3, k₃ odd, c = +0.000+1.000i: 16525 of 16525, zeros 1675; controls, no symbol at u = 1 16525, no (−√−3/𝔫) 8243, D for D̄ 0
+(133) Q(√−3), u = −1, k₃ even, c = -1.000+0.000i: 16651 of 16651, zeros 1208; controls, no symbol at u = 1 16651, no (−√−3/𝔫) 8348, D for D̄ 0
+(133) Q(√−3), u = −1, k₃ odd, c = +0.000+1.000i: 16525 of 16525, zeros 856; controls, no symbol at u = 1 16525, no (−√−3/𝔫) 8243, D for D̄ 0
+(133) Q(√−3), u = −2, k₃ even, c = -1.000+0.000i: 16651 of 16651, zeros 1660; controls, no symbol at u = 1 16651, no (−√−3/𝔫) 8348, D for D̄ 0
+(133) Q(√−3), u = −2, k₃ odd, c = +0.000+1.000i: 16525 of 16525, zeros 1577; controls, no symbol at u = 1 16525, no (−√−3/𝔫) 8243, D for D̄ 0
+(133) Q(√−3), u = −2√−3, k₃ even, c = +1.000+0.000i: 16651 of 16651, zeros 1242; controls, no symbol at u = 1 16651, no (−√−3/𝔫) 8348, D for D̄ 0
+(133) Q(√−3), u = −2√−3, k₃ odd, c = +0.000+1.000i: 16525 of 16525, zeros 1753; controls, no symbol at u = 1 16525, no (−√−3/𝔫) 8243, D for D̄ 0
+(133) Q(√−3), u = −√−3, k₃ even, c = -0.500+0.866i: 16651 of 16651, zeros 1194; controls, no symbol at u = 1 16651, no (−√−3/𝔫) 8348, D for D̄ 0
+(133) Q(√−3), u = −√−3, k₃ odd, c = -0.866-0.500i: 16525 of 16525, zeros 1146; controls, no symbol at u = 1 16525, no (−√−3/𝔫) 8243, D for D̄ 0
+(133) Q(√−3), u = √−3, k₃ even, c = -0.500-0.866i: 16651 of 16651, zeros 1160; controls, no symbol at u = 1 16651, no (−√−3/𝔫) 8348, D for D̄ 0
+(133) Q(√−3), u = √−3, k₃ odd, c = +0.866-0.500i: 16525 of 16525, zeros 1178; controls, no symbol at u = 1 16525, no (−√−3/𝔫) 8243, D for D̄ 0
+# all: 74391 𝔫; 430268 of 430268, zeros 34355; controls, no symbol at u = 1 393116, no (−√−3/𝔫) 132728 of 265408, D for D̄ 0
