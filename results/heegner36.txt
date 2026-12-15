@@ -1,0 +1,8 @@
+# the local image at 1 + i is a group of order 4 at all 2048 classes of D mod fourth powers
+# 260736 values: the functional equation within 1.1e-10, |V|² within 6.3e-11 of a rational, 2^v times an odd square at 243489 of the 243489 nonzero; character against point counts at 346848 of 346848 traces
+(126) 1 prime: 109536 of 109536, σ = 1 at 65304, σ > 1 at 44232, attained there 21192, zeros 8167; controls, 2a dropped 22070, log₂ c₂ + k dropped 55614, 2(σ − 1) 107708, σ without 2 44232
+(127) 1 prime: W² 109536 of 109536, the fourth power 101369 of 101369; controls, (−1)^f 0, D̄ 384
+(126) 2 primes: 86400 of 86400, σ = 1 at 46654, σ > 1 at 39746, attained there 19651, zeros 5404; controls, 2a dropped 19790, log₂ c₂ + k dropped 48082, 2(σ − 1) 83449, σ without 2 39746
+(127) 2 primes: W² 86400 of 86400, the fourth power 80996 of 80996; controls, (−1)^f 0, D̄ 0
+(126) 3 primes: 64800 of 64800, σ = 1 at 33495, σ > 1 at 31305, attained there 15463, zeros 3676; controls, 2a dropped 15765, log₂ c₂ + k dropped 36801, 2(σ − 1) 62191, σ without 2 31305
+(127) 3 primes: W² 64800 of 64800, the fourth power 61124 of 61124; controls, (−1)^f 0, D̄ 0

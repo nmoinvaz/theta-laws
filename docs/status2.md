@@ -37,6 +37,8 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | (123) | checked | the 9,602 $`\mathfrak n`$ of (93); all 153,632 values of the 16 units at both parities, 66,441 at the floor, 15,838 zeros; attained at $`\rho \ge 1`$ at 44,108 of 87,191 | $`w = 1`$: 98,160; images at $`z_7`$ and $`\bar z_7`$ swapped: 50,121; $`2\rho`$ for $`\rho`$: 108,686 |
 | (124) | checked | the 22,094 $`\mathfrak n`$ of (111); all 176,752 values of the 8 units at both parities, 104,027 at the floor, 18,679 zeros; attained at $`\rho \ge 1`$ at 35,695 of 72,725 | $`w = 1`$: 128,426; torsion image at 2: 127,427; $`4\rho`$ for $`2\rho`$: 140,647 |
 | (125) | checked | the 19,917 $`\mathfrak n`$ of (103) at the five fields; all 159,336 values of the 8 units at both parities, 90,779 at the floor (37,434 with $`n > 0`$), 5,398 zeros; attained at $`\rho \ge 1`$ at 34,985 of 68,557 | $`w = 1`$: 110,128; no condition at 2: 61,590; $`n`$ dropped: 121,902 |
+| (126) | checked | 260,736 quartic twists over $`\mathbb Q(i)`$ at all 16 units and exponents: one prime, both conjugates of split $`p < 20{,}000`$ and inert $`q < 300`$, 600 pairs with $`N \le 400{,}000`$, 150 triples with $`N \le 4{,}000{,}000`$; all 145,453 at $`\sigma = 1`$ at the floor, attained at $`\sigma > 1`$ at 56,306 of 115,283, 17,247 zeros | $`2a`$ dropped: 57,625; $`\log_2 c + k`$ dropped: 140,497; $`2(\sigma - 1)`$: 253,348; $`\sigma`$ without 2: 115,283 |
+| (127) | checked | the same; $`W^2`$ at all 260,736, the fourth power at all 243,489 nonzero | $`(-1)^f`$: 0; $`\bar D`$ for $`D`$: 384 |
 
 | Script | Laws | Output |
 |---|---|---|
@@ -54,5 +56,6 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | [heegner33.py](../laws/heegner33.py) | (123) | [heegner33.txt](../results/heegner33.txt) |
 | [heegner34.py](../laws/heegner34.py) | (124) | [heegner34.txt](../results/heegner34.txt) |
 | [heegner35.py](../laws/heegner35.py) | (125) | [heegner35.txt](../results/heegner35.txt) |
+| [heegner36.py](../laws/heegner36.py) | (126), (127) | [heegner36.txt](../results/heegner36.txt) |
 
-Shared code: [twist.py](../laws/twist.py) for twists over $`\mathbb Q(\sqrt{-d})`$, $`d \equiv 3 \pmod 4`$, by S-units and Rédei matrices, [gaussian.py](../laws/gaussian.py) for twists of $`y^2 = x^3 - x`$ over $`\mathbb Q(i)`$, and [eisenstein.py](../laws/eisenstein.py) for twists of $`y^2 = x^3 + 1`$ over $`\mathbb Q(\sqrt{-3})`$.
+Shared code: [twist.py](../laws/twist.py) for twists over $`\mathbb Q(\sqrt{-d})`$, $`d \equiv 3 \pmod 4`$, by S-units and Rédei matrices, [gaussian.py](../laws/gaussian.py) for twists of $`y^2 = x^3 - x`$ over $`\mathbb Q(i)`$, [eisenstein.py](../laws/eisenstein.py) for twists of $`y^2 = x^3 + 1`$ over $`\mathbb Q(\sqrt{-3})`$, and [qtwist.py](../laws/qtwist.py) for quartic twists of $`y^2 = x^3 - x`$ over $`\mathbb Q(i)`$.

@@ -74,6 +74,7 @@ uv run --with numpy --with cypari2 python laws/heegner32.py --jobs 4 > results/h
 uv run --with numpy --with cypari2 python laws/heegner33.py --jobs 4 > results/heegner33.txt
 uv run --with numpy --with cypari2 python laws/heegner34.py --jobs 4 > results/heegner34.txt
 uv run --with numpy --with cypari2 python laws/heegner35.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner35.txt
+uv run --with numpy --with cypari2 python laws/heegner36.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner36.txt
 $py laws/eta27.py > results/eta27.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/ringclass.py > results/ringclass.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/fermat.py > results/fermat.txt
