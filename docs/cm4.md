@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md), the setting on [cm.md](cm.md), and $`\mathfrak n`$, $`\lambda_i`$, $`k_3`$, $`n`$, $`U(\mathfrak n)`$ and $`W(\mathfrak n)`$ on [cm2.md](cm2.md). What is checked, the controls and the scripts are on [status2.md](status2.md).
 
-(93)–(122) twist (72), (73), (83) and (84) by the S-units of $`K`$, the units outside the primes over 2 and $`d`$. At $`d = 7`$ the floor and equality come from a Rédei matrix with borders for the primes over 2, and the next power from quartic symbols, as in (86) and (87). At the five inert fields they come from the count $`n`$ of (72). Over $`\mathbb Q(\sqrt{-3})`$ they come from a Rédei matrix over $`\mathbb F_4`$, and over $`\mathbb Q(i)`$ from one over $`\mathbb F_2`$.
+(93)–(124) twist (72), (73), (83) and (84) by the S-units of $`K`$, the units outside the primes over 2 and $`d`$. At $`d = 7`$ the floor and equality come from a Rédei matrix with borders for the primes over 2, and the next power from quartic symbols, as in (86) and (87). At the five inert fields they come from the count $`n`$ of (72). Over $`\mathbb Q(\sqrt{-3})`$ they come from a Rédei matrix over $`\mathbb F_4`$, and over $`\mathbb Q(i)`$ from one over $`\mathbb F_2`$. (123) and (124) give the floor and equality at every unit at $`d = 7`$ and over $`\mathbb Q(\sqrt{-3})`$ by the 2-Selmer group.
 
 ## S-unit twists over Q(√−7)
 
@@ -46,7 +46,7 @@ Each law holds for the conjugate unit $`\bar u`$ with $`a, b, \ell`$ and $`a', b
 - Checked at 9,602 $`\mathfrak n`$: every prime below 50,000, and products of two, three and four primes below 50,000, 300,000 and 3,000,000 at every choice of conjugates but the first. Each law is checked at $`u`$ and $`\bar u`$: all 96,064 values pass, within $`2.2 \cdot 10^{-10}`$ of an integer. 43,686 are at the floor and 8,888 are 0.
 - Controls, against the same floor: the plain Laplacian, $`s = 0`$ and $`B = \emptyset`$, passes at 2,185 to 3,186 of the about 4,800 values of each $`u`$. Toggling $`t`$ between 0 and $`a`$ passes at 3,306 to 4,505, and at all 4,812 in (100), where $`t`$ is free. Dropping the last pair of $`B`$, or setting $`s = 0`$ where $`B`$ is empty, passes at 2,534 to 3,482.
 - The forms were found by searching every $`R`$ with $`t`$, $`s`$ and up to two pairs over 15 bits of $`\lambda_i \bmod 8`$ and the symbols of $`z_7`$, $`\bar z_7`$ and 2, against one floor for each $`k`$. Most laws have several forms that agree at every $`\mathfrak n`$; the table lists one.
-- Open: 8 of the 20 classes of $`(u, k_3 \bmod 2)$ up to conjugation. They are $`u = z_7\sqrt{-7}`$ and $`u = -1`$ at both parities, and $`u = z_7, -2, 2, -2\sqrt{-7}`$ at the other parity. The floors are still $`k + f`$. At one prime, six of them reach the floor by a product of two bits rather than a sum, for example $`u = z_7`$ at $`k_3`$ even, $`(a + b)(1 + a' + b' + [p \equiv 5, 7 \bmod 8])`$. No rank of an $`R`$ above fits them.
+- 8 of the 20 classes of $`(u, k_3 \bmod 2)`$ up to conjugation have no such form. They are $`u = z_7\sqrt{-7}`$ and $`u = -1`$ at both parities, and $`u = z_7, -2, 2, -2\sqrt{-7}`$ at the other parity. The floors are still $`k + f`$. At one prime, six of them reach the floor by a product of two bits rather than a sum, for example $`u = z_7`$ at $`k_3`$ even, $`(a + b)(1 + a' + b' + [p \equiv 5, 7 \bmod 8])`$. No rank of an $`R`$ above fits them. (123) gives their floors and equality by the 2-Selmer group.
 - [Li, Ouyang and Xu](https://arxiv.org/abs/2009.13262) give 4-ranks by Rédei matrices, and [Tian, Yuan and Zhang](https://arxiv.org/abs/1411.4728) the congruent number case over $`\mathbb Q`$. No source found gives a law for twists by non-rational units over $`K`$.
 
 ### The next power of 2
@@ -124,7 +124,7 @@ So $`L(\varphi_u, 1) \ne 0`$ wherever the determinant is not 0. At one prime $`p
 - $`M`$ is not symmetric: $`c_{ij} + c_{ji} = m_j \ell_i + m_i \ell_j + m_i m_j`$ at all 163,652 ordered pairs. The entry $`\omega m_i`$ makes $`M`$ a matrix over $`\mathbb F_4`$ rather than $`\mathbb F_2`$, as $`E[2] \cong \mathcal O/2`$ is.
 - Controls, against the same floors: dropping $`\omega m_i`$ passes at 77,412 of the 154,736 values, toggling $`s`$ between 0 and $`\ell`$ at 87,541, and $`M`$ for $`\hat M`$ at 47,851 of the 88,376 values of (114) and (115).
 - The forms were found by searching every $`M`$ and $`\hat M`$ over bits of $`\lambda_i \bmod 8`$ and $`p_i \bmod 12`$, the quadratic and cubic symbols of 2 and their sums, with up to one border and $`e \in \mathbb F_4`$, against one floor for each $`k`$. The four lines of (115) are two pairs of conjugates. Conjugation fixes $`c_{ij}`$, takes $`\ell`$ to $`\ell + m`$, and acts on $`\mathcal O/2`$ as $`x \mapsto x^2`$.
-- Open: $`u = \pm\sqrt{-3}`$ where $`k_3`$ is even. There the floor depends on whether some $`p_i \equiv 7 \pmod{12}`$: it is $`2k + 2`$ where none is and $`2k`$ where one is.
+- No determinant fits $`u = \pm\sqrt{-3}`$ where $`k_3`$ is even. There the floor depends on whether some $`p_i \equiv 7 \pmod{12}`$: it is $`2k + 2`$ where none is and $`2k`$ where one is. (124) gives it by the 2-Selmer group.
 - Qiu ([arXiv:1003.5289](https://arxiv.org/abs/1003.5289), and Proc. Roy. Soc. Edinburgh 2003) bounds $`L(1)`$ of $`y^2 = x^3 + D^3`$ from below, for $`D = \pi_1 \cdots \pi_n`$ with $`\pi_i \equiv 1 \pmod{12}`$: the twist by $`\pi_{\mathfrak n}`$ at $`k_3 = 0`$, a case of (111). No source found gives a criterion for equality or the twists by $`u \ne 1`$.
 
 ### The next power of 2 over Q(√−3)
@@ -257,3 +257,47 @@ At $`k_5`$ odd this is (117): there $`\sum_{y_j = 0} a_j`$ is odd, so $`(i\mu_y/
 - Controls: at $`1 \pm i`$, the conjugate unit passes at 5,043 of 11,101, $`u`$ dropped at 4,005 of the 7,905 values where $`\lambda_y`$ is a square, the $`b_i`$ of (117) added at 5,043, and $`\mu_j = i^{a_j}\lambda_j`$ at 2,109 of the 4,748 at $`k_5`$ odd; at $`k_5`$ even it agrees. At $`u = i`$, the $`b_i`$ dropped passes at 3,961 of 9,106, and (117) as stated at 4,746.
 - Found by solving over $`\mathbb F_2`$ for a rule affine in the quartic symbol of $`D/d`$ over the support of the second Selmer element $`d`$, and in bits of the $`\lambda_j`$ mod 16 summed over the support and over its complement, with their products.
 - Open: kernels that meet a $`p_i \equiv 5 \pmod 8`$, at every $`u`$; and $`u = 1`$ at $`k_5`$ even, where the Selmer element can be $`i`$ times a product of $`\lambda_j`$. There no rule in that span fits, nor with the Legendre terms $`\sum f_i g_j c_{ij}`$ over the support and its complement added. One fit, at $`u = i`$, $`k_5`$ odd, failed on new $`\mathfrak n`$ at 1,837 of 6,010.
+
+## The 2-Selmer group at d = 7
+
+Let $`E: y^2 = x(x^2 + 21x + 112)`$, the curve 49a1 with CM by $`\mathcal O_K`$, $`d = 7`$, and $`E_D: y^2 = x(x^2 + 21Dx + 112D^2)`$ its twist by $`D \in K^*`$. Its 2-torsion is defined over $`K`$: $`x^2 + 21x + 112 = (x - e_2)(x - e_3)`$ with $`e_2 = -10 - z_7`$. With $`u`$, $`\mathfrak n`$ and $`k_3`$ of (93), let $`w = \pm 1`$ where $`k_3`$ is even and $`w = \pm\sqrt{-7}`$ where it is odd, with the sign that makes $`w\pi_{\mathfrak n} \equiv 1 \pmod 4`$ in $`K_{z_7} = \mathbb Q_2`$, $`\pi_{\mathfrak n} = \lambda_1 \cdots \lambda_k`$. Let $`D = uw\pi_{\mathfrak n}`$. Then $`\varphi_u`$ is the character of $`E_D`$ over $`K`$, so $`V_u(\mathfrak n)^2`$ is $`L(E_D/K, 1)`$ up to a constant. Let $`\rho = (\dim \mathrm{Sel}_2(E_D/K) - 2)/2`$, so $`\rho = 0`$ where the Selmer group is $`E_D[2]`$. Then
+
+```math
+\text{(123)}\quad v_2(V_u(\mathfrak n)) \ge k + f_u + \rho, \qquad v_2(V_u(\mathfrak n)) = k + f_u \iff \rho = 0
+```
+
+at all 16 units and both parities, with $`f_u`$ unchanged by conjugation:
+
+| $`u`$ | $`\bar u`$ | $`f_u`$, $`k_3`$ even | $`f_u`$, $`k_3`$ odd | Laws |
+|---|---|---|---|---|
+| $`1`$ | | 0 | $`-1`$ | (84), (83) |
+| $`-1`$ | | 2 | 1 | none |
+| $`2`$ | | 2 | 1 | (100) at odd |
+| $`-2`$ | | 2 | 1 | (96) at odd |
+| $`\sqrt{-7}`$ | $`-\sqrt{-7}`$ | 0 | 1 | (93), (98) |
+| $`z_7`$ | $`\bar z_7`$ | 2 | 1 | (99) at odd |
+| $`-z_7`$ | $`-\bar z_7`$ | 1 | 0 | (101), (94) |
+| $`z_7\sqrt{-7}`$ | $`-\bar z_7\sqrt{-7}`$ | 1 | 2 | none |
+| $`-z_7\sqrt{-7}`$ | $`\bar z_7\sqrt{-7}`$ | 0 | 1 | (95), (97) |
+| $`2\sqrt{-7}`$ | $`-2\sqrt{-7}`$ | 1 | 2 | (102) at even |
+
+So $`V_u(\mathfrak n) \ne 0`$ wherever $`\rho = 0`$. At $`k_3`$ odd, $`f_u`$ is its value at $`k_3`$ even plus 1 where $`\sqrt{-7} \mid u`$ and minus 1 where not. Where a law of (93)–(102) holds, $`f_u`$ is its $`f`$, so its rank condition is $`\rho = 0`$. (123) gives the 8 open classes, and is the shape the 2-part of the Birch and Swinnerton-Dyer conjecture predicts: where $`L(E_D/K, 1) \ne 0`$ the rank is 0, the 2-torsion of the Tate–Shafarevich group has dimension $`2\rho`$, and each $`\mathfrak p_i`$ gives a Tamagawa number 4. So it is a consistency check, like (118), at every class.
+
+- The script builds $`\mathrm{Sel}_2(E_D/K)`$ at every value, in coordinates on $`-1, z_7, \bar z_7, \sqrt{-7}, \lambda_1, \ldots, \lambda_k`$ for each of $`x`$ and $`x - De_2`$. At $`\mathfrak p_i`$ the local image is that of $`E_D[2]`$. At $`z_7`$, $`\bar z_7`$ and $`\sqrt{-7}`$ it is found by a search for points for each class of $`D`$ in $`K_v^*/K_v^{*2}`$, and checked to be a group of order 8, 8 and 4. $`\varphi_u`$ is the character of $`E_D`$ at all 150,944 traces checked, at the split $`q < 2000`$.
+- Checked at the 9,602 $`\mathfrak n`$ of (93): all 153,632 values of the 16 units pass, within $`3.5 \cdot 10^{-10}`$ of an integer. 66,441 are at the floor and 15,838 are 0. At $`\rho \ge 1`$ the bound is attained at 44,108 of 87,191.
+- Controls: $`w = 1`$ passes at 98,160 of 153,632, the local images at $`z_7`$ and $`\bar z_7`$ swapped at 50,121, and $`2\rho`$ for $`\rho`$ at 108,686.
+- [Coates, Li, Tian and Zhai](https://arxiv.org/abs/1312.3884) prove the full conjecture for the twists of 49a1 over $`\mathbb Q`$ by products of primes $`\equiv 1 \pmod 4`$ inert in $`K`$, and [Coates, Kim, Liang and Zhao](https://arxiv.org/abs/1303.5218) the lower bound by Tamagawa numbers for CM curves with good reduction at 2. Neither covers twists by $`D \notin \mathbb Q`$.
+
+### The 2-Selmer group over Q(√−3)
+
+With $`E`$, $`u`$, $`\mathfrak n`$, $`k_3`$ and $`Y_u`$ of (111), let $`w = \pm 1`$ where $`k_3`$ is even and $`w = \pm\sqrt{-3}`$ where it is odd, with the sign that makes $`w\pi_{\mathfrak n} \equiv 1 \pmod 4`$, and $`D = uw\pi_{\mathfrak n}`$. Then $`\varphi_u`$ is the character of $`E_D: y^2 = x^3 + D^3`$ over $`K`$, so $`Y_u(\mathfrak n)`$ is $`L(E_D/K, 1)`$ up to a constant. With $`\rho`$ as in (123),
+
+```math
+\text{(124)}\quad v_2(Y_u(\mathfrak n)) \ge 2k + f_u + 2\rho, \qquad v_2(Y_u(\mathfrak n)) = 2k + f_u \iff \rho = 0
+```
+
+at all 8 units and both parities. $`f_u`$ is $`g - 2k`$ of (111)–(115) at the 14 classes they cover, and 0 at $`u = \pm\sqrt{-3}`$ where $`k_3`$ is even. So $`Y_u(\mathfrak n) \ne 0`$ wherever $`\rho = 0`$, and the determinant conditions of (111)–(115) are $`\rho = 0`$. At $`\pm\sqrt{-3}`$ with $`k_3`$ even, $`\rho \ge 1`$ wherever no $`p_i \equiv 7 \pmod{12}`$, which gives the floor $`2k + 2`$ there. (124) is (123) over $`\mathbb Q(\sqrt{-3})`$, a shape repeat, and settles the open class.
+
+- The script builds $`\mathrm{Sel}_2(E_D/K)`$ at every value, in coordinates on $`-1, 2, \sqrt{-3}, \lambda_1, \ldots, \lambda_k`$ for each of $`x + D`$ and $`x + D\omega^2`$. At $`\mathfrak p_i`$ the local image is that of $`E_D[2]`$. At 2 and $`\sqrt{-3}`$ it is found by a search for points for each class of $`D`$ in $`K_v^*/K_v^{*2}`$, and checked to be a group of order 16 and 4. $`\varphi_u`$ is the character of $`E_D`$ at all 112,200 traces checked, at the split $`q < 1500`$.
+- Checked at the 22,094 $`\mathfrak n`$ of (111): all 176,752 values of the 8 units pass, within $`9.0 \cdot 10^{-10}`$ of an integer, relative to their square root. 104,027 are at the floor and 18,679 are 0. At $`\rho \ge 1`$ the bound is attained at 35,695 of 72,725. At $`\pm\sqrt{-3}`$ with $`k_3`$ even, $`\rho \ge 1`$ at all 4,096 values with no $`p_i \equiv 7 \pmod{12}`$.
+- Controls: $`w = 1`$ passes at 128,426 of 176,752, and at every value of $`\pm 1`$ and $`\pm\sqrt{-3}`$ where $`k_3`$ is even, where the sign of $`w`$ does not change the Selmer group. The image at 2 cut to the 2-torsion passes at 127,427, and $`4\rho`$ for $`2\rho`$ at 140,647.

@@ -1,0 +1,34 @@
+# d = 7: 9602 𝔫, one prime below 50,000, two, three and four below 50,000, 300,000, 3,000,000, all conjugates but the first; values within 3.5e-10 of an integer; E_D has the character φ_u at 150944 traces
+(123) u = 1, k₃ even, f = 0: 4790 of 4790, at the floor 2061, ρ > 0 at 2729, attained there 1362, zeros 468; controls, w = 1 3781, z₇ and z̄₇ swapped 130, 2ρ 3410
+(123) u = 1, k₃ odd, f = -1: 4812 of 4812, at the floor 2921, ρ > 0 at 1891, attained there 957, zeros 311; controls, w = 1 3394, z₇ and z̄₇ swapped 85, 2ρ 3840
+(123) u = z̄₇, k₃ even, f = 2: 4790 of 4790, at the floor 1876, ρ > 0 at 2914, attained there 1480, zeros 583; controls, w = 1 3553, z₇ and z̄₇ swapped 1260, 2ρ 3286
+(123) u = z̄₇, k₃ odd, f = 1: 4812 of 4812, at the floor 2514, ρ > 0 at 2298, attained there 1193, zeros 437; controls, w = 1 2018, z₇ and z̄₇ swapped 576, 2ρ 3613
+(123) u = z̄₇·√−7, k₃ even, f = 0: 4790 of 4790, at the floor 1839, ρ > 0 at 2951, attained there 1464, zeros 455; controls, w = 1 4067, z₇ and z̄₇ swapped 2849, 2ρ 3301
+(123) u = z̄₇·√−7, k₃ odd, f = 1: 4812 of 4812, at the floor 1802, ρ > 0 at 3010, attained there 1529, zeros 480; controls, w = 1 1824, z₇ and z̄₇ swapped 1727, 2ρ 3266
+(123) u = z₇, k₃ even, f = 2: 4790 of 4790, at the floor 1867, ρ > 0 at 2923, attained there 1499, zeros 597; controls, w = 1 3605, z₇ and z̄₇ swapped 1265, 2ρ 3275
+(123) u = z₇, k₃ odd, f = 1: 4812 of 4812, at the floor 2430, ρ > 0 at 2382, attained there 1213, zeros 440; controls, w = 1 2171, z₇ and z̄₇ swapped 636, 2ρ 3581
+(123) u = z₇·z̄₇, k₃ even, f = 2: 4790 of 4790, at the floor 1745, ρ > 0 at 3045, attained there 1525, zeros 589; controls, w = 1 3945, z₇ and z̄₇ swapped 387, 2ρ 3184
+(123) u = z₇·z̄₇, k₃ odd, f = 1: 4812 of 4812, at the floor 2627, ρ > 0 at 2185, attained there 1091, zeros 348; controls, w = 1 2061, z₇ and z̄₇ swapped 148, 2ρ 3696
+(123) u = z₇·z̄₇·√−7, k₃ even, f = 1: 4790 of 4790, at the floor 2416, ρ > 0 at 2374, attained there 1230, zeros 359; controls, w = 1 4097, z₇ and z̄₇ swapped 2846, 2ρ 3532
+(123) u = z₇·z̄₇·√−7, k₃ odd, f = 2: 4812 of 4812, at the floor 2028, ρ > 0 at 2784, attained there 1402, zeros 473; controls, w = 1 2145, z₇ and z̄₇ swapped 1593, 2ρ 3392
+(123) u = z₇·√−7, k₃ even, f = 1: 4790 of 4790, at the floor 1656, ρ > 0 at 3134, attained there 1598, zeros 536; controls, w = 1 3913, z₇ and z̄₇ swapped 3171, 2ρ 3175
+(123) u = z₇·√−7, k₃ odd, f = 2: 4812 of 4812, at the floor 1825, ρ > 0 at 2987, attained there 1485, zeros 638; controls, w = 1 2392, z₇ and z̄₇ swapped 2170, 2ρ 3306
+(123) u = −1, k₃ even, f = 2: 4790 of 4790, at the floor 1792, ρ > 0 at 2998, attained there 1513, zeros 754; controls, w = 1 3826, z₇ and z̄₇ swapped 1439, 2ρ 3235
+(123) u = −1, k₃ odd, f = 1: 4812 of 4812, at the floor 2399, ρ > 0 at 2413, attained there 1228, zeros 553; controls, w = 1 2111, z₇ and z̄₇ swapped 567, 2ρ 3578
+(123) u = −1·z̄₇, k₃ even, f = 1: 4790 of 4790, at the floor 2468, ρ > 0 at 2322, attained there 1204, zeros 423; controls, w = 1 3530, z₇ and z̄₇ swapped 117, 2ρ 3568
+(123) u = −1·z̄₇, k₃ odd, f = 0: 4812 of 4812, at the floor 2048, ρ > 0 at 2764, attained there 1354, zeros 471; controls, w = 1 2181, z₇ and z̄₇ swapped 447, 2ρ 3373
+(123) u = −1·z̄₇·√−7, k₃ even, f = 1: 4790 of 4790, at the floor 1514, ρ > 0 at 3276, attained there 1662, zeros 590; controls, w = 1 4071, z₇ and z̄₇ swapped 3074, 2ρ 3107
+(123) u = −1·z̄₇·√−7, k₃ odd, f = 2: 4812 of 4812, at the floor 2050, ρ > 0 at 2762, attained there 1371, zeros 576; controls, w = 1 2267, z₇ and z̄₇ swapped 2043, 2ρ 3426
+(123) u = −1·z₇, k₃ even, f = 1: 4790 of 4790, at the floor 2445, ρ > 0 at 2345, attained there 1177, zeros 420; controls, w = 1 3589, z₇ and z̄₇ swapped 146, 2ρ 3593
+(123) u = −1·z₇, k₃ odd, f = 0: 4812 of 4812, at the floor 2278, ρ > 0 at 2534, attained there 1257, zeros 405; controls, w = 1 2306, z₇ and z̄₇ swapped 250, 2ρ 3515
+(123) u = −1·z₇·z̄₇, k₃ even, f = 2: 4790 of 4790, at the floor 1382, ρ > 0 at 3408, attained there 1729, zeros 564; controls, w = 1 3839, z₇ and z̄₇ swapped 1570, 2ρ 2993
+(123) u = −1·z₇·z̄₇, k₃ odd, f = 1: 4812 of 4812, at the floor 1626, ρ > 0 at 3186, attained there 1618, zeros 467; controls, w = 1 2272, z₇ and z̄₇ swapped 690, 2ρ 3161
+(123) u = −1·z₇·z̄₇·√−7, k₃ even, f = 1: 4790 of 4790, at the floor 2408, ρ > 0 at 2382, attained there 1249, zeros 368; controls, w = 1 4090, z₇ and z̄₇ swapped 2822, 2ρ 3514
+(123) u = −1·z₇·z̄₇·√−7, k₃ odd, f = 2: 4812 of 4812, at the floor 1892, ρ > 0 at 2920, attained there 1485, zeros 533; controls, w = 1 2190, z₇ and z̄₇ swapped 1774, 2ρ 3311
+(123) u = −1·z₇·√−7, k₃ even, f = 0: 4790 of 4790, at the floor 1883, ρ > 0 at 2907, attained there 1429, zeros 465; controls, w = 1 3930, z₇ and z̄₇ swapped 2824, 2ρ 3319
+(123) u = −1·z₇·√−7, k₃ odd, f = 1: 4812 of 4812, at the floor 1646, ρ > 0 at 3166, attained there 1577, zeros 548; controls, w = 1 2069, z₇ and z̄₇ swapped 1677, 2ρ 3206
+(123) u = −1·√−7, k₃ even, f = 0: 4790 of 4790, at the floor 1866, ρ > 0 at 2924, attained there 1454, zeros 540; controls, w = 1 3709, z₇ and z̄₇ swapped 3033, 2ρ 3320
+(123) u = −1·√−7, k₃ odd, f = 1: 4812 of 4812, at the floor 2512, ρ > 0 at 2300, attained there 1197, zeros 497; controls, w = 1 2832, z₇ and z̄₇ swapped 2691, 2ρ 3606
+(123) u = √−7, k₃ even, f = 0: 4790 of 4790, at the floor 2154, ρ > 0 at 2636, attained there 1358, zeros 453; controls, w = 1 3707, z₇ and z̄₇ swapped 3329, 2ρ 3415
+(123) u = √−7, k₃ odd, f = 1: 4812 of 4812, at the floor 2471, ρ > 0 at 2341, attained there 1218, zeros 497; controls, w = 1 2675, z₇ and z̄₇ swapped 2785, 2ρ 3589
+# all: 153632 of 153632, at the floor 66441, ρ > 0 at 87191, attained there 44108, zeros 15838; controls, w = 1 98160, swapped 50121, 2ρ 108686

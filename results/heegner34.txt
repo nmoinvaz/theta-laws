@@ -1,0 +1,19 @@
+# K = Q(√−3): 22094 𝔫, one prime below 50,000, two, three and four below 50,000, 300,000, 3,000,000, all conjugates but the first; values within 9.0e-10 of an integer, relative to their square root; E_D has the character φ_u at 112200 traces
+(124) u = 1, k₃ even, f = 1: 11008 of 11008, at the floor 6627, ρ > 0 at 4381, attained there 2084, zeros 1303; controls, w = 1 11008, torsion at 2 7886, 4ρ 8917
+(124) u = 1, k₃ odd, f = -1: 11086 of 11086, at the floor 6892, ρ > 0 at 4194, attained there 2102, zeros 1065; controls, w = 1 6130, torsion at 2 8233, 4ρ 8967
+(124) u = 2, k₃ even, f = 4: 11008 of 11008, at the floor 6107, ρ > 0 at 4901, attained there 2335, zeros 1541; controls, w = 1 7758, torsion at 2 7531, 4ρ 8621
+(124) u = 2, k₃ odd, f = 2: 11086 of 11086, at the floor 6430, ρ > 0 at 4656, attained there 2293, zeros 1188; controls, w = 1 5820, torsion at 2 7799, 4ρ 8763
+(124) u = 2√−3, k₃ even, f = 2: 11008 of 11008, at the floor 6670, ρ > 0 at 4338, attained there 2113, zeros 1087; controls, w = 1 8402, torsion at 2 8462, 4ρ 8880
+(124) u = 2√−3, k₃ odd, f = 4: 11086 of 11086, at the floor 6830, ρ > 0 at 4256, attained there 1969, zeros 1449; controls, w = 1 6540, torsion at 2 7983, 4ρ 9105
+(124) u = −1, k₃ even, f = 2: 11008 of 11008, at the floor 6627, ρ > 0 at 4381, attained there 2170, zeros 1003; controls, w = 1 11008, torsion at 2 7886, 4ρ 8825
+(124) u = −1, k₃ odd, f = 0: 11086 of 11086, at the floor 6892, ρ > 0 at 4194, attained there 2121, zeros 798; controls, w = 1 6142, torsion at 2 8233, 4ρ 8937
+(124) u = −2, k₃ even, f = 4: 11008 of 11008, at the floor 6734, ρ > 0 at 4274, attained there 1909, zeros 1512; controls, w = 1 7752, torsion at 2 8158, 4ρ 9093
+(124) u = −2, k₃ odd, f = 2: 11086 of 11086, at the floor 6242, ρ > 0 at 4844, attained there 2440, zeros 1163; controls, w = 1 7962, torsion at 2 7611, 4ρ 8618
+(124) u = −2√−3, k₃ even, f = 2: 11008 of 11008, at the floor 6706, ρ > 0 at 4302, attained there 2099, zeros 1099; controls, w = 1 8401, torsion at 2 8498, 4ρ 8899
+(124) u = −2√−3, k₃ odd, f = 4: 11086 of 11086, at the floor 6686, ρ > 0 at 4400, attained there 2064, zeros 1521; controls, w = 1 7216, torsion at 2 7839, 4ρ 9011
+(124) u = −√−3, k₃ even, f = 0: 11008 of 11008, at the floor 5412, ρ > 0 at 5596, attained there 2892, zeros 954; controls, w = 1 11008, torsion at 2 7632, 4ρ 8042
+(124) u = −√−3, k₃ odd, f = 2: 11086 of 11086, at the floor 6880, ρ > 0 at 4206, attained there 2117, zeros 1049; controls, w = 1 6130, torsion at 2 8022, 4ρ 8948
+(124) u = √−3, k₃ even, f = 0: 11008 of 11008, at the floor 5412, ρ > 0 at 5596, attained there 2920, zeros 907; controls, w = 1 11008, torsion at 2 7632, 4ρ 8020
+(124) u = √−3, k₃ odd, f = 2: 11086 of 11086, at the floor 6880, ρ > 0 at 4206, attained there 2067, zeros 1040; controls, w = 1 6141, torsion at 2 8022, 4ρ 9001
+# all: 176752 of 176752, at the floor 104027, ρ > 0 at 72725, attained there 35695, zeros 18679; controls, w = 1 128426, torsion at 2 127427, 4ρ 140647
+# ±√−3, k₃ even: ρ > 0 at 4096 of 4096 with no p_i ≡ 7 mod 12, and at 7096 of 17920 with one
