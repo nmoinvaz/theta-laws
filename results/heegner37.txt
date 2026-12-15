@@ -1,0 +1,10 @@
+# 190960 values: the functional equation within 8.2e-09, |V|² within 2.6e-11 of a rational, |V|² T² is 2^(v₂) 3^(v₃) times a square integer prime to 6 at 171046 of the 171046 nonzero; character against point counts at 790900 of 790900 traces
+(128) 1 prime: 105907 of 105907 nonzero, at the floor 84129; controls, 2 v₃(N u) 103973, Tamagawa dropped 69358, torsion dropped 101781
+(129) 1 prime: 105907 of 105907 nonzero, at the floor 74842; controls, 2 v₂(N u) 102686, 2 Σ v₂(c_v) 94194, torsion dropped 105221
+(130) 1 prime: W³ 120960 of 120960, zeros 15053, the sixth power 105907 of 105907; controls, (−1)^(f₃ + 1) 0, (−1)^(f₂) 44870, D̄ 2160
+(128) 2 primes: 41513 of 41513 nonzero, at the floor 30787; controls, 2 v₃(N u) 40793, Tamagawa dropped 24601, torsion dropped 40913
+(129) 2 primes: 41513 of 41513 nonzero, at the floor 27158; controls, 2 v₂(N u) 40354, 2 Σ v₂(c_v) 35676, torsion dropped 41450
+(130) 2 primes: W³ 45000 of 45000, zeros 3487, the sixth power 41513 of 41513; controls, (−1)^(f₃ + 1) 0, (−1)^(f₂) 18809, D̄ 5
+(128) 3 primes: 23626 of 23626 nonzero, at the floor 16883; controls, 2 v₃(N u) 23197, Tamagawa dropped 13058, torsion dropped 23501
+(129) 3 primes: 23626 of 23626 nonzero, at the floor 14632; controls, 2 v₂(N u) 23003, 2 Σ v₂(c_v) 19529, torsion dropped 23621
+(130) 3 primes: W³ 25000 of 25000, zeros 1374, the sixth power 23626 of 23626; controls, (−1)^(f₃ + 1) 0, (−1)^(f₂) 11313, D̄ 9
