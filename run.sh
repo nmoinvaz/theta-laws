@@ -53,6 +53,7 @@ uv run --with numpy --with sympy --with cypari2 python laws/heegner11.py --max 3
 uv run --with numpy --with cypari2 python laws/heegner12.py --max 300000 --fit 30000 --jobs 4 > results/heegner12.txt
 uv run --with numpy --with cypari2 python laws/heegner13.py --max 300000 --fit 30000 --jobs 4 > results/heegner13.txt
 uv run --with numpy --with sympy --with cypari2 python laws/heegner16.py --max 100000 --max3 300000 --jobs 4 > results/heegner16.txt
+uv run --with numpy --with sympy --with cypari2 python laws/heegner17.py --max 150000 --max3 300000 --fit 30000 --fit2 50000 --jobs 4 > results/heegner17.txt
 $py laws/eta27.py > results/eta27.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/ringclass.py > results/ringclass.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/fermat.py > results/fermat.txt

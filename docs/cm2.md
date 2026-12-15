@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md), and the setting on [cm.md](cm.md): $`K = \mathbb Q(\sqrt{-d})`$, $`E`$, $`f`$ and $`g`$, $`U(p)`$ of (53) and $`W(p)`$ of (58), and $`L`$, $`\sigma`$, $`\mathfrak P`$ and the spin of (65). What is checked, the controls and the scripts are on [status.md](status.md).
 
-(72)–(74) carry (54), (58) and (64) to twists by products of primes.
+(72)–(76) carry (54), (58) and (64)–(66) to twists by products of primes.
 
 ## Products of primes
 
@@ -39,4 +39,29 @@ and $`16 \mid W(\mathfrak n)`$ also wherever $`\pi_{\mathfrak n}^3 \equiv -1`$. 
 - Controls: the cubic of the next field, 11 → 19 → 67 → 11, decides $`U \equiv 2 \pmod 4`$ at 1,909, 3,311 and 1,713 $`\mathfrak n`$, and $`W \equiv 4 \pmod 8`$ at 2,740, 4,683 and 2,481. $`\pi_{\mathfrak n}^3 \equiv 1`$ for $`-1`$ holds at 1,580, 2,609 and 1,388. The quartic of the other field, 43 ↔ 163, gives $`U \equiv 4 \pmod 8`$ at 469 of 780 and 179 of 305, and $`W \equiv 8 \pmod{16}`$ at 206 of 366 and 87 of 161.
 - Open: at 43 and 163, $`g`$ with one root mod every $`p_i`$, where the symbols $`(\lambda_i/\mathfrak p_j)`$ decide nothing.
 
-- (72)–(74) came from asking what the laws at one prime become at two. [Cai, Li and Zhai](https://arxiv.org/abs/1712.01271) find $`v_2 = r - 1`$ for twists over $`\mathbb Q`$ by products of $`r`$ primes from a set. Here the twists are over $`K`$, and only the three-root primes add a power of 2. No source found gives (72)–(74).
+At $`d = 11, 19, 67`$, with an odd number of $`p_i \equiv 3 \pmod 4`$, let $`f`$ have three roots mod exactly one $`p_i`$, so that $`n = 1`$. With $`L`$, $`\sigma`$ and the spin as in (65), let $`\mathfrak P`$ be a prime of $`L`$ over $`\mathfrak p_i`$, $`\varpi`$ a generator, and
+
+```math
+X = \prod_{j \ne i} \Bigl(\frac{\lambda_i}{\mathfrak p_j}\Bigr) \text{ if } p_i \equiv 3 \pmod 4, \qquad X = \prod_{j \ne i} \Bigl(\frac{\lambda_j}{\mathfrak p_i}\Bigr) \text{ if } p_i \equiv 1 \pmod 4
+```
+
+With $`\nu_d`$ of (65), there is a sign $`\nu^+_d(\varpi)`$ that depends only on $`\varpi \bmod 4`$, such that for every generator $`\varpi`$
+
+```math
+\text{(75)}\quad U(\mathfrak n) \equiv 4 \pmod 8 \quad \Longleftrightarrow \quad \Bigl(\frac{\sigma\varpi}{\mathfrak P}\Bigr) X = \begin{cases} \nu_d(\varpi), & p_i \equiv 3 \pmod 4 \\ \nu^+_d(\varpi), & p_i \equiv 1 \pmod 4 \end{cases}
+```
+
+At $`d = 43`$ and 163, with an odd number of $`p_i \equiv 3 \pmod 4`$, let $`g`$ have four roots mod one $`p_i`$ and one root mod the others, so that $`8 \mid U(\mathfrak n)`$ by (74). With $`\mu_d`$ of (66), there is a sign $`\mu^+_d(\varpi)`$ that depends only on $`\varpi \bmod 4`$, such that
+
+```math
+\text{(76)}\quad 16 \mid U(\mathfrak n) \quad \text{wherever} \quad \Bigl(\frac{\sigma\varpi}{\mathfrak P}\Bigr) X = \begin{cases} \mu_d(\varpi), & p_i \equiv 3 \pmod 4 \\ \mu^+_d(\varpi), & p_i \equiv 1 \pmod 4 \end{cases}
+```
+
+- At one prime, $`X = 1`$, and these are (65) and (66). At a three-root $`p_i \equiv 3 \pmod 4`$ the twist $`X`$ carries $`\nu_d`$ and $`\mu_d`$ to products with no new fit. So (72) and (75) decide whether $`v_2(U(\mathfrak n)) = 1 + n`$, and with it $`L(\varphi, 1) \ne 0`$, at every odd $`\mathfrak n`$ with $`n \le 1`$.
+- $`\nu^+_d`$ is $`\nu_d`$ shifted: $`\nu^+_d(c) = \epsilon\, \chi(c)\, \nu_d(c + t)`$ for a class $`t`$, a character $`\chi`$ and a sign $`\epsilon`$. No choice of them is canonical.
+- $`\nu_d`$ and $`\mu_d`$ were fitted at single primes below 30,000, as in (65) and (66). $`\nu^+_d`$ and $`\mu^+_d`$ were fitted at the pairs below 50,000 with $`p_i \equiv 1 \pmod 4`$, over all eight generators, with none against: 32 classes at each $`d`$ for $`\nu^+_d`$, 8 for $`\mu^+_d`$.
+- (75) then predicted every $`\mathfrak n`$ outside the fit, below $`p_1p_2 < 150{,}000`$ and $`p_1p_2p_3 < 300{,}000`$: all 1,602, 2,498 and 1,566 with $`U \ne 0`$ at 11, 19, 67, of which 270, 707 and 170 are over three primes. The 222, 211 and 20 zeros all lie where the two sides differ.
+- (76): the two sides agree at 168 $`\mathfrak n`$ at 43 and 66 at 163, and $`16 \mid U`$ at all. Where they differ, $`U \equiv 8 \pmod{16}`$ at 82 of 164 and 24 of 52.
+- Controls: the other orientation of $`X`$, $`(\lambda_j/\mathfrak p_i)`$ for $`(\lambda_i/\mathfrak p_j)`$, has 384, 1,264 and 664 generators against in the fit of $`\nu^+_d`$, and matches at 655, 1,361 and 989. The spin alone, $`X = 1`$, matches at 819, 1,265 and 803. In (76), they give $`16 \mid U`$ at 132 of 169 and 46 of 52, and at 100 of 135 and 55 of 68.
+- Open: $`n = 2`$, two three-root primes. Neither the symbols $`(\lambda_i/\mathfrak p_j)`$ nor those at the primes of $`L`$ decide it.
+- (72)–(76) came from asking what the laws at one prime become at two. [Cai, Li and Zhai](https://arxiv.org/abs/1712.01271) find $`v_2 = r - 1`$ for twists over $`\mathbb Q`$ by products of $`r`$ primes from a set. Here the twists are over $`K`$, and only the three-root primes add a power of 2. No source found gives (72)–(76).
