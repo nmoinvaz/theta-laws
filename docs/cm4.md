@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md), the setting on [cm.md](cm.md), and $`\mathfrak n`$, $`\lambda_i`$, $`k_3`$, $`n`$, $`U(\mathfrak n)`$ and $`W(\mathfrak n)`$ on [cm2.md](cm2.md). What is checked, the controls and the scripts are on [status2.md](status2.md).
 
-(93)–(110) twist (72), (73), (83) and (84) by the S-units of $`K`$, the units outside the primes over 2 and $`d`$. At $`d = 7`$ the floor and equality come from a Rédei matrix with borders for the primes over 2, and the next power from quartic symbols, as in (86) and (87). At the five inert fields they come from the count $`n`$ of (72), and over $`\mathbb Q(i)`$ from a Rédei matrix.
+(93)–(115) twist (72), (73), (83) and (84) by the S-units of $`K`$, the units outside the primes over 2 and $`d`$. At $`d = 7`$ the floor and equality come from a Rédei matrix with borders for the primes over 2, and the next power from quartic symbols, as in (86) and (87). At the five inert fields they come from the count $`n`$ of (72). Over $`\mathbb Q(\sqrt{-3})`$ they come from a Rédei matrix over $`\mathbb F_4`$, and over $`\mathbb Q(i)`$ from one over $`\mathbb F_2`$.
 
 ## S-unit twists over Q(√−7)
 
@@ -87,6 +87,45 @@ So the rule at $`k_3 \equiv b`$ is $`\sigma = -\mathrm{sgn}\, u`$, except $`\pm 
 - Controls, against the same bound: the other rule, $`\sigma`$ flipped where there is one and $`\sigma = 1`$ for "always", passes at 32% to 72% of the values of each line. The rule without $`n = 0`$ passes at 79% to 85% where the rule has a sign.
 - The bound fails at $`\pm 2\sqrt{-d}`$ at 11 and 67 where $`k_3`$ is even, at $`\pm 2`$ at 19, and at $`\pm 1, \pm\sqrt{-d}`$ at 43 and 163, where (74) holds for $`u = 1`$. In the first case one three-root prime adds no power of 2 and two add one.
 - [Cai, Li and Zhai](https://arxiv.org/abs/1712.01271) find $`v_2 = r - 1`$ for twists over $`\mathbb Q`$ by products of $`r`$ primes from a set. No source found gives (103)–(107).
+
+## Twists over Q(√−3)
+
+Let $`K = \mathbb Q(\sqrt{-3})`$, $`\omega = (1 + \sqrt{-3})/2`$, $`E: y^2 = x^3 + 1`$, and $`\chi_0`$ the character of order 6 of $`(\mathcal O/12)^*`$ with $`\chi_0(\beta)\beta`$ the Hecke character of $`E`$. Let $`\mathfrak n = \mathfrak p_1 \cdots \mathfrak p_k`$ for distinct split $`p_i > 3`$, $`\mathfrak p_i = (p_i, \omega - r_i) = (\lambda_i)`$ with $`\lambda_i = A_i + B_i\omega`$ primary, $`\chi_0(\lambda_i) = 1`$, and $`k_3`$ the number of $`p_i \equiv 7 \pmod{12}`$. For $`u \in \langle -1, \sqrt{-3}, 2 \rangle`$ let $`\varepsilon_u`$ be the quadratic character of $`(\mathcal O/24)^*`$ with $`\varepsilon_u(\lambda) = (u/\mathfrak p)`$ at every primary $`\lambda`$ and $`\varepsilon_u(-1) = (-1)^{k_3}`$. Then $`\varphi_u((\beta)) = \chi_0(\beta)\varepsilon_u(\beta)(\beta/\mathfrak n)\, \beta`$ is the character of the twist of $`E`$ over $`K`$ by $`u\pi_{\mathfrak n}`$, of conductor $`\mathfrak f \mathfrak n`$, and
+
+```math
+Y_u(\mathfrak n) = 2^{2/3} \left( \frac{(N\mathfrak f\, N\mathfrak n)^{1/4}\, |L(\varphi_u, 1)|}{\pi\, |\eta(\omega)|^2} \right)^2
+```
+
+is an integer. Let $`m_i = [p_i \equiv 7 \pmod{12}]`$, $`\ell_i = [(\sqrt{-3}/\mathfrak p_i) = -1] = [A_i \equiv 3 \pmod 4]`$, $`\ell'_i = [(2/p_i) = -1]`$, $`\ell''_i = [(-2/p_i) = -1] = m_i + \ell'_i`$ and $`c_{ij} = [(\lambda_j/\mathfrak p_i) = -1]`$. Over $`\mathbb F_4 = \mathcal O/2 = \{0, 1, \omega, \omega^2\}`$, for a bit $`s`$ let $`M`$ be the $`k \times k`$ matrix with
+
+```math
+M_{ij} = c_{ij} \ (i \ne j), \qquad M_{ii} = s_i + \omega\, m_i + \sum_{j \ne i} c_{ij}
+```
+
+For bits $`x`$, $`y`$ and $`e \in \mathbb F_4`$ let $`\hat M`$ be $`M`$ bordered by a column $`x`$ and a row $`y`$ for the prime 2, with $`x_i`$ added to $`M_{ii}`$ and corner $`e + \sum_i y_i`$. Then $`v_2(Y_u(\mathfrak n)) \ge g`$, and $`v_2(Y_u(\mathfrak n)) = g`$ exactly where $`\det M \ne 0`$, or $`\det \hat M \ne 0`$ where there is a border:
+
+| Law | $`u`$ | $`k_3`$ | $`g`$ | $`s`$ | $`(x, y, e)`$ |
+|---|---|---|---|---|---|
+| (111) | $`1, -1`$ | even | $`2k + 1, 2k + 2`$ | $`\ell`$ | none |
+| (112) | $`1, -1`$ | odd | $`2k - 1, 2k`$ | 0 | none |
+| (113) | $`\pm\sqrt{-3}`$ | odd | $`2k + 2`$ | $`\ell`$ | none |
+| (114) | $`2`$ | odd | $`2k + 2`$ | 0 | $`(\ell'', \ell'', 0)`$ |
+| (114) | $`-2`$ | odd | $`2k + 2`$ | 0 | $`(\ell', \ell', 0)`$ |
+| (114) | $`2`$ | even | $`2k + 4`$ | $`\ell`$ | $`(\ell'', \ell'', 0)`$ |
+| (114) | $`-2`$ | even | $`2k + 4`$ | $`\ell`$ | $`(\ell'', \ell', 1)`$ |
+| (115) | $`2\sqrt{-3}`$ | odd | $`2k + 4`$ | $`\ell`$ | $`(\ell'', \ell + m + \ell', \omega^2)`$ |
+| (115) | $`-2\sqrt{-3}`$ | odd | $`2k + 4`$ | $`\ell`$ | $`(\ell'', \ell + \ell', \omega)`$ |
+| (115) | $`2\sqrt{-3}`$ | even | $`2k + 2`$ | 0 | $`(\ell', \ell + m + \ell', \omega)`$ |
+| (115) | $`-2\sqrt{-3}`$ | even | $`2k + 2`$ | 0 | $`(\ell', \ell + \ell', \omega)`$ |
+
+So $`L(\varphi_u, 1) \ne 0`$ wherever the determinant is not 0. At one prime $`p \equiv 7 \pmod{12}`$, $`M = (s + \omega)`$ is invertible: $`v_2(Y_{\pm 1}) = 1 + [u = -1]`$ and $`v_2(Y_{\pm\sqrt{-3}}) = 4`$ there.
+
+- Checked at 22,094 $`\mathfrak n`$: every prime below 50,000, and products of two, three and four primes below 50,000, 300,000 and 3,000,000 at every choice of conjugates but the first. All 154,736 values pass, within $`9.0 \cdot 10^{-10}`$ of an integer, relative to their square root. 93,203 are at the floor and 16,818 are 0.
+- $`M`$ is not symmetric: $`c_{ij} + c_{ji} = m_j \ell_i + m_i \ell_j + m_i m_j`$ at all 163,652 ordered pairs. The entry $`\omega m_i`$ makes $`M`$ a matrix over $`\mathbb F_4`$ rather than $`\mathbb F_2`$, as $`E[2] \cong \mathcal O/2`$ is.
+- Controls, against the same floors: dropping $`\omega m_i`$ passes at 77,412 of the 154,736 values, toggling $`s`$ between 0 and $`\ell`$ at 87,541, and $`M`$ for $`\hat M`$ at 47,851 of the 88,376 values of (114) and (115).
+- The forms were found by searching every $`M`$ and $`\hat M`$ over bits of $`\lambda_i \bmod 8`$ and $`p_i \bmod 12`$, the quadratic and cubic symbols of 2 and their sums, with up to one border and $`e \in \mathbb F_4`$, against one floor for each $`k`$. The four lines of (115) are two pairs of conjugates. Conjugation fixes $`c_{ij}`$, takes $`\ell`$ to $`\ell + m`$, and acts on $`\mathcal O/2`$ as $`x \mapsto x^2`$.
+- Open: $`u = \pm\sqrt{-3}`$ where $`k_3`$ is even. There the floor depends on whether some $`p_i \equiv 7 \pmod{12}`$: it is $`2k + 2`$ where none is and $`2k`$ where one is.
+- Qiu ([arXiv:1003.5289](https://arxiv.org/abs/1003.5289), and Proc. Roy. Soc. Edinburgh 2003) bounds $`L(1)`$ of $`y^2 = x^3 + D^3`$ from below, for $`D = \pi_1 \cdots \pi_n`$ with $`\pi_i \equiv 1 \pmod{12}`$: the twist by $`\pi_{\mathfrak n}`$ at $`k_3 = 0`$, a case of (111). No source found gives a criterion for equality or the twists by $`u \ne 1`$.
 
 ## Twists over Q(i)
 

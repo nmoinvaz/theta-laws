@@ -22,6 +22,11 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | (108) | checked | 30,917 $`\mathfrak n`$ over $`\mathbb Q(i)`$: primes $`\equiv 1 \pmod 4`$ below 50,000, products of two, three and four below 50,000, 300,000, 3,000,000; at $`1 \pm i`$ all 61,834 values, 29,939 at the floor, 6,494 zeros | $`s = 0`$: 31,895; $`s`$ of $`1 \mp i`$: 30,676 |
 | (109) | checked | the same at $`k_5`$ odd; $`i`$ and $`1`$: all 31,020, 16,808 at the floor, 2,539 zeros | at $`i`$, $`s = 0`$: 7,014 of 15,510; $`s`$ of $`1 + i`$: 8,191. At 1, rank $`k`$: 7,198; $`\det(L + \mathrm{diag}\, m) = 1`$: 9,642 |
 | (110) | checked | 4,724 $`\mathfrak n`$ at $`d = 7`$ at corank 1: those of (93), and products of two, three and four primes $`\equiv 1 \pmod 4`$ below 300,000, 1,000,000, 10,000,000; all 5,449 nonzero values, 3,032 at the next power, and all 560 zeros; at $`u = 1`$ all 4,806 | $`u`$ dropped: 1,208 of 2,511; $`z_7, \bar z_7`$ swapped: 1,786 of 4,573, and all 876 where $`Z`$ is free |
+| (111) | checked | 22,094 $`\mathfrak n`$ over $`\mathbb Q(\sqrt{-3})`$: primes below 50,000, products of two, three and four below 50,000, 300,000, 3,000,000; at $`\pm 1`$, $`k_3`$ even, all 22,016 values, 13,254 at the floor, 2,306 zeros | $`\omega m`$ dropped: 11,624; $`s`$ toggled: 11,650 |
+| (112) | checked | the same; $`\pm 1`$, $`k_3`$ odd: all 22,172, 13,784, 1,863 zeros | $`\omega m`$ dropped: 8,388; $`s`$ toggled: 12,424 |
+| (113) | checked | the same; $`\pm\sqrt{-3}`$, $`k_3`$ odd: all 22,172, 13,760, 2,089 zeros | $`\omega m`$ dropped: 12,034; $`s`$ toggled: 12,424 |
+| (114) | checked | the same; $`\pm 2`$, both parities: all 44,188, 25,513, 5,404 zeros | $`\omega m`$ dropped: 21,660; $`s`$ toggled: 27,167; no border: 24,613 |
+| (115) | checked | the same; $`\pm 2\sqrt{-3}`$, both parities: all 44,188, 26,892, 5,156 zeros | $`\omega m`$ dropped: 23,706; $`s`$ toggled: 23,876; no border: 23,238 |
 
 | Script | Laws | Output |
 |---|---|---|
@@ -29,5 +34,6 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | [heegner23.py](../laws/heegner23.py) | (103)–(107), with (72) and (73) | [heegner23.txt](../results/heegner23.txt) |
 | [heegner24.py](../laws/heegner24.py) | (108), (109) | [heegner24.txt](../results/heegner24.txt) |
 | [heegner25.py](../laws/heegner25.py) | (110), with (86) and (87) | [heegner25.txt](../results/heegner25.txt) |
+| [heegner26.py](../laws/heegner26.py) | (111)–(115) | [heegner26.txt](../results/heegner26.txt) |
 
-Shared code: [twist.py](../laws/twist.py) for twists over $`\mathbb Q(\sqrt{-d})`$, $`d \equiv 3 \pmod 4`$, by S-units and Rédei matrices, and [gaussian.py](../laws/gaussian.py) for twists of $`y^2 = x^3 - x`$ over $`\mathbb Q(i)`$.
+Shared code: [twist.py](../laws/twist.py) for twists over $`\mathbb Q(\sqrt{-d})`$, $`d \equiv 3 \pmod 4`$, by S-units and Rédei matrices, [gaussian.py](../laws/gaussian.py) for twists of $`y^2 = x^3 - x`$ over $`\mathbb Q(i)`$, and [eisenstein.py](../laws/eisenstein.py) for twists of $`y^2 = x^3 + 1`$ over $`\mathbb Q(\sqrt{-3})`$.
