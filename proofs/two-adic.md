@@ -21,9 +21,9 @@ The statements are on the pages listed in the [README](../README.md#1-laws), and
 | (83), (84), (85), (93)–(102): equality, for $`u`$ and $`\bar u`$ | proved, citing Burungale–Flach and Burungale–Tian | Lemma 11, [redei7.py](two_adic/redei7.py) |
 | (118) at $`d = 7`$ | proved, citing Burungale–Flach | Lemma 11 |
 | (111)–(115): equality, and (118) over $`\mathbb Q(\sqrt{-3})`$ | proved, citing Burungale–Flach and Burungale–Tian | Lemma 12, [redei3.py](two_adic/redei3.py) |
-| (77)–(80): equality | reduced to: the rank condition is $`\rho = 0`$ | Section 8 |
+| (77)–(80): equality | proved, citing Burungale–Flach and Burungale–Tian | Lemma 13, [redei2.py](two_adic/redei2.py) |
 | (108), (109), (120), (121) | proved, citing Burungale–Flach and Burungale–Tian | Theorem 1, Lemmas 9 and 10, [qi_selmer.py](two_adic/qi_selmer.py) |
-| the rest of the scope | no route found | Section 9 |
+| the rest of the scope | no route found | Section 8 |
 
 One statement fails at an edge: the formula for $`a`$ in (126) at $`D = -1`$, Section 6.
 
@@ -204,7 +204,7 @@ $`|Ш|`$ is a square, which gives both laws. ∎
 
 As a control of both constants, periods.py finds $`|Ш|`$ from these formulas and PARI's $`L(E_D/K, 1)`$ at 49 sample $`D`$, scalings $`N(u) \in \{1, 2, 3, 4, 12\}`$ among them. Each is a square integer, 0 at the 15 zeros.
 
-## 7. The Rédei matrices at d = 7 and over Q(√−3)
+## 7. The Rédei matrices
 
 Here $`E_D: y^2 = x(x - De_2)(x - De_3)`$ with $`e_2 = -10 - z_7`$ and $`e_3 = \bar e_2 = -11 + z_7`$, and $`D = uw\pi_{\mathfrak n}`$ as in [heegner33.py](../laws/heegner33.py), so $`k_3 \equiv \sum m_i`$. [redei7.py](two_adic/redei7.py) checks on the lattice that $`z_7`$ kills $`(De_3, 0)`$ and $`\bar z_7`$ kills $`(De_2, 0)`$.
 
@@ -246,11 +246,23 @@ As in Lemma 11, the matrix is the core of $`M`$ with a border in the span of $`m
 
 redei3.py checks this against heegner34.py's 2-descent at 2,562 cases with $`k`$ up to 4, and at 8,400 random bits and symbols. Dropping $`wm`$, toggling $`s`$, or $`M`$ for $`\hat M`$ breaks the formal match in every case. With Theorem 1 and Lemmas 5 and 6, Lemma 12 proves the equality of (111)–(115), and $`v_2(Y_u) \ge g + 2\rho`$ gives (118) over $`\mathbb Q(\sqrt{-3})`$.
 
-## 8. Laws reduced to a Selmer computation
+**Lemma 13 (over $`\mathbb Q(\sqrt{-2})`$).** For each line of (77)–(80), $`\dim \mathrm{Sel}_{\sqrt{-2}}(E_D/K) = 1 + \mathrm{corank}`$ of its matrix, $`R_s`$ or $`\hat R_z`$. This dimension is 1 exactly where $`\rho = 0`$.
 
-**Rédei matrices.** (77)–(80) hold by Theorem 1 and Lemmas 5 and 6 with $`\dim \mathrm{Sel}_2 = 1 + 2\rho`$, so each is the statement that its rank condition is $`\rho = 0`$, which the page checks at every value and no lemma here proves for all $`k`$.
+*Proof.* After $`x \mapsto x + D`$, $`E_D: y^2 = x(x^2 + 4Dx + 2D^2)`$, and $`T = (0, 0)`$ spans $`E_D(K)_{\mathrm{tors}}`$ by Lemma 3. Its 2-isogenous curve is $`E_D`$ again by $`X = -2x`$, so the isogeny is $`\sqrt{-2}`$ up to an automorphism. $`P \mapsto x(P)`$ maps $`E_D(K_v)/\sqrt{-2}`$ onto a subgroup $`W_v`$ of $`K_v^*/K_v^{*2}`$, with $`T \mapsto 2D^2 \equiv -1`$. By Schaefer's Lemma 3.8, $`|W_v| = 2`$ at odd $`v`$ and 4 at $`\sqrt{-2}`$, and $`W_v = W_v^\perp`$ under the Hilbert symbol. Write $`d = (-1)^a\sqrt{-2}^{\,b}\prod\lambda_j^{x_j}`$.
 
-## 9. No route found
+- At $`p_i \equiv 3 \pmod 8`$, 2 is not a square, so $`W = \langle 2 \rangle`$ and $`x_i = 0`$.
+- At $`p_i \equiv 1 \pmod 8`$, $`W`$ is spanned by $`x = D(-2 + \sqrt 2)`$, a root of $`x^2 + 4Dx + 2D^2`$. With $`\sqrt 2 = \zeta + \zeta^{-1}`$ for $`\zeta`$ of order 8, $`-2 + \sqrt 2 = \zeta^{-1}(1 - \zeta)^2`$, whose symbol is $`(-1)^{(p-1)/8} = (2/p)_4(-4/p)_8`$. With $`(\sqrt{-2}/\mathfrak p_i) = (2/p_i)_4`$ and $`(-1/\mathfrak p_i) = 1`$, the row is that of $`R_s`$ plus $`\alpha_i b`$, where $`s = \alpha + \beta`$ plus $`\alpha`$ if $`\sqrt{-2} \mid ux`$.
+- At $`\sqrt{-2}`$, $`W = \langle -1, w \rangle`$, and $`(\cdot, -1)`$ vanishes on $`-1`$, $`\sqrt{-2}`$ and these $`\lambda_j`$, so the one row is $`(d, w) = 0`$.
+
+[redei2.py](two_adic/redei2.py) checks the facts at $`\sqrt{-2}`$ on the 16 classes mod $`4\sqrt{-2}`$. Let $`\eta = -3`$, the unramified class. A unit of square norm is $`\pm\eta^c`$, so $`\lambda_j \equiv \pm\eta^{\alpha_j}`$ at $`p_j \equiv 1`$, as $`(\lambda_j, \sqrt{-2}) = (\sqrt{-2}/\mathfrak p_j)`$. At $`p_j \equiv 3`$, $`\lambda_j \equiv \pm\mu\eta^{e_j}`$ with $`\mu = 1 + \sqrt{-2}`$. Lemma 1 puts $`x\pi_{\mathfrak n}`$ in $`\{1, \eta\}`$ at $`k_3`$ even and in $`\{y_0, y_0\eta\}`$ at $`k_3`$ odd, $`y_0 = -\sqrt{-2}\mu`$. So $`D \equiv u\eta^c`$ or $`uy_0\eta^c`$, with $`c = \sum_j e_j`$. The search for points gives $`w = \sqrt{-2}\,\eta^{z + c}`$ at $`D \equiv (-1)^z\eta^c`$ and $`w = \eta`$ at the other 12 classes.
+
+In (77)–(79), $`D`$ is never $`\pm\eta^c`$, so the row at 2 is $`b = 0`$ and the matrix is $`R_\beta`$, $`R_\beta`$ and $`R_{\alpha+\beta}`$. In (80), $`(\lambda_j, w) = \alpha_j`$ and $`(\sqrt{-2}, w) = z + c`$, which is $`\hat R_z`$. The column of $`a`$ is zero, which adds 1.
+
+$`2 = -\sqrt{-2}^{\,2}`$, so $`\mathrm{Sel}_{2^\infty}`$ is a module over the discrete valuation ring $`\mathbb Z_2[\sqrt{-2}]`$. By Lemma 3, $`\dim \mathrm{Sel}_{\sqrt{-2}} = 1 + \dim \mathrm{Sel}_{2^\infty}[\sqrt{-2}]`$ and $`\dim \mathrm{Sel}_2 = 1 + \dim \mathrm{Sel}_{2^\infty}[2]`$. Both are 1 exactly where $`\mathrm{Sel}_{2^\infty} = 0`$. ∎
+
+redei2.py checks the lemma against a direct descent at 2,480 cases of $`\mathfrak n`$ with $`k`$ up to 5. It also checks $`D`$ of Lemma 1 by $`a_{\mathfrak q}(E_D)`$ at 1,800 split $`\mathfrak q`$. With Theorem 1 and Lemmas 5 and 6, Lemma 13 proves the equality of (77)–(80): where the determinant is 1, $`\rho = 0`$, so $`L \ne 0`$ and $`v_2`$ is the floor. Where it is 0, $`\mathrm{Sel}_{2^\infty} \ne 0`$, so $`L = 0`$ or $`v_2|Ш| \ge 2`$.
+
+## 8. No route found
 
 - **Congruences**: those of (52), (53), (55), (56)–(63), with the signs $`H^*`$, $`n^*`$. Each gives a central value mod $`p`$ or $`\mathfrak p`$ by an Eisenstein or Hurwitz number. The BSD formula gives $`|Ш|`$, not its residue mod $`p`$, and no interpolation result found reaches these central values. The integrality of $`N(p)`$ and $`\tilde N`$ in (57) and (61)–(63) involves characters of order 4 and more, outside the quadratic twists here.
 - **The next power of 2**: (67)–(71), (75), (76), (81), (82), (86), (87), (110), (116), (117), (119), (122), and the third lines of (26) and (27). By Theorem 1 each says whether $`Ш[2^\infty]`$ is killed by 2 where $`\dim Ш[2] = 2`$. That is the Cassels–Tate pairing on $`\mathrm{Sel}_2`$, or a 4-descent, and neither is computed here.
