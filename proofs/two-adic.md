@@ -140,7 +140,7 @@ The rest of (74) needs $`\rho`$ at $`n = 1`$.
 After $`x \mapsto x + D`$, $`E_D: y^2 = x(x^2 + 4Dx + 2D^2)`$, with one rational point $`T = (0, 0)`$ of order 2, as $`\sqrt 2 \notin K`$. Let $`\varphi: E_D \to E'`$, $`E': Y^2 = X(X^2 - 8DX + 8D^2)`$, be the 2-isogeny with kernel $`T`$. The maps $`x`$ and $`X`$ mod squares compute $`E_D/\hat\varphi E'`$ and $`E'/\varphi E_D`$, with $`T \mapsto 2D^2 \equiv -1`$ and $`T' \mapsto 8D^2 \equiv -1`$, as $`-2`$ is a square. At each place the two local images have orders of product $`|E_D(K_v)/2| \cdot [E'(K_v)[\hat\varphi] : \varphi E_D(K_v)[2]]`$, which is $`8 \cdot 2`$ at $`\sqrt{-2}`$ and $`2 \cdot 2`$ at odd places.
 
 - At $`\mathfrak p`$ both images contain $`-1`$, a non-square unit as $`p \equiv 3 \pmod 8`$, so both are $`\{1, -1\}`$, and $`\lambda`$ drops out.
-- At $`\sqrt{-2}`$, [oneprime2.py](two_adic/oneprime2.py) finds both images by a search for points, at both classes of $`D`$ that Lemma 1 allows, and checks that their orders multiply to 16, so they are the whole images.
+- At $`\sqrt{-2}`$, [oneprime2.py](two_adic/oneprime2.py) finds both images by a search for points, at all four classes of $`D = \pm\sqrt{-2}\,(A + B\sqrt{-2})`$ with $`A`$, $`B`$ odd, and checks that their orders multiply to 16, so they are the whole images.
 
 Both isogeny Selmer groups then lie in $`\langle -1, \sqrt{-2} \rangle`$, and the script finds each is $`\langle -1 \rangle`$. The exact sequence $`0 \to E'(K)[\hat\varphi]/\varphi(E_D(K)[2]) \to \mathrm{Sel}^{\varphi} \to \mathrm{Sel}_2(E_D/K) \to \mathrm{Sel}^{\hat\varphi}`$ gives $`\dim \mathrm{Sel}_2 \le 1 - 1 + 1`$. So $`\mathrm{Sel}_2(E_D/K) = E_D(K)[2]`$ and $`n(p)`$ is odd at every $`p \equiv 3 \pmod 8`$. ∎
 
