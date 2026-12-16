@@ -282,3 +282,35 @@ y² = x³ + 1 over Q(√−3): Ω(E)/Ω² = 1/3 within 1e-55
 π = 3 + 2*t: c = 2^t at all 36 cases with e = 1, 2, 3 (control)
 BSD: Ш = 34 squares and 15 zeros at 49 sample D; N(u) = [1, 2, 3, 4, 12]
   D = t^2 * (1 + t)^0 over Q(i): E_D(K)_tors = [4, 2], |V_D|² = 1/16, ∏ c_v = 4, 2^k = 1
+
+# proofs/two_adic/redei7.py
+z₇ kills (De₃, 0) and z̄₇ kills (De₂, 0)
+one-coordinate images of orders 4, 2, 2 (z₇) and 2, 4, 2 (z̄₇) at z₇, z̄₇, √−7, at every class of D
+m = a + a', ℓ = a + b + a', ℓ' = a + a' + b', (√−7/𝔭) = (−1)^a at all 210 split p < 3000; c_ij + c_ji = a_i a_j + a'_i a'_j at every pair below
+dim Sel₂ = 2 dim Sel_(z₇) = 2 dim Sel_(z̄₇) and dim Sel_(z₇) − 1 = corank R at all 4348 cases of 360 𝔫 with k = 1 to 4, per law: {83: 374, 84: 346, 93: 346, 94: 374, 95: 346, 96: 374, 97: 374, 98: 374, 99: 374, 100: 374, 101: 346, 102: 346}
+(83) u = 1, k₃ odd: dim Sel − 1 = corank R at all 8 classes of the sums, by Sel_z̄₇/z₇
+(84) u = 1, k₃ even: dim Sel − 1 = corank R at all 8 classes of the sums, by Sel_z̄₇/z₇
+(93) u = √−7, k₃ even: dim Sel − 1 = corank R at all 8 classes of the sums, by Sel_z̄₇
+(93) u = −√−7, k₃ even: dim Sel − 1 = corank R at all 8 classes of the sums, by Sel_z₇
+(94) u = −z̄₇, k₃ odd: dim Sel − 1 = corank R at all 8 classes of the sums, by Sel_z̄₇
+(94) u = −z₇, k₃ odd: dim Sel − 1 = corank R at all 8 classes of the sums, by Sel_z₇
+(95) u = −z₇√−7, k₃ even: dim Sel − 1 = corank R at all 8 classes of the sums, by Sel_z̄₇
+(95) u = z̄₇√−7, k₃ even: dim Sel − 1 = corank R at all 8 classes of the sums, by Sel_z₇
+(96) u = −2, k₃ odd: dim Sel − 1 = corank R at all 8 classes of the sums, by Sel_z̄₇
+(97) u = −z₇√−7, k₃ odd: dim Sel − 1 = corank R at all 8 classes of the sums, by Sel_z₇
+(97) u = z̄₇√−7, k₃ odd: dim Sel − 1 = corank R at all 8 classes of the sums, by Sel_z̄₇
+(98) u = √−7, k₃ odd: dim Sel − 1 = corank R at all 8 classes of the sums, by Sel_z̄₇
+(98) u = −√−7, k₃ odd: dim Sel − 1 = corank R at all 8 classes of the sums, by Sel_z₇
+(99) u = z₇, k₃ odd: dim Sel − 1 = corank R at all 8 classes of the sums, by Sel_z₇
+(99) u = z̄₇, k₃ odd: dim Sel − 1 = corank R at all 8 classes of the sums, by Sel_z̄₇
+(100) u = 2, k₃ odd: dim Sel − 1 = corank R at all 8 classes of the sums, by Sel_z̄₇/z₇
+(101) u = −z̄₇, k₃ even: dim Sel − 1 = corank R at all 8 classes of the sums, by Sel_z̄₇
+(101) u = −z₇, k₃ even: dim Sel − 1 = corank R at all 8 classes of the sums, by Sel_z₇
+(102) u = −2√−7, k₃ even: dim Sel − 1 = corank R at all 8 classes of the sums, by Sel_z̄₇
+(102) u = 2√−7, k₃ even: dim Sel − 1 = corank R at all 8 classes of the sums, by Sel_z₇
+# Lemma 11: 160 formal cases, every line, conjugate and class of (Σa, Σb, Σa', Σb') mod 2
+dim Sel_(z₇) = dim Sel_(z̄₇): the z₇ matrix and the transposed z̄₇ matrix agree formally at all 320 cases
+at 9600 random bits and symbols, k = 1 to 7, the matrices of R, Sel_(z₇) and Sel_(z̄₇) have the coranks the reduction gives
+control, s + m: a formal match at 0 of 32 cases
+control, last border dropped: a formal match at 0 of 64 cases
+control, t toggled: a formal match at 22 of 96 cases

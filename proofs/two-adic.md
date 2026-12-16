@@ -18,12 +18,14 @@ The statements are on the pages listed in the [README](../README.md#1-laws), and
 | (126) | proved, citing Burungale–Flach and Burungale–Tian, for $`k \ge 1`$; false at $`D = -1`$ with $`a = 1 + [-D \in K^{*2}]`$ | Section 6, [periods.py](two_adic/periods.py) |
 | (128), (129) | proved, citing Burungale–Flach | Section 6, [periods.py](two_adic/periods.py) |
 | (77)–(80), (93)–(102), (111)–(115): the floors | proved, citing Burungale–Flach | Theorem 1, (123), (124) |
-| (77)–(80), (93)–(102), (111)–(115): equality | reduced to: the determinant or rank condition is $`\rho = 0`$ | Section 7 |
-| (118) | reduced to $`\mathrm{corank} \le \rho`$ | Section 7 |
+| (83), (84), (85), (93)–(102): equality, for $`u`$ and $`\bar u`$ | proved, citing Burungale–Flach and Burungale–Tian | Lemma 11, [redei7.py](two_adic/redei7.py) |
+| (118) at $`d = 7`$ | proved, citing Burungale–Flach | Lemma 11 |
+| (77)–(80), (111)–(115): equality | reduced to: the determinant or rank condition is $`\rho = 0`$ | Section 8 |
+| (118) over $`\mathbb Q(\sqrt{-3})`$ | reduced to $`\mathrm{corank}\, M \le \rho`$ | Section 8 |
 | (108), (109), (120), (121) | proved, citing Burungale–Flach and Burungale–Tian | Theorem 1, Lemmas 9 and 10, [qi_selmer.py](two_adic/qi_selmer.py) |
-| the rest of the scope | no route found | Section 8 |
+| the rest of the scope | no route found | Section 9 |
 
-No law in the scope was found false.
+One statement fails at an edge: the formula for $`a`$ in (126) at $`D = -1`$, Section 6.
 
 ## 1. The twists
 
@@ -202,11 +204,41 @@ $`|Ш|`$ is a square, which gives both laws. ∎
 
 As a control of both constants, periods.py finds $`|Ш|`$ from these formulas and PARI's $`L(E_D/K, 1)`$ at 49 sample $`D`$, scalings $`N(u) \in \{1, 2, 3, 4, 12\}`$ among them. Each is a square integer, 0 at the 15 zeros.
 
-## 7. Laws reduced to a Selmer computation
+## 7. The Rédei matrices at d = 7
 
-**Rédei matrices.** By (123) and (124), every floor of (93)–(102) and (111)–(115) holds, and equality is $`\rho = 0`$. The same holds for (77)–(80) by Theorem 1 and Lemmas 5 and 6, with $`\dim \mathrm{Sel}_2 = 1 + 2\rho`$. So each of these laws is the statement that its determinant or rank condition is $`\rho = 0`$, which the pages check at every value and no lemma here proves for all $`k`$. (118) follows from $`\mathrm{corank}\, R \le \rho`$ and $`\mathrm{corank}\, M \le \rho`$.
+Here $`E_D: y^2 = x(x - De_2)(x - De_3)`$ with $`e_2 = -10 - z_7`$ and $`e_3 = \bar e_2 = -11 + z_7`$, and $`D = uw\pi_{\mathfrak n}`$ as in [heegner33.py](../laws/heegner33.py), so $`k_3 \equiv \sum m_i`$. [redei7.py](two_adic/redei7.py) checks on the lattice that $`z_7`$ kills $`(De_3, 0)`$ and $`\bar z_7`$ kills $`(De_2, 0)`$.
 
-## 8. No route found
+**Lemma 11.** For $`u`$ and $`k_3`$ of a line of (93)–(102), or of its conjugate, or $`u = 1`$ in (83) and (84), $`\dim \mathrm{Sel}_2(E_D/K) = 2 + 2\,\mathrm{corank}\, R`$. So $`\rho = \mathrm{corank}\, R`$, with $`\mathrm{corank}\, R = k + q - \delta - \mathrm{rank}\, R`$, and $`\mathrm{corank}\, M`$ in (83) and (84).
+
+*Proof.* $`E[2] = E[z_7] \oplus E[\bar z_7]`$ and $`E/2E = E/z_7E \oplus E/\bar z_7E`$ for $`\mathcal O`$-modules, so $`\mathrm{Sel}_2 = \mathrm{Sel}_{z_7} \oplus \mathrm{Sel}_{\bar z_7}`$. The Kummer map of $`z_7`$ is $`x - De_2`$ mod squares, and that of $`\bar z_7`$ is $`x - De_3`$. They send the other 2-torsion point to $`\delta = \pm D\sqrt{-7}`$.
+
+Write an element as $`\varepsilon \prod \mu_j^{x_j}`$ with $`\mu_j = (-1)^{t_j}\lambda_j`$ and $`\varepsilon \in \langle -1, z_7, \bar z_7, \sqrt{-7} \rangle`$. Its conditions form a square matrix of size $`k + 4`$.
+
+- At $`\mathfrak p_i`$ the image is $`\langle \delta \rangle`$, as $`\delta`$ has odd valuation and the image has order 2. The row is $`\sum_{j \ne i} R_{ij}(x_j + x_i) + s_i x_i + (\varepsilon/\mathfrak p_i) = 0`$, with $`R_{ij} = [(\mu_j/\mathfrak p_i) = -1]`$ and $`s_i`$ the symbol of $`(-1)^{\sum t_j} uw\kappa`$, $`\kappa = \pm\sqrt{-7}`$.
+- By Hilbert reciprocity with the $`\lambda_i`$, $`(-1/\mathfrak p_i)`$, $`(z_7/\mathfrak p_i)`$, $`(\bar z_7/\mathfrak p_i)`$ and $`(\sqrt{-7}/\mathfrak p_i)`$ are $`(-1)^x`$ with $`x = m_i = a_i + a'_i`$, $`\ell_i = a_i + b_i + a'_i`$, $`\ell'_i = a_i + a'_i + b'_i`$ and $`a_i`$. The same gives $`c_{ij} + c_{ji} = a_ia_j + a'_ia'_j`$.
+- At $`z_7`$, $`\bar z_7`$ and $`\sqrt{-7}`$ the images have orders 4, 2, 2 for $`z_7`$ and 2, 4, 2 for $`\bar z_7`$, by [Schaefer](https://arxiv.org/abs/1507.08324), Lemma 3.8: $`|E(K_v)/\varphi E(K_v)| = |E(K_v)[\varphi]|\, |\varphi'(0)|_v^{-1}`$ for an endomorphism $`\varphi`$. redei7.py finds them by the point search of heegner33.py, at every class of $`D`$, and checks these orders. A row per vector of the annihilator gives 4 rows, whose entries on $`x`$ are $`a + t`$, $`b`$, $`a' + t`$, $`b'`$ or $`t`$, since $`\lambda_j`$ is a square at $`\sqrt{-7}`$.
+
+So both this matrix and the page's $`R`$ are a core $`A`$ on the $`\mathfrak p_i`$, with $`A_{ij} = c_{ij} + m_it_j`$ and row sums $`s`$, and a border. The border's columns on the $`\mathfrak p_i`$ and its rows on the $`x_j`$ lie in the span of $`a, b, a', b'`$, and its corner is a function of the classes of $`D`$ at $`z_7`$, $`\bar z_7`$, $`\sqrt{-7}`$. Those classes are functions of $`u`$ and the sums $`\sum a, \sum b, \sum a', \sum b'`$ mod 2. Of $`A`$ the reduction below uses only $`A\mathbf 1 = s`$ and
+
+```math
+\mathbf 1^{\mathsf T} A = \bigl(\textstyle\sum a + 1\bigr)\, a + \bigl(\textstyle\sum a' + 1\bigr)\, a' + \bigl(\textstyle\sum m\bigr)\, t + \bigl(\textstyle\sum t\bigr)\, m + s,
+```
+
+which is $`c_{ij} + c_{ji} = a_ia_j + a'_ia'_j`$. The moves are border row and column operations; adding all $`\mathfrak p`$-rows to a border row, or all $`x`$-columns to a border column; deleting a corner pivot whose row is 0 on the $`x_j`$ or whose column is 0 on the $`\mathfrak p_i`$; and deleting a zero column. Only the last changes the corank, by 1.
+
+For each line, conjugate and class of the four sums, the script takes $`t`$ of the line and the Selmer group whose $`s`$ equals the page's $`s + \sum_b x_b`$. That is $`\mathrm{Sel}_{z_7}`$ or $`\mathrm{Sel}_{\bar z_7}`$, by the class. It reduces both matrices until no move applies, and finds the results equal up to the moves, with one more zero column on the Selmer side where $`\delta = 0`$. This holds in all 160 cases, so $`\dim \mathrm{Sel} - 1 = \mathrm{corank}\, R`$ for every $`k`$.
+
+$`\dim \mathrm{Sel}_{z_7} = \dim \mathrm{Sel}_{\bar z_7}`$, as Cassels' formula predicts, since the local factors $`|z_7|_v^{-1}`$ at $`z_7`$ and $`1/2`$ at $`\infty`$ cancel. The script proves it the same way as above: the transpose of the $`\bar z_7`$ matrix with $`t = a'`$ has the core of the $`z_7`$ matrix with $`t = a`$, and the two reduce to equal forms in all 320 cases. ∎
+
+As controls, redei7.py checks every step against heegner33.py's full 2-descent at 360 $`\mathfrak n`$ with $`k`$ up to 4, 4,348 cases, and both matrices at 9,600 random bits and symbols with $`k`$ up to 7. Toggling $`s`$ by $`m`$ or dropping the last border breaks the formal match in every case.
+
+With Theorem 1 and Lemmas 5 and 6, Lemma 11 proves the equality of (83), (84) and (93)–(102), for $`u`$ and $`\bar u`$. Where $`L \ne 0`$, $`v_2(V_u) = k + f + \tfrac12 v_2|Ш| \ge k + f + \rho`$, which is (118) at $`d = 7`$ and (85).
+
+## 8. Laws reduced to a Selmer computation
+
+**Rédei matrices.** By (124) every floor of (111)–(115) holds, and equality is $`\rho = 0`$. The same holds for (77)–(80) by Theorem 1 and Lemmas 5 and 6, with $`\dim \mathrm{Sel}_2 = 1 + 2\rho`$. So each of these laws is the statement that its determinant or rank condition is $`\rho = 0`$, which the pages check at every value and no lemma here proves for all $`k`$. (118) over $`\mathbb Q(\sqrt{-3})`$ follows from $`\mathrm{corank}\, M \le \rho`$.
+
+## 9. No route found
 
 - **Congruences**: those of (52), (53), (55), (56)–(63), with the signs $`H^*`$, $`n^*`$. Each gives a central value mod $`p`$ or $`\mathfrak p`$ by an Eisenstein or Hurwitz number. The BSD formula gives $`|Ш|`$, not its residue mod $`p`$, and no interpolation result found reaches these central values. The integrality of $`N(p)`$ and $`\tilde N`$ in (57) and (61)–(63) involves characters of order 4 and more, outside the quadratic twists here.
 - **The next power of 2**: (67)–(71), (75), (76), (81), (82), (86), (87), (110), (116), (117), (119), (122), and the third lines of (26) and (27). By Theorem 1 each says whether $`Ш[2^\infty]`$ is killed by 2 where $`\dim Ш[2] = 2`$. That is the Cassels–Tate pairing on $`\mathrm{Sel}_2`$, or a 4-descent, and neither is computed here.
