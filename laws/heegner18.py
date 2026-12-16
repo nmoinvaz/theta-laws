@@ -117,9 +117,10 @@ def init():
     ETA2 = abs(e) ** 2                                                   # |η(√−2)|²
 
 
-def lval(ps, rs, t, c, phase=False):
+def lval(ps, rs, t, c, phase=False, j=0):
+    """L(φ, j + 1) for φ((β)) = t(β) (β/𝔫) β^(2j+1); with phase, (the value, the root number)"""
     sq = math.sqrt(8 * 2 ** c * math.prod(ps))
-    M = int(12 * sq) + 10
+    M = int((12 + 3 * j) * sq) + 10
     an = np.zeros(M + 1, dtype=complex)
     A = np.array([[t[(a, b)] if a % 2 else (1 if c == 0 else 0) for b in range(4)] for a in range(8)], dtype=float)
     legs = [legtab(p) for p in ps]
@@ -134,13 +135,21 @@ def lval(ps, rs, t, c, phase=False):
         chi = A[a % 8, b % 4]
         for p, r, leg in zip(ps, rs, legs):
             chi = chi * leg[(a + b * r) % p]
-        np.add.at(an, n, chi * (a + 1j * b * math.sqrt(2)))
+        np.add.at(an, n, chi * (a + 1j * b * math.sqrt(2)) ** (2 * j + 1))
     n = np.arange(1, M + 1)
     an = an[1:]
+    nn = n.astype(float) ** (j + 1)
+
+    def cut(y):
+        q, s = np.ones_like(y), np.ones_like(y)
+        for m in range(1, j + 1):
+            q = q * y / m
+            s = s + q
+        return np.exp(-y) * s                                            # Γ(j + 1, y)/j!
 
     def half(x):
-        return (np.sum(an / n * np.exp(-2 * np.pi * n * x / sq)),
-                np.sum(np.conj(an) / n * np.exp(-2 * np.pi * n / (x * sq))))
+        return (np.sum(an / nn * cut(2 * np.pi * n * x / sq)),
+                np.sum(np.conj(an) / nn * cut(2 * np.pi * n / (x * sq))))
     a1, b1 = half(1.0)
     a2, b2 = half(1.25)
     w = (a1 - a2) / (b2 - b1)                                            # the root number, from two cuts

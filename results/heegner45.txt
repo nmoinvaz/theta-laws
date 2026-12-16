@@ -1,0 +1,202 @@
+# d = 1: 392 𝔫; X_0 within 2.8e-23 up to 6.4e+01, X_1 within 3.3e-26 up to 6.6e+04, X_3 within 5.1e-30 up to 1.2e+11, X_4 within 6.9e-31 up to 6.0e+14, X_5 within 4.0e-34 up to 2.6e+17
+(140) d = 1, u = 1, k₅ even: 197 of 197, 3 ∤ X₀ at 145; controls, mod 9 82, X₄(−u) 115, X₃ 52; X₁, X₅ 129 of 129, controls, mod 9 56, X₅(−u) 77
+(140) d = 1, u = 1, k₅ odd: 195 of 195, 3 ∤ X₀ at 141; controls, mod 9 81, X₄(−u) 117, X₃ 54; X₁, X₅ 121 of 121, controls, mod 9 48, X₅(−u) 82
+(140) d = 1, u = 1+i, k₅ even: 197 of 197, 3 ∤ X₀ at 135; controls, mod 9 65, X₄(−u) 106, X₃ 62; X₁, X₅ 129 of 129, controls, mod 9 40, X₅(−u) 71
+(140) d = 1, u = 1+i, k₅ odd: 195 of 195, 3 ∤ X₀ at 144; controls, mod 9 86, X₄(−u) 124, X₃ 51; X₁, X₅ 121 of 121, controls, mod 9 36, X₅(−u) 65
+(140) d = 1, u = 1−i, k₅ even: 197 of 197, 3 ∤ X₀ at 154; controls, mod 9 88, X₄(−u) 106, X₃ 43; X₁, X₅ 129 of 129, controls, mod 9 50, X₅(−u) 71
+(140) d = 1, u = 1−i, k₅ odd: 195 of 195, 3 ∤ X₀ at 153; controls, mod 9 69, X₄(−u) 124, X₃ 42; X₁, X₅ 121 of 121, controls, mod 9 44, X₅(−u) 65
+(140) d = 1, u = i, k₅ even: 197 of 197, 3 ∤ X₀ at 153; controls, mod 9 77, X₄(−u) 115, X₃ 44; X₁, X₅ 129 of 129, controls, mod 9 44, X₅(−u) 77
+(140) d = 1, u = i, k₅ odd: 195 of 195, 3 ∤ X₀ at 145; controls, mod 9 79, X₄(−u) 117, X₃ 50; X₁, X₅ 121 of 121, controls, mod 9 52, X₅(−u) 82
+# (140) d = 1: X₀, X₄ 1568 of 1568, 3 ∤ X₀ at 1170; controls, mod 9 627, X₄(−u) 924, X₃ 398; X₁, X₅ 1000 of 1000; controls, mod 9 370, X₅(−u) 590
+# d = 7: 253 𝔫; X_0 within 8.5e-12 up to 1.4e+02, X_1 within 2.0e-08 up to 2.4e+05, X_3 within 1.8e-28 up to 6.5e+12, X_4 within 1.1e-29 up to 4.0e+16, X_5 within 1.4e-31 up to 5.1e+19
+(140) d = 7, u = 1, k₃ even: 122 of 122, 3 ∤ X₀ at 82; controls, mod 9 50, X₄(−u) 74, X₃ 40; X₁, X₅ 88 of 88, controls, mod 9 27, X₅(−u) 57
+(140) d = 7, u = 1, k₃ odd: 131 of 131, 3 ∤ X₀ at 99; controls, mod 9 45, X₄(−u) 81, X₃ 32; X₁, X₅ 87 of 87, controls, mod 9 30, X₅(−u) 57
+(140) d = 7, u = z̄₇, k₃ even: 122 of 122, 3 ∤ X₀ at 89; controls, mod 9 44, X₄(−u) 75, X₃ 33; X₁, X₅ 88 of 88, controls, mod 9 31, X₅(−u) 51
+(140) d = 7, u = z̄₇, k₃ odd: 131 of 131, 3 ∤ X₀ at 100; controls, mod 9 52, X₄(−u) 80, X₃ 31; X₁, X₅ 87 of 87, controls, mod 9 23, X₅(−u) 54
+(140) d = 7, u = z̄₇·√−7, k₃ even: 122 of 122, 3 ∤ X₀ at 90; controls, mod 9 44, X₄(−u) 77, X₃ 32; X₁, X₅ 88 of 88, controls, mod 9 35, X₅(−u) 55
+(140) d = 7, u = z̄₇·√−7, k₃ odd: 131 of 131, 3 ∤ X₀ at 102; controls, mod 9 53, X₄(−u) 78, X₃ 29; X₁, X₅ 87 of 87, controls, mod 9 32, X₅(−u) 52
+(140) d = 7, u = z₇, k₃ even: 122 of 122, 3 ∤ X₀ at 88; controls, mod 9 51, X₄(−u) 70, X₃ 34; X₁, X₅ 88 of 88, controls, mod 9 34, X₅(−u) 59
+(140) d = 7, u = z₇, k₃ odd: 131 of 131, 3 ∤ X₀ at 90; controls, mod 9 46, X₄(−u) 74, X₃ 41; X₁, X₅ 87 of 87, controls, mod 9 30, X₅(−u) 54
+(140) d = 7, u = z₇·z̄₇, k₃ even: 122 of 122, 3 ∤ X₀ at 92; controls, mod 9 50, X₄(−u) 69, X₃ 30; X₁, X₅ 88 of 88, controls, mod 9 33, X₅(−u) 60
+(140) d = 7, u = z₇·z̄₇, k₃ odd: 131 of 131, 3 ∤ X₀ at 104; controls, mod 9 45, X₄(−u) 85, X₃ 27; X₁, X₅ 87 of 87, controls, mod 9 39, X₅(−u) 54
+(140) d = 7, u = z₇·z̄₇·√−7, k₃ even: 122 of 122, 3 ∤ X₀ at 95; controls, mod 9 47, X₄(−u) 74, X₃ 27; X₁, X₅ 88 of 88, controls, mod 9 38, X₅(−u) 58
+(140) d = 7, u = z₇·z̄₇·√−7, k₃ odd: 131 of 131, 3 ∤ X₀ at 94; controls, mod 9 56, X₄(−u) 82, X₃ 37; X₁, X₅ 87 of 87, controls, mod 9 28, X₅(−u) 52
+(140) d = 7, u = z₇·√−7, k₃ even: 122 of 122, 3 ∤ X₀ at 81; controls, mod 9 42, X₄(−u) 74, X₃ 41; X₁, X₅ 88 of 88, controls, mod 9 34, X₅(−u) 59
+(140) d = 7, u = z₇·√−7, k₃ odd: 131 of 131, 3 ∤ X₀ at 91; controls, mod 9 58, X₄(−u) 73, X₃ 40; X₁, X₅ 87 of 87, controls, mod 9 30, X₅(−u) 41
+(140) d = 7, u = −1, k₃ even: 122 of 122, 3 ∤ X₀ at 92; controls, mod 9 47, X₄(−u) 74, X₃ 30; X₁, X₅ 88 of 88, controls, mod 9 27, X₅(−u) 57
+(140) d = 7, u = −1, k₃ odd: 131 of 131, 3 ∤ X₀ at 95; controls, mod 9 49, X₄(−u) 81, X₃ 36; X₁, X₅ 87 of 87, controls, mod 9 34, X₅(−u) 57
+(140) d = 7, u = −1·z̄₇, k₃ even: 122 of 122, 3 ∤ X₀ at 90; controls, mod 9 51, X₄(−u) 75, X₃ 32; X₁, X₅ 88 of 88, controls, mod 9 35, X₅(−u) 51
+(140) d = 7, u = −1·z̄₇, k₃ odd: 131 of 131, 3 ∤ X₀ at 97; controls, mod 9 54, X₄(−u) 80, X₃ 34; X₁, X₅ 87 of 87, controls, mod 9 32, X₅(−u) 54
+(140) d = 7, u = −1·z̄₇·√−7, k₃ even: 122 of 122, 3 ∤ X₀ at 91; controls, mod 9 50, X₄(−u) 77, X₃ 31; X₁, X₅ 88 of 88, controls, mod 9 33, X₅(−u) 55
+(140) d = 7, u = −1·z̄₇·√−7, k₃ odd: 131 of 131, 3 ∤ X₀ at 95; controls, mod 9 37, X₄(−u) 78, X₃ 36; X₁, X₅ 87 of 87, controls, mod 9 30, X₅(−u) 52
+(140) d = 7, u = −1·z₇, k₃ even: 122 of 122, 3 ∤ X₀ at 92; controls, mod 9 51, X₄(−u) 70, X₃ 30; X₁, X₅ 88 of 88, controls, mod 9 39, X₅(−u) 59
+(140) d = 7, u = −1·z₇, k₃ odd: 131 of 131, 3 ∤ X₀ at 97; controls, mod 9 50, X₄(−u) 74, X₃ 34; X₁, X₅ 87 of 87, controls, mod 9 33, X₅(−u) 54
+(140) d = 7, u = −1·z₇·z̄₇, k₃ even: 122 of 122, 3 ∤ X₀ at 87; controls, mod 9 48, X₄(−u) 69, X₃ 35; X₁, X₅ 88 of 88, controls, mod 9 30, X₅(−u) 60
+(140) d = 7, u = −1·z₇·z̄₇, k₃ odd: 131 of 131, 3 ∤ X₀ at 92; controls, mod 9 49, X₄(−u) 85, X₃ 39; X₁, X₅ 87 of 87, controls, mod 9 30, X₅(−u) 54
+(140) d = 7, u = −1·z₇·z̄₇·√−7, k₃ even: 122 of 122, 3 ∤ X₀ at 91; controls, mod 9 44, X₄(−u) 74, X₃ 31; X₁, X₅ 88 of 88, controls, mod 9 33, X₅(−u) 58
+(140) d = 7, u = −1·z₇·z̄₇·√−7, k₃ odd: 131 of 131, 3 ∤ X₀ at 87; controls, mod 9 51, X₄(−u) 82, X₃ 44; X₁, X₅ 87 of 87, controls, mod 9 36, X₅(−u) 52
+(140) d = 7, u = −1·z₇·√−7, k₃ even: 122 of 122, 3 ∤ X₀ at 89; controls, mod 9 38, X₄(−u) 74, X₃ 33; X₁, X₅ 88 of 88, controls, mod 9 35, X₅(−u) 59
+(140) d = 7, u = −1·z₇·√−7, k₃ odd: 131 of 131, 3 ∤ X₀ at 95; controls, mod 9 56, X₄(−u) 73, X₃ 36; X₁, X₅ 87 of 87, controls, mod 9 31, X₅(−u) 41
+(140) d = 7, u = −1·√−7, k₃ even: 122 of 122, 3 ∤ X₀ at 94; controls, mod 9 38, X₄(−u) 71, X₃ 28; X₁, X₅ 88 of 88, controls, mod 9 27, X₅(−u) 54
+(140) d = 7, u = −1·√−7, k₃ odd: 131 of 131, 3 ∤ X₀ at 110; controls, mod 9 63, X₄(−u) 86, X₃ 21; X₁, X₅ 87 of 87, controls, mod 9 25, X₅(−u) 48
+(140) d = 7, u = √−7, k₃ even: 122 of 122, 3 ∤ X₀ at 83; controls, mod 9 49, X₄(−u) 71, X₃ 39; X₁, X₅ 88 of 88, controls, mod 9 33, X₅(−u) 54
+(140) d = 7, u = √−7, k₃ odd: 131 of 131, 3 ∤ X₀ at 97; controls, mod 9 56, X₄(−u) 86, X₃ 34; X₁, X₅ 87 of 87, controls, mod 9 33, X₅(−u) 48
+# (140) d = 7: X₀, X₄ 4048 of 4048, 3 ∤ X₀ at 2971; controls, mod 9 1564, X₄(−u) 2446, X₃ 1077; X₁, X₅ 2800 of 2800; controls, mod 9 1020, X₅(−u) 1730
+# d = 11: 328 𝔫; X_0 within 2.0e-11 up to 1.6e+02, X_3 within 6.0e-27 up to 1.2e+14, X_4 within 2.4e-28 up to 3.6e+17
+(141) d = 11, u = 1, k₃ even: 155 of 155, bound 155, X₀ at F₀ 91, zeros 0; controls, X₃(u) 68, s = 7 155, n dropped 118
+(141) d = 11, u = 1, k₃ odd: 173 of 173, bound 173, X₀ at F₀ 141, zeros 0; controls, X₃(u) 33, s = 7 173, n dropped 148
+(141) d = 11, u = 2, k₃ even: 155 of 155, bound 155, X₀ at F₀ 82, zeros 0; controls, X₃(u) 29, s = 7 155, n dropped 127
+(141) d = 11, u = 2, k₃ odd: 173 of 173, bound 173, X₀ at F₀ 147, zeros 0; controls, X₃(u) 128, s = 7 173, n dropped 142
+(141) d = 11, u = 2√−d, k₃ even: 155 of 155, bound 155, X₀ at F₀ 42, zeros 0; controls, X₃(u) 155, s = 7 155, n dropped 113
+(141) d = 11, u = 2√−d, k₃ odd: 173 of 173, bound 173, X₀ at F₀ 144, zeros 0; controls, X₃(u) 150, s = 7 173, n dropped 145
+(141) d = 11, u = −1, k₃ even: 155 of 155, bound 155, X₀ at F₀ 87, zeros 0; controls, X₃(u) 68, s = 7 64, n dropped 118
+(141) d = 11, u = −1, k₃ odd: 173 of 173, bound 173, X₀ at F₀ 146, zeros 0; controls, X₃(u) 27, s = 7 26, n dropped 143
+(141) d = 11, u = −2, k₃ even: 155 of 155, bound 155, X₀ at F₀ 80, zeros 0; controls, X₃(u) 29, s = 7 155, n dropped 125
+(141) d = 11, u = −2, k₃ odd: 173 of 173, bound 173, X₀ at F₀ 142, zeros 0; controls, X₃(u) 128, s = 7 173, n dropped 147
+(141) d = 11, u = −2√−d, k₃ even: 155 of 155, bound 155, X₀ at F₀ 42, zeros 0; controls, X₃(u) 155, s = 7 155, n dropped 113
+(141) d = 11, u = −2√−d, k₃ odd: 173 of 173, bound 173, X₀ at F₀ 145, zeros 0; controls, X₃(u) 150, s = 7 173, n dropped 144
+(141) d = 11, u = −√−d, k₃ even: 155 of 155, bound 155, X₀ at F₀ 132, zeros 0; controls, X₃(u) 139, s = 7 155, n dropped 127
+(141) d = 11, u = −√−d, k₃ odd: 173 of 173, bound 173, X₀ at F₀ 90, zeros 0; controls, X₃(u) 26, s = 7 173, n dropped 137
+(141) d = 11, u = √−d, k₃ even: 155 of 155, bound 155, X₀ at F₀ 132, zeros 0; controls, X₃(u) 139, s = 7 155, n dropped 127
+(141) d = 11, u = √−d, k₃ odd: 173 of 173, bound 173, X₀ at F₀ 103, zeros 0; controls, X₃(u) 26, s = 7 173, n dropped 132
+# (141) d = 11: 2624 of 2624, bound 2624, at F₀ 1746, zeros 0; controls, X₃(u) 1450, s = 7 at −1 2386, n dropped 2106
+# d = 19: 488 𝔫; X_0 within 1.5e-11 up to 4.0e+02, X_1 within 4.5e-07 up to 2.8e+06, X_3 within 2.7e-25 up to 9.8e+14, X_4 within 6.9e-27 up to 4.3e+19, X_5 within 3.5e-28 up to 8.7e+22
+(140) d = 19, u = 1, k₃ even: 245 of 245, 3 ∤ X₀ at 177; controls, mod 9 98, X₄(−u) 140, X₃ 68; X₁, X₅ 145 of 145, controls, mod 9 58, X₅(−u) 93
+(141) d = 19, u = 1, k₃ even: 245 of 245, bound 245, X₀ at F₀ 152, zeros 0; controls, X₃(u) 97, s = 7 245, n dropped 182
+(140) d = 19, u = 1, k₃ odd: 243 of 243, 3 ∤ X₀ at 186; controls, mod 9 93, X₄(−u) 143, X₃ 57; X₁, X₅ 149 of 149, controls, mod 9 58, X₅(−u) 89
+(141) d = 19, u = 1, k₃ odd: 243 of 243, bound 243, X₀ at F₀ 203, zeros 0; controls, X₃(u) 43, s = 7 243, n dropped 202
+(140) d = 19, u = 2, k₃ even: 245 of 245, 3 ∤ X₀ at 190; controls, mod 9 95, X₄(−u) 159, X₃ 55; X₁, X₅ 145 of 145, controls, mod 9 56, X₅(−u) 101
+(141) d = 19, u = 2, k₃ even: 245 of 245, bound 245, X₀ at F₀ 41, zeros 0; controls, X₃(u) 173, s = 7 245, n dropped 204
+(140) d = 19, u = 2, k₃ odd: 243 of 243, 3 ∤ X₀ at 165; controls, mod 9 108, X₄(−u) 141, X₃ 78; X₁, X₅ 149 of 149, controls, mod 9 64, X₅(−u) 96
+(141) d = 19, u = 2, k₃ odd: 243 of 243, bound 243, X₀ at F₀ 69, zeros 0; controls, X₃(u) 239, s = 7 243, n dropped 174
+(140) d = 19, u = 2√−d, k₃ even: 245 of 245, 3 ∤ X₀ at 162; controls, mod 9 101, X₄(−u) 152, X₃ 83; X₁, X₅ 145 of 145, controls, mod 9 53, X₅(−u) 81
+(141) d = 19, u = 2√−d, k₃ even: 245 of 245, bound 245, X₀ at F₀ 199, zeros 0; controls, X₃(u) 203, s = 7 245, n dropped 207
+(140) d = 19, u = 2√−d, k₃ odd: 243 of 243, 3 ∤ X₀ at 168; controls, mod 9 89, X₄(−u) 135, X₃ 75; X₁, X₅ 149 of 149, controls, mod 9 68, X₅(−u) 90
+(141) d = 19, u = 2√−d, k₃ odd: 243 of 243, bound 243, X₀ at F₀ 137, zeros 0; controls, X₃(u) 37, s = 7 243, n dropped 186
+(140) d = 19, u = −1, k₃ even: 245 of 245, 3 ∤ X₀ at 164; controls, mod 9 92, X₄(−u) 140, X₃ 81; X₁, X₅ 145 of 145, controls, mod 9 60, X₅(−u) 93
+(141) d = 19, u = −1, k₃ even: 245 of 245, bound 245, X₀ at F₀ 132, zeros 0; controls, X₃(u) 113, s = 7 109, n dropped 185
+(140) d = 19, u = −1, k₃ odd: 243 of 243, 3 ∤ X₀ at 174; controls, mod 9 102, X₄(−u) 143, X₃ 69; X₁, X₅ 149 of 149, controls, mod 9 55, X₅(−u) 89
+(141) d = 19, u = −1, k₃ odd: 243 of 243, bound 243, X₀ at F₀ 195, zeros 0; controls, X₃(u) 48, s = 7 45, n dropped 210
+(140) d = 19, u = −2, k₃ even: 245 of 245, 3 ∤ X₀ at 176; controls, mod 9 105, X₄(−u) 159, X₃ 69; X₁, X₅ 145 of 145, controls, mod 9 68, X₅(−u) 101
+(141) d = 19, u = −2, k₃ even: 245 of 245, bound 245, X₀ at F₀ 35, zeros 0; controls, X₃(u) 173, s = 7 245, n dropped 210
+(140) d = 19, u = −2, k₃ odd: 243 of 243, 3 ∤ X₀ at 187; controls, mod 9 88, X₄(−u) 141, X₃ 56; X₁, X₅ 149 of 149, controls, mod 9 66, X₅(−u) 96
+(141) d = 19, u = −2, k₃ odd: 243 of 243, bound 243, X₀ at F₀ 67, zeros 0; controls, X₃(u) 239, s = 7 243, n dropped 176
+(140) d = 19, u = −2√−d, k₃ even: 245 of 245, 3 ∤ X₀ at 181; controls, mod 9 106, X₄(−u) 152, X₃ 64; X₁, X₅ 145 of 145, controls, mod 9 58, X₅(−u) 81
+(141) d = 19, u = −2√−d, k₃ even: 245 of 245, bound 245, X₀ at F₀ 205, zeros 0; controls, X₃(u) 203, s = 7 245, n dropped 201
+(140) d = 19, u = −2√−d, k₃ odd: 243 of 243, 3 ∤ X₀ at 186; controls, mod 9 88, X₄(−u) 135, X₃ 57; X₁, X₅ 149 of 149, controls, mod 9 69, X₅(−u) 90
+(141) d = 19, u = −2√−d, k₃ odd: 243 of 243, bound 243, X₀ at F₀ 133, zeros 0; controls, X₃(u) 37, s = 7 243, n dropped 192
+(140) d = 19, u = −√−d, k₃ even: 245 of 245, 3 ∤ X₀ at 182; controls, mod 9 89, X₄(−u) 140, X₃ 63; X₁, X₅ 145 of 145, controls, mod 9 61, X₅(−u) 99
+(141) d = 19, u = −√−d, k₃ even: 245 of 245, bound 245, X₀ at F₀ 203, zeros 0; controls, X₃(u) 203, s = 7 245, n dropped 203
+(140) d = 19, u = −√−d, k₃ odd: 243 of 243, 3 ∤ X₀ at 182; controls, mod 9 86, X₄(−u) 151, X₃ 61; X₁, X₅ 149 of 149, controls, mod 9 62, X₅(−u) 96
+(141) d = 19, u = −√−d, k₃ odd: 243 of 243, bound 243, X₀ at F₀ 136, zeros 0; controls, X₃(u) 38, s = 7 243, n dropped 187
+(140) d = 19, u = √−d, k₃ even: 245 of 245, 3 ∤ X₀ at 175; controls, mod 9 85, X₄(−u) 140, X₃ 70; X₁, X₅ 145 of 145, controls, mod 9 51, X₅(−u) 99
+(141) d = 19, u = √−d, k₃ even: 245 of 245, bound 245, X₀ at F₀ 203, zeros 0; controls, X₃(u) 203, s = 7 245, n dropped 203
+(140) d = 19, u = √−d, k₃ odd: 243 of 243, 3 ∤ X₀ at 176; controls, mod 9 96, X₄(−u) 151, X₃ 67; X₁, X₅ 149 of 149, controls, mod 9 59, X₅(−u) 96
+(141) d = 19, u = √−d, k₃ odd: 243 of 243, bound 243, X₀ at F₀ 135, zeros 0; controls, X₃(u) 38, s = 7 243, n dropped 190
+# (140) d = 19: X₀, X₄ 3904 of 3904, 3 ∤ X₀ at 2831; controls, mod 9 1521, X₄(−u) 2322, X₃ 1073; X₁, X₅ 2352 of 2352; controls, mod 9 966, X₅(−u) 1490
+# (141) d = 19: 3904 of 3904, bound 3904, at F₀ 2245, zeros 0; controls, X₃(u) 2087, s = 7 at −1 3570, n dropped 3112
+# d = 43: 382 𝔫; X_0 within 6.9e-11 up to 7.4e+02, X_1 within 1.6e-06 up to 3.9e+07, X_3 within 7.1e-24 up to 2.0e+17, X_4 within 4.4e-24 up to 2.6e+22, X_5 within 9.2e-24 up to 7.1e+26
+(140) d = 43, u = 1, k₃ even: 193 of 193, 3 ∤ X₀ at 141; controls, mod 9 83, X₄(−u) 120, X₃ 52; X₁, X₅ 117 of 117, controls, mod 9 51, X₅(−u) 64
+(141) d = 43, u = 1, k₃ even: 193 of 193, bound 193, X₀ at F₀ 33, zeros 0; controls, X₃(u) 149, s = 7 193, n dropped 160
+(140) d = 43, u = 1, k₃ odd: 189 of 189, 3 ∤ X₀ at 142; controls, mod 9 75, X₄(−u) 116, X₃ 47; X₁, X₅ 125 of 125, controls, mod 9 51, X₅(−u) 85
+(141) d = 43, u = 1, k₃ odd: 189 of 189, bound 189, X₀ at F₀ 48, zeros 0; controls, X₃(u) 132, s = 7 189, n dropped 141
+(140) d = 43, u = 2, k₃ even: 193 of 193, 3 ∤ X₀ at 140; controls, mod 9 80, X₄(−u) 105, X₃ 53; X₁, X₅ 117 of 117, controls, mod 9 43, X₅(−u) 73
+(141) d = 43, u = 2, k₃ even: 193 of 193, bound 193, X₀ at F₀ 114, zeros 0; controls, X₃(u) 36, s = 7 193, n dropped 145
+(140) d = 43, u = 2, k₃ odd: 189 of 189, 3 ∤ X₀ at 145; controls, mod 9 78, X₄(−u) 125, X₃ 44; X₁, X₅ 125 of 125, controls, mod 9 52, X₅(−u) 72
+(141) d = 43, u = 2, k₃ odd: 189 of 189, bound 189, X₀ at F₀ 163, zeros 0; controls, X₃(u) 143, s = 7 189, n dropped 159
+(140) d = 43, u = 2√−d, k₃ even: 193 of 193, 3 ∤ X₀ at 136; controls, mod 9 78, X₄(−u) 119, X₃ 57; X₁, X₅ 117 of 117, controls, mod 9 37, X₅(−u) 66
+(141) d = 43, u = 2√−d, k₃ even: 193 of 193, bound 193, X₀ at F₀ 169, zeros 0; controls, X₃(u) 159, s = 7 193, n dropped 150
+(140) d = 43, u = 2√−d, k₃ odd: 189 of 189, 3 ∤ X₀ at 134; controls, mod 9 71, X₄(−u) 116, X₃ 55; X₁, X₅ 125 of 125, controls, mod 9 37, X₅(−u) 67
+(141) d = 43, u = 2√−d, k₃ odd: 189 of 189, bound 189, X₀ at F₀ 112, zeros 0; controls, X₃(u) 30, s = 7 189, n dropped 145
+(140) d = 43, u = −1, k₃ even: 193 of 193, 3 ∤ X₀ at 132; controls, mod 9 74, X₄(−u) 120, X₃ 61; X₁, X₅ 117 of 117, controls, mod 9 52, X₅(−u) 64
+(141) d = 43, u = −1, k₃ even: 193 of 193, bound 193, X₀ at F₀ 28, zeros 0; controls, X₃(u) 165, s = 7 150, n dropped 165
+(140) d = 43, u = −1, k₃ odd: 189 of 189, 3 ∤ X₀ at 135; controls, mod 9 70, X₄(−u) 116, X₃ 54; X₁, X₅ 125 of 125, controls, mod 9 56, X₅(−u) 85
+(141) d = 43, u = −1, k₃ odd: 189 of 189, bound 189, X₀ at F₀ 48, zeros 0; controls, X₃(u) 141, s = 7 132, n dropped 141
+(140) d = 43, u = −2, k₃ even: 193 of 193, 3 ∤ X₀ at 140; controls, mod 9 70, X₄(−u) 105, X₃ 53; X₁, X₅ 117 of 117, controls, mod 9 39, X₅(−u) 73
+(141) d = 43, u = −2, k₃ even: 193 of 193, bound 193, X₀ at F₀ 103, zeros 0; controls, X₃(u) 36, s = 7 193, n dropped 150
+(140) d = 43, u = −2, k₃ odd: 189 of 189, 3 ∤ X₀ at 143; controls, mod 9 74, X₄(−u) 125, X₃ 46; X₁, X₅ 125 of 125, controls, mod 9 52, X₅(−u) 72
+(141) d = 43, u = −2, k₃ odd: 189 of 189, bound 189, X₀ at F₀ 155, zeros 0; controls, X₃(u) 143, s = 7 189, n dropped 167
+(140) d = 43, u = −2√−d, k₃ even: 193 of 193, 3 ∤ X₀ at 144; controls, mod 9 66, X₄(−u) 119, X₃ 49; X₁, X₅ 117 of 117, controls, mod 9 50, X₅(−u) 66
+(141) d = 43, u = −2√−d, k₃ even: 193 of 193, bound 193, X₀ at F₀ 159, zeros 0; controls, X₃(u) 159, s = 7 193, n dropped 160
+(140) d = 43, u = −2√−d, k₃ odd: 189 of 189, 3 ∤ X₀ at 147; controls, mod 9 65, X₄(−u) 116, X₃ 42; X₁, X₅ 125 of 125, controls, mod 9 55, X₅(−u) 67
+(141) d = 43, u = −2√−d, k₃ odd: 189 of 189, bound 189, X₀ at F₀ 101, zeros 0; controls, X₃(u) 30, s = 7 189, n dropped 153
+(140) d = 43, u = −√−d, k₃ even: 193 of 193, 3 ∤ X₀ at 132; controls, mod 9 72, X₄(−u) 115, X₃ 61; X₁, X₅ 117 of 117, controls, mod 9 48, X₅(−u) 66
+(141) d = 43, u = −√−d, k₃ even: 193 of 193, bound 193, X₀ at F₀ 57, zeros 0; controls, X₃(u) 193, s = 7 193, n dropped 136
+(140) d = 43, u = −√−d, k₃ odd: 189 of 189, 3 ∤ X₀ at 128; controls, mod 9 86, X₄(−u) 110, X₃ 61; X₁, X₅ 125 of 125, controls, mod 9 49, X₅(−u) 72
+(141) d = 43, u = −√−d, k₃ odd: 189 of 189, bound 189, X₀ at F₀ 24, zeros 0; controls, X₃(u) 141, s = 7 189, n dropped 165
+(140) d = 43, u = √−d, k₃ even: 193 of 193, 3 ∤ X₀ at 142; controls, mod 9 83, X₄(−u) 115, X₃ 51; X₁, X₅ 117 of 117, controls, mod 9 46, X₅(−u) 66
+(141) d = 43, u = √−d, k₃ even: 193 of 193, bound 193, X₀ at F₀ 57, zeros 0; controls, X₃(u) 193, s = 7 193, n dropped 136
+(140) d = 43, u = √−d, k₃ odd: 189 of 189, 3 ∤ X₀ at 139; controls, mod 9 81, X₄(−u) 110, X₃ 50; X₁, X₅ 125 of 125, controls, mod 9 45, X₅(−u) 72
+(141) d = 43, u = √−d, k₃ odd: 189 of 189, bound 189, X₀ at F₀ 24, zeros 0; controls, X₃(u) 141, s = 7 189, n dropped 165
+# (140) d = 43: X₀, X₄ 3056 of 3056, 3 ∤ X₀ at 2220; controls, mod 9 1206, X₄(−u) 1852, X₃ 836; X₁, X₅ 1936 of 1936; controls, mod 9 763, X₅(−u) 1130
+# (141) d = 43: 3056 of 3056, bound 3056, at F₀ 1395, zeros 0; controls, X₃(u) 1991, s = 7 at −1 2956, n dropped 2438
+# d = 67: 303 𝔫; X_0 within 1.5e-10 up to 1.1e+03, X_1 within 1.3e-05 up to 2.1e+08, X_3 within 3.2e-22 up to 7.0e+18, X_4 within 7.1e-22 up to 2.2e+24, X_5 within 5.3e-22 up to 1.1e+29
+(140) d = 67, u = 1, k₃ even: 143 of 143, 3 ∤ X₀ at 96; controls, mod 9 55, X₄(−u) 86, X₃ 47; X₁, X₅ 91 of 91, controls, mod 9 34, X₅(−u) 50
+(141) d = 67, u = 1, k₃ even: 143 of 143, bound 143, X₀ at F₀ 82, zeros 0; controls, X₃(u) 66, s = 7 143, n dropped 109
+(140) d = 67, u = 1, k₃ odd: 160 of 160, 3 ∤ X₀ at 118; controls, mod 9 69, X₄(−u) 94, X₃ 42; X₁, X₅ 100 of 100, controls, mod 9 36, X₅(−u) 53
+(141) d = 67, u = 1, k₃ odd: 160 of 160, bound 160, X₀ at F₀ 134, zeros 0; controls, X₃(u) 27, s = 7 160, n dropped 142
+(140) d = 67, u = 2, k₃ even: 143 of 143, 3 ∤ X₀ at 104; controls, mod 9 69, X₄(−u) 75, X₃ 39; X₁, X₅ 91 of 91, controls, mod 9 31, X₅(−u) 50
+(141) d = 67, u = 2, k₃ even: 143 of 143, bound 143, X₀ at F₀ 79, zeros 0; controls, X₃(u) 20, s = 7 143, n dropped 112
+(140) d = 67, u = 2, k₃ odd: 160 of 160, 3 ∤ X₀ at 117; controls, mod 9 66, X₄(−u) 95, X₃ 43; X₁, X₅ 100 of 100, controls, mod 9 36, X₅(−u) 61
+(141) d = 67, u = 2, k₃ odd: 160 of 160, bound 160, X₀ at F₀ 139, zeros 0; controls, X₃(u) 116, s = 7 160, n dropped 137
+(140) d = 67, u = 2√−d, k₃ even: 143 of 143, 3 ∤ X₀ at 109; controls, mod 9 46, X₄(−u) 85, X₃ 34; X₁, X₅ 91 of 91, controls, mod 9 32, X₅(−u) 56
+(141) d = 67, u = 2√−d, k₃ even: 143 of 143, bound 143, X₀ at F₀ 35, zeros 0; controls, X₃(u) 143, s = 7 143, n dropped 108
+(140) d = 67, u = 2√−d, k₃ odd: 160 of 160, 3 ∤ X₀ at 119; controls, mod 9 65, X₄(−u) 98, X₃ 41; X₁, X₅ 100 of 100, controls, mod 9 42, X₅(−u) 56
+(141) d = 67, u = 2√−d, k₃ odd: 160 of 160, bound 160, X₀ at F₀ 136, zeros 0; controls, X₃(u) 149, s = 7 160, n dropped 140
+(140) d = 67, u = −1, k₃ even: 143 of 143, 3 ∤ X₀ at 109; controls, mod 9 54, X₄(−u) 86, X₃ 34; X₁, X₅ 91 of 91, controls, mod 9 42, X₅(−u) 50
+(141) d = 67, u = −1, k₃ even: 143 of 143, bound 143, X₀ at F₀ 83, zeros 0; controls, X₃(u) 60, s = 7 55, n dropped 112
+(140) d = 67, u = −1, k₃ odd: 160 of 160, 3 ∤ X₀ at 124; controls, mod 9 74, X₄(−u) 94, X₃ 36; X₁, X₅ 100 of 100, controls, mod 9 52, X₅(−u) 53
+(141) d = 67, u = −1, k₃ odd: 160 of 160, bound 160, X₀ at F₀ 142, zeros 0; controls, X₃(u) 18, s = 7 17, n dropped 134
+(140) d = 67, u = −2, k₃ even: 143 of 143, 3 ∤ X₀ at 100; controls, mod 9 57, X₄(−u) 75, X₃ 43; X₁, X₅ 91 of 91, controls, mod 9 30, X₅(−u) 50
+(141) d = 67, u = −2, k₃ even: 143 of 143, bound 143, X₀ at F₀ 78, zeros 0; controls, X₃(u) 20, s = 7 143, n dropped 117
+(140) d = 67, u = −2, k₃ odd: 160 of 160, 3 ∤ X₀ at 118; controls, mod 9 68, X₄(−u) 95, X₃ 42; X₁, X₅ 100 of 100, controls, mod 9 32, X₅(−u) 61
+(141) d = 67, u = −2, k₃ odd: 160 of 160, bound 160, X₀ at F₀ 137, zeros 0; controls, X₃(u) 116, s = 7 160, n dropped 139
+(140) d = 67, u = −2√−d, k₃ even: 143 of 143, 3 ∤ X₀ at 101; controls, mod 9 56, X₄(−u) 85, X₃ 42; X₁, X₅ 91 of 91, controls, mod 9 39, X₅(−u) 56
+(141) d = 67, u = −2√−d, k₃ even: 143 of 143, bound 143, X₀ at F₀ 35, zeros 0; controls, X₃(u) 143, s = 7 143, n dropped 108
+(140) d = 67, u = −2√−d, k₃ odd: 160 of 160, 3 ∤ X₀ at 115; controls, mod 9 71, X₄(−u) 98, X₃ 45; X₁, X₅ 100 of 100, controls, mod 9 51, X₅(−u) 56
+(141) d = 67, u = −2√−d, k₃ odd: 160 of 160, bound 160, X₀ at F₀ 133, zeros 0; controls, X₃(u) 149, s = 7 160, n dropped 143
+(140) d = 67, u = −√−d, k₃ even: 143 of 143, 3 ∤ X₀ at 106; controls, mod 9 67, X₄(−u) 92, X₃ 37; X₁, X₅ 91 of 91, controls, mod 9 35, X₅(−u) 55
+(141) d = 67, u = −√−d, k₃ even: 143 of 143, bound 143, X₀ at F₀ 126, zeros 0; controls, X₃(u) 119, s = 7 143, n dropped 117
+(140) d = 67, u = −√−d, k₃ odd: 160 of 160, 3 ∤ X₀ at 113; controls, mod 9 66, X₄(−u) 78, X₃ 47; X₁, X₅ 100 of 100, controls, mod 9 39, X₅(−u) 62
+(141) d = 67, u = −√−d, k₃ odd: 160 of 160, bound 160, X₀ at F₀ 98, zeros 0; controls, X₃(u) 26, s = 7 160, n dropped 124
+(140) d = 67, u = √−d, k₃ even: 143 of 143, 3 ∤ X₀ at 103; controls, mod 9 51, X₄(−u) 92, X₃ 40; X₁, X₅ 91 of 91, controls, mod 9 40, X₅(−u) 55
+(141) d = 67, u = √−d, k₃ even: 143 of 143, bound 143, X₀ at F₀ 120, zeros 0; controls, X₃(u) 119, s = 7 143, n dropped 123
+(140) d = 67, u = √−d, k₃ odd: 160 of 160, 3 ∤ X₀ at 103; controls, mod 9 71, X₄(−u) 78, X₃ 57; X₁, X₅ 100 of 100, controls, mod 9 40, X₅(−u) 62
+(141) d = 67, u = √−d, k₃ odd: 160 of 160, bound 160, X₀ at F₀ 86, zeros 0; controls, X₃(u) 26, s = 7 160, n dropped 128
+# (140) d = 67: X₀, X₄ 2424 of 2424, 3 ∤ X₀ at 1755; controls, mod 9 1005, X₄(−u) 1406, X₃ 669; X₁, X₅ 1528 of 1528; controls, mod 9 611, X₅(−u) 886
+# (141) d = 67: 2424 of 2424, bound 2424, at F₀ 1643, zeros 0; controls, X₃(u) 1317, s = 7 at −1 2193, n dropped 1993
+# d = 163: 150 𝔫; X_0 within 4.7e-10 up to 4.8e+03, X_1 within 1.8e-04 up to 5.9e+09, X_3 within 8.8e-18 up to 1.1e+23, X_4 within 1.3e-16 up to 6.1e+29, X_5 within 2.0e-15 up to 8.1e+35
+(140) d = 163, u = 1, k₃ even: 73 of 73, 3 ∤ X₀ at 49; controls, mod 9 25, X₄(−u) 51, X₃ 24; X₁, X₅ 55 of 55, controls, mod 9 21, X₅(−u) 34
+(141) d = 163, u = 1, k₃ even: 73 of 73, bound 73, X₀ at F₀ 4, zeros 0; controls, X₃(u) 60, s = 7 73, n dropped 69
+(140) d = 163, u = 1, k₃ odd: 77 of 77, 3 ∤ X₀ at 59; controls, mod 9 33, X₄(−u) 46, X₃ 18; X₁, X₅ 63 of 63, controls, mod 9 26, X₅(−u) 34
+(141) d = 163, u = 1, k₃ odd: 77 of 77, bound 77, X₀ at F₀ 15, zeros 0; controls, X₃(u) 58, s = 7 77, n dropped 62
+(140) d = 163, u = 2, k₃ even: 73 of 73, 3 ∤ X₀ at 51; controls, mod 9 32, X₄(−u) 40, X₃ 22; X₁, X₅ 55 of 55, controls, mod 9 17, X₅(−u) 40
+(141) d = 163, u = 2, k₃ even: 73 of 73, bound 73, X₀ at F₀ 31, zeros 0; controls, X₃(u) 5, s = 7 73, n dropped 66
+(140) d = 163, u = 2, k₃ odd: 77 of 77, 3 ∤ X₀ at 56; controls, mod 9 29, X₄(−u) 46, X₃ 21; X₁, X₅ 63 of 63, controls, mod 9 24, X₅(−u) 38
+(141) d = 163, u = 2, k₃ odd: 77 of 77, bound 77, X₀ at F₀ 64, zeros 0; controls, X₃(u) 57, s = 7 77, n dropped 70
+(140) d = 163, u = 2√−d, k₃ even: 73 of 73, 3 ∤ X₀ at 52; controls, mod 9 29, X₄(−u) 51, X₃ 21; X₁, X₅ 55 of 55, controls, mod 9 24, X₅(−u) 33
+(141) d = 163, u = 2√−d, k₃ even: 73 of 73, bound 73, X₀ at F₀ 65, zeros 0; controls, X₃(u) 73, s = 7 73, n dropped 66
+(140) d = 163, u = 2√−d, k₃ odd: 77 of 77, 3 ∤ X₀ at 58; controls, mod 9 30, X₄(−u) 47, X₃ 19; X₁, X₅ 63 of 63, controls, mod 9 21, X₅(−u) 39
+(141) d = 163, u = 2√−d, k₃ odd: 77 of 77, bound 77, X₀ at F₀ 34, zeros 0; controls, X₃(u) 8, s = 7 77, n dropped 66
+(140) d = 163, u = −1, k₃ even: 73 of 73, 3 ∤ X₀ at 57; controls, mod 9 31, X₄(−u) 51, X₃ 16; X₁, X₅ 55 of 55, controls, mod 9 20, X₅(−u) 34
+(141) d = 163, u = −1, k₃ even: 73 of 73, bound 73, X₀ at F₀ 9, zeros 0; controls, X₃(u) 64, s = 7 55, n dropped 64
+(140) d = 163, u = −1, k₃ odd: 77 of 77, 3 ∤ X₀ at 48; controls, mod 9 45, X₄(−u) 46, X₃ 29; X₁, X₅ 63 of 63, controls, mod 9 22, X₅(−u) 34
+(141) d = 163, u = −1, k₃ odd: 77 of 77, bound 77, X₀ at F₀ 15, zeros 0; controls, X₃(u) 62, s = 7 58, n dropped 62
+(140) d = 163, u = −2, k₃ even: 73 of 73, 3 ∤ X₀ at 54; controls, mod 9 40, X₄(−u) 40, X₃ 19; X₁, X₅ 55 of 55, controls, mod 9 19, X₅(−u) 40
+(141) d = 163, u = −2, k₃ even: 73 of 73, bound 73, X₀ at F₀ 47, zeros 0; controls, X₃(u) 5, s = 7 73, n dropped 60
+(140) d = 163, u = −2, k₃ odd: 77 of 77, 3 ∤ X₀ at 55; controls, mod 9 33, X₄(−u) 46, X₃ 22; X₁, X₅ 63 of 63, controls, mod 9 23, X₅(−u) 38
+(141) d = 163, u = −2, k₃ odd: 77 of 77, bound 77, X₀ at F₀ 70, zeros 0; controls, X₃(u) 57, s = 7 77, n dropped 64
+(140) d = 163, u = −2√−d, k₃ even: 73 of 73, 3 ∤ X₀ at 58; controls, mod 9 16, X₄(−u) 51, X₃ 15; X₁, X₅ 55 of 55, controls, mod 9 27, X₅(−u) 33
+(141) d = 163, u = −2√−d, k₃ even: 73 of 73, bound 73, X₀ at F₀ 65, zeros 0; controls, X₃(u) 73, s = 7 73, n dropped 66
+(140) d = 163, u = −2√−d, k₃ odd: 77 of 77, 3 ∤ X₀ at 58; controls, mod 9 33, X₄(−u) 47, X₃ 19; X₁, X₅ 63 of 63, controls, mod 9 29, X₅(−u) 39
+(141) d = 163, u = −2√−d, k₃ odd: 77 of 77, bound 77, X₀ at F₀ 45, zeros 0; controls, X₃(u) 8, s = 7 77, n dropped 66
+(140) d = 163, u = −√−d, k₃ even: 73 of 73, 3 ∤ X₀ at 55; controls, mod 9 35, X₄(−u) 41, X₃ 18; X₁, X₅ 55 of 55, controls, mod 9 19, X₅(−u) 36
+(141) d = 163, u = −√−d, k₃ even: 73 of 73, bound 73, X₀ at F₀ 13, zeros 0; controls, X₃(u) 73, s = 7 73, n dropped 60
+(140) d = 163, u = −√−d, k₃ odd: 77 of 77, 3 ∤ X₀ at 54; controls, mod 9 34, X₄(−u) 46, X₃ 23; X₁, X₅ 63 of 63, controls, mod 9 20, X₅(−u) 37
+(141) d = 163, u = −√−d, k₃ odd: 77 of 77, bound 77, X₀ at F₀ 10, zeros 0; controls, X₃(u) 62, s = 7 77, n dropped 67
+(140) d = 163, u = √−d, k₃ even: 73 of 73, 3 ∤ X₀ at 49; controls, mod 9 37, X₄(−u) 41, X₃ 24; X₁, X₅ 55 of 55, controls, mod 9 23, X₅(−u) 36
+(141) d = 163, u = √−d, k₃ even: 73 of 73, bound 73, X₀ at F₀ 13, zeros 0; controls, X₃(u) 73, s = 7 73, n dropped 60
+(140) d = 163, u = √−d, k₃ odd: 77 of 77, 3 ∤ X₀ at 47; controls, mod 9 35, X₄(−u) 46, X₃ 30; X₁, X₅ 63 of 63, controls, mod 9 26, X₅(−u) 37
+(141) d = 163, u = √−d, k₃ odd: 77 of 77, bound 77, X₀ at F₀ 5, zeros 0; controls, X₃(u) 62, s = 7 77, n dropped 72
+# (140) d = 163: X₀, X₄ 1200 of 1200, 3 ∤ X₀ at 860; controls, mod 9 517, X₄(−u) 736, X₃ 340; X₁, X₅ 944 of 944; controls, mod 9 361, X₅(−u) 582
+# (141) d = 163: 1200 of 1200, bound 1200, at F₀ 505, zeros 0; controls, X₃(u) 800, s = 7 at −1 1163, n dropped 1040

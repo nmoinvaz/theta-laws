@@ -81,6 +81,12 @@ uv run --with numpy --with cypari2 python laws/heegner39.py --jobs 4 2>&1 | grep
 uv run --with numpy --with cypari2 python laws/heegner40.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner40.txt
 uv run --with numpy --with cypari2 python laws/heegner41.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner41.txt
 uv run --with numpy --with cypari2 python laws/heegner42.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner42.txt
+uv run --with numpy --with cypari2 --with mpmath python laws/heegner43.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner43.txt
+uv run --with numpy --with cypari2 --with mpmath python laws/heegner44.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner44.txt
+uv run --with numpy --with cypari2 --with mpmath python laws/heegner45.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner45.txt
+uv run --with numpy --with cypari2 --with mpmath python laws/heegner46.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner46.txt
+uv run --with numpy --with cypari2 --with mpmath python laws/heegner47.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner47.txt
+uv run --with numpy --with cypari2 --with mpmath python laws/heegner48.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner48.txt
 $py laws/eta27.py > results/eta27.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/ringclass.py > results/ringclass.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/fermat.py > results/fermat.txt

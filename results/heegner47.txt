@@ -1,0 +1,102 @@
+# d = 7: 125 𝔫, γ_d = ±3; X_0 within 8.0e-12 up to 9.6e+01, X_1 within 4.3e-09 up to 1.3e+05, X_2 within 8.1e-28 up to 2.5e+08, X_3 within 1.8e-28 up to 1.2e+12, X_4 within 1.0e-30 up to 4.7e+15, X_5 within 2.1e-33 up to 1.0e+18, X_6 within 1.0e-34 up to 4.4e+21, X_7 within 4.1e-33 up to 2.1e+25, X_8 within 1.4e-26 up to 9.6e+28
+(143) d = 7, j = 1: 1000 of 1000; controls, γ = 1 136, 2γ 136, no j! 1000
+(144) d = 7, j = 1, odd: 1000 of 1000; control, one more 136
+(143) d = 7, j = 2: 1000 of 1000; controls, γ = 1 136, 2γ 136, no j! 136
+(144) d = 7, j = 2: 1000 of 1000; controls, no C(j, j/2) 165, γ for γ/2 165
+(143) d = 7, j = 3: 1000 of 1000; controls, γ = 1 1000, 2γ 1000, no j! 1000
+(144) d = 7, j = 3, odd: 1000 of 1000; control, one more 136
+(143) d = 7, j = 4: 1000 of 1000; controls, γ = 1 136, 2γ 136, no j! 136
+(144) d = 7, j = 4: 1000 of 1000; controls, no C(j, j/2) 1000, γ for γ/2 165
+(143) d = 7, j = 5: 488 of 488; controls, γ = 1 57, 2γ 57, no j! 488
+(144) d = 7, j = 5, odd: 488 of 488; control, one more 67
+(143) d = 7, j = 6: 488 of 488; controls, γ = 1 488, 2γ 488, no j! 488
+(144) d = 7, j = 6: 488 of 488; controls, no C(j, j/2) 488, γ for γ/2 488
+(143) d = 7, j = 7: 488 of 488; controls, γ = 1 57, 2γ 57, no j! 57
+(144) d = 7, j = 7, odd: 488 of 488; control, one more 488
+(143) d = 7, j = 8: 488 of 488; controls, γ = 1 57, 2γ 57, no j! 57
+(144) d = 7, j = 8: 488 of 488; controls, no C(j, j/2) 0, γ for γ/2 74
+# (143) d = 7: 5952 of 5952; controls, γ = 1 2067, 2γ 2067, no j! 3362
+# (144) d = 7: even j 2976 of 2976; controls, no C(j, j/2) 1653, γ for γ/2 892; odd j 2976 of 2976, control, one more 827
+# d = 11: 161 𝔫, γ_d = ±5; X_0 within 3.8e-12 up to 1.1e+02, X_1 within 9.9e-09 up to 6.8e+05, X_2 within 4.7e-27 up to 3.0e+09, X_3 within 1.5e-27 up to 1.5e+13, X_4 within 1.3e-29 up to 5.1e+16, X_5 within 5.1e-32 up to 3.0e+19, X_6 within 2.1e-33 up to 1.9e+23, X_7 within 1.4e-30 up to 2.7e+27, X_8 within 1.2e-22 up to 1.1e+31
+(143) d = 11, j = 1: 644 of 644; controls, γ = 1 72, 2γ 72, no j! 644
+(144) d = 11, j = 1, odd: 644 of 644; control, one more 61
+(143) d = 11, j = 2: 644 of 644; controls, γ = 1 72, 2γ 72, no j! 72
+(144) d = 11, j = 2: 644 of 644; controls, no C(j, j/2) 92, γ for γ/2 92
+(143) d = 11, j = 3: 644 of 644; controls, γ = 1 72, 2γ 72, no j! 72
+(144) d = 11, j = 3, odd: 644 of 644; control, one more 61
+(143) d = 11, j = 4: 644 of 644; controls, γ = 1 72, 2γ 72, no j! 72
+(144) d = 11, j = 4: 644 of 644; controls, no C(j, j/2) 92, γ for γ/2 92
+(143) d = 11, j = 5: 296 of 296; controls, γ = 1 296, 2γ 296, no j! 296
+(144) d = 11, j = 5, odd: 296 of 296; control, one more 29
+(143) d = 11, j = 6: 296 of 296; controls, γ = 1 38, 2γ 38, no j! 38
+(144) d = 11, j = 6: 296 of 296; controls, no C(j, j/2) 39, γ for γ/2 39
+(143) d = 11, j = 7: 296 of 296; controls, γ = 1 38, 2γ 38, no j! 38
+(144) d = 11, j = 7, odd: 296 of 296; control, one more 29
+(143) d = 11, j = 8: 296 of 296; controls, γ = 1 38, 2γ 38, no j! 38
+(144) d = 11, j = 8: 296 of 296; controls, no C(j, j/2) 39, γ for γ/2 39
+# (143) d = 11: 3760 of 3760; controls, γ = 1 698, 2γ 698, no j! 1270
+# (144) d = 11: even j 1880 of 1880; controls, no C(j, j/2) 262, γ for γ/2 262; odd j 1880 of 1880, control, one more 180
+# d = 19: 246 𝔫, γ_d = ±4; X_0 within 1.4e-11 up to 3.0e+02, X_1 within 4.6e-07 up to 2.0e+06, X_2 within 3.0e-25 up to 1.7e+10, X_3 within 1.4e-26 up to 3.8e+14, X_4 within 2.5e-27 up to 5.8e+18, X_5 within 8.5e-30 up to 3.0e+21, X_6 within 7.5e-31 up to 5.0e+25, X_7 within 2.0e-26 up to 2.9e+29, X_8 within 7.4e-18 up to 2.4e+34
+(143) d = 19, j = 1: 984 of 984; controls, γ = 1 83, 2γ 83, no j! 984
+(144) d = 19, j = 1, odd: 984 of 984; control, one more 53
+(143) d = 19, j = 2: 984 of 984; controls, γ = 1 83, 2γ 83, no j! 83
+(144) d = 19, j = 2: 984 of 984; controls, no C(j, j/2) 87, γ for γ/2 87
+(143) d = 19, j = 3: 984 of 984; controls, γ = 1 83, 2γ 83, no j! 83
+(144) d = 19, j = 3, odd: 984 of 984; control, one more 53
+(143) d = 19, j = 4: 984 of 984; controls, γ = 1 83, 2γ 83, no j! 83
+(144) d = 19, j = 4: 984 of 984; controls, no C(j, j/2) 87, γ for γ/2 87
+(143) d = 19, j = 5: 396 of 396; controls, γ = 1 39, 2γ 39, no j! 39
+(144) d = 19, j = 5, odd: 396 of 396; control, one more 16
+(143) d = 19, j = 6: 396 of 396; controls, γ = 1 39, 2γ 39, no j! 39
+(144) d = 19, j = 6: 396 of 396; controls, no C(j, j/2) 396, γ for γ/2 33
+(143) d = 19, j = 7: 396 of 396; controls, γ = 1 39, 2γ 39, no j! 39
+(144) d = 19, j = 7, odd: 396 of 396; control, one more 16
+(143) d = 19, j = 8: 396 of 396; controls, γ = 1 39, 2γ 39, no j! 39
+(144) d = 19, j = 8: 396 of 396; controls, no C(j, j/2) 33, γ for γ/2 33
+# (143) d = 19: 5520 of 5520; controls, γ = 1 488, 2γ 488, no j! 1389
+# (144) d = 19: even j 2760 of 2760; controls, no C(j, j/2) 603, γ for γ/2 240; odd j 2760 of 2760, control, one more 138
+# d = 43: 198 𝔫, γ_d = ±19; X_0 within 6.9e-11 up to 5.0e+02, X_1 within 3.0e-07 up to 1.8e+07, X_2 within 2.0e-24 up to 9.4e+11, X_3 within 8.6e-25 up to 6.9e+16, X_4 within 1.1e-24 up to 3.4e+21, X_5 within 1.0e-25 up to 1.4e+25, X_6 within 4.2e-25 up to 2.1e+30
+(143) d = 43, j = 1: 792 of 792; controls, γ = 1 21, 2γ 21, no j! 792
+(144) d = 43, j = 1, odd: 792 of 792; control, one more 19
+(143) d = 43, j = 2: 792 of 792; controls, γ = 1 21, 2γ 21, no j! 21
+(144) d = 43, j = 2: 792 of 792; controls, no C(j, j/2) 23, γ for γ/2 23
+(143) d = 43, j = 3: 792 of 792; controls, γ = 1 21, 2γ 21, no j! 21
+(144) d = 43, j = 3, odd: 792 of 792; control, one more 19
+(143) d = 43, j = 4: 792 of 792; controls, γ = 1 21, 2γ 21, no j! 21
+(144) d = 43, j = 4: 792 of 792; controls, no C(j, j/2) 23, γ for γ/2 23
+(143) d = 43, j = 5: 324 of 324; controls, γ = 1 12, 2γ 12, no j! 12
+(144) d = 43, j = 5, odd: 324 of 324; control, one more 4
+(143) d = 43, j = 6: 324 of 324; controls, γ = 1 12, 2γ 12, no j! 12
+(144) d = 43, j = 6: 324 of 324; controls, no C(j, j/2) 11, γ for γ/2 11
+# (143) d = 43: 3816 of 3816; controls, γ = 1 108, 2γ 108, no j! 879
+# (144) d = 43: even j 1908 of 1908; controls, no C(j, j/2) 57, γ for γ/2 57; odd j 1908 of 1908, control, one more 42
+# d = 67: 136 𝔫, γ_d = ±9; X_0 within 6.8e-11 up to 8.2e+02, X_1 within 2.5e-06 up to 6.7e+07, X_2 within 9.9e-23 up to 7.0e+12, X_3 within 2.5e-23 up to 1.4e+18, X_4 within 2.8e-22 up to 3.5e+23, X_5 within 1.0e-23 up to 4.1e+27, X_6 within 1.4e-23 up to 1.3e+33
+(143) d = 67, j = 1: 544 of 544; controls, γ = 1 6, 2γ 6, no j! 544
+(144) d = 67, j = 1, odd: 544 of 544; control, one more 11
+(143) d = 67, j = 2: 544 of 544; controls, γ = 1 6, 2γ 6, no j! 6
+(144) d = 67, j = 2: 544 of 544; controls, no C(j, j/2) 6, γ for γ/2 6
+(143) d = 67, j = 3: 544 of 544; controls, γ = 1 6, 2γ 6, no j! 6
+(144) d = 67, j = 3, odd: 544 of 544; control, one more 11
+(143) d = 67, j = 4: 544 of 544; controls, γ = 1 6, 2γ 6, no j! 6
+(144) d = 67, j = 4: 544 of 544; controls, no C(j, j/2) 6, γ for γ/2 6
+(143) d = 67, j = 5: 260 of 260; controls, γ = 1 5, 2γ 5, no j! 5
+(144) d = 67, j = 5, odd: 260 of 260; control, one more 9
+(143) d = 67, j = 6: 260 of 260; controls, γ = 1 5, 2γ 5, no j! 5
+(144) d = 67, j = 6: 260 of 260; controls, no C(j, j/2) 1, γ for γ/2 1
+# (143) d = 67: 2696 of 2696; controls, γ = 1 34, 2γ 34, no j! 572
+# (144) d = 67: even j 1348 of 1348; controls, no C(j, j/2) 13, γ for γ/2 13; odd j 1348 of 1348, control, one more 31
+# d = 163: 64 𝔫, γ_d = ±19; X_0 within 1.2e-10 up to 4.8e+03, X_1 within 5.0e-05 up to 4.6e+09, X_2 within 6.4e-21 up to 1.0e+16, X_3 within 3.3e-19 up to 2.3e+22, X_4 within 1.2e-17 up to 1.2e+29, X_5 within 6.7e-17 up to 3.6e+34, X_6 within 1.1e-14 up to 1.3e+41
+(143) d = 163, j = 1: 256 of 256; controls, γ = 1 1, 2γ 1, no j! 256
+(144) d = 163, j = 1, odd: 256 of 256; control, one more 4
+(143) d = 163, j = 2: 256 of 256; controls, γ = 1 1, 2γ 1, no j! 1
+(144) d = 163, j = 2: 256 of 256; controls, no C(j, j/2) 0, γ for γ/2 0
+(143) d = 163, j = 3: 256 of 256; controls, γ = 1 1, 2γ 1, no j! 1
+(144) d = 163, j = 3, odd: 256 of 256; control, one more 4
+(143) d = 163, j = 4: 256 of 256; controls, γ = 1 1, 2γ 1, no j! 1
+(144) d = 163, j = 4: 256 of 256; controls, no C(j, j/2) 0, γ for γ/2 0
+(143) d = 163, j = 5: 176 of 176; controls, γ = 1 0, 2γ 0, no j! 0
+(144) d = 163, j = 5, odd: 176 of 176; control, one more 4
+(143) d = 163, j = 6: 176 of 176; controls, γ = 1 0, 2γ 0, no j! 0
+(144) d = 163, j = 6: 176 of 176; controls, no C(j, j/2) 0, γ for γ/2 0
+# (143) d = 163: 1376 of 1376; controls, γ = 1 4, 2γ 4, no j! 259
+# (144) d = 163: even j 688 of 688; controls, no C(j, j/2) 0, γ for γ/2 0; odd j 688 of 688, control, one more 12

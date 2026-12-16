@@ -1,0 +1,122 @@
+# d = 7: 43 𝔫; X_0 within 6.3e-12 up to 8.0e+01, X_1 within 2.5e-09 up to 6.5e+04, X_2 within 1.5e-28 up to 5.2e+07, X_3 within 4.4e-30 up to 1.6e+11, X_4 within 4.4e-32 up to 6.2e+14, X_5 within 2.7e-33 up to 1.6e+18, X_6 within 1.1e-34 up to 8.0e+21, X_7 within 2.7e-35 up to 4.9e+25, X_8 within 1.2e-38 up to 2.6e+27, X_9 within 2.9e-40 up to 1.8e+31, X_10 within 1.3e-41 up to 4.7e+34, X_11 within 8.5e-43 up to 2.2e+38
+(145) d = 7, p = 3, j = 0, m_j = 0: floor 688 of 688, at it 517; X_4 688 of 688; controls, floor + 1 171, mod 9 245
+(145) d = 7, p = 3, j = 1, m_j = 0: floor 688 of 688, at it 490; X_5 688 of 688; controls, floor + 1 198, mod 9 239
+(145) d = 7, p = 3, j = 2, m_j = 0: floor 688 of 688, at it 496; off the law, X_6 192 of 688; controls, floor + 1 192
+(145) d = 7, p = 3, j = 3, m_j = 1: floor 688 of 688, at it 260; off the law, X_7 688 of 688; controls, floor + 1 428
+(145) d = 7, p = 3, j = 4, m_j = 0: floor 688 of 688, at it 517; X_8 496 of 496; controls, floor + 1 171, mod 9 203
+(145) d = 7, p = 3, j = 5, m_j = 0: floor 688 of 688, at it 490; off the law, X_9 135 of 496; controls, floor + 1 198
+(145) d = 7, p = 3, j = 6, m_j = 2: floor 688 of 688, at it 502; off the law, X_10 496 of 496; controls, floor + 1 186
+(145) d = 7, p = 3, j = 7, m_j = 1: floor 688 of 688, at it 260; off the law, X_11 496 of 496; controls, floor + 1 428
+(145) d = 7, p = 3, j = 8, m_j = 0: floor 496 of 496, at it 377; controls, floor + 1 119
+(145) d = 7, p = 3, j = 9, m_j = 4: floor 496 of 496, at it 362; controls, floor + 1 134
+(145) d = 7, p = 3, j = 10, m_j = 3: floor 496 of 496, at it 180; controls, floor + 1 316
+(145) d = 7, p = 3, j = 11, m_j = 2: floor 496 of 496, at it 191; controls, floor + 1 305
+# (145) d = 7, p = 3: floor 7488 of 7488, reached at 12 of 12 weights; shift 1872 of 1872; controls, floor + 1 2846, mod 9 687, off the law 2007 of 2864
+(145) d = 7, p = 5, j = 0, m_j = 0: floor 688 of 688, at it 570; X_6 688 of 688; controls, floor + 1 118, without N 412
+(145) d = 7, p = 5, j = 1, m_j = 0: floor 688 of 688, at it 575; X_7 688 of 688; controls, floor + 1 113, without N 408
+(145) d = 7, p = 5, j = 2, m_j = 0: floor 688 of 688, at it 540; X_8 496 of 496; controls, floor + 1 148, without N 303
+(145) d = 7, p = 5, j = 3, m_j = 0: floor 688 of 688, at it 568; X_9 496 of 496; controls, floor + 1 120, without N 293
+(145) d = 7, p = 5, j = 4, m_j = 0: floor 688 of 688, at it 572; off the law, X_10 86 of 496; controls, floor + 1 116
+(145) d = 7, p = 5, j = 5, m_j = 1: floor 688 of 688, at it 294; off the law, X_11 496 of 496; controls, floor + 1 394
+(145) d = 7, p = 5, j = 6, m_j = 0: floor 688 of 688, at it 570; controls, floor + 1 118
+(145) d = 7, p = 5, j = 7, m_j = 0: floor 688 of 688, at it 575; controls, floor + 1 113
+(145) d = 7, p = 5, j = 8, m_j = 0: floor 496 of 496, at it 393; controls, floor + 1 103
+(145) d = 7, p = 5, j = 9, m_j = 0: floor 496 of 496, at it 408; controls, floor + 1 88
+(145) d = 7, p = 5, j = 10, m_j = 2: floor 496 of 496, at it 398; controls, floor + 1 98
+(145) d = 7, p = 5, j = 11, m_j = 1: floor 496 of 496, at it 214; controls, floor + 1 282
+# (145) d = 7, p = 5: floor 7488 of 7488, reached at 12 of 12 weights; shift 2368 of 2368; controls, floor + 1 1811, without N 1416, off the law 582 of 992
+# d = 19: 61 𝔫; X_0 within 7.4e-12 up to 1.7e+02, X_1 within 9.3e-09 up to 8.8e+05, X_2 within 5.1e-26 up to 4.7e+09, X_3 within 1.8e-27 up to 3.7e+13, X_4 within 2.0e-28 up to 5.2e+17, X_5 within 8.5e-30 up to 4.6e+21, X_6 within 1.0e-29 up to 1.4e+26, X_7 within 7.6e-31 up to 1.7e+30, X_8 within 3.4e-33 up to 2.6e+33, X_9 within 7.6e-33 up to 6.0e+37, X_10 within 2.5e-34 up to 9.8e+41, X_11 within 7.2e-35 up to 1.4e+46
+(145) d = 19, p = 3, j = 0, m_j = 0: floor 488 of 488, at it 347; X_4 488 of 488; controls, floor + 1 141, mod 9 187
+(145) d = 19, p = 3, j = 1, m_j = 0: floor 488 of 488, at it 369; X_5 488 of 488; controls, floor + 1 119, mod 9 185
+(145) d = 19, p = 3, j = 2, m_j = 0: floor 488 of 488, at it 349; off the law, X_6 139 of 488; controls, floor + 1 139
+(145) d = 19, p = 3, j = 3, m_j = 1: floor 488 of 488, at it 181; off the law, X_7 488 of 488; controls, floor + 1 307
+(145) d = 19, p = 3, j = 4, m_j = 0: floor 488 of 488, at it 347; X_8 344 of 344; controls, floor + 1 141, mod 9 140
+(145) d = 19, p = 3, j = 5, m_j = 0: floor 488 of 488, at it 369; off the law, X_9 87 of 344; controls, floor + 1 119
+(145) d = 19, p = 3, j = 6, m_j = 2: floor 488 of 488, at it 338; off the law, X_10 344 of 344; controls, floor + 1 150
+(145) d = 19, p = 3, j = 7, m_j = 1: floor 488 of 488, at it 181; off the law, X_11 344 of 344; controls, floor + 1 307
+(145) d = 19, p = 3, j = 8, m_j = 0: floor 344 of 344, at it 247; controls, floor + 1 97
+(145) d = 19, p = 3, j = 9, m_j = 4: floor 344 of 344, at it 255; controls, floor + 1 89
+(145) d = 19, p = 3, j = 10, m_j = 3: floor 344 of 344, at it 138; controls, floor + 1 206
+(145) d = 19, p = 3, j = 11, m_j = 2: floor 344 of 344, at it 130; controls, floor + 1 214
+# (145) d = 19, p = 3: floor 5280 of 5280, reached at 12 of 12 weights; shift 1320 of 1320; controls, floor + 1 2029, mod 9 512, off the law 1402 of 2008
+# d = 43: 74 𝔫; X_0 within 3.1e-11 up to 3.8e+02, X_1 within 2.2e-07 up to 5.9e+06, X_2 within 2.9e-25 up to 2.7e+11, X_3 within 8.6e-25 up to 1.4e+16, X_4 within 9.4e-26 up to 4.4e+20, X_5 within 5.0e-26 up to 2.4e+25, X_6 within 1.4e-25 up to 4.4e+30, X_7 within 1.4e-25 up to 3.4e+35, X_8 within 1.6e-27 up to 1.4e+39, X_9 within 1.9e-27 up to 4.2e+43, X_10 within 1.2e-27 up to 9.9e+48, X_11 within 1.1e-27 up to 1.1e+54
+(145) d = 43, p = 3, j = 0, m_j = 0: floor 592 of 592, at it 428; X_4 592 of 592; controls, floor + 1 164, mod 9 243
+(145) d = 43, p = 3, j = 1, m_j = 0: floor 592 of 592, at it 434; X_5 592 of 592; controls, floor + 1 158, mod 9 247
+(145) d = 43, p = 3, j = 2, m_j = 0: floor 592 of 592, at it 409; off the law, X_6 183 of 592; controls, floor + 1 183
+(145) d = 43, p = 3, j = 3, m_j = 1: floor 592 of 592, at it 233; off the law, X_7 592 of 592; controls, floor + 1 359
+(145) d = 43, p = 3, j = 4, m_j = 0: floor 592 of 592, at it 428; X_8 368 of 368; controls, floor + 1 164, mod 9 148
+(145) d = 43, p = 3, j = 5, m_j = 0: floor 592 of 592, at it 434; off the law, X_9 97 of 368; controls, floor + 1 158
+(145) d = 43, p = 3, j = 6, m_j = 2: floor 592 of 592, at it 447; off the law, X_10 368 of 368; controls, floor + 1 145
+(145) d = 43, p = 3, j = 7, m_j = 1: floor 592 of 592, at it 233; off the law, X_11 368 of 368; controls, floor + 1 359
+(145) d = 43, p = 3, j = 8, m_j = 0: floor 368 of 368, at it 264; controls, floor + 1 104
+(145) d = 43, p = 3, j = 9, m_j = 4: floor 368 of 368, at it 276; controls, floor + 1 92
+(145) d = 43, p = 3, j = 10, m_j = 3: floor 368 of 368, at it 151; controls, floor + 1 217
+(145) d = 43, p = 3, j = 11, m_j = 2: floor 368 of 368, at it 158; controls, floor + 1 210
+# (145) d = 43, p = 3: floor 6208 of 6208, reached at 12 of 12 weights; shift 1552 of 1552; controls, floor + 1 2313, mod 9 638, off the law 1608 of 2288
+(145) d = 43, p = 5, j = 0, m_j = 0: floor 592 of 592, at it 481; X_6 592 of 592; controls, floor + 1 111, without N 358
+(145) d = 43, p = 5, j = 1, m_j = 0: floor 592 of 592, at it 477; X_7 592 of 592; controls, floor + 1 115, without N 357
+(145) d = 43, p = 5, j = 2, m_j = 0: floor 592 of 592, at it 488; X_8 368 of 368; controls, floor + 1 104, without N 225
+(145) d = 43, p = 5, j = 3, m_j = 0: floor 592 of 592, at it 480; X_9 368 of 368; controls, floor + 1 112, without N 219
+(145) d = 43, p = 5, j = 4, m_j = 0: floor 592 of 592, at it 492; off the law, X_10 62 of 368; controls, floor + 1 100
+(145) d = 43, p = 5, j = 5, m_j = 1: floor 592 of 592, at it 247; off the law, X_11 368 of 368; controls, floor + 1 345
+(145) d = 43, p = 5, j = 6, m_j = 0: floor 592 of 592, at it 481; controls, floor + 1 111
+(145) d = 43, p = 5, j = 7, m_j = 0: floor 592 of 592, at it 477; controls, floor + 1 115
+(145) d = 43, p = 5, j = 8, m_j = 0: floor 368 of 368, at it 299; controls, floor + 1 69
+(145) d = 43, p = 5, j = 9, m_j = 0: floor 368 of 368, at it 296; controls, floor + 1 72
+(145) d = 43, p = 5, j = 10, m_j = 2: floor 368 of 368, at it 292; controls, floor + 1 76
+(145) d = 43, p = 5, j = 11, m_j = 1: floor 368 of 368, at it 154; controls, floor + 1 214
+# (145) d = 43, p = 5: floor 6208 of 6208, reached at 12 of 12 weights; shift 1920 of 1920; controls, floor + 1 1544, without N 1159, off the law 430 of 736
+# d = 67: 52 𝔫; X_0 within 2.9e-11 up to 6.8e+02, X_1 within 4.6e-07 up to 2.4e+07, X_2 within 5.8e-24 up to 2.3e+12, X_3 within 2.2e-24 up to 2.2e+17, X_4 within 1.2e-23 up to 3.0e+22, X_5 within 1.0e-23 up to 8.5e+27, X_6 within 8.7e-23 up to 1.8e+33, X_7 within 1.1e-22 up to 6.1e+38, X_8 within 9.2e-24 up to 7.4e+42, X_9 within 2.4e-23 up to 2.6e+48, X_10 within 1.6e-21 up to 7.1e+53, X_11 within 6.8e-22 up to 2.5e+59
+(145) d = 67, p = 3, j = 0, m_j = 0: floor 416 of 416, at it 308; X_4 416 of 416; controls, floor + 1 108, mod 9 156
+(145) d = 67, p = 3, j = 1, m_j = 0: floor 416 of 416, at it 295; X_5 416 of 416; controls, floor + 1 121, mod 9 171
+(145) d = 67, p = 3, j = 2, m_j = 0: floor 416 of 416, at it 310; off the law, X_6 106 of 416; controls, floor + 1 106
+(145) d = 67, p = 3, j = 3, m_j = 1: floor 416 of 416, at it 156; off the law, X_7 416 of 416; controls, floor + 1 260
+(145) d = 67, p = 3, j = 4, m_j = 0: floor 416 of 416, at it 308; X_8 304 of 304; controls, floor + 1 108, mod 9 105
+(145) d = 67, p = 3, j = 5, m_j = 0: floor 416 of 416, at it 295; off the law, X_9 79 of 304; controls, floor + 1 121
+(145) d = 67, p = 3, j = 6, m_j = 2: floor 416 of 416, at it 304; off the law, X_10 304 of 304; controls, floor + 1 112
+(145) d = 67, p = 3, j = 7, m_j = 1: floor 416 of 416, at it 156; off the law, X_11 304 of 304; controls, floor + 1 260
+(145) d = 67, p = 3, j = 8, m_j = 0: floor 304 of 304, at it 221; controls, floor + 1 83
+(145) d = 67, p = 3, j = 9, m_j = 4: floor 304 of 304, at it 227; controls, floor + 1 77
+(145) d = 67, p = 3, j = 10, m_j = 3: floor 304 of 304, at it 119; controls, floor + 1 185
+(145) d = 67, p = 3, j = 11, m_j = 2: floor 304 of 304, at it 118; controls, floor + 1 186
+# (145) d = 67, p = 3: floor 4544 of 4544, reached at 12 of 12 weights; shift 1136 of 1136; controls, floor + 1 1727, mod 9 432, off the law 1209 of 1744
+(145) d = 67, p = 5, j = 0, m_j = 0: floor 416 of 416, at it 341; X_6 416 of 416; controls, floor + 1 75, without N 249
+(145) d = 67, p = 5, j = 1, m_j = 0: floor 416 of 416, at it 345; X_7 416 of 416; controls, floor + 1 71, without N 243
+(145) d = 67, p = 5, j = 2, m_j = 0: floor 416 of 416, at it 352; X_8 304 of 304; controls, floor + 1 64, without N 170
+(145) d = 67, p = 5, j = 3, m_j = 0: floor 416 of 416, at it 335; X_9 304 of 304; controls, floor + 1 81, without N 181
+(145) d = 67, p = 5, j = 4, m_j = 0: floor 416 of 416, at it 330; off the law, X_10 65 of 304; controls, floor + 1 86
+(145) d = 67, p = 5, j = 5, m_j = 1: floor 416 of 416, at it 174; off the law, X_11 304 of 304; controls, floor + 1 242
+(145) d = 67, p = 5, j = 6, m_j = 0: floor 416 of 416, at it 341; controls, floor + 1 75
+(145) d = 67, p = 5, j = 7, m_j = 0: floor 416 of 416, at it 345; controls, floor + 1 71
+(145) d = 67, p = 5, j = 8, m_j = 0: floor 304 of 304, at it 262; controls, floor + 1 42
+(145) d = 67, p = 5, j = 9, m_j = 0: floor 304 of 304, at it 247; controls, floor + 1 57
+(145) d = 67, p = 5, j = 10, m_j = 2: floor 304 of 304, at it 252; controls, floor + 1 52
+(145) d = 67, p = 5, j = 11, m_j = 1: floor 304 of 304, at it 127; controls, floor + 1 177
+# (145) d = 67, p = 5: floor 4544 of 4544, reached at 12 of 12 weights; shift 1440 of 1440; controls, floor + 1 1093, without N 843, off the law 369 of 608
+# d = 163: 21 𝔫; X_0 within 4.8e-11 up to 2.2e+03, X_1 within 2.6e-05 up to 7.9e+08, X_2 within 6.8e-22 up to 7.3e+14, X_3 within 1.1e-20 up to 7.3e+20, X_4 within 1.4e-19 up to 2.1e+27, X_5 within 8.7e-18 up to 2.2e+33, X_6 within 8.6e-17 up to 6.9e+39, X_7 within 2.4e-15 up to 2.4e+46, X_8 within 1.6e-13 up to 7.5e+52, X_9 within 3.2e-12 up to 2.4e+59, X_10 within 9.2e-11 up to 1.3e+66, X_11 within 1.3e-08 up to 7.5e+72
+(145) d = 163, p = 3, j = 0, m_j = 0: floor 168 of 168, at it 122; X_4 168 of 168; controls, floor + 1 46, mod 9 67
+(145) d = 163, p = 3, j = 1, m_j = 0: floor 168 of 168, at it 123; X_5 168 of 168; controls, floor + 1 45, mod 9 75
+(145) d = 163, p = 3, j = 2, m_j = 0: floor 168 of 168, at it 120; off the law, X_6 48 of 168; controls, floor + 1 48
+(145) d = 163, p = 3, j = 3, m_j = 1: floor 168 of 168, at it 91; off the law, X_7 168 of 168; controls, floor + 1 77
+(145) d = 163, p = 3, j = 4, m_j = 0: floor 168 of 168, at it 122; X_8 168 of 168; controls, floor + 1 46, mod 9 61
+(145) d = 163, p = 3, j = 5, m_j = 0: floor 168 of 168, at it 123; off the law, X_9 45 of 168; controls, floor + 1 45
+(145) d = 163, p = 3, j = 6, m_j = 2: floor 168 of 168, at it 126; off the law, X_10 168 of 168; controls, floor + 1 42
+(145) d = 163, p = 3, j = 7, m_j = 1: floor 168 of 168, at it 91; off the law, X_11 168 of 168; controls, floor + 1 77
+(145) d = 163, p = 3, j = 8, m_j = 0: floor 168 of 168, at it 122; controls, floor + 1 46
+(145) d = 163, p = 3, j = 9, m_j = 4: floor 168 of 168, at it 123; controls, floor + 1 45
+(145) d = 163, p = 3, j = 10, m_j = 3: floor 168 of 168, at it 88; controls, floor + 1 80
+(145) d = 163, p = 3, j = 11, m_j = 2: floor 168 of 168, at it 91; controls, floor + 1 77
+# (145) d = 163, p = 3: floor 2016 of 2016, reached at 12 of 12 weights; shift 504 of 504; controls, floor + 1 674, mod 9 203, off the law 597 of 840
+(145) d = 163, p = 5, j = 0, m_j = 0: floor 168 of 168, at it 144; X_6 168 of 168; controls, floor + 1 24, without N 99
+(145) d = 163, p = 5, j = 1, m_j = 0: floor 168 of 168, at it 141; X_7 168 of 168; controls, floor + 1 27, without N 100
+(145) d = 163, p = 5, j = 2, m_j = 0: floor 168 of 168, at it 144; X_8 168 of 168; controls, floor + 1 24, without N 94
+(145) d = 163, p = 5, j = 3, m_j = 0: floor 168 of 168, at it 125; X_9 168 of 168; controls, floor + 1 43, without N 108
+(145) d = 163, p = 5, j = 4, m_j = 0: floor 168 of 168, at it 140; off the law, X_10 28 of 168; controls, floor + 1 28
+(145) d = 163, p = 5, j = 5, m_j = 1: floor 168 of 168, at it 75; off the law, X_11 168 of 168; controls, floor + 1 93
+(145) d = 163, p = 5, j = 6, m_j = 0: floor 168 of 168, at it 144; controls, floor + 1 24
+(145) d = 163, p = 5, j = 7, m_j = 0: floor 168 of 168, at it 141; controls, floor + 1 27
+(145) d = 163, p = 5, j = 8, m_j = 0: floor 168 of 168, at it 144; controls, floor + 1 24
+(145) d = 163, p = 5, j = 9, m_j = 0: floor 168 of 168, at it 125; controls, floor + 1 43
+(145) d = 163, p = 5, j = 10, m_j = 2: floor 168 of 168, at it 138; controls, floor + 1 30
+(145) d = 163, p = 5, j = 11, m_j = 1: floor 168 of 168, at it 75; controls, floor + 1 93
+# (145) d = 163, p = 5: floor 2016 of 2016, reached at 12 of 12 weights; shift 672 of 672; controls, floor + 1 480, without N 401, off the law 196 of 336

@@ -1,0 +1,6 @@
+# d = 2: 174 𝔫; X_0 within 6.9e-13 up to 4.4e+01, X_1 within 4.9e-10 up to 1.2e+04, X_6 within 5.8e-38 up to 6.7e+18, X_7 within 1.9e-37 up to 2.3e+21
+# (142) d = 2, weights 2 and 14: 696 of 696, E_j X_j prime to 3 at 118; controls, mod 27 386, E_j of (138) 578, + for ± 509, E_j⁻¹ 696
+# (142) d = 2, weights 4 and 16: 696 of 696, E_j X_j prime to 3 at 469; controls, mod 27 266, E_j of (138) 454, + for ± 383, E_j⁻¹ 454
+# d = 11: 123 𝔫; X_0 within 3.8e-12 up to 1.3e+02, X_1 within 1.3e-08 up to 6.6e+05, X_6 within 2.5e-30 up to 2.2e+25, X_7 within 1.6e-26 up to 8.8e+29
+# (142) d = 11, weights 2 and 14: 984 of 984, E_j X_j prime to 3 at 169; controls, mod 27 562, E_j of (138) 984, + for ± 725, E_j⁻¹ 815
+# (142) d = 11, weights 4 and 16: 984 of 984, E_j X_j prime to 3 at 644; controls, mod 27 334, E_j of (138) 663, + for ± 559, E_j⁻¹ 663
