@@ -1,0 +1,9 @@
+A. P_j against (−1/p)^j, 91 curves, split p ∤ 6N below 60, j = 0..3, both embeddings i_p
+   p ≡ 1 mod 4: 2320/2320 with (c_p/p); 2320/2320 with (−c_p/p)
+   p ≡ 3 mod 4: 2320/2320 with (c_p/p); 0/2320 with (−c_p/p)
+B. V(k + j) ≡ P_j a_p^(−2j) W_j mod p, end to end
+   [1, -1, 0, -2, -1] p = 11 j = 1: V = 3087/32, W = 112/1, P = -1; V ≡ P a^(−2j) W: True; with −P: False
+   [1, -1, 0, -2, -1] p = 11 j = 2: V = 0/1, W = 0/1, P = 1; V ≡ P a^(−2j) W: True; with −P: True
+   [0, 0, 1, 0, 0] p = 7 j = 0: V = 16/1, W = 2/1, P = 1; V ≡ P a^(−2j) W: True; with −P: False
+   [0, -1, 1, -7, 10] p = 23 j = 0: V = 449543156006912/1, W = 4/1, P = 1; V ≡ P a^(−2j) W: True; with −P: False
+   [0, -1, 1, -7, 10] p = 23 j = 2: V = 937865140894659248128/1, W = 34496/1, P = 1; V ≡ P a^(−2j) W: True; with −P: False

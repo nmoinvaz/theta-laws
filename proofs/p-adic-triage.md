@@ -5,7 +5,7 @@ The proofs are on [weights-p-adic.md](weights-p-adic.md). This page records, for
 | Law | Status | Reason |
 |---|---|---|
 | sign in (3), so (5), (6), (16) | no route found | Waldspurger and Tunnell give the square of the theta value; nothing found gives the sign of its square root against Tunnell's ternary forms |
-| (17) | no route found | its square is (48) for 49a1 at $`p \equiv 1 \pmod 4`$, which [weights-p-adic.md](weights-p-adic.md) reduces to a sign at split $`p`$; the sign of (17) and inert $`p`$ are open |
+| (17) | no route found | its square is (48) for 49a1 at $`p \equiv 1 \pmod 4`$, proved at split $`p`$ in [weights-p-adic.md](weights-p-adic.md); the sign of (17) and inert $`p`$ are open |
 | (22)–(25), past the proved $`T`$, $`U`$, $`W`$ lines | no route found | exact sixth-power and fourth-power identities of theta values at points of conductor $`p`$; Katz's comparison gives them only mod $`p`$ |
 | (28), (30), (31) | no route found | signed square roots of central values, as in (3) |
 | (29) | no route found | the first line has the shape of Purkait's Waldspurger formula, but the identification of $`\sum (J - 2K) q^n`$ with her weight-3/2 form was not done; the line at even $`\lvert d \rvert`$ has no source |
