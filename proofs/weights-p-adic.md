@@ -1,6 +1,6 @@
 # Proofs: congruences between weights at split p
 
-The statements are on [cm8.md](../docs/cm8.md), the values $`X_j`$ are defined at (134) on [cm7.md](../docs/cm7.md), and the notation is on [notation.md](../docs/notation.md). The finite checks are [weights-p-adic/constants.py](weights-p-adic/constants.py), with output in [proofs_weights-p-adic.txt](../results/proofs_weights-p-adic.txt).
+The statements are on [cm8.md](../docs/cm8.md), the values $`X_j`$ are defined at (134) on [cm7.md](../docs/cm7.md), and the notation is on [notation.md](../docs/notation.md). The finite checks are [weights-p-adic/constants.py](weights-p-adic/constants.py) and [weights-p-adic/sign.py](weights-p-adic/sign.py), with output in [proofs_weights-p-adic.txt](../results/proofs_weights-p-adic.txt) and [proofs_weights-p-adic-sign.txt](../results/proofs_weights-p-adic-sign.txt).
 
 | Law | Status | Rests on |
 |---|---|---|
@@ -12,7 +12,7 @@ The statements are on [cm8.md](../docs/cm8.md), the values $`X_j`$ are defined a
 | (139) at $`a = 0`$ | proved | Theorem W |
 | (139) at $`a = 1`$ | proved, citing Hida–Tilouine and Burungale–Flach | (138) at $`j = 0`$ and Lemma I |
 | (139) at $`a = 2`$ | no route found: needs $`p^2 \mid X_{p-1}`$, while the measure gives $`X_{p-1}`$ only mod $`p`$ | |
-| (48) and (49) at split $`p`$ | reduced to a sign that depends only on $`p`$ | the same measure, with a character ramified at $`p`$; see the last section |
+| (48) and (49) at split $`p`$ | proved, citing Hida–Tilouine and Betina–Hsieh | the same measure, with the local constant at $`p`$ of Betina–Hsieh (4.13); see the last section |
 
 (138) has two forms. In one $`E_j = 1`$ for $`j \ge 1`$. In the other $`E_j = a_{\mathfrak q}^2`$ for $`j \ge 1`$, with $`a_{\mathfrak q}^2`$ the same at both $`\mathfrak q`$. They agree at $`p = 3`$ and 5, where $`a_{\mathfrak q}^2 \equiv \pm 1`$. At $`(p, d) = (7, 19)`$, $`a_{\mathfrak q} = \pm 3`$ and $`a_{\mathfrak q}^2 \equiv 2 \pmod 7`$, so the first form fails wherever $`7 \nmid X_1`$. At the prime over 11 and $`u = 1`$, $`X_1 = 18`$ and $`X_7 = 11397821952 \equiv 2 \cdot 18 \pmod 7`$, not $`\pm 18`$. Part D of the checks gives three more.
 
@@ -285,21 +285,63 @@ At $`a = 2`$ both $`N_{\mathfrak q}`$ are $`\equiv 0 \pmod p`$, so $`v_p(E_0) \g
 
 ## (48) and (49) at split p
 
-Here $`E/\mathbb Q`$ has CM by an order of class number 1 in $`K`$, $`\psi`$ is its Hecke character, $`p`$ splits, and $`k = (p+1)/2 + j`$. Theorem II applies to two characters whose avatars agree mod $`p`$.
-
-- $`\lambda_A = \psi^{p+2j} N^{-k}`$ has infinity type $`m_0 = 1`$, $`d = k - 1`$. It is unramified at $`p`$ and $`L(0, \lambda_A) = L(\psi^{2k-1}, k)`$. Its two Euler factors at $`\mathfrak q`$ are $`\equiv 1 \pmod p`$, as $`\lambda_A(\mathfrak q)`$ and $`\lambda_A^*(\mathfrak q)`$ have valuation $`(p-1)/2`$ and $`(p-1)/2 + j`$.
-- $`\lambda_B = \psi^{2j+1} \bigl(\tfrac{N(\cdot)}{p}\bigr) N^{-(j+1)}`$ has $`m_0 = 1`$, $`d = j`$, and $`L(0, \lambda_B) = L(\psi^{2j+1} \otimes (\cdot/p), j + 1)`$. It is ramified at both primes over $`p`$, so its Euler factors are 1. Its $`W_p`$ is $`p^j\, \psi(\bar{\mathfrak q})^{-(2j+1)}\, \bigl(\tfrac{-c}{p}\bigr)\, g_p`$, with $`g_p`$ the quadratic Gauss sum and $`c`$ the image of $`2\delta`$ in $`K_{\bar{\mathfrak q}}`$.
-- $`\lambda_A/\lambda_B = (\beta/\bar\beta)^{(p-1)/2} \bigl(\tfrac{\beta\bar\beta}{p}\bigr)`$ on $`(\beta)`$. Its avatar is $`\equiv 1 \pmod p`$ by Euler's criterion, as $`i_p(\beta)^{(p-1)/2} \equiv (i_p(\beta)/p)`$.
-
-So $`\int \hat\lambda_A\, d\mu \equiv \int \hat\lambda_B\, d\mu \pmod p`$. Lemma H gives $`\Omega_p^{p-1} \equiv a_p^{-1}`$, and $`i_p(\psi(\bar{\mathfrak q})) \equiv a_p`$. Also $`\Omega^+/c_E`$ lies in $`\mathbb Q`$ or $`\sqrt{D_K}\, \mathbb Q`$, and $`\Omega^-/\Omega^+`$ in $`\sqrt{\lvert D_K \rvert}\, \mathbb Q`$. Together these give
+**Statement.** $`E/\mathbb Q`$ has CM by an order of class number 1 in $`K`$, $`D_K`$ is the discriminant of $`K`$, $`\psi`$ is the Hecke character of $`E`$, $`p \nmid 6N`$ splits in $`K`$, $`k = (p + 1)/2`$, and $`\Omega_j`$ is $`\Omega^+`$ or $`\Omega^-`$ as in cm.md. With $`L`$-series whose coefficients are 0 at $`q \mid N`$, as in cmuniv.py and cmweights.py,
 
 ```math
-V\bigl(\tfrac{p+1}{2} + j\bigr) \equiv s_p \Bigl(\frac{-1}{p}\Bigr)^j a_p^{-2j}\, \frac{j!\, \pi^j\, p^{\,j+1/2}\, L\bigl(\psi^{2j+1} \otimes (\cdot/p), j + 1\bigr)}{\Omega_j^{2j+1}} \pmod p
+V(k + j) = \frac{(k + j - 1)!\, \pi^{k+j-1} L(\psi^{p+2j}, k + j)}{\Omega_j^{p+2j}}, \qquad W_j = \frac{j!\, \pi^j\, p^{j+1/2} L(\psi^{2j+1} \otimes (\cdot/p), j + 1)}{\Omega_j^{2j+1}},
 ```
 
-with $`s_p = \pm 1`$ depending on $`p`$ alone, not on $`E`$ or $`j`$. The factor $`(-1/p)^j`$ comes from $`\Omega_j`$: $`(\Omega^-/\Omega^+)^{p-1} \equiv (\lvert D_K \rvert/p) = (-1/p)`$.
+and (49) is $`V(k + j) \equiv (-1/p)^j a_p^{-2j} W_j \pmod p`$. At $`j = 0`$ it is (48).
 
-Carried through, the conventions of Hida–Tilouine give $`s_p = 1`$ at $`p \equiv 1 \pmod 4`$, where the sign of the additive character and of $`\delta`$ do not enter. At $`p \equiv 3 \pmod 4`$ the same bookkeeping gives $`s_p = -1`$, against $`+1`$ in every check of (48) and (49). The discrepancy is a factor $`(-1/p)`$, the size of a convention sign, and it was not found. So this section proves (48) and (49) at split $`p`$ only up to $`s_p`$, and it proves no sign. It does give this: if (48) holds at one curve and one split $`p`$ with $`p \nmid V`$, then (48) and (49) hold at that $`p`$ for every curve and every $`j`$.
+**The source.** Theorem II of Hida–Tilouine, in the form of (4.13) of [Betina and Hsieh](https://arxiv.org/abs/2202.07286). Their (4.13) restates Theorem II with the factor $`W_p(\lambda)`$ written as $`\lambda_{\mathfrak P}(2\vartheta)/\varepsilon(0, \lambda_{\mathfrak P}, \psi_{K_{\mathfrak P}})`$, with Tate's $`\varepsilon`$ and the standard additive character, and their $`\vartheta`$ is the $`\delta`$ of (0.9). For $`\lambda`$ unramified at $`\mathfrak P`$ both are 1. For $`\lambda_{\mathfrak P}`$ ramified of exponent 1, Gauss sums turn (4.13) into $`N\mathfrak P^{-1}\, G(-2\delta; \lambda_{\mathfrak P})`$, while (0.10) prints $`G(2\delta; \lambda_{\mathfrak P})`$. The two differ by $`\lambda_{\mathfrak P}(-1)`$. Section 5 of Hida–Tilouine itself takes $`(-2\delta)_q`$ as the component of the differential idele at $`q \mid \mathfrak C p`$. With (0.10) as printed the sign below would be $`(-1/p)^{j+1}`$, which part B of [sign.py](weights-p-adic/sign.py) and every check of (48) at split $`p \equiv 3 \pmod 4`$ contradict. So the proof uses (4.13).
+
+The other hypotheses of (4.13): $`p`$ splits (ord), $`\Sigma = \{c\}`$ is a $`p`$-ordinary CM type, $`\vartheta = -\sqrt{D_K}/2`$ with $`\sqrt{D_K} = i\sqrt{\lvert D_K \rvert}`$ satisfies (d1) and (d2) of their §3.5, as $`(2\vartheta)`$ is the different, and both characters below are critical with $`k = 1`$.
+
+**Two characters.** Let $`\mathfrak C`$ be the conductor of $`\psi`$, prime to $`p`$.
+
+- $`\lambda_A = \psi^{p+2j} N^{-(k+j)}`$ has weight $`\Sigma + (k + j - 1)(1 - c)`$ and is unramified at $`p`$. Its Euler factors at $`p`$ are $`\equiv 1 \pmod p`$, as $`\lambda_A(\mathfrak q)`$ and $`\lambda_A(\bar{\mathfrak q})^{-1} p^{-1}`$ have valuation $`k + j - 1 \ge 2`$.
+- $`\lambda_B = \psi^{2j+1}\, (N(\cdot)/p)\, N^{-(j+1)}`$ has weight $`\Sigma + j(1 - c)`$ and is ramified of exponent 1 at both primes over $`p`$, so its Euler factors there are 1.
+- $`\lambda_A/\lambda_B = \psi^{p-1} N^{-(p-1)/2} (N(\cdot)/p)`$. As the values of the finite part of $`\psi`$ are units of $`\mathcal O_K`$, whose number divides $`p - 1`$, this is $`(\beta/\bar\beta)^{(p-1)/2} (\beta\bar\beta/p)`$ on $`(\beta)`$. Its avatar is $`\equiv 1 \pmod p`$ at every Frobenius by Euler's criterion, so everywhere, by continuity. So the two have the same prime-to-$`p`$ conductor and $`\hat\lambda_A \equiv \hat\lambda_B \pmod p`$.
+
+The factor $`\prod_{\mathfrak l \mid \mathfrak C} (1 - \lambda(\mathfrak l))`$ of (4.13) removes the Euler factors at $`\mathfrak C`$, which are those at $`q \mid N`$, as every prime ramified in $`K`$ divides $`\mathfrak C`$ (otherwise $`a_q(E) = \psi(\mathfrak q) \ne 0`$ at a prime of additive reduction).
+
+**The local factor at $`\mathfrak P = \bar{\mathfrak q}`$.** $`K_{\bar{\mathfrak q}} = \mathbb Q_p`$ through $`x \mapsto i_p(\bar x)`$, so $`2\vartheta`$ maps to $`c_p = i_p(\sqrt{D_K})`$. On units $`\lambda_{B, \mathfrak P}(u) = (u/p)`$, and $`\lambda_{B, \mathfrak P}(p) = \psi(\bar{\mathfrak q})^{2j+1} p^{-(j+1)}`$. Tate's (3.2.6.2) with $`\psi_{\mathbb Q_p}(x) = e^{-2\pi i \{x\}}`$ gives $`\varepsilon = \lambda_{B, \mathfrak P}(p) (-1/p)\, g_p`$, $`g_p = \sum (u/p) e^{2\pi i u/p}`$, and $`g_p^2 = (-1/p)\, p`$ gives
+
+```math
+\frac{\lambda_{B, \mathfrak P}(2\vartheta)}{\varepsilon(0, \lambda_{B, \mathfrak P})} = p^j\, \psi(\bar{\mathfrak q})^{-(2j+1)} \Bigl(\frac{c_p}{p}\Bigr) g_p .
+```
+
+**Periods.** Let $`c`$ generate the $`\mathcal O_K`$-module $`\mathcal O_K \Lambda_E`$, so $`E' = \mathbb C/c\mathcal O_K`$ has CM by $`\mathcal O_K`$ and $`z \mapsto z`$ is an isogeny $`E \to E'`$ of degree $`f \in \{1, 2, 3\}`$, the conductor of the order. As $`p \nmid f`$, $`dz`$ on $`E'`$ pulls back to the Néron differential of $`E`$ and is a unit multiple of the Néron differential of $`E'`$ at $`p`$. With it, $`\Omega_\infty = c`$ up to a unit of $`\mathcal O_K`$, whose $`(p-1)`$-th power is 1. The isogeny is an isomorphism of formal groups at $`p`$ that keeps the differential, so Lemma H gives $`\Omega_p^{p-1} \equiv a_p^{-1}`$.
+
+Let $`g_\pm`$ generate $`c\mathcal O_K \cap \mathbb R`$ and $`c\mathcal O_K \cap i\mathbb R`$. $`\Omega^+/g_+`$ and $`i\Omega^-/g_-`$ are rationals whose numerators and denominators divide $`2f`$, so $`p`$-units. $`\gamma_\pm = g_\pm/c \in \mathcal O_K`$ has $`\gamma_\pm/\bar\gamma_\pm \in \mathcal O_K^\times`$, as $`\bar c\mathcal O_K = c\mathcal O_K`$. So $`(\gamma_\pm)`$ is stable under conjugation, and no prime over $`p`$ divides it, or $`g_\pm/p`$ would lie in $`c\mathcal O_K`$. Hence $`i_p(\gamma_\pm)^{p-1} \equiv 1`$, and with $`i^{p-1} = (-1/p)`$,
+
+```math
+(c/\Omega^+)^{p-1} \equiv 1, \qquad (c/\Omega^-)^{p-1} \equiv (-1/p) \pmod p .
+```
+
+**Assembly.** With $`\Gamma_{\mathbb C}(s) = 2(2\pi)^{-s}\Gamma(s)`$, (4.13) at $`\lambda_A`$ and $`\lambda_B`$ has the factor $`\pi^{j'} j'!/\mathrm{Im}(\vartheta)^{j'}`$ of Hida–Tilouine, $`j'`$ the anticyclotomic weight, and the same constant $`-[\mathcal O_K^\times : \mathbb Z^\times]`$ in front, a unit as $`p \ge 5`$. Divide both values by it and by $`\Omega_p^{2j+1} \mathrm{Im}(\vartheta)^{-j} (\Omega_j/\Omega_\infty)^{2j+1}`$, a unit. The measure is $`\mathfrak D`$-valued and $`\hat\lambda_A \equiv \hat\lambda_B`$, so the quotients lie in $`\mathfrak D`$ and agree mod $`p`$:
+
+```math
+\Omega_p^{p-1}\, \mathrm{Im}(\vartheta)^{-(p-1)/2} \Bigl(\frac{\Omega_j}{\Omega_\infty}\Bigr)^{p-1} E_A\, V(k + j) \equiv \psi(\bar{\mathfrak q})^{-(2j+1)} \Bigl(\frac{c_p}{p}\Bigr) \frac{g_p}{\sqrt p}\, W_j \pmod p
+```
+
+with $`E_A \equiv 1`$ the Euler factor. So $`V(k + j)`$ and $`W_j`$ are $`p`$-integral. As $`i_p(\psi(\bar{\mathfrak q})) \equiv a_p`$ and $`\Omega_p^{p-1} \equiv a_p^{-1}`$,
+
+```math
+V(k + j) \equiv P\, a_p^{-2j}\, W_j, \qquad P = \Bigl(\frac{\Omega_\infty}{\Omega_j}\Bigr)^{p-1} B, \qquad B = \Bigl(\frac{\sqrt{\lvert D_K \rvert}}{2}\Bigr)^{(p-1)/2} \Bigl(\frac{c_p}{p}\Bigr) \frac{g_p}{\sqrt p} .
+```
+
+**The sign.** $`B \equiv (-1/p)`$. At $`p \equiv 1 \pmod 4`$, $`g_p = \sqrt p`$ and $`i_p(\sqrt{\lvert D_K \rvert}) = -i_p(i)\, c_p \in \mathbb Z_p`$. Euler's criterion, $`(i_p(i)/p) = (-1)^{(p-1)/4} = (2/p)`$ and $`2^{-(p-1)/2} \equiv (2/p)`$ give $`B \equiv 1`$. At $`p \equiv 3 \pmod 4`$, $`g_p = i\sqrt p`$, so $`B`$ is $`2^{-(p-1)/2} \lvert D_K \rvert^{(p-3)/4} (c_p/p)`$ times $`i_p(i\sqrt{\lvert D_K \rvert}) = c_p`$. With $`\lvert D_K \rvert = -c_p^2`$ this is $`(2/p)(-1)^{(p-3)/4}`$, which is $`-1`$ at $`p \equiv 3`$ and at $`p \equiv 7 \pmod 8`$.
+
+By the periods, $`(\Omega_\infty/\Omega_j)^{p-1} \equiv (-1/p)^{[\Omega_j = \Omega^-]}`$, and $`\Omega_j = \Omega^-`$ exactly when $`j + (p-1)/2`$ is odd. As $`(-1/p)^{(p-1)/2} = (-1/p)`$,
+
+```math
+P \equiv \Bigl(\frac{-1}{p}\Bigr)^{j + (p-1)/2 + 1} = \Bigl(\frac{-1}{p}\Bigr)^{j} ,
+```
+
+which is (49), and (48) at $`j = 0`$. The congruence holds in $`\mathfrak D`$; for the rational values of cm.md it is the congruence mod $`p`$. ∎
+
+Part A of [sign.py](weights-p-adic/sign.py) recomputes $`P`$ from PARI's periods at the 91 curves of (48), at every split $`p \nmid 6N`$ below 60, $`j \le 3`$ and both embeddings: $`P \equiv (-1/p)^j`$ at all 4,640. With $`(-c_p/p)`$ it holds at all 2,320 with $`p \equiv 1`$ and none with $`p \equiv 3 \pmod 4`$. Part B checks $`V \equiv P a_p^{-2j} W_j`$ end to end at five $`(E, p, j)`$ with $`p \equiv 3 \pmod 4`$, against $`-P`$ at the four nonzero ones. The output is [proofs_weights-p-adic-sign.txt](../results/proofs_weights-p-adic-sign.txt).
 
 ## What the proof does not cover
 
