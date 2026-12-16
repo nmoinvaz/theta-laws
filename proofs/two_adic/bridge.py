@@ -1,0 +1,141 @@
+"""The BSD constant of the S-unit twists, from the local reduction data at the places over 2 and d.
+
+For a field K = Q(√−d) of class number 1, a curve E/K with CM by O_K and a twist E_D, write V for the value of the law
+(V_u(𝔫), U(𝔫), W(𝔫), Y_u(𝔫)). Where L(E_D/K, 1) ≠ 0, the BSD formula of Burungale and Flach gives
+
+    V² = 4 ∏_v N(v)^(f_v/4 − δ_v/12) · |Ш| ∏_v c_v / |E_D(K)_tors|²
+
+with f_v the conductor exponent, δ_v the valuation of the minimal discriminant and c_v the Tamagawa number. At the
+primes 𝔭_i of 𝔫 the twist has type I0* with f = 2, δ = 6, so only the places over 2 and d enter the product, and
+c_(𝔭_i) is 1 plus the number of roots mod 𝔭_i of the 2-division cubic. The data at v depend only on the class of D in
+K_v*/K_v*², as E_(Dx²) ≅ E_D. For every unit u and parity of k₃ the script runs D = u y over every class that
+y = w π_𝔫 can take at the places over 2 and d, reads (f_v, Kodaira type, c_v, δ_v) from PARI's Tate algorithm,
+and prints the constant c with v₂(V) = c + (the 𝔭_i part) + v₂|Ш|/2. It asserts that c is the same at every class
+and equals the law's.
+
+usage: uv run -q --with cypari2 python proofs/two_adic/bridge.py
+"""
+
+import itertools
+from fractions import Fraction
+
+import cypari2
+
+pari = cypari2.Pari()
+pari.allocatemem(800 * 10**6)
+
+INERT = {11: [0, -1, 1, -7, 10], 19: [0, 0, 1, -38, 90], 43: [0, 0, 1, -860, 9707],
+         67: [0, 0, 1, -7370, 243528], 163: [0, 0, 1, -2174420, 1234136692]}
+
+# f_u of (123) by unit and parity (even, odd); units as products of −1, z₇, z̄₇, √−7
+F123 = {"1": (0, -1), "-1": (2, 1), "2": (2, 1), "-2": (2, 1), "s": (0, 1), "-s": (0, 1), "z": (2, 1), "zb": (2, 1),
+        "-z": (1, 0), "-zb": (1, 0), "z*s": (1, 2), "-zb*s": (1, 2), "-z*s": (0, 1), "zb*s": (0, 1),
+        "2*s": (1, 2), "-2*s": (1, 2)}
+
+
+def v2(n):
+    return (n & -n).bit_length() - 1
+
+
+def setup(pol, curve):
+    """K = nfinit(pol) in t, and loc(D, P) = [f, Kodaira, c, δ] of the curve curve(D) at P"""
+    pari(f"K = nfinit({pol});")
+    pari("crt(L) = my(M = matrix(#L, 2)); for(i = 1, #L, M[i, 1] = L[i][1]; M[i, 2] = L[i][2]); "
+         "nfbasistoalg(K, idealchinese(K, M, vector(#L, i, L[i][3])))")
+    pari(f"loc(D, P) = my(E = ellinit({curve}, K), r = elllocalred(E, P)); "
+         "[r[1], r[2], r[4], idealval(K, E.disc, P) - 12*nfeltval(K, r[3][1], P)]")
+
+
+def element(targets, dtarget, s, v):
+    """y = s^v y0 with y ≡ c mod P^e for each (P, e, c) in targets, at places where s is a unit, and y0 ≡ r mod Pd
+    for dtarget = (Pd, r)"""
+    tg = []
+    for P, e, c in targets:
+        t = pari(f"nfbasistoalg(K, nfeltdiv(K, {c}, ({s})^{v}))")
+        den = int(pari(f"denominator(content(nfalgtobasis(K, {t})))"))
+        n = int(pari(f"idealnorm(K, idealpow(K, {P}, {e}))"))
+        tg.append(f"[{P}, {e}, ({t}) * {den * pow(den, -1, n)}]")     # den is prime to P
+    tg.append(f"[{dtarget[0]}, 1, {dtarget[1]}]")
+    y = pari(f"crt([{', '.join(tg)}]) * ({s})^{v}")
+    for P, e, c in targets:
+        assert pari(f"({y}) == ({c}) || idealval(K, ({y}) - ({c}), {P}) >= {e}"), (P, c)
+    return y
+
+
+def table(name, unit, classes, places, const):
+    """the local data and the constant at every class; asserts the constant does not depend on the class"""
+    rows, cs = set(), set()
+    for y in classes:
+        D = pari(f"({unit}) * ({y})")
+        data = tuple(tuple(int(x) for x in pari(f"loc({D}, {P})")) for P in places)
+        rows.add(data)
+        cs.add(const(data))
+    assert len(cs) == 1, (name, rows, cs)
+    return rows, cs.pop()
+
+
+def tam(data):
+    return sum(v2(c) for f, kod, c, dl in data)
+
+
+def field7():
+    setup("t^2 - t + 2", "[0, 21*D, 0, 112*D^2, 0]")
+    pari("P2 = idealprimedec(K, 2); pz = if(nfeltval(K, t, P2[1]) == 1, P2[1], P2[2]); "
+         "pzb = if(nfeltval(K, t, P2[1]) == 1, P2[2], P2[1]); P7 = idealprimedec(K, 7)[1];")
+    gens = [("-1", "(-1)"), ("z", "(t)"), ("zb", "(1 - t)"), ("s", "(2*t - 1)")]
+    out = []
+    for bits in itertools.product((0, 1), repeat=4):
+        name = "*".join(n for b, (n, g) in zip(bits, gens) if b) or "1"
+        unit = "*".join(g for b, (n, g) in zip(bits, gens) if b) or "1"
+        key = name.replace("z*zb", "2").replace("-1*", "-")
+        for odd in (0, 1):
+            # y ≡ 1 mod 4 at both places over 2, of valuation odd at √−7, any residue there
+            cls = [element([("pz", 3, c1), ("pzb", 3, c2)], ("P7", r), "2*t - 1", odd)
+                   for c1, c2, r in itertools.product((1, 5), (1, 5), (1, 3))]
+            # with 4^k at the 𝔭_i and |E_D(K)_tors| = 4: v₂(V) = k + (A₂ + Σ v₂ c_v − 2)/2
+            rows, c = table(name, unit, cls, ("pz", "pzb", "P7"),
+                            lambda dt: Fraction(sum(Fraction(f, 4) - Fraction(dl, 12) for f, kod, c, dl in dt[:2])
+                                                + tam(dt) - 2, 2))
+            want = F123[key][odd]
+            assert c == want, (name, odd, c, want)
+            out.append(f"(123) d = 7, u = {key}, k₃ {'odd' if odd else 'even'}: f_u = {c}, as in the law, at all "
+                       f"{len(cls)} classes; data (f, Kodaira, c, δ) at z₇, z̄₇, √−7: {sorted(rows)}")
+    return out
+
+
+def field_inert(d):
+    a1, a2, a3, a4, a6 = INERT[d]
+    b2, b4, b6 = a1 * a1 + 4 * a2, 2 * a4 + a1 * a3, a3 * a3 + 4 * a6
+    setup(f"t^2 - t + {(d + 1) // 4}", f"[0, {b2}*D, 0, {8 * b4}*D^2, {16 * b6}*D^3]")
+    pari(f"P2 = idealprimedec(K, 2)[1]; Pd = idealprimedec(K, {d})[1];")
+    assert int(pari("#idealprimedec(K, 2)")) == 1
+    nonsq = next(x for x in range(2, d) if pow(x, (d - 1) // 2, d) == d - 1)
+    out = []
+    for a, b, sg in itertools.product((0, 1), (0, 1), (1, -1)):
+        name = ("-" if sg < 0 else "") + ("2" if a else "") + ("s" if b else "") or "1"
+        name = {"": "1", "-": "-1"}.get(name, name)
+        unit = f"({sg})*2^{a}*(2*t - 1)^{b}"
+        for odd in (0, 1):
+            # y ≡ π_𝔫^(−2) mod 4 is 1 or 1 + 4ω mod squares at 2; valuation odd at √−d, any residue
+            cls = [element([("P2", 3, c2)], ("Pd", r), "2*t - 1", odd)
+                   for c2, r in itertools.product(("1", "1 + 4*t"), (1, nonsq))]
+            # no torsion, 4^n at the three-root 𝔭_i: v₂(V) = n + 1 + (f₂/2 − δ₂/6 + Σ v₂ c_v)/2
+            rows, c = table(name, unit, cls, ("P2", "Pd"),
+                            lambda dt: 1 + Fraction(Fraction(dt[0][0], 2) - Fraction(dt[0][3], 6) + tam(dt), 2))
+            want = 1 + a + (odd == b)
+            assert c == want, (d, name, odd, c, want)
+            out.append(f"(125) d = {d}, u = {name}, k₃ {'odd' if odd else 'even'}: constant {c} = 1 + a + [k₃ ≡ b], "
+                       f"at all {len(cls)} classes; data at 2, √−d: {sorted(rows)}")
+    return out
+
+
+def main():
+    for line in field7():
+        print(line)
+    for d in INERT:
+        for line in field_inert(d):
+            print(line)
+
+
+if __name__ == "__main__":
+    main()
