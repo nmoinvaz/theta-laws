@@ -7,7 +7,7 @@ The statements are on the pages listed in the [README](../README.md#1-laws), and
 | (123), (124), (125) | proved, citing Burungale–Flach and Burungale–Tian | Theorem 1, Lemmas 5 and 6 |
 | (72), (73), (103)–(107) | proved, citing Burungale–Flach and Burungale–Tian | (125), Lemma 7, [inert0.py](two_adic/inert0.py) |
 | (74): $`4 \mid U`$ and $`8 \mid W`$ at every $`\mathfrak n`$; $`8 \mid U`$ and $`16 \mid W`$ where $`g`$ has no root mod two or more $`p_i`$; $`16 \mid W`$ where $`\pi_{\mathfrak n}^3 \equiv -1`$ and $`n \ne 1`$ | proved, citing Burungale–Flach | (125), Lemma 7 |
-| (74), the rest | reduced to $`\rho`$ at $`n = 1`$ | Section 4 |
+| (74), the rest | reduced to $`\rho`$ at $`n = 1`$ | Section 3 |
 | (52): $`H(p)`$ is an odd integer | proved, citing Burungale–Flach and Burungale–Tian | (123), Lemma 8, [oneprime7.py](two_adic/oneprime7.py) |
 | (53) at $`d = 7`$: $`U(p) \in \mathbb Z`$ and the BSD line | proved, citing Burungale–Flach and Burungale–Tian | (123), Lemma 8 |
 | (58): $`W(p) \in \mathbb Z`$ | proved, citing Burungale–Flach | Theorem 1 |
@@ -16,10 +16,10 @@ The statements are on the pages listed in the [README](../README.md#1-laws), and
 | (55): $`n(p) \in \mathbb Z`$ | proved, citing Burungale–Flach | Theorem 1 |
 | (55): $`n(p)`$ odd | reduced to $`\mathrm{Sel}_2(E_D/K) = E_D(K)[2]`$ at one prime $`p \equiv 3 \pmod 8`$ | Theorem 1, Lemma 6 |
 | (77)–(80), (93)–(102), (111)–(115): the floors | proved, citing Burungale–Flach | Theorem 1, (123), (124) |
-| (77)–(80), (93)–(102), (111)–(115): equality | reduced to: the determinant or rank condition is $`\rho = 0`$ | Section 5 |
-| (118) | reduced to $`\mathrm{corank} \le \rho`$ | Section 5 |
-| (108), (109), (120), (121) | reduced to $`\mathrm{Sel}_{1+i}(E_D/K) \cong \ker S_u`$ | Theorem 1, Lemma 9 |
-| the rest of the scope | no route found | Section 6 |
+| (77)–(80), (93)–(102), (111)–(115): equality | reduced to: the determinant or rank condition is $`\rho = 0`$ | Section 6 |
+| (118) | reduced to $`\mathrm{corank} \le \rho`$ | Section 6 |
+| (108), (109), (120), (121) | proved, citing Burungale–Flach and Burungale–Tian | Theorem 1, Lemmas 9 and 10, [qi_selmer.py](two_adic/qi_selmer.py) |
+| the rest of the scope | no route found | Section 7 |
 
 No law in the scope was found false.
 
@@ -137,9 +137,7 @@ The rest of (74) needs $`\rho`$ at $`n = 1`$.
 
 **(64) at $`p \equiv 1 \pmod 4`$.** $`W(p) = V_1(\mathfrak p)`$ at $`k_3 = 0`$, with $`c = 2`$. Where $`g`$ has one root, $`h`$ has none, $`n = 0`$, and inert0.py gives $`\rho = 2`$ at $`\sigma = -1`$: $`16 \mid W`$. Where $`g`$ has 0 or 4 roots, $`n = 1`$ and $`v_2(W) = 3 + \tfrac12 v_2|Ш|`$, so the rest of the line is: $`\rho = 0`$ exactly where $`g`$ has no root and $`\pi_{\mathfrak p}^3 \equiv 1 \pmod 4`$. That is Theorem A of [cm-twists-mod-8](https://github.com/nmoinvaz/cm-twists-mod-8) for $`D = \pm\lambda`$ in place of $`\pm\sqrt{-d}\,\lambda`$. Its descent then has the three primes of $`L`$ over $`\sqrt{-d}`$ in its support, and its reciprocity step needs Hilbert symbols there too. It was not built here.
 
-## 5. Laws reduced to a Selmer computation
-
-**Rédei matrices.** By (123) and (124), every floor of (93)–(102) and (111)–(115) holds, and equality is $`\rho = 0`$. The same holds for (77)–(80) by Theorem 1 and Lemmas 5 and 6, with $`\dim \mathrm{Sel}_2 = 1 + 2\rho`$. So each of these laws is the statement that its determinant or rank condition is $`\rho = 0`$, which the pages check at every value and no lemma here proves for all $`k`$. (118) follows from $`\mathrm{corank}\, R \le \rho`$ and $`\mathrm{corank}\, M \le \rho`$.
+## 5. The Selmer matrix over Q(i)
 
 **Lemma 9 (over $`\mathbb Q(i)`$).** Let $`\sigma' = \dim \mathrm{Sel}_{1+i}(E_D/K)`$, for the endomorphism $`1 + i`$.
 
@@ -148,9 +146,30 @@ The rest of (74) needs $`\rho`$ at $`n = 1`$.
 
 *Proof.* $`2 = -i(1+i)^2`$, so $`Ш[2^\infty] = Ш[(1+i)^\infty]`$. (1) $`E_D(K) = E_D[2] \cong \mathcal O/(1+i)^2`$ by Lemma 3, so $`E_D(K)/(1+i)`$ has dimension 1 and $`\dim Ш[1+i] = \sigma' - 1 =: m`$. $`\mathbb Z_2[i]`$ is a discrete valuation ring, so $`Ш[(1+i)^\infty] \cong \bigoplus_{j \le m} \mathcal O/(1+i)^{a_j}`$ with $`a_j \ge 1`$, of order $`2^{\sum a_j}`$, a square. So $`\sum a_j`$ is even and at least $`m`$, hence at least $`2\lfloor \sigma'/2 \rfloor`$. (2) $`E_D(K)/(1+i) \subset \mathrm{Sel}_{1+i}`$ forces rank 0 and $`Ш[1+i] = 0`$, so $`\mathrm{Sel}_{2^\infty} = 0`$ and Burungale–Tian applies. ∎
 
-With Theorem 1, (121) holds with $`\sigma'`$ in place of $`\sigma`$, and $`v_2(V_u) = k + f_u`$ exactly where $`\sigma' = 1`$, which is (120). The linear algebra of the page then gives (108) and (109). $`L\mathbf 1 = 0`$, so at $`u \ne 1`$, $`s = (L + \mathrm{diag}\, s)\mathbf 1`$ is in the column space and $`\sigma = 1 \iff \det(L + \mathrm{diag}\, s) = 1`$. At $`u = 1`$, $`k_5`$ odd, $`L`$ is symmetric by quadratic reciprocity in $`\mathbb Z[i]`$, so its columns lie in $`\mathbf 1^\perp`$, which does not contain $`m`$, and $`\sigma = 1 \iff \mathrm{rank}\, L = k - 1`$. So all four laws rest on $`\ker S_u = \mathrm{Sel}_{1+i}(E_D/K)`$, which [heegner31.py](../laws/heegner31.py) checks at 123,668 values. A proof needs the local image at $`1 + i`$ for each class of $`D`$, and the product formula to show which conditions at $`1 + i`$ follow from the rows at the $`\mathfrak p_i`$.
+With Theorem 1, (121) holds with $`\sigma'`$ in place of $`\sigma`$, and $`v_2(V_u) = k + f_u`$ exactly where $`\sigma' = 1`$, which is (120). The linear algebra of the page then gives (108) and (109). $`L\mathbf 1 = 0`$, so at $`u \ne 1`$, $`s = (L + \mathrm{diag}\, s)\mathbf 1`$ is in the column space and $`\sigma = 1 \iff \det(L + \mathrm{diag}\, s) = 1`$. At $`u = 1`$, $`k_5`$ odd, $`L`$ is symmetric by quadratic reciprocity in $`\mathbb Z[i]`$, so its columns lie in $`\mathbf 1^\perp`$, which does not contain $`m`$, and $`\sigma = 1 \iff \mathrm{rank}\, L = k - 1`$. So all four laws follow from Lemma 10, which the page checked at 123,668 values with [heegner31.py](../laws/heegner31.py).
 
-## 6. No route found
+**Lemma 10.** $`\mathrm{Sel}_{1+i}(E_D/K) \cong \ker S_u`$, so $`\sigma' = \sigma`$.
+
+*Proof.* $`E_D: y^2 = x(x^2 - D^2)`$ is 2-isogenous to $`y^2 = x(x^2 + 4D^2)`$, its twist by $`2i = (1+i)^2`$, so the isogeny is $`1 + i`$ up to an automorphism, and $`P \mapsto x(P)`$ maps $`E_D(K_v)/(1+i)`$ into $`K_v^*/K_v^{*2}`$, with $`(0, 0) \mapsto -D^2 \equiv 1`$. $`\mathrm{Sel}_{1+i}`$ lies in $`K(S, 2) = \langle i, 1 + i, \lambda_1, \ldots, \lambda_k \rangle`$, as $`-1`$ is a square. Write $`d = i^a(1+i)^b\prod \lambda_j^{x_j}`$.
+
+- At $`\mathfrak p_j`$ the image has the order 2 of $`E_D(K_v)[1+i]`$, as $`p_j`$ is odd, and contains $`x(D, 0) = D`$, so it is $`\{1, D\}`$. That gives the row $`((L + \mathrm{diag}\, s)x)_j + a m_j + b\alpha'_j = 0`$, $`\alpha'_j = [((1+i)/\mathfrak p_j) = -1]`$. As $`L`$ is symmetric with zero row sums, the rows sum to $`s \cdot x + a\chi_i(\pi_{\mathfrak n}) + b\chi_{1+i}(\pi_{\mathfrak n})`$, with $`\chi_e(z) = [(e, z)_{1+i} = -1]`$.
+- At $`1 + i`$ the image $`I`$ has order $`2 \cdot |1 + i|^{-1} = 4`$ and depends on the class of $`D`$. $`d \in I`$ exactly where $`(d, e)_{1+i} = 1`$ for all $`e \in I^\perp`$. As $`\lambda_j \equiv 1 \pmod{(1+i)^3}`$, $`(\lambda_j, e)`$ is a character of the class of $`\lambda_j`$ in $`C = (1 + (1+i)^3\mathcal O)/\square`$, of order 4. It equals $`(\lambda_j, e')`$ for one 2-unit $`e' \in \{1, i, 1 + i, 1 - i\}`$, and $`(\lambda_j, e') = (e'/\mathfrak p_j)`$ by reciprocity. So $`e`$ gives the Legendre column of $`e'`$ against $`x`$, plus a form in $`(a, b)`$.
+
+[qi_selmer.py](two_adic/qi_selmer.py) finds $`I`$ by a search for points at each of the 16 cases of $`u`$ and the class of $`\pi_{\mathfrak n}`$ in $`C`$, and finds:
+
+- every $`e'`$ is 1 or $`u`$, or $`i`$ at $`u = 1`$;
+- the forms in $`(a, b)`$ left from $`e' = 1`$, and from $`e' = u`$ after taking off the sum of the rows at the $`\mathfrak p_j`$, cut $`(a, b)`$ to the line of the unit of $`S_u`$: $`u`$ at $`u \ne 1`$, $`i`$ at $`u = 1`$ with $`k_5`$ even, and 0 at $`u = 1`$ with $`k_5`$ odd;
+- $`e' = i`$ occurs at $`u = 1`$ exactly where $`k_5`$ is even, with the row $`m \cdot x + c\,\chi_{1-i}(\pi_{\mathfrak n})`$ at $`d = i^c\prod\lambda_j^{x_j}`$, and $`\chi_{1-i}(\pi_{\mathfrak n}) = \sum_i \alpha_i`$.
+
+With $`(a, b) = c`$ times the unit, the rows at the $`\mathfrak p_j`$ are those of $`(L + \mathrm{diag}\, s \mid s)`$ or $`(L \mid m)`$, and with the last row at $`u = 1`$, $`k_5`$ even, the system is $`S_u`$. At $`u = 1`$, $`k_5`$ odd, the kernel of $`(L \mid m)`$ has $`c = 0`$, as its rows sum to $`c \sum_i m_i = c`$, so it matches $`c = 0`$. ∎
+
+
+
+## 6. Laws reduced to a Selmer computation
+
+**Rédei matrices.** By (123) and (124), every floor of (93)–(102) and (111)–(115) holds, and equality is $`\rho = 0`$. The same holds for (77)–(80) by Theorem 1 and Lemmas 5 and 6, with $`\dim \mathrm{Sel}_2 = 1 + 2\rho`$. So each of these laws is the statement that its determinant or rank condition is $`\rho = 0`$, which the pages check at every value and no lemma here proves for all $`k`$. (118) follows from $`\mathrm{corank}\, R \le \rho`$ and $`\mathrm{corank}\, M \le \rho`$.
+
+## 7. No route found
 
 - **Congruences**: those of (52), (53), (55), (56)–(63), with the signs $`H^*`$, $`n^*`$. Each gives a central value mod $`p`$ or $`\mathfrak p`$ by an Eisenstein or Hurwitz number. The BSD formula gives $`|Ш|`$, not its residue mod $`p`$, and no interpolation result found reaches these central values. The integrality of $`N(p)`$ and $`\tilde N`$ in (57) and (61)–(63) involves characters of order 4 and more, outside the quadratic twists here.
 - **The next power of 2**: (67)–(71), (75), (76), (81), (82), (86), (87), (110), (116), (117), (119), (122), and the third lines of (26) and (27). By Theorem 1 each says whether $`Ш[2^\infty]`$ is killed by 2 where $`\dim Ш[2] = 2`$. That is the Cassels–Tate pairing on $`\mathrm{Sel}_2`$, or a 4-descent, and neither is computed here.
