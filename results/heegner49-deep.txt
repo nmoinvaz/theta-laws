@@ -1,0 +1,290 @@
+# d = 7: 15 𝔫, 240 values of each weight, γ_d = ±3; X_0 within 2.6e-13 up to 4.0e+01, X_1 within 2.3e-10 up to 1.3e+04, X_2 within 5.1e-29 up to 6.9e+06, X_3 within 2.0e-31 up to 1.1e+10, X_4 within 1.8e-33 up to 7.4e+12, X_5 within 1.3e-35 up to 2.0e+16, X_6 within 2.7e-37 up to 4.4e+19, X_7 within 4.4e-39 up to 8.5e+22, X_8 within 2.7e-40 up to 1.9e+26, X_9 within 5.3e-42 up to 2.7e+29, X_10 within 7.0e-43 up to 2.2e+33, X_11 within 4.1e-44 up to 1.1e+37, X_12 within 9.3e-46 up to 2.6e+40, X_13 within 8.5e-47 up to 1.5e+44, X_14 within 7.9e-49 up to 3.2e+47, X_15 within 1.3e-49 up to 4.1e+51, X_16 within 1.2e-51 up to 9.4e+54, X_17 within 1.3e-52 up to 3.7e+58, X_18 within 8.6e-53 up to 4.3e+62, X_19 within 2.2e-54 up to 6.7e+65, X_20 within 2.2e-55 up to 1.7e+70, X_21 within 1.1e-57 up to 4.2e+73, X_22 within 8.7e-58 up to 7.2e+77, X_23 within 2.9e-59 up to 4.2e+81, X_24 within 2.8e-60 up to 8.1e+85, X_25 within 3.1e-61 up to 3.0e+89, X_26 within 2.4e-62 up to 2.4e+93, X_27 within 2.7e-63 up to 2.0e+97, X_28 within 2.5e-64 up to 2.6e+101, X_29 within 2.8e-65 up to 3.3e+105, X_30 within 1.6e-66 up to 2.4e+109, X_31 within 2.1e-63 up to 4.8e+113
+(146) d = 7, j = 3: 120 of 120; controls, no j 19, X₀ for X₁/p 35, C(j, (j − 1)/2) 19, of 120
+(146) d = 7, j = 5: 120 of 120; controls, no j 19, X₀ for X₁/p 35, C(j, (j − 1)/2) 19, of 120
+(146) d = 7, j = 7: 120 of 120; controls, no j 0, X₀ for X₁/p 0, C(j, (j − 1)/2) 0, of 0
+(146) d = 7, j = 9: 120 of 120; controls, no j 19, X₀ for X₁/p 35, C(j, (j − 1)/2) 19, of 120
+(146) d = 7, j = 11: 120 of 120; controls, no j 19, X₀ for X₁/p 35, C(j, (j − 1)/2) 120, of 120
+(146) d = 7, j = 13: 120 of 120; controls, no j 0, X₀ for X₁/p 0, C(j, (j − 1)/2) 0, of 0
+(146) d = 7, j = 15: 120 of 120; controls, no j 0, X₀ for X₁/p 0, C(j, (j − 1)/2) 0, of 0
+(146) d = 7, j = 17: 120 of 120; controls, no j 19, X₀ for X₁/p 35, C(j, (j − 1)/2) 19, of 120
+(146) d = 7, j = 19: 120 of 120; controls, no j 19, X₀ for X₁/p 35, C(j, (j − 1)/2) 19, of 120
+(146) d = 7, j = 21: 120 of 120; controls, no j 0, X₀ for X₁/p 0, C(j, (j − 1)/2) 0, of 0
+(146) d = 7, j = 23: 120 of 120; controls, no j 19, X₀ for X₁/p 35, C(j, (j − 1)/2) 19, of 120
+(146) d = 7, j = 25: 120 of 120; controls, no j 19, X₀ for X₁/p 35, C(j, (j − 1)/2) 120, of 120
+(146) d = 7, j = 27: 120 of 120; controls, no j 0, X₀ for X₁/p 0, C(j, (j − 1)/2) 0, of 0
+(146) d = 7, j = 29: 120 of 120; controls, no j 0, X₀ for X₁/p 0, C(j, (j − 1)/2) 0, of 0
+(146) d = 7, j = 31: 120 of 120; controls, no j 19, X₀ for X₁/p 35, C(j, (j − 1)/2) 19, of 120
+# (146) d = 7: 1800 of 1800; controls, no j 171, X₀ for X₁/p 315, C(j, (j − 1)/2) 373, of 1080
+(149) d = 7, n = 1, bound 1: 105 of 105; control, bound + 1 0
+(149) d = 7, n = 2, bound 1: 105 of 105; control, bound + 1 16
+(149) d = 7, n = 3, bound 2: 105 of 105; control, bound + 1 2
+(149) d = 7, n = 4, bound 2: 105 of 105; control, bound + 1 13
+(149) d = 7, n = 5, bound 3: 105 of 105; control, bound + 1 0
+(149) d = 7, n = 6, bound 3: 105 of 105; control, bound + 1 0
+(149) d = 7, n = 7, bound 3: 105 of 105; control, bound + 1 0
+(149) d = 7, n = 8, bound 3: 105 of 105; control, bound + 1 0
+(149) d = 7, n = 9, bound 4: 105 of 105; control, bound + 1 0
+(149) d = 7, n = 10, bound 4: 105 of 105; control, bound + 1 16
+(149) d = 7, n = 11, bound 5: 105 of 105; control, bound + 1 2
+(149) d = 7, n = 12, bound 5: 105 of 105; control, bound + 1 13
+(149) d = 7, n = 13, bound 6: 105 of 105; control, bound + 1 0
+(149) d = 7, n = 14, bound 6: 105 of 105; control, bound + 1 0
+(149) d = 7, n = 15, bound 6: 105 of 105; control, bound + 1 0
+(149) d = 7, n = 16, bound 6: 105 of 105; control, bound + 1 0
+(149) d = 7, n = 17, bound 7: 105 of 105; control, bound + 1 0
+(149) d = 7, n = 18, bound 7: 105 of 105; control, bound + 1 16
+(149) d = 7, n = 19, bound 8: 105 of 105; control, bound + 1 2
+(149) d = 7, n = 20, bound 8: 105 of 105; control, bound + 1 13
+(149) d = 7, n = 21, bound 9: 105 of 105; control, bound + 1 0
+(149) d = 7, n = 22, bound 9: 105 of 105; control, bound + 1 0
+(149) d = 7, n = 23, bound 9: 105 of 105; control, bound + 1 0
+(149) d = 7, n = 24, bound 9: 105 of 105; control, bound + 1 0
+(149) d = 7, n = 25, bound 10: 105 of 105; control, bound + 1 0
+(149) d = 7, n = 26, bound 10: 105 of 105; control, bound + 1 16
+(149) d = 7, n = 27, bound 11: 105 of 105; control, bound + 1 16
+(149) d = 7, n = 28, bound 11: 105 of 105; control, bound + 1 105
+(149) d = 7, n = 29, bound 12: 105 of 105; control, bound + 1 0
+(149) d = 7, n = 30, bound 12: 105 of 105; control, bound + 1 0
+(149) d = 7, n = 31, bound 12: 105 of 105; control, bound + 1 0
+# (149) d = 7: 3255 of 3255; control, bound + 1 230
+(147) d = 7, mod p^2: G_d ≡ 17, at 105 of 105; next best digit 0
+(147) d = 7, mod p^3: G_d ≡ 66, at 105 of 105; next best digit 0
+(147) d = 7, mod p^4: G_d ≡ 2124, at 105 of 105; next best digit 0
+(147) d = 7, mod p^5: G_d ≡ 9327, at 105 of 105; next best digit 0
+(147) d = 7, mod p^6: G_d ≡ 93362, at 105 of 105; next best digit 0
+(147) d = 7, mod p^7: G_d ≡ 328660, at 105 of 105; next best digit 0
+(147) d = 7, mod p^8: G_d ≡ 5269918, at 105 of 105; next best digit 0
+(147) d = 7, mod p^9: G_d ≡ 22564321, at 105 of 105; next best digit 0
+(147) d = 7, mod p^10: G_d ≡ 143625142, at 105 of 105; next best digit 0
+(147) d = 7, mod p^11: G_d ≡ 1273526138, at 105 of 105; next best digit 0
+(147) d = 7, mod p^12: G_d ≡ 1273526138, at 105 of 105; next best digit 0
+# (147) control, j ↦ 0 − j: mod p^2 26 of 105, mod p^3 1 of 105, mod p^4 0 of 105, mod p^5 0 of 105, mod p^6 0 of 105, mod p^7 0 of 105, mod p^8 0 of 105, mod p^9 0 of 105, mod p^10 0 of 105, mod p^11 0 of 105, mod p^12 0 of 105
+# (147) control, j ↦ -2 − j: mod p^2 26 of 105, mod p^3 1 of 105, mod p^4 0 of 105, mod p^5 0 of 105, mod p^6 0 of 105, mod p^7 0 of 105, mod p^8 0 of 105, mod p^9 0 of 105, mod p^10 0 of 105, mod p^11 0 of 105, mod p^12 0 of 105
+# (147) d = 7, mod p², E_j ≡ E₀ + j(j + 1)/2 (E₁ − E₀): 3150 of 3150; controls, linear 352, j² 352, of 2310
+(150) d = 7, p = 3, j = 0: bound 0 at 240 of 240, bound + 1 at 64; least 0 at 176; stated 0, (145) 0
+(150) d = 7, p = 3, j = 1: bound 0 at 240 of 240, bound + 1 at 63; least 0 at 177; stated 0, (145) 0
+(150) d = 7, p = 3, j = 2: bound 0 at 240 of 240, bound + 1 at 61; least 0 at 179; stated 0, (145) 0
+(150) d = 7, p = 3, j = 3: bound 1 at 240 of 240, bound + 1 at 150; least 1 at 90; stated 1, (145) 1
+(150) d = 7, p = 3, j = 4: bound 0 at 240 of 240, bound + 1 at 64; least 0 at 176; stated 0, (145) 0
+(150) d = 7, p = 3, j = 5: bound 0 at 240 of 240, bound + 1 at 63; least 0 at 177; stated 0, (145) 0
+(150) d = 7, p = 3, j = 6: bound 1 at 240 of 240, bound + 1 at 240; least 2 at 170; stated 2, (145) 2
+(150) d = 7, p = 3, j = 7: bound 1 at 240 of 240, bound + 1 at 150; least 1 at 90; stated 1, (145) 1
+(150) d = 7, p = 3, j = 8: bound 0 at 240 of 240, bound + 1 at 64; least 0 at 176; stated 0, (145) 0
+(150) d = 7, p = 3, j = 9: bound 2 at 240 of 240, bound + 1 at 240; least 4 at 170; stated 4, (145) 4
+(150) d = 7, p = 3, j = 10: bound 2 at 240 of 240, bound + 1 at 240; least 3 at 90; stated 3, (145) 3
+(150) d = 7, p = 3, j = 11: bound 2 at 240 of 240, bound + 1 at 150; least 2 at 90; stated 2, (145) 2
+(150) d = 7, p = 3, j = 12: bound 2 at 240 of 240, bound + 1 at 64; least 2 at 176; stated 2, (145) 5
+(150) d = 7, p = 3, j = 13: bound 2 at 240 of 240, bound + 1 at 63; least 2 at 177; stated 2, (145) 4
+(150) d = 7, p = 3, j = 14: bound 2 at 240 of 240, bound + 1 at 61; least 2 at 179; stated 2, (145) 3
+(150) d = 7, p = 3, j = 15: bound 3 at 240 of 240, bound + 1 at 150; least 3 at 90; stated 3, (145) 6
+(150) d = 7, p = 3, j = 16: bound 2 at 240 of 240, bound + 1 at 64; least 2 at 176; stated 2, (145) 5
+(150) d = 7, p = 3, j = 17: bound 2 at 240 of 240, bound + 1 at 63; least 2 at 177; stated 2, (145) 4
+(150) d = 7, p = 3, j = 18: bound 4 at 240 of 240, bound + 1 at 240; least 6 at 170; stated 6, (145) 8
+(150) d = 7, p = 3, j = 19: bound 4 at 240 of 240, bound + 1 at 240; least 5 at 90; stated 5, (145) 7
+(150) d = 7, p = 3, j = 20: bound 3 at 240 of 240, bound + 1 at 240; least 4 at 176; stated 4, (145) 6
+(150) d = 7, p = 3, j = 21: bound 4 at 240 of 240, bound + 1 at 240; least 6 at 173; stated 6, (145) 9
+(150) d = 7, p = 3, j = 22: bound 4 at 240 of 240, bound + 1 at 240; least 5 at 90; stated 5, (145) 8
+(150) d = 7, p = 3, j = 23: bound 4 at 240 of 240, bound + 1 at 150; least 4 at 90; stated 4, (145) 7
+(150) d = 7, p = 3, j = 24: bound 4 at 240 of 240, bound + 1 at 64; least 4 at 176; stated 4, (145) 10
+(150) d = 7, p = 3, j = 25: bound 4 at 240 of 240, bound + 1 at 63; least 4 at 177; stated 4, (145) 9
+(150) d = 7, p = 3, j = 26: bound 4 at 240 of 240, bound + 1 at 61; least 4 at 179; stated 4, (145) 8
+(150) d = 7, p = 3, j = 27: bound 7 at 240 of 240, bound + 1 at 240; least 9 at 90; stated 9, (145) 13
+(150) d = 7, p = 3, j = 28: bound 6 at 240 of 240, bound + 1 at 240; least 8 at 176; stated 8, (145) 12
+(150) d = 7, p = 3, j = 29: bound 6 at 240 of 240, bound + 1 at 240; least 8 at 177; stated 8, (145) 11
+(150) d = 7, p = 3, j = 30: bound 7 at 240 of 240, bound + 1 at 240; least 10 at 167; stated 10, (145) 14
+(150) d = 7, p = 3, j = 31: bound 7 at 240 of 240, bound + 1 at 240; least 10 at 182; stated 9, (145) 13
+# (150) d = 7, p = 3: bound at 7680 of 7680; least as stated at 31 of 32 weights, = (145) at 12; least 000100210432222322654654444988AA
+(151) d = 7, p = 3, B_p² ≡ ±1, m = 1: 443 of 443; controls, without N^((p+1)m/2) 443, B_p² for B_p^(2m) 443, without j! C(j, m)/j₀! 443, B_p for B_p² 443, E_(p+1)(c₄, c₆) for B_p 443
+(151) d = 7, p = 3, B_p² ≡ ±1, m = 2: 266 of 266; controls, without N^((p+1)m/2) 266, B_p² for B_p^(2m) 266, without j! C(j, m)/j₀! 266, B_p for B_p² 266, E_(p+1)(c₄, c₆) for B_p 266
+(151) d = 7, p = 3, B_p² ≡ ±1, m = 3: 622 of 622; controls, without N^((p+1)m/2) 622, B_p² for B_p^(2m) 622, without j! C(j, m)/j₀! 622, B_p for B_p² 622, E_(p+1)(c₄, c₆) for B_p 622
+(151) d = 7, p = 3, B_p² ≡ ±1, m = 4: 443 of 443; controls, without N^((p+1)m/2) 443, B_p² for B_p^(2m) 443, without j! C(j, m)/j₀! 443, B_p for B_p² 443, E_(p+1)(c₄, c₆) for B_p 443
+(151) d = 7, p = 3, B_p² ≡ ±1, m = 5: 266 of 266; controls, without N^((p+1)m/2) 266, B_p² for B_p^(2m) 266, without j! C(j, m)/j₀! 266, B_p for B_p² 266, E_(p+1)(c₄, c₆) for B_p 266
+(151) d = 7, p = 3, B_p² ≡ ±1, m = 6: 622 of 622; controls, without N^((p+1)m/2) 622, B_p² for B_p^(2m) 622, without j! C(j, m)/j₀! 622, B_p for B_p² 622, E_(p+1)(c₄, c₆) for B_p 622
+(151) d = 7, p = 3, B_p² ≡ ±1, m = 7: 353 of 443; controls, without N^((p+1)m/2) 353, B_p² for B_p^(2m) 353, without j! C(j, m)/j₀! 353, B_p for B_p² 353, E_(p+1)(c₄, c₆) for B_p 353
+# (151) d = 7, p = 3: B_p ≡ 1, B_p² ≡ ±1; most common at m = 1 from the data ±1
+(150) d = 7, p = 5, j = 0: bound 0 at 240 of 240, bound + 1 at 42; least 0 at 198; stated 0, (145) 0
+(150) d = 7, p = 5, j = 1: bound 0 at 240 of 240, bound + 1 at 44; least 0 at 196; stated 0, (145) 0
+(150) d = 7, p = 5, j = 2: bound 0 at 240 of 240, bound + 1 at 51; least 0 at 189; stated 0, (145) 0
+(150) d = 7, p = 5, j = 3: bound 0 at 240 of 240, bound + 1 at 35; least 0 at 205; stated 0, (145) 0
+(150) d = 7, p = 5, j = 4: bound 0 at 240 of 240, bound + 1 at 51; least 0 at 189; stated 0, (145) 0
+(150) d = 7, p = 5, j = 5: bound 1 at 240 of 240, bound + 1 at 137; least 1 at 103; stated 1, (145) 1
+(150) d = 7, p = 5, j = 6: bound 0 at 240 of 240, bound + 1 at 42; least 0 at 198; stated 0, (145) 0
+(150) d = 7, p = 5, j = 7: bound 0 at 240 of 240, bound + 1 at 44; least 0 at 196; stated 0, (145) 0
+(150) d = 7, p = 5, j = 8: bound 0 at 240 of 240, bound + 1 at 51; least 0 at 189; stated 0, (145) 0
+(150) d = 7, p = 5, j = 9: bound 0 at 240 of 240, bound + 1 at 35; least 0 at 205; stated 0, (145) 0
+(150) d = 7, p = 5, j = 10: bound 1 at 240 of 240, bound + 1 at 240; least 2 at 183; stated 2, (145) 2
+(150) d = 7, p = 5, j = 11: bound 1 at 240 of 240, bound + 1 at 137; least 1 at 103; stated 1, (145) 1
+(150) d = 7, p = 5, j = 12: bound 0 at 240 of 240, bound + 1 at 42; least 0 at 198; stated 0, (145) 0
+(150) d = 7, p = 5, j = 13: bound 0 at 240 of 240, bound + 1 at 44; least 0 at 196; stated 0, (145) 0
+(150) d = 7, p = 5, j = 14: bound 0 at 240 of 240, bound + 1 at 51; least 0 at 189; stated 0, (145) 0
+(150) d = 7, p = 5, j = 15: bound 1 at 240 of 240, bound + 1 at 240; least 2 at 205; stated 2, (145) 3
+(150) d = 7, p = 5, j = 16: bound 1 at 240 of 240, bound + 1 at 240; least 2 at 194; stated 2, (145) 2
+(150) d = 7, p = 5, j = 17: bound 1 at 240 of 240, bound + 1 at 137; least 1 at 103; stated 1, (145) 1
+(150) d = 7, p = 5, j = 18: bound 0 at 240 of 240, bound + 1 at 42; least 0 at 198; stated 0, (145) 0
+(150) d = 7, p = 5, j = 19: bound 0 at 240 of 240, bound + 1 at 44; least 0 at 196; stated 0, (145) 0
+(150) d = 7, p = 5, j = 20: bound 1 at 240 of 240, bound + 1 at 240; least 2 at 189; stated 2, (145) 4
+(150) d = 7, p = 5, j = 21: bound 1 at 240 of 240, bound + 1 at 240; least 2 at 205; stated 2, (145) 3
+(150) d = 7, p = 5, j = 22: bound 1 at 240 of 240, bound + 1 at 240; least 2 at 185; stated 2, (145) 2
+(150) d = 7, p = 5, j = 23: bound 1 at 240 of 240, bound + 1 at 137; least 1 at 103; stated 1, (145) 1
+(150) d = 7, p = 5, j = 24: bound 0 at 240 of 240, bound + 1 at 42; least 0 at 198; stated 0, (145) 0
+(150) d = 7, p = 5, j = 25: bound 2 at 240 of 240, bound + 1 at 240; least 4 at 196; stated 4, (145) 6
+(150) d = 7, p = 5, j = 26: bound 2 at 240 of 240, bound + 1 at 240; least 4 at 189; stated 4, (145) 5
+(150) d = 7, p = 5, j = 27: bound 2 at 240 of 240, bound + 1 at 240; least 4 at 201; stated 4, (145) 4
+(150) d = 7, p = 5, j = 28: bound 2 at 240 of 240, bound + 1 at 240; least 3 at 101; stated 3, (145) 3
+(150) d = 7, p = 5, j = 29: bound 2 at 240 of 240, bound + 1 at 137; least 2 at 103; stated 2, (145) 2
+(150) d = 7, p = 5, j = 30: bound 2 at 240 of 240, bound + 1 at 42; least 2 at 198; stated 2, (145) 7
+(150) d = 7, p = 5, j = 31: bound 2 at 240 of 240, bound + 1 at 44; least 2 at 196; stated 2, (145) 6
+# (150) d = 7, p = 5: bound at 7680 of 7680; least as stated at 32 of 32 weights, = (145) at 25; least 00000100002100022100222104443222
+(151) d = 7, p = 5, B_p² ≡ ±1, m = 1: 891 of 891; controls, without N^((p+1)m/2) 510, B_p² for B_p^(2m) 891, without j! C(j, m)/j₀! 788, B_p for B_p² 0, E_(p+1)(c₄, c₆) for B_p 891
+(151) d = 7, p = 5, B_p² ≡ ±1, m = 2: 891 of 891; controls, without N^((p+1)m/2) 891, B_p² for B_p^(2m) 891, without j! C(j, m)/j₀! 788, B_p for B_p² 891, E_(p+1)(c₄, c₆) for B_p 891
+(151) d = 7, p = 5, B_p² ≡ ±1, m = 3: 891 of 891; controls, without N^((p+1)m/2) 510, B_p² for B_p^(2m) 891, without j! C(j, m)/j₀! 891, B_p for B_p² 0, E_(p+1)(c₄, c₆) for B_p 891
+(151) d = 7, p = 5, B_p² ≡ ±1, m = 4: 686 of 686; controls, without N^((p+1)m/2) 686, B_p² for B_p^(2m) 686, without j! C(j, m)/j₀! 686, B_p for B_p² 686, E_(p+1)(c₄, c₆) for B_p 686
+(151) d = 7, p = 5, B_p² ≡ ±1, m = 5: 394 of 394; controls, without N^((p+1)m/2) 204, B_p² for B_p^(2m) 394, without j! C(j, m)/j₀! 394, B_p for B_p² 0, E_(p+1)(c₄, c₆) for B_p 394
+# (151) d = 7, p = 5: B_p ≡ 3, B_p² ≡ ±1; most common at m = 1 from the data ±1
+(148) d = 7, p = 11, t² ≡ 5, order 1: 1989 of 1989; controls, mod p^2 175, without E_j 1800, without ω(t²) 0
+(148) d = 7, p = 11, t² ≡ 5, order 2: 1989 of 1989; controls, mod p^3 190, without E_j 1696, without ω(t²) 0
+(148) d = 7, p = 11, t² ≡ 5, order 3: 394 of 394; controls, mod p^4 39, without E_j 0, without ω(t²) 0
+# (148) d = 7, p = 11: 1989 classes with p ∤ Z₀, Z_m ≢ ±Z₀ mod p at 0; E_(p−1)(c₄/36, c₆/216) ≡ 4, t² ≡ E_(p−1)² yes
+(150) d = 7, p = 13, j = 0: bound 0 at 240 of 240, bound + 1 at 38; least 0 at 202; stated 0, (145) 0
+(150) d = 7, p = 13, j = 1: bound 0 at 240 of 240, bound + 1 at 14; least 0 at 226; stated 0, (145) 0
+(150) d = 7, p = 13, j = 2: bound 0 at 240 of 240, bound + 1 at 27; least 0 at 213; stated 0, (145) 0
+(150) d = 7, p = 13, j = 3: bound 0 at 240 of 240, bound + 1 at 18; least 0 at 222; stated 0, (145) 0
+(150) d = 7, p = 13, j = 4: bound 0 at 240 of 240, bound + 1 at 16; least 0 at 224; stated 0, (145) 0
+(150) d = 7, p = 13, j = 5: bound 0 at 240 of 240, bound + 1 at 14; least 0 at 226; stated 0, (145) 0
+(150) d = 7, p = 13, j = 6: bound 0 at 240 of 240, bound + 1 at 22; least 0 at 218; stated 0, (145) 0
+(150) d = 7, p = 13, j = 7: bound 0 at 240 of 240, bound + 1 at 16; least 0 at 224; stated 0, (145) 0
+(150) d = 7, p = 13, j = 8: bound 0 at 240 of 240, bound + 1 at 21; least 0 at 219; stated 0, (145) 0
+(150) d = 7, p = 13, j = 9: bound 0 at 240 of 240, bound + 1 at 17; least 0 at 223; stated 0, (145) 0
+(150) d = 7, p = 13, j = 10: bound 0 at 240 of 240, bound + 1 at 19; least 0 at 221; stated 0, (145) 0
+(150) d = 7, p = 13, j = 11: bound 0 at 240 of 240, bound + 1 at 13; least 0 at 227; stated 0, (145) 0
+(150) d = 7, p = 13, j = 12: bound 0 at 240 of 240, bound + 1 at 22; least 0 at 218; stated 0, (145) 0
+(150) d = 7, p = 13, j = 13: bound 1 at 240 of 240, bound + 1 at 141; least 1 at 99; stated 1, (145) 1
+(150) d = 7, p = 13, j = 14: bound 0 at 240 of 240, bound + 1 at 38; least 0 at 202; stated 0, (145) 0
+(150) d = 7, p = 13, j = 15: bound 0 at 240 of 240, bound + 1 at 14; least 0 at 226; stated 0, (145) 0
+(150) d = 7, p = 13, j = 16: bound 0 at 240 of 240, bound + 1 at 27; least 0 at 213; stated 0, (145) 0
+(150) d = 7, p = 13, j = 17: bound 0 at 240 of 240, bound + 1 at 18; least 0 at 222; stated 0, (145) 0
+(150) d = 7, p = 13, j = 18: bound 0 at 240 of 240, bound + 1 at 16; least 0 at 224; stated 0, (145) 0
+(150) d = 7, p = 13, j = 19: bound 0 at 240 of 240, bound + 1 at 14; least 0 at 226; stated 0, (145) 0
+(150) d = 7, p = 13, j = 20: bound 0 at 240 of 240, bound + 1 at 22; least 0 at 218; stated 0, (145) 0
+(150) d = 7, p = 13, j = 21: bound 0 at 240 of 240, bound + 1 at 16; least 0 at 224; stated 0, (145) 0
+(150) d = 7, p = 13, j = 22: bound 0 at 240 of 240, bound + 1 at 21; least 0 at 219; stated 0, (145) 0
+(150) d = 7, p = 13, j = 23: bound 0 at 240 of 240, bound + 1 at 17; least 0 at 223; stated 0, (145) 0
+(150) d = 7, p = 13, j = 24: bound 0 at 240 of 240, bound + 1 at 19; least 0 at 221; stated 0, (145) 0
+(150) d = 7, p = 13, j = 25: bound 0 at 240 of 240, bound + 1 at 13; least 0 at 227; stated 0, (145) 0
+(150) d = 7, p = 13, j = 26: bound 1 at 240 of 240, bound + 1 at 240; least 2 at 220; stated 2, (145) 2
+(150) d = 7, p = 13, j = 27: bound 1 at 240 of 240, bound + 1 at 141; least 1 at 99; stated 1, (145) 1
+(150) d = 7, p = 13, j = 28: bound 0 at 240 of 240, bound + 1 at 38; least 0 at 202; stated 0, (145) 0
+(150) d = 7, p = 13, j = 29: bound 0 at 240 of 240, bound + 1 at 14; least 0 at 226; stated 0, (145) 0
+(150) d = 7, p = 13, j = 30: bound 0 at 240 of 240, bound + 1 at 27; least 0 at 213; stated 0, (145) 0
+(150) d = 7, p = 13, j = 31: bound 0 at 240 of 240, bound + 1 at 18; least 0 at 222; stated 0, (145) 0
+# (150) d = 7, p = 13: bound at 7680 of 7680; least as stated at 32 of 32 weights, = (145) at 32; least 00000000000001000000000000210000
+(151) d = 7, p = 13, B_p² ≡ ±3, m = 1: 2744 of 2744; controls, without N^((p+1)m/2) 454, B_p² for B_p^(2m) 2744, without j! C(j, m)/j₀! 877, B_p for B_p² 0, E_(p+1)(c₄, c₆) for B_p 0
+(151) d = 7, p = 13, B_p² ≡ ±3, m = 2: 863 of 863; controls, without N^((p+1)m/2) 283, B_p² for B_p^(2m) 0, without j! C(j, m)/j₀! 213, B_p for B_p² 0, E_(p+1)(c₄, c₆) for B_p 0
+# (151) d = 7, p = 13: B_p ≡ 7, B_p² ≡ ±3; most common at m = 1 from the data ±3
+(150) d = 7, p = 17, j = 0: bound 0 at 240 of 240, bound + 1 at 38; least 0 at 202; stated 0, (145) 0
+(150) d = 7, p = 17, j = 1: bound 0 at 240 of 240, bound + 1 at 9; least 0 at 231; stated 0, (145) 0
+(150) d = 7, p = 17, j = 2: bound 0 at 240 of 240, bound + 1 at 10; least 0 at 230; stated 0, (145) 0
+(150) d = 7, p = 17, j = 3: bound 0 at 240 of 240, bound + 1 at 11; least 0 at 229; stated 0, (145) 0
+(150) d = 7, p = 17, j = 4: bound 0 at 240 of 240, bound + 1 at 15; least 0 at 225; stated 0, (145) 0
+(150) d = 7, p = 17, j = 5: bound 0 at 240 of 240, bound + 1 at 14; least 0 at 226; stated 0, (145) 0
+(150) d = 7, p = 17, j = 6: bound 0 at 240 of 240, bound + 1 at 7; least 0 at 233; stated 0, (145) 0
+(150) d = 7, p = 17, j = 7: bound 0 at 240 of 240, bound + 1 at 12; least 0 at 228; stated 0, (145) 0
+(150) d = 7, p = 17, j = 8: bound 0 at 240 of 240, bound + 1 at 21; least 0 at 219; stated 0, (145) 0
+(150) d = 7, p = 17, j = 9: bound 0 at 240 of 240, bound + 1 at 13; least 0 at 227; stated 0, (145) 0
+(150) d = 7, p = 17, j = 10: bound 0 at 240 of 240, bound + 1 at 11; least 0 at 229; stated 0, (145) 0
+(150) d = 7, p = 17, j = 11: bound 0 at 240 of 240, bound + 1 at 12; least 0 at 228; stated 0, (145) 0
+(150) d = 7, p = 17, j = 12: bound 0 at 240 of 240, bound + 1 at 17; least 0 at 223; stated 0, (145) 0
+(150) d = 7, p = 17, j = 13: bound 0 at 240 of 240, bound + 1 at 17; least 0 at 223; stated 0, (145) 0
+(150) d = 7, p = 17, j = 14: bound 0 at 240 of 240, bound + 1 at 17; least 0 at 223; stated 0, (145) 0
+(150) d = 7, p = 17, j = 15: bound 0 at 240 of 240, bound + 1 at 15; least 0 at 225; stated 0, (145) 0
+(150) d = 7, p = 17, j = 16: bound 0 at 240 of 240, bound + 1 at 13; least 0 at 227; stated 0, (145) 0
+(150) d = 7, p = 17, j = 17: bound 1 at 240 of 240, bound + 1 at 143; least 1 at 97; stated 1, (145) 1
+(150) d = 7, p = 17, j = 18: bound 0 at 240 of 240, bound + 1 at 38; least 0 at 202; stated 0, (145) 0
+(150) d = 7, p = 17, j = 19: bound 0 at 240 of 240, bound + 1 at 9; least 0 at 231; stated 0, (145) 0
+(150) d = 7, p = 17, j = 20: bound 0 at 240 of 240, bound + 1 at 10; least 0 at 230; stated 0, (145) 0
+(150) d = 7, p = 17, j = 21: bound 0 at 240 of 240, bound + 1 at 11; least 0 at 229; stated 0, (145) 0
+(150) d = 7, p = 17, j = 22: bound 0 at 240 of 240, bound + 1 at 15; least 0 at 225; stated 0, (145) 0
+(150) d = 7, p = 17, j = 23: bound 0 at 240 of 240, bound + 1 at 14; least 0 at 226; stated 0, (145) 0
+(150) d = 7, p = 17, j = 24: bound 0 at 240 of 240, bound + 1 at 7; least 0 at 233; stated 0, (145) 0
+(150) d = 7, p = 17, j = 25: bound 0 at 240 of 240, bound + 1 at 12; least 0 at 228; stated 0, (145) 0
+(150) d = 7, p = 17, j = 26: bound 0 at 240 of 240, bound + 1 at 21; least 0 at 219; stated 0, (145) 0
+(150) d = 7, p = 17, j = 27: bound 0 at 240 of 240, bound + 1 at 13; least 0 at 227; stated 0, (145) 0
+(150) d = 7, p = 17, j = 28: bound 0 at 240 of 240, bound + 1 at 11; least 0 at 229; stated 0, (145) 0
+(150) d = 7, p = 17, j = 29: bound 0 at 240 of 240, bound + 1 at 12; least 0 at 228; stated 0, (145) 0
+(150) d = 7, p = 17, j = 30: bound 0 at 240 of 240, bound + 1 at 17; least 0 at 223; stated 0, (145) 0
+(150) d = 7, p = 17, j = 31: bound 0 at 240 of 240, bound + 1 at 17; least 0 at 223; stated 0, (145) 0
+# (150) d = 7, p = 17: bound at 7680 of 7680; least as stated at 32 of 32 weights, = (145) at 32; least 00000000000000000100000000000000
+(151) d = 7, p = 17, B_p² ≡ ±4, m = 1: 3153 of 3153; controls, without N^((p+1)m/2) 392, B_p² for B_p^(2m) 3153, without j! C(j, m)/j₀! 654, B_p for B_p² 0, E_(p+1)(c₄, c₆) for B_p 0
+# (151) d = 7, p = 17: B_p ≡ 8, B_p² ≡ ±4; most common at m = 1 from the data ±4
+(150) d = 7, p = 19, j = 0: bound 0 at 240 of 240, bound + 1 at 38; least 0 at 202; stated 0, (145) 0
+(150) d = 7, p = 19, j = 1: bound 0 at 240 of 240, bound + 1 at 15; least 0 at 225; stated 0, (145) 0
+(150) d = 7, p = 19, j = 2: bound 0 at 240 of 240, bound + 1 at 9; least 0 at 231; stated 0, (145) 0
+(150) d = 7, p = 19, j = 3: bound 0 at 240 of 240, bound + 1 at 10; least 0 at 230; stated 0, (145) 0
+(150) d = 7, p = 19, j = 4: bound 0 at 240 of 240, bound + 1 at 6; least 0 at 234; stated 0, (145) 0
+(150) d = 7, p = 19, j = 5: bound 0 at 240 of 240, bound + 1 at 9; least 0 at 231; stated 0, (145) 0
+(150) d = 7, p = 19, j = 6: bound 0 at 240 of 240, bound + 1 at 13; least 0 at 227; stated 0, (145) 0
+(150) d = 7, p = 19, j = 7: bound 0 at 240 of 240, bound + 1 at 9; least 0 at 231; stated 0, (145) 0
+(150) d = 7, p = 19, j = 8: bound 0 at 240 of 240, bound + 1 at 13; least 0 at 227; stated 0, (145) 0
+(150) d = 7, p = 19, j = 9: bound 0 at 240 of 240, bound + 1 at 18; least 0 at 222; stated 0, (145) 0
+(150) d = 7, p = 19, j = 10: bound 0 at 240 of 240, bound + 1 at 12; least 0 at 228; stated 0, (145) 0
+(150) d = 7, p = 19, j = 11: bound 0 at 240 of 240, bound + 1 at 9; least 0 at 231; stated 0, (145) 0
+(150) d = 7, p = 19, j = 12: bound 0 at 240 of 240, bound + 1 at 10; least 0 at 230; stated 0, (145) 0
+(150) d = 7, p = 19, j = 13: bound 0 at 240 of 240, bound + 1 at 11; least 0 at 229; stated 0, (145) 0
+(150) d = 7, p = 19, j = 14: bound 0 at 240 of 240, bound + 1 at 4; least 0 at 236; stated 0, (145) 0
+(150) d = 7, p = 19, j = 15: bound 0 at 240 of 240, bound + 1 at 17; least 0 at 223; stated 0, (145) 0
+(150) d = 7, p = 19, j = 16: bound 0 at 240 of 240, bound + 1 at 16; least 0 at 224; stated 0, (145) 0
+(150) d = 7, p = 19, j = 17: bound 0 at 240 of 240, bound + 1 at 13; least 0 at 227; stated 0, (145) 0
+(150) d = 7, p = 19, j = 18: bound 0 at 240 of 240, bound + 1 at 16; least 0 at 224; stated 0, (145) 0
+(150) d = 7, p = 19, j = 19: bound 1 at 240 of 240, bound + 1 at 139; least 1 at 101; stated 1, (145) 1
+(150) d = 7, p = 19, j = 20: bound 0 at 240 of 240, bound + 1 at 38; least 0 at 202; stated 0, (145) 0
+(150) d = 7, p = 19, j = 21: bound 0 at 240 of 240, bound + 1 at 15; least 0 at 225; stated 0, (145) 0
+(150) d = 7, p = 19, j = 22: bound 0 at 240 of 240, bound + 1 at 9; least 0 at 231; stated 0, (145) 0
+(150) d = 7, p = 19, j = 23: bound 0 at 240 of 240, bound + 1 at 10; least 0 at 230; stated 0, (145) 0
+(150) d = 7, p = 19, j = 24: bound 0 at 240 of 240, bound + 1 at 6; least 0 at 234; stated 0, (145) 0
+(150) d = 7, p = 19, j = 25: bound 0 at 240 of 240, bound + 1 at 9; least 0 at 231; stated 0, (145) 0
+(150) d = 7, p = 19, j = 26: bound 0 at 240 of 240, bound + 1 at 13; least 0 at 227; stated 0, (145) 0
+(150) d = 7, p = 19, j = 27: bound 0 at 240 of 240, bound + 1 at 9; least 0 at 231; stated 0, (145) 0
+(150) d = 7, p = 19, j = 28: bound 0 at 240 of 240, bound + 1 at 13; least 0 at 227; stated 0, (145) 0
+(150) d = 7, p = 19, j = 29: bound 0 at 240 of 240, bound + 1 at 18; least 0 at 222; stated 0, (145) 0
+(150) d = 7, p = 19, j = 30: bound 0 at 240 of 240, bound + 1 at 12; least 0 at 228; stated 0, (145) 0
+(150) d = 7, p = 19, j = 31: bound 0 at 240 of 240, bound + 1 at 9; least 0 at 231; stated 0, (145) 0
+# (150) d = 7, p = 19: bound at 7680 of 7680; least as stated at 32 of 32 weights, = (145) at 32; least 00000000000000000001000000000000
+(151) d = 7, p = 19, B_p² ≡ ±3, m = 1: 2719 of 2719; controls, without N^((p+1)m/2) 272, B_p² for B_p^(2m) 2719, without j! C(j, m)/j₀! 202, B_p for B_p² 0, E_(p+1)(c₄, c₆) for B_p 0
+# (151) d = 7, p = 19: B_p ≡ 4, B_p² ≡ ±3; most common at m = 1 from the data ±3
+(148) d = 7, p = 23, t² ≡ 18, order 1: 2109 of 2109; controls, mod p^2 80, without E_j 1918, without ω(t²) 0
+# (148) d = 7, p = 23: 2109 classes with p ∤ Z₀, Z_m ≢ ±Z₀ mod p at 0; E_(p−1)(c₄/36, c₆/216) ≡ 15, t² ≡ E_(p−1)² yes
+(148) d = 7, p = 29, t² ≡ 4, order 1: 831 of 831; controls, mod p^2 33, without E_j 642, without ω(t²) 0
+# (148) d = 7, p = 29: 831 classes with p ∤ Z₀, Z_m ≢ ±Z₀ mod p at 0; E_(p−1)(c₄/36, c₆/216) ≡ 2, t² ≡ E_(p−1)² yes
+(150) d = 7, p = 31, j = 0: bound 0 at 240 of 240, bound + 1 at 38; least 0 at 202; stated 0, (145) 0
+(150) d = 7, p = 31, j = 1: bound 0 at 240 of 240, bound + 1 at 8; least 0 at 232; stated 0, (145) 0
+(150) d = 7, p = 31, j = 2: bound 0 at 240 of 240, bound + 1 at 7; least 0 at 233; stated 0, (145) 0
+(150) d = 7, p = 31, j = 3: bound 0 at 240 of 240, bound + 1 at 6; least 0 at 234; stated 0, (145) 0
+(150) d = 7, p = 31, j = 4: bound 0 at 240 of 240, bound + 1 at 6; least 0 at 234; stated 0, (145) 0
+(150) d = 7, p = 31, j = 5: bound 0 at 240 of 240, bound + 1 at 6; least 0 at 234; stated 0, (145) 0
+(150) d = 7, p = 31, j = 6: bound 0 at 240 of 240, bound + 1 at 7; least 0 at 233; stated 0, (145) 0
+(150) d = 7, p = 31, j = 7: bound 0 at 240 of 240, bound + 1 at 5; least 0 at 235; stated 0, (145) 0
+(150) d = 7, p = 31, j = 8: bound 0 at 240 of 240, bound + 1 at 5; least 0 at 235; stated 0, (145) 0
+(150) d = 7, p = 31, j = 9: bound 0 at 240 of 240, bound + 1 at 7; least 0 at 233; stated 0, (145) 0
+(150) d = 7, p = 31, j = 10: bound 0 at 240 of 240, bound + 1 at 5; least 0 at 235; stated 0, (145) 0
+(150) d = 7, p = 31, j = 11: bound 0 at 240 of 240, bound + 1 at 5; least 0 at 235; stated 0, (145) 0
+(150) d = 7, p = 31, j = 12: bound 0 at 240 of 240, bound + 1 at 10; least 0 at 230; stated 0, (145) 0
+(150) d = 7, p = 31, j = 13: bound 0 at 240 of 240, bound + 1 at 7; least 0 at 233; stated 0, (145) 0
+(150) d = 7, p = 31, j = 14: bound 0 at 240 of 240, bound + 1 at 4; least 0 at 236; stated 0, (145) 0
+(150) d = 7, p = 31, j = 15: bound 0 at 240 of 240, bound + 1 at 17; least 0 at 223; stated 0, (145) 0
+(150) d = 7, p = 31, j = 16: bound 0 at 240 of 240, bound + 1 at 5; least 0 at 235; stated 0, (145) 0
+(150) d = 7, p = 31, j = 17: bound 0 at 240 of 240, bound + 1 at 9; least 0 at 231; stated 0, (145) 0
+(150) d = 7, p = 31, j = 18: bound 0 at 240 of 240, bound + 1 at 9; least 0 at 231; stated 0, (145) 0
+(150) d = 7, p = 31, j = 19: bound 0 at 240 of 240, bound + 1 at 10; least 0 at 230; stated 0, (145) 0
+(150) d = 7, p = 31, j = 20: bound 0 at 240 of 240, bound + 1 at 5; least 0 at 235; stated 0, (145) 0
+(150) d = 7, p = 31, j = 21: bound 0 at 240 of 240, bound + 1 at 6; least 0 at 234; stated 0, (145) 0
+(150) d = 7, p = 31, j = 22: bound 0 at 240 of 240, bound + 1 at 12; least 0 at 228; stated 0, (145) 0
+(150) d = 7, p = 31, j = 23: bound 0 at 240 of 240, bound + 1 at 4; least 0 at 236; stated 0, (145) 0
+(150) d = 7, p = 31, j = 24: bound 0 at 240 of 240, bound + 1 at 7; least 0 at 233; stated 0, (145) 0
+(150) d = 7, p = 31, j = 25: bound 0 at 240 of 240, bound + 1 at 5; least 0 at 235; stated 0, (145) 0
+(150) d = 7, p = 31, j = 26: bound 0 at 240 of 240, bound + 1 at 9; least 0 at 231; stated 0, (145) 0
+(150) d = 7, p = 31, j = 27: bound 0 at 240 of 240, bound + 1 at 5; least 0 at 235; stated 0, (145) 0
+(150) d = 7, p = 31, j = 28: bound 0 at 240 of 240, bound + 1 at 7; least 0 at 233; stated 0, (145) 0
+(150) d = 7, p = 31, j = 29: bound 0 at 240 of 240, bound + 1 at 9; least 0 at 231; stated 0, (145) 0
+(150) d = 7, p = 31, j = 30: bound 0 at 240 of 240, bound + 1 at 7; least 0 at 233; stated 0, (145) 0
+(150) d = 7, p = 31, j = 31: bound 1 at 240 of 240, bound + 1 at 119; least 1 at 121; stated 1, (145) 1
+# (150) d = 7, p = 31: bound at 7680 of 7680; least as stated at 32 of 32 weights, = (145) at 32; least 00000000000000000000000000000001

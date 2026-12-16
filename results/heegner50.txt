@@ -1,0 +1,17 @@
+# d = 7: 31 𝔫, 496 values of each weight; X_0 within 6.3e-12 up to 6.4e+01, X_1 within 7.3e-10 up to 3.2e+04, X_2 within 5.1e-29 up to 4.4e+07, X_3 within 4.4e-30 up to 1.4e+11, X_4 within 1.9e-32 up to 1.6e+14, X_5 within 2.1e-33 up to 6.4e+17, X_6 within 5.4e-35 up to 4.4e+21, X_7 within 5.5e-36 up to 1.1e+25, X_8 within 7.0e-38 up to 9.6e+28, X_9 within 1.1e-38 up to 2.7e+32, X_10 within 1.6e-39 up to 1.5e+36, X_11 within 1.8e-41 up to 2.5e+40, X_12 within 1.1e-41 up to 1.3e+44, X_13 within 2.3e-43 up to 1.1e+48, X_14 within 1.3e-44 up to 1.3e+52, X_15 within 6.3e-45 up to 9.3e+55
+# (152) 204 runs with Z_0 odd, 292 with Z_0 even, 0 cut short; good primes per unit 1 2, z̄₇ 0, z̄₇·√−7 1, z₇ 0, z₇·z̄₇ 0, z₇·z̄₇·√−7 0, z₇·√−7 0, −1 0, −1·z̄₇ 1, −1·z̄₇·√−7 0, −1·z₇ 1, −1·z₇·z̄₇ 0, −1·z₇·z̄₇·√−7 0, −1·z₇·√−7 1, −1·√−7 1, √−7 1
+(152) ℓ = 1, bound 2: 3060 of 3060, attained at 1650; controls, bound + 1 1410, without E_j 2250 of 2250, u for u_j 1260 of 1260
+(152) ℓ = 2, bound 2: 2856 of 2856, attained at 1456; controls, bound + 1 1400, without E_j 2100 of 2100, u for u_j 1176 of 1176
+(152) ℓ = 3, bound 4: 2652 of 2652, attained at 682; controls, bound + 1 1970, without E_j 1730 of 1950, u for u_j 312 of 1092
+(152) ℓ = 4, bound 4: 2448 of 2448, attained at 1248; controls, bound + 1 1200, without E_j 1657 of 1800, u for u_j 1008 of 1008
+(152) ℓ = 5, bound 6: 2244 of 2244, attained at 572; controls, bound + 1 1672, without E_j 1200 of 1650, u for u_j 264 of 924
+(152) ℓ = 6, bound 6: 2040 of 2040, attained at 1040; controls, bound + 1 1000, without E_j 1116 of 1500, u for u_j 840 of 840
+(152) ℓ = 7, bound 8: 1836 of 1836, attained at 474; controls, bound + 1 1362, without E_j 739 of 1350, u for u_j 216 of 756
+(152) ℓ = 8, bound 8: 1632 of 1632, attained at 832; controls, bound + 1 800, without E_j 739 of 1200, u for u_j 672 of 672
+(152) ℓ = 9, bound 10: 1428 of 1428, attained at 364; controls, bound + 1 1064, without E_j 488 of 1050, u for u_j 168 of 588
+(152) ℓ = 10, bound 10: 1224 of 1224, attained at 624; controls, bound + 1 600, without E_j 412 of 900, u for u_j 504 of 504
+(152) ℓ = 11, bound 12: 1020 of 1020, attained at 266; controls, bound + 1 754, without E_j 325 of 750, u for u_j 120 of 420
+(152) ℓ = 12, bound 12: 816 of 816, attained at 416; controls, bound + 1 400, without E_j 262 of 600, u for u_j 336 of 336
+(152) ℓ = 13, bound 14: 612 of 612, attained at 156; controls, bound + 1 456, without E_j 195 of 450, u for u_j 72 of 252
+(152) ℓ = 14, bound 14: 408 of 408, attained at 208; controls, bound + 1 200, without E_j 130 of 300, u for u_j 168 of 168
+(152) ℓ = 15, bound 16: 204 of 204, attained at 58; controls, bound + 1 146, without E_j 65 of 150, u for u_j 24 of 84
