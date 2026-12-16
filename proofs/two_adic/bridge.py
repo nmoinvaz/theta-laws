@@ -129,12 +129,112 @@ def field_inert(d):
     return out
 
 
+# f_u of (124) by unit and parity (even, odd), from (111)–(115) and (124); s = √−3
+F124 = {"1": (1, -1), "-1": (2, 0), "s": (0, 2), "-s": (0, 2), "2": (4, 2), "-2": (4, 2), "2*s": (2, 4),
+        "-2*s": (2, 4)}
+
+
+def field3():
+    setup("t^2 - t + 1", "[0, 0, 0, 0, D^3]")
+    pari("P2 = idealprimedec(K, 2)[1]; P3 = idealprimedec(K, 3)[1];")
+    out = []
+    for a, b, sg in itertools.product((0, 1), (0, 1), (1, -1)):
+        name = ("-" if sg < 0 else "") + "*".join(x for x, y in (("2", a), ("s", b)) if y)
+        name = {"": "1", "-": "-1"}.get(name, name)
+        unit = f"({sg})*2^{a}*(2*t - 1)^{b}"
+        for odd in (0, 1):
+            # y = w π_𝔫 ≡ 1 mod 4 is 1 or 1 + 4ω mod squares at 2; valuation odd at √−3, residue ±1
+            cls = [element([("P2", 3, c2)], ("P3", r), "2*t - 1", odd)
+                   for c2, r in itertools.product(("1", "1 + 4*t"), (1, -1))]
+            # 4^k at the 𝔭_i, |E_D(K)_tors| = 4, Y = 2^(2/3) V²: v₂(Y) = 2k + 2/3 − 2 + f₂/2 − δ₂/6 + Σ v₂ c_v
+            rows, c = table(name, unit, cls, ("P2", "P3"),
+                            lambda dt: Fraction(2, 3) - 2 + Fraction(dt[0][0], 2) - Fraction(dt[0][3], 6) + tam(dt))
+            want = F124[name][odd]
+            assert c == want, (name, odd, c, want)
+            out.append(f"(124) d = 3, u = {name}, k₃ {'odd' if odd else 'even'}: f_u = {c}, as in the law, at all "
+                       f"{len(cls)} classes; data at 2, √−3: {sorted(rows)}")
+    return out
+
+
+# (c, t) of V_u and f_u of (121) over Q(i), by unit and parity of k₅ (even, odd)
+F121 = {"1": ((3, 3, 1), (3, 1, 0)), "i": ((4, 0, 0), (4, 0, 0)), "1+i": ((5, 2, 1), (5, 2, 1)),
+        "1-i": ((5, 2, 1), (5, 2, 1))}
+
+
+def fieldi():
+    setup("t^2 + 1", "[0, 0, 0, -D^2, 0]")
+    pari("P2 = idealprimedec(K, 2)[1];")
+    out = []
+    for name, unit in (("1", "1"), ("i", "t"), ("1+i", "1 + t"), ("1-i", "1 - t")):
+        for odd in (0, 1):
+            # y = π_𝔫 = 1 + (1 + i)³ a, with a odd at 1 + i exactly where k₅ is odd
+            cls = [pari(f"1 + (1 + t)^3 * ({a})") for a in (("1", "t") if odd else ("0", "1 + t"))]
+            c2, t2, want = F121[name][odd]
+
+            def const(dt, t2=t2, c2=c2):
+                assert dt[0][0] == 2 * c2, (name, dt)                   # the conductor of φ_u at 1 + i
+                # 4^k at the 𝔭_i, |E_D(K)_tors| = 4, V_u = 2^(t/4) V: v₂(V_u) = k + (t/2 − 2 + f/4 − δ/12 + v₂ c)/2
+                return Fraction(Fraction(t2, 2) - 2 + Fraction(dt[0][0], 4) - Fraction(dt[0][3], 12) + tam(dt), 2)
+            rows, c = table(name, unit, cls, ("P2",), const)
+            assert c == want, (name, odd, c, want)
+            out.append(f"(121) d = 1, u = {name}, k₅ {'odd' if odd else 'even'}: f_u = {c}, as in the law, at all "
+                       f"{len(cls)} classes; data at 1 + i: {sorted(rows)}")
+    return out
+
+
+# δ of (77)–(80) by unit and parity of k₃ (even, odd), at d = 2; s = √−2
+F77 = {"1": (1, 0), "-1": (1, 0), "s": (0, 1), "-s": (0, 1)}
+
+
+def epsilon2():
+    """ε_E of y² = x³ + x² − 3x + 1 over Q(√−2) on (O/4√−2)*, from a_p = ε_E(λ) Tr λ at the split p < 3000"""
+    E0 = pari.ellinit([0, 1, 0, -3, 1])
+    eps = {}
+    for p in pari.primes(3000)[2:]:
+        p = int(p)
+        if p % 8 in (1, 3):
+            a, b = (int(x) for x in pari(f"qfbsolve(Qfb(1, 0, 2), {p})"))
+            ap = int(pari.ellap(E0, p))
+            for s, sb in itertools.product((1, -1), (1, -1)):
+                key, v = (s * a % 8, s * sb * b % 4), (1 if ap == 2 * s * a else -1)
+                assert eps.get(key, v) == v
+                eps[key] = v
+    assert len(eps) == 16 and eps[7, 0] == -1
+    return eps
+
+
+def field2():
+    eps = epsilon2()
+    setup("t^2 + 2", "[0, D, 0, -3*D^2, D^3]")
+    pari("P2 = idealprimedec(K, 2)[1];")
+    odd = sorted(eps)
+    reps = [f"({a} + {b}*t)*t^{e}" for a in range(1, 8, 2) for b in range(4) for e in (0, 1)]
+    out = []
+    for name, unit in (("1", "1"), ("-1", "-1"), ("s", "t"), ("-s", "-t")):
+        for k3 in (0, 1):
+            # D = u y, y = x π_𝔫 with x a 2-unit: the twist by y is ε_E^k₃ (·/𝔫), so (y, β)₂ = ε_E(β)^k₃ at odd β
+            want = tuple(eps[c] if k3 else 1 for c in odd)
+            cls = [y for y in reps if tuple(int(pari(f"nfhilbert(K, {y}, {a} + {b}*t, P2)")) for a, b in odd) == want]
+            # |E_D(K)_tors| = 2, c = 4 at p_i ≡ 1 and 2 at p_i ≡ 3 mod 8, V_u = V/√2:
+            # v₂(V_u) = k₁ + ⌊k₃/2⌋ + [k₃ odd]/2 + (f/4 − δ/12 + v₂ c − 1)/2
+            rows, c = table(name, unit, cls, ("P2",),
+                            lambda dt, k3=k3: Fraction(k3, 2)
+                            + Fraction(Fraction(dt[0][0], 4) - Fraction(dt[0][3], 12) + tam(dt) - 1, 2))
+            want = F77[name][k3]
+            assert c == want, (name, k3, c, want)
+            out.append(f"(77)–(80) d = 2, u = {name}, k₃ {'odd' if k3 else 'even'}: δ = {c}, as in the laws, at all "
+                       f"{len(cls) // 2} classes; data at √−2: {sorted(rows)}")
+    return out
+
+
 def main():
     for line in field7():
         print(line)
     for d in INERT:
         for line in field_inert(d):
             print(line)
+    for line in field3() + fieldi() + field2():
+        print(line)
 
 
 if __name__ == "__main__":
