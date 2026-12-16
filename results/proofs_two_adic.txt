@@ -269,3 +269,14 @@ u = 1−i, π_𝔫 class a = 1 + t, k₅ even: image of order 4; rows of I^⊥ b
 (55) D ≡ s - 6 at √−2: images of order 4 and 4; Sel^φ̂ and Sel^φ are ⟨−1⟩, so Sel₂(E_D/K) = E_D(K)[2]
 (55) D ≡ 5*s - 6 at √−2: images of order 4 and 4; Sel^φ̂ and Sel^φ are ⟨−1⟩, so Sel₂(E_D/K) = E_D(K)[2]
 # n(p) is odd at every p ≡ 3 mod 8
+
+# proofs/two_adic/periods.py
+y² = x³ − x over Q(i): Ω(E)/Ω² = 1/1 within 1e-55
+y² = x³ + 1 over Q(√−3): Ω(E)/Ω² = 1/3 within 1e-55
+π = -3: c = 2^t at all 1944 cases with e = 1, 2, 3
+π = -7: c = 2^t at all 144 cases with e = 1, 2, 3 (control)
+π = -11: c = 2^t at all 360 cases with e = 1, 2, 3 (control)
+π = -1 + 2*t: c = 2^t at all 12 cases with e = 1, 2, 3 (control)
+π = 3 + 2*t: c = 2^t at all 36 cases with e = 1, 2, 3 (control)
+BSD: Ш = 34 squares and 15 zeros at 49 sample D; N(u) = [1, 2, 3, 4, 12]
+  D = t^2 * (1 + t)^0 over Q(i): E_D(K)_tors = [4, 2], |V_D|² = 1/16, ∏ c_v = 4, 2^k = 1
