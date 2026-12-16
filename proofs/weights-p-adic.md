@@ -6,11 +6,11 @@ The statements are on [cm8.md](../docs/cm8.md), the values $`X_j`$ are defined a
 |---|---|---|
 | (148) | proved, citing Hida–Tilouine | Theorem W below: the Katz measure of Hida–Tilouine, Tate's local constants, the Hasse invariant |
 | (138) at $`j \ge 1`$, with $`E_j = a_{\mathfrak q}^2`$ | proved, citing Hida–Tilouine | Theorem W |
-| (138) at $`j = 0`$ | proved where $`a = 0`$; proved assuming $`X_0 \in \mathbb Z_{(p)}`$ where $`a \ge 1`$ | Theorem W; $`X_0`$ is an integer at every $`\mathfrak n`$ computed |
+| (138) at $`j = 0`$ | proved, citing Hida–Tilouine and Burungale–Flach | Theorem W; Lemma I below, from Theorem 1 of [two-adic.md](two-adic.md) |
 | (138) with $`E_j = 1`$ at $`j \ge 1`$ | false at $`(p, d) = (7, 19)`$ | counterexample below |
 | (142) | proved, citing Hida–Tilouine | Theorem W |
 | (139) at $`a = 0`$ | proved | Theorem W |
-| (139) at $`a = 1`$ | proved assuming $`X_0 \in \mathbb Z_{(p)}`$ | (138) at $`j = 0`$ |
+| (139) at $`a = 1`$ | proved, citing Hida–Tilouine and Burungale–Flach | (138) at $`j = 0`$ and Lemma I |
 | (139) at $`a = 2`$ | no route found: needs $`p^2 \mid X_{p-1}`$, while the measure gives $`X_{p-1}`$ only mod $`p`$ | |
 | (48) and (49) at split $`p`$ | reduced to a sign that depends only on $`p`$ | the same measure, with a character ramified at $`p`$; see the last section |
 
@@ -251,9 +251,27 @@ At $`j = 0`$, the factor of $`E_0`$ at $`\mathfrak q`$ is $`1 - 1/\bar\alpha_{\m
 E_0 \equiv \frac{N_{\mathfrak q} N_{\bar{\mathfrak q}}}{a_{\mathfrak q} a_{\bar{\mathfrak q}}} \pmod p.
 ```
 
-Step 4 gives $`a_{\bar{\mathfrak q}} = \pm a_{\mathfrak q}`$ at the five $`(p, d)`$ of (138). So $`X_{p-1} \equiv \pm N_{\mathfrak q} N_{\bar{\mathfrak q}} X_0`$, provided $`X_0`$ is $`p`$-integral so that $`E_0`$ may be replaced mod $`p`$.
+Step 4 gives $`a_{\bar{\mathfrak q}} = \pm a_{\mathfrak q}`$ at the five $`(p, d)`$ of (138). So $`X_{p-1} \equiv \pm N_{\mathfrak q} N_{\bar{\mathfrak q}} X_0`$, as $`X_0`$ is $`p`$-integral by Lemma I, so that $`E_0`$ may be replaced mod $`p`$. ∎
 
-That holds where $`a = 0`$, since then $`E_0`$ is a unit and Theorem W at $`t = 0`$ bounds $`E_0 X_0`$. Where $`a \ge 1`$ it is an assumption. The $`X_0`$ computed are integers. ∎
+**Lemma I.** At the five $`(p, d)`$ of (138), at every unit and parity and every $`\mathfrak n`$ with $`k \ge 1`$, $`i_p(X_0) \in \mathfrak D`$.
+
+*Proof.* Where $`L(\varphi_0, 1) = 0`$, $`X_0 = 0`$. Otherwise use Theorem 1 of [two-adic.md](two-adic.md), which rests on Corollary 1 of [Burungale and Flach](https://arxiv.org/abs/2206.09874):
+
+```math
+V^2 = 4 \prod_v N(v)^{f_v/4 - \delta_v/12} \cdot \frac{\lvert Ш(E_D/K) \rvert \prod_v c_v}{\lvert E_D(K)_{\mathrm{tors}} \rvert^2}.
+```
+
+Its families are those of (138). cm8.md takes $`\mathfrak n`$, $`u`$, the parity and $`\varphi_u^{(0)}`$ from (108) over $`\mathbb Q(i)`$, from (77)–(80) at $`d = 2`$ and from (103)–(107) at $`d = 11`$ and 19, the scripts heegner24.py, heegner18.py and heegner23.py. These are rows 4, 5 and 2 of the table of two-adic.md, and its Lemma 1 covers every unit and parity in them. Its $`\mathfrak n`$ has $`k \ge 1`$ primes $`p_i > 3`$, which holds for (138)'s data: one prime or a product of two, with $`p_i > 5`$ over $`\mathbb Q(i)`$ and $`p_i > 7`$ elsewhere.
+
+Its normalization is that of (138) up to a power of $`2^{1/4}`$. Two-adic.md has $`V = (N\mathfrak f\, N\mathfrak n)^{1/4} \lvert L(\varphi_u, 1) \rvert/(\pi \lvert \eta(\omega_K) \rvert^2)`$. At $`j = 0`$ the definition of $`X_j`$ above gives $`X_0 = 2^{s/4} V`$ over $`\mathbb Q(i)`$, $`X_0 = V/\sqrt 2`$ at $`d = 2`$ and $`X_0 = V`$ at $`d = 11`$ and 19.
+
+Now read the right side at $`p`$.
+
+- By Lemma 3 of two-adic.md the torsion is $`E_D(K)[2]`$, of order 1, 2 or 4.
+- Every place in the product lies over 2 or $`d`$, so the product is a positive real number with a power in $`2^{\mathbb Z} d^{\mathbb Z}`$. At the five $`(p, d)`$, $`p \nmid 2d`$, so it is a $`p`$-adic unit.
+- $`\lvert Ш \rvert`$ and the $`c_v`$ are positive integers.
+
+So $`X_0^2`$ is a $`p`$-adic unit times $`\lvert Ш \rvert \prod_v c_v`$, and $`v_p(i_p(X_0)) \ge 0`$. ∎
 
 ### (142)
 
@@ -261,7 +279,7 @@ Here $`p = 3`$ and $`d = 2`$ or 11. Since $`\psi \equiv 1 \pmod 3`$, $`\psi^3 - 
 
 ### (139)
 
-At $`a = 0`$ the claim is $`v_p(X_{p-1}) \ge 0`$, which is the integrality above. At $`a = 1`$ it follows from (138) at $`j = 0`$, with the same assumption on $`X_0`$.
+At $`a = 0`$ the claim is $`v_p(X_{p-1}) \ge 0`$, which is the integrality above. At $`a = 1`$, $`p \mid N_{\mathfrak q} N_{\bar{\mathfrak q}}`$, so (138) at $`j = 0`$ and Lemma I give $`X_{p-1} \equiv 0 \pmod p`$. ∎
 
 At $`a = 2`$ both $`N_{\mathfrak q}`$ are $`\equiv 0 \pmod p`$, so $`v_p(E_0) \ge 2`$. The claim $`p^2 \mid X_{p-1}`$ would need $`Y_1 \equiv Y_0 \pmod{p^2}`$, which is not a property of the measure: $`Y_1 - Y_0 = \int (\psi - 1)\, d\nu`$ is only $`\equiv 0 \pmod p`$. cm8.md records that (138) fails mod $`p^2`$ there. No route found.
 
