@@ -1,28 +1,25 @@
 """(55): the 2-Selmer group of the twist over Q(√−2) at one prime p ≡ 3 mod 8, by 2-isogeny descent.
 
-E_D: y² = x³ + Dx² − 3D²x + D³, D = x₀ π_𝔭 as in Lemma 1, is y² = x(x² + 4Dx + 2D²) after x → x + D, with
-T = (0, 0) its one rational point of order 2, as √2 ∉ K. Let φ: E → E', E': Y² = X(X² − 8DX + 8D²), and φ̂ its
-dual. The maps x mod squares on E(K_v) and X mod squares on E'(K_v) compute E/φ̂E' and E'/φE, with T ↦ 2D² ≡ −1
+E_D: y² = x³ + Dx² − 3D²x + D³, D = ±√−2 π_𝔭 with π_𝔭 = A + B√−2, A and B odd, is y² = x(x² + 4Dx + 2D²) after x → x
++ D, with T = (0, 0) its one rational point of order 2, as √2 ∉ K. Let φ: E → E', E': Y² = X(X² − 8DX + 8D²), and φ̂
+its dual. The maps x mod squares on E(K_v) and X mod squares on E'(K_v) compute E/φ̂E' and E'/φE, with T ↦ 2D² ≡ −1
 and T' ↦ 8D² ≡ −1, as −2 is a square. The sizes of the two images multiply to |E(K_v)/2| [E'(K_v)[φ̂] : φE(K_v)[2]],
-which is 8·2 at √−2 and 2·2 at odd v. So:
+which is 8·2 at √−2 and 2·2 at odd v.
+So:
   - at 𝔭, both images contain −1, a non-square unit as p ≡ 3 mod 8, so both are {1, −1}: d has even valuation;
   - at √−2 the script finds both images by a search for points and checks that their sizes multiply to 16.
-So both Selmer groups lie in ⟨−1, √−2⟩ and depend only on the class of D at √−2, which Lemma 1 fixes up to the
-unramified class. If both have dimension 1, the exact sequence
+So both Selmer groups lie in ⟨−1, √−2⟩ and depend only on the class of D at √−2. The script runs all four classes
+of ±√−2 (A + B√−2). If both have dimension 1, the exact sequence
 0 → E'[φ̂]/φ(E[2]) → Sel^φ → Sel₂(E) → Sel^φ̂ gives dim Sel₂ ≤ 1 − 1 + 1, so Sel₂ = E_D(K)[2].
 
 usage: uv run -q --with cypari2 python proofs/two_adic/oneprime2.py
 """
 
 import itertools
-import os
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cypari2
 
-import bridge                                                           # noqa: E402
-
-pari = bridge.pari
+pari = cypari2.Pari()
 pari("K2 = nfinit(s^2 + 2); Q2 = idealprimedec(K2, 2)[1];")
 BASIS = ["-1", "s", "1 + s", "3"]
 
@@ -55,15 +52,11 @@ def image(cubic, R=10, T=6):
 
 def main():
     assert len({sig(red(f"({a} + {b}*s)*s^{e}")) for a in range(1, 8, 2) for b in range(4) for e in (0, 1)}) == 16
-    eps = bridge.epsilon2()
-    odd = sorted(eps)
-    reps = [str(red(f"({a} + {b}*s)*s^{e}")) for a in range(1, 8, 2) for b in range(4) for e in (0, 1)]
-    # u = 1, k₃ odd: (y, β) = ε_E(β) at odd β, as in Lemma 1
     cls = {}
-    for y in reps:
-        if all(int(pari(f"nfhilbert(K2, {y}, {a} + {b}*s, Q2)")) == eps[a, b] for a, b in odd):
-            cls.setdefault(sig(y), y)
-    assert len(cls) == 2
+    for x0, A, B in itertools.product(("s", "-s"), range(1, 8, 2), range(1, 8, 2)):
+        y = str(red(f"({x0})*({A} + {B}*s)"))
+        cls.setdefault(sig(y), y)
+    assert len(cls) == 4
     units = {"−1": sig("-1"), "√−2": sig("s"), "−√−2": sig("-s")}
     for y in cls.values():
         D = f"({y})"
