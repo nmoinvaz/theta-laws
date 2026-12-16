@@ -164,7 +164,10 @@ F121 = {"1": ((3, 3, 1), (3, 1, 0)), "i": ((4, 0, 0), (4, 0, 0)), "1+i": ((5, 2,
 def fieldi():
     setup("t^2 + 1", "[0, 0, 0, -D^2, 0]")
     pari("P2 = idealprimedec(K, 2)[1];")
-    out = []
+    # the Hilbert pairing at 1 + i is trivial on 1 + (1 + i)³O, whose classes mod squares are 1 + (1 + i)³ a
+    reps = [f"1 + (1 + t)^3 * ({a})" for a in ("0", "1", "t", "1 + t")]
+    assert all(int(pari(f"nfhilbert(K, {x}, {y}, P2)")) == 1 for x in reps for y in reps)
+    out = ["(121) d = 1: (α, β) = 1 at 1 + i for α, β ≡ 1 mod (1 + i)³, at all 16 pairs of classes"]
     for name, unit in (("1", "1"), ("i", "t"), ("1+i", "1 + t"), ("1-i", "1 - t")):
         for odd in (0, 1):
             # y = π_𝔫 = 1 + (1 + i)³ a, with a odd at 1 + i exactly where k₅ is odd
@@ -227,7 +230,15 @@ def field2():
     return out
 
 
+def chowla_selberg():
+    """Ω of (52) against 7^(1/4) |η(z₇)|², so that H(p) = U(p)"""
+    r = pari("my(z = (1 + sqrt(-7))/2); gamma(1/7)*gamma(2/7)*gamma(4/7)/(4*Pi^2) / (7^(1/4)*abs(eta(z, 1))^2) - 1")
+    assert abs(float(r)) < 1e-30
+    return f"(52) Γ(1/7)Γ(2/7)Γ(4/7)/(4π²) = 7^(1/4) |η(z₇)|² to {int(-pari(f'log(abs({r}) + 1e-60)/log(10)'))} digits"
+
+
 def main():
+    print(chowla_selberg())
     for line in field7():
         print(line)
     for d in INERT:

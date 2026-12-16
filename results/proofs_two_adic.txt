@@ -1,3 +1,5 @@
+# proofs/two_adic/bridge.py
+(52) Γ(1/7)Γ(2/7)Γ(4/7)/(4π²) = 7^(1/4) |η(z₇)|² to 38 digits
 (123) d = 7, u = 1, k₃ even: f_u = 0, as in the law, at all 8 classes; data (f, Kodaira, c, δ) at z₇, z̄₇, √−7: [((0, 1, 1, 0), (0, 1, 1, 0), (2, -1, 4, 6))]
 (123) d = 7, u = 1, k₃ odd: f_u = -1, as in the law, at all 8 classes; data (f, Kodaira, c, δ) at z₇, z̄₇, √−7: [((0, 1, 1, 0), (0, 1, 1, 0), (0, 1, 1, 0))]
 (123) d = 7, u = s, k₃ even: f_u = 0, as in the law, at all 8 classes; data (f, Kodaira, c, δ) at z₇, z̄₇, √−7: [((4, -8, 4, 12), (0, 1, 1, 0), (0, 1, 1, 0))]
@@ -126,6 +128,7 @@
 (124) d = 3, u = 2*s, k₃ odd: f_u = 4, as in the law, at all 4 classes; data at 2, √−3: [((6, -1, 4, 10), (2, -1, 4, 6))]
 (124) d = 3, u = -2*s, k₃ even: f_u = 2, as in the law, at all 4 classes; data at 2, √−3: [((6, -1, 4, 10), (0, 1, 1, 0))]
 (124) d = 3, u = -2*s, k₃ odd: f_u = 4, as in the law, at all 4 classes; data at 2, √−3: [((6, -1, 4, 10), (2, -1, 4, 6))]
+(121) d = 1: (α, β) = 1 at 1 + i for α, β ≡ 1 mod (1 + i)³, at all 16 pairs of classes
 (121) d = 1, u = 1, k₅ even: f_u = 1, as in the law, at all 2 classes; data at 1 + i: [((6, -6, 4, 12),)]
 (121) d = 1, u = 1, k₅ odd: f_u = 0, as in the law, at all 2 classes; data at 1 + i: [((6, -6, 2, 12),)]
 (121) d = 1, u = i, k₅ even: f_u = 0, as in the law, at all 2 classes; data at 1 + i: [((8, -1, 2, 12),)]
@@ -142,6 +145,8 @@
 (77)–(80) d = 2, u = s, k₃ odd: δ = 1, as in the laws, at all 2 classes; data at √−2: [((10, -8, 2, 18),)]
 (77)–(80) d = 2, u = -s, k₃ even: δ = 0, as in the laws, at all 2 classes; data at √−2: [((8, -1, 1, 12),)]
 (77)–(80) d = 2, u = -s, k₃ odd: δ = 1, as in the laws, at all 2 classes; data at √−2: [((10, -8, 2, 18),)]
+
+# proofs/two_adic/inert0.py
 d = 11, u = 1, k₃ even: ρ at σ = +1: [1], at σ = −1: [0], over both classes at 2; ρ = 0 ⟺ σ = -1
 d = 11, u = 1, k₃ odd: ρ at σ = +1: [0], at σ = −1: [0], over both classes at 2; ρ = 0 always
 d = 11, u = 2, k₃ even: ρ at σ = +1: [1], at σ = −1: [0], over both classes at 2; ρ = 0 ⟺ σ = -1
@@ -223,3 +228,22 @@ d = 163, u = −√−d, k₃ odd: ρ at σ = +1: [2], at σ = −1: [1], over b
 d = 163, u = √−d, k₃ even: ρ at σ = +1: [1], at σ = −1: [1], over both classes at 2; ρ ≥ 1 at every n = 0
 d = 163, u = √−d, k₃ odd: ρ at σ = +1: [1], at σ = −1: [2], over both classes at 2; ρ ≥ 1 at every n = 0
 # all 320 cases match the rules
+
+# proofs/two_adic/oneprime7.py
+λ ≡ 1, 1 mod squares at z₇, z̄₇ (p = 449 ≡ 1 mod 8): ρ by unit 1 1, √−7 1, z̄₇ 1, z̄₇·√−7 1, z₇ 1, z₇·√−7 1, z₇·z̄₇ 1, z₇·z̄₇·√−7 1, −1 2, −1·√−7 1, −1·z̄₇ 1, −1·z̄₇·√−7 1, −1·z₇ 1, −1·z₇·√−7 1, −1·z₇·z̄₇ 2, −1·z₇·z̄₇·√−7 1
+λ ≡ 1, 3 mod squares at z₇, z̄₇ (p = 67 ≡ 3 mod 8): ρ by unit 1 0, √−7 1, z̄₇ 1, z̄₇·√−7 1, z₇ 0, z₇·√−7 1, z₇·z̄₇ 0, z₇·z̄₇·√−7 1, −1 0, −1·√−7 0, −1·z̄₇ 0, −1·z̄₇·√−7 0, −1·z₇ 1, −1·z₇·√−7 1, −1·z₇·z̄₇ 1, −1·z₇·z̄₇·√−7 1
+λ ≡ 1, 5 mod squares at z₇, z̄₇ (p = 53 ≡ 5 mod 8): ρ by unit 1 1, √−7 1, z̄₇ 0, z̄₇·√−7 0, z₇ 1, z₇·√−7 1, z₇·z̄₇ 0, z₇·z̄₇·√−7 0, −1 1, −1·√−7 0, −1·z̄₇ 0, −1·z̄₇·√−7 0, −1·z₇ 1, −1·z₇·√−7 1, −1·z₇·z̄₇ 1, −1·z₇·z̄₇·√−7 0
+λ ≡ 1, 7 mod squares at z₇, z̄₇ (p = 151 ≡ 7 mod 8): ρ by unit 1 0, √−7 1, z̄₇ 0, z̄₇·√−7 0, z₇ 0, z₇·√−7 1, z₇·z̄₇ 1, z₇·z̄₇·√−7 1, −1 0, −1·√−7 0, −1·z̄₇ 1, −1·z̄₇·√−7 1, −1·z₇ 1, −1·z₇·√−7 1, −1·z₇·z̄₇ 0, −1·z₇·z̄₇·√−7 0
+λ ≡ 3, 1 mod squares at z₇, z̄₇ (p = 107 ≡ 3 mod 8): ρ by unit 1 0, √−7 0, z̄₇ 0, z̄₇·√−7 1, z₇ 1, z₇·√−7 0, z₇·z̄₇ 0, z₇·z̄₇·√−7 1, −1 0, −1·√−7 1, −1·z̄₇ 1, −1·z̄₇·√−7 1, −1·z₇ 0, −1·z₇·√−7 1, −1·z₇·z̄₇ 1, −1·z₇·z̄₇·√−7 1
+λ ≡ 3, 3 mod squares at z₇, z̄₇ (p = 337 ≡ 1 mod 8): ρ by unit 1 0, √−7 0, z̄₇ 1, z̄₇·√−7 0, z₇ 1, z₇·√−7 1, z₇·z̄₇ 2, z₇·z̄₇·√−7 0, −1 1, −1·√−7 0, −1·z̄₇ 0, −1·z̄₇·√−7 1, −1·z₇ 0, −1·z₇·√−7 0, −1·z₇·z̄₇ 1, −1·z₇·z̄₇·√−7 0
+λ ≡ 3, 5 mod squares at z₇, z̄₇ (p = 71 ≡ 7 mod 8): ρ by unit 1 0, √−7 0, z̄₇ 0, z̄₇·√−7 1, z₇ 0, z₇·√−7 1, z₇·z̄₇ 0, z₇·z̄₇·√−7 1, −1 1, −1·√−7 0, −1·z̄₇ 0, −1·z̄₇·√−7 1, −1·z₇ 0, −1·z₇·√−7 1, −1·z₇·z̄₇ 1, −1·z₇·z̄₇·√−7 1
+λ ≡ 3, 7 mod squares at z₇, z̄₇ (p = 29 ≡ 5 mod 8): ρ by unit 1 0, √−7 0, z̄₇ 1, z̄₇·√−7 1, z₇ 1, z₇·√−7 0, z₇·z̄₇ 1, z₇·z̄₇·√−7 0, −1 0, −1·√−7 1, −1·z̄₇ 0, −1·z̄₇·√−7 1, −1·z₇ 0, −1·z₇·√−7 0, −1·z₇·z̄₇ 1, −1·z₇·z̄₇·√−7 0
+λ ≡ 5, 1 mod squares at z₇, z̄₇ (p = 277 ≡ 5 mod 8): ρ by unit 1 1, √−7 0, z̄₇ 1, z̄₇·√−7 1, z₇ 0, z₇·√−7 0, z₇·z̄₇ 0, z₇·z̄₇·√−7 0, −1 1, −1·√−7 1, −1·z̄₇ 1, −1·z̄₇·√−7 1, −1·z₇ 0, −1·z₇·√−7 0, −1·z₇·z̄₇ 1, −1·z₇·z̄₇·√−7 0
+λ ≡ 5, 3 mod squares at z₇, z̄₇ (p = 79 ≡ 7 mod 8): ρ by unit 1 0, √−7 0, z̄₇ 0, z̄₇·√−7 1, z₇ 0, z₇·√−7 1, z₇·z̄₇ 0, z₇·z̄₇·√−7 1, −1 1, −1·√−7 0, −1·z̄₇ 0, −1·z̄₇·√−7 1, −1·z₇ 0, −1·z₇·√−7 1, −1·z₇·z̄₇ 1, −1·z₇·z̄₇·√−7 1
+λ ≡ 5, 5 mod squares at z₇, z̄₇ (p = 113 ≡ 1 mod 8): ρ by unit 1 1, √−7 0, z̄₇ 0, z̄₇·√−7 0, z₇ 0, z₇·√−7 1, z₇·z̄₇ 1, z₇·z̄₇·√−7 0, −1 0, −1·√−7 0, −1·z̄₇ 0, −1·z̄₇·√−7 1, −1·z₇ 0, −1·z₇·√−7 0, −1·z₇·z̄₇ 0, −1·z₇·z̄₇·√−7 0
+λ ≡ 5, 7 mod squares at z₇, z̄₇ (p = 11 ≡ 3 mod 8): ρ by unit 1 0, √−7 0, z̄₇ 0, z̄₇·√−7 0, z₇ 1, z₇·√−7 0, z₇·z̄₇ 0, z₇·z̄₇·√−7 0, −1 0, −1·√−7 0, −1·z̄₇ 1, −1·z̄₇·√−7 0, −1·z₇ 0, −1·z₇·√−7 1, −1·z₇·z̄₇ 1, −1·z₇·z̄₇·√−7 0
+λ ≡ 7, 1 mod squares at z₇, z̄₇ (p = 23 ≡ 7 mod 8): ρ by unit 1 0, √−7 0, z̄₇ 0, z̄₇·√−7 1, z₇ 0, z₇·√−7 1, z₇·z̄₇ 1, z₇·z̄₇·√−7 0, −1 0, −1·√−7 1, −1·z̄₇ 1, −1·z̄₇·√−7 1, −1·z₇ 1, −1·z₇·√−7 0, −1·z₇·z̄₇ 0, −1·z₇·z̄₇·√−7 1
+λ ≡ 7, 3 mod squares at z₇, z̄₇ (p = 37 ≡ 5 mod 8): ρ by unit 1 0, √−7 1, z̄₇ 1, z̄₇·√−7 0, z₇ 1, z₇·√−7 1, z₇·z̄₇ 1, z₇·z̄₇·√−7 0, −1 0, −1·√−7 0, −1·z̄₇ 0, −1·z̄₇·√−7 0, −1·z₇ 0, −1·z₇·√−7 1, −1·z₇·z̄₇ 1, −1·z₇·z̄₇·√−7 0
+λ ≡ 7, 5 mod squares at z₇, z̄₇ (p = 43 ≡ 3 mod 8): ρ by unit 1 0, √−7 0, z̄₇ 1, z̄₇·√−7 1, z₇ 0, z₇·√−7 0, z₇·z̄₇ 0, z₇·z̄₇·√−7 0, −1 0, −1·√−7 0, −1·z̄₇ 0, −1·z̄₇·√−7 0, −1·z₇ 1, −1·z₇·√−7 0, −1·z₇·z̄₇ 1, −1·z₇·z̄₇·√−7 0
+λ ≡ 7, 7 mod squares at z₇, z̄₇ (p = 137 ≡ 1 mod 8): ρ by unit 1 0, √−7 1, z̄₇ 0, z̄₇·√−7 1, z₇ 0, z₇·√−7 1, z₇·z̄₇ 0, z₇·z̄₇·√−7 1, −1 1, −1·√−7 1, −1·z̄₇ 0, −1·z̄₇·√−7 1, −1·z₇ 0, −1·z₇·√−7 1, −1·z₇·z̄₇ 1, −1·z₇·z̄₇·√−7 1
+# u = 1, p ≡ 3 mod 4: ρ = 0 at all 8 classes; control: the 16 values agree within each class at all 320 primes tried
