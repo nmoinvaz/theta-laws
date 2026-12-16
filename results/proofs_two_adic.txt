@@ -314,3 +314,28 @@ at 9600 random bits and symbols, k = 1 to 7, the matrices of R, Sel_(z₇) and S
 control, s + m: a formal match at 0 of 32 cases
 control, last border dropped: a formal match at 0 of 64 cases
 control, t toggled: a formal match at 22 of 96 cases
+
+# proofs/two_adic/redei3.py
+local images: F₄-subspaces of orders 16 at 2 and 4 at √−3, at every class of D
+χ₀(β) = 1 gives β ≡ 1 mod √−3 at all 48 classes of (O/24)*; the unit class at 2 with symbols (m, ℓ', ℓ) against (−1, 2, √−3) is m·[8] + ℓ·[2] + ℓ'·[12], and two such have symbol m₂ℓ₁ + m₁ℓ₂ + m₁m₂
+primary λ: cls₂ = m·[8] + ℓ·[2] + ℓ'·[12], a square at √−3, and (−1, 2, √−3 / 𝔭) = (m, ℓ', ℓ), at every split p < 3000; c_ij + c_ji = m_j ℓ_i + m_i ℓ_j + m_i m_j at every pair below
+dim Sel₂ = 2 dim_F₄ Sel₂ and dim_F₄ Sel₂ − 1 = corank M at all 2562 cases of 360 𝔫 with k = 1 to 4, per law: {111: 318, 112: 402, 113: 402, 114: 720, 115: 720}
+(111) u = 1, k₃ even: dim Sel − 1 = corank at all 4 classes of the sums, 2 of them after x ↦ x²
+(111) u = −1, k₃ even: dim Sel − 1 = corank at all 4 classes of the sums, 2 of them after x ↦ x²
+(112) u = 1, k₃ odd: dim Sel − 1 = corank at all 4 classes of the sums, 2 of them after x ↦ x²
+(112) u = −1, k₃ odd: dim Sel − 1 = corank at all 4 classes of the sums, 2 of them after x ↦ x²
+(113) u = √−3, k₃ odd: dim Sel − 1 = corank at all 4 classes of the sums, 2 of them after x ↦ x²
+(113) u = −√−3, k₃ odd: dim Sel − 1 = corank at all 4 classes of the sums, 2 of them after x ↦ x²
+(114) u = 2, k₃ odd: dim Sel − 1 = corank at all 4 classes of the sums, 2 of them after x ↦ x²
+(114) u = −2, k₃ odd: dim Sel − 1 = corank at all 4 classes of the sums, 2 of them after x ↦ x²
+(114) u = 2, k₃ even: dim Sel − 1 = corank at all 4 classes of the sums, 2 of them after x ↦ x²
+(114) u = −2, k₃ even: dim Sel − 1 = corank at all 4 classes of the sums, 2 of them after x ↦ x²
+(115) u = 2√−3, k₃ odd: dim Sel − 1 = corank at all 4 classes of the sums, 2 of them after x ↦ x²
+(115) u = −2√−3, k₃ odd: dim Sel − 1 = corank at all 4 classes of the sums, 2 of them after x ↦ x²
+(115) u = 2√−3, k₃ even: dim Sel − 1 = corank at all 4 classes of the sums, 2 of them after x ↦ x²
+(115) u = −2√−3, k₃ even: dim Sel − 1 = corank at all 4 classes of the sums, 2 of them after x ↦ x²
+# Lemma 12: 56 formal cases, every line and class of (Σm, Σℓ, Σℓ') mod 2
+at 8400 random bits and symbols, k = 1 to 7, the Selmer matrix has the corank of the page's plus 1
+control, ω m dropped: a formal match at 0 of 56 cases
+control, s toggled: a formal match at 0 of 56 cases
+control, M for M̂: a formal match at 0 of 32 cases

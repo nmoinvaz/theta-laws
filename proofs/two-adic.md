@@ -20,8 +20,8 @@ The statements are on the pages listed in the [README](../README.md#1-laws), and
 | (77)–(80), (93)–(102), (111)–(115): the floors | proved, citing Burungale–Flach | Theorem 1, (123), (124) |
 | (83), (84), (85), (93)–(102): equality, for $`u`$ and $`\bar u`$ | proved, citing Burungale–Flach and Burungale–Tian | Lemma 11, [redei7.py](two_adic/redei7.py) |
 | (118) at $`d = 7`$ | proved, citing Burungale–Flach | Lemma 11 |
-| (77)–(80), (111)–(115): equality | reduced to: the determinant or rank condition is $`\rho = 0`$ | Section 8 |
-| (118) over $`\mathbb Q(\sqrt{-3})`$ | reduced to $`\mathrm{corank}\, M \le \rho`$ | Section 8 |
+| (111)–(115): equality, and (118) over $`\mathbb Q(\sqrt{-3})`$ | proved, citing Burungale–Flach and Burungale–Tian | Lemma 12, [redei3.py](two_adic/redei3.py) |
+| (77)–(80): equality | reduced to: the rank condition is $`\rho = 0`$ | Section 8 |
 | (108), (109), (120), (121) | proved, citing Burungale–Flach and Burungale–Tian | Theorem 1, Lemmas 9 and 10, [qi_selmer.py](two_adic/qi_selmer.py) |
 | the rest of the scope | no route found | Section 9 |
 
@@ -204,7 +204,7 @@ $`|Ш|`$ is a square, which gives both laws. ∎
 
 As a control of both constants, periods.py finds $`|Ш|`$ from these formulas and PARI's $`L(E_D/K, 1)`$ at 49 sample $`D`$, scalings $`N(u) \in \{1, 2, 3, 4, 12\}`$ among them. Each is a square integer, 0 at the 15 zeros.
 
-## 7. The Rédei matrices at d = 7
+## 7. The Rédei matrices at d = 7 and over Q(√−3)
 
 Here $`E_D: y^2 = x(x - De_2)(x - De_3)`$ with $`e_2 = -10 - z_7`$ and $`e_3 = \bar e_2 = -11 + z_7`$, and $`D = uw\pi_{\mathfrak n}`$ as in [heegner33.py](../laws/heegner33.py), so $`k_3 \equiv \sum m_i`$. [redei7.py](two_adic/redei7.py) checks on the lattice that $`z_7`$ kills $`(De_3, 0)`$ and $`\bar z_7`$ kills $`(De_2, 0)`$.
 
@@ -234,9 +234,21 @@ As controls, redei7.py checks every step against heegner33.py's full 2-descent a
 
 With Theorem 1 and Lemmas 5 and 6, Lemma 11 proves the equality of (83), (84) and (93)–(102), for $`u`$ and $`\bar u`$. Where $`L \ne 0`$, $`v_2(V_u) = k + f + \tfrac12 v_2|Ш| \ge k + f + \rho`$, which is (118) at $`d = 7`$ and (85).
 
+**Lemma 12 (over $`\mathbb Q(\sqrt{-3})`$).** For each line of (111)–(115), $`\dim_{\mathbb F_4} \mathrm{Sel}_2(E_D/K) = 1 + \mathrm{corank}\, M`$, with $`\hat M`$ for $`M`$ where there is a border. So $`\rho = \mathrm{corank}\, M`$.
+
+*Proof.* $`E_D: y^2 = x^3 + D^3`$ with $`D = uw\pi_{\mathfrak n}`$ as in [heegner34.py](../laws/heegner34.py), and 2-torsion $`e_i = -D\zeta^{i-1}`$, $`\zeta = \omega^2`$. The automorphism $`(x, y) \mapsto (\zeta x, y)`$ acts on $`(x - e_1, x - e_2)`$ mod squares by $`(X_1, X_2) \mapsto (X_1X_2, X_1)`$. So $`X_2 + wX_1`$, with $`w^2 = w + 1`$ in $`\mathbb F_4`$, makes $`\mathrm{Sel}_2`$ and every local image $`\mathbb F_4`$-subspaces of $`K_v^*/K_v^{*2} \otimes \mathbb F_4`$. The Hilbert symbol gives a nondegenerate sesquilinear form there, so each local condition is $`\mathbb F_4`$-linear.
+
+- At $`\mathfrak p_i`$ the image is spanned by $`(3D^2, -D(1 - \zeta))`$, and $`1 - \zeta = \zeta^2\sqrt{-3}`$. The row has $`c_{ij}`$ off the diagonal and row sum $`s_i + w\,m_i`$, with $`s_i`$ the symbol of $`-uw\sqrt{-3}`$.
+- A primary $`\lambda`$ is $`1 \bmod \sqrt{-3}`$, a check on $`(\mathcal O/24)^*`$. By reciprocity its symbols at 2 with $`-1, 2, \sqrt{-3}`$ are $`m, \ell', \ell`$, which fix its class at 2. That gives $`c_{ij} + c_{ji} = m_j\ell_i + m_i\ell_j + m_im_j`$.
+- At 2 and $`\sqrt{-3}`$ the images have orders 16 and 4, by Schaefer's Lemma 3.8, and the point search of heegner34.py finds them.
+
+As in Lemma 11, the matrix is the core of $`M`$ with a border in the span of $`m, \ell, \ell'`$, and [redei3.py](two_adic/redei3.py) runs the same moves over $`\mathbb F_4`$, with the Frobenius $`x \mapsto x^2`$ added. In all 56 cases of a line and the classes of $`\sum m, \sum \ell, \sum \ell'`$, it reduces the Selmer matrix to $`M`$ or $`\hat M`$, with one zero column more. Half the cases need the Frobenius, which turns $`s + m + wm`$ into $`s + wm`$. ∎
+
+redei3.py checks this against heegner34.py's 2-descent at 2,562 cases with $`k`$ up to 4, and at 8,400 random bits and symbols. Dropping $`wm`$, toggling $`s`$, or $`M`$ for $`\hat M`$ breaks the formal match in every case. With Theorem 1 and Lemmas 5 and 6, Lemma 12 proves the equality of (111)–(115), and $`v_2(Y_u) \ge g + 2\rho`$ gives (118) over $`\mathbb Q(\sqrt{-3})`$.
+
 ## 8. Laws reduced to a Selmer computation
 
-**Rédei matrices.** By (124) every floor of (111)–(115) holds, and equality is $`\rho = 0`$. The same holds for (77)–(80) by Theorem 1 and Lemmas 5 and 6, with $`\dim \mathrm{Sel}_2 = 1 + 2\rho`$. So each of these laws is the statement that its determinant or rank condition is $`\rho = 0`$, which the pages check at every value and no lemma here proves for all $`k`$. (118) over $`\mathbb Q(\sqrt{-3})`$ follows from $`\mathrm{corank}\, M \le \rho`$.
+**Rédei matrices.** (77)–(80) hold by Theorem 1 and Lemmas 5 and 6 with $`\dim \mathrm{Sel}_2 = 1 + 2\rho`$, so each is the statement that its rank condition is $`\rho = 0`$, which the page checks at every value and no lemma here proves for all $`k`$.
 
 ## 9. No route found
 
