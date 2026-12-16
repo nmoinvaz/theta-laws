@@ -14,7 +14,7 @@ The statements are on the pages listed in the [README](../README.md#1-laws), and
 | (64) at $`p \equiv 1 \pmod 4`$: $`16 \mid W(p)`$ where $`\pi_{\mathfrak p}^3 \equiv -1`$ and $`g`$ has one root | proved, citing Burungale–Flach | (125), Lemma 7 |
 | (64) at $`p \equiv 1 \pmod 4`$, the rest | reduced to $`\rho`$ at one three-root prime | Section 4 |
 | (55): $`n(p) \in \mathbb Z`$ | proved, citing Burungale–Flach | Theorem 1 |
-| (55): $`n(p)`$ odd | proved, citing Burungale–Flach and Burungale–Tian | Theorem 1, Lemma 6, [oneprime2.py](two_adic/oneprime2.py) |
+| (55): $`n(p)`$ odd | proved, citing Burungale–Flach and Burungale–Tian | Theorem 1, Lemmas 6 and 13 |
 | (126) | proved, citing Burungale–Flach and Burungale–Tian, for $`k \ge 1`$; false at $`D = -1`$ with $`a = 1 + [-D \in K^{*2}]`$ | Section 6, [periods.py](two_adic/periods.py) |
 | (128), (129) | proved, citing Burungale–Flach | Section 6, [periods.py](two_adic/periods.py) |
 | (77)–(80), (93)–(102), (111)–(115): the floors | proved, citing Burungale–Flach | Theorem 1, (123), (124) |
@@ -137,14 +137,7 @@ The rest of (74) needs $`\rho`$ at $`n = 1`$.
 
 **(52) and (53) at $`d = 7`$.** Here $`p \equiv 3 \pmod 4`$, $`u = 1`$ and $`k_3 = 1`$, so $`\varphi = \varphi_1`$ and $`U(p) = V_1(\mathfrak p)`$. $`H(p) = U(p)`$, as $`\Omega = 7^{1/4}|\eta(z_7)|^2`$ by the Chowla–Selberg formula, which bridge.py checks to 38 digits. oneprime7.py gives $`\rho = 0`$ at all 8 classes with $`p \equiv 3 \pmod 4`$. So $`L(\varphi, 1) \ne 0`$ by Lemma 6, and Theorem 1 with $`f_1 = -1`$, $`c_{\mathfrak p} = 4`$ and torsion of order 4 gives $`U(p)^2 = |Ш(E_D/K)|`$, odd by Lemma 5. $`E_D`$ is good at 2 and $`\sqrt{-7}`$, so $`D`$ is the $`\gamma`$ of (53), and this is its BSD line $`U(p)^2 = 4t_{\mathfrak p}|Ш|/|E_\gamma(K)_{\mathrm{tors}}|^2`$. ∎
 
-**(55).** $`n(p) = V_1(\mathfrak p)`$ at $`k_1 = 0`$, $`k_3 = 1`$, and $`n(p)^2 = |Ш|`$ by Theorem 1. So $`n(p)`$ is odd exactly where $`\mathrm{Sel}_2(E_D/K) = E_D(K)[2]`$, and then $`L \ne 0`$ by Lemma 6.
-
-After $`x \mapsto x + D`$, $`E_D: y^2 = x(x^2 + 4Dx + 2D^2)`$, with one rational point $`T = (0, 0)`$ of order 2, as $`\sqrt 2 \notin K`$. Let $`\varphi: E_D \to E'`$, $`E': Y^2 = X(X^2 - 8DX + 8D^2)`$, be the 2-isogeny with kernel $`T`$. The maps $`x`$ and $`X`$ mod squares compute $`E_D/\hat\varphi E'`$ and $`E'/\varphi E_D`$, with $`T \mapsto 2D^2 \equiv -1`$ and $`T' \mapsto 8D^2 \equiv -1`$, as $`-2`$ is a square. At each place the two local images have orders of product $`|E_D(K_v)/2| \cdot [E'(K_v)[\hat\varphi] : \varphi E_D(K_v)[2]]`$, which is $`8 \cdot 2`$ at $`\sqrt{-2}`$ and $`2 \cdot 2`$ at odd places.
-
-- At $`\mathfrak p`$ both images contain $`-1`$, a non-square unit as $`p \equiv 3 \pmod 8`$, so both are $`\{1, -1\}`$, and $`\lambda`$ drops out.
-- At $`\sqrt{-2}`$, [oneprime2.py](two_adic/oneprime2.py) finds both images by a search for points, at all four classes of $`D = \pm\sqrt{-2}\,(A + B\sqrt{-2})`$ with $`A`$, $`B`$ odd, and checks that their orders multiply to 16, so they are the whole images.
-
-Both isogeny Selmer groups then lie in $`\langle -1, \sqrt{-2} \rangle`$, and the script finds each is $`\langle -1 \rangle`$. The exact sequence $`0 \to E'(K)[\hat\varphi]/\varphi(E_D(K)[2]) \to \mathrm{Sel}^{\varphi} \to \mathrm{Sel}_2(E_D/K) \to \mathrm{Sel}^{\hat\varphi}`$ gives $`\dim \mathrm{Sel}_2 \le 1 - 1 + 1`$. So $`\mathrm{Sel}_2(E_D/K) = E_D(K)[2]`$ and $`n(p)`$ is odd at every $`p \equiv 3 \pmod 8`$. ∎
+**(55).** $`n(p) = V_1(\mathfrak p)`$ at $`k_1 = 0`$, $`k_3 = 1`$, which is (78) with an empty matrix, and $`n(p)^2 = |Ш|`$ by Theorem 1. Lemma 13 gives $`\mathrm{Sel}_2(E_D/K) = E_D(K)[2]`$, so $`L \ne 0`$ by Lemma 6, and $`n(p)`$ is odd at every $`p \equiv 3 \pmod 8`$. [oneprime2.py](two_adic/oneprime2.py) checks this by the 2-isogeny descent at the four classes of $`D`$ at $`\sqrt{-2}`$. ∎
 
 **(64) at $`p \equiv 1 \pmod 4`$.** $`W(p) = V_1(\mathfrak p)`$ at $`k_3 = 0`$, with $`c = 2`$. Where $`g`$ has one root, $`h`$ has none, $`n = 0`$, and inert0.py gives $`\rho = 2`$ at $`\sigma = -1`$: $`16 \mid W`$. Where $`g`$ has 0 or 4 roots, $`n = 1`$ and $`v_2(W) = 3 + \tfrac12 v_2|Ш|`$, so the rest of the line is: $`\rho = 0`$ exactly where $`g`$ has no root and $`\pi_{\mathfrak p}^3 \equiv 1 \pmod 4`$. That is Theorem A of [cm-twists-mod-8](https://github.com/nmoinvaz/cm-twists-mod-8) for $`D = \pm\lambda`$ in place of $`\pm\sqrt{-d}\,\lambda`$. Its descent then has the three primes of $`L`$ over $`\sqrt{-d}`$ in its support, and its reciprocity step needs Hilbert symbols there too. It was not built here.
 
