@@ -12,6 +12,7 @@ The statements are on [cm8.md](../docs/cm8.md), the values $`X_j`$ are defined a
 | (139) at $`a = 0`$ | proved | Theorem W |
 | (139) at $`a = 1`$ | proved assuming $`X_0 \in \mathbb Z_{(p)}`$ | (138) at $`j = 0`$ |
 | (139) at $`a = 2`$ | no route found: needs $`p^2 \mid X_{p-1}`$, while the measure gives $`X_{p-1}`$ only mod $`p`$ | |
+| (48) and (49) at split $`p`$ | reduced to a sign that depends only on $`p`$ | the same measure, with a character ramified at $`p`$; see the last section |
 
 (138) has two forms. In one $`E_j = 1`$ for $`j \ge 1`$. In the other $`E_j = a_{\mathfrak q}^2`$ for $`j \ge 1`$, with $`a_{\mathfrak q}^2`$ the same at both $`\mathfrak q`$. They agree at $`p = 3`$ and 5, where $`a_{\mathfrak q}^2 \equiv \pm 1`$. At $`(p, d) = (7, 19)`$, $`a_{\mathfrak q} = \pm 3`$ and $`a_{\mathfrak q}^2 \equiv 2 \pmod 7`$, so the first form fails wherever $`7 \nmid X_1`$. At the prime over 11 and $`u = 1`$, $`X_1 = 18`$ and $`X_7 = 11397821952 \equiv 2 \cdot 18 \pmod 7`$, not $`\pm 18`$. Part D of the checks gives three more.
 
@@ -263,6 +264,24 @@ Here $`p = 3`$ and $`d = 2`$ or 11. Since $`\psi \equiv 1 \pmod 3`$, $`\psi^3 - 
 At $`a = 0`$ the claim is $`v_p(X_{p-1}) \ge 0`$, which is the integrality above. At $`a = 1`$ it follows from (138) at $`j = 0`$, with the same assumption on $`X_0`$.
 
 At $`a = 2`$ both $`N_{\mathfrak q}`$ are $`\equiv 0 \pmod p`$, so $`v_p(E_0) \ge 2`$. The claim $`p^2 \mid X_{p-1}`$ would need $`Y_1 \equiv Y_0 \pmod{p^2}`$, which is not a property of the measure: $`Y_1 - Y_0 = \int (\psi - 1)\, d\nu`$ is only $`\equiv 0 \pmod p`$. cm8.md records that (138) fails mod $`p^2`$ there. No route found.
+
+## (48) and (49) at split p
+
+Here $`E/\mathbb Q`$ has CM by an order of class number 1 in $`K`$, $`\psi`$ is its Hecke character, $`p`$ splits, and $`k = (p+1)/2 + j`$. Theorem II applies to two characters whose avatars agree mod $`p`$.
+
+- $`\lambda_A = \psi^{p+2j} N^{-k}`$ has infinity type $`m_0 = 1`$, $`d = k - 1`$. It is unramified at $`p`$ and $`L(0, \lambda_A) = L(\psi^{2k-1}, k)`$. Its two Euler factors at $`\mathfrak q`$ are $`\equiv 1 \pmod p`$, as $`\lambda_A(\mathfrak q)`$ and $`\lambda_A^*(\mathfrak q)`$ have valuation $`(p-1)/2`$ and $`(p-1)/2 + j`$.
+- $`\lambda_B = \psi^{2j+1} \bigl(\tfrac{N(\cdot)}{p}\bigr) N^{-(j+1)}`$ has $`m_0 = 1`$, $`d = j`$, and $`L(0, \lambda_B) = L(\psi^{2j+1} \otimes (\cdot/p), j + 1)`$. It is ramified at both primes over $`p`$, so its Euler factors are 1. Its $`W_p`$ is $`p^j\, \psi(\bar{\mathfrak q})^{-(2j+1)}\, \bigl(\tfrac{-c}{p}\bigr)\, g_p`$, with $`g_p`$ the quadratic Gauss sum and $`c`$ the image of $`2\delta`$ in $`K_{\bar{\mathfrak q}}`$.
+- $`\lambda_A/\lambda_B = (\beta/\bar\beta)^{(p-1)/2} \bigl(\tfrac{\beta\bar\beta}{p}\bigr)`$ on $`(\beta)`$. Its avatar is $`\equiv 1 \pmod p`$ by Euler's criterion, as $`i_p(\beta)^{(p-1)/2} \equiv (i_p(\beta)/p)`$.
+
+So $`\int \hat\lambda_A\, d\mu \equiv \int \hat\lambda_B\, d\mu \pmod p`$. Lemma H gives $`\Omega_p^{p-1} \equiv a_p^{-1}`$, and $`i_p(\psi(\bar{\mathfrak q})) \equiv a_p`$. Also $`\Omega^+/c_E`$ lies in $`\mathbb Q`$ or $`\sqrt{D_K}\, \mathbb Q`$, and $`\Omega^-/\Omega^+`$ in $`\sqrt{\lvert D_K \rvert}\, \mathbb Q`$. Together these give
+
+```math
+V\bigl(\tfrac{p+1}{2} + j\bigr) \equiv s_p \Bigl(\frac{-1}{p}\Bigr)^j a_p^{-2j}\, \frac{j!\, \pi^j\, p^{\,j+1/2}\, L\bigl(\psi^{2j+1} \otimes (\cdot/p), j + 1\bigr)}{\Omega_j^{2j+1}} \pmod p
+```
+
+with $`s_p = \pm 1`$ depending on $`p`$ alone, not on $`E`$ or $`j`$. The factor $`(-1/p)^j`$ comes from $`\Omega_j`$: $`(\Omega^-/\Omega^+)^{p-1} \equiv (\lvert D_K \rvert/p) = (-1/p)`$.
+
+Carried through, the conventions of Hida–Tilouine give $`s_p = 1`$ at $`p \equiv 1 \pmod 4`$, where the sign of the additive character and of $`\delta`$ do not enter. At $`p \equiv 3 \pmod 4`$ the same bookkeeping gives $`s_p = -1`$, against $`+1`$ in every check of (48) and (49). The discrepancy is a factor $`(-1/p)`$, the size of a convention sign, and it was not found. So this section proves (48) and (49) at split $`p`$ only up to $`s_p`$, and it proves no sign. It does give this: if (48) holds at one curve and one split $`p`$ with $`p \nmid V`$, then (48) and (49) hold at that $`p`$ for every curve and every $`j`$.
 
 ## What the proof does not cover
 
