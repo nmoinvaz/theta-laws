@@ -55,7 +55,7 @@ N_{\mathfrak q} = N(1 - \varphi_u(\mathfrak q)) = p + 1 - a_{\mathfrak q}, \qqua
 which is $`\#\tilde E_D(\mathbb F_{\mathfrak q})`$ where $`\varphi_u`$ is the character of $`E_D`$. Let $`a`$ be the number of $`\mathfrak q`$ with $`p \mid N_{\mathfrak q}`$. Then at $`(p, d) = (5, 1)`$, $`(3, 2)`$, $`(3, 11)`$, $`(5, 19)`$ and $`(7, 19)`$, at every unit and parity,
 
 ```math
-\text{(138)}\quad X_{j+p-1}(u) \equiv \pm E_j\, X_j(u) \pmod p, \qquad E_0 = N_{\mathfrak q} N_{\bar{\mathfrak q}}, \quad E_j = 1 \text{ for } j \ge 1
+\text{(138)}\quad X_{j+p-1}(u) \equiv \pm E_j\, X_j(u) \pmod p, \qquad E_0 = N_{\mathfrak q} N_{\bar{\mathfrak q}}, \quad E_j = a_{\mathfrak q}^2 \text{ for } j \ge 1
 ```
 
 ```math
@@ -85,9 +85,9 @@ with each factor read in $`K_{\mathfrak q} = \mathbb Q_3`$, where $`\alpha_{\mat
 
 checked at $`j = 0`$ and 1. As $`(p - 1)p = 6`$, this is the second level of the Kummer congruences, $`\beta^{2j+13} \equiv \beta^{2j+1} \pmod{\mathfrak q^2}`$, with the Euler factors removed.
 
-- With $`p`$ for 3 in $`E_j`$, at any split $`p`$, $`E_0 \equiv \pm N_{\mathfrak q} N_{\bar{\mathfrak q}} / t^2 \pmod p`$, with $`t`$ the trace of the generator of $`\mathfrak q`$, and $`E_j \equiv 1 \pmod p`$ for $`j \ge 1`$. At $`p = 3`$, $`t^2 \equiv 1`$, so (142) gives (138). Mod 9 they differ, and the $`E_j`$ of (138) fails at $`d = 2`$ and at $`j = 1`$.
+- With $`p`$ for 3 in $`E_j`$, at any split $`p`$, $`E_0 \equiv \pm N_{\mathfrak q} N_{\bar{\mathfrak q}} / a_{\mathfrak q}^2 \pmod p`$ and $`E_j \equiv 1 \pmod p`$ for $`j \ge 1`$. At $`p = 3`$, $`a_{\mathfrak q}^2 \equiv 1`$, so (142) gives (138). Mod 9 they differ, and the $`E_j`$ of (138) fails at $`d = 2`$ and at $`j = 1`$.
 - With one prime below 1,000 and products of two below 2,500, (142) holds at all 3,360 values. Mod 27 1,548 pass, and with $`+`$ for $`\pm`$ 2,176.
-- At $`p = 5`$ and $`d = 19`$, $`t = 1`$. At $`p = 7`$, $`t = 3`$ and $`1/t^2 \equiv 4 \pmod 7`$, so there (138) holds with $`N_{\mathfrak q} N_{\bar{\mathfrak q}}`$ and not with this $`E_0`$.
+- At $`p = 5`$ and $`d = 19`$, $`a_{\mathfrak q} = \pm 1`$. At $`p = 7`$, $`a_{\mathfrak q} = \pm 3`$ and $`1/a_{\mathfrak q}^2 \equiv 4 \pmod 7`$, so there (138) holds with $`N_{\mathfrak q} N_{\bar{\mathfrak q}}`$ and not with this $`E_0`$.
 
 ## Every order at split p
 
@@ -107,6 +107,7 @@ At $`\ell = 1`$ this is (138): $`E_j \equiv 1 \pmod p`$ for $`j \ge 1`$, which l
 
 - With one prime below 200 and products of two below 600, and $`j \le 15`$ at all of them, or 13 at $`d = 43`$, (148) holds at all 8,897 classes, at every order reached: 7 at $`(d, p) = (11, 3)`$, 3 at $`(11, 5)`$ and $`(19, 5)`$, 2 at $`(19, 7)`$, and 1 at $`(7, 11)`$, $`(19, 11)`$, $`(43, 11)`$ and $`(43, 13)`$. With the 15 primes below 150 at $`d = 7`$ and $`j \le 31`$, it holds at all 1,989, 2,109 and 831 classes at $`p = 11`$, 23 and 29.
 - One power of $`p`$ more holds at 8% to 36% of the classes at each $`(d, p)`$ and order. Without $`E_j`$ the share that passes falls with the order, to none at $`(11, 3)`$ from order 3. Without $`[a_{\mathfrak q}^2]^{-t}`$ no class passes where $`a_{\mathfrak q}^2 \not\equiv 1`$.
+- (138) at $`j \ge 1`$ was checked only at $`p = 3`$ and 5, where $`a_{\mathfrak q}^2 \equiv \pm 1`$. With $`E_j = 1`$ there, it fails at all 1,931 classes at $`(19, 7)`$, where $`a_{\mathfrak q}^2 \equiv 2`$.
 - $`a_{\mathfrak q}^2 \equiv E_{p-1}(c_4/36,\, c_6/216)^2 \pmod p`$ at all nine $`(d, p)`$ with $`p \ge 5`$, with $`c_4`$, $`c_6`$ of the ramified section below. This is Deligne's congruence: $`E_{p-1}`$ lifts the Hasse invariant, which at an ordinary point is the unit root of Frobenius mod $`p`$.
 
 ## Inert p

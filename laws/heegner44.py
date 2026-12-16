@@ -14,12 +14,13 @@ over Q(i) after the least factor 2^(s(2j+1)/4), s the same at every weight. For 
 which is #Ẽ_D(F_𝔮) where φ_u is the character of E_D, and a the number of 𝔮 with p ∣ N_𝔮. At (p, d) = (5, 1), (3, 2),
 (3, 11), (5, 19) and (7, 19), and at every unit and parity,
 
-    (138)  X_(j+p−1)(u) ≡ ±E_j X_j(u)  mod p,   E_0 = N_𝔮 N_𝔮̄,  E_j = 1 for j ≥ 1
+    (138)  X_(j+p−1)(u) ≡ ±E_j X_j(u)  mod p,   E_0 = N_𝔮 N_𝔮̄,  E_j = a_𝔮² for j ≥ 1
     (139)  v_p(X_(p−1)(u)) ≥ a
 
-checked at j = 0 and, for p = 3 and 5, at j = 1. So p ∣ X_(p−1) where a > 0, and p ∣ X₀ ⟺ p ∣ X_(p−1) where a = 0. (138)
-has the shape of Kummer congruences for Katz's p-adic L-function, β^(2j+2p−1) ≡ β^(2j+1) mod 𝔮, with the Euler factors
-at p at weight 2 only. (139) is beyond (138) at a = 2, where p² divides X_(p−1).
+checked at j = 0 and, for p = 3 and 5, at j = 1, where a_𝔮² ≡ ±1 and the script takes E_1 = 1. So p ∣ X_(p−1)
+where a > 0, and p ∣ X₀ ⟺ p ∣ X_(p−1) where a = 0. (138) has the shape of Kummer congruences for Katz's p-adic
+L-function, β^(2j+2p−1) ≡ β^(2j+1) mod 𝔮, with the Euler factors at p at weight 2 only. (139) is beyond (138) at
+a = 2, where p² divides X_(p−1).
 
 The script computes X_j by the approximate functional equation, in double precision for j ≤ 2 and by fixedpoint.py
 above, at one prime below --max and at products of two below --max2, with all choices of conjugates but the first,
