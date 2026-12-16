@@ -43,6 +43,7 @@ Over $`\mathbb{Q}(i)`$, (24) and (25) do the same with a quartic character in th
 
 - [The congruent number curves and y² = x³ + 1](proofs/congruent-hexagonal.md): laws (1)–(4), (7) and (8), the phases and third lines of (9) and (10), the theta side of (5), (6), (11), (12) and (16), and of their lines in (18), and the $`U`$ and $`W`$ congruences of (24) and (25).
 - [Sums of two cubes](proofs/cubic.md): laws (19), (20) and (13), (14) with the first line of (21), (15) with the second line of (21) where $`S_p \ne 0`$, the $`T`$ congruences of (22) and (23), and their lines in (18). Also (47), RVZ's third branch.
+- [The 2-adic laws](proofs/two-adic.md): laws (72), (73), (103)–(109), (120), (121) and (123)–(125), the floors of (77)–(80), (93)–(102) and (111)–(115), and parts of (52), (53), (55), (58), (64) and (74), from the BSD formula of Burungale and Flach and the 2-converse of Burungale and Tian, with the local constants at 2 and $`d`$ by Tate's algorithm.
 - [cm-twists-mod-8](https://github.com/nmoinvaz/cm-twists-mod-8), a separate repository: (54), (65) and the line of (64) at $`p \equiv 3 \pmod 4`$, and at $`d \ne 7`$ the integrality and BSD line of (53); (66) follows from its theorems. A 2-descent decides $`\mathrm{Sel}_2`$ of the twist, and the BSD formula of Burungale and Flach, with the 2-converse of Burungale and Tian, turns it into $`U(p)`$ mod 8.
 
 ### Not proved
