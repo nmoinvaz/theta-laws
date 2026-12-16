@@ -339,3 +339,14 @@ at 8400 random bits and symbols, k = 1 to 7, the Selmer matrix has the corank of
 control, ω m dropped: a formal match at 0 of 56 cases
 control, s toggled: a formal match at 0 of 56 cases
 control, M for M̂: a formal match at 0 of 32 cases
+
+# proofs/two_adic/redei2.py
+at √−2: η = −3 pairs to 0 with every unit and to 1 with √−2; units of norm 1 mod 8 are ±η^c and of norm 3 are ±μ η^e, μ = 1 + √−2, e = [χ₋₈(a)χ₋₄(b) = −1], at all 16 classes mod 4√−2
+Lemma 1: x π_𝔫 ≡ 1 or η at k₃ even, y₀ = −√−2 μ or y₀ η at k₃ odd
+images at √−2, order 4 by a search for points and W = W^⊥ at all 16 classes of D: ⟨−1, √−2 η^(z + c)⟩ at D ≡ (−1)^z η^c, ⟨−1, η⟩ at the other 12
+p ≡ 1 mod 8 below 3000: ((−2 + √2)/p) = (−1)^((p−1)/8) = (2/p)₄(−4/p)₈, (√−2/𝔭) = (2/p)₄ = (λ, √−2) at √−2
+dim Sel_√−2 = 1 + corank of the page's matrix at all 2480 cases of 620 𝔫 with k = 1 to 5, per law: {'(77)': 648, '(78)': 592, '(79)': 592, '(80)': 648}
+control, R_(α+β) in (77): 356 of 648
+control, R_(α+β) in (80): 245 of 648
+control, the other z in (80): 158 of 648
+Lemma 1's D: a_𝔮(E_D) = φ_u(𝔮) + its conjugate at all 1800 split 𝔮 below 300 checked
