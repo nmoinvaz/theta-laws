@@ -264,3 +264,8 @@ u = 1−i, π_𝔫 class a = 1, k₅ odd: image of order 4; rows of I^⊥ by e':
 u = 1−i, π_𝔫 class a = t, k₅ odd: image of order 4; rows of I^⊥ by e': ['1', '1−i', '1−i']; (a, b) cut to [(0, 0), (1, 1)]; extra row: False
 u = 1−i, π_𝔫 class a = 1 + t, k₅ even: image of order 4; rows of I^⊥ by e': ['1', '1−i', '1−i']; (a, b) cut to [(0, 0), (1, 1)]; extra row: False
 # every case matches S_u
+
+# proofs/two_adic/oneprime2.py
+(55) D ≡ s - 6 at √−2: images of order 4 and 4; Sel^φ̂ and Sel^φ are ⟨−1⟩, so Sel₂(E_D/K) = E_D(K)[2]
+(55) D ≡ 5*s - 6 at √−2: images of order 4 and 4; Sel^φ̂ and Sel^φ are ⟨−1⟩, so Sel₂(E_D/K) = E_D(K)[2]
+# n(p) is odd at every p ≡ 3 mod 8
