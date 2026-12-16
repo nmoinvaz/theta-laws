@@ -14,12 +14,14 @@ The statements are on the pages listed in the [README](../README.md#1-laws), and
 | (64) at $`p \equiv 1 \pmod 4`$: $`16 \mid W(p)`$ where $`\pi_{\mathfrak p}^3 \equiv -1`$ and $`g`$ has one root | proved, citing Burungale–Flach | (125), Lemma 7 |
 | (64) at $`p \equiv 1 \pmod 4`$, the rest | reduced to $`\rho`$ at one three-root prime | Section 4 |
 | (55): $`n(p) \in \mathbb Z`$ | proved, citing Burungale–Flach | Theorem 1 |
-| (55): $`n(p)`$ odd | reduced to $`\mathrm{Sel}_2(E_D/K) = E_D(K)[2]`$ at one prime $`p \equiv 3 \pmod 8`$ | Theorem 1, Lemma 6 |
+| (55): $`n(p)`$ odd | proved, citing Burungale–Flach and Burungale–Tian | Theorem 1, Lemma 6, [oneprime2.py](two_adic/oneprime2.py) |
+| (126) | proved, citing Burungale–Flach and Burungale–Tian, for $`k \ge 1`$; false at $`D = -1`$ with $`a = 1 + [-D \in K^{*2}]`$ | Section 6, [periods.py](two_adic/periods.py) |
+| (128), (129) | proved, citing Burungale–Flach | Section 6, [periods.py](two_adic/periods.py) |
 | (77)–(80), (93)–(102), (111)–(115): the floors | proved, citing Burungale–Flach | Theorem 1, (123), (124) |
-| (77)–(80), (93)–(102), (111)–(115): equality | reduced to: the determinant or rank condition is $`\rho = 0`$ | Section 6 |
-| (118) | reduced to $`\mathrm{corank} \le \rho`$ | Section 6 |
+| (77)–(80), (93)–(102), (111)–(115): equality | reduced to: the determinant or rank condition is $`\rho = 0`$ | Section 7 |
+| (118) | reduced to $`\mathrm{corank} \le \rho`$ | Section 7 |
 | (108), (109), (120), (121) | proved, citing Burungale–Flach and Burungale–Tian | Theorem 1, Lemmas 9 and 10, [qi_selmer.py](two_adic/qi_selmer.py) |
-| the rest of the scope | no route found | Section 7 |
+| the rest of the scope | no route found | Section 8 |
 
 No law in the scope was found false.
 
@@ -133,7 +135,14 @@ The rest of (74) needs $`\rho`$ at $`n = 1`$.
 
 **(52) and (53) at $`d = 7`$.** Here $`p \equiv 3 \pmod 4`$, $`u = 1`$ and $`k_3 = 1`$, so $`\varphi = \varphi_1`$ and $`U(p) = V_1(\mathfrak p)`$. $`H(p) = U(p)`$, as $`\Omega = 7^{1/4}|\eta(z_7)|^2`$ by the Chowla–Selberg formula, which bridge.py checks to 38 digits. oneprime7.py gives $`\rho = 0`$ at all 8 classes with $`p \equiv 3 \pmod 4`$. So $`L(\varphi, 1) \ne 0`$ by Lemma 6, and Theorem 1 with $`f_1 = -1`$, $`c_{\mathfrak p} = 4`$ and torsion of order 4 gives $`U(p)^2 = |Ш(E_D/K)|`$, odd by Lemma 5. $`E_D`$ is good at 2 and $`\sqrt{-7}`$, so $`D`$ is the $`\gamma`$ of (53), and this is its BSD line $`U(p)^2 = 4t_{\mathfrak p}|Ш|/|E_\gamma(K)_{\mathrm{tors}}|^2`$. ∎
 
-**(55).** $`n(p) = V_1(\mathfrak p)`$ at $`k_1 = 0`$, $`k_3 = 1`$, and $`n(p)^2 = |Ш|`$ by Theorem 1. So $`n(p)`$ is odd exactly where $`\mathrm{Sel}_2(E_D/K) = E_D(K)[2]`$, and then $`L \ne 0`$ by Lemma 6. No descent over $`\mathbb Q(\sqrt{-2})`$ was built here.
+**(55).** $`n(p) = V_1(\mathfrak p)`$ at $`k_1 = 0`$, $`k_3 = 1`$, and $`n(p)^2 = |Ш|`$ by Theorem 1. So $`n(p)`$ is odd exactly where $`\mathrm{Sel}_2(E_D/K) = E_D(K)[2]`$, and then $`L \ne 0`$ by Lemma 6.
+
+After $`x \mapsto x + D`$, $`E_D: y^2 = x(x^2 + 4Dx + 2D^2)`$, with one rational point $`T = (0, 0)`$ of order 2, as $`\sqrt 2 \notin K`$. Let $`\varphi: E_D \to E'`$, $`E': Y^2 = X(X^2 - 8DX + 8D^2)`$, be the 2-isogeny with kernel $`T`$. The maps $`x`$ and $`X`$ mod squares compute $`E_D/\hat\varphi E'`$ and $`E'/\varphi E_D`$, with $`T \mapsto 2D^2 \equiv -1`$ and $`T' \mapsto 8D^2 \equiv -1`$, as $`-2`$ is a square. At each place the two local images have orders of product $`|E_D(K_v)/2| \cdot [E'(K_v)[\hat\varphi] : \varphi E_D(K_v)[2]]`$, which is $`8 \cdot 2`$ at $`\sqrt{-2}`$ and $`2 \cdot 2`$ at odd places.
+
+- At $`\mathfrak p`$ both images contain $`-1`$, a non-square unit as $`p \equiv 3 \pmod 8`$, so both are $`\{1, -1\}`$, and $`\lambda`$ drops out.
+- At $`\sqrt{-2}`$, [oneprime2.py](two_adic/oneprime2.py) finds both images by a search for points, at both classes of $`D`$ that Lemma 1 allows, and checks that their orders multiply to 16, so they are the whole images.
+
+Both isogeny Selmer groups then lie in $`\langle -1, \sqrt{-2} \rangle`$, and the script finds each is $`\langle -1 \rangle`$. The exact sequence $`0 \to E'(K)[\hat\varphi]/\varphi(E_D(K)[2]) \to \mathrm{Sel}^{\varphi} \to \mathrm{Sel}_2(E_D/K) \to \mathrm{Sel}^{\hat\varphi}`$ gives $`\dim \mathrm{Sel}_2 \le 1 - 1 + 1`$. So $`\mathrm{Sel}_2(E_D/K) = E_D(K)[2]`$ and $`n(p)`$ is odd at every $`p \equiv 3 \pmod 8`$. ∎
 
 **(64) at $`p \equiv 1 \pmod 4`$.** $`W(p) = V_1(\mathfrak p)`$ at $`k_3 = 0`$, with $`c = 2`$. Where $`g`$ has one root, $`h`$ has none, $`n = 0`$, and inert0.py gives $`\rho = 2`$ at $`\sigma = -1`$: $`16 \mid W`$. Where $`g`$ has 0 or 4 roots, $`n = 1`$ and $`v_2(W) = 3 + \tfrac12 v_2|Ш|`$, so the rest of the line is: $`\rho = 0`$ exactly where $`g`$ has no root and $`\pi_{\mathfrak p}^3 \equiv 1 \pmod 4`$. That is Theorem A of [cm-twists-mod-8](https://github.com/nmoinvaz/cm-twists-mod-8) for $`D = \pm\lambda`$ in place of $`\pm\sqrt{-d}\,\lambda`$. Its descent then has the three primes of $`L`$ over $`\sqrt{-d}`$ in its support, and its reciprocity step needs Hilbert symbols there too. It was not built here.
 
@@ -165,13 +174,41 @@ With $`(a, b) = c`$ times the unit, the rows at the $`\mathfrak p_j`$ are those 
 
 
 
-## 6. Laws reduced to a Selmer computation
+## 6. Quartic and sextic twists
+
+**(126).** $`E_D: y^2 = x^3 + Dx`$ over $`K = \mathbb Q(i)`$ has CM by $`\mathcal O_K`$, and $`\psi_D`$ is its character (Ireland and Rosen, Chapter 18, Theorem 5), so $`L(E_D/K, 1) = |L(\psi_D, 1)|^2`$. Over $`\mathbb C`$, $`(x, y) \mapsto (\mu^2 x, \mu^3 y)`$ with $`\mu^4 = -D`$ takes $`E_{-1}`$ to $`E_D`$ and pulls $`dx/2y`$ back to $`\mu^{-1} dx/2y`$. The model is minimal at each $`\pi_j`$, as $`v(\Delta) = 3e_j < 12`$. A minimal model at $`1 + i`$ is $`x = u^2x' + r`$ with $`v_{1+i}(u) = k`$, and its differential is $`u\, dx/2y`$. So the Néron lattice is $`u\mu^{-1}\Lambda_{-1}`$, and Lemma 4's $`\Omega(E_D)`$ is $`2^k |D|^{-1/2}\, \Omega(E_{-1})`$.
+
+[periods.py](two_adic/periods.py) gives $`\Omega(E_{-1}) = \Omega^2`$. The lattice $`\Lambda_{-1}`$ is an $`\mathcal O_K`$-module, so it is $`z\mathcal O_K`$, and it contains $`\Omega`$. So $`\Omega(E_{-1})/\Omega^2 = 1/N(\Omega/z)`$, the reciprocal of an integer, which a value within $`10^{-55}`$ of 1 fixes. By Burungale–Flach, where $`L \ne 0`$,
+
+```math
+|V_D|^2 = |D|^{1/2}\, \frac{L(E_D/K, 1)}{\Omega^2} = 2^k\, \frac{|Ш| \prod_v c_v}{|E_D(K)_{\mathrm{tors}}|^2}.
+```
+
+At $`\pi_j`$, $`c = 2^{t_j}`$ by Tate's algorithm: types III, I0* and III* at $`e_j = 1, 2, 3`$, and at I0* $`c = 1 + \#\{T : T^3 + (D/\pi_j^2)T = 0\}`$, with $`-1 = i^2`$ a square. periods.py checks this at $`\pi = -3`$, of residue characteristic 3, at every class of $`D/\pi^e`$, which decides $`c`$ as $`E_D \cong E_{D\mu^4}`$. So $`v = f + v_2|Ш|`$, with $`2^a = |E_D(K)[2^\infty]|`$.
+
+That $`a`$ is $`1 + [-D \in K^{*2}]`$ wherever $`k \ge 1`$. A point $`P`$ with $`2P = (0, 0)`$ has $`x(P)^2 = D`$ and $`y(P)^2 = 2x(P)^3`$, so $`D \in -K^{*4}`$. A point with $`2P = (x_0, 0)`$, $`x_0^2 = -D`$, needs $`x_0`$ and $`2x_0`$ to be squares, and 2 is not a square in $`K`$. Both fail once some $`e_j \in \{1, 2, 3\}`$.
+
+As in Lemma 9, with one change: $`E_D(K)[2^\infty]`$ is a finite submodule of $`E_D[(1+i)^\infty] \cong K_{1+i}/\mathcal O_{1+i}`$, so it is $`\mathcal O/(1+i)^a`$, with $`a \ge 1`$ by $`(0, 0)`$. So $`\dim Ш[1+i] = \sigma - 1`$, $`Ш[2^\infty] \cong \bigoplus_{j < \sigma} \mathcal O/(1+i)^{a_j}`$, and $`\sum a_j`$ is even and at least $`\sigma - 1`$. That gives $`v \ge f + 2\lfloor \sigma/2 \rfloor`$, $`v \equiv f \pmod 2`$, and $`v = f \iff \sigma = 1`$ where $`L \ne 0`$. Where $`\sigma = 1`$, $`L \ne 0`$ by Lemma 9 (2), whose proof holds for every $`D`$. ∎
+
+At $`D = -1`$, with no $`\pi_j`$, the formula for $`a`$ fails: $`E_{-1}(K)_{\mathrm{tors}} = \mathbb Z/4 \times \mathbb Z/2`$, $`|V_{-1}|^2 = 1/16`$ and $`c = 4`$, so $`v = -4`$. With $`a = 3`$ from the torsion, $`f = -4`$ and (126) holds. With $`a = 1 + [-D \in K^{*2}] = 2`$, $`f = -2 > v`$. The data of [heegner36.py](../laws/heegner36.py) has at least one prime, so it never meets $`D = -1`$.
+
+**(128), (129).** $`E_D: y^2 = x^3 + D`$ over $`\mathbb Q(\sqrt{-3})`$, and the same steps with $`\mu^6 = D`$ and the lattice $`\Lambda_1`$ of $`y^2 = x^3 + 1`$ give $`\Omega(E_D) = N(u)\, |D|^{-1/3}\, \Omega(E_1)`$. periods.py gives $`\Omega(E_1) = \Omega^2/3`$. The model is minimal at each $`\pi_j`$, as $`v(\Delta) = 2e_j < 12`$. So, where $`L \ne 0`$,
+
+```math
+|V_D|^2 = \frac{N(u)}{3} \cdot \frac{|Ш| \prod_v c_v}{T^2}, \qquad v_3 = f_3 + v_3|Ш|, \qquad v_2 = f_2 + v_2|Ш|.
+```
+
+$`|Ш|`$ is a square, which gives both laws. ∎
+
+As a control of both constants, periods.py finds $`|Ш|`$ from these formulas and PARI's $`L(E_D/K, 1)`$ at 49 sample $`D`$, scalings $`N(u) \in \{1, 2, 3, 4, 12\}`$ among them. Each is a square integer, 0 at the 15 zeros.
+
+## 7. Laws reduced to a Selmer computation
 
 **Rédei matrices.** By (123) and (124), every floor of (93)–(102) and (111)–(115) holds, and equality is $`\rho = 0`$. The same holds for (77)–(80) by Theorem 1 and Lemmas 5 and 6, with $`\dim \mathrm{Sel}_2 = 1 + 2\rho`$. So each of these laws is the statement that its determinant or rank condition is $`\rho = 0`$, which the pages check at every value and no lemma here proves for all $`k`$. (118) follows from $`\mathrm{corank}\, R \le \rho`$ and $`\mathrm{corank}\, M \le \rho`$.
 
-## 7. No route found
+## 8. No route found
 
 - **Congruences**: those of (52), (53), (55), (56)–(63), with the signs $`H^*`$, $`n^*`$. Each gives a central value mod $`p`$ or $`\mathfrak p`$ by an Eisenstein or Hurwitz number. The BSD formula gives $`|Ш|`$, not its residue mod $`p`$, and no interpolation result found reaches these central values. The integrality of $`N(p)`$ and $`\tilde N`$ in (57) and (61)–(63) involves characters of order 4 and more, outside the quadratic twists here.
 - **The next power of 2**: (67)–(71), (75), (76), (81), (82), (86), (87), (110), (116), (117), (119), (122), and the third lines of (26) and (27). By Theorem 1 each says whether $`Ш[2^\infty]`$ is killed by 2 where $`\dim Ш[2] = 2`$. That is the Cassels–Tate pairing on $`\mathrm{Sel}_2`$, or a 4-descent, and neither is computed here.
-- **(126)–(136).** (126), (128), (129) are floors for quartic and sextic twists. Theorem 1 applies to them, but their local constants at $`1 + i`$ and $`\sqrt{-3}`$, and the link of $`v_2|Ш|`$ to the $`(1+i)`$- and $`(1-\omega)`$-Selmer groups, were not computed. (127), (130)–(133), (136) are root-number laws and need local root numbers at 2. (134), (135) are weight-4 and weight-6 floors, outside the BSD formula.
+- **(127), (130)–(136)**: root-number laws and weight-4 and weight-6 floors, left to another pass.
 - **(26) and (27), first and second lines**: twists over $`\mathbb Q`$ by $`p^3`$. A 2-isogeny descent over $`\mathbb Q`$ with the 2-converse might give the first lines. It was not attempted.
