@@ -1,6 +1,6 @@
-# Proofs: (28) squared, the first line of (26), and the second line of (31)
+# Proofs: (28) squared, the first line of (26), and (30) and (31)
 
-The statements are on [hexagonal.md](../docs/hexagonal.md), and the notation is on [notation.md](../docs/notation.md). The finite checks are [twists-28/check28.py](twists-28/check28.py), and their output is [proofs_twists-28.txt](../results/proofs_twists-28.txt). Throughout, $`p \equiv 1 \pmod{12}`$ is prime.
+The statements are on [hexagonal.md](../docs/hexagonal.md), and the notation is on [notation.md](../docs/notation.md). The finite checks are [twists-28/check28.py](twists-28/check28.py), and their output is [proofs_twists-28.txt](../results/proofs_twists-28.txt). In Steps 2 and 3, $`p \equiv 1 \pmod{12}`$ is prime.
 
 | Law | Status | Rests on |
 |---|---|---|
@@ -13,6 +13,9 @@ The statements are on [hexagonal.md](../docs/hexagonal.md), and the notation is 
 | (26), second line | no route found | it is the sign of $`M_p`$ when $`M_p/\sqrt{c_2}`$ is odd, the same gap as $`\delta`$ |
 | (27), first line | no route found | the parity of $`(J' - 3K')/8`$ needs the counts mod 16, which the sign symmetries of the forms do not fix |
 | (27), second line | no route found | it is the sign of $`M'_p`$, the same gap as $`\delta'`$ |
+| (30), both lines squared | reduced to $`Z_1`$ and $`Z_2`$, the first and third lines of (19) at composite $`n`$ | Step 4: (7), (29) and Step 1 |
+| (31), first line squared | reduced to $`Z_3`$, the same for the character of the first line | Step 4 |
+| (30) and (31), the signs, $`\nu_p`$ included | no route found | signs of square roots, as for (28) |
 
 The third lines of (26) and (27) are left to the 2-adic work, as they need the Cassels–Tate pairing.
 
@@ -79,6 +82,18 @@ So $`J \equiv 4\,[3 \mid a] \pmod 8`$. The same count for $`x^2 + 9y^2 + 16z^2`$
 By Step 2, $`M_p/\sqrt{c_2} = \pm (J - 2K)/4`$. So $`M_p/\sqrt{c_2}`$ is odd exactly when $`3 \mid a`$, exactly when $`(2h/p) = -1`$. ∎
 
 Part 2 of the output checks each of these facts at the 555 primes $`p \equiv 1 \pmod{12}`$ below 20,000. Part 3 checks Step 2 end to end at the 21 primes below 500: PARI's analytic Ш of $`E^{(p)}`$ and $`E^{(-2p)}`$ equals $`((J - 2K)/4)^2`$ and $`((J' - 3K')/8)^2`$.
+
+## Step 4: (30) and the first line of (31), squared
+
+Let $`n`$ be squarefree with every prime factor $`\equiv 1 \pmod 3`$, and $`b`$, $`\tau`$, $`q`$, $`Q_q`$ as in (30). Then $`(n/3) = 1`$ and $`(2n/3) = -1`$. By (7), $`Q_q^2`$ is a root of unity times a generator of $`q`$, so $`\lvert Q_q \rvert^2 = \sqrt n`$; a unit change of $`q`$ only moves $`Q_q`$ by a root of unity, as $`f(\varepsilon z) = \varepsilon f(z)`$. The factors $`(2/q)_3`$, $`(-1)^{(h-1)/2}`$, $`\iota`$, $`\nu_p`$ and $`i^{(b+1)/2}`$ have modulus 1. So, taking moduli:
+
+- **(30), first line**, $`n \equiv 1 \pmod 4`$: $`\lvert \theta(\tau) \rvert^2 = \tfrac34\, c_2\, \theta_4^2\, \bigl(J(n) - 2K(n)\bigr)^2 \sqrt n`$. (29) at $`d = n`$ gives $`L(E^{(n)}, 1)\sqrt n = 3\pi\, \theta_4^2\, c_2\, (J(n) - 2K(n))^2/(4\sqrt{9 + 6\sqrt3})`$. So the line squared is equivalent to $`Z_1(n)`$: $`L(E^{(n)}, 1) = \pi \lvert \theta(\tau) \rvert^2/(\sqrt{9 + 6\sqrt3}\; n)`$.
+- **(30), second line**: $`\lvert \theta(\tau + \tfrac12) \rvert^2 = \tfrac1{16}\, \theta_3^2\, \bigl(J'(n) - 3K'(n)\bigr)^2 \sqrt n`$. By Step 1 at $`m = n`$, $`J'(n) - 3K'(n) = J(2n) - I(2n)`$. (29) at $`d = -2n`$ gives, as in Step 2, $`L(E^{(-2n)}, 1) = 3^{-1/4}\, \pi\, \theta_3^2\, (I(2n) - J(2n))^2/(16\sqrt2\, \sqrt n)`$. So the line squared is equivalent to $`Z_2(n)`$: $`L(E^{(-2n)}, 1) = \pi \lvert \theta(\tau + \tfrac12) \rvert^2/(12^{1/4}\, n)`$.
+- **(31), first line**, $`n \equiv 3 \pmod 4`$: with $`S`$ its left side, $`\lvert S \rvert^2 = \tfrac1{16}\, \theta_3^2\, \bigl(I(2n) - J(2n)\bigr)^2 \sqrt n`$. By the same value of (29), the line squared is equivalent to $`Z_3(n)`$: $`L(E^{(-2n)}, 1) = \pi \lvert S \rvert^2/(12^{1/4}\, n)`$.
+
+At a prime $`n = p`$, $`Z_1`$ and $`Z_2`$ are the first and third lines of (19), proved in [cubic.md](cubic.md). For $`n \equiv 1 \pmod 4`$, $`(\cdot/n)`$ is the character of $`\mathbb Q(\sqrt n)`$, so $`E \otimes (\cdot/n) = E^{(n)}`$ and $`E^{(-2)} \otimes (\cdot/n) = E^{(-2n)}`$, and $`Z_1`$, $`Z_2`$ are (19) with $`n`$ for $`p`$. The checks of (30) and (31) on status.md, at 1,267 and 1,336 composite and prime $`n`$, are checks of $`Z_1`$, $`Z_2`$ and $`Z_3`$ through these equivalences.
+
+The proof of (19) in cubic.md sorts the $`\beta`$ by the lines of $`\mathbb Z[\omega]/p`$ and applies Poisson summation on each. At composite $`n`$ the lines of $`\mathbb Z[\omega]/n`$ include mixed ones, of the form $`x + \omega`$ at some primes of $`n`$ and $`1`$ at others. The terms with $`\beta`$ divisible by some but not all primes of $`n`$ still cancel, as $`(\cdot/n)`$ is primitive at each prime. But the Poisson step splits into cases by the primes where $`u \equiv 1`$, which was not carried out. Guo, Ye and Yin prove the analog for the congruent number curves at composite $`n`$ through Shimura reciprocity. No source found gives it for $`y^2 = x^3 + 1`$.
 
 ## What is left
 
