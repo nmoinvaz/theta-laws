@@ -7,7 +7,7 @@ This page continues [congruences.md](congruences.md) and [congruences-4.md](cong
 | (V) of congruences-4.md | proved, citing Hida–Tilouine, Betina–Hsieh and Katz | Theorem V |
 | (63) where an Euler factor vanishes | proved, citing Hida–Tilouine, Betina–Hsieh, Tate and Katz | Theorem V, Theorem C\*, Proposition P; vanish63.py |
 | $`\tilde N \in \mathbb Z`$ in (63), and so $`N \in \mathbb Z`$ | proved, citing Rubin, Serre–Tate, Silverman, Hida–Tilouine, Betina–Hsieh, Katz and Tate | Theorem I, Lemma L, Theorem V; integral.py, dpart.py, vanish63.py |
-| (56) where $`p \mid U \ne 0`$ and $`v_p(Q_j) < 0`$ | no route found: no new idea since congruences-4.md | |
+| (56) where $`p \mid U \ne 0`$ and $`v_p(Q_j) < 0`$ | empty: $`p \nmid U`$ wherever $`U \ne 0`$, by Lemma U of [congruences-4.md](congruences-4.md) | |
 
 No law is false. vanish63.py checks (63) at all 51 cases $`(d, p, n)`$ with $`p < 3000`$ where an Euler factor vanishes, most of them beyond the double precision of laws/heegner10.py.
 

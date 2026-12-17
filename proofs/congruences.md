@@ -13,7 +13,7 @@ The statements are on [cm.md](../docs/cm.md) and, for (52), [sqrt-7.md](../docs/
 | (55) squared | proved, citing Hida–Tilouine, Betina–Hsieh and Tate | Corollary Q at $`d = 2`$, where $`\mathrm{Tr}\, \pi_{\mathfrak p}`$ is even |
 | the signs $`H^*`$ of (52) and $`n^*`$ of (55) | no route found: Theorem C fixes them only up to the sign of $`\Omega_p^{(p-1)/2}`$, which Lemma H does not fix | last section |
 | (56), where $`\mathrm{Tr}\, \pi_{\mathfrak p} \ne \pm 1`$ and $`p \nmid U`$ | proved, citing Hida–Tilouine, Betina–Hsieh, Tate and Hecke | Theorem D and Lemma K; [kappa.py](congruences/kappa.py) |
-| (56) where $`\mathrm{Tr}\, \pi_{\mathfrak p} = \pm 1`$ or $`p \mid U`$ | proved where $`Q_j`$ is $`p`$-integral, which includes $`p \nmid U`$, citing the same and Gross and Katz; the squared line also where $`U = 0`$ | (56) revised and Corollary S of [congruences-4.md](congruences-4.md) |
+| (56) where $`\mathrm{Tr}\, \pi_{\mathfrak p} = \pm 1`$ or $`p \mid U`$ | proved where $`Q_j`$ is $`p`$-integral, which includes $`p \nmid U`$, citing the same and Gross and Katz; $`p \mid U`$ only where $`U = 0`$, by Lemma U; the squared line also where $`U = 0`$ | (56) revised and Corollary S of [congruences-4.md](congruences-4.md) |
 | (56): $`G_2^* = \kappa_d G_6/G_4`$ at $`\Lambda_E`$ | proved, citing Hecke | Lemma K; kappa.py |
 | (57), the congruence | proved, citing Hida–Tilouine, Betina–Hsieh and Tate, and Gross and Katz where an Euler factor vanishes | Corollary Q at $`v = 1`$; the square of (61) or (62), with Lemma W |
 | (57), the second form | proved from the first, citing Serre and Washington | Remark E |

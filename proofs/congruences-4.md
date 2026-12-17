@@ -1,14 +1,14 @@
 # Proofs: trivial zeros, the squared line of (56), and integrality in (52)–(63)
 
-This page continues [congruences.md](congruences.md) and keeps its setting, notation and results: Lemma A, Theorem C, Proposition P, Lemma W, Corollary Q, Lemma K and Theorem D. Here $`\pi_{\mathfrak p}`$ is the generator of $`\mathfrak p`$ and $`\pi`$ the real number. The statements are on [cm.md](../docs/cm.md). The checks are [congruences/xsq.py](congruences/xsq.py), [congruences/trivial.py](congruences/trivial.py), [congruences/torsion.py](congruences/torsion.py) and [congruences/integral.py](congruences/integral.py), with output in [proofs_congruences-xsq.txt](../results/proofs_congruences-xsq.txt), [proofs_congruences-trivial.txt](../results/proofs_congruences-trivial.txt), [proofs_congruences-torsion.txt](../results/proofs_congruences-torsion.txt) and [proofs_congruences-integral.txt](../results/proofs_congruences-integral.txt).
+This page continues [congruences.md](congruences.md) and keeps its setting, notation and results: Lemma A, Theorem C, Proposition P, Lemma W, Corollary Q, Lemma K and Theorem D. Here $`\pi_{\mathfrak p}`$ is the generator of $`\mathfrak p`$ and $`\pi`$ the real number. The statements are on [cm.md](../docs/cm.md). The checks are [congruences/xsq.py](congruences/xsq.py), [congruences/trivial.py](congruences/trivial.py), [congruences/torsion.py](congruences/torsion.py), [congruences/integral.py](congruences/integral.py) and [congruences/ubound.py](congruences/ubound.py), with output in [proofs_congruences-xsq.txt](../results/proofs_congruences-xsq.txt), [proofs_congruences-trivial.txt](../results/proofs_congruences-trivial.txt), [proofs_congruences-torsion.txt](../results/proofs_congruences-torsion.txt), [proofs_congruences-integral.txt](../results/proofs_congruences-integral.txt) and [proofs_congruences-ubound.txt](../results/proofs_congruences-ubound.txt).
 
 | Law | Status | Rests on |
 |---|---|---|
 | (56), the squared line $`X_j^2 \equiv 64^j a_p^{2j} (-d)^{-k/2} (\delta^j G_k)^2`$, at $`d \ge 7`$, also where $`U = 0`$ | proved, citing Hida–Tilouine, Betina–Hsieh, Tate and Hecke | Corollary S: Theorem D, Lemma R, Corollary Q |
 | the same line at $`d = 2`$ | proved as $`2X_j^2 \equiv 64^j a_p^{2j} (-2)^{-k/2} (\delta^j G_k)^2`$; with $`X_j^2`$ as written it fails at all 59 primes $`p \equiv 3 \pmod 8`$ below 1,500 | Corollary S; xsq.py |
 | (53) where $`\mathrm{Tr}\, \pi_{\mathfrak p} = \pm 1`$ | proved, citing Hida–Tilouine, Betina–Hsieh, Tate, Gross and Katz | Theorem C\*, Corollary Q; trivial.py |
-| (56) where $`p \nmid U`$, any trace, and where $`p \mid U \ne 0`$ with $`Q_j`$ $`p`$-integral | proved, citing the same and Hecke | Theorem C\*, Theorem D; (56) revised |
-| (56) where $`p \mid U \ne 0`$ and $`v_p(Q_j) < 0`$ | no route found: Theorems C\* and D give $`A_0 \equiv B_0 \equiv 0`$, and nothing finer | needs $`\lvert U \rvert \ge p`$ |
+| (56) at every $`p > 3`$ with $`U \ne 0`$, any trace | proved, citing the same and Hecke | Theorem C\*, Theorem D; (56) revised; Lemma U |
+| $`p \mid U(p)`$ only where $`U(p) = 0`$, at $`p > 3`$ in (53) and (55) | proved, citing Hecke's functional equation, with exact arithmetic at 77 primes | Lemma U; [ubound.py](congruences/ubound.py) |
 | (57), (60) at split $`p`$, (61) at split $`p`$, (62): the congruences where an Euler factor vanishes | proved, citing Hida–Tilouine, Betina–Hsieh, Tate, Gross and Katz | Theorem C\*, Proposition P |
 | (63) where an Euler factor vanishes | proved, citing Hida–Tilouine, Betina–Hsieh, Tate and Katz | Theorem C\*, with (V) proved as Theorem V of [congruences-5.md](congruences-5.md) |
 | $`\tilde N \in \mathbb Z`$ in (61) at split $`p`$ and (62); $`N \in \mathbb Z`$ in (57), and (60) at split $`p`$ | proved, citing Rubin, Serre–Tate, Silverman, Betina–Hsieh, Gross, Katz and Tate | Theorem I; torsion.py, integral.py |
@@ -27,6 +27,8 @@ References, beyond those of congruences.md:
 - [Rubin], K. Rubin, Elliptic curves with complex multiplication and the conjecture of Birch and Swinnerton-Dyer, in Arithmetic Theory of Elliptic Curves, LNM 1716 (1999): Proposition 5.4, Definition 7.11, Proposition 7.12, and the proof of Proposition 7.15.
 - [ST], J.-P. Serre and J. Tate, Good reduction of abelian varieties, Ann. of Math. 88 (1968), 492–517, §2, Corollary 3.
 - [AEC], J. Silverman, The Arithmetic of Elliptic Curves, 2nd ed., III.1, VI.3 and VII.3.1.
+- [Neukirch], J. Neukirch, Algebraic Number Theory, Springer 1999, VII §8: the functional equation of Hecke L-series.
+- [AS], M. Abramowitz and I. Stegun, Handbook of Mathematical Functions, 5.1.20.
 - [Washington], §7.1: measures as power series, and Weierstrass division. The proofs hold over the complete discrete valuation ring $`\mathfrak D`$.
 
 ## Lemma R: root numbers in weight $`2j + 2`$
@@ -149,7 +151,25 @@ So $`v(R_n) = -v(\mathcal G) - v(P)`$. Now $`\nu'(\xi - 1) = \langle \eta', \mu_
 
 so $`Q_j G_k \equiv (-4)^j (2\zeta_E^2 a_p)^j \delta^j G_k`$, and $`\zeta_E^2 = \varepsilon`$. Where $`p \nmid U`$, $`B_0^2 = F_0 X_0^2`$ is a unit, so $`Q_j = B_j/(\kappa_j B_0) \in \mathfrak D`$. ∎
 
-Where $`U = 0`$, $`Q_j`$ is not defined, and Corollary S is the statement. $`p \mid U \ne 0`$ needs $`\lvert U \rvert \ge p`$, and $`\lvert U \rvert < p/2`$ at all but four cases of (53) below 1,500.
+Where $`U = 0`$, $`Q_j`$ is not defined, and Corollary S is the statement. By Lemma U, $`p \nmid U`$ wherever $`U \ne 0`$, so (56) holds at every $`p > 3`$ with $`U \ne 0`$.
+
+**Lemma U.** Let $`p > 3`$. Then $`p \mid U(p)`$ only where $`U(p) = 0`$, in (53), and in (55) with $`n(p)`$ for $`U(p)`$.
+
+*Proof.* Let $`D = \lvert d_K \rvert`$, $`A = \sqrt{Dp}/2\pi`$, and $`\delta`$ the covering radius of $`\mathcal O_K`$: $`(1 + d)/(4\sqrt d)`$, the circumradius of the triangle $`0, 1, z_d`$, and $`\sqrt 3/2`$ at $`d = 2`$. $`L(\varphi, s)`$ has conductor $`Dp`$ and weight 2 [Neukirch, VII §8], so splitting its Mellin integral at 1 gives
+
+```math
+L(\varphi, 1) = \sum_{n \ge 1} \frac{a_n + W \bar a_n}{n}\, e^{-n/A}, \qquad \lvert W \rvert = 1 .
+```
+
+$`\lvert a_n \rvert`$ is at most $`\sqrt n`$ times the number of ideals of norm $`n`$. The Voronoi cell of a point of $`\mathcal O_K`$ has area $`\sqrt D/2`$ and lies within $`\delta`$ of it, so at most $`(\pi/\sqrt D)(\sqrt x + \delta)^2`$ ideals have norm $`\le x`$. Partial summation against $`x^{-1/2} e^{-x/A}`$, with $`\Gamma(s, 1/A) \le \Gamma(s)`$, $`E_1(1/A) < \ln(1 + A)`$ [AS 5.1.20] and $`\int_1^\infty x^{-3/2}\, dx = 2`$, gives
+
+```math
+\lvert U(p) \rvert \le B(p) = \frac{2c\, p^{1/4}}{\sqrt D\, \lvert \eta(z_d) \rvert^2} \Bigl( \sqrt{\pi A} + \delta \bigl( \ln(1 + A) + 2 \bigr) + \delta^2 \bigl( 1 + \sqrt{\pi/A} \bigr) \Bigr),
+```
+
+with $`c = 1`$, and $`1/\sqrt 2`$ at $`d = 2`$. Each of the three terms over $`p`$ decreases in $`p`$, so $`B(p) < p`$ from the root $`p_0`$ of $`B(p) = p`$ on, and there $`U \ne 0`$ forces $`p \nmid U`$. $`p_0`$ is 13.3, 19.0, 23.9, 36.1, 91.0, 182.0 and 1,260.0 at $`d = 2, 7, 11, 19, 43, 67, 163`$. Below it lie 77 primes $`p > 3`$ of (53) and (55), and [ubound.py](congruences/ubound.py) finds $`e_k \not\equiv 0 \pmod p`$ at all of them, in exact arithmetic. By (53), or (55) at $`d = 2`$, $`U^2`$ is a unit times $`e_k^2`$ mod $`p`$, so $`p \nmid U`$ there too. ∎
+
+At the 102 to 112 primes below 3,000 of each field, $`\lvert U \rvert \le 0.22\, B(p)`$. As controls, $`\lvert U \rvert > \sqrt p`$ at 133 of them, so the growth is that of $`B`$, and $`\lvert U \rvert \ge p/4`$ at 24, all but one at $`d \ge 43`$. At $`p = 3`$, $`U(3) = 2/3`$ at $`d = 11`$ and $`n(3) = 1/3`$ at $`d = 2`$, so (53) and (55) need $`p > 3`$, as the proofs assume.
 
 ## Theorem I: integrality
 

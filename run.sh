@@ -171,6 +171,7 @@ uv run -q --with numpy --with mpmath --with cypari2 python proofs/congruences/to
 uv run -q --with numpy --with sympy --with cypari2 python proofs/congruences/integral.py 2>&1 | grep -v "PARI stack" > results/proofs_congruences-integral.txt
 uv run -q --with numpy --with sympy --with cypari2 python proofs/congruences/vanish63.py 2>&1 | grep -v "PARI stack" > results/proofs_congruences-vanish63.txt
 uv run -q --with numpy --with sympy --with cypari2 python proofs/congruences/dpart.py 2>&1 | grep -v "PARI stack" > results/proofs_congruences-dpart.txt
+uv run -q --with numpy --with sympy --with mpmath python proofs/congruences/ubound.py 2>&1 | grep -v "PARI stack" > results/proofs_congruences-ubound.txt
 uv run -q --with numpy python proofs/inert-p/rubin.py > results/proofs_inert-p.txt
 { echo "## units.py"; uv run -q --with numpy --with cypari2 --with mpmath python proofs/weights-2-adic/units.py 2>&1 | grep -v "PARI stack"; echo; echo "## pairs.py, on heegner49.py at d = 7 with its defaults (--max 200 --max2 600)"; uv run -q --with numpy --with cypari2 --with mpmath python proofs/weights-2-adic/pairs.py 2>&1 | grep -v "PARI stack"; echo; echo "## steps.py, same values"; uv run -q --with numpy --with cypari2 --with mpmath python proofs/weights-2-adic/steps.py 2>&1 | grep -v "PARI stack"; } > results/proofs_weights-2-adic.txt
 uv run -q --with numpy --with cypari2 --with mpmath --with gmpy2 python proofs/weights-2-adic/reach.py 2>&1 | grep -v "PARI stack" > results/proofs_weights-2-adic-reach.txt
