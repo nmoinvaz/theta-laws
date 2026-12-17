@@ -4,6 +4,7 @@ import ThetaLaws.Ternary.Orbit
 import ThetaLaws.Ternary.Biquadratic
 import ThetaLaws.Ternary.Forms45
 import ThetaLaws.Ternary.Twists45
+import ThetaLaws.Ternary.Twists29
 
 /-!
 # The finite arithmetic of the ternary-form proofs
@@ -61,6 +62,21 @@ Hypotheses: `Waldspurger45` (Purkait, Corollary 5.2, with the membership of Step
 `SecondSupplement` (Ireland and Rosen, Ch. 5), (48) as the argument `h48` of `step5`, and `SquareRoot51` (the
 open square-root identity of sqrt-7.md).
 
+**`twists-29.md`, Steps 3–4, law (29)** (`ThetaLaws/Ternary/Twists29.lean`):
+
+* `I`, `I_box`, `J_box'`, `K_box'`: the counts `I`, `J`, `K`, over boxes shown to hold every solution at `n ≤ 86`.
+* `cls29`, `classes29a`, `classes29b`, `cls29_mem_a`, `cls29_mem_b`: the 4 classes of the first line and the 12
+  of the second.
+* `table29_ok`: Step 4's tables. `J - 2K` at `d = 5, 13, 17` and `I - J` at the 12 `n` are counted, each row's
+  law is an exact equality of rationals, and the rows fill the classes once each.
+* `law29_first`, `law29_first_counts`, `law29_one`: the first line at every squarefree `d ≡ 1 (mod 4)` prime to 3,
+  with `w(d)`, and with `J(d) - 2K(d)` at `d > 1`; `J(1) - 2K(1) = -2`.
+* `law29_second`: the second line at every squarefree `n > 0` prime to 3 with `n ≢ 3 (mod 4)`.
+
+Hypotheses: `Waldspurger29` (Purkait, Corollary 5.2, with Steps 1–2 and Serre's classes), `Step1w` (Step 1's
+`w(d) = J(d) - 2K(d)` at `d > 1` and `w(1) = 2/3`, from PARI with Sturm's bound) and `ModSym29` (the 16 values of
+`r` from PARI's modular symbols).
+
 ## Not formalized
 
 * Step 2 of `twists-28.md`: Waldspurger's theorem through (9), (10) and (29).
@@ -84,5 +100,10 @@ namespace ThetaLaws.Ternary
 #print axioms step7_table
 #print axioms law51_lvalue
 #print axioms law51_squared
+#print axioms table29_ok
+#print axioms law29_first
+#print axioms law29_first_counts
+#print axioms law29_one
+#print axioms law29_second
 
 end ThetaLaws.Ternary
