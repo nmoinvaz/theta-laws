@@ -1,0 +1,87 @@
+# Proofs: (28) squared, the first line of (26), and the second line of (31)
+
+The statements are on [hexagonal.md](../docs/hexagonal.md), and the notation is on [notation.md](../docs/notation.md). The finite checks are [twists-28/check28.py](twists-28/check28.py), and their output is [proofs_twists-28.txt](../results/proofs_twists-28.txt). Throughout, $`p \equiv 1 \pmod{12}`$ is prime.
+
+| Law | Status | Rests on |
+|---|---|---|
+| (31), second line | proved | Step 1: an identity of theta products in $`M_{3/2}(144)`$ |
+| (28), first line squared: $`M_p^2/c_2 = \bigl((J - 2K)/4\bigr)^2`$ | proved, citing Waldspurger | Step 2: (9) and (29) |
+| (28), second line squared: $`(M'_p)^2 = \bigl((J' - 3K')/8\bigr)^2`$ | proved, citing Waldspurger | Step 2: (10), (29) and Step 1 |
+| (28), third and fourth lines squared | proved, citing Waldspurger | Step 2 |
+| (28), the signs $`\delta`$ and $`\delta'`$ | no route found | each is the sign of a real square root, which the squared laws do not see |
+| (26), first line | proved, citing Waldspurger and biquadratic reciprocity | Step 3 |
+| (26), second line | no route found | it is the sign of $`M_p`$ when $`M_p/\sqrt{c_2}`$ is odd, the same gap as $`\delta`$ |
+| (27), first line | no route found | the parity of $`(J' - 3K')/8`$ needs the counts mod 16, which the sign symmetries of the forms do not fix |
+| (27), second line | no route found | it is the sign of $`M'_p`$, the same gap as $`\delta'`$ |
+
+The third lines of (26) and (27) are left to the 2-adic work, as they need the Cassels–Tate pairing.
+
+## Step 1: the second line of (31)
+
+Let $`\theta = \sum_{x \in \mathbb Z} q^{x^2}`$ and $`\theta_t = \theta(t\tau)`$, which lies in $`M_{1/2}(4t, (t/\cdot))`$ (Shimura, Ann. of Math. 97 (1973), Prop. 2.2). Each restricted sum below is a sum of products of three $`\theta_t`$.
+
+- $`x^2 + 3y^2 + 6z^2 \equiv x^2 \pmod 3`$, so $`m \equiv 1 \pmod 3`$ exactly when $`3 \nmid x`$.
+- $`x^2 + 2y^2 + 9z^2 \equiv x^2 + 2y^2 \pmod 3`$, so $`m \equiv 1`$ exactly when $`3 \nmid x`$ and $`3 \mid y`$.
+- $`n = x^2 + 4y^2 + 9z^2`$ is $`\equiv 2 \pmod 3`$ exactly when $`3 \nmid x`$ and $`3 \nmid y`$, and even exactly when $`x \equiv z \pmod 2`$.
+- $`n = x^2 + y^2 + 36z^2`$ is $`\equiv 2 \pmod 3`$ exactly when $`3 \nmid x`$ and $`3 \nmid y`$, and even exactly when $`x \equiv y \pmod 2`$.
+
+With $`e = \theta_4 - \theta_{36}`$ and $`o = \theta_1 - \theta_4 - \theta_9 + \theta_{36}`$, the sums over $`x`$ prime to 3 that are even or odd, and the same split of $`z`$ in $`9z^2`$ into $`\theta_{36}`$ and $`\theta_9 - \theta_{36}`$:
+
+```math
+\begin{aligned}
+\sum_{m \equiv 1 \ (3)} \bigl(J'(m) - 3K'(m)\bigr)\, q^{2m} &= (\theta_2 - \theta_{18})\, \theta_6\, \theta_{12} - 3\, (\theta_2 - \theta_{18})\, \theta_{36}\, \theta_{18}, \\
+\sum_{n \equiv 2 \ (6)} \bigl(J(n) - I(n)\bigr)\, q^n &= e\, \bigl(e\, \theta_{36} + o\, (\theta_9 - \theta_{36})\bigr) - \theta_{36}\, \bigl(e^2 + o^2\bigr).
+\end{aligned}
+```
+
+In every product the three indices multiply to a square, so both sides lie in $`M_{3/2}(144)`$ with trivial character. Part 1 of the output checks each side against direct counts, and the two sides against each other to $`q^{400}`$, past the Sturm bound $`\tfrac32 \cdot 288/12 = 36`$. So $`J'(m) - 3K'(m) = J(2m) - I(2m)`$ at every $`m \equiv 1 \pmod 3`$, squarefree or not. ∎
+
+## Step 2: (28) squared
+
+The third lines of (9) and (10), as proved in [congruent-hexagonal.md](congruent-hexagonal.md), define $`M_p`$ and $`M'_p`$ and show that they are real, with
+
+```math
+M_p^2 = \frac{\lvert \theta(\tau) \rvert^2}{12\sqrt p\, \theta_4(\sqrt{-3})^2}, \qquad (M'_p)^2 = \frac{\lvert \theta(\tau + \tfrac12) \rvert^2}{4\sqrt p\, \theta_3(\sqrt{-3})^2}.
+```
+
+With the first lines of (9) and (10), $`L(E^{(p)}, 1) = 12\pi\, \theta_4^2\, M_p^2/(\sqrt{9 + 6\sqrt3}\, \sqrt p)`$ and $`L(E^{(-2p)}, 1) = 4\pi\, \theta_3^2\, (M'_p)^2/(12^{1/4} \sqrt p)`$, with $`\theta_3, \theta_4`$ at $`\sqrt{-3}`$.
+
+**First line.** (29) at $`d = p`$, with $`(p/3) = 1`$, gives $`L(E^{(p)}, 1) = 3\pi\, \theta_4^2\, c_2\, (J - 2K)^2/(4\sqrt{9 + 6\sqrt3}\, \sqrt p)`$. So $`M_p^2 = c_2\, (J - 2K)^2/16`$.
+
+**Second line.** (29) at $`d = -2p`$, with $`3 - (2p/3) = 4`$, gives $`L(E^{(-2p)}, 1) = \sqrt3\, \pi\, \theta_4^2\, (I(2p) - J(2p))^2/(8\sqrt2\, \sqrt{9 + 6\sqrt3}\, \sqrt p)`$. As in [twists-29.md](twists-29.md), $`\theta_4^2 = \theta_3^2\sqrt{2 + \sqrt3}/2`$ and $`\sqrt{2 + \sqrt3}/\sqrt{9 + 6\sqrt3} = 3^{-3/4}`$, so this is $`3^{-1/4}\, \pi\, \theta_3^2\, (I(2p) - J(2p))^2/(16\sqrt2\, \sqrt p)`$. With $`12^{1/4} = \sqrt2\, 3^{1/4}`$, $`(M'_p)^2 = (I(2p) - J(2p))^2/64`$, and by Step 1 at $`m = p`$ this is $`(J' - 3K')^2/64`$.
+
+So $`M_p/\sqrt{c_2} = \pm (J - 2K)/4`$ and $`M'_p = \pm (J' - 3K')/8`$. Both are integers without the Birch and Swinnerton-Dyer formula. $`J - 2K \equiv 0 \pmod 4`$ by Step 3. In $`2p = x^2 + y^2 + 36z^2`$, $`x`$ and $`y`$ are odd and $`x \ne \pm y`$ when $`z = 0`$, so sign changes and the swap of $`x, y`$ make orbits of at least 8 points. In $`2p = x^2 + 4y^2 + 9z^2`$, $`x`$ and $`z`$ are odd, and $`y = 0`$ is impossible, as $`2p \equiv 2 \pmod 3`$ is not $`x^2 + (3z)^2`$. So $`I(2p)`$ and $`J(2p)`$ are $`\equiv 0 \pmod 8`$. ∎
+
+**Third and fourth lines.** By the third line of (9), the third line of (28) squared says $`12\, (2/\mathfrak P)_{12}^2\, M_p^2 = \tfrac34\, c_2\, (2/q)_3^2\, \bigl((3/p)_4\, \iota\bigr)^2 (J - 2K)^2`$. Congruent-hexagonal.md gives $`(2/\mathfrak P)_{12}^2 = (2/p)\, (2/q)_3^2`$, and $`\bigl((3/p)_4\, \iota\bigr)^2 = (2/p)`$: it is $`(3/p) = 1`$ at $`p \equiv 1`$ and $`-1`$ at $`p \equiv 13 \pmod{24}`$. So the third line squared is the first line squared. By the third line of (10), the fourth line squared is the second line squared, as $`\delta' = \pm 1`$. ∎
+
+The signs $`\delta`$ and $`\delta'`$ are not reached: the squared laws determine $`M_p`$ and $`M'_p`$ only up to sign.
+
+## Step 3: the first line of (26)
+
+Let $`p = a^2 + b^2`$ with $`a`$ odd, $`b`$ even, and $`a, b > 0`$. As $`p \equiv 1 \pmod 3`$, exactly one of $`a`$, $`b`$ is divisible by 3.
+
+**Counts mod 8.** Sign changes of $`x, y, z`$ act on the solutions of $`p = x^2 + 4y^2 + 9z^2`$. An orbit has 8 points if no coordinate is 0 and 4 if one is. Two zero coordinates would make $`p`$ a square times 1, 4 or 9. So $`J \equiv 4\,(N_x + N_y + N_z) \pmod 8`$, with $`N_x`$ the number of solutions with $`x = 0`$ and $`y, z > 0`$, and so on.
+
+- $`N_z = \#\{x^2 + (2y)^2 = p\} = 1`$, with $`x = a`$, $`2y = b`$.
+- $`N_y = \#\{x^2 + (3z)^2 = p\} = 1`$: $`3z`$ is whichever of $`a, b`$ is divisible by 3.
+- $`N_x = \#\{(2y)^2 + (3z)^2 = p\} = [3 \mid a]`$, as $`2y = b`$ forces $`3z = a`$.
+
+So $`J \equiv 4\,[3 \mid a] \pmod 8`$. The same count for $`x^2 + 9y^2 + 16z^2`$ gives $`K \equiv 4\,([3 \mid a]\,[4 \mid b] + [4 \mid b] + 1) \equiv 0 \pmod 4`$, so $`2K \equiv 0 \pmod 8`$. Hence
+
+```math
+\frac{J - 2K}{4} \equiv [3 \mid a] \pmod 2 .
+```
+
+**The symbol.** Take $`\pi = \pm a \pm bi`$ primary, of norm $`p`$. $`-3`$ is a primary prime of $`\mathbb Z[i]`$ of norm 9. Biquadratic reciprocity (Ireland and Rosen, *A Classical Introduction to Modern Number Theory*, Ch. 9, §9, Theorem 2) gives $`\chi_\pi(-3) = \chi_{-3}(\pi)`$, as $`\tfrac{9-1}{4}`$ is even. In $`\mathbb Z[i]/3 = \mathbb F_9`$, $`\chi_{-3}(\pi) = \pi^2 \equiv a^2 - b^2 + 2abi`$, which is $`1`$ if $`3 \mid b`$ and $`-1`$ if $`3 \mid a`$. And $`\chi_\pi(-3) \equiv (-3)^{(p-1)/4} \pmod \pi`$ is $`(-3/p)_4`$. So $`(-3/p)_4 = -1`$ exactly when $`3 \mid a`$.
+
+**The doc's form.** With $`p = h^2 + 3v^2`$, $`h \equiv 1 \pmod 3`$: $`h`$ is odd and $`v = 2^e v'`$ with $`v'`$ odd, $`e = 1`$ at $`p \equiv 5`$ and $`e \ge 2`$ at $`p \equiv 1 \pmod 8`$. Jacobi reciprocity gives $`(v'/p) = (p/v') = (h^2/v') = 1`$, so $`(v/p) = (2/p)^e = (2/p)`$. As $`-3 \equiv (h/v)^2`$, $`(-3/p)_4 = (h/p)(v/p) = (2h/p)`$, as the note under (26) says.
+
+By Step 2, $`M_p/\sqrt{c_2} = \pm (J - 2K)/4`$. So $`M_p/\sqrt{c_2}`$ is odd exactly when $`3 \mid a`$, exactly when $`(2h/p) = -1`$. ∎
+
+Part 2 of the output checks each of these facts at the 555 primes $`p \equiv 1 \pmod{12}`$ below 20,000. Part 3 checks Step 2 end to end at the 21 primes below 500: PARI's analytic Ш of $`E^{(p)}`$ and $`E^{(-2p)}`$ equals $`((J - 2K)/4)^2`$ and $`((J' - 3K')/8)^2`$.
+
+## What is left
+
+- **(27), first line.** The same count for $`I(2p)`$ and $`J(2p)`$ gives only $`\equiv 0 \pmod 8`$. In $`p = x^2 + 3y^2 + 6z^2`$, $`x^2 + 2y^2 + 9z^2`$ and $`2p = x^2 + 4y^2 + 9z^2`$ the generic orbits have 8 points, so the counts mod 16 carry the parity of the number of generic orbits, which no binary count fixes. A route would go through 2-descent on $`E^{(-2p)}`$, which has the rational 2-torsion point $`(2p, 0)`$, with the 2-part of the Birch and Swinnerton-Dyer formula.
+- **The signs** of (26), (27) and (28) are signs of real square roots of $`c_2 Ш`$ and Ш. They depend on the theta value $`\theta(\tau)`$ itself, not on its modulus, and nothing here reaches them.
+- On hexagonal.md, the note that (12) gives $`I(2p) - J(2p) = \pm 8M'_p`$ is Step 2's second line, and "$`M_p = 0 \iff J = 2K`$" and "$`M'_p = 0 \iff J' = 3K'`$" are now proved.
