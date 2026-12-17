@@ -6,6 +6,7 @@ import ThetaLaws.Congruences.RootInert
 import ThetaLaws.Congruences.Higher
 import ThetaLaws.Congruences.SignsInert
 import ThetaLaws.Congruences.Kappa
+import ThetaLaws.Congruences.TheoremC
 import ThetaLaws.Congruences.Axioms
 
 /-!
@@ -108,6 +109,19 @@ Gauss's sign [IR, Ch. 6 §4]. `d = 7`, (132) and (133) are not formalized.
   the models and the kernel polynomials, with `zagier_hecke` (Hecke's trick) and `pari_ellisomat` (the kernel
   polynomial; entered: its degree and `x^{n-1}` coefficient) as hypotheses. `c4_c6` checks `c₄, c₆` against PARI,
   and `c6_sign` gives `sgn c₆ = ζ_E²`, the last step of (56).
+
+## `proofs/congruences.md`: Theorem C, Proposition P and Corollary Q (`TheoremC.lean`)
+
+* **Theorem C, the last step**: `TheoremC.theoremC`. In a commutative ring with an ideal `I` for `p𝔇`, (4.13) of
+  [BH] at `λ_A` and `λ_B` (`betinaHsieh_4_13`, with the page's list of factors) and the two Euler factors
+  `≡ E_φ` give `(-1)^{m-1} (m-1)! Ω_p^{m-1} R_m/2 ≡ λ_𝔭(2ϑ) ε(0, λ_𝔭)^{-1} L(φ, 1)/c_E`.
+* **Wilson's pairing**: `TheoremC.reflection`, `x! (p-1-x)! ≡ -(-1)^x`, from Wilson's theorem as the hypothesis
+  `wilson`; `half_sq`, `((p-1)/2)!² ≡ -(-1/p)`; `orbit_factorials`, the factorials of Proposition P.
+* **Corollary Q, the square**: `TheoremC.corollaryQ_sq`, from Theorem C, `wilson_half`, Lemma H (`lemmaH`) and
+  `ε(0, λ_𝔭)²` (`tate_gauss_sq`).
+* Not formalized: the measure itself and the derivation of the factors of (4.13), Lemma W, (‡), the laws of
+  Proposition P, Theorem D, and the substitutions after Corollary Q's square, which combine it with Proposition T
+  and the 2-adic identities above.
 
 `Axioms.lean` prints the axioms of each main theorem: only `propext`, `Classical.choice` and `Quot.sound`. No
 theorem uses `sorry` or `native_decide`; the class checks use `decide +kernel`.

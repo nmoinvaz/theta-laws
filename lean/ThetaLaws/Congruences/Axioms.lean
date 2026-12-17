@@ -4,6 +4,7 @@ import ThetaLaws.Congruences.RootInert
 import ThetaLaws.Congruences.Higher
 import ThetaLaws.Congruences.SignsInert
 import ThetaLaws.Congruences.Kappa
+import ThetaLaws.Congruences.TheoremC
 
 /-!
 # The axioms of the main theorems
@@ -65,4 +66,13 @@ section
 #print axioms c4_c6
 #print axioms c6_sign
 #print axioms lemmaK
+end
+
+open ThetaLaws.Congruences.TheoremC in
+section
+#print axioms reflection
+#print axioms half_sq
+#print axioms orbit_factorials
+#print axioms theoremC
+#print axioms corollaryQ_sq
 end
