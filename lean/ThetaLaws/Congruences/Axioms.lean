@@ -5,6 +5,11 @@ import ThetaLaws.Congruences.Higher
 import ThetaLaws.Congruences.SignsInert
 import ThetaLaws.Congruences.Kappa
 import ThetaLaws.Congruences.TheoremC
+import ThetaLaws.Congruences.RootSplit
+import ThetaLaws.Congruences.RootRam
+import ThetaLaws.Congruences.RootEis
+import ThetaLaws.Congruences.Quartic
+import ThetaLaws.Congruences.PropQ
 
 /-!
 # The axioms of the main theorems
@@ -46,6 +51,48 @@ section
 #print axioms Inert.checkWith_congr
 #print axioms law131_inert
 #print axioms law131_control
+#print axioms symbol2_nonempty
+end
+
+open ThetaLaws.Congruences.RootSplit in
+section
+#print axioms law131_d7
+#print axioms law131_d7_control
+end
+
+open ThetaLaws.Congruences.RootRam in
+section
+#print axioms law132
+#print axioms law132_control
+#print axioms law133_i
+#print axioms law133_i_control
+#print axioms symbol2_nonempty
+end
+
+open ThetaLaws.Congruences.RootEis in
+section
+#print axioms lemmaE_finite
+#print axioms law133_sqrt3
+#print axioms law133_sqrt3_control
+#print axioms symbol2_nonempty
+end
+
+open ThetaLaws.Congruences.Quartic in
+section
+#print axioms law127_finite
+#print axioms quartic_control
+#print axioms primary_sq
+end
+
+open ThetaLaws.Congruences.PropQ in
+section
+#print axioms lemmaJ_jacobi
+#print axioms lemmaJ_gauss
+#print axioms lemmaJ_sign
+#print axioms lemmaP_split
+#print axioms lemmaP_inert
+#print axioms propQ
+#print axioms primary_pairs
 end
 
 open ThetaLaws.Congruences.Higher in
