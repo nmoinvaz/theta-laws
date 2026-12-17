@@ -153,5 +153,6 @@ S="uv run --with sympy --with mpmath python"
 { for f in bridge inert0 oneprime7 qi_selmer; do echo "# proofs/two_adic/$f.py"; uv run -q --with numpy --with cypari2 python proofs/two_adic/$f.py 2>&1 | grep -v "PARI stack"; done; } > results/proofs_two_adic.txt
 uv run -q --with numpy --with cypari2 --with mpmath python proofs/weights-p-adic/constants.py 2>&1 | grep -v "PARI stack" > results/proofs_weights-p-adic.txt
 uv run -q --with numpy --with cypari2 python proofs/weights-p-adic/sign.py 2>&1 | grep -v "PARI stack" > results/proofs_weights-p-adic-sign.txt
+uv run -q --with numpy --with cypari2 python proofs/root-numbers/local.py 2>&1 | grep -v "PARI stack" > results/proofs_root-numbers.txt
 # slower, one at a time: qcheck_hex.py 13 37 61; DPS=420 qcheck_hex2.py 13 37;
 # propA_check.py 17 41; PROPA_DPS=700 propA_check.py 73; DPS=160 mod_p2_check.py 5; DPS=1000 mod_p2_check.py 13
