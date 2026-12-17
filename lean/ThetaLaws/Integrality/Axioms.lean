@@ -4,6 +4,7 @@ import ThetaLaws.Integrality.TheoremI
 import ThetaLaws.Integrality.LemmaE
 import ThetaLaws.Integrality.TheoremCstar
 import ThetaLaws.Integrality.LemmaL
+import ThetaLaws.Integrality.TheoremIPrime
 
 /-! The axioms of each main theorem of `ThetaLaws.Integrality`. -/
 
@@ -57,3 +58,7 @@ open ThetaLaws.Integrality
 #print axioms LemmaL.good_model
 #print axioms LemmaL.bound_S
 #print axioms LemmaL.lemmaL
+#print axioms TheoremIPrime.at_d
+#print axioms TheoremIPrime.at_d_full
+#print axioms TheoremIPrime.at_p
+#print axioms TheoremIPrime.at_good
