@@ -1,0 +1,6 @@
+# χ₀ of eisenstein.py is defined on 288 classes mod 24, all of (O/24)*
+χ₀ = F at 288 of 288 classes
+F is a character of (O/6)*: 324 of 324 products
+F on β ≡ 1 mod 3 takes ω^[0, 2, 4], on β ≡ 1 mod 2 takes ω^[0, 3]: ramified at 2 and at √−3
+F at rational p ≡ 2 mod 3: ω^[3], so ψ((p)) = −p
+transcription check: Tr F(λ)λ = a_p at 414 generators of split p < 3000, a_p = 0 at 221 inert p
