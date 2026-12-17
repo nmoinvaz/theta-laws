@@ -55,6 +55,27 @@ theorem coreA_cols {k l : Nat} (hl : l < k) (off : Nat → Nat → K) (sv : Nat 
   · subst h; simp [Fld2.zero_add]
   · simp [h, Ne.symm h]
 
+/-- **The transposed core**: a core whose off-diagonal entries are `off` transposed and whose row sums are the
+column sums of `coreA k off sv` is the transpose of `coreA k off sv` -/
+theorem coreA_transpose {k : Nat} (off off' : Nat → Nat → K) (sv sv' : Nat → K)
+    (hoff : ∀ i j, i < k → j < k → i ≠ j → off' i j = off j i)
+    (hsv : ∀ l, l < k → sv' l = sumN k (fun i => coreA k off sv i l)) {i j : Nat} (hi : i < k) (hj : j < k) :
+    coreA k off' sv' i j = coreA k off sv j i := by
+  unfold coreA
+  by_cases h : i = j
+  · subst h
+    simp only [↓reduceIte, Fld2.zero_add]
+    rw [hsv i hi, coreA_cols hi, ← Fld2.add_assoc, ← sumN_add]
+    congr 1
+    apply sumN_congr
+    intro l hl
+    by_cases hil : i = l
+    · subst hil; simp [Fld2.zero_add]
+    · simp only [hil, Ne.symm hil, ↓reduceIte]
+      rw [hoff i l hi hl hil, add_cancel_left]
+  · simp only [h, Ne.symm h, ↓reduceIte, add_zero']
+    exact hoff i j hi hj h
+
 end
 
 /-! ## Bits as field elements -/
