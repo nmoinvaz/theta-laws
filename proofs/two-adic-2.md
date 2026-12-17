@@ -25,7 +25,6 @@ This page continues [two-adic.md](two-adic.md), with its notation, lemmas and se
 
 with $`L_A, L_B`$ the tangent planes of the cones $`DW = \xi s^2, V = \xi t^2`$ at points over $`K`$. The $`\xi`$ with $`C_2`$ everywhere locally soluble form a coset of $`\mathrm{Sel}_\pi`$ in $`\langle -1, \nu, \lambda \rangle`$, so $`\xi = \lambda`$ or $`\xi = 1`$ is one.
 
-
 *The pushout.* Fisher calls $`f \in K(C)`$ a pushout function (§3) if $`\mathrm{div}\, f = 2b`$ with $`b`$ representing the class of $`T`$ in $`\mathrm{Pic}^0(C) \cong E_D`$. Changing $`f`$ by a constant or a square in $`K(C)^\times`$ keeps this, and does not change $`\prod_v (f(P_v), \eta)_v`$, by Hilbert reciprocity. $`L_A/L_B`$ is one, by his §7 on $`C = C_2`$:
 
 - $`C_2 \subset \mathbb P^3`$ is a non-singular quadric intersection, as the binary quartic $`\det(uA + wB)`$ of its pencil has distinct roots (proof of his Theorem 7.2). Here it is $`\xi^2 uw R(u, w)`$ with $`R = -2\nu D^2u^2 - 8Duw + 2\nu w^2`$, of discriminant $`32D^2`$. Its four singular fibres are cones over conics $`\Gamma_i`$, and the cones $`DW = \xi s^2`$ and $`V = \xi t^2`$ are those at $`w = 0`$ and $`u = 0`$.
