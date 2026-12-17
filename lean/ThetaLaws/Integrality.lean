@@ -5,6 +5,7 @@ import ThetaLaws.Integrality.TheoremI
 import ThetaLaws.Integrality.LemmaE
 import ThetaLaws.Integrality.TheoremCstar
 import ThetaLaws.Integrality.LemmaL
+import ThetaLaws.Integrality.TheoremIPrime
 import ThetaLaws.Integrality.Axioms
 
 /-!
@@ -93,6 +94,16 @@ Valuations are scaled: `v(d) = 4u`, so `u` stands for `1/4`.
 * **Lemma L**: `LemmaL.lemmaL`, the formula and `v_d(Y_e) ≥ 1/2`. Its `e`-free hypotheses are the fields of
   `LemmaL.Setting`: [ST] (`serreTate`), [AEC] (`weierstrass_degree`, `formal_group`, `chord_expansion`), the
   Teichmüller coordinate (`teich_coord`, `teich_char`), Rubin 7.12 and Lemma E's slope, and Lemma A's `Δ_E = ±d³`.
+
+## Theorem I′, `Ñ ∈ ℤ` in (63) (`TheoremIPrime.lean`), from `proofs/congruences-5.md`
+
+* **At `d`**: `TheoremIPrime.at_d`, `v_d((-d)^{-f/2}) = -f/2` against `v_d(∏_e Y_e) ≥ f/2`;
+  `TheoremIPrime.at_d_full`, the same from `TheoremI.const63` and `LemmaL.lemmaL`, with no hypothesis on `Y_e`
+  beyond Rubin 7.15.
+* **At `p`**: `TheoremIPrime.at_p`, `TheoremI.part3` with the constant of (63); its `theoremC` holds at every split
+  `p` by Theorem C\* with Theorem V.
+* **At `ℓ ∤ dp`**: `TheoremIPrime.at_good`, `TheoremI.part2_good` with the constant of (63).
+* Not formalized: `Ñ ∈ ℚ` integral at every `ℓ` is in `ℤ`.
 
 `Axioms.lean` prints the axioms of each main theorem.
 -/
