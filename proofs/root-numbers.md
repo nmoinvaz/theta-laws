@@ -8,7 +8,7 @@ The statements are on [cm5.md](../docs/cm5.md), [cm6.md](../docs/cm6.md) and [cm
 | (136) at $`j = 1, 2`$ | proved, citing Tate and Neukirch | the same |
 | (132) | proved, citing Tate and Neukirch | Proposition T and Lemma C; local.py at the 8 classes mod $`4\sqrt{-2}`$ |
 | (133) over $`\mathbb Q(i)`$ | proved, citing Tate and Neukirch | Proposition T and Lemma C; local.py at the 8 classes mod 8 |
-| (133) over $`\mathbb Q(\sqrt{-3})`$ | proved, citing Tate and Neukirch | the same, at the 48 classes mod 24; $`\chi_0`$ is the table that eisenstein.py fits to $`a_p`$ |
+| (133) over $`\mathbb Q(\sqrt{-3})`$ | proved assuming $`\chi_0`$ of eisenstein.py is the character of $`y^2 = x^3 + 1`$, citing Tate and Neukirch | the same, at the 48 classes mod 24; eisenstein.py fits $`\chi_0`$ to $`a_p`$ at the split $`p < 20000`$ |
 | (127) | no route found: not carried out; the Jacobi-sum extension of Proposition T and the match with $`f`$ at the primes over 2 and 3 remain | last section |
 | (130) | no route found: not carried out; the Jacobi-sum extension of Proposition T and the match with $`f`$ at the primes over 2 and 3 remain | last section |
 
@@ -120,7 +120,7 @@ Over $`\mathbb Q(i)`$, from gaussian.py, $`\chi = \chi_0 \varepsilon`$, with $`\
 
 Over $`\mathbb Q(\sqrt{-3})`$, from eisenstein.py, $`\chi = \chi_0 \varepsilon`$ mod 24, with $`\chi_0`$ of order 6 fitted to the $`a_p`$ of $`y^2 = x^3 + 1`$, $`\lambda`$ primary by $`\chi_0(\lambda) = 1`$, and $`\varepsilon(-1) = (-1/\mathfrak n)`$. Here $`w = 1`$, $`\mathfrak M' = 24`$, and there are 48 primary classes. All 384 values hold exactly. Without $`(-\sqrt{-3}/\mathfrak n)`$, 192 do.
 
-At both fields the script checks $`\varepsilon = \prod_{v \in S}(u, \cdot)_v`$ on the primary classes, and the sign of $`\varepsilon`$ on units. This is the character of the definition, by reciprocity. The law is proved for the character that eisenstein.py uses. That $`\chi_0`$ is the character of $`y^2 = x^3 + 1`$ rests on its fit to $`a_p`$ at the split $`p < 20000`$.
+At both fields the script checks $`\varepsilon = \prod_{v \in S}(u, \cdot)_v`$ on the primary classes, and the sign of $`\varepsilon`$ on units. This is the character of the definition, by reciprocity. The law is proved for the character that eisenstein.py uses. That $`\chi_0`$ is the character of $`y^2 = x^3 + 1`$ rests on its fit, which takes at each $`p`$ the first unit $`\zeta`$ with $`\mathrm{Tr}(\zeta\lambda) = a_p`$ and asserts one value per class. No step checks that this $`\zeta`$ is unique at some prime of each class.
 
 ## (127) and (130)
 
