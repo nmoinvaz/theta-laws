@@ -4,6 +4,7 @@ import ThetaLaws.Constants
 import ThetaLaws.Expansion
 import ThetaLaws.Twist
 import ThetaLaws.Poisson
+import ThetaLaws.Congruences
 
 /-!
 # The finite arithmetic behind law (19)
