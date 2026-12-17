@@ -1,17 +1,25 @@
 # lean/ThetaLaws/Congruences: build timings and axioms
 
 Toolchain leanprover/lean4:v4.34.1, core Lean only. Clean build, cd lean && lake build ThetaLaws.Congruences,
-on an M5 with 10 cores shared with other jobs (load average 5.55 9.90 14.22 at the end):
+on an M5 with 10 cores shared with other jobs (load average 138.34 105.16 62.10 at the end):
 
 | Module | Build |
 |---|---|
-| PropT | 624ms |
-| Prime | 695ms |
-| ModP | 709ms |
-| Hexagonal | 3.0s |
-| RootInert | 25s |
-| Axioms | 320ms |
-| total, wall clock | 27 s |
+| Kappa | 1.5s |
+| Prime | 1.6s |
+| PropT | 1.7s |
+| ModP | 1.0s |
+| Higher | 2.1s |
+| TheoremC | 2.6s |
+| Hexagonal | 7.0s |
+| RootInert | 52s |
+| SignsInert | 22s |
+| Axioms | 537ms |
+| total, wall clock | 76 s |
+
+The load was high during this build. Earlier clean builds at load 5 to 14 took 8.5 s for Prime, ModP and Hexagonal,
+and 27 s with PropT and RootInert added (RootInert 25 s). RootInert and SignsInert are the `decide +kernel` class
+checks; every other module is under 8 s.
 
 #print axioms (lake build ThetaLaws.Congruences.Axioms):
 
@@ -37,6 +45,17 @@ on an M5 with 10 cores shared with other jobs (load average 5.55 9.90 14.22 at t
 'ThetaLaws.Congruences.RootInert.Inert.checkWith_congr' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.Congruences.RootInert.law131_inert' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.Congruences.RootInert.law131_control' depends on axioms: [propext]
+'ThetaLaws.Congruences.Higher.pairs_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.Higher.propS_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.RootInert.signs_inert' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Congruences.RootInert.signs_control' depends on axioms: [propext]
+'ThetaLaws.Congruences.Kappa.kappa_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.Kappa.lemmaK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.TheoremC.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.TheoremC.half_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.TheoremC.orbit_factorials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.TheoremC.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.TheoremC.corollaryQ_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 No theorem depends on sorryAx or Lean.ofReduceBool: no sorry and no native_decide. The finite checks use
 decide +kernel, which the kernel evaluates.
