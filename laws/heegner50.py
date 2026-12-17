@@ -58,8 +58,9 @@ def euler(T, e, ps, rs, j, good):
     return out % 2 ** K
 
 
-def runs(rows, good, alt=True, with_e=True):
-    """the sequences Z_0, Z_1, ... at each 𝔫, parity and unit where Z_0 is odd, and the count cut short"""
+def runs(rows, good, alt=True, with_e=True, labeled=False):
+    """the sequences Z_0, Z_1, ... at each 𝔫, parity and unit where Z_0 is odd, and the count cut short; labeled,
+    each with its primes"""
     by = defaultdict(dict)
     for ps, rs, u, k3, X in rows:
         by[ps, rs, k3][u] = X
@@ -82,7 +83,9 @@ def runs(rows, good, alt=True, with_e=True):
                 even += 1
             elif len(Z) < len(D[u]):
                 cut += 1
-            out.append(Z)
+            out.append((ps, Z) if labeled else Z)
+    if labeled:
+        return [x for x in out if x[1]], cut, even
     return [Z for Z in out if Z], cut, even
 
 

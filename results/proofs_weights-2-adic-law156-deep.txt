@@ -1,0 +1,39 @@
+# d = 7: 15 𝔫, 240 values of each weight; X_0 within 2.6e-13 up to 4.0e+01, X_1 within 2.3e-10 up to 1.3e+04, X_2 within 5.1e-29 up to 6.9e+06, X_3 within 2.0e-31 up to 1.1e+10, X_4 within 1.8e-33 up to 7.4e+12, X_5 within 1.3e-35 up to 2.0e+16, X_6 within 2.7e-37 up to 4.4e+19, X_7 within 4.4e-39 up to 8.5e+22, X_8 within 2.7e-40 up to 1.9e+26, X_9 within 5.3e-42 up to 2.7e+29, X_10 within 7.0e-43 up to 2.2e+33, X_11 within 4.1e-44 up to 1.1e+37, X_12 within 9.3e-46 up to 2.6e+40, X_13 within 8.5e-47 up to 1.5e+44, X_14 within 7.9e-49 up to 3.2e+47, X_15 within 1.3e-49 up to 4.1e+51, X_16 within 1.2e-51 up to 9.4e+54, X_17 within 1.3e-52 up to 3.7e+58, X_18 within 8.6e-53 up to 4.3e+62, X_19 within 2.2e-54 up to 6.7e+65, X_20 within 2.2e-55 up to 1.7e+70, X_21 within 1.1e-57 up to 4.2e+73, X_22 within 8.7e-58 up to 7.2e+77, X_23 within 2.9e-59 up to 4.2e+81, X_24 within 2.8e-60 up to 8.1e+85, X_25 within 3.1e-61 up to 3.0e+89, X_26 within 2.4e-62 up to 2.4e+93, X_27 within 2.7e-63 up to 2.0e+97, X_28 within 2.5e-64 up to 2.6e+101, X_29 within 2.8e-65 up to 3.3e+105, X_30 within 1.6e-66 up to 2.4e+109, X_31 within 2.1e-63 up to 4.8e+113
+# 96 runs with Z_0 odd and j ≤ 7 at least, 32 classes
+(a) at odd ℓ ≥ 3, alternation or constancy in j: 20160 of 20160
+(b) period 4 where ∇²Z_0 ≡ 4 mod 8, |S| ≤ 2: 18954 of 18954
+(c) period 2 where 8 | ∇²Z_0, ℓ ≥ |S| + 2: 15282 of 15282
+controls:
+  (b) with period 2: 18954 of 18954
+  (b) where |S| = 3: 0 of 0
+  (c) at ℓ < |S| + 2: 1770 of 1770
+  without E_j: (a) 11976 of 14490, (b) 9094 of 14040, (c) 6339 of 10611
+  with u for u_j: (a) 5040 of 7560, (b) 8012 of 8424, (c) 2214 of 4320
+classes with a run where 8 | ∇²Z_0: 26 of 32; bound not reached at the least odd ℓ ≥ |S| + 2, so ρ ≡ κ² mod 16, at 26
+  u = 1, k₃ = False: 𝔫 over (137,), ℓ = 5: not reached
+  u = 1, k₃ = True: 𝔫 over (71,), ℓ = 3: not reached
+  u = z̄₇, k₃ = False: 𝔫 over (113,), ℓ = 5: not reached
+  u = z̄₇, k₃ = True: 𝔫 over (23,), ℓ = 3: not reached
+  u = z̄₇·√−7, k₃ = True: 𝔫 over (11,), ℓ = 5: not reached
+  u = z₇, k₃ = False: 𝔫 over (113,), ℓ = 5: not reached
+  u = z₇, k₃ = True: 𝔫 over (23,), ℓ = 3: not reached
+  u = z₇·z̄₇, k₃ = False: 𝔫 over (137,), ℓ = 5: not reached
+  u = z₇·z̄₇, k₃ = True: 𝔫 over (71,), ℓ = 3: not reached
+  u = z₇·z̄₇·√−7, k₃ = False: 𝔫 over (113,), ℓ = 3: not reached
+  u = z₇·z̄₇·√−7, k₃ = True: 𝔫 over (11,), ℓ = 5: not reached
+  u = z₇·√−7, k₃ = True: 𝔫 over (11,), ℓ = 5: not reached
+  u = −1, k₃ = False: 𝔫 over (113,), ℓ = 5: not reached
+  u = −1, k₃ = True: 𝔫 over (23,), ℓ = 3: not reached
+  u = −1·z̄₇, k₃ = False: 𝔫 over (113,), ℓ = 5: not reached
+  u = −1·z̄₇·√−7, k₃ = True: 𝔫 over (43,), ℓ = 5: not reached
+  u = −1·z₇, k₃ = False: 𝔫 over (113,), ℓ = 5: not reached
+  u = −1·z₇·z̄₇, k₃ = False: 𝔫 over (113,), ℓ = 5: not reached
+  u = −1·z₇·z̄₇, k₃ = True: 𝔫 over (23,), ℓ = 3: not reached
+  u = −1·z₇·z̄₇·√−7, k₃ = False: 𝔫 over (113,), ℓ = 3: not reached
+  u = −1·z₇·z̄₇·√−7, k₃ = True: 𝔫 over (43,), ℓ = 5: not reached
+  u = −1·z₇·√−7, k₃ = True: 𝔫 over (43,), ℓ = 5: not reached
+  u = −1·√−7, k₃ = False: 𝔫 over (113,), ℓ = 3: not reached
+  u = −1·√−7, k₃ = True: 𝔫 over (43,), ℓ = 5: not reached
+  u = √−7, k₃ = False: 𝔫 over (113,), ℓ = 3: not reached
+  u = √−7, k₃ = True: 𝔫 over (11,), ℓ = 5: not reached
+classes without such a run: u = z̄₇·√−7, k₃ ≡ 0, u = z₇·√−7, k₃ ≡ 0, u = −1·z̄₇, k₃ ≡ 1, u = −1·z̄₇·√−7, k₃ ≡ 0, u = −1·z₇, k₃ ≡ 1, u = −1·z₇·√−7, k₃ ≡ 0

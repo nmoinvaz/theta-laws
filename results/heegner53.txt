@@ -1,0 +1,9 @@
+# d = 7: 31 𝔫, 496 values of each weight; X_0 within 6.3e-12 up to 6.4e+01, X_1 within 9.6e-10 up to 3.2e+04, X_2 within 5.1e-29 up to 4.4e+07, X_3 within 4.4e-30 up to 1.4e+11, X_4 within 1.9e-32 up to 1.6e+14, X_5 within 2.1e-33 up to 6.4e+17, X_6 within 5.4e-35 up to 4.4e+21, X_7 within 5.5e-36 up to 1.1e+25, X_8 within 7.0e-38 up to 9.6e+28, X_9 within 1.1e-38 up to 2.7e+32, X_10 within 1.6e-39 up to 1.5e+36, X_11 within 1.8e-41 up to 2.5e+40, X_12 within 1.1e-41 up to 1.3e+44, X_13 within 2.3e-43 up to 1.1e+48, X_14 within 1.3e-44 up to 1.3e+52, X_15 within 6.3e-45 up to 9.3e+55
+(156) 9996 of 9996 pairs (ℓ, j), odd ℓ ≥ 3, in 204 runs, failing in 0
+  runs: ∇²Z_0 ≡ 4 mod 8 with ∇³Z_0 ≡ 16 mod 32 (even j) 58, with 32 | ∇³Z_0 (odd j) 46; 8 | ∇²Z_0 (no j) 100
+  where ∇²Z_0 ≡ 4 mod 8, with 1 prime: the parity at ℓ ≡ 1 mod 4 differs from ℓ ≡ 3 in 0 of 72 runs
+  where ∇²Z_0 ≡ 4 mod 8, with 2 primes: the parity at ℓ ≡ 1 mod 4 differs from ℓ ≡ 3 in 14 of 32 runs
+  control, one level up by ℓ = 3 at j mod 2: 7468 of 9996
+  control, one level up by ℓ = 3 at j mod 4: 7718 of 9996
+  control, without E_j: 6137 of 7350 pairs, failing in 70 of 150 runs
+  control, with u for u_j: 3094 of 4116 pairs, failing in 42 of 84 runs

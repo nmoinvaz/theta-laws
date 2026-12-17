@@ -1,6 +1,6 @@
 # Proofs: congruences between weights at p = 2
 
-The statements are on [cm7.md](../docs/cm7.md) and [cm8.md](../docs/cm8.md), and the notation is on [notation.md](../docs/notation.md). This page extends [weights-p-adic.md](weights-p-adic.md) to $`p = 2`$ at $`d = 7`$, where 2 splits. The finite checks are [weights-2-adic/units.py](weights-2-adic/units.py), [weights-2-adic/pairs.py](weights-2-adic/pairs.py), [weights-2-adic/reach.py](weights-2-adic/reach.py) and [weights-2-adic/reach152.py](weights-2-adic/reach152.py), with output in [proofs_weights-2-adic.txt](../results/proofs_weights-2-adic.txt), [proofs_weights-2-adic-reach.txt](../results/proofs_weights-2-adic-reach.txt) and [proofs_weights-2-adic-reach152.txt](../results/proofs_weights-2-adic-reach152.txt).
+The statements are on [cm7.md](../docs/cm7.md) and [cm8.md](../docs/cm8.md), and the notation is on [notation.md](../docs/notation.md). This page extends [weights-p-adic.md](weights-p-adic.md) to $`p = 2`$ at $`d = 7`$, where 2 splits. The finite checks are [weights-2-adic/units.py](weights-2-adic/units.py), [weights-2-adic/pairs.py](weights-2-adic/pairs.py), [weights-2-adic/reach.py](weights-2-adic/reach.py) and [weights-2-adic/reach152.py](weights-2-adic/reach152.py), [weights-2-adic/law156.py](weights-2-adic/law156.py), with output in [proofs_weights-2-adic.txt](../results/proofs_weights-2-adic.txt), [proofs_weights-2-adic-reach.txt](../results/proofs_weights-2-adic-reach.txt) and [proofs_weights-2-adic-reach152.txt](../results/proofs_weights-2-adic-reach152.txt).
 
 | Law | Status | Rests on |
 |---|---|---|
@@ -12,6 +12,10 @@ The statements are on [cm7.md](../docs/cm7.md) and [cm8.md](../docs/cm8.md), and
 | (152) | proved, citing Hida–Tilouine, with a finite check at one $`\mathfrak n`$ per class | Theorems 2 and 3: even $`\ell`$ in general, odd $`\ell`$ by class invariance and steps.py |
 | (152), odd $`Z_j`$ and $`Z_{j+n} \equiv Z_j \bmod 2^{v_2(n)+1}`$ at every $`n`$ | proved, citing Hida–Tilouine | Section 7 |
 | (152), "the bound is reached at every $`\ell`$" | proved, citing Hida–Tilouine, with a computation at one $`\mathfrak n`$ | Proposition S: Theorem 2(b) at even $`\ell`$, a period of the level at odd $`\ell`$ |
+| (156), the parity of $`j`$: one half or none, as $`\nabla^2 Z_0 \bmod 8`$ says | proved, citing Hida–Tilouine | Theorem 4(a) |
+| (156), "the half depends only on $`\ell \bmod 4`$" | proved at $`\lvert S \rvert \le 2`$, citing Hida–Tilouine; checked at $`\lvert S \rvert = 3`$ | Theorem 4(b) |
+| (156), "none where $`8 \mid \nabla^2 Z_0`$" | proved at odd $`\ell \ge \lvert S \rvert + 2`$ in 29 of the 32 classes, citing Hida–Tilouine, with a computation at one $`\mathfrak n`$ per class; checked at smaller $`\ell`$ and in 3 classes | Theorem 4(c) and Lemma 6 |
+| (156), "with one prime the same half at every $`\ell`$" | checked | not a consequence of Theorem 4's premises, by the example after it |
 
 The one input not checked line by line here is that Theorem 5.1 and Theorem II of Hida–Tilouine hold at $`p = 2`$. They state no condition on $`p`$ beyond (0.1), that $`p`$ splits; only their Theorem I and the conjecture after it ask $`p > 2`$. The representability of their moduli problems needs $`p^\alpha \ge 4`$ or an auxiliary level $`M \ge 4`$, which they assume tacitly and which holds along the tower at $`p = 2`$. Section 9 checks consequences of Theorems 1 and 2 that are stronger than (137) and (152) against the data, as evidence that nothing breaks at 2.
 
@@ -334,12 +338,43 @@ has valuation at least $`\ell + Q + (c + 2) - c = \ell + Q + 2`$. So $`\min(v(\n
 
 This rests on $`Z_0, \ldots, Z_{11}`$ at one run, from values within $`2.3 \cdot 10^{-10}`$ of an integer; as for (152), it is a computation, not a certified bound. [Reach152.lean](../lean/ThetaLaws/Weights/Reach152.lean) formalizes Lemma 7 and Proposition S, with Theorem A, Lemma 1 and the measure as hypotheses, and `reached` derives the levels at every $`\ell`$ from the residues of $`Z_0, \ldots, Z_{11}`$ mod $`2^{48}`$, which it checks by `decide +kernel`.
 
+**(156).** At odd $`\ell`$ the bound of (152) is $`\ell + 1`$, and (156) says where it is reached. Let $`G_j = (1 - \rho^j)/2`$ and $`\kappa = 1 + 2t`$, so that $`q_j = -t + \kappa G_j`$, $`q_0 = -t`$, and
+
+```math
+\frac{Z_j}{C_0} = (1 + t) P_j - \kappa (GP)_j + (-1)^j \bigl(-t P_j + \kappa (GP)_j\bigr).
+```
+
+Let $`2\mathcal C`$ be the sequences with $`v(\nabla^i f) \ge i + 1`$ at every $`i`$, and $`\ge i + 2`$ at $`i \ge 2`$. With $`T = 2 + \nabla`$, the $`U`$ of Lemma 7, $`\nabla^\ell((-1)^j f) = (-1)^{\ell + j} T^\ell f`$.
+
+**Theorem 4.** Let $`Z_0`$ be odd in a run where (152) holds, with $`\lvert S \rvert = k + e`$. Then $`\rho \equiv 1 \pmod 8`$, and:
+
+- (a) At odd $`\ell \ge 3`$, where $`\nabla^2 Z_0 \equiv 4 \pmod 8`$, $`v(\nabla^\ell Z_{j+1}) = \ell + 1`$ exactly where $`v(\nabla^\ell Z_j) \ge \ell + 2`$; where $`8 \mid \nabla^2 Z_0`$, exactly where $`v(\nabla^\ell Z_j) = \ell + 1`$.
+- (b) Where $`\nabla^2 Z_0 \equiv 4 \pmod 8`$ and $`\lvert S \rvert \le 2`$, $`\nabla^{\ell+4} Z_j \equiv 16\, \nabla^\ell Z_j \pmod{2^{\ell+6}}`$ at every $`\ell \ge 2`$ and $`j`$.
+- (c) Where $`8 \mid \nabla^2 Z_0`$, $`\nabla^{\ell+2} Z_j \equiv 4\, \nabla^\ell Z_j \pmod{2^{\ell+4}}`$ at every $`\ell \ge \lvert S \rvert + 2`$ and $`j`$, and at odd such $`\ell`$, $`\nabla^\ell Z_0 / 2^\ell C_0 \equiv (\rho - \kappa^2)/4 \pmod 4`$.
+
+*Proof.* The $`Z_j`$ lie in $`\mathbb Z_2`$, whose residue field is $`\mathbb F_2`$; $`\mathfrak D`$'s is larger.
+
+- $`\rho \equiv 1 \pmod 8`$. By Theorem 2(c), (152) at $`\ell = 3`$ is $`\kappa^2 \equiv \rho \pmod 8`$. By the residue at even $`\ell`$ in Theorem 2, $`\nabla^2 Z_0/4 \equiv C_0 q_0 P_0 \pmod 2`$, and $`\nabla^2 Z_0/4`$ and $`C_0 P_0 = Z_0`$ lie in $`\mathbb Z_2`$, so $`t = -q_0`$ is $`\equiv 0`$ or $`1 \pmod 2`$, $`t(1 + t)`$ is even, and $`\kappa^2 = 1 + 4t(1 + t) \equiv 1 \pmod 8`$.
+- (a) $`\nabla^\ell Z_{j+1} = \nabla^\ell Z_j + \nabla^{\ell+1} Z_j`$. Both terms have $`v \ge \ell + 1`$ by (152), and by Theorem 2(b) $`v(\nabla^{\ell+1} Z_j) = \ell + 1`$ exactly where $`\nabla^2 Z_0 \equiv 4 \pmod 8`$. In $`\mathbb Z_2`$ two terms of valuation exactly $`\ell + 1`$ add to one of valuation at least $`\ell + 2`$.
+- $`GP \in 2\mathcal C`$. $`G_j = -2r \sum_{i < j} \rho^i`$ with $`\rho = 1 + 4r`$, $`r`$ even, and $`\nabla^i G = -\rho^j (\rho - 1)^i/2`$, of valuation at least $`3i - 1`$, so $`G \in 2\mathcal C`$; $`2\mathcal C \cdot \mathcal C \subseteq 2\mathcal C`$ by the split of $`\nabla^2(fg)`$ in Lemma 5.
+- $`T^4 - 16 = 32\nabla + 24\nabla^2 + 8\nabla^3 + \nabla^4`$ maps $`2\mathcal C`$, and the $`f \in \mathcal C`$ with $`v(\nabla^m f) \ge m + 2`$ from $`m = 4`$ on, into the sequences with $`v(\nabla^i) \ge i + 6`$; $`T^2 - 4 = 4\nabla + \nabla^2`$ maps $`\mathcal C`$ to $`v(\nabla^i) \ge i + 3`$ and $`2\mathcal C`$ to $`\ge i + 4`$; $`T`$ raises each bound by 1. By Lemma 7, $`v(\nabla^m P) \ge 2m - \lvert S \rvert \ge m + 2`$ from $`m = \lvert S \rvert + 2`$ on.
+- (b) $`\nabla^{\ell+4} Z_j - 16\nabla^\ell Z_j`$ is $`C_0`$ times $`(1 + t)(\nabla^{\ell+4} - 16\nabla^\ell)P - \kappa(\nabla^{\ell+4} - 16\nabla^\ell)(GP)`$ plus $`(-1)^{\ell+j} T^\ell (T^4 - 16)(-tP + \kappa GP)`$, at $`j`$. Here $`t`$ is odd, so $`1 + t`$ is even, $`v(\nabla^{\ell+4} P) \ge \ell + 6`$ as $`\lvert S \rvert \le 2`$, and $`v(16\nabla^\ell P) \ge \ell + 5`$; the $`GP`$ term has $`v \ge \ell + 6`$ by $`2\mathcal C`$, and the last by the bounds for $`T^4 - 16`$.
+- (c) The same with $`\nabla^{\ell+2} - 4\nabla^\ell`$ and $`T^2 - 4`$: $`t`$ is even, and $`v(\nabla^m P) \ge m + 2`$ at $`m = \ell`$ and $`\ell + 2`$. For the value, at odd $`\ell \ge \lvert S \rvert + 2`$ the terms in $`P`$ and $`GP`$ have $`v \ge \ell + 2`$, and $`B = qP = -tP + \kappa GP \in 2\mathcal C`$, so $`T^\ell B_0 \equiv 2^\ell (B_0 + \ell\, \nabla B_0/2) \pmod{2^{\ell+2}}`$, with $`\nabla B_0/2`$ even. With $`G_0 = 0`$, $`G_1 = (1 - \rho)/2`$ and $`\nabla P_0/2 \equiv q_0 P_0 \equiv 0 \pmod 2`$ from the proof of Theorem 2, $`\nabla^\ell Z_0/2^\ell C_0 \equiv -(B_0 + \nabla B_0/2) \equiv t + (\rho - 1)/4 \equiv (\rho - \kappa^2)/4 \pmod 4`$. ∎
+
+So at odd $`\ell \ge 3`$ the bound of (152) is reached at the $`j`$ of one parity or of none, as $`\nabla^2 Z_0 \bmod 8`$ says, and at $`j = 0`$ the residue decides the parity. At $`\lvert S \rvert \le 2`$ the parity depends only on $`\ell \bmod 4`$. Where $`8 \mid \nabla^2 Z_0`$, from $`\ell = \lvert S \rvert + 2`$ on, the bound is reached at every odd $`\ell`$ and $`j`$ or at none, as $`\rho \equiv \kappa^2 \pmod{16}`$ or not; by Lemma 6 that depends only on the class.
+
+**(156) where $`8 \mid \nabla^2 Z_0`$.** [law156.py](weights-2-adic/law156.py) finds, on the values of heegner49.py at its defaults, a run with $`Z_0`$ odd and $`8 \mid \nabla^2 Z_0`$ in 29 of the 32 classes, and at each the bound not reached at the least odd $`\ell \ge \lvert S \rvert + 2`$. So $`\rho \equiv \kappa^2 \pmod{16}`$ there, and the odd bound is reached at no odd $`\ell \ge \lvert S \rvert + 2`$ and no $`j`$, at every $`\mathfrak n`$ of these classes with $`8 \mid \nabla^2 Z_0`$. The classes $`(u, k_3) = (\bar z_7\sqrt{-7}, \text{even})`$, $`(-\bar z_7, \text{odd})`$ and $`(-z_7\sqrt{-7}, \text{even})`$ have no such run in the data. ∎
+
+What is left of (156) is checked only: at $`\ell < \lvert S \rvert + 2`$ where $`8 \mid \nabla^2 Z_0`$, the period 4 at $`\lvert S \rvert = 3`$, and the same half at every $`\ell`$ with one prime. The last does not follow from the premises of Theorem 4: over $`\mathbb Z`$, $`Z_j = (-1)^j (1 + 2j)`$ meets them with $`\lvert S \rvert = 1`$, and $`v(\nabla^\ell Z_0) = \ell + v_2(\ell + 1)`$ at odd $`\ell`$, so the bound is reached at $`\ell = 5`$ and not at $`\ell = 3`$.
+
+law156.py checks Theorem 4 on the same 204 runs: (a) at all 8,568 pairs $`(\ell, j)`$, (b) at all 4,840 pairs with $`\lvert S \rvert \le 2`$, and (c) at all 5,652; and on the 96 runs at one prime below 150 with $`j \le 31`$, at all 20,160, 18,954 and 15,282. As controls, (b) with period 2 fails at 770 of 5,720, (c) at $`\ell < \lvert S \rvert + 2`$ fails at 288 of 2,148, and without $`E_j`$ (a), (b) and (c) fail at 1,289 of 6,300, 1,898 of 3,795 and 1,994 of 4,010.
+
 ## 8. What the statements could become
 
 - (137) holds at every pair $`0 \le j < j'`$, not only $`j' \le 4`$ (Theorem 1), and the display holds at every pair with $`j' - j`$ even when the Euler factors are kept.
 - In (152), "$`Z_{j+n} \equiv Z_j \pmod{2^{v_2(n)+1}}`$ at $`n \le 4`$" holds at every $`n`$, by Section 7, without (152).
 - In (152), the bound at even $`\ell`$ is reached either at every even $`\ell`$ and $`j`$ of a run or at none, as $`\nabla^2 Z_0 \bmod 8`$ says (Theorem 2).
-- In (152), the bound at odd $`\ell`$ is reached at every odd $`\ell \le 31`$ of a run or at none, in all 96 runs of reach152.py. Proposition S proves only the period $`2^{c+1}`$.
+- In (152), the bound at odd $`\ell`$ is reached at every odd $`\ell \le 31`$ of a run or at none at $`j = 0`$, in all 96 runs of reach152.py; (156) says where, and Theorem 4 proves part of it.
 
 ## 9. The checks
 
@@ -350,3 +385,4 @@ Output is in [proofs_weights-2-adic.txt](../results/proofs_weights-2-adic.txt), 
 - [steps.py](weights-2-adic/steps.py): Theorem 2 and the finite part of (152), above.
 - [reach.py](weights-2-adic/reach.py), output in [proofs_weights-2-adic-reach.txt](../results/proofs_weights-2-adic-reach.txt): the witnesses of Proposition R. As controls, the least prime with $`\rho \ge 1`$ has $`\delta_0(u) > 0`$ in all 31 classes that have one below 3,000, and the least with $`\rho = 0`$ and $`m \ge 1`$ has $`\delta_1(-u) > 0`$ in all 14 classes with a good place.
 - [reach152.py](weights-2-adic/reach152.py), output in [proofs_weights-2-adic-reach152.txt](../results/proofs_weights-2-adic-reach152.txt), on the 96 runs with $`Z_0`$ odd at one prime below 150 with $`j \le 31`$: the witnesses of Proposition S, 18 runs with $`c = 2`$ and 14 with $`c = 3`$, each also with $`v(\nabla Z_0) = v(\nabla^2 Z_0) = 2`$; and the period itself at all 1,560 pairs $`(\ell, \ell + 2^{c+1})`$ in all 96 runs. As controls, without $`E_j`$ the period fails in 39 of 69 runs, and the odd bound is not reached in 38 of 56 runs with $`c = 2`$ and 26 of 40 with $`c = 3`$. With $`u`$ for $`u_j`$ the sequence has the same shape, and the period holds there too.
+- [law156.py](weights-2-adic/law156.py), output in [proofs_weights-2-adic-law156.txt](../results/proofs_weights-2-adic-law156.txt) and [proofs_weights-2-adic-law156-deep.txt](../results/proofs_weights-2-adic-law156-deep.txt): Theorem 4 and the witnesses of (156) where $`8 \mid \nabla^2 Z_0`$, above.
