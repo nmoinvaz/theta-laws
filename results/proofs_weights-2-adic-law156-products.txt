@@ -1,0 +1,45 @@
+# d = 7: 96 𝔫, 1536 values of each weight; X_0 within 8.4e-12 up to 1.1e+02, X_1 within 7.6e-09 up to 1.7e+05, X_2 within 2.0e-27 up to 5.6e+08, X_3 within 1.8e-28 up to 2.3e+12, X_4 within 4.3e-30 up to 1.3e+16, X_5 within 2.2e-31 up to 6.6e+19, X_6 within 6.5e-32 up to 6.3e+23
+# 0 runs with Z_0 odd and j ≤ 7 at least, 0 classes
+(a) at odd ℓ ≥ 3, alternation or constancy in j: 0 of 0
+(b) period 4 where ∇²Z_0 ≡ 4 mod 8, |S| ≤ 2: 0 of 0
+(c) period 2 where 8 | ∇²Z_0, ℓ ≥ |S| + 2: 0 of 0
+controls:
+  (b) with period 2: 0 of 0
+  (b) where |S| = 3: 0 of 0
+  (c) at ℓ < |S| + 2: 0 of 0
+  without E_j: (a) 0 of 0, (b) 0 of 0, (c) 0 of 0
+  with u for u_j: (a) 0 of 0, (b) 0 of 0, (c) 0 of 0
+classes with a run where 8 | ∇²Z_0: 32 of 32; bound not reached at the least odd ℓ ≥ |S| + 2, so ρ ≡ κ² mod 16, at 32
+  u = 1, k₃ ≡ 0: 𝔫 over (23, 127), ℓ = 5: not reached
+  u = 1, k₃ ≡ 1: 𝔫 over (11, 37), ℓ = 5: not reached
+  u = z̄₇, k₃ ≡ 0: 𝔫 over (11, 23), ℓ = 5: not reached
+  u = z̄₇, k₃ ≡ 1: 𝔫 over (11, 29), ℓ = 5: not reached
+  u = z̄₇·√−7, k₃ ≡ 0: 𝔫 over (11, 71), ℓ = 5: not reached
+  u = z̄₇·√−7, k₃ ≡ 1: 𝔫 over (11, 29), ℓ = 5: not reached
+  u = z₇, k₃ ≡ 0: 𝔫 over (11, 23), ℓ = 5: not reached
+  u = z₇, k₃ ≡ 1: 𝔫 over (11, 37), ℓ = 5: not reached
+  u = z₇·z̄₇, k₃ ≡ 0: 𝔫 over (11, 67), ℓ = 5: not reached
+  u = z₇·z̄₇, k₃ ≡ 1: 𝔫 over (11, 29), ℓ = 5: not reached
+  u = z₇·z̄₇·√−7, k₃ ≡ 0: 𝔫 over (11, 71), ℓ = 5: not reached
+  u = z₇·z̄₇·√−7, k₃ ≡ 1: 𝔫 over (11, 29), ℓ = 5: not reached
+  u = z₇·√−7, k₃ ≡ 0: 𝔫 over (11, 43), ℓ = 5: not reached
+  u = z₇·√−7, k₃ ≡ 1: 𝔫 over (11, 233), ℓ = 5: not reached
+  u = −1, k₃ ≡ 0: 𝔫 over (11, 23), ℓ = 5: not reached
+  u = −1, k₃ ≡ 1: 𝔫 over (23, 29), ℓ = 5: not reached
+  u = −1·z̄₇, k₃ ≡ 0: 𝔫 over (23, 71), ℓ = 5: not reached
+  u = −1·z̄₇, k₃ ≡ 1: 𝔫 over (37, 43), ℓ = 5: not reached
+  u = −1·z̄₇·√−7, k₃ ≡ 0: 𝔫 over (11, 43), ℓ = 5: not reached
+  u = −1·z̄₇·√−7, k₃ ≡ 1: 𝔫 over (11, 53), ℓ = 5: not reached
+  u = −1·z₇, k₃ ≡ 0: 𝔫 over (23, 71), ℓ = 5: not reached
+  u = −1·z₇, k₃ ≡ 1: 𝔫 over (11, 29), ℓ = 5: not reached
+  u = −1·z₇·z̄₇, k₃ ≡ 0: 𝔫 over (11, 23), ℓ = 5: not reached
+  u = −1·z₇·z̄₇, k₃ ≡ 1: 𝔫 over (23, 29), ℓ = 5: not reached
+  u = −1·z₇·z̄₇·√−7, k₃ ≡ 0: 𝔫 over (23, 71), ℓ = 5: not reached
+  u = −1·z₇·z̄₇·√−7, k₃ ≡ 1: 𝔫 over (11, 53), ℓ = 5: not reached
+  u = −1·z₇·√−7, k₃ ≡ 0: 𝔫 over (29, 37), ℓ = 5: not reached
+  u = −1·z₇·√−7, k₃ ≡ 1: 𝔫 over (23, 29), ℓ = 5: not reached
+  u = −1·√−7, k₃ ≡ 0: 𝔫 over (23, 71), ℓ = 5: not reached
+  u = −1·√−7, k₃ ≡ 1: 𝔫 over (11, 53), ℓ = 5: not reached
+  u = √−7, k₃ ≡ 0: 𝔫 over (11, 71), ℓ = 5: not reached
+  u = √−7, k₃ ≡ 1: 𝔫 over (11, 109), ℓ = 5: not reached
+classes without such a run: 

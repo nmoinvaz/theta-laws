@@ -14,6 +14,9 @@ is reached at no odd ℓ ≥ |S| + 2 at any 𝔫 of the class with 8 | ∇²Z_0.
 Controls: (b) with period 2 in place of 4, (b) where |S| = 3, (c) at ℓ < |S| + 2, and (b) and (c) on the
 sequences without E_j and with u for u_j of heegner50.py.
 
+Witnesses come from runs of any length that reach ℓ = |S| + 2 or |S| + 3. At the primes below 150, the runs with
+Z_0 odd in six classes all have ∇²Z_0 ≡ 4 mod 8, and products of two primes supply witnesses there.
+
 usage: uv run -q --with numpy --with cypari2 --with mpmath python proofs/weights-2-adic/law156.py
        [options of heegner49.py] [--load PREFIX]
 """
@@ -84,20 +87,19 @@ def main():
     for (ps, rs, k3), D in sorted(by.items()):
         for u in sorted(D):
             Z = run(ps, rs, k3, D, u, good)
-            if len(Z) < 8:
-                continue
             e = int(int(("√−7" in u) + k3) % 2 == 0)
             s = len(ps) + e
             cls = (u, k3 % 2)
+            n = s + 2 + (s + 3) % 2                                         # the least odd ℓ ≥ |S| + 2
+            if n < len(Z) and dv(nab(Z, 2, 0), 3) and cls not in wit:
+                wit[cls] = (ps, u, k3, n, dv(nab(Z, n, 0), n + 2))
+            if len(Z) < 8:
+                continue
             classes.add(cls)
             c["runs"] += 1
             checks(Z, s, c, "ok")
             checks(run(ps, rs, k3, D, u, good, with_e=False), s, c, "no E")
             checks(run(ps, rs, k3, D, u, good, alt=False), s, c, "no alt")
-            if dv(nab(Z, 2, 0), 3):
-                n = s + 2 + (s + 3) % 2                                     # the least odd ℓ ≥ |S| + 2
-                if n < len(Z) and cls not in wit:
-                    wit[cls] = (ps, u, k3, n, dv(nab(Z, n, 0), n + 2))
     print(f"# {c['runs']} runs with Z_0 odd and j ≤ 7 at least, {len(classes)} classes")
     for key, label in (("a", "(a) at odd ℓ ≥ 3, alternation or constancy in j"),
                        ("b", "(b) period 4 where ∇²Z_0 ≡ 4 mod 8, |S| ≤ 2"),
@@ -113,8 +115,9 @@ def main():
     print(f"classes with a run where 8 | ∇²Z_0: {len(wit)} of 32; bound not reached at the least odd ℓ ≥ |S| + 2, so "
           f"ρ ≡ κ² mod 16, at {sum(1 for w in wit.values() if w[4])}")
     for cls, (ps, u, k3, n, ok) in sorted(wit.items()):
-        print(f"  u = {u}, k₃ = {k3}: 𝔫 over {ps}, ℓ = {n}: {'not reached' if ok else 'REACHED'}")
-    print("classes without such a run: " + ", ".join(f"u = {u}, k₃ ≡ {k}" for u, k in sorted(classes - set(wit))))
+        print(f"  u = {u}, k₃ ≡ {int(k3) % 2}: 𝔫 over {ps}, ℓ = {n}: {'not reached' if ok else 'REACHED'}")
+    rest = sorted({(u, k) for u in heegner49.U for k in (0, 1)} - set(wit))
+    print("classes without such a run: " + ", ".join(f"u = {u}, k₃ ≡ {k}" for u, k in rest))
 
 
 if __name__ == "__main__":

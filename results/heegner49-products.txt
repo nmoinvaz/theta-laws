@@ -1,0 +1,45 @@
+# d = 7: 96 𝔫, 1536 values of each weight, γ_d = ±3; X_0 within 8.4e-12 up to 1.1e+02, X_1 within 7.6e-09 up to 1.7e+05, X_2 within 2.0e-27 up to 5.6e+08, X_3 within 1.8e-28 up to 2.3e+12, X_4 within 4.3e-30 up to 1.3e+16, X_5 within 2.2e-31 up to 6.6e+19, X_6 within 6.5e-32 up to 6.3e+23
+(146) d = 7, j = 3: 768 of 768; controls, no j 89, X₀ for X₁/p 193, C(j, (j − 1)/2) 89, of 768
+(146) d = 7, j = 5: 768 of 768; controls, no j 89, X₀ for X₁/p 193, C(j, (j − 1)/2) 89, of 768
+# (146) d = 7: 1536 of 1536; controls, no j 178, X₀ for X₁/p 386, C(j, (j − 1)/2) 178, of 1536
+(149) d = 7, n = 1, bound 1: 645 of 645; control, bound + 1 0
+(149) d = 7, n = 2, bound 1: 645 of 645; control, bound + 1 89
+(149) d = 7, n = 3, bound 2: 645 of 645; control, bound + 1 14
+(149) d = 7, n = 4, bound 2: 645 of 645; control, bound + 1 93
+(149) d = 7, n = 5, bound 3: 645 of 645; control, bound + 1 17
+(149) d = 7, n = 6, bound 3: 645 of 645; control, bound + 1 90
+# (149) d = 7: 3870 of 3870; control, bound + 1 303
+(147) d = 7, mod p^2: G_d ≡ 17, at 645 of 645; next best digit 0
+(147) d = 7, mod p^3: G_d ≡ 66, at 645 of 645; next best digit 0
+# (147) control, j ↦ 0 − j: mod p^2 105 of 645, mod p^3 3 of 645
+# (147) control, j ↦ -2 − j: mod p^2 105 of 645, mod p^3 3 of 645
+# (147) d = 7, mod p², E_j ≡ E₀ + j(j + 1)/2 (E₁ − E₀): 3225 of 3225; controls, linear 445, j² 445, of 3225
+(150) d = 7, p = 3, j = 0: bound 0 at 1536 of 1536, bound + 1 at 417; least 0 at 1119; stated 0, (145) 0
+(150) d = 7, p = 3, j = 1: bound 0 at 1536 of 1536, bound + 1 at 417; least 0 at 1119; stated 0, (145) 0
+(150) d = 7, p = 3, j = 2: bound 0 at 1536 of 1536, bound + 1 at 413; least 0 at 1123; stated 0, (145) 0
+(150) d = 7, p = 3, j = 3: bound 1 at 1536 of 1536, bound + 1 at 957; least 1 at 579; stated 1, (145) 1
+(150) d = 7, p = 3, j = 4: bound 0 at 1536 of 1536, bound + 1 at 417; least 0 at 1119; stated 0, (145) 0
+(150) d = 7, p = 3, j = 5: bound 0 at 1536 of 1536, bound + 1 at 417; least 0 at 1119; stated 0, (145) 0
+(150) d = 7, p = 3, j = 6: bound 1 at 1536 of 1536, bound + 1 at 1536; least 2 at 1125; stated 2, (145) 2
+# (150) d = 7, p = 3: bound at 10752 of 10752; least as stated at 7 of 7 weights, = (145) at 7; least 0001002
+(151) d = 7, p = 3, B_p² ≡ ±1, m = 1: 2238 of 2238; controls, without N^((p+1)m/2) 2238, B_p² for B_p^(2m) 2238, without j! C(j, m)/j₀! 2238, B_p for B_p² 2238, E_(p+1)(c₄, c₆) for B_p 2238
+# (151) d = 7, p = 3: B_p ≡ 1, B_p² ≡ ±1; most common at m = 1 from the data ±1
+(150) d = 7, p = 5, j = 0: bound 0 at 1536 of 1536, bound + 1 at 309; least 0 at 1227; stated 0, (145) 0
+(150) d = 7, p = 5, j = 1: bound 0 at 1536 of 1536, bound + 1 at 253; least 0 at 1283; stated 0, (145) 0
+(150) d = 7, p = 5, j = 2: bound 0 at 1536 of 1536, bound + 1 at 338; least 0 at 1198; stated 0, (145) 0
+(150) d = 7, p = 5, j = 3: bound 0 at 1536 of 1536, bound + 1 at 265; least 0 at 1271; stated 0, (145) 0
+(150) d = 7, p = 5, j = 4: bound 0 at 1536 of 1536, bound + 1 at 245; least 0 at 1291; stated 0, (145) 0
+(150) d = 7, p = 5, j = 5: bound 1 at 1536 of 1536, bound + 1 at 903; least 1 at 633; stated 1, (145) 1
+(150) d = 7, p = 5, j = 6: bound 0 at 1536 of 1536, bound + 1 at 309; least 0 at 1227; stated 0, (145) 0
+# (150) d = 7, p = 5: bound at 10752 of 10752; least as stated at 7 of 7 weights, = (145) at 7; least 0000010
+(151) d = 7, p = 5, B_p² ≡ ±1, m = 1: 1227 of 1227; controls, without N^((p+1)m/2) 633, B_p² for B_p^(2m) 1227, without j! C(j, m)/j₀! 1227, B_p for B_p² 0, E_(p+1)(c₄, c₆) for B_p 1227
+# (151) d = 7, p = 5: B_p ≡ 3, B_p² ≡ ±1; most common at m = 1 from the data ±1
+# (148) d = 7, p = 11: 0 classes with p ∤ Z₀, Z_m ≢ ±Z₀ mod p at 0; E_(p−1)(c₄/36, c₆/216) ≡ 4, t² ≡ E_(p−1)² yes
+(150) d = 7, p = 13, j = 0: bound 0 at 1536 of 1536, bound + 1 at 266; least 0 at 1270; stated 0, (145) 0
+(150) d = 7, p = 13, j = 1: bound 0 at 1536 of 1536, bound + 1 at 93; least 0 at 1443; stated 0, (145) 0
+(150) d = 7, p = 13, j = 2: bound 0 at 1536 of 1536, bound + 1 at 116; least 0 at 1420; stated 0, (145) 0
+(150) d = 7, p = 13, j = 3: bound 0 at 1536 of 1536, bound + 1 at 104; least 0 at 1432; stated 0, (145) 0
+(150) d = 7, p = 13, j = 4: bound 0 at 1536 of 1536, bound + 1 at 119; least 0 at 1417; stated 0, (145) 0
+(150) d = 7, p = 13, j = 5: bound 0 at 1536 of 1536, bound + 1 at 125; least 0 at 1411; stated 0, (145) 0
+(150) d = 7, p = 13, j = 6: bound 0 at 1536 of 1536, bound + 1 at 206; least 0 at 1330; stated 0, (145) 0
+# (150) d = 7, p = 13: bound at 10752 of 10752; least as stated at 7 of 7 weights, = (145) at 7; least 0000000

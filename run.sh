@@ -98,6 +98,9 @@ uv run --with numpy --with cypari2 --with mpmath python laws/heegner53.py --load
 uv run --with numpy --with cypari2 --with mpmath python laws/heegner53.py $deep --load "$h49/deep" 2>&1 | grep -v "PARI stack" > results/heegner53-deep.txt
 uv run -q --with numpy --with cypari2 --with mpmath python proofs/weights-2-adic/law156.py --load "$h49/n" 2>&1 | grep -v "PARI stack" > results/proofs_weights-2-adic-law156.txt
 uv run -q --with numpy --with cypari2 --with mpmath python proofs/weights-2-adic/law156.py $deep --load "$h49/deep" 2>&1 | grep -v "PARI stack" > results/proofs_weights-2-adic-law156-deep.txt
+prod="--fields 7 --max 0 --max2 3000 --maxhi 0"
+uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner49.py --jobs 4 $prod --dump "$h49/prod" 2>&1 | grep -v "PARI stack" > results/heegner49-products.txt
+uv run -q --with numpy --with cypari2 --with mpmath python proofs/weights-2-adic/law156.py $prod --load "$h49/prod" 2>&1 | grep -v "PARI stack" > results/proofs_weights-2-adic-law156-products.txt
 uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner51.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner51.txt
 uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner51.py --jobs 4 --top 31 --max 150 --max2 0 --max3 0 2>&1 | grep -v "PARI stack" > results/heegner51-deep.txt
 uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner52.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner52.txt

@@ -10,30 +10,30 @@ controls:
   without E_j: (a) 11976 of 14490, (b) 9094 of 14040, (c) 6339 of 10611
   with u for u_j: (a) 5040 of 7560, (b) 8012 of 8424, (c) 2214 of 4320
 classes with a run where 8 | ∇²Z_0: 26 of 32; bound not reached at the least odd ℓ ≥ |S| + 2, so ρ ≡ κ² mod 16, at 26
-  u = 1, k₃ = False: 𝔫 over (137,), ℓ = 5: not reached
-  u = 1, k₃ = True: 𝔫 over (71,), ℓ = 3: not reached
-  u = z̄₇, k₃ = False: 𝔫 over (113,), ℓ = 5: not reached
-  u = z̄₇, k₃ = True: 𝔫 over (23,), ℓ = 3: not reached
-  u = z̄₇·√−7, k₃ = True: 𝔫 over (11,), ℓ = 5: not reached
-  u = z₇, k₃ = False: 𝔫 over (113,), ℓ = 5: not reached
-  u = z₇, k₃ = True: 𝔫 over (23,), ℓ = 3: not reached
-  u = z₇·z̄₇, k₃ = False: 𝔫 over (137,), ℓ = 5: not reached
-  u = z₇·z̄₇, k₃ = True: 𝔫 over (71,), ℓ = 3: not reached
-  u = z₇·z̄₇·√−7, k₃ = False: 𝔫 over (113,), ℓ = 3: not reached
-  u = z₇·z̄₇·√−7, k₃ = True: 𝔫 over (11,), ℓ = 5: not reached
-  u = z₇·√−7, k₃ = True: 𝔫 over (11,), ℓ = 5: not reached
-  u = −1, k₃ = False: 𝔫 over (113,), ℓ = 5: not reached
-  u = −1, k₃ = True: 𝔫 over (23,), ℓ = 3: not reached
-  u = −1·z̄₇, k₃ = False: 𝔫 over (113,), ℓ = 5: not reached
-  u = −1·z̄₇·√−7, k₃ = True: 𝔫 over (43,), ℓ = 5: not reached
-  u = −1·z₇, k₃ = False: 𝔫 over (113,), ℓ = 5: not reached
-  u = −1·z₇·z̄₇, k₃ = False: 𝔫 over (113,), ℓ = 5: not reached
-  u = −1·z₇·z̄₇, k₃ = True: 𝔫 over (23,), ℓ = 3: not reached
-  u = −1·z₇·z̄₇·√−7, k₃ = False: 𝔫 over (113,), ℓ = 3: not reached
-  u = −1·z₇·z̄₇·√−7, k₃ = True: 𝔫 over (43,), ℓ = 5: not reached
-  u = −1·z₇·√−7, k₃ = True: 𝔫 over (43,), ℓ = 5: not reached
-  u = −1·√−7, k₃ = False: 𝔫 over (113,), ℓ = 3: not reached
-  u = −1·√−7, k₃ = True: 𝔫 over (43,), ℓ = 5: not reached
-  u = √−7, k₃ = False: 𝔫 over (113,), ℓ = 3: not reached
-  u = √−7, k₃ = True: 𝔫 over (11,), ℓ = 5: not reached
+  u = 1, k₃ ≡ 0: 𝔫 over (137,), ℓ = 5: not reached
+  u = 1, k₃ ≡ 1: 𝔫 over (71,), ℓ = 3: not reached
+  u = z̄₇, k₃ ≡ 0: 𝔫 over (113,), ℓ = 5: not reached
+  u = z̄₇, k₃ ≡ 1: 𝔫 over (23,), ℓ = 3: not reached
+  u = z̄₇·√−7, k₃ ≡ 1: 𝔫 over (11,), ℓ = 5: not reached
+  u = z₇, k₃ ≡ 0: 𝔫 over (113,), ℓ = 5: not reached
+  u = z₇, k₃ ≡ 1: 𝔫 over (23,), ℓ = 3: not reached
+  u = z₇·z̄₇, k₃ ≡ 0: 𝔫 over (137,), ℓ = 5: not reached
+  u = z₇·z̄₇, k₃ ≡ 1: 𝔫 over (71,), ℓ = 3: not reached
+  u = z₇·z̄₇·√−7, k₃ ≡ 0: 𝔫 over (113,), ℓ = 3: not reached
+  u = z₇·z̄₇·√−7, k₃ ≡ 1: 𝔫 over (11,), ℓ = 5: not reached
+  u = z₇·√−7, k₃ ≡ 1: 𝔫 over (11,), ℓ = 5: not reached
+  u = −1, k₃ ≡ 0: 𝔫 over (113,), ℓ = 5: not reached
+  u = −1, k₃ ≡ 1: 𝔫 over (23,), ℓ = 3: not reached
+  u = −1·z̄₇, k₃ ≡ 0: 𝔫 over (113,), ℓ = 5: not reached
+  u = −1·z̄₇·√−7, k₃ ≡ 1: 𝔫 over (43,), ℓ = 5: not reached
+  u = −1·z₇, k₃ ≡ 0: 𝔫 over (113,), ℓ = 5: not reached
+  u = −1·z₇·z̄₇, k₃ ≡ 0: 𝔫 over (113,), ℓ = 5: not reached
+  u = −1·z₇·z̄₇, k₃ ≡ 1: 𝔫 over (23,), ℓ = 3: not reached
+  u = −1·z₇·z̄₇·√−7, k₃ ≡ 0: 𝔫 over (113,), ℓ = 3: not reached
+  u = −1·z₇·z̄₇·√−7, k₃ ≡ 1: 𝔫 over (43,), ℓ = 5: not reached
+  u = −1·z₇·√−7, k₃ ≡ 1: 𝔫 over (43,), ℓ = 5: not reached
+  u = −1·√−7, k₃ ≡ 0: 𝔫 over (113,), ℓ = 3: not reached
+  u = −1·√−7, k₃ ≡ 1: 𝔫 over (43,), ℓ = 5: not reached
+  u = √−7, k₃ ≡ 0: 𝔫 over (113,), ℓ = 3: not reached
+  u = √−7, k₃ ≡ 1: 𝔫 over (11,), ℓ = 5: not reached
 classes without such a run: u = z̄₇·√−7, k₃ ≡ 0, u = z₇·√−7, k₃ ≡ 0, u = −1·z̄₇, k₃ ≡ 1, u = −1·z̄₇·√−7, k₃ ≡ 0, u = −1·z₇, k₃ ≡ 1, u = −1·z₇·√−7, k₃ ≡ 0
