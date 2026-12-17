@@ -81,7 +81,8 @@ def table29b : List (Nat × Int × Rat) :=
 
 /-- **Step 4, the tables.** First line: at `d = 5, 13, 17`, `w(d) = J(d) - 2K(d)` counted here, and at each row
 `4r(3 - (d/3)) = c₂ w(d)²`. Second line: `I(n) - J(n)` counted here and `4r(3 - (n/3))√(n/|D|) = (I - J)²`, with
-`√(n/|D|) = ½`. The rows fill the 4 and the 12 classes, each once. -/
+`√(n/|D|) = ½`. The rows fill the 4 and the 12 classes, each once.
+Weaker: the values of `r` and `w(1) = 2/3` are data, not computed; the counts are recomputed. -/
 theorem table29_ok :
     table29a.all (fun (d, w, r) => sqfreeB d && d % 3 != 0 &&
         (d == 1 || w == ((cntBox Jform d 9 4 3 - 2 * cntBox Kform d 9 3 2 : Int) : Rat)) &&
@@ -168,7 +169,8 @@ theorem w_table {w : Nat → Rat} (hS : Step1w w) : ∀ row ∈ table29a, w row.
   · rw [hS.2 17 (sqfree_of_B (by decide) (by decide)) (by decide) (by decide)]; exact e17
 
 /-- **(29), first line**: `4(3 - (d/3)) Λ₊(d) = c₂ w(d)²` at every squarefree `d > 0`, `d ≡ 1 (mod 4)`, prime to 3,
-and so `= c₂ (J(d) - 2K(d))²` at `d > 1` by `Step1w`. -/
+and so `= c₂ (J(d) - 2K(d))²` at `d > 1` by `Step1w`.
+Weaker: `Λ₊`, `Λ₋` and `w` are any functions that satisfy `Waldspurger29`, `Step1w` and `ModSym29`. -/
 theorem law29_first {Λp Λm w : Nat → Rat} (hW : Waldspurger29 Λp Λm w) (hS : Step1w w) (hM : ModSym29 Λp Λm)
     {d : Nat} (hs : Sqfree d) (h4 : d % 4 = 1) (h3 : d % 3 ≠ 0) :
     4 * ((3 - leg3 d : Int) : Rat) * Λp d = ((c2 d : Int) : Rat) * w d ^ 2 := by
@@ -202,7 +204,8 @@ theorem law29_first {Λp Λm w : Nat → Rat} (hW : Waldspurger29 Λp Λm w) (hS
   grind
 
 /-- **(29), first line in counts**: `4(3 - (d/3)) Λ₊(d) = c₂ (J(d) - 2K(d))²` at every squarefree `d > 1`,
-`d ≡ 1 (mod 4)`, prime to 3. At `d = 1` it fails: `J(1) - 2K(1) = -2` while `w(1) = 2/3`. -/
+`d ≡ 1 (mod 4)`, prime to 3. At `d = 1` it fails: `J(1) - 2K(1) = -2` while `w(1) = 2/3`.
+Weaker in the same way as `law29_first`. -/
 theorem law29_first_counts {Λp Λm w : Nat → Rat} (hW : Waldspurger29 Λp Λm w) (hS : Step1w w)
     (hM : ModSym29 Λp Λm) {d : Nat} (hs : Sqfree d) (h1 : 1 < d) (h4 : d % 4 = 1) (h3 : d % 3 ≠ 0) :
     4 * ((3 - leg3 d : Int) : Rat) * Λp d = ((c2 d : Int) : Rat) * ((J d - 2 * K d : Int) : Rat) ^ 2 := by
@@ -212,7 +215,7 @@ theorem law29_first_counts {Λp Λm w : Nat → Rat} (hW : Waldspurger29 Λp Λm
 theorem law29_one : J 1 - 2 * K 1 = -2 := by decide +kernel
 
 /-- **(29), second line**: `4(3 - (n/3)) Λ₋(n) = (I(n) - J(n))²` at every squarefree `n > 0` prime to 3 with
-`n ≢ 3 (mod 4)`, odd or even. -/
+`n ≢ 3 (mod 4)`, odd or even. Weaker in the same way as `law29_first`. -/
 theorem law29_second {Λp Λm w : Nat → Rat} (hW : Waldspurger29 Λp Λm w) (hM : ModSym29 Λp Λm) {n : Nat}
     (hs : Sqfree n) (hn : 0 < n) (h4 : n % 4 ≠ 3) (h3 : n % 3 ≠ 0) :
     4 * ((3 - leg3 n : Int) : Rat) * Λm n = ((I n - J n : Int) : Rat) ^ 2 := by

@@ -453,7 +453,8 @@ theorem law26_first_line (H : Law26Hyp) {p : Nat} (hp : IsPrime p) (h12 : p % 12
   · rw [conv _ e1, conv _ e2]
 
 /-- the same with Step 2 as a hypothesis: if `M = ±(J - 2K)/4`, which Step 2 proves for `M = M_p/√c₂`, then `M` is
-odd exactly when `(2h)^{(p-1)/2} ≡ -1 (mod p)` -/
+odd exactly when `(2h)^{(p-1)/2} ≡ -1 (mod p)`.
+Weaker: Step 2 enters as the hypothesis `step2`, `M = ±(J - 2K)/4`, with `M` an integer. -/
 theorem law26_first_line_M (H : Law26Hyp) {p : Nat} (hp : IsPrime p) (h12 : p % 12 = 1) {a b h v M : Int}
     (hab : a * a + b * b = p) (ha : 0 < a) (hb : 0 < b) (ha2 : a % 2 = 1) (hb2 : b % 2 = 0)
     (hhv : h * h + 3 * (v * v) = p) (step2 : M = (J p - 2 * K p) / 4 ∨ M = -((J p - 2 * K p) / 4)) :
@@ -463,7 +464,7 @@ theorem law26_first_line_M (H : Law26Hyp) {p : Nat} (hp : IsPrime p) (h12 : p % 
   rcases step2 with rfl | rfl <;> omega
 
 /-- the control at `p = 13 = 3² + 2² = 1² + 3·2²`: `J = 12`, `K = 4`, so `(J - 2K)/4 = 1` is odd with `3 ∣ a`,
-and `(-3)³ ≡ -1`, `(2·1)⁶ ≡ -1 (mod 13)` -/
+and `(-3)³ ≡ -1`, `(2·1)⁶ ≡ -1 (mod 13)`. Weaker: a check at the one prime 13. -/
 theorem law26_control : J 13 = 12 ∧ K 13 = 4 ∧ ((-3 : Int) ^ 3 + 1) % 13 = 0 ∧ ((2 : Int) ^ 6 + 1) % 13 = 0 := by
   decide +kernel
 

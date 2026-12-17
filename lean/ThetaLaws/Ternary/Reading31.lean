@@ -217,7 +217,7 @@ theorem left_b (n : Nat) (x y z : Int) :
   split at hx <;> split at hy <;> split <;> split <;> split <;> split <;> split <;> omega
 
 /-- **Step 1, the left side read as counts**, at every `n`:
-`(θ₂ - θ₁₈) θ₆ θ₁₂ - 3 (θ₂ - θ₁₈) θ₃₆ θ₁₈ = Σ_{m ≡ 1 (3)} (J'(m) - 3K'(m)) q^{2m}` -/
+`(θ₂ - θ₁₈) θ₆ θ₁₂ - 3 (θ₂ - θ₁₈) θ₃₆ θ₁₈ = Σ_{m ≡ 1 (3)} (J'(m) - 3K'(m)) q^{2m}`. Not weaker: every `n`. -/
 theorem P1_reading (n : Nat) : P1 n = ind (n % 6 = 2) * (Jp (n / 2) - 3 * Kp (n / 2)) := by
   have t1 := tri_scale (A := 2) (B := 6) (C := 12) (a := 2) (b := 6) (c := 12) (s1 := 1) (s2 := 1) (s3 := 1)
     (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) n
@@ -337,7 +337,7 @@ theorem I_tri (n : Nat) : I n = Tri 1 1 36 n := by
   unfold I Tri; congr 1; funext x y z; unfold dg Iform; omega
 
 /-- **Step 1, the right side read as counts**, at every `n`:
-`e (e θ₃₆ + o (θ₉ - θ₃₆)) - θ₃₆ (e² + o²) = Σ_{n ≡ 2 (6)} (J(n) - I(n)) qⁿ` -/
+`e (e θ₃₆ + o (θ₉ - θ₃₆)) - θ₃₆ (e² + o²) = Σ_{n ≡ 2 (6)} (J(n) - I(n)) qⁿ`. Not weaker: every `n`. -/
 theorem P2_reading (n : Nat) : P2 n = ind (n % 6 = 2) * (J n - I n) := by
   have e1 : P2 n = (rhsT.map fun t => sum3 (fun x y z => t.1 * (wt t x y z * ind (dg 1 1 1 x y z = n))) n n n).sum := by
     unfold P2; congr 1; apply List.map_congr_left; intro t ht
@@ -394,7 +394,7 @@ theorem tri_box3 {a b c : Int} (ha : 1 ≤ a) (hb : 1 ≤ b) (hc : 1 ≤ c) {n :
     · simp [ind, hd] at hne
 
 /-- the left and right sides agree to `q^36`, the Sturm bound: at `n = 2, 8, …, 32` both are `J'(n/2) - 3K'(n/2)`
-and `J(n) - I(n)`, counted here, and at other `n ≤ 36` both are 0 -/
+and `J(n) - I(n)`, counted here, and at other `n ≤ 36` both are 0. Not weaker: a finite check. -/
 theorem step1_sturm_range : ∀ n, n ≤ 36 → P1 n = P2 n := by
   intro n hn
   rw [P1_reading, P2_reading]
@@ -420,7 +420,7 @@ def Sturm31F : Prop := (∀ n, n ≤ 36 → P1 n = P2 n) → ∀ n, P1 n = P2 n
 
 /-- **The second line of (31), Step 1**: `J'(m) - 3K'(m) = J(2m) - I(2m)` at every `m ≡ 1 (mod 3)`, squarefree or
 not, with `J'`, `K'`, `J`, `I` the numbers of representations by `x² + 3y² + 6z²`, `x² + 2y² + 9z²`,
-`x² + 4y² + 9z²` and `x² + y² + 36z²`. -/
+`x² + 4y² + 9z²` and `x² + y² + 36z²`. Weaker only through `Sturm31F`. -/
 theorem law31_second (hS : Sturm31F) {m : Nat} (hm : m % 3 = 1) : Jp m - 3 * Kp m = J (2 * m) - I (2 * m) := by
   have := hS step1_sturm_range (2 * m)
   rw [P1_reading, P2_reading] at this

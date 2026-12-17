@@ -40,7 +40,7 @@ cited results.
 
 Hypotheses, in `Law26Hyp`: `EulerCriterion`, `JacobiReciprocity`, `SecondSupplement` (Ireland and Rosen,
 Ch. 5) and `BiquadraticReciprocity` (Ireland and Rosen, Ch. 9, §9, Theorem 2). Step 2,
-`M_p/√c₂ = ±(J - 2K)/4`, is the hypothesis `step2` of `law26_first_line_M`.
+`M_p/√c₂ = ±(J - 2K)/4`, is the hypothesis `step2` of `law26_first_line_M`; `step2_first` proves its square.
 
 **`twists-45.md`, Steps 3–7, law (45)** (`ThetaLaws/Ternary/Forms45.lean`, `Twists45.lean`):
 
@@ -117,6 +117,8 @@ at `p` and `2p`, the periods `Ω⁺`, `Ω⁻` and the theta constant relation).
 * Steps 1–2 of `twists-45.md`: the modularity of `θ_Q` and the Hecke computations, done in PARI.
 * The period algebra of Step 5, which turns (48) into `7^{m+1} Z² ≡ 2^{6m+3} Λ`; it is real-number algebra.
 * `σ² = -2(-7)^m` at `(p/7) = -1`, which lives in `𝔽_{p²}`; `step6_fourth` takes it as a hypothesis.
+* `rvz-twists/cases.py`, (41)–(44): its ledger needs exact arithmetic in `𝒪_K` for three fields and sums over the
+  sublattices of index `2^j`, a substitution `β ↦ λβ` that `sum3_reindex` does not cover.
 -/
 
 namespace ThetaLaws.Ternary
