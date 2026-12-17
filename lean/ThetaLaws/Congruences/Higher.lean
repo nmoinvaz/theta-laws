@@ -13,9 +13,9 @@ import ThetaLaws.Congruences.PropT
   `A(u, X x^e) λ(x) H(X, x) = A(u, X)` at odd `e` and `A(u, X x^e) = A(u, X)` at even `e`, implies
   `A(u, X) Λ = 1` at every `D`, by induction on the number of primes.
 
-The finite checks themselves, the 2,048 triples of `quartic_root.py` and the 414,305,280 cases of
-`sextic_root.py`, are not formalized: their inputs are Gauss sums in `ℚ(ζ₅₁₂)` and `ℚ(ζ₄₈₆)` and Tamagawa numbers
-from Tate's algorithm in PARI. `propS_induction` takes them as the hypotheses `sexticRoot_one`, `sexticRoot_odd`
+The 2,048 triples of `quartic_root.py` are checked in `Quartic.lean`, and Lemmas J and P and the first claim of
+Proposition Q are in `PropQ.lean`. The 414,305,280 cases of `sextic_root.py` are not formalized: their inputs are
+Gauss sums in `ℚ(ζ₄₈₆)` and Tamagawa numbers from Tate's algorithm in PARI. `propS_induction` takes them as the hypotheses `sexticRoot_one`, `sexticRoot_odd`
 and `sexticRoot_even`.
 -/
 
