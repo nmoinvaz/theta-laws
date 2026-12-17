@@ -85,6 +85,7 @@ def coordOK : Bool :=
 * `mul_left` and `symm`: [Neukirch, V (3.2)], bimultiplicativity and `(a, b)(b, a) = 1`. On classes, `mul_left`
   also uses [Neukirch, II (5.5)] (Hensel): `1 + 8𝒪_𝔭 ⊂ 1 + 4𝔭 ⊂ K_𝔭^{*2}`, so that the class of a product is that
   of the product of classes. This is the step of Lemma C at 2, in `proofs/root-numbers.md`.
+  It is stated for units only: on all codes it fails, as the code 0 absorbs every product.
 * `pari_nfhilbert`: the symbol on the basis `ϖ, g₁, g₂, g₃` is `F.gram`, as computed by PARI's `nfhilbert`
   (`gram.py` and `gram2.py` in the scratch directory, the symbol of `local.py`).
 
@@ -92,7 +93,8 @@ Neukirch, *Algebraic Number Theory*, Springer 1999. -/
 structure Symbol2 where
   hb : Nat × Nat → Nat × Nat → Nat
   bit_lt : ∀ a b, hb a b < 2
-  mul_left : ∀ a b c, hb (a.1 + b.1, F.mul a.2 b.2) c = (hb a c + hb b c) % 2
+  mul_left : ∀ a b c, a.2 ∈ F.units → b.2 ∈ F.units → c.2 ∈ F.units →
+    hb (a.1 + b.1, F.mul a.2 b.2) c = (hb a c + hb b c) % 2
   symm : ∀ a b, hb a b = hb b a
   pari_nfhilbert : ∀ i j, i < 4 → j < 4 → hb (F.bcls i) (F.bcls j) = F.G i j
 
@@ -113,58 +115,109 @@ theorem monomial_lt (e : Nat) : F.monomial e < 64 := by
   simp only [List.foldl]
   split <;> (try split) <;> (try split) <;> first | exact F.mul_lt _ _ | omega
 
+/-- the units mod 8 contain 1 and the basis, and are closed under products -/
+def unitsOK : Bool :=
+  F.units.contains 1 && F.basis.all (F.units.contains ·)
+    && F.units.all fun y => F.units.all fun z => F.units.contains (F.mul y z)
+
+theorem one_mem (hu : F.unitsOK = true) : 1 ∈ F.units := by
+  unfold unitsOK at hu
+  simp only [Bool.and_eq_true, List.contains_iff_mem] at hu
+  exact hu.1.1
+
+theorem mul_mem (hu : F.unitsOK = true) {y z : Nat} (hy : y ∈ F.units) (hz : z ∈ F.units) :
+    F.mul y z ∈ F.units := by
+  unfold unitsOK at hu
+  simp only [Bool.and_eq_true] at hu
+  have := List.all_eq_true.1 (List.all_eq_true.1 hu.2 y hy) z hz
+  simpa only [List.contains_iff_mem] using this
+
+theorem basis_mem (hu : F.unitsOK = true) (i : Nat) : F.basis.getD i 1 ∈ F.units := by
+  rw [List.getD_eq_getElem?_getD]
+  cases h : F.basis[i]? with
+  | none => exact F.one_mem hu
+  | some x =>
+    unfold unitsOK at hu
+    simp only [Bool.and_eq_true] at hu
+    have := List.all_eq_true.1 hu.1.2 x (List.mem_of_getElem? h)
+    simpa only [Option.getD_some, List.contains_iff_mem] using this
+
+theorem bcls_mem (hu : F.unitsOK = true) (i : Nat) : (F.bcls i).2 ∈ F.units := by
+  unfold bcls
+  split
+  · exact F.one_mem hu
+  · exact F.basis_mem hu _
+
+theorem step_mem (hu : F.unitsOK = true) {acc : Nat} (h : acc ∈ F.units) (c : Prop) [Decidable c] (i : Nat) :
+    (if c then F.mul acc (F.basis.getD i 1) else acc) ∈ F.units := by
+  split
+  · exact F.mul_mem hu h (F.basis_mem hu i)
+  · exact h
+
+theorem monomial_mem (hu : F.unitsOK = true) (e : Nat) : F.monomial e ∈ F.units := by
+  unfold monomial
+  simp only [List.foldl]
+  exact F.step_mem hu (F.step_mem hu (F.step_mem hu (F.one_mem hu) _ _) _ _) _ _
+
 namespace Symbol2
 
 variable {F} (S : F.Symbol2)
 
-theorem hb_one (b : Nat × Nat) : S.hb (0, 1) b = 0 := by
-  have h := S.mul_left (0, 1) (0, 1) b
+theorem hb_one (hu : F.unitsOK = true) (b : Nat × Nat) (hb : b.2 ∈ F.units) : S.hb (0, 1) b = 0 := by
+  have h := S.mul_left (0, 1) (0, 1) b (F.one_mem hu) (F.one_mem hu) hb
   have h1 : F.mul 1 1 = 1 := F.mul_one_left (by omega)
   simp only [Nat.add_zero, h1] at h
   have := S.bit_lt (0, 1) b
   omega
 
-theorem hb_sq (s : Nat) (b : Nat × Nat) : S.hb (0, F.mul s s) b = 0 := by
-  have h := S.mul_left (0, s) (0, s) b
+theorem hb_sq (s : Nat) (b : Nat × Nat) (hs : s ∈ F.units) (hb : b.2 ∈ F.units) : S.hb (0, F.mul s s) b = 0 := by
+  have h := S.mul_left (0, s) (0, s) b hs hs hb
   simp only [Nat.add_zero] at h
   have := S.bit_lt (0, s) b
   omega
 
-theorem hb_step (acc : Nat) (e i : Nat) (b : Nat × Nat) :
+theorem hb_step (hu : F.unitsOK = true) (acc : Nat) (e i : Nat) (b : Nat × Nat) (hacc : acc ∈ F.units)
+    (hb : b.2 ∈ F.units) :
     S.hb (0, if e / 2 ^ i % 2 = 1 then F.mul acc (F.basis.getD i 1) else acc) b
       = (S.hb (0, acc) b + bit e i * S.hb (F.bcls (i + 1)) b) % 2 := by
-  have hb := S.bit_lt (0, acc) b
+  have hb' := S.bit_lt (0, acc) b
   unfold bit bcls
   simp only [Nat.add_one_ne_zero, ↓reduceIte, Nat.add_sub_cancel]
   by_cases h : e / 2 ^ i % 2 = 1
   · simp only [h, ↓reduceIte, Nat.one_mul]
-    have := S.mul_left (0, acc) (0, F.basis.getD i 1) b
+    have := S.mul_left (0, acc) (0, F.basis.getD i 1) b hacc (F.basis_mem hu i) hb
     simpa using this
   · simp only [h, ↓reduceIte]
     have : e / 2 ^ i % 2 = 0 := by omega
     rw [this]
     omega
 
-theorem hb_monomial (e : Nat) (b : Nat × Nat) :
+theorem hb_monomial (hu : F.unitsOK = true) (e : Nat) (b : Nat × Nat) (hb : b.2 ∈ F.units) :
     S.hb (0, F.monomial e) b = (bit e 0 * S.hb (F.bcls 1) b + bit e 1 * S.hb (F.bcls 2) b
       + bit e 2 * S.hb (F.bcls 3) b) % 2 := by
   unfold monomial
   simp only [List.foldl]
-  rw [S.hb_step, S.hb_step, S.hb_step, S.hb_one]
+  have h0 := F.one_mem hu
+  have h1 := F.step_mem hu h0 (e / 2 ^ 0 % 2 = 1) 0
+  have h2 := F.step_mem hu h1 (e / 2 ^ 1 % 2 = 1) 1
+  rw [S.hb_step hu _ _ _ _ h2 hb, S.hb_step hu _ _ _ _ h1 hb, S.hb_step hu _ _ _ _ h0 hb, S.hb_one hu b hb]
   simp only [Nat.zero_add, Nat.reduceAdd]
   omega
 
 /-- the symbol at `(α, y)` is the sum of the symbols of the basis over its coordinates -/
-theorem hb_coord (hc : F.coordOK = true) {α y : Nat} (hα : α < 2) (hy : y ∈ F.units) (b : Nat × Nat) :
+theorem hb_coord (hc : F.coordOK = true) (hu : F.unitsOK = true) {α y : Nat} (hα : α < 2) (hy : y ∈ F.units)
+    (b : Nat × Nat) (hb : b.2 ∈ F.units) :
     S.hb (α, y) b = (bit (α + 2 * F.coordU y) 0 * S.hb (F.bcls 0) b + bit (α + 2 * F.coordU y) 1 * S.hb (F.bcls 1) b
       + bit (α + 2 * F.coordU y) 2 * S.hb (F.bcls 2) b + bit (α + 2 * F.coordU y) 3 * S.hb (F.bcls 3) b) % 2 := by
   unfold coordOK at hc
   have hy' := List.all_eq_true.1 hc y hy
   simp only [Bool.and_eq_true, decide_eq_true_eq, List.any_eq_true, beq_iff_eq] at hy'
-  obtain ⟨_, s, _, hs⟩ := hy'
+  obtain ⟨_, s, hsu, hs⟩ := hy'
   have hunit : S.hb (0, y) b = S.hb (0, F.monomial (F.coordU y)) b := by
-    have h := S.mul_left (0, F.monomial (F.coordU y)) (0, F.mul s s) b
-    simp only [Nat.add_zero, hs, S.hb_sq] at h
+    have h := S.mul_left (0, F.monomial (F.coordU y)) (0, F.mul s s) b (F.monomial_mem hu _)
+      (F.mul_mem hu hsu hsu) hb
+    rw [S.hb_sq s b hsu hb] at h
+    simp only [Nat.add_zero, hs] at h
     have := S.bit_lt (0, F.monomial (F.coordU y)) b
     omega
   have hy64 : y < 64 := by
@@ -176,12 +229,12 @@ theorem hb_coord (hc : F.coordOK = true) {α y : Nat} (hα : α < 2) (hy : y ∈
   have b2 : bit (α + 2 * F.coordU y) 2 = bit (F.coordU y) 1 := by unfold bit; omega
   have b3 : bit (α + 2 * F.coordU y) 3 = bit (F.coordU y) 2 := by unfold bit; omega
   rw [b0, b1, b2, b3]
-  have hm := S.hb_monomial (F.coordU y) b
+  have hm := S.hb_monomial hu (F.coordU y) b hb
   have h0 := S.bit_lt (F.bcls 0) b
   rcases (by omega : α = 0 ∨ α = 1) with rfl | rfl
   · rw [hunit, hm]
     omega
-  · have h := S.mul_left (1, 1) (0, y) b
+  · have h := S.mul_left (1, 1) (0, y) b (F.one_mem hu) hy hb
     rw [F.mul_one_left hy64] at h
     have e0 : F.bcls 0 = (1, 1) := rfl
     simp only at h
@@ -190,16 +243,16 @@ theorem hb_coord (hc : F.coordOK = true) {α y : Nat} (hα : α < 2) (hy : y ∈
 
 /-- **Lemma C at `𝔭`.** For units `y, z` and `α, β < 2`, `(ϖ^α y, ϖ^β z)_𝔭` is the Gram form of their coordinates,
 which is what the class check computes. -/
-theorem eq_hil (hc : F.coordOK = true) (hg : F.gramOK = true) {α β y z : Nat} (hα : α < 2) (hβ : β < 2)
+theorem eq_hil (hc : F.coordOK = true) (hg : F.gramOK = true) (hu : F.unitsOK = true) {α β y z : Nat} (hα : α < 2) (hβ : β < 2)
     (hy : y ∈ F.units) (hz : z ∈ F.units) :
     S.hb (α, y) (β, z) = F.hil (α + 2 * F.coordU y) (β + 2 * F.coordU z) := by
   have hrow : ∀ k, k < 4 → S.hb (F.bcls k) (β, z) = (bit (β + 2 * F.coordU z) 0 * F.G 0 k
       + bit (β + 2 * F.coordU z) 1 * F.G 1 k + bit (β + 2 * F.coordU z) 2 * F.G 2 k
       + bit (β + 2 * F.coordU z) 3 * F.G 3 k) % 2 := by
     intro k hk
-    rw [S.symm, S.hb_coord hc hβ hz, S.pari_nfhilbert 0 k (by omega) hk, S.pari_nfhilbert 1 k (by omega) hk,
+    rw [S.symm, S.hb_coord hc hu hβ hz _ (F.bcls_mem hu k), S.pari_nfhilbert 0 k (by omega) hk, S.pari_nfhilbert 1 k (by omega) hk,
       S.pari_nfhilbert 2 k (by omega) hk, S.pari_nfhilbert 3 k (by omega) hk]
-  rw [S.hb_coord hc hα hy, hrow 0 (by omega), hrow 1 (by omega), hrow 2 (by omega), hrow 3 (by omega)]
+  rw [S.hb_coord hc hu hα hy (β, z) hz, hrow 0 (by omega), hrow 1 (by omega), hrow 2 (by omega), hrow 3 (by omega)]
   have hcu : F.coordU y < 8 := by
     unfold coordOK at hc
     have := List.all_eq_true.1 hc y hy
@@ -227,7 +280,7 @@ def symG (a b : Nat × Nat) : Nat := F.hil (a.1 % 2 + 2 * F.coordU a.2) (b.1 % 2
 def valid (c : Nat × Nat) : Bool := c.1 < 2 && F.units.contains c.2
 
 /-- the finite facts behind `eq_hil` -/
-def dataOK : Bool := F.coordOK && F.gramOK
+def dataOK : Bool := F.coordOK && F.gramOK && F.unitsOK
 
 theorem Symbol2.eq_symG {F : Two} (S : F.Symbol2) (hd : F.dataOK = true) {a b : Nat × Nat}
     (ha : F.valid a = true) (hb : F.valid b = true) : S.hb a b = F.symG a b := by
@@ -240,7 +293,7 @@ theorem Symbol2.eq_symG {F : Two} (S : F.Symbol2) (hd : F.dataOK = true) {a b : 
   unfold symG
   simp only
   rw [Nat.mod_eq_of_lt ha.1, Nat.mod_eq_of_lt hb.1]
-  exact S.eq_hil hd.1 hd.2 ha.1 hb.1 ha.2 hb.2
+  exact S.eq_hil hd.1.1 hd.1.2 hd.2 ha.1 hb.1 ha.2 hb.2
 
 end Two
 

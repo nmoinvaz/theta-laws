@@ -61,7 +61,7 @@ theorem signsWith_congr (hd : F.domOK = true) {sym sym' : Nat × Nat → Nat × 
     H (0, sqd) (0, x) z2 z2 hs hx]
 
 theorem Symbol2.signsWith_eq {F : Inert} (S : F.Symbol2) (hc : F.coordOK = true) (hg : F.gramOK = true)
-    (hd : F.domOK = true) (zb : Nat) : F.signsWith S.hb zb = F.signsWith F.symG zb := by
+    (hu : F.unitsOK = true) (hd : F.domOK = true) (zb : Nat) : F.signsWith S.hb zb = F.signsWith F.symG zb := by
   apply F.signsWith_congr hd
   intro a b ha hb hya hyb
   obtain ⟨α, y⟩ := a
@@ -70,7 +70,7 @@ theorem Symbol2.signsWith_eq {F : Inert} (S : F.Symbol2) (hc : F.coordOK = true)
   unfold symG
   simp only
   rw [Nat.mod_eq_of_lt ha, Nat.mod_eq_of_lt hb]
-  exact S.eq_hil hc hg ha hb hya hyb
+  exact S.eq_hil hc hg hu ha hb hya hyb
 
 end Inert
 
@@ -90,8 +90,8 @@ into `signsAt`. `d = 7` and `d = 2` are not formalized. -/
 theorem signs_inert (F : Inert) (hF : F ∈ [F11, F19, F43, F67, F163]) (S : F.Symbol2) (zb : Nat)
     (lemmaA_zetaE_sq : zb = 1) : F.signsWith S.hb zb = true := by
   subst lemmaA_zetaE_sq
-  obtain ⟨hc, hg, hd⟩ := data_of F hF
-  rw [S.signsWith_eq hc hg hd]
+  obtain ⟨hc, hg, hu, hd⟩ := data_of F hF
+  rw [S.signsWith_eq hc hg hu hd]
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hF
   rcases hF with rfl | rfl | rfl | rfl | rfl
   · exact signs_d11
