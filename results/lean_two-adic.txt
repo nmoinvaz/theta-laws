@@ -47,7 +47,9 @@ Redei3            0.42 s
 Lemma12Cases     22.45 s
 Lemma12           1.21 s
 Laws12            0.41 s
-total          1595.00 s
+Model12          22.66 s
+ModelInert        0.98 s
+total          1618.64 s
 
 # #print axioms, every theorem of the library
 
@@ -497,3 +499,19 @@ total          1595.00 s
 'ThetaLaws.TwoAdic.lemma12' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.redei3_law' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.cases3_laws' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.cases3_oneOK' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Case3.setting' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Case3.setting_one' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.citedY_twistY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.redei3_law_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.mem01' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lt2_of_mem' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.psi0_even' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.law72_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.law74_consistent_43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.law74_consistent_163' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.lemma15_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.laws15_witness' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lemma15_laws_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.law81_consistent' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.law81_module_consistent' depends on axioms: [propext]

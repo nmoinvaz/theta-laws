@@ -41,6 +41,8 @@ import ThetaLaws.TwoAdic.Redei3
 import ThetaLaws.TwoAdic.Lemma12Cases
 import ThetaLaws.TwoAdic.Lemma12
 import ThetaLaws.TwoAdic.Laws12
+import ThetaLaws.TwoAdic.Model12
+import ThetaLaws.TwoAdic.ModelInert
 
 /-!
 # The finite parts of the 2-adic proofs
@@ -150,8 +152,6 @@ the classes and the Hilbert symbol itself and only checks PARI's values. Every c
   `rank R = k + q − δ`, and elsewhere `L = 0` or `v₂ ≥ f + ρ`. `cases7_laws`: the lines are (83), (84), (93)–(102).
 * `kerN_shear`, `kerN_shear7`, `lemma11_sign`: changing `t` adds `m δᵀ` to the core and shears the column of `−1`,
   so at every `k` the Selmer kernel at the line's `t` is the kernel at `t = a` and at `t = a'`.
-* `redei7_law_consistent`: the hypotheses of `redei7_law` hold together at every case and floor, with one prime
-  where both Selmer matrices at the line's `t` have one kernel size, so `lemma11` and `redei7_law` are not vacuous.
 
 **Lemma 12, (111)–(115), (118) over `ℚ(√−3)`** (`Redei3.lean`, `Lemma12Cases.lean`, `Lemma12.lean`, `Laws12.lean`,
 `redei3.py`):
@@ -164,6 +164,17 @@ the classes and the Hilbert symbol itself and only checks PARI's values. Every c
 * `lemma12`, `redei3_law`: from `Lemma12Setting`, `CitedY` and `lemma3`, `|ker M| = 4^ρ`; the value is at the floor
   `g` exactly where `M` (or `M̂`) is invertible, and elsewhere `L = 0` or `v₂(Y_u) ≥ g + 2ρ`. `cases3_laws`: the
   lines are (111)–(115).
+
+**The hypotheses can hold** (`Model11.lean`, `Model12.lean`, `ModelInert.lean`): each law theorem's hypotheses are
+met together, with `Cited` or `CitedY` at every floor, so none is vacuous.
+
+* `redei7_law_consistent`, `redei3_law_consistent`: at every case of Lemmas 11 and 12, one prime with the case's
+  bits.
+* `law72_consistent`: Lemma 7 at every field and class; `Ψ₀` is even at all of them.
+* `law74_consistent_43`, `law74_consistent_163`: Lemma 14 at every class.
+* `lemma15_laws_consistent`: each law of `Laws15.lean`, at each field, has a setting in its domain with `Ψ` even.
+* `law81_consistent`, `law81_module_consistent`: (81) in class A with `dim Sel₂ = 5` and 3 and in class B, and the
+  module step with `L ≠ 0` and `L = 0`.
 
 ## Weaker than the written proof
 
