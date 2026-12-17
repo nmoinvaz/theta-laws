@@ -2,6 +2,7 @@ import ThetaLaws.Integrality.Basic
 import ThetaLaws.Integrality.CorollaryS
 import ThetaLaws.Integrality.Phases
 import ThetaLaws.Integrality.TheoremI
+import ThetaLaws.Integrality.LemmaE
 import ThetaLaws.Integrality.Axioms
 
 /-!
@@ -51,6 +52,16 @@ ring; `TheoremI.Ge v x m` reads `v(x) ≥ m`, with `v(0) = ∞`.
   `2^{3f/4}` against `2^{-f}`), `TheoremI.part2_good` (`μ = 1`).
 * **Part 3**: `TheoremI.part3`, `v(∏_e L(φ_e, 1)/c_E) ≥ -f/2` and `π̄_𝔭^{-f/2} ∏_e Y_e ∈ 𝔇`, using
   `Phases.gauss_prod`.
+
+## Lemma E, the torsion formula (`LemmaE.lean`)
+
+* **The telescoping**: `LemmaE.telescoping`, `N E_1(Q) = -Σ_{i=1}^{N-2} A(iQ, Q)` from the cocycle
+  `E_1(u + v) = E_1(u) + E_1(v) + A(u, v)` (`rubin_7_12`) and `E_1((N-1)Q) = -E_1(Q)`.
+* **The chord and the tangent**: `LemmaE.chord`, `(℘'(u) - ℘'(v))/(2(℘(u) - ℘(v))) = λ + a_1/2`, and `LemmaE.tangent`,
+  `℘''/(2℘') = λ + a_1/2`, from `℘ = x + b_2/12`, `℘' = 2y + a_1 x + a_3`, `℘'' = 6℘² - g_2/2`.
+* **The model**: `LemmaE.weierstrass`, `℘'² = 4℘³ - g_2 ℘ - g_3` on the curve, with `g_2 = c_4/12`, `g_3 = c_6/216`.
+* **The sum**: `LemmaE.lemmaE`, `2N Y_e = -μ Σ_t ξ'_e(t) Σ_i λ'_{t,i}`, the `a'_1` terms summing to 0: the form
+  `TheoremI.part2_product` takes as `lemmaE_slopes`.
 
 `Axioms.lean` prints the axioms of each main theorem.
 -/

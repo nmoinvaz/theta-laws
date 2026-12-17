@@ -1,11 +1,12 @@
 lean/ThetaLaws/Integrality: core Lean v4.34.1, no Mathlib
 
 elaboration time of each module, imports prebuilt (lake env lean <file>):
-  ThetaLaws.Integrality.Basic                 1.1 s
-  ThetaLaws.Integrality.CorollaryS            3.6 s
-  ThetaLaws.Integrality.Phases                2.3 s
-  ThetaLaws.Integrality.TheoremI              2.6 s
-  ThetaLaws.Integrality                       0.8 s
+  ThetaLaws.Integrality.Basic                 0.9 s
+  ThetaLaws.Integrality.CorollaryS            3.2 s
+  ThetaLaws.Integrality.LemmaE                2.0 s
+  ThetaLaws.Integrality.Phases                2.5 s
+  ThetaLaws.Integrality.TheoremI              2.4 s
+  ThetaLaws.Integrality                       1.1 s
 
 axioms (lake env lean ThetaLaws/Integrality/Axioms.lean):
   'ThetaLaws.Integrality.CorollaryS.a_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -38,7 +39,12 @@ axioms (lake env lean ThetaLaws/Integrality/Axioms.lean):
   'ThetaLaws.Integrality.TheoremI.part2_two' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Integrality.TheoremI.part2_good' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Integrality.TheoremI.part3' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.LemmaE.telescoping' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.LemmaE.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.LemmaE.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.LemmaE.weierstrass' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.LemmaE.lemmaE' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 uses of native_decide: 0
 uses of sorry: 0
-load average while timing: 115.51 110.56 107.72
+load average while timing: 159.00 123.45 112.85
