@@ -8,7 +8,7 @@ The statements are on [cm5.md](../docs/cm5.md), [cm6.md](../docs/cm6.md) and [cm
 | (136) at $`j = 1, 2`$ | proved, citing Tate and Neukirch | the same |
 | (132) | proved, citing Tate and Neukirch | Proposition T and Lemma C; local.py at the 8 classes mod $`4\sqrt{-2}`$ |
 | (133) over $`\mathbb Q(i)`$ | proved, citing Tate and Neukirch | Proposition T and Lemma C; local.py at the 8 classes mod 8 |
-| (133) over $`\mathbb Q(\sqrt{-3})`$ | proved assuming $`\chi_0`$ of eisenstein.py is the character of $`y^2 = x^3 + 1`$, citing Tate and Neukirch | the same, at the 48 classes mod 24; eisenstein.py fits $`\chi_0`$ to $`a_p`$ at the split $`p < 20000`$ |
+| (133) over $`\mathbb Q(\sqrt{-3})`$ | proved, citing Tate, Neukirch and Ireland–Rosen | the same, at the 48 classes mod 24; Lemma E and chi0.py: the $`\chi_0`$ of eisenstein.py is the character of $`y^2 = x^3 + 1`$ |
 | (127) | no route found: not carried out; the Jacobi-sum extension of Proposition T and the match with $`f`$ at the primes over 2 and 3 remain | last section |
 | (130) | no route found: not carried out; the Jacobi-sum extension of Proposition T and the match with $`f`$ at the primes over 2 and 3 remain | last section |
 
@@ -16,6 +16,7 @@ References:
 
 - [Tate], J. Tate, Number theoretic background, Proc. Sympos. Pure Math. 33 (1979), part 2, 3–26, [PDF](https://ncatlab.org/nlab/files/TateNumberTheory.pdf). We use (3.1.2), (3.2.5), (3.2.6.1)–(3.2.6.3), (3.5.2) and (3.5.4).
 - [Neukirch], J. Neukirch, Algebraic Number Theory, Springer 1999. We use the Hilbert symbol of Ch. V §3: its properties (3.2), the tame formula (3.4), and the reciprocity law VI (8.1), $`\prod_v (a, b)_v = 1`$ for $`a, b \in K^*`$.
+- [IR], K. Ireland and M. Rosen, A Classical Introduction to Modern Number Theory, 2nd ed., Springer 1990. We use Gauss and Jacobi sums, Ch. 8 §§2–3, and the cubic reciprocity law, Ch. 9 §3, Theorem 1.
 
 ## Setting
 
@@ -120,7 +121,22 @@ Over $`\mathbb Q(i)`$, from gaussian.py, $`\chi = \chi_0 \varepsilon`$, with $`\
 
 Over $`\mathbb Q(\sqrt{-3})`$, from eisenstein.py, $`\chi = \chi_0 \varepsilon`$ mod 24, with $`\chi_0`$ of order 6 fitted to the $`a_p`$ of $`y^2 = x^3 + 1`$, $`\lambda`$ primary by $`\chi_0(\lambda) = 1`$, and $`\varepsilon(-1) = (-1/\mathfrak n)`$. Here $`w = 1`$, $`\mathfrak M' = 24`$, and there are 48 primary classes. All 384 values hold exactly. Without $`(-\sqrt{-3}/\mathfrak n)`$, 192 do.
 
-At both fields the script checks $`\varepsilon = \prod_{v \in S}(u, \cdot)_v`$ on the primary classes, and the sign of $`\varepsilon`$ on units. This is the character of the definition, by reciprocity. The law is proved for the character that eisenstein.py uses. That $`\chi_0`$ is the character of $`y^2 = x^3 + 1`$ rests on its fit, which takes at each $`p`$ the first unit $`\zeta`$ with $`\mathrm{Tr}(\zeta\lambda) = a_p`$ and asserts one value per class. No step checks that this $`\zeta`$ is unique at some prime of each class.
+At both fields the script checks $`\varepsilon = \prod_{v \in S}(u, \cdot)_v`$ on the primary classes, and the sign of $`\varepsilon`$ on units. This is the character of the definition, by reciprocity. The law is proved for the character that eisenstein.py uses, and Lemma E shows that it is the character of $`y^2 = x^3 + 1`$.
+
+**Lemma E.** Let $`\psi_0((\beta)) = \chi_0(\beta)\beta`$ with $`\chi_0`$ the table of eisenstein.py, and let $`E: y^2 = x^3 + 1`$. At every prime $`\mathfrak p`$ of degree 1 over $`p \ge 5`$, $`\psi_0(\mathfrak p)`$ generates $`\mathfrak p`$ and has trace $`a_p(E)`$. At $`p \equiv 2 \pmod 3`$, $`\psi_0((p)) = -p`$ and $`a_p = 0`$. So $`L(\psi_0, s) = L(E, s)`$, Euler factor by Euler factor.
+
+*Proof.* Let $`p \equiv 1 \pmod 3`$ and $`\mathfrak p = (\pi)`$ with $`\pi \equiv 2 \pmod 3`$. Exactly one generator is, as 1 is the only unit $`\equiv 1 \pmod 3`$. Let $`\chi`$ be the cubic character of $`\mathcal O/\mathfrak p = \mathbb F_p`$ with $`\chi(a) \equiv a^{(p-1)/3} \pmod \pi`$, $`\rho`$ the quadratic one, and $`g`$, $`J`$ the Gauss and Jacobi sums of [IR, Ch. 8].
+
+- The number of $`(x, y) \in \mathbb F_p^2`$ with $`y^2 - x^3 = 1`$ is $`\sum_{u - v = 1} (1 + \rho(u))(1 + \chi(v) + \bar\chi(v)) = p + 2\,\mathrm{Re}\, J(\chi, \rho)`$, with $`v = -t`$, $`u = 1 - t`$ and $`\chi(-1) = 1`$. With the point at infinity, $`a_p = -2\,\mathrm{Re}\, J(\chi, \rho)`$.
+- $`J(\chi, \rho) = \chi(4) J(\chi, \chi)`$. Indeed $`J(\chi, \chi) = \sum_t \chi(t)\, \#\{a : a(1-a) = t\} = \sum_t \chi(t) (1 + \rho(1 - 4t)) = \bar\chi(4) J(\chi, \rho)`$.
+- $`J(\chi, \chi) = \pi`$. By [IR, Ch. 8 §§2–3], $`g(\chi)^2 = J(\chi, \chi)\, g(\bar\chi)`$ and $`g(\chi) g(\bar\chi) = p`$, so $`g(\chi)^3 = p J(\chi, \chi)`$. Mod 3, $`g(\chi)^3 \equiv \sum_a \chi(a)^3 \zeta_p^{3a} = -1`$, so $`J \equiv -1 \pmod 3`$. Mod $`\pi`$, $`J \equiv \sum_a a^m (1 - a)^m = 0`$ with $`m = (p-1)/3`$, as $`2m < p - 1`$. As $`\lvert J \rvert^2 = p`$, $`J`$ is the generator of $`\mathfrak p`$ that is $`\equiv 2 \pmod 3`$.
+- $`\chi(4) = \bar c`$, with $`c`$ the cube root of unity $`\equiv \pi \pmod 2`$. By cubic reciprocity [IR, Ch. 9 §3, Theorem 1] for the primary primes $`\pi`$ and 2, $`\chi(2) = (2/\pi)_3 = (\pi/2)_3 \equiv \pi^{(4-1)/3} \pmod 2`$. So $`\chi(2) = c`$ and $`\chi(4) = c^2 = \bar c`$.
+
+So $`a_p = \mathrm{Tr}(-\bar c \pi)`$. For $`\beta = \zeta\pi`$ let $`F(\beta) = -\bar c\, \zeta^{-1}`$, a function of $`\beta`$ mod 6 with $`F(\beta)\beta = -\bar c \pi`$. [chi0.py](root-numbers/chi0.py) checks $`\chi_0 = F`$ at all 288 classes of $`(\mathcal O/24)^*`$, with output in [proofs_root-numbers-chi0.txt](../results/proofs_root-numbers-chi0.txt). So $`\psi_0(\mathfrak p) = -\bar c\pi`$ for every generator $`\beta`$ of $`\mathfrak p`$.
+
+At $`p \equiv 2 \pmod 3`$, $`x \mapsto x^3`$ is a bijection of $`\mathbb F_p`$, so there are $`p`$ affine points and $`a_p = 0`$. The script checks $`F(p) = -1`$ there. At 2 and 3, $`E`$ has additive reduction, as its conductor is 36. The script checks that $`F`$ is nontrivial on $`\beta \equiv 1 \pmod 3`$ and on $`\beta \equiv 1 \pmod 2`$, so $`\psi_0`$ is ramified at 2 and at $`\sqrt{-3}`$, and both Euler factors are 1. ∎
+
+A generator $`x`$ of $`\mathfrak p`$ is fixed by its trace: another one with the same trace and norm would be $`\bar x`$, which generates $`\bar{\mathfrak p} \ne \mathfrak p`$. So $`\psi_0(\mathfrak p)`$ is the Frobenius of $`E`$ at $`\mathfrak p`$, and $`\psi_0`$ is the character of $`E`$ in Deuring's sense. As a check of the transcription, chi0.py also finds $`\mathrm{Tr}\, F(\lambda)\lambda = a_p`$ at both generators of every split $`p < 3000`$.
 
 ## (127) and (130)
 
