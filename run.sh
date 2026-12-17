@@ -95,6 +95,8 @@ uv run --with numpy --with cypari2 --with mpmath python laws/heegner50.py --load
 uv run --with numpy --with cypari2 --with mpmath python laws/heegner50.py $deep --load "$h49/deep" 2>&1 | grep -v "PARI stack" > results/heegner50-deep.txt
 uv run --with numpy --with cypari2 --with mpmath python laws/heegner51.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner51.txt
 uv run --with numpy --with cypari2 --with mpmath python laws/heegner51.py --jobs 4 --top 31 --max 150 --max2 0 --max3 0 2>&1 | grep -v "PARI stack" > results/heegner51-deep.txt
+uv run --with numpy --with cypari2 --with mpmath python laws/heegner52.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner52.txt
+uv run --with numpy --with cypari2 --with mpmath python laws/heegner52.py --jobs 4 --top 31 --max 150 --max2 0 --max3 0 2>&1 | grep -v "PARI stack" > results/heegner52-deep.txt
 $py laws/eta27.py > results/eta27.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/ringclass.py > results/ringclass.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/fermat.py > results/fermat.txt
