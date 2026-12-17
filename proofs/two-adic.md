@@ -24,6 +24,7 @@ The statements are on the pages listed in the [README](../README.md#1-laws), and
 | (68) | proved, citing Burungale–Flach and Burungale–Tian | Lemma 11, Section 8 |
 | (69)–(71), (75), (76), (88)–(92) | proved, citing Burungale–Flach and Burungale–Tian | (125), Lemmas 14 and 15, [inert2.py](two_adic/inert2.py) |
 | (81) | proved, citing Cassels, Burungale–Flach and Burungale–Tian | Lemma 13, Section 7, [zeta8.py](two_adic/zeta8.py) |
+| (82) | proved, citing Fisher, Cassels, Burungale–Flach and Burungale–Tian | Lemma 13, [Section 10](two-adic-2.md#10-the-next-power-over-q2), [fisher2.py](two_adic/fisher2.py) |
 | the rest of the scope | no route found | Section 9 |
 
 One statement fails at an edge: the formula for $`a`$ in (126) at $`D = -1`$, Section 6.
@@ -365,6 +366,6 @@ As a check, the script computes the pairing at each prime directly, and it match
 ## 9. No route found
 
 - **Congruences**: those of (52), (53), (55), (56)–(63), with the signs $`H^*, n^*`$. Each gives a central value mod $`p`$ or $`\mathfrak p`$ by an Eisenstein or Hurwitz number. The BSD formula gives $`|Ш|`$, not its residue mod $`p`$, and no interpolation result found reaches these central values. The integrality of $`N(p), \tilde N`$ in (57) and (61)–(63) involves characters of order 4 and more, outside the quadratic twists here.
-- **The next power of 2**: (82), (86), (87), (110), (116), (117), (119), (122), and the third lines of (26) and (27). Each fixes the Selmer rank and asks whether $`Ш[2^\infty]`$ is killed by 2, which is the Cassels–Tate pairing on $`\mathrm{Sel}_2`$. Section 8 computes it at one prime at $`d = 7`$, where the 2-torsion is rational and the conic points lie in one fixed field. In (86), (87), (110), (116), (117), (119) and (122), at several primes, the conic point lies in a quadratic extension of $`K`$ that varies with the primes, so the reciprocity step of Section 8 gives no finite check. In (82), Lemma 13 leaves one $`\sqrt{-2}`$-Selmer class beyond the torsion, so $`\rho = 1`$ at every prime, with the 2-torsion not rational. Section 7 confirms it by a 2-descent.
+- **The next power of 2**: (86), (87), (110), (116), (117), (119), (122), and the third lines of (26) and (27). Each fixes the Selmer rank and asks whether $`Ш[2^\infty]`$ is killed by 2, which is the Cassels–Tate pairing on $`\mathrm{Sel}_2`$. Section 8 computes it at one prime at $`d = 7`$, and Section 10 of [part 2](two-adic-2.md) proves (82) with Fisher's pairing for $`\sqrt{-2}`$, where the conic points lie in fixed fields. In the others, at several primes, the conic point lies in a quadratic extension of $`K`$ that varies with the primes, so the reciprocity step gives no finite check. The third lines of (26) and (27) are at one prime, but over $`\mathbb Q`$, and they need the link from $`M_p`$ to $`Ш`$ that the first lines lack.
 - **(127), (130)–(136)**: root-number laws and weight-4 and weight-6 floors, left to another pass.
 - **(26) and (27), first and second lines**: twists over $`\mathbb Q`$ by $`p^3`$. A 2-isogeny descent over $`\mathbb Q`$ with the 2-converse might give the first lines. It was not attempted.
