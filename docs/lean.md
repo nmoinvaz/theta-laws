@@ -48,3 +48,26 @@ Where the formal statements are weaker:
 | (48), (49) at split $`p`$ | the avatars, the local factor, the periods and the sign | formalized with hypotheses | Tate (3.2.6.2), Betina–Hsieh (4.13), Euler's criterion, the sign of the Gauss sum |
 
 Lean found one display false, $`1 - \alpha/2`$ at $`j = 0`$ on weights-2-adic.md, off by a factor 2, and the residue of $`X_7`$ on weights-p-adic.md, off in sign. Both are fixed; neither changes a law.
+
+## Two-adic Selmer groups
+
+[TwoAdic.lean](../lean/ThetaLaws/TwoAdic.lean) maps each theorem to its step of [two-adic.md](../proofs/two-adic.md), and [lean_two-adic.txt](../results/lean_two-adic.txt) has the axioms of all 178 theorems and the build times. Every check is `decide +kernel`. The scripts in [lean/scripts](../lean/scripts) export PARI's local data to Lean.
+
+| Law | Step | Status | Hypotheses |
+|---|---|---|---|
+| (123)–(125) | Theorem 1, Lemmas 5 and 6, the floor | formalized with hypotheses | Burungale–Flach with Lemma 4, Cassels, Burungale–Tian |
+| (64), (69)–(76), (88)–(92) | the Selmer function $`\Psi`$ at $`d = 11, 19, 43, 67, 163`$ | formalized: Lean's $`\Psi`$ equals that of inert1.py at all 16,384 cases of each field | PARI's local data, entered: Gram matrices, $`\sigma`$, classes, images, units |
+| (72), (73), (103)–(107) at $`n = 0`$ | Lemma 7, 320 cases | formalized with hypotheses | PARI's data; the descent with Schaefer's Lemma 3.8; $`\dim \mathrm{Sel}_2 = 2\rho`$ |
+| (64), (74) | Lemma 14 at $`d = 43, 163`$ | formalized with hypotheses | the above; Dedekind–Kummer and Hilbert reciprocity; the parity of $`w`$ |
+| (69)–(71), (75), (76), (88)–(92) | Lemma 15: one sign $`\nu`$ per field, at every case and all eight generators | formalized with hypotheses | the above, and the rules of Lemma 15 for roots, classes and twists |
+| (81) | the descent over $`\mathbb Q(\zeta_8)`$ of zeta8.py | formalized with hypotheses | PARI's data at $`\mathbb Q(\zeta_8)`$; reciprocity; Schaefer; Cassels; Lemma 13; Burungale–Flach; Burungale–Tian |
+| (77)–(80) | the local facts of Lemma 13 at $`\sqrt{-2}`$, 16 classes | partly formalized: the facts, not their assembly at general $`k`$ | the laws of the Hilbert symbol; Lean recomputes the classes and symbols, and checks PARI's points |
+| (83), (84), (93)–(102), (111)–(115) | Lemmas 11 and 12 | not formalized: they need rank over $`\mathbb F_2`$ and $`\mathbb F_4`$ at general $`k`$, which core Lean lacks | — |
+
+Where the formal statements are weaker:
+
+- Lean's rank is Gaussian elimination, and Lean does not prove that it gives the dimension.
+- The reductions to $`\Psi_0`$, $`\Psi`$ and the Selmer dimension, by descent and reciprocity, are hypotheses.
+- PARI's tables are tied to the true local data only by a hypothesis. Lean checks that they are consistent, not where they come from.
+
+Lean also found that inert1.py, inert2.py and two-adic.md counted 32,768 cases per field. There are 16,384 per field; 32,768 is the total at $`d = 43`$ and 163.
