@@ -1,11 +1,10 @@
-"""Lemma 11's hypothesis `schaefer` asks one corank of six Selmer matrices: t the line's t, a or a', and iso 0, 1.
+"""Lemma 11: the six Selmer matrices, t the line's t, a or a', and iso 0, 1, have one corank.
 
-lean/ThetaLaws/TwoAdic/Laws11.lean takes, as the hypothesis `schaefer` of `Lemma11Setting`, that dim Sel_(z₇) and
-dim Sel_(z̄₇) are the coranks of `selmer_form` at the line's t and at t = a, a', each realized with its own t. Lean
-proves that the a and a' matrices agree across iso by duality, and Model11.lean gives one prime where all six agree.
-This script checks the six against the page's corank + 1 − δ at every bits and symbols with k ≤ 3 primes and at
-random ones up to k = 7. Two controls: every other t (0, b, b', m, ℓ, ℓ') gives the same corank at k = 2, so t is a
-choice of coordinates; and symbols that break reciprocity, c_ji = c_ij, make the six differ.
+Lean proves this at every k: Lemma11Sign.lean across t, as a change of t shears the column of −1, and
+Lemma11Dual.lean across iso. This script checks it numerically, against the page's corank + 1 − δ, at every
+bits and symbols with k ≤ 3 primes and at random ones up to k = 7. Two controls: every other t (0, b, b',
+m, ℓ, ℓ') gives the same corank at k = 2, so t is a choice of coordinates; and symbols that break
+reciprocity, c_ji = c_ij, make the six differ.
 
 usage: uv run -q --with numpy --with cypari2 python proofs/two_adic/schaefer7.py
 """
