@@ -201,9 +201,9 @@ L_8(k) = \frac{(2\pi/\sqrt7)^k\, \Omega^{2k-1}}{\sqrt2\, (k-1)!}\, (16\sqrt7)^{2
 - At $`\sqrt{-7}`$, Theorem F gives $`L_{-8}(k) = \frac{\pi^{2m+2}\, 2^{6m + 3/2}\, 7^{m + 1/4}}{p!} (\partial^m\eta^3)^2`$. By P7, $`\eta^6 \theta_3^{8m} = \theta_3^{8m+6}/64 = 2^{4m - 3}\, \Omega^{4m+3}/7^{m + 3/4}`$. Substituting $`\partial^m\eta^3 = T\eta^3\theta_3^{4m}`$ and $`T = Z_8(m)/(128\sqrt7)^m`$ gives the second line of (44).
 - At $`z'`$, $`y = \sqrt7/4`$, $`D' = 7`$, $`A = 2`$, and Theorem F gives $`L_{-4}(k) = \frac{\pi^{2m+2}\, 2^{2m - 3/2}\, 7^{m + 1/4}}{p!} \lvert\partial^m\eta^3(z')\rvert^2`$. By P7, $`\lvert\eta\rvert^6\lvert\theta_3\rvert^{8m} = \lvert\eta(z')\rvert^{8m+6} = 2^{2m + 3/2}\, \Omega^{4m+3}/7^{m + 3/4}`$. With $`\lvert T \rvert^2 = Z_4(m)^2/448^m`$ this is the first line. ∎
 
-**(43).** $`y = 1`$, $`D' = 4`$, $`A = 1`$, so Theorem F reads $`L = \frac{\pi^{p+1}}{\sqrt2\, \kappa\, p!}\lvert\theta_{(p)}(i)\rvert^2 \cdot 2`$ and $`Y_\chi(k) = \frac{\pi^{2p+1}\, \sqrt2}{\kappa\, \Omega^{2p+1}}\, \lvert\theta_{(p)}(i)\rvert^2`$. By P4, $`\Omega^{2p+1} = \pi^{2p+1}\theta_3(i)^{4p+2}/2^{p + 1/2}`$.
+**(43).** $`y = 1`$, $`D' = 4`$, $`A = 1`$, so Theorem F reads $`L = \frac{\pi^{p+1}}{\sqrt2\, \kappa\, p!}\lvert\theta_{(p)}(i)\rvert^2`$ and $`Y_\chi(k) = \frac{\pi^{2p+1}}{\sqrt2\, \kappa\, \Omega^{2p+1}}\, \lvert\theta_{(p)}(i)\rvert^2`$. By P4, $`\Omega^{2p+1} = \pi^{2p+1}\theta_3(i)^{4p+2}/2^{p + 1/2}`$.
 
-- $`k = 4n+1`$, $`p = 4n = 2m`$, $`\kappa = 4`$: $`Y_1 = 2^{p - 1}\, 64^m\, T_{\theta_3}(i)^2 = 2^{16n - 2}\, T^2 = 4^{n-1}\, d(n)^2`$.
+- $`k = 4n+1`$, $`p = 4n = 2m`$, $`\kappa = 4`$: $`Y_1 = 2^{p - 2}\, 64^m\, T_{\theta_3}(i)^2 = 2^{16n - 2}\, T^2 = 4^{n-1}\, d(n)^2`$.
 - $`k = 4n+2`$, $`p = 2h + 1`$ with $`h = 2n`$, $`\kappa = 4`$: $`\lvert\theta_{(p)}\rvert^2 = 4\cdot 64^h (\partial^h\eta^3)^2`$ and $`\eta(i)^6 = \theta_3(i)^6/8`$, so $`Y_1 = 2^{8h - 2}\, T_{\eta^3}(i)^2 = 4^{n-1}\, d'(n)^2`$.
 - $`k = 2m+1`$, $`\chi = (8/\cdot)`$, $`\kappa = 2`$: $`\theta_4(i)^2 = \theta_3(i)^2/\sqrt2`$, so $`Y_8 = 2^{8m - 3/2}\, T_{\theta_4}(i)^2 = e(m)^2/(2\sqrt2)`$. ∎
 
