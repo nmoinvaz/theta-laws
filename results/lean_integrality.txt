@@ -83,5 +83,5 @@ uses of native_decide: 0
 uses of sorry: 0
 load average while timing: 31.61 16.10 14.58
 
-clean build (fresh clone at 078476e, lake build ThetaLaws.Integrality, 10 jobs incl. ThetaLaws.Weights.Basic): 9.9 s wall
+clean build (fresh clone at 2fc9694, lake build ThetaLaws.Integrality, 14 jobs incl. ThetaLaws.Weights.Basic): 35.6 s wall at load ~31
 pilot: lake build ThetaLaws.Integrality.CorollaryS with Basic, at load ~100: 10 s
