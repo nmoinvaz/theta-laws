@@ -275,15 +275,15 @@ theorem rsum_unit (F : Fld) (hF : Bounded (normK F)) {u : Pt} (hu : normK F u = 
 /-! ## Weights that are periodic mod `M` -/
 
 /-- `W` is periodic mod `M` in both coordinates -/
-def Per (M : Int) (W : Pt → Int) : Prop := ∀ x y a b : Int, W (x + M * a, y + M * b) = W (x, y)
+def Per {β : Type} (M : Int) (W : Pt → β) : Prop := ∀ x y a b : Int, W (x + M * a, y + M * b) = W (x, y)
 
-theorem Per.red {M : Int} {W : Pt → Int} (h : Per M W) (w : Pt) : W w = W (w.1 % M, w.2 % M) := by
+theorem Per.red {β : Type} {M : Int} {W : Pt → β} (h : Per M W) (w : Pt) : W w = W (w.1 % M, w.2 % M) := by
   have := h (w.1 % M) (w.2 % M) (w.1 / M) (w.2 / M)
   rw [Int.emod_add_mul_ediv, Int.emod_add_mul_ediv] at this
   exact this
 
 /-- a weight identity that holds on the residues `0 ≤ a, b < M` holds everywhere -/
-theorem per_check {M : Nat} {L R : Pt → Int} (hM : 0 < M) (hL : Per M L) (hR : Per M R)
+theorem per_check {β : Type} {M : Nat} {L R : Pt → β} (hM : 0 < M) (hL : Per M L) (hR : Per M R)
     (h : ∀ a, a < M → ∀ b, b < M → L ((a : Int), (b : Int)) = R ((a : Int), (b : Int))) (w : Pt) : L w = R w := by
   rw [hL.red, hR.red]
   have e1 : w.1 % (M : Int) = ((w.1 % M).toNat : Int) := (Int.toNat_of_nonneg (Int.emod_nonneg _ (by omega))).symm
@@ -292,7 +292,8 @@ theorem per_check {M : Nat} {L R : Pt → Int} (hM : 0 < M) (hL : Per M L) (hR :
   exact h _ (by have := Int.emod_lt_of_pos w.1 (show (0 : Int) < M by omega); omega) _
     (by have := Int.emod_lt_of_pos w.2 (show (0 : Int) < M by omega); omega)
 
-theorem Per.unit {M : Int} {W : Pt → Int} (h : Per M W) (F : Fld) (u : Pt) : Per M fun a => W (mulK F u a) := by
+theorem Per.unit {β : Type} {M : Int} {W : Pt → β} (h : Per M W) (F : Fld) (u : Pt) :
+    Per M fun a => W (mulK F u a) := by
   intro x y a b
   simp only
   rw [mul_add_scale, h]
