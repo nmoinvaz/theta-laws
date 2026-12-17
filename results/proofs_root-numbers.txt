@@ -1,0 +1,48 @@
+# d = 7: 16 classes of λ mod 8 among the normalized split primes below 2969
+# d = 7: ε_u = Π_(v ∣ 2) (u, ·)_v on (O/8)* at 16 of 16 units
+(131) d = 7: exact at 256 of 256 (unit, class) pairs at j = 0; the functional equation's W agrees at 240 of 240
+    controls: without (−1)^[d ∣ N(D)] 64, without (z₇/z̄₇)^s 160
+(136) d = 7: exact at 512 of 512 (unit, class, j) at j = 1, 2; the functional equation's W agrees at 480 of 480
+    controls: without (−1)^[d ∣ N(D)] 128, without (z₇/z̄₇)^s 320
+# d = 11: 48 classes of λ mod 8 among the normalized split primes below 2971
+# d = 11: ε_u = Π_(v ∣ 2) (u, ·)_v on (O/8)* at 8 of 8 units
+(131) d = 11: exact at 384 of 384 (unit, class) pairs at j = 0; the functional equation's W agrees at 264 of 264
+    controls: without (−1)^[d ∣ N(D)] 96
+(136) d = 11: exact at 768 of 768 (unit, class, j) at j = 1, 2; the functional equation's W agrees at 528 of 528
+    controls: without (−1)^[d ∣ N(D)] 192
+# d = 19: 48 classes of λ mod 8 among the normalized split primes below 2999
+# d = 19: ε_u = Π_(v ∣ 2) (u, ·)_v on (O/8)* at 8 of 8 units
+(131) d = 19: exact at 384 of 384 (unit, class) pairs at j = 0; the functional equation's W agrees at 224 of 224
+    controls: without (−1)^[d ∣ N(D)] 96
+(136) d = 19: exact at 768 of 768 (unit, class, j) at j = 1, 2; the functional equation's W agrees at 448 of 448
+    controls: without (−1)^[d ∣ N(D)] 192
+# d = 43: 48 classes of λ mod 8 among the normalized split primes below 2971
+# d = 43: ε_u = Π_(v ∣ 2) (u, ·)_v on (O/8)* at 8 of 8 units
+(131) d = 43: exact at 384 of 384 (unit, class) pairs at j = 0; the functional equation's W agrees at 256 of 256
+    controls: without (−1)^[d ∣ N(D)] 96
+(136) d = 43: exact at 768 of 768 (unit, class, j) at j = 1, 2; the functional equation's W agrees at 512 of 512
+    controls: without (−1)^[d ∣ N(D)] 192
+# d = 67: 48 classes of λ mod 8 among the normalized split primes below 2971
+# d = 67: ε_u = Π_(v ∣ 2) (u, ·)_v on (O/8)* at 8 of 8 units
+(131) d = 67: exact at 384 of 384 (unit, class) pairs at j = 0; the functional equation's W agrees at 248 of 248
+    controls: without (−1)^[d ∣ N(D)] 96
+(136) d = 67: exact at 768 of 768 (unit, class, j) at j = 1, 2; the functional equation's W agrees at 496 of 496
+    controls: without (−1)^[d ∣ N(D)] 192
+# d = 163: 48 classes of λ mod 8 among the normalized split primes below 2999
+# d = 163: ε_u = Π_(v ∣ 2) (u, ·)_v on (O/8)* at 8 of 8 units
+(131) d = 163: exact at 384 of 384 (unit, class) pairs at j = 0; the functional equation's W agrees at 176 of 176
+    controls: without (−1)^[d ∣ N(D)] 96
+(136) d = 163: exact at 768 of 768 (unit, class, j) at j = 1, 2; the functional equation's W agrees at 352 of 352
+    controls: without (−1)^[d ∣ N(D)] 192
+# d = 2: 8 classes of λ mod 4√−2 among the normalized split primes below 2971
+# d = 2: ε_u = (u, ·)_√−2 on (O/4√−2)* at 4 of 4 units
+(132) d = 2: exact at 32 of 32 (unit, class) pairs; the functional equation's W agrees at 32 of 32
+    controls: without (√−2/𝔫) 16, without [t > 0] 28
+# d = 1: 8 classes of λ mod 8 among the primary split primes below 2969
+# d = 1: ε_u = Π_(v ∈ S) (u, ·)_v at the primary classes, and ε_u(i) = the sign, at 16 of 16 (unit, sign) checks
+(133) d = 1: exact at 32 of 32 (unit, class) pairs; the functional equation's W agrees at 32 of 32
+    controls: without the symbol at u = 1 28
+# d = 3: 48 classes of λ mod 24 among the primary split primes below 2971
+# d = 3: ε_u = Π_(v ∈ S) (u, ·)_v at the primary classes, and ε_u(−1) = the sign, at 32 of 32 (unit, sign) checks
+(133) d = 3: exact at 384 of 384 (unit, class) pairs; the functional equation's W agrees at 216 of 216
+    controls: without the symbol at u = 1 360, without (−√−3/𝔫) 192
