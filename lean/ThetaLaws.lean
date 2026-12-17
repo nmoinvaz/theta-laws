@@ -6,6 +6,7 @@ import ThetaLaws.Twist
 import ThetaLaws.Poisson
 import ThetaLaws.Congruences
 import ThetaLaws.Weights
+import ThetaLaws.TwoAdic
 
 /-!
 # The finite arithmetic behind law (19)
