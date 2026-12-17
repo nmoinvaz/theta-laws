@@ -2,7 +2,8 @@
 
 Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Each module elaborated on its own,
 `cd lean && lake env lean ThetaLaws/Ternary/<Module>.lean`, one at a time, on an M5 with 10 cores shared with
-other jobs. The first eleven were timed at load average 85.05 95.17 99.34, the last eight at 10.14 37.16 33.55:
+other jobs. The first eleven were timed at load average 85.05 95.17 99.34, the next eight at 10.14 37.16 33.55,
+and Models at 1.51 1.87 2.14:
 
 | Module | Content | Wall | CPU |
 |---|---|---|---|
@@ -25,13 +26,14 @@ other jobs. The first eleven were timed at load average 85.05 95.17 99.34, the l
 | RvzQi | Lemma B: (43) over ℚ(i) | 82.6 s | 74.5 s |
 | RvzQ3 | Lemma B: (42) over ℚ(√-3) | 70.0 s | 67.4 s |
 | RvzF | Theorem F, Step 5, every row | 1.2 s | 1.4 s |
-| total | | 585 s | 302 s |
+| Models | the hypotheses hold together | 2.3 s | 2.5 s |
+| total | | 587 s | 304 s |
 
 Wall times of the first eleven are long because the load stayed near 100; CPU time is the better measure. The
 `decide +kernel` checks dominate: Theta31 (the two sides and their readings to q^400), RvzQi and RvzQ3
 (the mod 8 certificates of Lemma B at each residue of p), Forms45 and Twists45 (Θ at the 16
 representatives of (45)), Twists29 (the counts of (29)) and Biquadratic (`law26_control` at p = 13).
-`lake build ThetaLaws.Ternary` builds all nineteen modules and the aggregator.
+`lake build ThetaLaws.Ternary` builds all twenty modules and the aggregator.
 
 #print axioms (lake env lean ThetaLaws/Ternary.lean):
 
@@ -113,3 +115,7 @@ representatives of (45)), Twists29 (the counts of (29)) and Biquadratic (`law26_
 'ThetaLaws.Ternary.Rvz.thmF_42b' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Ternary.Rvz.thmF_42c' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Ternary.Rvz.thmF_42d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Models.eulerCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Models.law45_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Models.law29_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Models.theoremF_model' depends on axioms: [propext, Classical.choice, Quot.sound]

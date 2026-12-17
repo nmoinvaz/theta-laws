@@ -17,6 +17,7 @@ import ThetaLaws.Ternary.RvzValue
 import ThetaLaws.Ternary.RvzQi
 import ThetaLaws.Ternary.RvzQ3
 import ThetaLaws.Ternary.RvzF
+import ThetaLaws.Ternary.Models
 
 /-!
 # The finite arithmetic of the ternary-form proofs
@@ -166,6 +167,22 @@ and 3 of Theorem F (RVZ (23) and (9); Hecke's Eisenstein series and RVZ (16), wi
 * `σ² = -2(-7)^m` at `(p/7) = -1`, which lives in `𝔽_{p²}`; `step6_fourth` takes it as a hypothesis.
 * In `rvz-twists.md`: Lemma H (Hermite and `∂`), Lemma P (periods, Chowla–Selberg) and the passage from
   Theorem F to the laws; so (41)–(44) themselves are not stated.
+
+**The hypotheses can hold** (`ThetaLaws/Ternary/Models.lean`). A theorem whose hypotheses contradict each other says
+nothing, and a clean build cannot tell:
+
+* `Models.eulerCriterion`: Euler's criterion, the first field of `Law26Hyp`, proved from Fermat's little theorem. The
+  other three, with `Reciprocity7`, are classical laws; `proofs/twists-28/reciprocity.py` tests each formal
+  statement over a range and finds no counterexample, while a corrupted copy of each fails.
+* `Models.law45_consistent`: `Λ = κ(cls d) Θ(d)²` satisfies `Waldspurger45` and `ModSym45` together, so the 16
+  modular-symbol values agree with Waldspurger's relation.
+* `Models.law29_consistent`: `w(1) = 2/3`, `w(d) = J(d) - 2K(d)`, `Λ₊ = c₂ w²/(4(3 - (d/3)))` and
+  `Λ₋ = (I - J)²/(4(3 - (n/3)))` satisfy `Waldspurger29`, `Step1w` and `ModSym29` together.
+* `Models.theoremF_model`: an `FHyp` over `ℚ`, with Theorem F's value.
+* Not built in Lean: `Roots` and `Step2Hyp` need a real closed field, which core Lean lacks. They hold in `ℝ`: each
+  root is the positive root of a positive number, and Step 2's relations solve in turn for `th₃` (from `theta`),
+  `Ω⁺`, `Ω⁻`, `L₁`, `L₂`, `c₂` and `g`. `HeckeSum` holds at `S = 0`. `Sturm31F` is an identity that
+  `proofs/twists-28/check28.py` tests to `q^400`. `SquareRoot51` is an open identity.
 -/
 
 namespace ThetaLaws.Ternary
@@ -253,5 +270,10 @@ namespace Rvz
 #print axioms thmF_42d
 
 end Rvz
+
+#print axioms Models.eulerCriterion
+#print axioms Models.law45_consistent
+#print axioms Models.law29_consistent
+#print axioms Models.theoremF_model
 
 end ThetaLaws.Ternary
