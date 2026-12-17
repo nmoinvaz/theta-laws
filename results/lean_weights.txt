@@ -1,9 +1,12 @@
 lean/ThetaLaws/Weights: core Lean v4.34.1, no Mathlib
 
 elaboration time of each module, imports prebuilt (lake env lean <file>):
-  ThetaLaws.Weights.Basic                     1.0 s
-  ThetaLaws.Weights.InertP                    2.6 s
-  ThetaLaws.Weights                           0.5 s
+  ThetaLaws.Weights.Basic                     2.1 s
+  ThetaLaws.Weights.Dv                        1.2 s
+  ThetaLaws.Weights.InertP                    3.0 s
+  ThetaLaws.Weights.TwoAdic                   1.8 s
+  ThetaLaws.Weights.TwoAdicSeq                2.1 s
+  ThetaLaws.Weights                           0.7 s
 
 axioms (lake env lean ThetaLaws/Weights/Axioms.lean):
   'ThetaLaws.Weights.fermat' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -39,6 +42,47 @@ axioms (lake env lean ThetaLaws/Weights/Axioms.lean):
   'ThetaLaws.Weights.InertP.Setting.u_pow_sum_r' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Weights.InertP.Setting.two_pow_sum_k' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Weights.InertP.Setting.pow_sum_k_div_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdic.lemma0' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdic.HidaTilouineIE.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdic.HidaTilouineTwistIE.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Dv.prod_sub_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Dv.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdic.lemma3_const' depends on axioms: [propext, Quot.sound]
+  'ThetaLaws.Weights.TwoAdic.lemma3_wp' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdic.lemma3_val' depends on axioms: [propext, Quot.sound]
+  'ThetaLaws.Weights.TwoAdic.lemma3_norms' does not depend on any axioms
+  'ThetaLaws.Weights.TwoAdic.lemma3_vE0' depends on axioms: [propext, Quot.sound]
+  'ThetaLaws.Weights.TwoAdic.lemmaE' does not depend on any axioms
+  'ThetaLaws.Weights.TwoAdic.lemma6_parity' does not depend on any axioms
+  'ThetaLaws.Weights.TwoAdic.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdic.delta_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdic.delta_eq' depends on axioms: [propext, Quot.sound]
+  'ThetaLaws.Weights.TwoAdic.prop2_units' does not depend on any axioms
+  'ThetaLaws.Weights.TwoAdic.e0_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdic.e0_factor_page_false' does not depend on any axioms
+  'ThetaLaws.Weights.TwoAdic.e0_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdic.six_pow' does not depend on any axioms
+  'ThetaLaws.Weights.TwoAdic.b_le' depends on axioms: [propext, Quot.sound]
+  'ThetaLaws.Weights.TwoAdicSeq.InC.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdicSeq.InC.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdicSeq.InD.mul'' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdicSeq.InC.const' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdicSeq.InC.of_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdicSeq.InC.geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdicSeq.InC.halfSeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdicSeq.two_halfSeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdicSeq.HidaTilouineSeqIE.inC' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdicSeq.InC.twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdicSeq.Zseq_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdicSeq.theorem2a' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdicSeq.theorem2_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdicSeq.theorem2_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdicSeq.theorem2_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdicSeq.theorem2b' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdicSeq.theorem2b'' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdicSeq.c_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdicSeq.theorem2c' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.TwoAdicSeq.law152' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 uses of native_decide: 0
 uses of sorry: 0

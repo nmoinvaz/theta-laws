@@ -260,15 +260,16 @@ def sgn (j : Nat) : α := if j % 2 = 0 then 1 else -1
 theorem sgn_succ (j : Nat) : (sgn (j + 1) : α) = -sgn j := by
   simp only [sgn]
   by_cases h : j % 2 = 0
-  · rw [if_neg (by omega), if_pos h]
-  · rw [if_pos (by omega), if_neg h]; grind
+  · simp only [show ¬ ((j + 1) % 2 = 0) from by omega, h, ↓reduceIte]
+  · simp only [show (j + 1) % 2 = 0 from by omega, h, ↓reduceIte]; grind
 
 theorem sgn_mul_self (j : Nat) : (sgn j : α) * sgn j = 1 := by
   simp only [sgn]; split <;> grind
 
-theorem sgn_even {j : Nat} (h : j % 2 = 0) : (sgn j : α) = 1 := by simp only [sgn, if_pos h]
+theorem sgn_even {j : Nat} (h : j % 2 = 0) : (sgn j : α) = 1 := by simp only [sgn, h, ↓reduceIte]
 
-theorem sgn_odd {j : Nat} (h : j % 2 = 1) : (sgn j : α) = -1 := by simp only [sgn, if_neg (by omega : ¬ j % 2 = 0)]
+theorem sgn_odd {j : Nat} (h : j % 2 = 1) : (sgn j : α) = -1 := by
+  simp only [sgn, show ¬ (j % 2 = 0) from by omega, ↓reduceIte]
 
 /-- `T f = 2f + ∇f`, so `T f_j = f_{j+1} + f_j` -/
 def T (f : Nat → α) (j : Nat) : α := 2 * f j + nabla f j
