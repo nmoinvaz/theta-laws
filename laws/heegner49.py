@@ -72,7 +72,7 @@ without (N𝔣N𝔫)^((p+1)m/2), with B_p² for B_p^(2m), without j! C(j, m)/j�
 E_(p+1)(c₄, c₆) for B_p. The test of (147) at j < 0 uses the Mahler series to n = J, the top j of the row, so it
 holds mod p^k for k ≤ ⌈(J + 1)/2⌉ − ⌊(J + 2)/(p + 1)⌋ by (149).
 
-usage: uv run --with numpy --with cypari2 --with mpmath python laws/heegner49.py [--max 200] [--max2 600]
+usage: uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner49.py [--max 200] [--max2 600]
        [--maxhi 600] [--top J] [--jobs 4] [--fields 7,11,...] [--dump PREFIX] [--load PREFIX]
 """
 

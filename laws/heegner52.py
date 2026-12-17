@@ -24,7 +24,7 @@ takes earlier rows of the same values.
 Controls: equality at every j at (77), (79) and (80); the matrices of the controls of heegner18.py, R_0 at (77) and
 (78), and R_β at (79) and (80).
 
-usage: uv run --with numpy --with cypari2 --with mpmath python laws/heegner52.py [--max 3000] [--max2 2000]
+usage: uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner52.py [--max 3000] [--max2 2000]
        [--max3 4000] [--top 15] [--jobs 4] [--reuse PKL] [--dump PKL | --load PKL]
 """
 

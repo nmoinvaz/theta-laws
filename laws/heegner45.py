@@ -26,7 +26,7 @@ X₁ and X₅ are computed where 3 is inert, X₅ where N𝔫 < --max5.
 Controls: (140) mod 9, X_(j+4)(−u) for X_(j+4)(u) (iu over Q(i)), and X₃ for X₄; (141) X₃(u) for X₃(−u), s = 7 at
 u = −1, and n dropped from the floor at weight 8.
 
-usage: uv run --with numpy --with cypari2 --with mpmath python laws/heegner45.py [--max 1500] [--max2 4000]
+usage: uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner45.py [--max 1500] [--max2 4000]
        [--max5 2000] [--jobs 4] [--fields 1,7,11,19,43,67,163]
 """
 

@@ -1,18 +1,32 @@
 """L(φ, j + 1) of the twist modules in fixed point: exact coefficients, cut-offs to 2^-S, for weights above 6"""
+import functools
 import math
 
 import mpmath
 import numpy as np
 
+try:
+    from gmpy2 import mpz                                   # GMP multiplies these sizes about twice as fast
+except ImportError:
+    mpz = int
+
 S = 320
 
 
+big = np.frompyfunc(mpz, 1, 1)                              # an array as an object array of mpz
+
+
 def fix(x):
-    return int(mpmath.floor(x * mpmath.mpf(2) ** S))
+    return mpz(int(mpmath.floor(x * mpmath.mpf(2) ** S)))
 
 
 def weights(c, M, j, dps):
     """Γ(j + 1, c n)/j! / n^(j+1) at 2^S, n = 1..M"""
+    return _weights(c, M, j, dps, S)
+
+
+@functools.lru_cache(maxsize=4)                             # repeated by families of one conductor, and at x = 1
+def _weights(c, M, j, dps, S):
     with mpmath.workdps(dps):
         B = 512
         q = mpmath.exp(-c)
@@ -22,11 +36,12 @@ def weights(c, M, j, dps):
         cf = fix(c)
     n = np.arange(1, M + 1)
     e = (t1[n % B] * t2[n // B]) >> S
-    nn = n.astype(object)
+    nn = big(n)
     y = nn * cf
-    s = np.full(M, 1 << S, dtype=object)
+    one = mpz(1) << S
+    s = np.full(M, one, dtype=object)
     for m in range(j, 0, -1):
-        s = (1 << S) + ((y * s) >> S) // m
+        s = one + ((y * s) >> S) // m
     return ((e * s) >> S) // nn ** (j + 1)
 
 
@@ -53,6 +68,7 @@ def lval(ns, P, Q, theta, sq, j, dps=60):
 
 def power(x, y, j, mul):
     """β^(2j+1) for β = x + y θ, exact, by mul((a, b), (c, d))"""
+    x, y = big(x), big(y)
     X, Y = x, y
     for _ in range(2 * j):
         X, Y = mul((X, Y), (x, y))

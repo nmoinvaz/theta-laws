@@ -21,7 +21,7 @@ N𝔫 < --maxhi.
 Controls: the floor plus one; the shift without (N𝔣 N𝔫)^((p+1)/2) at p = 5 and mod 9 at p = 3; and the shift where
 m_(j+p+1) > 0.
 
-usage: uv run --with numpy --with cypari2 --with mpmath python laws/heegner48.py [--max 300] [--max2 800]
+usage: uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner48.py [--max 300] [--max2 800]
        [--maxhi 400] [--jobs 4]
 """
 

@@ -20,7 +20,7 @@ products of two below --max2, with all choices of conjugates but the first.
 
 Controls: one bit more, b + 1; without m; and u for u' where j' − j is odd.
 
-usage: uv run --with numpy --with cypari2 --with mpmath python laws/heegner43.py [--max 3000] [--max2 10000]
+usage: uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner43.py [--max 3000] [--max2 10000]
        [--jobs 4]
 """
 

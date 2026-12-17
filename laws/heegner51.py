@@ -29,7 +29,7 @@ finds the least s ≥ 0 that makes 2^(s(2j+1)/4) times every value an integer an
 Controls: in (153), the condition of the other unit, 1 ∓ i for 1 ± i and 1 + i for i, and rank L = k for u = 1. In
 (154), the bound plus 1, the values unsigned, and units 1 and i in place of 1 ± i.
 
-usage: uv run --with numpy --with cypari2 --with mpmath python laws/heegner51.py [--max 2500] [--max2 1500]
+usage: uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner51.py [--max 2500] [--max2 1500]
        [--max3 4500] [--top 15] [--jobs 4] [--dump PREFIX | --load PREFIX]
 """
 

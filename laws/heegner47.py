@@ -27,7 +27,7 @@ of two below --max2, with all choices of conjugates but the first, for j ≤ 4, 
 Controls: (143) with γ_d = 1, with 2γ_d, and without j!; (144) without C(j, j/2), with γ_d for γ_d/2, and at odd j
 one power of p more.
 
-usage: uv run --with numpy --with cypari2 --with mpmath python laws/heegner47.py [--max 800] [--max2 2000]
+usage: uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner47.py [--max 800] [--max2 2000]
        [--maxhi 600] [--jobs 4]
 """
 

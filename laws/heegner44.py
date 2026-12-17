@@ -29,7 +29,7 @@ those 𝔫 are left out.
 
 Controls: (138) without E_0, and mod p²; (139) with a + 1, and at weight 4, v_p(X₁) ≥ a.
 
-usage: uv run --with numpy --with cypari2 --with mpmath python laws/heegner44.py [--max 2500] [--max2 6000]
+usage: uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner44.py [--max 2500] [--max2 6000]
        [--maxhi 1500] [--jobs 4]
 """
 

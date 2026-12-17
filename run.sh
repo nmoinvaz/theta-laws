@@ -81,22 +81,22 @@ uv run --with numpy --with cypari2 python laws/heegner39.py --jobs 4 2>&1 | grep
 uv run --with numpy --with cypari2 python laws/heegner40.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner40.txt
 uv run --with numpy --with cypari2 python laws/heegner41.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner41.txt
 uv run --with numpy --with cypari2 python laws/heegner42.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner42.txt
-uv run --with numpy --with cypari2 --with mpmath python laws/heegner43.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner43.txt
-uv run --with numpy --with cypari2 --with mpmath python laws/heegner44.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner44.txt
-uv run --with numpy --with cypari2 --with mpmath python laws/heegner45.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner45.txt
+uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner43.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner43.txt
+uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner44.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner44.txt
+uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner45.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner45.txt
 uv run --with numpy --with cypari2 --with mpmath python laws/heegner46.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner46.txt
-uv run --with numpy --with cypari2 --with mpmath python laws/heegner47.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner47.txt
-uv run --with numpy --with cypari2 --with mpmath python laws/heegner48.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner48.txt
+uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner47.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner47.txt
+uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner48.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner48.txt
 h49=$(mktemp -d)
-uv run --with numpy --with cypari2 --with mpmath python laws/heegner49.py --jobs 4 --dump "$h49/n" 2>&1 | grep -v "PARI stack" > results/heegner49.txt
+uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner49.py --jobs 4 --dump "$h49/n" 2>&1 | grep -v "PARI stack" > results/heegner49.txt
 deep="--fields 7 --top 31 --max 150 --max2 0 --maxhi 150"
-uv run --with numpy --with cypari2 --with mpmath python laws/heegner49.py --jobs 4 $deep --dump "$h49/deep" 2>&1 | grep -v "PARI stack" > results/heegner49-deep.txt
+uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner49.py --jobs 4 $deep --dump "$h49/deep" 2>&1 | grep -v "PARI stack" > results/heegner49-deep.txt
 uv run --with numpy --with cypari2 --with mpmath python laws/heegner50.py --load "$h49/n" 2>&1 | grep -v "PARI stack" > results/heegner50.txt
 uv run --with numpy --with cypari2 --with mpmath python laws/heegner50.py $deep --load "$h49/deep" 2>&1 | grep -v "PARI stack" > results/heegner50-deep.txt
-uv run --with numpy --with cypari2 --with mpmath python laws/heegner51.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner51.txt
-uv run --with numpy --with cypari2 --with mpmath python laws/heegner51.py --jobs 4 --top 31 --max 150 --max2 0 --max3 0 2>&1 | grep -v "PARI stack" > results/heegner51-deep.txt
-uv run --with numpy --with cypari2 --with mpmath python laws/heegner52.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner52.txt
-uv run --with numpy --with cypari2 --with mpmath python laws/heegner52.py --jobs 4 --top 31 --max 150 --max2 0 --max3 0 2>&1 | grep -v "PARI stack" > results/heegner52-deep.txt
+uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner51.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner51.txt
+uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner51.py --jobs 4 --top 31 --max 150 --max2 0 --max3 0 2>&1 | grep -v "PARI stack" > results/heegner51-deep.txt
+uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner52.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner52.txt
+uv run --with numpy --with cypari2 --with mpmath --with gmpy2 python laws/heegner52.py --jobs 4 --top 31 --max 150 --max2 0 --max3 0 2>&1 | grep -v "PARI stack" > results/heegner52-deep.txt
 $py laws/eta27.py > results/eta27.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/ringclass.py > results/ringclass.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/fermat.py > results/fermat.txt
@@ -153,7 +153,7 @@ S="uv run --with sympy --with mpmath python"
 } > results/proofs_cubic_theta.txt
 { echo "## proofs/quartic/comparison.py 17 41 73 89 97 113"; $U python proofs/quartic/comparison.py 17 41 73 89 97 113 2>&1 | grep -v "PARI stack"; } > results/proofs_quartic.txt
 { for f in bridge inert0 oneprime7 qi_selmer oneprime2 periods redei7 redei3 redei2 inert1 cassels7 inert2 zeta8; do echo "# proofs/two_adic/$f.py"; uv run -q --with numpy --with cypari2 python proofs/two_adic/$f.py 2>&1 | grep -v "PARI stack"; done; } > results/proofs_two_adic.txt
-uv run -q --with numpy --with cypari2 --with mpmath python proofs/weights-p-adic/constants.py 2>&1 | grep -v "PARI stack" > results/proofs_weights-p-adic.txt
+uv run -q --with numpy --with cypari2 --with mpmath --with gmpy2 python proofs/weights-p-adic/constants.py 2>&1 | grep -v "PARI stack" > results/proofs_weights-p-adic.txt
 uv run -q --with numpy --with cypari2 python proofs/weights-p-adic/sign.py 2>&1 | grep -v "PARI stack" > results/proofs_weights-p-adic-sign.txt
 uv run -q --with numpy --with cypari2 python proofs/root-numbers/local.py 2>&1 | grep -v "PARI stack" > results/proofs_root-numbers.txt
 uv run -q --with numpy --with cypari2 --with mpmath python proofs/root-numbers/chi0.py 2>&1 | grep -v "PARI stack" > results/proofs_root-numbers-chi0.txt
