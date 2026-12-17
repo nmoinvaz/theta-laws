@@ -10,12 +10,20 @@ import ThetaLaws.Ternary.Periods28
 import ThetaLaws.Ternary.Integral28
 import ThetaLaws.Ternary.Reading31
 import ThetaLaws.Ternary.Count31
+import ThetaLaws.Ternary.Moduli28
+import ThetaLaws.Ternary.Lattice
+import ThetaLaws.Ternary.RvzCount
+import ThetaLaws.Ternary.RvzValue
+import ThetaLaws.Ternary.RvzQi
+import ThetaLaws.Ternary.RvzQ3
+import ThetaLaws.Ternary.RvzF
 
 /-!
 # The finite arithmetic of the ternary-form proofs
 
 Core Lean only, no Mathlib. `proofs/twists-28.md`, `proofs/twists-29.md` and `proofs/twists-45.md` prove laws on
-`hexagonal.md` and `sqrt-7.md` through Waldspurger's theorem and reciprocity laws. Those cited theorems stay
+`hexagonal.md` and `sqrt-7.md` through Waldspurger's theorem and reciprocity laws, and `proofs/rvz-twists.md`
+proves (41)–(44) through Rodriguez Villegas–Zagier's method. Those cited theorems stay
 hypotheses: arguments named after their source, with the paper and theorem number in their docstrings. This
 library proves the parts that are the proofs' own: the counts, the class tables and the algebra that joins the
 cited results.
@@ -113,15 +121,51 @@ Hypotheses: `Waldspurger29` (Purkait, Corollary 5.2, with Steps 1–2 and Serre'
 Hypotheses: `Step2Hyp` (the first lines of (9) and (10) with `M_p`, `M'_p` from `congruent-hexagonal.md`, (29)
 at `p` and `2p`, the periods `Ω⁺`, `Ω⁻` and the theta constant relation).
 
+**`twists-28.md`, Step 4, the complex moduli** (`ThetaLaws/Ternary/Moduli28.lean`), with `ℂ` as `R × R`:
+
+* `modulus_Q`: `|Q_q|² = √n` from (7), `Q_q² = ρ g` with `|ρ| = 1` and `|g|² = n`.
+* `unit_line_iff`: a line holds up to a factor of modulus 1 exactly when its squared form holds.
+* `step4_first_moduli`, `step4_second_moduli`: (30), first line, up to its factors of modulus 1, holds exactly when
+  `Z₁(n)`; (30), second line, and (31), first line, exactly when `Z₂(n)` and `Z₃(n)`.
+
+Hypotheses: (7) as `h7`, `hρ`, `hg`; (29) at `n` and `2n` and the periods, as in `step4_first` and
+`step4_second`.
+
+**`rvz-twists.md`, Step 2 and Lemma B of Theorem F, (41)–(44)** (`ThetaLaws/Ternary/Lattice.lean`,
+`RvzCount.lean`, `RvzValue.lean`, `RvzQi.lean`, `RvzQ3.lean`). `𝒪_K = ℤ[ω]` is `ℤ²` with `ω² = dl ω - c0` for
+`ℚ(√-7)`, `ℚ(i)` and `ℚ(√-3)` (`F7`, `F4`, `F3`).
+
+* `rsum`, `rsum_sub`, `thetaO`, `thetaO_ideal`, `rsum_unit`: `Σ_{Q(v) = N} W(v)` over a box shown to hold every
+  solution, invariant under a norm-preserving bijection; `Θ_{𝒪}(tw)` and its sublattices `π𝒪_K`, by
+  `β ↦ πβ`, and the unit substitution `β ↦ uβ`.
+* `step2_RVZ`, `step2_41`, `step2_44a`, `step2_44b`, `step2_43a`, `step2_43b`, `step2_43c`, `step2_42a` …
+  `step2_42d`, `step2_42_sum`, `step2_42_cross`: the lemma of Step 2 at every `N`, each `Φ` as
+  `Σ a_t Θ_{𝒪}(t w)` with the table's `a_t`, and `Φ₂ + Φ₄ = 2Θ_{𝒪}(4w)` and `Re Φ_× = Θ_{𝒪}(4w)` for (42) at
+  `χ = 1`. The weights are checked on residues mod 4.
+* `HeckeSum`, `certify`: Lemma B from a certificate. With `D = c₁ W_θ - c₂ W_L` and
+  `Y = (1 - z) Σ_{e < E} z^e D(π^e ·) + z^E D(0)`, `z Y(πβ) = Y(β) - (1 - z) D(β)`; if also the unit average
+  of `Y` at `β` prime to `π` vanishes, `S(D) = 0`. Both are checks on `α mod 8`.
+* `Hecke7`, `Hecke4`, `Hecke3`, `zeta_two`, `zeta_four`, `zeta_unit`, `LWu_period`: Hecke's sum with
+  `z = ε_K(π) f₀(π)` and `φ_u = ε_K(u) f₀(u)`, reduced to integers of `𝒪_K` at `p mod 4` or `p mod 3`.
+* `lemmaB_RVZ`, `lemmaB_41`, `lemmaB_44a`, `lemmaB_44b`, `lemmaB_43a`, `lemmaB_43b`, `lemmaB_43c`,
+  `lemmaB_42a`, `lemmaB_42b`, `lemmaB_42c`, `lemmaB_42d`: `S_θ = κ L` at every `p`, with the table's `κ`
+  (4, 0 or 2 by `p mod 4` over `ℚ(i)`; `4/3`, and 4 or 0 by `p mod 3`, over `ℚ(√-3)`).
+* `theoremF`, `thmF_RVZ`, `thmF_41`, `thmF_44a`, `thmF_44b`, `thmF_43a`, `thmF_43b`, `thmF_43c`, `thmF_42a`,
+  `thmF_42b`, `thmF_42c`, `thmF_42d` (`RvzF.lean`): Step 5, Theorem F at every row and its `p`, from Lemma B.
+
+Hypotheses: `Hecke7`, `Hecke4`, `Hecke3`, Hecke's continuation of `S_s(𝒪_K, ε_K W)` to `s = 0` (RVZ (16) and
+Hecke), as linearity and the substitutions `α = πβ` and `α = uβ` on weights periodic mod 8; `FHyp`, Steps 1
+and 3 of Theorem F (RVZ (23) and (9); Hecke's Eisenstein series and RVZ (16), with Step 2). The identity
+`L(ψ^{2k-1} ⊗ χ, k) = S(𝒪_K, W_L)` of the setting is how `theoremF`'s `L` is read.
+
 ## Not formalized
 
 * The cited theorems of Step 2 of `twists-28.md`: Waldspurger's theorem through (9), (10) and (29).
-* Taking complex moduli in Steps 2 and 4 of `twists-28.md`, with `|Q_q|² = √n` from (7).
 * Steps 1–2 of `twists-45.md`: the modularity of `θ_Q` and the Hecke computations, done in PARI.
 * The period algebra of Step 5, which turns (48) into `7^{m+1} Z² ≡ 2^{6m+3} Λ`; it is real-number algebra.
 * `σ² = -2(-7)^m` at `(p/7) = -1`, which lives in `𝔽_{p²}`; `step6_fourth` takes it as a hypothesis.
-* `rvz-twists/cases.py`, (41)–(44): its ledger needs exact arithmetic in `𝒪_K` for three fields and sums over the
-  sublattices of index `2^j`, a substitution `β ↦ λβ` that `sum3_reindex` does not cover.
+* In `rvz-twists.md`: Lemma H (Hermite and `∂`), Lemma P (periods, Chowla–Selberg) and the passage from
+  Theorem F to the laws; so (41)–(44) themselves are not stated.
 -/
 
 namespace ThetaLaws.Ternary
@@ -160,5 +204,54 @@ namespace ThetaLaws.Ternary
 #print axioms step2_integral
 #print axioms step4_first
 #print axioms step4_second
+#print axioms modulus_Q
+#print axioms unit_line_iff
+#print axioms step4_first_moduli
+#print axioms step4_second_moduli
+
+namespace Rvz
+
+#print axioms rsum_sub
+#print axioms thetaO_ideal
+#print axioms rsum_unit
+#print axioms step2_RVZ
+#print axioms step2_41
+#print axioms step2_44a
+#print axioms step2_44b
+#print axioms step2_43a
+#print axioms step2_43b
+#print axioms step2_43c
+#print axioms step2_42a
+#print axioms step2_42b
+#print axioms step2_42c
+#print axioms step2_42d
+#print axioms step2_42_sum
+#print axioms step2_42_cross
+#print axioms certify
+#print axioms lemmaB_RVZ
+#print axioms lemmaB_41
+#print axioms lemmaB_44a
+#print axioms lemmaB_44b
+#print axioms lemmaB_43a
+#print axioms lemmaB_43b
+#print axioms lemmaB_43c
+#print axioms lemmaB_42a
+#print axioms lemmaB_42b
+#print axioms lemmaB_42c
+#print axioms lemmaB_42d
+#print axioms theoremF
+#print axioms thmF_RVZ
+#print axioms thmF_41
+#print axioms thmF_44a
+#print axioms thmF_44b
+#print axioms thmF_43a
+#print axioms thmF_43b
+#print axioms thmF_43c
+#print axioms thmF_42a
+#print axioms thmF_42b
+#print axioms thmF_42c
+#print axioms thmF_42d
+
+end Rvz
 
 end ThetaLaws.Ternary
