@@ -1,0 +1,36 @@
+d = 2: Λ_E = c_E O with ζ_E² = -1, r⁴ = 2.000000000000; 4 quadratic characters of (O/4√−2)^* are odd; exactly one gives a_p = χ(π) Tr π at the 35 split p < 400
+  Tr π = ±1 at the split p < 50,000, with the law at p: []
+  some Euler factor ≡ 0 mod p at 8 (p, n) with 3 ≤ n ≤ 48, n < p − 1, p < 3,000: [(67, 22), (113, 16), (131, 26), (211, 6), (211, 30), (211, 42), (307, 34), (547, 26)]
+  (55): e_√−2(η) = i χ_E(x) ζ_E² at 8 of 8 classes; (62): μ(x) = −ζ_E² χ_E(x) (√−2, x)_√−2 at 8 of 8
+  controls: −i for i at 0, without χ_E at 4; μ without the symbol at 4
+d = 7: Λ_E = c_E O with ζ_E² = +1, r⁴ = 0.437500000000; a_p = (π/√−d) Tr π at all 35 of 35 split p < 400
+  Tr π = ±1 at the split p < 50,000, with the law at p: []
+  some Euler factor ≡ 0 mod p at 32 (p, n) with 3 ≤ n ≤ 48, n < p − 1, p < 3,000: [(11, 5), (23, 11), (37, 4), (37, 12), (43, 21), (67, 33), (71, 35), (79, 13), (79, 26), (79, 39), (127, 7), (127, 14), (127, 21), (127, 42), (137, 8), (151, 25), (211, 7), (211, 14), (211, 21), (211, 35), (211, 42), (337, 16), (337, 48), (431, 43), (631, 45), (659, 47), (739, 41), (947, 43), (1103, 29), (1171, 45), (1303, 31), (2633, 47)]
+  (53): Π e_v(η) = −i ζ_E² at 8 of 8 classes with N x ≡ 3 mod 4; (58): Π e_v(η) (√−d, x)_v = (2/d) ζ_E² at 8 of 8 with N x ≡ 1 mod 4; (62), (63): μ(x) = −ζ_E² Π (√−d, x)_v at 16 of 16
+  controls: +i for −i in (53) at 0, (58) without the symbols at 4; (62) without them at 8, with +ζ_E² at 0
+d = 11: Λ_E = c_E O with ζ_E² = -1, r⁴ = 0.687500000000; a_p = (π/√−d) Tr π at all 36 of 36 split p < 400
+  Tr π = ±1 at the split p < 50,000, with the law at p: [(223, '53'), (619, '53'), (1213, '58'), (5569, '58'), (13093, '58'), (18043, '53'), (26953, '58'), (30319, '53'), (45763, '53')]
+  some Euler factor ≡ 0 mod p at 12 (p, n) with 3 ≤ n ≤ 48, n < p − 1, p < 3,000: [(31, 6), (37, 9), (37, 18), (223, 6), (397, 44), (401, 16), (619, 6), (1213, 4), (1213, 12), (2341, 45), (2377, 27), (2731, 26)]
+  (53): Π e_v(η) = −i ζ_E² at 24 of 24 classes with N x ≡ 3 mod 4; (58): Π e_v(η) (√−d, x)_v = (2/d) ζ_E² at 24 of 24 with N x ≡ 1 mod 4; (62), (63): μ(x) = −ζ_E² Π (√−d, x)_v at 48 of 48
+  controls: +i for −i in (53) at 0, (58) without the symbols at 12; (62) without them at 24, with +ζ_E² at 0
+d = 19: Λ_E = c_E O with ζ_E² = -1, r⁴ = 1.187500000000; a_p = (π/√−d) Tr π at all 37 of 37 split p < 400
+  Tr π = ±1 at the split p < 50,000, with the law at p: [(5, '58'), (43, '53'), (233, '58'), (1069, '58'), (1373, '58'), (2969, '58'), (3463, '53'), (8783, '53'), (9619, '53'), (14369, '58'), (21323, '53'), (28163, '53'), (34319, '53')]
+  some Euler factor ≡ 0 mod p at 18 (p, n) with 3 ≤ n ≤ 48, n < p − 1, p < 3,000: [(43, 6), (43, 14), (61, 15), (61, 30), (101, 4), (101, 20), (233, 8), (419, 38), (457, 19), (457, 38), (613, 36), (757, 27), (1069, 4), (1069, 12), (1373, 4), (1373, 28), (2053, 27), (2969, 8)]
+  (53): Π e_v(η) = −i ζ_E² at 24 of 24 classes with N x ≡ 3 mod 4; (58): Π e_v(η) (√−d, x)_v = (2/d) ζ_E² at 24 of 24 with N x ≡ 1 mod 4; (62), (63): μ(x) = −ζ_E² Π (√−d, x)_v at 48 of 48
+  controls: +i for −i in (53) at 0, (58) without the symbols at 12; (62) without them at 24, with +ζ_E² at 0
+d = 43: Λ_E = c_E O with ζ_E² = -1, r⁴ = 2.687500000000; a_p = (π/√−d) Tr π at all 41 of 41 split p < 400
+  Tr π = ±1 at the split p < 50,000, with the law at p: [(11, '53'), (97, '58'), (269, '58'), (1301, '58'), (3881, '58'), (6719, '53'), (9041, '58'), (10331, '53'), (14717, '58'), (23747, '53'), (27961, '58'), (30197, '58'), (42667, '53')]
+  some Euler factor ≡ 0 mod p at 19 (p, n) with 3 ≤ n ≤ 48, n < p − 1, p < 3,000: [(13, 3), (13, 6), (67, 22), (79, 26), (97, 32), (101, 25), (109, 27), (239, 34), (269, 4), (281, 40), (547, 14), (547, 42), (1301, 4), (1301, 20), (1741, 4), (1741, 12), (1741, 20), (1973, 17), (1973, 34)]
+  (53): Π e_v(η) = −i ζ_E² at 24 of 24 classes with N x ≡ 3 mod 4; (58): Π e_v(η) (√−d, x)_v = (2/d) ζ_E² at 24 of 24 with N x ≡ 1 mod 4; (62), (63): μ(x) = −ζ_E² Π (√−d, x)_v at 48 of 48
+  controls: +i for −i in (53) at 0, (58) without the symbols at 12; (62) without them at 24, with +ζ_E² at 0
+d = 67: Λ_E = c_E O with ζ_E² = -1, r⁴ = 4.187500000000; a_p = (π/√−d) Tr π at all 40 of 40 split p < 400
+  Tr π = ±1 at the split p < 50,000, with the law at p: [(17, '58'), (151, '53'), (419, '53'), (821, '58'), (2027, '53'), (3769, '58'), (6047, '53'), (8861, '58'), (12211, '53'), (14087, '53'), (16097, '58'), (30971, '53'), (47051, '53')]
+  some Euler factor ≡ 0 mod p at 14 (p, n) with 3 ≤ n ≤ 48, n < p − 1, p < 3,000: [(29, 7), (29, 14), (151, 6), (151, 10), (151, 30), (173, 43), (241, 48), (419, 22), (419, 38), (601, 25), (821, 4), (821, 20), (911, 10), (2851, 38)]
+  (53): Π e_v(η) = −i ζ_E² at 24 of 24 classes with N x ≡ 3 mod 4; (58): Π e_v(η) (√−d, x)_v = (2/d) ζ_E² at 24 of 24 with N x ≡ 1 mod 4; (62), (63): μ(x) = −ζ_E² Π (√−d, x)_v at 48 of 48
+  controls: +i for −i in (53) at 0, (58) without the symbols at 12; (62) without them at 24, with +ζ_E² at 0
+d = 163: Λ_E = c_E O with ζ_E² = -1, r⁴ = 10.187500000000; a_p = (π/√−d) Tr π at all 30 of 30 split p < 400
+  Tr π = ±1 at the split p < 50,000, with the law at p: [(41, '58'), (367, '53'), (1019, '53'), (1997, '58'), (3301, '58'), (4931, '53'), (11777, '58'), (17971, '53'), (21557, '58'), (25469, '58'), (39161, '58'), (49919, '53')]
+  some Euler factor ≡ 0 mod p at 20 (p, n) with 3 ≤ n ≤ 48, n < p − 1, p < 3,000: [(41, 8), (61, 20), (131, 26), (173, 43), (307, 34), (313, 13), (313, 26), (313, 39), (367, 6), (461, 23), (461, 46), (691, 46), (829, 36), (1129, 47), (1489, 48), (1997, 4), (2011, 10), (2011, 30), (2129, 19), (2129, 38)]
+  (53): Π e_v(η) = −i ζ_E² at 24 of 24 classes with N x ≡ 3 mod 4; (58): Π e_v(η) (√−d, x)_v = (2/d) ζ_E² at 24 of 24 with N x ≡ 1 mod 4; (62), (63): μ(x) = −ζ_E² Π (√−d, x)_v at 48 of 48
+  controls: +i for −i in (53) at 0, (58) without the symbols at 12; (62) without them at 24, with +ζ_E² at 0
+all identities hold
