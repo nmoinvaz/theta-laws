@@ -1,0 +1,19 @@
+d = 2: vanishing factors with χ odd at 8 (p, n), with e > 0 at none; at n = 2, Tr π = ±1 and e = 0 at p = []
+d = 7: vanishing factors with χ odd at 10 (p, n), with e > 0 at none; at n = 2, Tr π = ±1 and e = 0 at p = []
+  with χ even and ε = χ_E, the case of (63), at 22 (p, n): [(11, 5), (23, 11), (43, 21), (67, 33), (71, 35), (79, 13), (79, 39), (127, 7), (127, 21), (151, 25), (211, 7), (211, 21)]
+d = 11: vanishing factors with χ odd at 13 (p, n), with e > 0 at none; at n = 2, Tr π = ±1 and e = 0 at p = [223, 619, 18043, 30319, 45763]
+  with χ even and ε = χ_E, the case of (63), at 4 (p, n): [(37, 9), (37, 18), (2341, 45), (2377, 27)]
+  (53) at Tr π = ±1 below 20000: 223: U = 6, holds; 619: U = 2, holds; 18043: U = 2, holds
+d = 19: vanishing factors with χ odd at 19 (p, n), with e > 0 at none; at n = 2, Tr π = ±1 and e = 0 at p = [43, 3463, 8783, 9619, 21323, 28163, 34319]
+  with χ even and ε = χ_E, the case of (63), at 6 (p, n): [(61, 15), (61, 30), (457, 19), (457, 38), (757, 27), (2053, 27)]
+  (53) at Tr π = ±1 below 20000: 43: U = 2, holds; 3463: U = 22, holds; 8783: U = 10, holds; 9619: U = 2, holds
+d = 43: vanishing factors with χ odd at 18 (p, n), with e > 0 at [(1741, 4, 1), (1741, 12, 1), (1741, 20, 1)]; at n = 2, Tr π = ±1 and e = 0 at p = [11, 6719, 10331, 23747, 42667]
+  with χ even and ε = χ_E, the case of (63), at 6 (p, n): [(13, 3), (13, 6), (101, 25), (109, 27), (1973, 17), (1973, 34)]
+  (53) at Tr π = ±1 below 20000: 11: U = 4, holds; 6719: U = 88, holds; 10331: U = 8, holds
+d = 67: vanishing factors with χ odd at 18 (p, n), with e > 0 at none; at n = 2, Tr π = ±1 and e = 0 at p = [151, 419, 2027, 6047, 12211, 14087, 30971, 47051]
+  with χ even and ε = χ_E, the case of (63), at 4 (p, n): [(29, 7), (29, 14), (173, 43), (601, 25)]
+  (53) at Tr π = ±1 below 20000: 151: U = 2, holds; 419: U = 26, holds; 2027: U = 2, holds; 6047: U = 74, holds; 12211: U = 2, holds; 14087: U = 170, holds
+d = 163: vanishing factors with χ odd at 16 (p, n), with e > 0 at none; at n = 2, Tr π = ±1 and e = 0 at p = [367, 1019, 4931, 17971, 49919]
+  with χ even and ε = χ_E, the case of (63), at 9 (p, n): [(173, 43), (313, 13), (313, 26), (313, 39), (461, 23), (461, 46), (1129, 47), (2129, 19), (2129, 38)]
+  (53) at Tr π = ±1 below 20000: 367: U = 8, holds; 1019: U = 92, holds; 4931: U = 36, holds; 17971: U = 48, holds
+all checks hold
