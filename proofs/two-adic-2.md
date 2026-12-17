@@ -1,10 +1,10 @@
 # Proofs: the 2-adic laws, part 2
 
-This page continues [two-adic.md](two-adic.md), with its notation, lemmas and sections. The scripts are in [two_adic/](two_adic), and their output is in [proofs_two_adic.txt](../results/proofs_two_adic.txt).
+This page continues [two-adic.md](two-adic.md), with its notation, lemmas and sections. The scripts are in [two_adic/](two_adic), and their output is in [proofs_two_adic.txt](../results/proofs_two_adic.txt) and [proofs_two_adic-pushout2.txt](../results/proofs_two_adic-pushout2.txt).
 
 | Law | New status | Rests on |
 |---|---|---|
-| (82) | proved, citing Fisher, Cassels, Burungale–Flach and Burungale–Tian | Lemma 13, Section 10, [fisher2.py](two_adic/fisher2.py) |
+| (82) | proved, citing Fisher, Cassels, Burungale–Flach and Burungale–Tian | Lemma 13, Section 10, [fisher2.py](two_adic/fisher2.py), [pushout2.py](two_adic/pushout2.py) |
 
 ## 10. The next power over Q(√−2)
 
@@ -23,7 +23,19 @@ This page continues [two-adic.md](two-adic.md), with its notation, lemmas and se
 \end{aligned}
 ```
 
-with $`L_A, L_B`$ the tangent planes of the cones $`DW = \xi s^2, V = \xi t^2`$ at points over $`K`$. Their ratio is a pushout of $`T`$, as $`T`$ is the one rational point of order 2 and the pair of cones is rational. The $`\xi`$ with $`C_2`$ everywhere locally soluble form a coset of $`\mathrm{Sel}_\pi`$ in $`\langle -1, \nu, \lambda \rangle`$, so $`\xi = \lambda`$ or $`\xi = 1`$ is one.
+with $`L_A, L_B`$ the tangent planes of the cones $`DW = \xi s^2, V = \xi t^2`$ at points over $`K`$. The $`\xi`$ with $`C_2`$ everywhere locally soluble form a coset of $`\mathrm{Sel}_\pi`$ in $`\langle -1, \nu, \lambda \rangle`$, so $`\xi = \lambda`$ or $`\xi = 1`$ is one.
+
+
+*The pushout.* Fisher calls $`f \in K(C)`$ a pushout function (§3) if $`\mathrm{div}\, f = 2b`$ with $`b`$ representing the class of $`T`$ in $`\mathrm{Pic}^0(C) \cong E_D`$. Changing $`f`$ by a constant or a square in $`K(C)^\times`$ keeps this, and does not change $`\prod_v (f(P_v), \eta)_v`$, by Hilbert reciprocity. $`L_A/L_B`$ is one, by his §7 on $`C = C_2`$:
+
+- $`C_2 \subset \mathbb P^3`$ is a non-singular quadric intersection, as the binary quartic $`\det(uA + wB)`$ of its pencil has distinct roots (proof of his Theorem 7.2). Here it is $`\xi^2 uw R(u, w)`$ with $`R = -2\nu D^2u^2 - 8Duw + 2\nu w^2`$, of discriminant $`32D^2`$. Its four singular fibres are cones over conics $`\Gamma_i`$, and the cones $`DW = \xi s^2`$ and $`V = \xi t^2`$ are those at $`w = 0`$ and $`u = 0`$.
+- Projection from the vertex of the cone over $`\Gamma_i`$ gives $`\mathrm{pr}_i : C_2 \to \Gamma_i`$ of degree 2, with fibre $`a_i`$. The tangent plane $`\ell`$ along the ruling over $`P \in \Gamma_i`$ has $`\mathrm{div}(\ell/l) = 2\,\mathrm{pr}_i^* P - H`$, with $`H`$ the hyperplane section $`l = 0`$, so $`2a_i \sim H`$. The $`\Gamma_i`$ form a torsor under $`E_D[2]`$, and the nonzero points of $`E_D[2]`$ correspond, Galois-equivariantly, to the partitions of the four cones into two pairs, $`a_i - a_j`$ representing the point of the partition that pairs $`\Gamma_i`$ with $`\Gamma_j`$ (§7, first paragraph).
+- The partition $`\{\Gamma_A, \Gamma_B\}, \{\Gamma_3, \Gamma_4\}`$ is fixed by Galois, as $`\Gamma_A`$ and $`\Gamma_B`$ are defined over $`K`$. So it is a point of $`E_D(K)`$ of order 2, which is $`T`$: $`x^2 + 4Dx + 2D^2`$ has no root in $`K`$, as $`\sqrt 2 \notin K`$. The other two cones are conjugate over $`K(\sqrt 2)`$.
+- His Lemma 7.1, with $`P_1 = A \in \Gamma_A(K)`$ and $`P_2 = B \in \Gamma_B(K)`$, gives that $`L_A L_B`$ is a pushout form: $`\mathrm{div}(L_A L_B/l^2) = 2(a_A + a_B - H)`$, and $`a_A + a_B - H \sim a_A - a_B`$ represents $`T`$.
+
+So $`L_A/L_B = (L_A L_B/l^2)(l/L_B)^2`$ is a pushout function of $`T`$, and $`f(P_v)`$ and $`L_A L_B(P_v)`$ have the same square class. Fisher's §10 states the same test: if $`\mathrm{div}\, f = 2b`$, $`f`$ is not a constant times a square, and the Jacobian has one rational point $`T`$ of order 2, then $`f`$ is a pushout function of $`T`$. His §5, where his binary forms $`f, g`$ are our $`DW, V`$, gives this function on $`C_2`$ as $`f_3 = (\alpha q_1 + \beta q_2 + \gamma s)/\psi^2`$. Its numerator is the tangent plane of the first cone at the point $`(c : d) = (1 : 0)`$ of its conic, and $`\psi^2`$ is a constant times that of the second cone at $`(\theta : \psi) = (1 : 0)`$.
+
+[pushout2.py](two_adic/pushout2.py) checks the quartic, symbolically in $`D`$ and $`\xi`$. It also checks that the Jacobian of $`y^2 = uwR(u, w)`$ has $`j = 8000`$, as $`E_D`$ does, and that $`x^2 - 2`$ is irreducible over $`K`$. Symbolically in $`\beta`$ and at $`x = \pm 1`$, it checks that the cone points of the table below lie on their cones, and that the planes fisher2.py uses are the tangent planes there.
 
 *Only ν counts.* At $`\mathfrak p`$ and $`\bar{\mathfrak p}`$, both $`-1`$ and $`\nu`$ are squares, as $`(\nu/\mathfrak p) = (2/p)_4 = 1`$. At other odd places $`C_2`$ has good reduction, since $`D, \xi`$ are units and the discriminants of $`V, W`$ and their resultant are powers of 2. Where the cone points are primitive, $`L_A`$ and $`L_B`$ reduce to tangent planes, so $`\mathrm{div}\, f = 2\mathcal A_1 - 2\mathcal A_2`$ on the smooth model, and $`f(P_v)`$ is a unit times a square. So $`\Theta_2(\nu, \nu) = (X, \nu)_\nu`$ with $`X = L_AL_B(P_\nu)`$, for $`\xi`$ in the soluble coset. The same with $`\eta = -1`$, the image of $`T`$, gives $`(X, -1)_\nu = 1`$ there.
 
