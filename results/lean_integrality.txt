@@ -1,0 +1,19 @@
+lean/ThetaLaws/Integrality: core Lean v4.34.1, no Mathlib
+
+elaboration time of each module, imports prebuilt (lake env lean <file>):
+  ThetaLaws.Integrality.Basic                 6.4 s
+  ThetaLaws.Integrality.CorollaryS           12.0 s
+  ThetaLaws.Integrality                       1.6 s
+
+axioms (lake env lean ThetaLaws/Integrality/Axioms.lean):
+  'ThetaLaws.Integrality.CorollaryS.a_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.CorollaryS.eps_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.CorollaryS.period_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.CorollaryS.conj_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.CorollaryS.b0_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.CorollaryS.bj_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.CorollaryS.corollaryS' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+uses of native_decide: 0
+uses of sorry: 0
+load average while timing: 84.29 98.33 100.84
