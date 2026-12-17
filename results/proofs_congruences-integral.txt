@@ -1,0 +1,21 @@
+61i d =  2, p =   5, n =  8: Ñ = 0, Lemma E to 7.0e-15
+ 62 d =  2, p =  19, n =  6: Ñ = -8, Lemma E to 8.4e-15
+61s d =  2, p =  41, n =  8: Ñ = 0, Lemma E to 8.7e-14
+61i d =  7, p =   5, n =  8: Ñ = -8, Lemma E to 1.9e-15
+ 63 d =  7, p =  11, n =  5: Ñ = -16, Lemma E to 5.1e-15
+ 62 d =  7, p =  29, n =  4: Ñ = 2, Lemma E to 1.9e-14
+61s d =  7, p =  37, n = 12: Ñ = 16, Lemma E to 9.3e-14
+61i d = 11, p =   7, n = 16: Ñ = 25088, Lemma E to 6.0e-15
+ 63 d = 11, p =  23, n = 11: Ñ = -1227776, Lemma E to 5.8e-14
+ 62 d = 11, p =  31, n =  6: Ñ = -8, Lemma E to 2.8e-14
+61s d = 11, p =  31, n = 10: Ñ = 16, Lemma E to 1.0e-14
+ 63 d = 19, p =   7, n =  3: Ñ = -24, Lemma E to 6.4e-15
+61i d = 19, p =  13, n =  8: Ñ = -32, Lemma E to 1.0e-14
+ 62 d = 19, p =  43, n =  6: Ñ = -8, Lemma E to 3.8e-14
+61s d = 19, p =  61, n = 12: Ñ = -48, Lemma E to 7.9e-14
+61i d = 43, p =   5, n =  8: Ñ = -32, Lemma E to 1.9e-14
+ 63 d = 43, p =  11, n =  5: Ñ = 39680, Lemma E to 3.2e-15
+ 62 d = 43, p =  13, n =  4: Ñ = 24, Lemma E to 6.0e-16
+61s d = 43, p =  31, n = 10: Ñ = 16, Lemma E to 1.9e-13
+Lemma E to 1.9e-13, addition formula to 2.7e-35, constant of Theorem I to 7.4e-13, Ñ within 4.4e-08 of an integer
+all checks hold
