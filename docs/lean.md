@@ -103,7 +103,7 @@ Lean found one display false, $`1 - \alpha/2`$ at $`j = 0`$ on weights-2-adic.md
 
 ## Two-adic Selmer groups
 
-[TwoAdic.lean](../lean/ThetaLaws/TwoAdic.lean) maps each theorem to its step of [two-adic.md](../proofs/two-adic.md), and [lean_two-adic.txt](../results/lean_two-adic.txt) has the axioms of all 178 theorems and the build times. Every check is `decide +kernel`. The scripts in [lean/scripts](../lean/scripts) export PARI's local data to Lean.
+[TwoAdic.lean](../lean/ThetaLaws/TwoAdic.lean) maps each theorem to its step of [two-adic.md](../proofs/two-adic.md), and [lean_two-adic.txt](../results/lean_two-adic.txt) has the axioms of all 427 theorems and the build times. Every check is `decide +kernel`. The scripts in [lean/scripts](../lean/scripts) export PARI's local data to Lean.
 
 | Law | Step | Status | Hypotheses |
 |---|---|---|---|
@@ -114,11 +114,14 @@ Lean found one display false, $`1 - \alpha/2`$ at $`j = 0`$ on weights-2-adic.md
 | (69)–(71), (75), (76), (88)–(92) | Lemma 15: one sign $`\nu`$ per field, at every case and all eight generators | formalized with hypotheses | the above, and the rules of Lemma 15 for roots, classes and twists |
 | (81) | the descent over $`\mathbb Q(\zeta_8)`$ of zeta8.py | formalized with hypotheses | PARI's data at $`\mathbb Q(\zeta_8)`$; reciprocity; Schaefer; Cassels; Lemma 13; Burungale–Flach; Burungale–Tian |
 | (77)–(80) | the local facts of Lemma 13 at $`\sqrt{-2}`$, 16 classes | partly formalized: the facts, not their assembly at general $`k`$ | the laws of the Hilbert symbol; Lean recomputes the classes and symbols, and checks PARI's points |
-| (83), (84), (93)–(102), (111)–(115) | Lemmas 11 and 12 | not formalized: they need rank over $`\mathbb F_2`$ and $`\mathbb F_4`$ at general $`k`$, which core Lean lacks | — |
+| — | rank over $`\mathbb F_2`$: the kernel of $`r`$ rows in $`\mathbb F_2^n`$ has $`2^{n - \mathrm{rank}}`$ vectors | formalized | — |
+| (83)–(85), (93)–(102), (118) at $`d = 7`$ | Lemma 11 at every $`k`$: the 160 and 320 cases of redei7.py, the border moves, and $`\dim \mathrm{Sel}_{z_7} = \dim \mathrm{Sel}_{\bar z_7}`$ by duality | formalized with hypotheses | $`\mathrm{Sel}_2 = \mathrm{Sel}_{z_7} \oplus \mathrm{Sel}_{\bar z_7}`$; Schaefer's Lemma 3.8 with reciprocity, as each Selmer group being the kernel of its matrix; Burungale–Flach, Cassels, Burungale–Tian; $`\dim \mathrm{Sel}_2 = 2 + 2\rho`$ |
+| (111)–(115), (118) over $`\mathbb Q(\sqrt{-3})`$ | Lemma 12 at every $`k`$: the 56 cases of redei3.py over $`\mathbb F_4`$, and the Frobenius | formalized with hypotheses | the $`\mathbb F_4`$-structure of $`\mathrm{Sel}_2`$; Schaefer as above; the same citations, with $`v_2(Y_u) = g + v_2\lvert Ш\rvert`$ |
 
 Where the formal statements are weaker:
 
-- Lean's rank is Gaussian elimination, and Lean does not prove that it gives the dimension.
+- In Lemma 11 each Selmer group is asked to be the kernel of its matrix at three sign choices at once. Lean proves two of them agree, by duality; redei7.py checks the third at random instances, but Lean does not.
+- Lemma 13 at general $`k`$ is not formalized.
 - The reductions to $`\Psi_0`$, $`\Psi`$ and the Selmer dimension, by descent and reciprocity, are hypotheses.
 - PARI's tables are tied to the true local data only by a hypothesis. Lean checks that they are consistent, not where they come from.
 
