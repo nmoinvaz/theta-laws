@@ -1,0 +1,34 @@
+1. dim M_3/2(196, (28/·)) = 24
+   Q4: level 196, det 2744, qfrep = direct count: True; in M: 1, matches to q^400: 1; θ_Q θ params [196, 2, 28], θ_(Q ⊥ x²) params [196, 2, 28], equal to q^120: 1
+   Q7: level 196, det 2744, qfrep = direct count: True; in M: 1, matches to q^400: 1; θ_Q θ params [196, 2, 28], θ_(Q ⊥ x²) params [196, 2, 28], equal to q^120: 1
+   Q12: level 196, det 2744, qfrep = direct count: True; in M: 1, matches to q^400: 1; θ_Q θ params [196, 2, 28], θ_(Q ⊥ x²) params [196, 2, 28], equal to q^120: 1
+   Q13: level 196, det 2744, qfrep = direct count: True; in M: 1, matches to q^400: 1; θ_Q θ params [196, 2, 28], θ_(Q ⊥ x²) params [196, 2, 28], equal to q^120: 1
+2. dim S_3/2(196, (28/·)) = 9 ; minpoly of T(9): [x - 2, x, x + 2, x + 4]
+   Θ_s, Θ_i in S: 1 ; T(9) Θ_s = 0: 1 ; T(9) Θ_i = 0: 1
+   T(9) Θ = 0 from the coefficients, n ≤ 42: True
+   h = Σ (−7/m) m q^(m²) in S: 1 ; T(9) h = −4 h: 1 and from the coefficients, n ≤ 42: True
+3. weight-2 newforms of level dividing 98, (level, a₃): [(14, '-2'), (49, '0'), (98, '2'), (98, 'y, y^2 - 2')]
+4. L(E, 1) − π Ω/√7 = 2.3858932085346513704 E-61 ; r₀ = L(E, 1)/Ω⁺ = 1/2 (lfun − r₀: 2.8e-64)
+5. Λ(d) = √(7d) L(E^(d), 1) / (2πΩ) = r √(d/D) / (2 r₀) and κ = Λ(d) / Θ(d)² on each class,
+   Θ = Θ_s at (d/7) = 1 and Θ_i at (d/7) = −1
+   d ≡ 1 mod 8, (d/7) = -1: d = 17, Θ(d) = 1, r = 1, Λ = 1, κ = 1; (51) squared: k = 2, 2 (3 + (d/7)) / k² = 1, True; lfun − r: 1.9e-63
+   d ≡ 1 mod 8, (d/7) =  1: d = 1, Θ(d) = 1, r = 1/2, Λ = 1/2, κ = 1/2; (51) squared: k = 4, 2 (3 + (d/7)) / k² = 1/2, True; lfun − r: 2.8e-64
+   d ≡ 3 mod 8, (d/7) = -1: d = 3, Θ(d) = 1, r = 4, Λ = 2, κ = 2; (45): (3 − (d/7))/2 = 2, True; lfun − r: 5.5e-64
+   d ≡ 3 mod 8, (d/7) =  1: d = 51, Θ(d) = -2, r = 8, Λ = 4, κ = 1; (45): (3 − (d/7))/2 = 1, True; lfun − r: 1.7e-62
+   d ≡ 5 mod 8, (d/7) = -1: d = 5, Θ(d) = -2, r = 1, Λ = 1, κ = 1/4; (51) squared: k = 4, 2 (3 + (d/7)) / k² = 1/4, True; lfun − r: 8.9e-64
+   d ≡ 5 mod 8, (d/7) =  1: d = 29, Θ(d) = 4, r = 2, Λ = 2, κ = 1/8; (51) squared: k = 8, 2 (3 + (d/7)) / k² = 1/8, True; lfun − r: 5.3e-63
+   d ≡ 7 mod 8, (d/7) = -1: d = 31, Θ(d) = -2, r = 16, Λ = 8, κ = 2; (45): (3 − (d/7))/2 = 2, True; lfun − r: 1.4e-62
+   d ≡ 7 mod 8, (d/7) =  1: d = 15, Θ(d) = 2, r = 8, Λ = 4, κ = 1; (45): (3 − (d/7))/2 = 1, True; lfun − r: 6.9e-63
+   d/2 ≡ 1 mod 8, (d/7) = -1: d = 34, Θ(d) = 1, r = 4, Λ = 2, κ = 2; no law; lfun − r: 6.5e-63
+   d/2 ≡ 1 mod 8, (d/7) =  1: d = 2, Θ(d) = -1, r = 2, Λ = 1, κ = 1; no law; lfun − r: 3.9e-64
+   d/2 ≡ 3 mod 8, (d/7) = -1: d = 6, Θ(d) = -1, r = 4, Λ = 2, κ = 2; (45): (3 − (d/7))/2 = 2, True; lfun − r: 1.1e-63
+   d/2 ≡ 3 mod 8, (d/7) =  1: d = 22, Θ(d) = -2, r = 8, Λ = 4, κ = 1; (45): (3 − (d/7))/2 = 1, True; lfun − r: 9.1e-63
+   d/2 ≡ 5 mod 8, (d/7) = -1: d = 26, Θ(d) = 2, r = 16, Λ = 8, κ = 2; no law; lfun − r: 6.7e-64
+   d/2 ≡ 5 mod 8, (d/7) =  1: d = 58, Θ(d) = -2, r = 8, Λ = 4, κ = 1; no law; lfun − r: 6.1e-63
+   d/2 ≡ 7 mod 8, (d/7) = -1: d = 94, Θ(d) = 2, r = 16, Λ = 8, κ = 2; (45): (3 − (d/7))/2 = 2, True; lfun − r: 1.5e-63
+   d/2 ≡ 7 mod 8, (d/7) =  1: d = 30, Θ(d) = 2, r = 8, Λ = 4, κ = 1; (45): (3 − (d/7))/2 = 1, True; lfun − r: 5.3e-63
+   16 classes
+6. periods of E₄ = E^(−4) and E₈ = E^(−8): r = L(E_j^(−3), 1) √3 / Ω⁻(E_j) by modular symbols, with
+   E₄^(−3) = E^(3) and E₈^(−3) = E^(6), whose L √D / Ω⁺(E) is 4 in part 5
+   E_4: conductor 784, r = 4 (lfun − r: 5.5e-64); Ω⁻(E_4) = 1/2 Ω⁺(E); PARI's periods give 0.500000000000000000000000000000000000000000000000000000000000
+   E_8: conductor 3136, r = 4 (lfun − r: 1.1e-63); Ω⁻(E_8) = 1/2 Ω⁺(E) / √2; PARI's periods give 0.500000000000000000000000000000000000000000000000000000000000
