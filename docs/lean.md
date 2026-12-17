@@ -129,6 +129,6 @@ Lean also found that inert1.py, inert2.py and two-adic.md counted 32,768 cases p
 
 Where the formal statements are weaker:
 
-- Fisher's formula enters at $`f = L_A/L_B`$. That this ratio is a pushout of $`T`$ is argued in one line on two-adic-2.md and is not stated in Fisher's paper, so the hypothesis carries that step.
+- Fisher's formula enters at $`f = L_A/L_B`$. That this ratio is a pushout of $`T`$ is Fisher's Lemma 7.1, as two-adic-2.md shows, and the hypothesis carries it with the formula.
 - $`K_\nu`$ is an abstract ring described by its hypotheses, not a constructed field. The global objects, $`E_D`$, its Selmer groups, $`\Theta_2`$ and $`V_1`$, are values the hypotheses constrain.
 - Primitivity is proved at $`1 \mp \nu`$ only; the page argues the other odd places.
