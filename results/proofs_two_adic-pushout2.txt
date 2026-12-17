@@ -1,0 +1,7 @@
+det(uA + wB) = ξ² u w R(u, w), R = −2νD² u² − 8D uw + 2ν w², disc R = 32D²
+  for D, ξ ≠ 0 the four roots are distinct: C₂ is non-singular, and Q_A, Q_B are the cones at w = 0, u = 0
+  u w R has invariants I = 40D², J = 448D³: its Jacobian has j = 8000, as E_D does
+x² − 2 and x² + 4x + 2 are irreducible over K: the other two cones are conjugate over K(√2), and E_D(K)[2] = {O, T} (scale x by D)
+row (I), ξ = λ = N(β), x = ±1: both points lie on their cones, and fisher2.py's planes are tangent there
+row (II), ξ = 1, λ = N(β'), x = ±1: both points lie on their cones, and fisher2.py's planes are tangent there; N(u') = −1
+all checks hold
