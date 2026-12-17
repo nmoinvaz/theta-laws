@@ -5,7 +5,7 @@ import ThetaLaws.TwoAdic.F2
 
 The Gaussian elimination `rank` of `F2.lean` works on rows as `Nat` bit vectors. This module proves that it computes the
 dimension: for rows below `2ⁿ`, the number of `x ∈ 𝔽₂ⁿ` with `r·x = 0` for every row is `2^(n − rank)`
-(`rank_spec`). Vectors of `𝔽₂ⁿ` are lists of `n` bits, counted over `allVecs n`; a row `r` acts through its first `n`
+(`rank_spec`). Vectors of `𝔽₂ⁿ` are lists of `n` bits, counted over `bitVecs n`; a row `r` acts through its first `n`
 bits, `toBits n r`.
 
 The proof follows the elimination. Each new row is reduced by the basis, which keeps its value on the common kernel;
@@ -23,9 +23,9 @@ def dotV : List Bool → List Bool → Bool
   | _, _ => false
 
 /-- all `2ⁿ` vectors of `𝔽₂ⁿ` -/
-def allVecs : Nat → List (List Bool)
+def bitVecs : Nat → List (List Bool)
   | 0 => [[]]
-  | n + 1 => (allVecs n).flatMap fun v => [false :: v, true :: v]
+  | n + 1 => (bitVecs n).flatMap fun v => [false :: v, true :: v]
 
 theorem sum_ite_count (l : List (List Bool)) (w : List Bool) :
     (l.map fun x => if (x == w) = true then 1 else 0).sum = l.count w := by
@@ -35,16 +35,16 @@ theorem sum_ite_count (l : List (List Bool)) (w : List Bool) :
     simp only [List.map_cons, List.sum_cons, List.count_cons, ih]
     omega
 
-theorem count_allVecs (n : Nat) (v : List Bool) : (allVecs n).count v = if v.length = n then 1 else 0 := by
+theorem count_bitVecs (n : Nat) (v : List Bool) : (bitVecs n).count v = if v.length = n then 1 else 0 := by
   induction n generalizing v with
-  | zero => cases v <;> simp [allVecs]
+  | zero => cases v <;> simp [bitVecs]
   | succ n ih =>
-    simp only [allVecs, List.count, List.countP_flatMap]
+    simp only [bitVecs, List.count, List.countP_flatMap]
     cases v with
     | nil =>
       have : ∀ x : List Bool, List.countP (fun y => y == []) [false :: x, true :: x] = 0 := by intro x; rfl
       simp only [Function.comp_def, this]
-      induction allVecs n <;> simp_all
+      induction bitVecs n <;> simp_all
     | cons b w =>
       have : ∀ x : List Bool, List.countP (fun y => y == b :: w) [false :: x, true :: x] =
           if (x == w) = true then 1 else 0 := by
@@ -53,13 +53,13 @@ theorem count_allVecs (n : Nat) (v : List Bool) : (allVecs n).count v = if v.len
       rw [ih]
       simp
 
-theorem length_of_mem_allVecs {n : Nat} {v : List Bool} (h : v ∈ allVecs n) : v.length = n := by
-  have := count_allVecs n v
-  have hc : 0 < (allVecs n).count v := List.count_pos_iff.mpr h
+theorem length_of_mem_bitVecs {n : Nat} {v : List Bool} (h : v ∈ bitVecs n) : v.length = n := by
+  have := count_bitVecs n v
+  have hc : 0 < (bitVecs n).count v := List.count_pos_iff.mpr h
   split at this <;> omega
 
-theorem mem_allVecs {n : Nat} {v : List Bool} (h : v.length = n) : v ∈ allVecs n := by
-  have := count_allVecs n v
+theorem mem_bitVecs {n : Nat} {v : List Bool} (h : v.length = n) : v ∈ bitVecs n := by
+  have := count_bitVecs n v
   simp only [h, ↓reduceIte] at this
   exact List.count_pos_iff.mp (by omega)
 
@@ -77,33 +77,33 @@ theorem countP_congr' {l : List (List Bool)} {p q : List Bool → Bool} (h : ∀
     simp only [List.countP_cons, h x (List.mem_cons_self ..), ih fun y hy => h y (List.mem_cons_of_mem _ hy)]
 
 /-- **Counting is invariant under a bijection of `𝔽₂ⁿ`** -/
-theorem countP_bij {n : Nat} (f g : List Bool → List Bool) (hf : ∀ v, v.length = n → (f v).length = n)
+theorem countP_bij_bits {n : Nat} (f g : List Bool → List Bool) (hf : ∀ v, v.length = n → (f v).length = n)
     (hg : ∀ v, v.length = n → (g v).length = n) (hgf : ∀ v, v.length = n → g (f v) = v)
     (hfg : ∀ v, v.length = n → f (g v) = v) (P : List Bool → Bool) :
-    (allVecs n).countP (fun v => P (f v)) = (allVecs n).countP P := by
-  have hp : ((allVecs n).map f).Perm (allVecs n) := by
+    (bitVecs n).countP (fun v => P (f v)) = (bitVecs n).countP P := by
+  have hp : ((bitVecs n).map f).Perm (bitVecs n) := by
     rw [List.perm_iff_count]
     intro a
-    have h1 : List.count a ((allVecs n).map f) = (allVecs n).countP ((fun x => x == a) ∘ f) := by
+    have h1 : List.count a ((bitVecs n).map f) = (bitVecs n).countP ((fun x => x == a) ∘ f) := by
       simp only [List.count, List.countP_map]
-    rw [h1, count_allVecs]
+    rw [h1, count_bitVecs]
     by_cases ha : a.length = n
     · simp only [ha, ↓reduceIte]
-      have : (allVecs n).countP ((fun x => x == a) ∘ f) = (allVecs n).countP (· == g a) := by
+      have : (bitVecs n).countP ((fun x => x == a) ∘ f) = (bitVecs n).countP (· == g a) := by
         apply countP_congr'
         intro v hv
-        have hv := length_of_mem_allVecs hv
+        have hv := length_of_mem_bitVecs hv
         simp only [Function.comp_def]
         rw [Bool.eq_iff_iff, beq_iff_eq, beq_iff_eq]
         constructor
         · intro e; rw [← e, hgf v hv]
         · intro e; rw [e, hfg a ha]
-      rw [this, ← List.count, count_allVecs]
+      rw [this, ← List.count, count_bitVecs]
       simp [hg a ha]
     · simp only [ha, ↓reduceIte]
       rw [List.countP_eq_zero]
       intro v hv
-      have := hf v (length_of_mem_allVecs hv)
+      have := hf v (length_of_mem_bitVecs hv)
       simp only [Function.comp_def, beq_iff_eq]
       intro e; rw [e] at this; exact ha this
   rw [← hp.countP_eq P, List.countP_map]
@@ -181,7 +181,7 @@ theorem dot_flipAt (i n r q : Nat) (x : List Bool) (hq : q < n) (hx : x.length =
 def kerTest (n : Nat) (rows : List Nat) (x : List Bool) : Bool := rows.all fun r => !dotV (toBits n r) x
 
 /-- the number of `x ∈ 𝔽₂ⁿ` with `r·x = 0` for every row -/
-def kerCount (n : Nat) (rows : List Nat) : Nat := (allVecs n).countP (kerTest n rows)
+def kerCount (n : Nat) (rows : List Nat) : Nat := (bitVecs n).countP (kerTest n rows)
 
 /-- **Halving**: a row with bit `q` set, where the other rows have bit `q` clear, halves the kernel. Flipping
 coordinate `q` keeps the other rows' values and changes this one's. -/
@@ -189,14 +189,14 @@ theorem kerCount_halve {n q b : Nat} {vs : List Nat} (hq : q < n) (hb : b.testBi
     (hvs : ∀ v ∈ vs, v.testBit q = false) : 2 * kerCount n (b :: vs) = kerCount n vs := by
   unfold kerCount
   rw [countP_split _ (kerTest n vs) (fun x => !dotV (toBits n b) x)]
-  have e1 : (allVecs n).countP (kerTest n (b :: vs)) =
-      (allVecs n).countP (fun x => kerTest n vs x && !dotV (toBits n b) x) := by
+  have e1 : (bitVecs n).countP (kerTest n (b :: vs)) =
+      (bitVecs n).countP (fun x => kerTest n vs x && !dotV (toBits n b) x) := by
     apply countP_congr'; intro x _; simp [kerTest, Bool.and_comm]
-  have e2 : (allVecs n).countP (fun x => kerTest n vs x && !!dotV (toBits n b) x) =
-      (allVecs n).countP (fun x => (fun y => kerTest n vs y && !dotV (toBits n b) y) (flipAt q x)) := by
+  have e2 : (bitVecs n).countP (fun x => kerTest n vs x && !!dotV (toBits n b) x) =
+      (bitVecs n).countP (fun x => (fun y => kerTest n vs y && !dotV (toBits n b) y) (flipAt q x)) := by
     apply countP_congr'
     intro x hx
-    have hx := length_of_mem_allVecs hx
+    have hx := length_of_mem_bitVecs hx
     have hk : kerTest n vs (flipAt q x) = kerTest n vs x := by
       simp only [kerTest, toBits]
       apply all_congr'
@@ -208,24 +208,24 @@ theorem kerCount_halve {n q b : Nat} {vs : List Nat} (hq : q < n) (hb : b.testBi
       rw [dot_flipAt 0 n b q x hq hx, Nat.zero_add, hb]
       simp
     simp only [hk, hd]
-  have e3 := countP_bij (n := n) (flipAt q) (flipAt q) (fun v hv => by rw [length_flipAt, hv])
+  have e3 := countP_bij_bits (n := n) (flipAt q) (flipAt q) (fun v hv => by rw [length_flipAt, hv])
     (fun v hv => by rw [length_flipAt, hv]) (fun v _ => flipAt_flipAt q v) (fun v _ => flipAt_flipAt q v)
     (fun y => kerTest n vs y && !dotV (toBits n b) y)
   rw [e1, e2, e3]
   omega
 
 theorem kerCount_nil (n : Nat) : kerCount n [] = 2 ^ n := by
-  have : ∀ m, (allVecs m).length = 2 ^ m := by
+  have : ∀ m, (bitVecs m).length = 2 ^ m := by
     intro m
     induction m with
     | zero => rfl
     | succ m ih =>
-      simp only [allVecs, List.length_flatMap, List.length_cons, List.length_nil]
+      simp only [bitVecs, List.length_flatMap, List.length_cons, List.length_nil]
       have : ∀ l : List (List Bool), (l.map fun _ => 0 + 1 + 1).sum = 2 * l.length := by
         intro l; induction l <;> simp_all <;> omega
       simp only [this, ih, Nat.pow_succ]
       omega
-  have h : (allVecs n).countP (kerTest n []) = (allVecs n).length := by
+  have h : (bitVecs n).countP (kerTest n []) = (bitVecs n).length := by
     rw [List.countP_eq_length]; intro x _; rfl
   rw [kerCount, h, this]
 
@@ -303,7 +303,7 @@ structure TriInv (n : Nat) (B : Basis) : Prop where
   pw : B.Pairwise Clear
 
 /-- the kernel test of a basis -/
-def kerB (n : Nat) (B : Basis) (x : List Bool) : Bool := B.all fun e => !dotV (toBits n e.2) x
+def kerBasis (n : Nat) (B : Basis) (x : List Bool) : Bool := B.all fun e => !dotV (toBits n e.2) x
 
 theorem dot_xor (n a b : Nat) (x : List Bool) :
     dotV (toBits n (a ^^^ b)) x = (dotV (toBits n a) x ^^ dotV (toBits n b) x) := dot_bitsFrom_xor 0 n a b x
@@ -312,7 +312,7 @@ theorem dot_xor (n a b : Nat) (x : List Bool) :
 basis's kernel -/
 theorem reduce_spec {n : Nat} {B : Basis} (hB : TriInv n B) {r : Nat} (hr : r < 2 ^ n) :
     reduce B r < 2 ^ n ∧ (∀ e ∈ B, Clear (0, reduce B r) e) ∧
-      ∀ x, kerB n B x = true → dotV (toBits n (reduce B r)) x = dotV (toBits n r) x := by
+      ∀ x, kerBasis n B x = true → dotV (toBits n (reduce B r)) x = dotV (toBits n r) x := by
   induction B with
   | nil => exact ⟨hr, by simp, fun _ _ => rfl⟩
   | cons e bs ih =>
@@ -328,7 +328,7 @@ theorem reduce_spec {n : Nat} {B : Basis} (hB : TriInv n B) {r : Nat} (hr : r < 
     · simp only at hp hb0
       subst hp hb0
       simp only [Nat.zero_mul, Nat.xor_zero]
-      refine ⟨ia, ?_, fun x hx => ic x (by simp [kerB] at hx ⊢; exact hx.2)⟩
+      refine ⟨ia, ?_, fun x hx => ic x (by simp [kerBasis] at hx ⊢; exact hx.2)⟩
       intro e he
       rcases List.mem_cons.mp he with rfl | he
       · intro q hq; exact absurd hq.symm (two_pow_ne_zero' q)
@@ -348,12 +348,12 @@ theorem reduce_spec {n : Nat} {B : Basis} (hB : TriInv n B) {r : Nat} (hr : r < 
             simp only at h1 h2
             simp [h1, h2]
         · intro x hx
-          simp only [kerB, List.all_cons, Bool.and_eq_true, Bool.not_eq_true'] at hx
-          rw [dot_xor, ic x (by simpa [kerB] using hx.2), hx.1]
+          simp only [kerBasis, List.all_cons, Bool.and_eq_true, Bool.not_eq_true'] at hx
+          rw [dot_xor, ic x (by simpa [kerBasis] using hx.2), hx.1]
           simp
       · simp only [Bool.not_eq_true] at ht
         simp only [ht, Bool.false_eq_true, ↓reduceIte, Nat.mul_zero, Nat.xor_zero]
-        refine ⟨ia, ?_, fun x hx => ic x (by simp [kerB] at hx ⊢; exact hx.2)⟩
+        refine ⟨ia, ?_, fun x hx => ic x (by simp [kerBasis] at hx ⊢; exact hx.2)⟩
         intro e he q' hq'
         rcases List.mem_cons.mp he with rfl | he
         · have := pow_inj hq'; subst this; simpa using ht
@@ -365,7 +365,7 @@ theorem pivOK_new (r : Nat) : PivOK (lowBit r, r) := by
   · right; obtain ⟨q, hq, hb⟩ := lowBit_spec r h; exact ⟨q, hq, hb⟩
 
 theorem addRow_spec {n : Nat} {B : Basis} (hB : TriInv n B) {r : Nat} (hr : r < 2 ^ n) :
-    TriInv n (addRow B r) ∧ ∀ x, kerB n (addRow B r) x = (kerB n B x && !dotV (toBits n r) x) := by
+    TriInv n (addRow B r) ∧ ∀ x, kerBasis n (addRow B r) x = (kerBasis n B x && !dotV (toBits n r) x) := by
   obtain ⟨ia, ib, ic⟩ := reduce_spec hB hr
   refine ⟨⟨?_, ?_, ?_⟩, ?_⟩
   · intro e he
@@ -378,13 +378,13 @@ theorem addRow_spec {n : Nat} {B : Basis} (hB : TriInv n B) {r : Nat} (hr : r < 
     · exact hB.lt e he
   · exact List.pairwise_cons.mpr ⟨fun e he q hq => ib e he q hq, hB.pw⟩
   · intro x
-    simp only [addRow, kerB, List.all_cons]
+    simp only [addRow, kerBasis, List.all_cons]
     cases hk : B.all fun e => !dotV (toBits n e.2) x
     · simp
-    · rw [ic x (by simpa [kerB] using hk)]; simp
+    · rw [ic x (by simpa [kerBasis] using hk)]; simp
 
 theorem addRows_spec {n : Nat} (rows : List Nat) (hr : ∀ r ∈ rows, r < 2 ^ n) {B : Basis} (hB : TriInv n B) :
-    TriInv n (addRows B rows) ∧ ∀ x, kerB n (addRows B rows) x = (kerB n B x && kerTest n rows x) := by
+    TriInv n (addRows B rows) ∧ ∀ x, kerBasis n (addRows B rows) x = (kerBasis n B x && kerTest n rows x) := by
   induction rows generalizing B with
   | nil => exact ⟨hB, fun x => by simp [addRows, kerTest]⟩
   | cons r rs ih =>
@@ -394,7 +394,7 @@ theorem addRows_spec {n : Nat} (rows : List Nat) (hr : ∀ r ∈ rows, r < 2 ^ n
     simp only [addRows, List.foldl_cons] at h3 h4 ⊢
     rw [h4 x, h2 x]
     simp only [kerTest, List.all_cons]
-    cases kerB n B x <;> cases dotV (toBits n r) x <;> simp
+    cases kerBasis n B x <;> cases dotV (toBits n r) x <;> simp
 
 /-- the number of nonzero entries -/
 def nzc (L : Basis) : Nat := L.countP fun e => e.1 != 0
@@ -459,7 +459,7 @@ theorem rank_spec (n : Nat) (rows : List Nat) (hr : ∀ r ∈ rows, r < 2 ^ n) :
     apply countP_congr'
     intro x _
     have := hK x
-    simp only [kerB, List.all_nil, Bool.true_and] at this
+    simp only [kerBasis, List.all_nil, Bool.true_and] at this
     rw [← this, List.map_reverse, kerTest_reverse]
     simp only [kerTest, E, echelon, List.all_map]
     rfl
