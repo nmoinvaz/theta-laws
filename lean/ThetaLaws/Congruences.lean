@@ -1,6 +1,8 @@
 import ThetaLaws.Congruences.Prime
 import ThetaLaws.Congruences.ModP
 import ThetaLaws.Congruences.Hexagonal
+import ThetaLaws.Congruences.PropT
+import ThetaLaws.Congruences.RootInert
 import ThetaLaws.Congruences.Axioms
 
 /-!
@@ -58,6 +60,29 @@ Where the formal statements are weaker than the page:
 * The signs `(2/p)Δ(μ)`, `(p/3)Δ(μ)`, the third line of (46) and the second line of (40) are not formalized; the
   page has no proof of them.
 
+## `proofs/root-numbers.md`: Proposition T, Lemma C and the class checks
+
+* **Proposition T**: `PropT.propT` (`PropT.lean`). The identity of local phases, with the primes of `𝔫` indexed
+  by `i < k`, from hypotheses for each step: `tate_3_5_4` (the root number is the product of the local phases,
+  [Tate (3.2.5), (3.2.6.1), (3.5.2), (3.5.4)] and Lemma R), `tate_3_2_6_3` (the constant at `𝔭ᵢ`),
+  `hecke_triviality` (`Φ^u` trivial on `πᵢ ∈ K^*`, with [Neukirch VI (8.1)]), `neukirch_tame` ([Neukirch V (3.4)]),
+  `tate_eps_eta` (`ε(η, 1/2) = 1`, [Tate (3.1.2), (3.5.4)]). `pairs_cancel` is the step where each `(πᵢ/𝔭_l)`
+  appears twice.
+* **Lemma C at 2**, inert fields: `RootInert.Inert.Symbol2.eq_hil`. A quadratic Hilbert symbol `(·,·)₂`, as a
+  function of `2^α y` with `y` mod 8 (`Symbol2`: [Neukirch V (3.2)] and Hensel, [Neukirch II (5.5)], and
+  `pari_nfhilbert`, the Gram matrix from PARI's `nfhilbert`), is the Gram form of the coordinates that the check
+  computes. `checkWith_congr`: the check sees the symbol only at those classes.
+* **(131) and (136) at `d = 11, 19, 43, 67, 163`**: `RootInert.law131_inert`. At all 48 classes mod 8, 8 units and
+  `j = 0, 1, 2` (1,152 cases per field), Proposition T's right side, with Tate's local constants and exact Gauss
+  sums in `ℤ[ζ₈]`, is the law's. `law131_control`: without `(-1)^{[d ∣ N(D)]}` it holds at 288 of 1,152, as in
+  `local.py`. Entered: the five Gram matrices. Recomputed: the characters `ε_u`, `e`, `w`, the conductors, every
+  Gauss sum, and the comparison.
+
+Where the formal statements are weaker than the page: Proposition T takes the local phases as given elements of a
+commutative ring, and the class check is an identity of exponents of `ζ₈` with the evaluation of each phase by
+Tate's formula written into `lhsWith`. The Gauss sum at `√-d` enters by its value `((2/d) i)^e`, which rests on
+Gauss's sign [IR, Ch. 6 §4]. `d = 7`, (132) and (133) are not formalized.
+
 `Axioms.lean` prints the axioms of each main theorem: only `propext`, `Classical.choice` and `Quot.sound`. No
-theorem uses `sorry` or `native_decide`.
+theorem uses `sorry` or `native_decide`; the class checks use `decide +kernel`.
 -/

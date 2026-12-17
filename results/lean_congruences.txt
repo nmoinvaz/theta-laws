@@ -1,15 +1,17 @@
 # lean/ThetaLaws/Congruences: build timings and axioms
 
 Toolchain leanprover/lean4:v4.34.1, core Lean only. Clean build, cd lean && lake build ThetaLaws.Congruences,
-on an M5 with 10 cores shared by other jobs (load average 12-40):
+on an M5 with 10 cores shared with other jobs (load average 5.55 9.90 14.22 at the end):
 
 | Module | Build |
 |---|---|
-| Prime | 1.8 s |
-| ModP | 0.9 s |
-| Hexagonal | 4.7 s |
-| Axioms | 0.4 s |
-| total, wall clock | 8.5 s |
+| PropT | 624ms |
+| Prime | 695ms |
+| ModP | 709ms |
+| Hexagonal | 3.0s |
+| RootInert | 25s |
+| Axioms | 320ms |
+| total, wall clock | 27 s |
 
 #print axioms (lake build ThetaLaws.Congruences.Axioms):
 
@@ -30,5 +32,11 @@ on an M5 with 10 cores shared by other jobs (load average 12-40):
 'ThetaLaws.Congruences.Hexagonal.lambda1_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruences.Hexagonal.law46_lines_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruences.Hexagonal.law46_of_48_29_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.PropT.propT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.RootInert.Inert.Symbol2.eq_hil' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Congruences.RootInert.Inert.checkWith_congr' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Congruences.RootInert.law131_inert' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Congruences.RootInert.law131_control' depends on axioms: [propext]
 
-No theorem depends on sorryAx or Lean.ofReduceBool: no sorry and no native_decide.
+No theorem depends on sorryAx or Lean.ofReduceBool: no sorry and no native_decide. The finite checks use
+decide +kernel, which the kernel evaluates.
