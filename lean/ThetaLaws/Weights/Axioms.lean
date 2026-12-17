@@ -4,6 +4,7 @@ import ThetaLaws.Weights
 `Classical.choice` and `Quot.sound`: no `sorryAx`, no `Lean.ofReduceBool`. -/
 
 open ThetaLaws.Weights ThetaLaws.Weights.InertP ThetaLaws.Weights.TwoAdic ThetaLaws.Weights.TwoAdicSeq
+  ThetaLaws.Weights.PAdic
 
 #print axioms fermat
 #print axioms four_dvd_phi
@@ -80,3 +81,31 @@ open ThetaLaws.Weights ThetaLaws.Weights.InertP ThetaLaws.Weights.TwoAdic ThetaL
 #print axioms c_core
 #print axioms theorem2c
 #print axioms law152
+
+#print axioms step1_four_dvd
+#print axioms step1_unit_pow
+#print axioms step1_shift
+#print axioms lemmaR_infinity
+#print axioms step2_avatar
+#print axioms step6_euler
+#print axioms step6_kappa
+#print axioms step3_table
+#print axioms lemmaH_traces
+#print axioms law148
+#print axioms law142
+#print axioms cube_mod_nine
+#print axioms sq_mod_three
+#print axioms law138_step
+#print axioms euler_factor_one
+#print axioms e0_factor_split
+#print axioms counter138_check
+#print axioms avatar_AB
+#print axioms local_factor
+#print axioms i_pow
+#print axioms assembly48
+#print axioms sign_one_mod_four
+#print axioms sign_three_mod_four
+#print axioms B_core
+#print axioms B_one_mod_four
+#print axioms B_three_mod_four
+#print axioms sign_P
