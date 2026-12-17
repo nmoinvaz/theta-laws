@@ -11,7 +11,7 @@ Model        1.57 s
 Local82      1.16 s
 Check82    872.00 s   (418 s user; 8 kernel decides per row of 32,768 classes, and the control)
 Cone82       4.28 s
-Odd82        0.91 s
+Odd82        0.82 s
 Bridge82     3.99 s
 Octic        1.23 s
 Law82        1.47 s
@@ -21,8 +21,8 @@ Local67     25.95 s   (24 s user; the masks of (γσ, β)_w, recomputed)
 Check67     86.20 s   (32 s user; one kernel decide per place of 4,096 classes, the counts and the controls)
 Bridge67     9.74 s
 Points67     1.08 s
-Pairing      0.53 s
-total     1020.90 s
+Pairing      0.56 s
+total     1020.84 s
 
 # #print axioms, from ThetaLaws/Pairing.lean
 
@@ -54,6 +54,7 @@ total     1020.90 s
 'ThetaLaws.Pairing.primI_plane_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Pairing.primII_point_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Pairing.primII_plane_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.disc_res_VW' does not depend on any axioms
 'ThetaLaws.Pairing.octic_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Pairing.sigma_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Pairing.sigma_eq_w' depends on axioms: [propext, Quot.sound]
