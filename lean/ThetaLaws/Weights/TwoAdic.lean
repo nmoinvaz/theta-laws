@@ -96,6 +96,18 @@ theorem HidaTilouineTwistIE.congr {Λ : Type} (H : HidaTilouineTwistIE α Λ) :
       ((H.tterms l).map (fun t => t.2.1 * H.Yt t.2.2 - t.1 * H.Y t.2.2)).sum = H.Yt l - H.Y l by grind] at this
     exact hs ▸ this
 
+/-- the bound that `HidaTilouineTwistIE.tterm_diff` asks, from the Euler factors: `±∏_{t ∉ T}` of factors
+`1 - λ_T(t)` and `1 - λ_Tψ^n(t)` with `v ≥ 1` and `v(difference) ≥ v₂(n) + 2 = c + 1` gives
+`v(a'_T - a_T) ≥ |S ∖ T| + c` -/
+theorem euler_diff {c : Nat} (sgn : α) (l : List (α × α)) (hl : l ≠ []) (h : ∀ t ∈ l,
+    Dv (2 : α) 1 t.1 ∧ Dv (2 : α) 1 t.2 ∧ Dv (2 : α) (c + 1) (t.2 - t.1)) :
+    Dv (2 : α) (l.length + c) (sgn * (l.map Prod.snd).prod - sgn * (l.map Prod.fst).prod) := by
+  have := Dv.mul_left sgn (Dv.prod_sub_prod l hl h)
+  have hlen : 1 ≤ l.length := by cases l with | nil => exact absurd rfl hl | cons _ _ => simp
+  rw [show l.length - 1 + (c + 1) = l.length + c by omega] at this
+  rwa [show sgn * ((l.map Prod.snd).prod - (l.map Prod.fst).prod) =
+    sgn * (l.map Prod.snd).prod - sgn * (l.map Prod.fst).prod by grind] at this
+
 /-! ## Theorem 1, (134), (135) -/
 
 /-- **Theorem 1** at the level of the measure: with `|S| = k + e` and `c = b = v₂(j' - j) + 1`, the twisted value
@@ -214,8 +226,8 @@ def gOf (ex : Nat × Nat × Nat × Nat) : Int :=
 /-- `e` of (134): 1 where `v_{√-7}(u) + k₃` is even -/
 def eOf (ex : Nat × Nat × Nat × Nat) (k3odd : Nat) : Int := if (ex.2.2.2 + k3odd) % 2 = 0 then 1 else 0
 
-/-- **Data**, standing for the table of (123) in [two-adic.md](../../../proofs/two-adic.md): `f_u` at `k₃` even and
-odd, with `u` as exponents of `(-1, z₇, z̄₇, √-7)`; entered as units.py enters it -/
+/-- **Data**, the table of (123) in `docs/cm4.md`: `f_u` at `k₃` even and odd, with `u` as exponents of
+`(-1, z₇, z̄₇, √-7)` and `2 = z₇ z̄₇`, the conjugate rows written out; the same 32 values as units.py -/
 def fUTable : List ((Nat × Nat × Nat × Nat) × Int × Int) :=
   [((0, 0, 0, 0), 0, -1), ((1, 0, 0, 0), 2, 1), ((0, 1, 1, 0), 2, 1), ((1, 1, 1, 0), 2, 1),
    ((0, 0, 0, 1), 0, 1), ((1, 0, 0, 1), 0, 1), ((0, 1, 0, 0), 2, 1), ((0, 0, 1, 0), 2, 1),
