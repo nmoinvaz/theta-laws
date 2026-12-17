@@ -1,8 +1,8 @@
 """Export the local data of proofs/two_adic/redei7.py to Lean, as ThetaLaws/TwoAdic/Redei7Data.lean.
 
 The one-coordinate local images at z₇, z̄₇ and √−7 at every class of D (redei7.images, from heegner33's point
-search), the classes there of the generators −1, z₇, z̄₇, √−7, and for each unit u of a line its bits in that group
-and the classes of uw for the four twists w. Lean builds the Selmer forms from these (Redei7.lean). The lines are
+search), the classes there of the generators −1, z₇, z̄₇, √−7, and for each of the 16 units u its bits in that
+group and the classes of uw for the four twists w. Lean builds the Selmer forms from these (Redei7.lean). The lines are
 redei7.LAWS, as read.
 
 usage: uv run -q --with numpy --with cypari2 python lean/scripts/redei7_tables.py \
@@ -18,6 +18,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import redei7 as R                                                      # noqa: E402
 
 H = R.H
+EXTRA = {"−1": (-1, 0), "z₇√−7": H.km((0, 1), (-1, 2)), "−z̄₇√−7": H.km((-1, 1), (-1, 2))}   # on no line
+UNITS = dict(R.UNITS, **EXTRA)
 
 
 def lean_list(xs):
@@ -36,7 +38,8 @@ def twist(k3odd, a):
 def main():
     out = sys.argv[1]
     img = R.images()
-    names = sorted({n for law in R.LAWS for n in (law[1], law[2])})
+    names = sorted({n for law in R.LAWS for n in (law[1], law[2])} | set(EXTRA))
+    assert len(names) == 16
     lines = [
         "/-!",
         "# Local data of `redei7.py` (generated)",
@@ -67,7 +70,7 @@ def main():
     lines.append("def unit7 : List (String × List Nat × List (List Nat)) := [")
     ents = []
     for name in names:
-        u = R.UNITS[name]
+        u = UNITS[name]
         ub = R.bits_of(u)
         per = []
         for k3odd in (False, True):
