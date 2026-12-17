@@ -1,17 +1,19 @@
 lean/ThetaLaws/Integrality: core Lean v4.34.1, no Mathlib
 
 elaboration time of each module, imports prebuilt (lake env lean <file>):
-  ThetaLaws.Integrality.Basic                 2.0 s
-  ThetaLaws.Integrality.CorollaryS            6.3 s
-  ThetaLaws.Integrality.Join                  3.3 s
-  ThetaLaws.Integrality.LemmaE                4.0 s
-  ThetaLaws.Integrality.LemmaL                8.8 s
-  ThetaLaws.Integrality.Phases                6.4 s
-  ThetaLaws.Integrality.TheoremCstar          4.3 s
-  ThetaLaws.Integrality.TheoremI              4.9 s
-  ThetaLaws.Integrality.TheoremIPrime         2.7 s
-  ThetaLaws.Integrality.TheoremV              4.2 s
-  ThetaLaws.Integrality                       1.3 s
+  ThetaLaws.Integrality.Basic                 0.2 s
+  ThetaLaws.Integrality.CorollaryS            0.7 s
+  ThetaLaws.Integrality.Gauss3                0.7 s
+  ThetaLaws.Integrality.Join                  0.3 s
+  ThetaLaws.Integrality.LemmaE                0.4 s
+  ThetaLaws.Integrality.LemmaL                0.7 s
+  ThetaLaws.Integrality.Models                0.7 s
+  ThetaLaws.Integrality.Phases                0.5 s
+  ThetaLaws.Integrality.TheoremCstar          0.3 s
+  ThetaLaws.Integrality.TheoremI              0.5 s
+  ThetaLaws.Integrality.TheoremIPrime         0.3 s
+  ThetaLaws.Integrality.TheoremV              0.5 s
+  ThetaLaws.Integrality                       0.2 s
 
 axioms (lake env lean ThetaLaws/Integrality/Axioms.lean):
   'ThetaLaws.Integrality.CorollaryS.a_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -78,10 +80,23 @@ axioms (lake env lean ThetaLaws/Integrality/Axioms.lean):
   'ThetaLaws.Integrality.Join.slopes_of_lemmaE' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Integrality.Join.part2_product_E' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Integrality.Join.at_good_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Gauss3.inert_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Gauss3.uval' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Gauss3.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Gauss3.GI.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Models.settingV' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Models.settingV_J_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Models.theoremV_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Models.cstar_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Models.cstar_sides_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Models.settingL' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Models.lemmaL_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Models.YL_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Models.lemmaL_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 uses of native_decide: 0
 uses of sorry: 0
-load average while timing: 31.61 16.10 14.58
+load average while timing: 5.31 2.77 2.57
 
 clean build (fresh clone at 2fc9694, lake build ThetaLaws.Integrality, 14 jobs incl. ThetaLaws.Weights.Basic): 35.6 s wall at load ~31
 pilot: lake build ThetaLaws.Integrality.CorollaryS with Basic, at load ~100: 10 s

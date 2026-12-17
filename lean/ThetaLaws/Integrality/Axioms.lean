@@ -7,6 +7,7 @@ import ThetaLaws.Integrality.LemmaL
 import ThetaLaws.Integrality.TheoremIPrime
 import ThetaLaws.Integrality.TheoremV
 import ThetaLaws.Integrality.Join
+import ThetaLaws.Integrality.Models
 
 /-! The axioms of each main theorem of `ThetaLaws.Integrality`. -/
 
@@ -76,3 +77,16 @@ open ThetaLaws.Integrality
 #print axioms Join.slopes_of_lemmaE
 #print axioms Join.part2_product_E
 #print axioms Join.at_good_E
+#print axioms ThetaLaws.Integrality.Gauss3.inert_rat
+#print axioms ThetaLaws.Integrality.Gauss3.uval
+#print axioms ThetaLaws.Integrality.Gauss3.order
+#print axioms ThetaLaws.Integrality.Gauss3.GI.domain
+#print axioms ThetaLaws.Integrality.Models.settingV
+#print axioms ThetaLaws.Integrality.Models.settingV_J_ne
+#print axioms ThetaLaws.Integrality.Models.theoremV_model
+#print axioms ThetaLaws.Integrality.Models.cstar_model
+#print axioms ThetaLaws.Integrality.Models.cstar_sides_ne
+#print axioms ThetaLaws.Integrality.Models.settingL
+#print axioms ThetaLaws.Integrality.Models.lemmaL_model
+#print axioms ThetaLaws.Integrality.Models.YL_eq
+#print axioms ThetaLaws.Integrality.Models.lemmaL_sharp

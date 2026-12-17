@@ -8,6 +8,8 @@ import ThetaLaws.Integrality.LemmaL
 import ThetaLaws.Integrality.TheoremIPrime
 import ThetaLaws.Integrality.TheoremV
 import ThetaLaws.Integrality.Join
+import ThetaLaws.Integrality.Gauss3
+import ThetaLaws.Integrality.Models
 import ThetaLaws.Integrality.Axioms
 
 /-!
@@ -130,6 +132,21 @@ A `p`-adic limit is `TheoremV.Tends`, `v(x_n - l) → ∞`; `TheoremV.UVal` adds
 * **Lemma E into Theorem I part 2**: `Join.slopes_of_lemmaE` proves `lemmaE_slopes` from the hypotheses of
   `LemmaE.lemmaE`, integral `ξ'_e` and integral slopes [AEC VII.3.1], with the ultrametric inequality;
   `Join.part2_product_E` and `Join.at_good_E` use it.
+
+## The hypotheses can hold (`Gauss3.lean`, `Models.lean`)
+
+A theorem whose hypotheses contradict each other says nothing, and a clean build cannot tell. These models satisfy
+the hypotheses over `ℚ(i)` with `v = v₃ ∘ N`, so the theorems they feed are not vacuous:
+
+* `Gauss3.uval`, `Gauss3.order`: `v₃ ∘ N` is a discrete valuation with the ultrametric inequality on `ℚ(i)`, and
+  `(𝒪, 3𝒪)` is an `Order`, as 3 is inert (`Gauss3.inert_rat`, `v₃(a² + b²) = 2 min(v₃ a, v₃ b)`).
+* `Models.settingV`, `settingV_J_ne`: a `TheoremV.Setting` with `v(λ) = 2` and `J_n = 3^{2n}(1 - 3^n)`, nonzero for
+  `n ≥ 1`, so `theoremV` turns a nonzero sequence into `I = 0`.
+* `Models.cstar_model`, `cstar_sides_ne`: every premise of `Join.theoremCstar_V` at `P = 2`, with `A ≠ B`.
+* `Models.settingL`, `lemmaL_model`, `lemmaL_sharp`: a `LemmaL.Setting` at `d = 5`, `ζ = i`, `w₀ = 3`, where
+  `Y = 2 ⋅ 3⁴` and Lemma L's bound `v(Y) ≥ 2u = 8` is attained.
+
+The other theorems take their cited facts as arguments, not as structures, and are not checked here.
 
 `Axioms.lean` prints the axioms of each main theorem.
 -/
