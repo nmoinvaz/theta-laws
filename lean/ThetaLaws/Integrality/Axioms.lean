@@ -1,5 +1,6 @@
 import ThetaLaws.Integrality.CorollaryS
 import ThetaLaws.Integrality.Phases
+import ThetaLaws.Integrality.TheoremI
 
 /-! The axioms of each main theorem of `ThetaLaws.Integrality`. -/
 
@@ -22,3 +23,16 @@ open ThetaLaws.Integrality
 #print axioms Phases.w_v
 #print axioms Phases.lemmaW'
 #print axioms Phases.real_of_lemmaW'
+#print axioms TheoremI.prod_V
+#print axioms TheoremI.const61_split
+#print axioms TheoremI.const61_inert
+#print axioms TheoremI.const62
+#print axioms TheoremI.i_root
+#print axioms TheoremI.const63
+#print axioms TheoremI.part1_galois
+#print axioms TheoremI.part2_product
+#print axioms TheoremI.v_mu
+#print axioms TheoremI.part2_d
+#print axioms TheoremI.part2_two
+#print axioms TheoremI.part2_good
+#print axioms TheoremI.part3
