@@ -23,6 +23,7 @@ The statements are on the pages listed in the [README](../README.md#1-laws), and
 | (67) | proved, citing Cassels, Burungale–Flach and Burungale–Tian | Section 8, Lemma 8, [cassels7.py](two_adic/cassels7.py) |
 | (68) | proved, citing Burungale–Flach and Burungale–Tian | Lemma 11, Section 8 |
 | (69)–(71), (75), (76), (88)–(92) | proved, citing Burungale–Flach and Burungale–Tian | (125), Lemmas 14 and 15, [inert2.py](two_adic/inert2.py) |
+| (81) | proved, citing Cassels, Burungale–Flach and Burungale–Tian | Lemma 13, Section 7, [zeta8.py](two_adic/zeta8.py) |
 | the rest of the scope | no route found | Section 9 |
 
 One statement fails at an edge: the formula for $`a`$ in (126) at $`D = -1`$, Section 6.
@@ -151,7 +152,7 @@ With (125), $`v_2(U) = 2, v_2(W) = 3`$ exactly where $`\rho = 0`$, so Lemma 14 g
 \end{aligned}
 ```
 
-*Proof.* An element of $`\mathrm{Gal}(L(\beta_1, \beta_2)/L)`$ but 1 flips two signs, so it moves every root. The other primes of the discriminant of $`G_d`$ are inert in $`K`$. By reciprocity the symbols are functions of $`c, b`$, and the class of $`\lambda_i`$ at 2 gives $`p_i, \lambda_i^3 \bmod 4`$. The third line is quadratic reciprocity in $`K`$, and the last holds as $`\sigma\varepsilon`$ is a unit.
+*Proof.* An element of $`\mathrm{Gal}(L(\beta_1, \beta_2)/L)`$ but 1 flips two signs, so it moves every root. The other primes of its discriminant are inert in $`K`$. By reciprocity the symbols are functions of $`c, b`$, and the class of $`\lambda_i`$ at 2 gives $`p_i, \lambda_i^3 \bmod 4`$. The third line is quadratic reciprocity in the base field, and the last holds as the conjugates of a unit are units.
 
 [inert2.py](two_adic/inert2.py) checks the function, the root rule, the classes and the twist against the descent and Legendre symbols at 140 twists per field. It then takes $`\rho`$ at all 32,768 cases of the data and, for each law, solves for a sign $`\nu`$ over the cases of its setting and all eight generators:
 
@@ -170,7 +171,7 @@ With (125), $`v_2(U) = 2, v_2(W) = 3`$ exactly where $`\rho = 0`$, so Lemma 14 g
 
 In each the other sign fails at some case, so $`\nu`$ is forced at every class. ∎
 
-**(69)–(71), (75), (76), (88)–(92).** By (125), at $`n = 1, v_2(W) \ge 3`$ and $`v_2(U) \ge 2`$, with equality exactly where $`\rho = 0`$, and elsewhere the value is 0 or $`v_2`$ is at least the floor plus $`\rho`$. With Lemma 15 that is each law. One solve covers (69) and the first line of (89), so they share their sign. (65) is the first line of (75) at one prime, and both decide $`\rho = 0`$, so its sign is $`\nu`$ at every class that holds a prime. The fits of (66), (71), (76), (91) and (92) took each sign from values below the power claimed, where $`\rho`$ is below the bound in the block and so the spin is not $`\nu`$. So each fit agrees with $`\nu`$ wherever it is defined. ∎
+**(69)–(71), (75), (76), (88)–(92).** By (125), at $`n = 1, v_2(W) \ge 3`$ and $`v_2(U) \ge 2`$, with equality exactly where $`\rho = 0`$, and elsewhere the value is 0 or $`v_2`$ is at least the floor plus $`\rho`$. With Lemma 15 that is each law. One solve covers (69) and the first line of (89), so they share their sign. (65) is the first line of (75) at one prime, and both decide $`\rho = 0`$, so its sign is that of the block at every class that holds a prime. The fits of (66), (71), (76), (91) and (92) took each sign from values below the power claimed, where the rank is below the bound in the block, so the spin differs from the block's sign. So each fit agrees with the block wherever it is defined. ∎
 
 ## 4. One prime
 
@@ -300,6 +301,28 @@ $`2 = -\sqrt{-2}^{\,2}`$, so $`\mathrm{Sel}_{2^\infty}`$ is a module over the di
 
 redei2.py checks the lemma against a direct descent at 2,480 cases of $`\mathfrak n`$ with $`k`$ up to 5. It also checks $`D`$ of Lemma 1 by $`a_{\mathfrak q}(E_D)`$ at 1,800 split $`\mathfrak q`$. With Theorem 1 and Lemmas 5 and 6, Lemma 13 proves the equality of (77)–(80): where the determinant is 1, $`\rho = 0`$, so $`L \ne 0`$ and $`v_2`$ is the floor. Where it is 0, $`\mathrm{Sel}_{2^\infty} \ne 0`$, so $`L = 0`$ or $`v_2|Ш| \ge 2`$.
 
+**(81).** In class A, $`\hat R_0 = 0`$. Lemma 13, the floor of (80) and the action of $`\mathcal O`$ give
+
+```math
+\begin{aligned}
+&\mathrm{Sel}_{2^\infty} \cong (K_2/\mathcal O_2)^r \oplus \textstyle\bigoplus_{j \le m} \mathcal O_2/(\sqrt{-2})^{a_j}, \qquad \mathcal O_2 = \mathbb Z_2[\sqrt{-2}], \qquad v_2(V_1) = 2 + \tfrac12 v_2|Ш| \text{ where } L \ne 0 \\
+&\dim \mathrm{Sel}_{\sqrt{-2}} = 1 + r + m = 3, \qquad \dim \mathrm{Sel}_2 = 1 + 2\rho = 1 + 2r + \textstyle\sum_j \min(a_j, 2), \qquad E_D(K)[2^\infty] = \langle T \rangle \\
+&\rho = 1 \iff r = 0,\ a_1 = a_2 = 1 \iff L \ne 0,\ |Ш[2^\infty]| = 4 \iff V_1 \equiv 8 \pmod{16}, \qquad \rho = 2 \text{ elsewhere}
+\end{aligned}
+```
+
+By Cassels the finite part is $`M \times M`$, so $`\dim \mathrm{Sel}_2`$ is odd. That gives the last line, with Burungale–Tian for $`L \ne 0`$ at $`r = 0`$. [zeta8.py](two_adic/zeta8.py) finds the Selmer group by a 2-descent over $`F = \mathbb Q(\zeta_8)`$, which holds the 2-torsion:
+
+```math
+\begin{aligned}
+&\mathrm{Sel}_2 \subset \langle \zeta, 1 + \sqrt 2, 1 - \zeta, \varpi, \tau\varpi \rangle \subset F^*/F^{*2} \text{ by } P \mapsto x(P) - D(-2 + \sqrt 2), && \varpi\,\tau\varpi = \lambda,\ \tau: \zeta \mapsto \zeta^3,\ c \text{ the class of } \varpi \text{ at } w = (1 - \zeta) \\
+&(g/\mathfrak P) = (g, \varpi)_w \text{ for 2-units } g, \quad s = (\tau\varpi/\mathfrak P), \quad (\varpi, \tau\varpi)_w = s^2 = 1 && \text{by reciprocity} \\
+&(2/p)_4 = (\sqrt 2/\mathfrak P), \quad (-4/p)_8 = ((1 + i)/\mathfrak P), \quad ((1 + \zeta)/p) = ((1 + \zeta)/\mathfrak P) && i = \zeta^2
+\end{aligned}
+```
+
+At $`\mathfrak p`$ the image is spanned by the 2-torsion, as the reduction is additive. At $`\sqrt{-2}, D`$ is a square in classes A and B, so the image is that of $`D = 1`$, which a search for points finds, of order 8. So its dimension is a function of $`c, s`$. The script checks it at the 1,100 class A and 1,117 class B primes below 200,000, then runs every case. In class A, $`\dim \mathrm{Sel}_2 = 3`$ exactly where $`((1 + \zeta)/\mathfrak P) = -1`$, at each primitive 8th root of unity, and 5 or even elsewhere. In class B it is 3. ∎
+
 ## 8. The next power at d = 7
 
 **(68).** Each line is (83), (84) or (85) at two primes, which Lemma 11 proves, once the determinant is known. By Hilbert reciprocity $`c_{12} + c_{21}`$ counts the places over 2 at which both $`\lambda_i \equiv -1 \pmod 4`$. In the second line one of them is $`\equiv -1`$ at each place, as $`\pi_{\mathfrak n} \equiv -1`$. In the third, $`\pi_{\mathfrak n} \equiv 1`$ makes $`\tau_1 = \tau_2`$, and if both are 1 the $`\lambda_i`$ are $`\equiv -1`$ at $`z_7`$ alone, as $`p_i \equiv 3`$. So
@@ -327,7 +350,7 @@ redei2.py checks the lemma against a direct descent at 2,480 cases of $`\mathfra
 *Cassels's formula.* Cassels, J. reine angew. Math. 494 (1998), Section 7, as stated by [Wang](https://arxiv.org/abs/1511.03810), Section 2.2 and Lemma 2, and over a number field by [Fisher](https://arxiv.org/abs/2208.14977), Section 1: with a global point on each quadric $`H_i`$ of $`D_\Lambda`$ and its tangent plane $`L_i`$, the pairing is the product in the block, and its factor at an odd place is 1 where the quadrics and planes are integral and reduce to a genus one curve with its tangent planes.
 
 - Here $`d'_2 = 1`$, and $`\lambda`$ is a square at $`s`$, so only $`L_1L_3`$ and the places over $`2\lambda`$ count.
-- $`\mathfrak p`$ splits in $`M`$, and $`N(\beta) = \pm\lambda`$. As $`-\lambda`$ is not a norm at $`s, N(\beta) = \lambda`$, and the points in the block lie on $`H_1`$ and $`H_3`$. $`L_1, L_3`$ are their tangent planes up to a factor $`\lambda`$.
+- $`\mathfrak p`$ splits in $`M`$, and $`N(\beta) = \pm\lambda`$. As $`-\lambda`$ is not a norm at $`s, N(\beta) = \lambda`$, and the points in the block lie on $`H_1, H_3`$. $`L_1, L_3`$ are their tangent planes up to a factor $`\lambda`$.
 
 *Reciprocity.* Complete $`M`$ at $`\mathfrak P`$. The point $`(\bar z_7^2\sigma, \sigma, 0, 1)`$ of $`D_\Lambda`$ gives $`L_1L_3 = s\beta'\gamma`$, with $`\beta' \equiv 2\beta_0, N(\gamma) = 2^6 3^4`$. Use Hilbert reciprocity in $`K`$ for $`(2\beta_0 z_7, \lambda)`$ and $`(-s, \beta_0)`$, with $`\lambda \equiv -s\beta_1^2`$ at the odd primes of $`\beta_0`$, and in $`M`$ for $`(\gamma\sigma, \beta)`$, where $`\gamma`$ has even valuation over 3. The factors at $`s`$ are $`(\beta_0/s)`$ twice, and
 
@@ -342,6 +365,6 @@ As a check, the script computes the pairing at each prime directly, and it match
 ## 9. No route found
 
 - **Congruences**: those of (52), (53), (55), (56)–(63), with the signs $`H^*, n^*`$. Each gives a central value mod $`p`$ or $`\mathfrak p`$ by an Eisenstein or Hurwitz number. The BSD formula gives $`|Ш|`$, not its residue mod $`p`$, and no interpolation result found reaches these central values. The integrality of $`N(p), \tilde N`$ in (57) and (61)–(63) involves characters of order 4 and more, outside the quadratic twists here.
-- **The next power of 2**: (81), (82), (86), (87), (110), (116), (117), (119), (122), and the third lines of (26) and (27). Each but (81) fixes the Selmer rank and asks whether $`Ш[2^\infty]`$ is killed by 2, which is the Cassels–Tate pairing on $`\mathrm{Sel}_2`$. Section 8 computes it at one prime at $`d = 7`$, where the 2-torsion is rational and the conic points lie in one fixed field. In (86), (87), (110), (116), (117), (119) and (122), at several primes, the conic point lies in a quadratic extension of $`K`$ that varies with the primes, so the reciprocity step of Section 8 gives no finite check. In (82), Lemma 13 leaves one $`\sqrt{-2}`$-Selmer class beyond the torsion, so $`\rho = 1`$ at every prime, with the 2-torsion not rational. In (81) it leaves two, and $`V_1 \equiv 8 \pmod{16}`$ exactly where $`\rho = 1`$: a 2-descent over $`\mathbb Q(\zeta_8)`$, which was not done.
+- **The next power of 2**: (82), (86), (87), (110), (116), (117), (119), (122), and the third lines of (26) and (27). Each fixes the Selmer rank and asks whether $`Ш[2^\infty]`$ is killed by 2, which is the Cassels–Tate pairing on $`\mathrm{Sel}_2`$. Section 8 computes it at one prime at $`d = 7`$, where the 2-torsion is rational and the conic points lie in one fixed field. In (86), (87), (110), (116), (117), (119) and (122), at several primes, the conic point lies in a quadratic extension of $`K`$ that varies with the primes, so the reciprocity step of Section 8 gives no finite check. In (82), Lemma 13 leaves one $`\sqrt{-2}`$-Selmer class beyond the torsion, so $`\rho = 1`$ at every prime, with the 2-torsion not rational. Section 7 confirms it by a 2-descent.
 - **(127), (130)–(136)**: root-number laws and weight-4 and weight-6 floors, left to another pass.
 - **(26) and (27), first and second lines**: twists over $`\mathbb Q`$ by $`p^3`$. A 2-isogeny descent over $`\mathbb Q`$ with the 2-converse might give the first lines. It was not attempted.
