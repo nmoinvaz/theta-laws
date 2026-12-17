@@ -15,7 +15,7 @@ The proofs are on [weights-p-adic.md](weights-p-adic.md). This page records, for
 | (41)–(44) | no route found | the Factorization Formula (23) of Rodriguez Villegas and Zagier has the right shape, but the derivation was not carried out |
 | (45) | no route found | needs an explicit Waldspurger formula for the theta series $`\Theta`$ |
 | (50) | no route found | Burungale–Kobayashi–Ota treat good supersingular reduction; here the rank-1 curve has additive reduction at $`p`$ |
-| (52), (53), (55)–(63) | see [congruences.md](congruences.md) | the congruences at split $`p`$ are proved there where the Euler factors are units, with the signs of (61)–(63); the signs of (52) and (55), (56), and the inert lines (59)–(61) have no route |
+| (52), (53), (55)–(63) | see [congruences.md](congruences.md) | the congruences at split $`p`$ are proved there where the Euler factors are units, with the signs of (56) and (61)–(63); the signs of (52) and (55) and the inert lines (59)–(61) have no route |
 | (137), (152) | no route found | $`p = 2`$: in Step 6 of the proof of (148) the square root can be ramified, and (152) at odd $`\ell`$ claims one power more than the measure gives |
 | (140), (141), (145), (150), (151) | no route found | inert $`p`$: the Katz-type measures of Andreatta–Iovita and Kriz interpolate only characters ramified at $`p`$; Larson–Smith give floors of the same growth as (150) but not its value, and nothing gives the digit of (151) |
 | (143), (144), (146), (147), (149) | no route found | ramified $`p = d`$: no measure; the constant $`\gamma_d`$ suggests $`E_2^*`$ at the CM point in Zagier's expansion of $`\partial^j`$, which was not worked out |
