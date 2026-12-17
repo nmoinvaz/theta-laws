@@ -14,6 +14,7 @@ import ThetaLaws.Pairing.Local67
 import ThetaLaws.Pairing.Check67
 import ThetaLaws.Pairing.Bridge67
 import ThetaLaws.Pairing.Points67
+import ThetaLaws.Pairing.Models
 
 /-!
 # The pairing laws (82) and (67)
@@ -180,6 +181,25 @@ classes with `λ ≡ 1 (mod 4)`): it uses `(x, λ) = (−1)^(v(x) ω(λ))` and e
 `λ(z₂² − st²)`. Both find `A_v = R_v` at every class, at both places; there is no disagreement.
 cassels7.py finds a point of `D_Λ'` at each class of `λ ≡ 1 (mod 4)` mod `2^8`; Lean at each class mod 64, from two
 points per place. Both find a point everywhere.
+
+## The hypotheses can hold (`Models.lean`)
+
+A theorem whose hypotheses contradict each other says nothing, and a clean build cannot tell. `Models.lean` gives
+the structures that carry only numbers values that meet every field at once:
+
+* `Models.sha_both`: `FisherKernel` and `ShaInputs` in the cases `r = 1`; `r = 0`, `a = 2`; and `r = 0`, `a = 4`.
+  Both sides of `sha_iff` occur.
+* `Models.symbols73`, `Models.reciprocity73`: `SymbolsAtP` at the class B prime `p = 73`, and `ReciprocityL` at its
+  `(σ/𝔓) = −1`.
+* `Models.law67_both`: `Signs67`, `Sha67`, `CasselsFormula67`, `Reciprocity67` and `LocalIdentity67` with both
+  answers of law (67).
+* `Models.ring67F11`: `Ring67` in `𝔽₁₁`, `z = 5`, `σ = 3`.
+
+`Local`, `Z2Place`, `AtZ` and `AtZb` describe `ℤ₂[√−2]`, `ℤ₂` and their Hilbert symbols, which core Lean does not
+construct. Their cited fields hold in the real fields: `proofs/two_adic/criteria.py` reads `nuMask`, `mnuMask`,
+`lMask` and `wMask` from this library and finds them equal to PARI's Hilbert symbols at every class and several lifts
+of each. It also checks Serre's formula behind `hil_val` and both Hensel congruences; a corrupted copy of each
+fails. `fisher2.py` checks the remaining link of `Inputs82`, `(σ, β)_w = (σ/𝔓)`, at the class B primes.
 -/
 
 #print axioms ThetaLaws.Pairing.law82
@@ -241,3 +261,10 @@ points per place. Both find a point everywhere.
 #print axioms ThetaLaws.Pairing.Ring67.point_on_H1
 #print axioms ThetaLaws.Pairing.Ring67.point_on_H3
 #print axioms ThetaLaws.Pairing.Ring67.L1L3_at_point
+#print axioms ThetaLaws.Pairing.Models.sha_both
+#print axioms ThetaLaws.Pairing.Models.symbols73
+#print axioms ThetaLaws.Pairing.Models.reciprocity73
+#print axioms ThetaLaws.Pairing.Models.law67_both
+#print axioms ThetaLaws.Pairing.Models.shaNeg
+#print axioms ThetaLaws.Pairing.Models.shaPos
+#print axioms ThetaLaws.Pairing.Models.ring67F11

@@ -3,7 +3,7 @@
 # no axiom.
 # Timings: `lake env lean ThetaLaws/Pairing/<Module>.lean`, one module at a time, on a 10-core M5 shared with other
 # jobs. Zn to Law82 were run at load average about 105, Check82 as `lake build ThetaLaws.Pairing.Check82` at the same
-# load; Two, Local67, Check67, Bridge67, Law67, Odd82, Points67 and Pairing at load 7 to 65.
+# load; Two, Local67, Check67, Bridge67, Law67, Odd82, Points67 and Pairing at load 7 to 65, Models at load 2.3.
 
 Zn           1.03 s
 Lw           5.87 s
@@ -21,8 +21,9 @@ Local67     25.95 s   (24 s user; the masks of (γσ, β)_w, recomputed)
 Check67     86.20 s   (32 s user; one kernel decide per place of 4,096 classes, the counts and the controls)
 Bridge67     9.74 s
 Points67     1.08 s
+Models       0.26 s
 Pairing      0.56 s
-total     1020.84 s
+total     1021.10 s
 
 # #print axioms, from ThetaLaws/Pairing.lean
 
@@ -85,3 +86,10 @@ total     1020.84 s
 'ThetaLaws.Pairing.Ring67.point_on_H1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Pairing.Ring67.point_on_H3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Pairing.Ring67.L1L3_at_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.Models.sha_both' does not depend on any axioms
+'ThetaLaws.Pairing.Models.symbols73' depends on axioms: [propext]
+'ThetaLaws.Pairing.Models.reciprocity73' depends on axioms: [propext]
+'ThetaLaws.Pairing.Models.law67_both' does not depend on any axioms
+'ThetaLaws.Pairing.Models.shaNeg' does not depend on any axioms
+'ThetaLaws.Pairing.Models.shaPos' does not depend on any axioms
+'ThetaLaws.Pairing.Models.ring67F11' depends on axioms: [propext, Quot.sound]
