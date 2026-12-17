@@ -7,6 +7,13 @@ import ThetaLaws.Congruences.Higher
 import ThetaLaws.Congruences.SignsInert
 import ThetaLaws.Congruences.Kappa
 import ThetaLaws.Congruences.TheoremC
+import ThetaLaws.Congruences.PropTEval
+import ThetaLaws.Congruences.RootSplit
+import ThetaLaws.Congruences.Local2
+import ThetaLaws.Congruences.RootRam
+import ThetaLaws.Congruences.RootEis
+import ThetaLaws.Congruences.Quartic
+import ThetaLaws.Congruences.PropQ
 import ThetaLaws.Congruences.Axioms
 
 /-!
@@ -75,7 +82,9 @@ Where the formal statements are weaker than the page:
 * **Lemma C at 2**, inert fields: `RootInert.Inert.Symbol2.eq_hil`. A quadratic Hilbert symbol `(·,·)₂`, as a
   function of `2^α y` with `y` mod 8 (`Symbol2`: [Neukirch V (3.2)] and Hensel, [Neukirch II (5.5)], and
   `pari_nfhilbert`, the Gram matrix from PARI's `nfhilbert`), is the Gram form of the coordinates that the check
-  computes. `checkWith_congr`: the check sees the symbol only at those classes.
+  computes. `checkWith_congr`: the check sees the symbol only at those classes. Bimultiplicativity is stated for
+  classes of units; on all codes it is contradictory, as the code 0 absorbs products. `symbol2_nonempty`: the Gram
+  form of `Inert.model` satisfies `Symbol2`, so the hypotheses are consistent.
 * **(131) and (136) at `d = 11, 19, 43, 67, 163`**: `RootInert.law131_inert`. At all 48 classes mod 8, 8 units and
   `j = 0, 1, 2` (1,152 cases per field), Proposition T's right side, with Tate's local constants and exact Gauss
   sums in `ℤ[ζ₈]`, is the law's. `law131_control`: without `(-1)^{[d ∣ N(D)]}` it holds at 288 of 1,152, as in
@@ -85,7 +94,25 @@ Where the formal statements are weaker than the page:
 Where the formal statements are weaker than the page: Proposition T takes the local phases as given elements of a
 commutative ring, and the class check is an identity of exponents of `ζ₈` with the evaluation of each phase by
 Tate's formula written into `lhsWith`. The Gauss sum at `√-d` enters by its value `((2/d) i)^e`, which rests on
-Gauss's sign [IR, Ch. 6 §4]. `d = 7`, (132) and (133) are not formalized.
+Gauss's sign [IR, Ch. 6 §4].
+
+`PropTEval.lean` evaluates Proposition T's right side at any place: conductors, `ψ_v`, exact Gauss sums in
+`ℤ[ζ₂₄]`, and the phases as `ζ₂₄^k ρ^m`, `ρ = z₇/|z₇|` of infinite order.
+
+* **(131) and (136) at `d = 7`**: `RootSplit.law131_d7`. Two places over 2, `(z₇)` and `(z̄₇)`, and `√-7`. At all
+  48 classes of `π` mod `8√-7` and 16 units, 768 cases at `j = 0` and 1,536 at `j = 1, 2`, the right side is the
+  law's, with `z₇/|z₇|` carried as `ρ`. Hypothesis `Sym7`: Serre's formula at the places over 2 [Serre, III.1.2]
+  and the tame formula at `√-7` [Neukirch V (3.4)]. The Gauss sum at `√-7` is computed in `ℤ[ζ₇]` and compared
+  with `±7 G₇`, `G₇ = i√7` by Gauss's sign. `law131_d7_control`: without `(-1)^{[√-7 ∣ D]}` 192 and 384 hold,
+  without `(z₇/z̄₇)^s` 480 and 960, three times `local.py`'s counts.
+* **(132) at `d = 2`**: `RootRam.law132`, and **(133) at `d = 1`**: `RootRam.law133_i`. The ramified place over 2,
+  with `Local2.Two.Symbol2` (Lemma C for any `𝒪 = ℤ[x]`), at all 32 classes; controls 16, 28 and 28 as in
+  `local.py`. `symbol2_nonempty`: models exist.
+* **(133) at `d = 3`**: `RootEis.law133_sqrt3`, at 2 and `√-3`, 384 cases, with `NeukirchTame` at `√-3`, and
+  `lemmaE_finite`, the checks of `chi0.py` on `F` of Lemma E. Control 360 and 192 as in `local.py`.
+
+Entered tables: the Gram matrices at `d = 1, 2, 3` (PARI's `nfhilbert`), the `ε_E` basis values at `d = 2`, the
+`c_u` tables of (133), and the `χ` and `η` tables at `d = 7` and `d = 3`, which `decide` recomputes.
 
 ## `proofs/root-numbers-higher.md`: (127) and (130) (`Higher.lean`)
 
@@ -95,9 +122,18 @@ Gauss's sign [IR, Ch. 6 §4]. `d = 7`, (132) and (133) are not formalized.
 * **Proposition S, the induction**: `Higher.propS_induction`. The finite check of `sextic_root.py` implies
   `A(u, X) Λ = 1` at every `D`. The check enters as the hypotheses `sexticRoot_one`, `sexticRoot_odd`,
   `sexticRoot_even`, with `H` multiplicative and trivial on squares.
-* Not formalized: the 2,048 triples of `quartic_root.py` and the 414,305,280 cases of `sextic_root.py`, whose
-  inputs are Gauss sums in `ℚ(ζ₅₁₂)` and `ℚ(ζ₄₈₆)` and Tamagawa numbers from Tate's algorithm; Lemmas J, P, E and S;
-  and the first claims of Propositions Q and S.
+* **(127), the 2,048 triples**: `Quartic.law127_finite` (`Quartic.lean`). For each `m, n < 4` and `P` mod 32 the
+  conductor and the Gauss sum of `Φ_D` at `1 + i` are computed exactly in `ℚ(ζ₅₁₂)` and
+  `e_𝔮² = i^m ζ₈^n (u, P)_{𝔮,2} (-1)^{log₂ c + k}` holds. Hypotheses: `Symbol4`, the quartic symbol at `1 + i`
+  (bimultiplicative on units mod 32, PARI's values on generators by the product formula); `RootRam.F1.Symbol2`; and
+  `pari_elllocalred`, the bit `log₂ c + k` of Tate's algorithm (entered: 128 masks). `quartic_control`: 1,280 and
+  640 without each factor. `primary_sq`: the quadratic symbol of two primary units mod 8 is 1.
+* **Lemmas J and P and Proposition Q, first claim**: `PropQ.lemmaJ_jacobi` (the `ℤ[i]` step: `-χ(-1)J` is primary,
+  divisible by `π` and of norm `p`, so it is `π`), `lemmaJ_gauss`, `lemmaJ_sign`, `lemmaP_split`, `lemmaP_inert`,
+  `propQ` (`PropQ.lean`). The Ireland–Rosen facts on Gauss and Jacobi sums, the Legendre and Jacobi symbol laws, and
+  Tate's formula for the local constant are hypotheses. `primary_pairs` is the finite part of `pairs_trivial`.
+* Not formalized: the 414,305,280 cases of `sextic_root.py`, Lemmas E and S, and the first claim of
+  Proposition S.
 
 ## `proofs/congruences.md`: the 2-adic identities and `κ_d`
 
