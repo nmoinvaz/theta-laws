@@ -3,6 +3,7 @@ import ThetaLaws.Integrality.Phases
 import ThetaLaws.Integrality.TheoremI
 import ThetaLaws.Integrality.LemmaE
 import ThetaLaws.Integrality.TheoremCstar
+import ThetaLaws.Integrality.LemmaL
 
 /-! The axioms of each main theorem of `ThetaLaws.Integrality`. -/
 
@@ -48,3 +49,11 @@ open ThetaLaws.Integrality
 #print axioms TheoremCstar.division
 #print axioms TheoremCstar.last_step
 #print axioms TheoremCstar.v_R
+#print axioms LemmaL.char_filter
+#print axioms LemmaL.coeff_filter
+#print axioms LemmaL.newton
+#print axioms LemmaL.sum_S
+#print axioms LemmaL.split_formula
+#print axioms LemmaL.good_model
+#print axioms LemmaL.bound_S
+#print axioms LemmaL.lemmaL

@@ -4,10 +4,11 @@ import ThetaLaws.Integrality.Phases
 import ThetaLaws.Integrality.TheoremI
 import ThetaLaws.Integrality.LemmaE
 import ThetaLaws.Integrality.TheoremCstar
+import ThetaLaws.Integrality.LemmaL
 import ThetaLaws.Integrality.Axioms
 
 /-!
-# The algebra of `proofs/congruences-4.md`: Corollary S, Lemmas R and W′, and Theorem I
+# The algebra of `proofs/congruences-4.md` and `proofs/congruences-5.md`
 
 Core Lean only, no Mathlib. No module of `ThetaLaws.Congruences` is imported; `Phases.lean` imports
 `ThetaLaws.Weights.Basic` for the units mod `n` (`unit`, `phi`, `usum`, `usum_id`). Cited theorems are named
@@ -75,6 +76,23 @@ Power series over `𝔇` are modeled by their values on the maximal ideal.
 * **The valuation of `R_n`**: `TheoremCstar.v_R`, `v(R_n) = -v(𝒢) - v(P)` for every `n`.
 * Not formalized: the claim `ν(ξ - 1) = 0`, a limit `ν(ξ - 1) = lim_n ν(T_n)` that needs the continuity of `ν` and
   `ν'` on the maximal ideal, with Gross 2.3, Katz78 (5.2.26) and Gross §2.5 formula 2). It is the hypothesis `claim`.
+
+## Lemma L, the `√-d`-part in (63) (`LemmaL.lean`), from `proofs/congruences-5.md`
+
+Valuations are scaled: `v(d) = 4u`, so `u` stands for `1/4`.
+
+* **The split formula**: `LemmaL.split_formula`, `Y_e = (1/2) Σ_{t_d, t_p} χ_E(t_d) χ^e(t_p) A(t_d P_d, t_p P_p)`,
+  both `E_1` terms cancelling by the character sums; `LemmaL.good_model`, `2Y_e = μ Σ_{t_p} χ^e(t_p) S(t_p P_p)`,
+  the `a'_1/2` terms cancelling.
+* **The character filter**: `LemmaL.char_filter`, `Σ_{ζ ∈ μ_N} ζ^n` is `N` when `N ∣ n` and 0 otherwise; and
+  `LemmaL.coeff_filter`, `a_i ζ^i = ζ a_i` forces `a_i = 0` unless `i ≡ 1 (mod N)`.
+* **The Newton-polygon step**: `LemmaL.newton`, `(d - 1) v(w(R)) = v(a_1)` at a nonzero root of `[α]` in the disc,
+  with `a_d` a unit and only `i ≡ 1 (mod d - 1)`.
+* **The sum**: `LemmaL.sum_S`, `S(Q) = w_0^m Σ_j T_j` with `m = (d-1)/2`: the filter removes the pole and the powers
+  below `m`, for `d ≥ 5`. `LemmaL.bound_S`: `v(w_0^m) = u`, so `v_d(S(Q)) ≥ 1/4`.
+* **Lemma L**: `LemmaL.lemmaL`, the formula and `v_d(Y_e) ≥ 1/2`. Its `e`-free hypotheses are the fields of
+  `LemmaL.Setting`: [ST] (`serreTate`), [AEC] (`weierstrass_degree`, `formal_group`, `chord_expansion`), the
+  Teichmüller coordinate (`teich_coord`, `teich_char`), Rubin 7.12 and Lemma E's slope, and Lemma A's `Δ_E = ±d³`.
 
 `Axioms.lean` prints the axioms of each main theorem.
 -/

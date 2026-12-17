@@ -1,13 +1,14 @@
 lean/ThetaLaws/Integrality: core Lean v4.34.1, no Mathlib
 
 elaboration time of each module, imports prebuilt (lake env lean <file>):
-  ThetaLaws.Integrality.Basic                 1.1 s
-  ThetaLaws.Integrality.CorollaryS            3.0 s
-  ThetaLaws.Integrality.LemmaE                1.8 s
-  ThetaLaws.Integrality.Phases                2.0 s
-  ThetaLaws.Integrality.TheoremCstar          1.6 s
-  ThetaLaws.Integrality.TheoremI              2.8 s
-  ThetaLaws.Integrality                       1.0 s
+  ThetaLaws.Integrality.Basic                 0.6 s
+  ThetaLaws.Integrality.CorollaryS            2.0 s
+  ThetaLaws.Integrality.LemmaE                1.1 s
+  ThetaLaws.Integrality.LemmaL                1.8 s
+  ThetaLaws.Integrality.Phases                1.2 s
+  ThetaLaws.Integrality.TheoremCstar          0.8 s
+  ThetaLaws.Integrality.TheoremI              1.1 s
+  ThetaLaws.Integrality                       0.4 s
 
 axioms (lake env lean ThetaLaws/Integrality/Axioms.lean):
   'ThetaLaws.Integrality.CorollaryS.a_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -50,10 +51,18 @@ axioms (lake env lean ThetaLaws/Integrality/Axioms.lean):
   'ThetaLaws.Integrality.TheoremCstar.division' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Integrality.TheoremCstar.last_step' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Integrality.TheoremCstar.v_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.LemmaL.char_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.LemmaL.coeff_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.LemmaL.newton' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.LemmaL.sum_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.LemmaL.split_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.LemmaL.good_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.LemmaL.bound_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.LemmaL.lemmaL' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 uses of native_decide: 0
 uses of sorry: 0
-load average while timing: 85.52 112.79 111.33
+load average while timing: 8.54 8.19 13.74
 
 clean build (fresh clone at 078476e, lake build ThetaLaws.Integrality, 10 jobs incl. ThetaLaws.Weights.Basic): 9.9 s wall
 pilot: lake build ThetaLaws.Integrality.CorollaryS with Basic, at load ~100: 10 s
