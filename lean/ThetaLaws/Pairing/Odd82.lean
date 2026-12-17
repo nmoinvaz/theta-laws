@@ -183,4 +183,21 @@ theorem primII_plane_odd (hx : x = 1 ∨ x = -1) {p : Zn} (hp : IsPrimeZn p) (ho
 
 end RowII
 
+/-! ## Good reduction of `C₂` at the odd places: the finite part -/
+
+/-- the discriminant `b² − 4ac` of `al² + blm + cm²` -/
+def disc2 (a b c : Zn) : Zn := b * b - ofInt 4 * (a * c)
+
+/-- the resultant of `a₁l² + b₁lm + c₁m²` and `a₂l² + b₂lm + c₂m²` -/
+def res2 (a1 b1 c1 a2 b2 c2 : Zn) : Zn :=
+  (a1 * c2 - a2 * c1) * (a1 * c2 - a2 * c1) - (a1 * b2 - a2 * b1) * (b1 * c2 - b2 * c1)
+
+/-- *Only ν counts*: "the discriminants of `V, W` and their resultant are powers of 2". `V = (1 − ν)(l² − m²) − 2lm`
+and `W = (1 + ν)(l² − m²) − 2lm` have discriminants `−8ν = ν⁷` and `8ν = −ν⁷`, and resultant `32 = −ν¹⁰`. That
+`C₂` then has good reduction at the odd places is inside `FisherFormula`. -/
+theorem disc_res_VW :
+    disc2 (1 - nu) (ofInt (-2)) (-(1 - nu)) = pw 7 ∧ disc2 (1 + nu) (ofInt (-2)) (-(1 + nu)) = -pw 7 ∧
+      res2 (1 - nu) (ofInt (-2)) (-(1 - nu)) (1 + nu) (ofInt (-2)) (-(1 + nu)) = -pw 10 := by
+  decide
+
 end ThetaLaws.Pairing
