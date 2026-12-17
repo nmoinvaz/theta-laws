@@ -155,6 +155,7 @@ S="uv run --with sympy --with mpmath python"
 { for f in bridge inert0 oneprime7 qi_selmer oneprime2 periods redei7 redei3 redei2 inert1 cassels7 inert2 zeta8 fisher2; do echo "# proofs/two_adic/$f.py"; uv run -q --with numpy --with cypari2 python proofs/two_adic/$f.py 2>&1 | grep -v "PARI stack"; done; } > results/proofs_two_adic.txt
 uv run -q --with sympy python proofs/two_adic/pushout2.py > results/proofs_two_adic-pushout2.txt
 uv run -q --with numpy --with cypari2 python proofs/two_adic/schaefer7.py 2>&1 | grep -v "PARI stack" > results/proofs_two_adic-schaefer7.txt
+uv run -q --with cypari2 python proofs/two_adic/criteria.py 2>&1 | grep -v "PARI stack" > results/proofs_two_adic-criteria.txt
 uv run -q --with numpy --with cypari2 --with mpmath --with gmpy2 python proofs/weights-p-adic/constants.py 2>&1 | grep -v "PARI stack" > results/proofs_weights-p-adic.txt
 uv run -q --with numpy --with cypari2 python proofs/weights-p-adic/sign.py 2>&1 | grep -v "PARI stack" > results/proofs_weights-p-adic-sign.txt
 uv run -q --with numpy --with cypari2 python proofs/root-numbers/local.py 2>&1 | grep -v "PARI stack" > results/proofs_root-numbers.txt

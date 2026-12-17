@@ -1,0 +1,7 @@
+1. Local.hil_unit: (±ν, u)_ν at the 16 units mod ν⁵, 160 lifts: 0 disagree with nuMask, mnuMask; control, the masks swapped: 80 disagree
+2. Local.hilL_unit: (σ, β)_w at the 256 units mod σ⁹ for ε = ±1, 2560 lifts: 0 disagree with lMask; control, the other ε: 1280 disagree
+3. AtZ, AtZb.hilW_unit: (γσ, β)_w at the units mod 8 at z₇ and z̄₇, 400 lifts: 0 disagree with wMask; control, the places swapped: 200 disagree
+4. Z2Place.hil_val: (2^a u, 2^b w)_2 for a, b < 4 and 8192 pairs: 0 disagree with Serre's formula; control, ω(u) and ω(w) swapped: 2048 disagree
+5. Local.hensel: 1640 cases u ≡ t² (mod ν^k), 5 ≤ k < 12: 0 without a root ≡ t (mod ν^(k−2)) to ν⁴⁰; control, mod ν^(k−1): 1230 cases fail; k = 4 too weak (5 is not a square): True
+   Z2Place.hensel: 43749 cases u ≡ 4^j t² (mod 2^k), 2j + 3 ≤ k < 14: 0 without a root ≡ 2^j t (mod 2^(k−j−1)) in PARI's ℚ₂; control, mod 2^(k−j): 43749 cases fail
+every cited criterion agrees with PARI's Hilbert symbol; each corrupted copy fails
