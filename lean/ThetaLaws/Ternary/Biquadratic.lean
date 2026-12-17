@@ -63,9 +63,10 @@ def JacobiReciprocity : Prop :=
   ∀ (p n : Nat) (h : Int), IsPrime p → p % 4 = 1 → n % 2 = 1 → (n : Int) ∣ (p : Int) - h * h →
     Nat.gcd h.natAbs n = 1 → (p : Int) ∣ (n : Int) ^ ((p - 1) / 2) - 1
 
-/-- **The second supplement** (Ireland and Rosen, Ch. 5, §1): `(2/p) = 1` at `p ≡ 1 (mod 8)`, so
-`2^{(p-1)/2} ≡ 1 (mod p)` by Euler's criterion. -/
-def SecondSupplement : Prop := ∀ p : Nat, IsPrime p → p % 8 = 1 → (p : Int) ∣ 2 ^ ((p - 1) / 2) - 1
+/-- **The second supplement** (Ireland and Rosen, Ch. 5, §1): `(2/p) = (-1)^{(p²-1)/8}`, which is `1` at
+`p ≡ ±1` and `-1` at `p ≡ ±3 (mod 8)`, and `2^{(p-1)/2} ≡ (2/p) (mod p)` by Euler's criterion. -/
+def SecondSupplement : Prop := ∀ p : Nat, IsPrime p → p % 2 = 1 →
+  (p : Int) ∣ 2 ^ ((p - 1) / 2) - (if p % 8 = 1 ∨ p % 8 = 7 then 1 else -1)
 
 /-! ## `ℤ[i]` -/
 
@@ -372,7 +373,8 @@ theorem v_symbol (H : Law26Hyp) : (p : Int) ∣ v ^ ((p - 1) / 2) - 2 ^ ((p - 1)
       have := sq_mod8_odd hh2
       have : (p : Int) = h * h + 48 * (w * w) := by rw [← hhv]; grind
       omega
-    have sec := H.second p hp h8
+    have sec := H.second p hp (by omega)
+    simp only [show p % 8 = 1 ∨ p % 8 = 7 from Or.inl h8, ↓reduceIte] at sec
     rw [hm] at sec
     have t1 : (p : Int) ∣ ((2 : Int) ^ (2 * m)) ^ e - 1 := by
       have := dvd_sub_pow sec e; rwa [Int.one_pow] at this
