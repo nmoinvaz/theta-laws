@@ -31,7 +31,7 @@ The Euler factors fail to be units at a thin set of primes. signs.py lists them 
 
 References:
 
-- [HT], H. Hida and J. Tilouine, Anti-cyclotomic Katz p-adic L-functions and congruence modules, Ann. Sci. ÉNS 26 (1993), Theorem II, as used in weights-p-adic.md.
+- [HT], H. Hida and J. Tilouine, Anti-cyclotomic Katz p-adic L-functions and congruence modules, Ann. Sci. ÉNS 26 (1993), Theorem II, as used in weights-p-adic.md. For $`\varepsilon = \chi_E`$, where $`\mathfrak C = (\sqrt{-d})`$ is ramified, [BH] §4.3 does not apply, and the measure of Theorem C is that of [HT, Theorem II]; see [congruences-5.md](congruences-5.md).
 - [BH], A. Betina and M.-L. Hsieh, [CM congruence and trivial zeros of the Katz p-adic L-functions for CM fields](https://arxiv.org/abs/2202.07286), (4.13), read as in the (48) section of weights-p-adic.md.
 - [Tate] and [Neukirch], as in [root-numbers.md](root-numbers.md).
 - [Serre], J.-P. Serre, A Course in Arithmetic, VII §4.
