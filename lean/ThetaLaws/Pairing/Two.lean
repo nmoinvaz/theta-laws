@@ -17,7 +17,7 @@ structure Z2 where
 
 attribute [instance] Z2.ring
 
-instance (A : Z2) : IntCast A.O := Lean.Grind.Ring.intCast
+instance Z2.instIntCastO (A : Z2) : IntCast A.O := Lean.Grind.Ring.intCast
 
 namespace Z2
 
@@ -44,6 +44,10 @@ theorem cast_pow_succ (k : Nat) : ((2 ^ (k + 1) : Int) : A.O) = 2 * ((2 ^ k : In
 open Lean.Grind.Ring in
 theorem cast_pow_add (k j : Nat) : ((2 ^ (k + j) : Int) : A.O) = ((2 ^ k : Int) : A.O) * ((2 ^ j : Int) : A.O) := by
   rw [Int.pow_add, intCast_mul]
+
+/-- an integer literal in `ℤ₂`, as a simp lemma -/
+theorem cast_ofNat (n : Nat) : ((no_index (OfNat.ofNat n : Int)) : A.O) = (OfNat.ofNat n : A.O) :=
+  Lean.Grind.Ring.intCast_ofNat n
 
 theorem cong_refl (k : Nat) (x : A.O) : A.cong k x x := ⟨0, by grind⟩
 
@@ -130,8 +134,8 @@ structure Z2Place (A : Z2) where
   val : ∀ x : A.O, x ≠ 0 → ∃ (a : Nat) (u : A.O), red 1 u = 1 ∧ x = ((2 ^ a : Int) : A.O) * u
   /-- **Hensel's lemma for square roots**, from the local square theorem (`1 + 8ℤ₂ ⊂ ℤ₂*²`, Serre, *A Course in
   Arithmetic*, II.3.3, Theorem 4): `u ≡ 4^j t² (mod 2^k)`, `t` odd, `k ≥ 2j + 3`, has a root `≡ 2^j t (mod 2^(k−j−1))` -/
-  hensel : ∀ (k j : Nat) (u : A.O) (t : Int), 2 * j + 3 ≤ k → t % 2 = 1 → red k u = 4 ^ j * (t * t) % 2 ^ k →
-    ∃ r, r * r = u ∧ A.cong (k - j - 1) r ((2 ^ j * t : Int) : A.O)
+  hensel : ∀ (k j : Nat) (u : A.O) (t : Int), 2 * j + 3 ≤ k → t % 2 = 1 →
+    red k u = 4 ^ j * (t * t) % 2 ^ k → ∃ r, r * r = u ∧ A.cong (k - j - 1) r ((2 ^ j * t : Int) : A.O)
   /-- the Hilbert symbol of `ℚ₂` -/
   hil : A.O → A.O → Int
   /-- **its formula** (Serre, III.1.2, Theorem 1): `(2^a u, 2^b w) = (−1)^(ε(u)ε(w) + aω(w) + bω(u))` -/

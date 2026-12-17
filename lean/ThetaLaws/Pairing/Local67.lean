@@ -116,6 +116,14 @@ def wMask : Bool → Nat
 
 theorem wMask_ok : ∀ zb, normMask zb = wMask zb := by decide +kernel
 
+def inMask (zb : Bool) (p : Int × Int) : Bool := (wMask zb >>> (8 * p.1 + p.2).toNat) % 2 == 1
+
+/-- the masked classes are units, a subgroup of index 2 of `(𝒪_w/8)*`: 16 of 32 at `z₇`, 24 of 48 at `z̄₇` -/
+theorem wMask_group : ∀ zb, (pairs8.filter (inMask zb)).all (fun p => unitW zb p.1 p.2) = true ∧
+    (pairs8.filter (inMask zb)).all (fun p => (pairs8.filter (inMask zb)).all fun q => inMask zb (mulW zb p q)) = true ∧
+    2 * (pairs8.filter (inMask zb)).length = (pairs8.filter fun p => unitW zb p.1 p.2).length := by
+  decide +kernel
+
 /-- the criterion: `1` on the unit norms mod 8, `−1` on the other units -/
 def critW (zb : Bool) (b0 b1 : Int) : Int := if (wMask zb >>> (8 * b0 + b1).toNat) % 2 = 1 then 1 else -1
 
@@ -198,7 +206,8 @@ def allClasses (zb : Bool) : Bool :=
 
 /-- the classes with `λ ≡ 1 (mod 4)` -/
 def nClasses (zb : Bool) : Nat :=
-  ((List.range 64).flatMap fun (i : Nat) => (List.range 64).map fun (j : Nat) => lamR zb (i : Int) (j : Int) % 4 == 1).count true
+  ((List.range 64).flatMap fun (i : Nat) =>
+    (List.range 64).map fun (j : Nat) => lamR zb (i : Int) (j : Int) % 4 == 1).count true
 
 /-! ## A control -/
 

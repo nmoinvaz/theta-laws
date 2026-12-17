@@ -16,13 +16,10 @@ Formalized here:
 * `pairing_eq`: Cassels's formula and reciprocity, with the local identity `A_v = R_v`, give
   `⟨Λ, Λ'⟩ = (s/𝔭)₄ (z/𝔭)`;
 * `sha67_iff`: `W ≡ 4 (mod 8) ⟺ ⟨Λ, Λ'⟩ = −1`;
-* `law67`.
+* `law67_of_identity`: the law from these and the local identity `A_v = R_v` at the two places over 2.
 
-**Not formalized**: the local identity `A_v = R_v` at the two places over 2, which `cassels7.py` checks at 17,672 and
-48,072 classes of `β` split to `2^10`, and the points of `D_Λ, D_Λ'` over `ℚ₂`. They enter `law67` as the hypothesis
-`LocalIdentity67`. A Lean check like `Check82.lean` needs two new local models (`M_w` is ramified over `ℚ₂` at `z₇`,
-where `s ≡ 3 (mod 8)`, and unramified at `z̄₇`, where `s ≡ 5 (mod 8)`), a finite criterion for `(γσ, β)_w` in each,
-and a design of points of `D_Λ(ℚ₂)` over a 2-adic `z` that fixes `v₂(L₁L₃)` at a bounded depth.
+`Bridge67.lean` proves the local identity (`localIdentity67`) from the residue check of `Check67.lean` and states
+`law67` without it.
 -/
 
 namespace ThetaLaws.Pairing
@@ -180,13 +177,12 @@ structure Reciprocity67 (S : Signs67) : Prop where
   atTwo : S.Rz * S.Rzb = (S.twoB0 * S.zsym) * (S.gam * S.sig)
 
 /-- **The local identity** `A_v = R_v` at both places over 2, checked by `cassels7.py` at every class of
-`β ∈ 𝒪_w*` with `λ ≡ 1 (mod 4)`; not formalized -/
+`β ∈ 𝒪_w*` with `λ ≡ 1 (mod 4)`; proved in `Bridge67.lean` as `localIdentity67` -/
 structure LocalIdentity67 (S : Signs67) : Prop where
   atZ : S.Az = S.Rz
   atZb : S.Azb = S.Rzb
 
-/-- `⟨Λ, Λ'⟩ = (s/𝔭)₄ (z/𝔭)`. Formalized with the hypotheses `CasselsFormula67`, `Reciprocity67` and
-`LocalIdentity67`. -/
+/-- `⟨Λ, Λ'⟩ = (s/𝔭)₄ (z/𝔭)`, from `CasselsFormula67`, `Reciprocity67` and `LocalIdentity67` -/
 theorem pairing_eq (S : Signs67) (C : CasselsFormula67 S) (R : Reciprocity67 S) (I : LocalIdentity67 S) :
     S.pairing = S.quart * S.zsym := by
   have h := S.pm
@@ -242,10 +238,11 @@ theorem sha67_iff (S : Signs67) (H : Sha67 S) : H.W % 8 = 4 ↔ S.pairing = -1 :
     obtain ⟨m, hm, e⟩ := H.bsd (H.bt h0)
     rw [e, h2]; show (4 * m) % 8 = 4; omega
 
-/-- **Law (67)**: `W(p) ≡ 4 (mod 8) ⟺ (√−7/𝔭)₄ = −(z₇/𝔭)`. Formalized with the hypotheses `Sha67` (Cassels, Lemmas 5
-and 8, Burungale–Tian, Burungale–Flach), `CasselsFormula67`, `Reciprocity67`, and `LocalIdentity67`, which stands for
-the finite check of `cassels7.py` and is not formalized. -/
-theorem law67 (S : Signs67) (H : Sha67 S) (C : CasselsFormula67 S) (R : Reciprocity67 S) (I : LocalIdentity67 S) :
+/-- **Law (67) from the local identity**: `W(p) ≡ 4 (mod 8) ⟺ (√−7/𝔭)₄ = −(z₇/𝔭)`, with the hypotheses `Sha67`,
+`CasselsFormula67`, `Reciprocity67` and `LocalIdentity67`. `Bridge67.lean` proves `LocalIdentity67` and states `law67`
+without it. -/
+theorem law67_of_identity (S : Signs67) (H : Sha67 S) (C : CasselsFormula67 S) (R : Reciprocity67 S)
+    (I : LocalIdentity67 S) :
     H.W % 8 = 4 ↔ S.quart = -S.zsym := by
   rw [sha67_iff S H, pairing_eq S C R I]
   have h := S.pm
