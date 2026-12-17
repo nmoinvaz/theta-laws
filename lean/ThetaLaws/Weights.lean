@@ -1,5 +1,8 @@
 import ThetaLaws.Weights.Basic
 import ThetaLaws.Weights.InertP
+import ThetaLaws.Weights.Dv
+import ThetaLaws.Weights.TwoAdic
+import ThetaLaws.Weights.TwoAdicSeq
 
 /-!
 # The finite arithmetic of the weights pages
@@ -55,4 +58,52 @@ main theorem.
 
 Weaker than the page: the congruences of Theorem R themselves, and Rubin's Theorem 4, Lemma 13 and
 Theorem 23, are not formalized; only the arithmetic the page adds to them is.
+
+## `proofs/weights-2-adic.md`: formalized with hypotheses
+
+Valuations are `Dv 2 m x`, `x ∈ 2^m R`, in any commutative ring `R` standing for `𝔇` (module `Dv`). Hypotheses:
+`HidaTilouineIE`, `HidaTilouineTwistIE` and `HidaTilouineSeqIE` stand for Hida–Tilouine, Theorem 5.1 and (5.6a)
+at `p = 2`, with Lemmas 0 and 1, as the inclusion–exclusion of Lemma 2 they give; `TwoDVR` stands for `𝔇` being
+a discrete valuation ring with uniformizer 2; `fUTable` is the table of (123), entered as data.
+
+**Lemma 0**: `lemma0`, `β² ≡ 1 (mod 8)` and `χ₋₄(N) N ≡ 1 (mod 4)` for odd `β`, `N`.
+
+**Lemma 2**: `HidaTilouineIE.floor`, (a) `v(Y(λ)) ≥ |S|`, and `HidaTilouineTwistIE.congr`, (b)
+`v(Y(λψ^n) - Y(λ)) ≥ |S| + v₂(n) + 1`, by induction on `|S|`; `Dv.prod_sub_prod` bounds the differences of the
+Euler products, `v(∏ a'_t - ∏ a_t) ≥ (|S ∖ T| - 1) + (v₂(n) + 2)`.
+
+**Lemma 3**: `lemma3_const`, `(4/7)^j (7/16)^{j+1/2} = √7 ⋅ 4^{-j-1}` squared; `lemma3_wp`,
+`v(W_p) = a(j + 1/2)`; `lemma3_val`, the assembly; `lemma3_norms`, `N(1 ∓ z₇) = 2, 4`; `lemma3_vE0`,
+`v(E_0) = g + m`.
+
+**Lemma E**: `lemmaE`, `f_u = 1 + e - g` at the 32 classes, by `decide`, with `g` and `e` recomputed from the
+root of `x² - x + 2` in `ℤ₂` mod `2^10` and `f_u` from `fUTable`.
+
+**Theorem 1, (134), (135)**: `theorem1`, the floor and `min(δ_{j'}(u'), b) = min(δ_j(u) + [j = 0]m, b)` read on
+`Y`; `delta_one`, the case `b = 1` of (134) and (135); `delta_eq`, `δ_j(u) + [j = 0]m = v(Y_j) - (k + e)` from
+Lemmas 3 and E.
+
+**The display after (137)**: `prop2_units`, `ᾱ(1 - α) ≡ 1, 3 (mod 8)`; `e0_factor`, `(2 - α)ᾱ(1 - α) = -2N`;
+`e0_residue`, `∏ n_𝔮 u_𝔮 ≡ 6^m (mod 2^{m+3})`; `six_pow`, `3^m ≡ ±1 (mod 4)` and `6^m ≡ ±2^m (mod 8)` at
+`m ≤ 2`; `b_le`, `b ≤ j'`. `e0_factor_page_false`: the page's `1 - α/2 = -(N_𝔮/2)/(ᾱ(1 - α))` is off by a
+factor 2; the factor is `-N_𝔮/(ᾱ(1 - α))`, and `E_0/2^g ≡ ±6^m` holds as stated.
+
+**Lemma 5** (module `TwoAdicSeq`): `InC` is the class `𝒞`. `InC.add`, `InC.mul`: closed under sums and
+products, `InC.mul` through `InD.mul'`, `InD a ⋅ InD b ⊆ InD (a + b)`, and `nab2_mul`; `InC.const`,
+`InC.of_two_mul` (the moments), `InC.geom`, `InC.halfSeq` (`(1 - cρ^j)/2`, with `two_halfSeq`);
+`HidaTilouineSeqIE.inC`, `(M_j) ∈ 𝒞`; `InC.twist`, `P_j = M_j w₀^{-j} ∈ 𝒞`.
+
+**Theorem 2**: `Zseq_eq`, `Z_j/C₀ = A_j P_j + (-1)^j q_j P_j`; `theorem2a`, (a) `v(∇^ℓ Z_j) ≥ ℓ`;
+`theorem2_residue`, `theorem2_even`, `theorem2_odd`, the residues mod `2^{ℓ+1}`, through `nab_sgn`
+(`∇((-1)^j f) = -(-1)^j (2 + ∇) f`) and `Tpow_expand`; `theorem2b`, `theorem2b'`, (b); `c_core`, `theorem2c`,
+(c), `κ² ≡ ρ (mod 8)`.
+
+**(152)**: `law152`, `v(∇^ℓ Z_j) ≥ 2⌈ℓ/2⌉` in a run, from (a), (c), the sign convention `Z_j ≡ Z_{j+1} (mod 4)`
+and `∇³ Z_0 ≡ 0 (mod 16)`, which steps.py checks at one `𝔫` per class. `lemma6_parity`: the conductor parities
+of Lemma 6.
+
+Weaker than the page: Theorem A, Lemma 1 and the measure are hypotheses; Lemma 4, the square roots and units
+`C₀`, `C₁`, `w`, and the rest of Lemma 6 (that `κ²` and `ρ` depend only on the class) are not formalized, so
+`Z_j` enters through `Zseq`; the values `X_j` of heegner49.py are numerical and not entered; `Dv` reads
+valuations as divisibility, so `δ` is not a function here.
 -/
