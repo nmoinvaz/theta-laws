@@ -7,6 +7,7 @@ import ThetaLaws.Integrality.TheoremCstar
 import ThetaLaws.Integrality.LemmaL
 import ThetaLaws.Integrality.TheoremIPrime
 import ThetaLaws.Integrality.TheoremV
+import ThetaLaws.Integrality.Join
 import ThetaLaws.Integrality.Axioms
 
 /-!
@@ -76,8 +77,8 @@ Power series over `𝔇` are modeled by their values on the maximal ideal.
   (`washington_7_3`) and the claim `ν(ξ - 1) = 0`, `r = 0` and `ν = F L^*`.
 * **The last step**: `TheoremCstar.last_step`, `T_m ≡ T_1` and `L^*(T_m) ≡ L^*(T_1)` give Theorem C's congruence.
 * **The valuation of `R_n`**: `TheoremCstar.v_R`, `v(R_n) = -v(𝒢) - v(P)` for every `n`.
-* Not formalized: the claim `ν(ξ - 1) = 0`, a limit `ν(ξ - 1) = lim_n ν(T_n)` that needs the continuity of `ν` and
-  `ν'` on the maximal ideal, with Gross 2.3, Katz78 (5.2.26) and Gross §2.5 formula 2). It is the hypothesis `claim`.
+* The claim `ν(ξ - 1) = 0` is the hypothesis `claim` here. For `ε = χ_E` it is Theorem V, fed in by
+  `Join.division_V` and `Join.theoremCstar_V`.
 
 ## Lemma L, the `√-d`-part in (63) (`LemmaL.lean`), from `proofs/congruences-5.md`
 
@@ -119,6 +120,16 @@ A `p`-adic limit is `TheoremV.Tends`, `v(x_n - l) → ∞`; `TheoremV.UVal` adds
 * **Theorem V**: `TheoremV.theoremV`, `∫_G η̂ d𝓜 = 0`. Its hypotheses are the fields of `TheoremV.Setting`:
   [HT, Theorem II] (`hida_tilouine_II`), Katz 9.4.7 (`katz_9_4_7`, `katz_9_4_7_factor`), 8.7.3 (`katz_8_7_3`),
   10.4.10 (`katz_10_4_10`), Tate (3.2.6.2) (`tate_3_2_6_2`), and the limits `lim_lambda` and `lim_nu`.
+
+## Joining the steps (`Join.lean`)
+
+* **Theorem V into Theorem C\***: `Join.division_V` and `Join.theoremCstar_V`, the hypothesis `claim` replaced by
+  `ν(ξ_k - 1) = ∫ η̂_k d𝓜` ([Washington §7.1]) and Theorem V's `Setting` for each `η_k`.
+* **Lemma R into Corollary S**: `Join.corollaryS_R`, the hypothesis `lemmaR` replaced by the phases of
+  `Phases.lemmaR` (Tate (3.5.4), (3.2.5), (3.2.6.1), (3.2.6.2), `Φ_j(π_𝔭)`, the Hecke ratio).
+* **Lemma E into Theorem I part 2**: `Join.slopes_of_lemmaE` proves `lemmaE_slopes` from the hypotheses of
+  `LemmaE.lemmaE`, integral `ξ'_e` and integral slopes [AEC VII.3.1], with the ultrametric inequality;
+  `Join.part2_product_E` and `Join.at_good_E` use it.
 
 `Axioms.lean` prints the axioms of each main theorem.
 -/
