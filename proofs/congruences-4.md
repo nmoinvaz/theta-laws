@@ -210,6 +210,6 @@ Write $`\tilde N`$ as its constant times $`(2N_P)^{-f} \prod_e (2N_P Y_e)`$. In 
 
 **What is left.**
 
-- At inert $`p`$, $`E[p]`$ lies in the formal group at $`p`$, and Lemma E gives no bound on $`v_p(\tilde N)`$. Katz's measure does not exist there.
+- At inert $`p`$, $`E[p]`$ lies in the formal group at $`p`$, and Lemma E gives no bound on $`v_p(\tilde N)`$. Where $`p > 2n`$, Theorem R of [inert-p.md](inert-p.md) gives it: there $`\prod_e V_e`$ is $`p`$-integral, so $`N`$ and $`\tilde N`$ are integers. Katz's measure does not exist there.
 - In (63), $`P`$ has order $`dp`$, and its $`\sqrt{-d}`$-part lies in the formal group at $`d`$, while $`\tilde N`$ carries $`d^{-f/2}`$. No route at $`d`$ was found.
 - $`X_j`$ in (56) would need the torsion formula for $`E_{j+1}`$ of weight $`(j+1, j)`$, the non-holomorphic Eisenstein–Kronecker values, with denominators to bound. That was not done.
