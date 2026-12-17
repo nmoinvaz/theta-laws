@@ -71,14 +71,15 @@ a discrete valuation ring with uniformizer 2; `fUTable` is the table of (123), e
 
 **Lemma 2**: `HidaTilouineIE.floor`, (a) `v(Y(λ)) ≥ |S|`, and `HidaTilouineTwistIE.congr`, (b)
 `v(Y(λψ^n) - Y(λ)) ≥ |S| + v₂(n) + 1`, by induction on `|S|`; `Dv.prod_sub_prod` bounds the differences of the
-Euler products, `v(∏ a'_t - ∏ a_t) ≥ (|S ∖ T| - 1) + (v₂(n) + 2)`.
+Euler products, `v(∏ a'_t - ∏ a_t) ≥ (|S ∖ T| - 1) + (v₂(n) + 2)`, and `euler_diff` turns that into the bound
+the hypothesis asks.
 
 **Lemma 3**: `lemma3_const`, `(4/7)^j (7/16)^{j+1/2} = √7 ⋅ 4^{-j-1}` squared; `lemma3_wp`,
 `v(W_p) = a(j + 1/2)`; `lemma3_val`, the assembly; `lemma3_norms`, `N(1 ∓ z₇) = 2, 4`; `lemma3_vE0`,
 `v(E_0) = g + m`.
 
 **Lemma E**: `lemmaE`, `f_u = 1 + e - g` at the 32 classes, by `decide`, with `g` and `e` recomputed from the
-root of `x² - x + 2` in `ℤ₂` mod `2^10` and `f_u` from `fUTable`.
+root of `x² - x + 2` in `ℤ₂` mod `2^10` and `f_u` from `fUTable`, the table of (123) in `docs/cm4.md`.
 
 **Theorem 1, (134), (135)**: `theorem1`, the floor and `min(δ_{j'}(u'), b) = min(δ_j(u) + [j = 0]m, b)` read on
 `Y`; `delta_one`, the case `b = 1` of (134) and (135); `delta_eq`, `δ_j(u) + [j = 0]m = v(Y_j) - (k + e)` from

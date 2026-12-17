@@ -45,6 +45,7 @@ open ThetaLaws.Weights ThetaLaws.Weights.InertP ThetaLaws.Weights.TwoAdic ThetaL
 #print axioms HidaTilouineTwistIE.congr
 #print axioms Dv.prod_sub_prod
 #print axioms Dv.agree
+#print axioms euler_diff
 #print axioms lemma3_const
 #print axioms lemma3_wp
 #print axioms lemma3_val
