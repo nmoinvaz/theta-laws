@@ -1,4 +1,5 @@
 import ThetaLaws.TwoAdic.Lemma11Dual
+import ThetaLaws.TwoAdic.Lemma11Sign
 import ThetaLaws.TwoAdic.RankBridge
 import ThetaLaws.TwoAdic.Floor
 
@@ -64,21 +65,28 @@ structure Lemma11Setting where
   /-- **`𝒪`-modules**: `E[2] = E[z₇] ⊕ E[z̄₇]` and `E/2E = E/z₇E ⊕ E/z̄₇E`, so `Sel₂ = Sel_(z₇) ⊕ Sel_(z̄₇)` -/
   split : selDim = sel 0 + sel 1
   /-- **Schaefer and reciprocity**: the proof of Lemma 11, that `Sel_(z₇)` (`iso = 0`) and `Sel_(z̄₇)` (`iso = 1`)
-  are the kernels of the matrices of `redei7.selmer_form` at the sign choice `t`, realized with their own row sums.
+  are the kernels of the matrices of `redei7.selmer_form` at the line's sign choice `t`, realized with their own
+  row sums.
   It stands for the image `⟨δ⟩` at each `𝔭_i`, the symbols of `−1, z₇, z̄₇, √−7` by Hilbert reciprocity, and the
   images at 2 and 7, of orders 4, 2, 2 and 2, 4, 2 by Schaefer's Lemma 3.8
   ([arXiv:1507.08324](https://arxiv.org/abs/1507.08324)), found by `heegner33.py`'s point search and exported in
-  `Redei7Data.lean`. Used at the line's `t` and at `t = a, a'`. -/
-  schaefer : ∀ t ∈ [c.t, "a0", "a1"], ∀ iso, iso < 2 →
-    2 ^ sel iso = kerN (selmer7 c.u c.k3odd t c.S iso) (β.real (vec7 t) (selmer7 c.u c.k3odd t c.S iso).s)
+  `Redei7Data.lean`. `lemma11_sign` gives the same kernels at `t = a, a'`. -/
+  schaefer : ∀ iso, iso < 2 →
+    2 ^ sel iso = kerN (selmer7 c.u c.k3odd c.t c.S iso) (β.real (vec7 c.t) (selmer7 c.u c.k3odd c.t c.S iso).s)
 
 /-- **Lemma 11**: `dim Sel_(z₇) = dim Sel_(z̄₇)`, `dim Sel₂ = 2 dim Sel_(z₇)`, and
 `dim Sel_(z₇) + δ = 1 + k + q − rank R`, so `dim Sel₂ = 2 + 2 corank R` -/
 theorem lemma11 (x : Lemma11Setting) :
     x.sel 0 = x.sel 1 ∧ x.selDim = 2 * x.sel 0 ∧
       x.sel 0 + x.c.dl = 1 + (x.β.k + x.c.page.q - x.c.rankR x.β) ∧ x.c.rankR x.β ≤ x.β.k + x.c.page.q := by
-  obtain ⟨c, hc, β, hS, sel, selDim, split, schaefer⟩ := x
+  obtain ⟨c, hc, β, hS, sel, selDim, split, schaeferT⟩ := x
   simp only
+  -- the kernels at `t = a, a'` are those at the line's `t`
+  have schaefer : ∀ t ∈ [c.t, "a0", "a1"], ∀ iso, iso < 2 →
+      2 ^ sel iso = kerN (selmer7 c.u c.k3odd t c.S iso) (β.real (vec7 t) (selmer7 c.u c.k3odd t c.S iso).s) := by
+    intro t ht iso hi
+    rw [lemma11_sign c hc β hS ht hi, ← lemma11_sign c hc β hS (t := c.t) (by simp) hi]
+    exact schaeferT iso hi
   have hdl : c.dl ≤ 1 := by
     have h := cases7_facts c hc
     simp only [Case7.facts, Bool.and_eq_true, decide_eq_true_eq] at h

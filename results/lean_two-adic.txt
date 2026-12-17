@@ -30,6 +30,7 @@ Core              0.31 s
 Frob              0.34 s
 Transpose         0.45 s
 RankBridge        0.34 s
+Shear             0.23 s
 Redei7Data        0.36 s
 Redei7            0.46 s
 Lemma11Cases     49.35 s
@@ -38,14 +39,15 @@ Redei7Dual        0.31 s
 Lemma11DualA    143.36 s
 Lemma11DualB     78.30 s
 Lemma11Dual       0.90 s
-Laws11            2.51 s
-Model11          43.94 s
+Lemma11Sign       4.92 s
+Laws11            1.84 s
+Model11          10.90 s
 Redei3Data        0.47 s
 Redei3            0.42 s
 Lemma12Cases     22.45 s
 Lemma12           1.21 s
 Laws12            0.41 s
-total          1623.56 s
+total          1595.00 s
 
 # #print axioms, every theorem of the library
 
@@ -421,6 +423,14 @@ total          1623.56 s
 'ThetaLaws.TwoAdic.matKer_eq_kerCount' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.matKer_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.kerN_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.shear_low' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.dotX_shear' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.shear_border' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.shear_shear' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.length_shear' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.sum_border_shear' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sum_low_shear' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.kerN_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.lemma11_cases_0' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.lemma11_cases_1' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.lemma11_cases_2' depends on axioms: [propext]
@@ -448,6 +458,12 @@ total          1623.56 s
 'ThetaLaws.TwoAdic.Bits7.ev_a1' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.Bits7.off_swap' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.lemma11_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Bits7.ev_lin' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Bits7.ev_addV' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.coreA_shear' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.kerN_shear7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.cases7_signOK' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lemma11_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.Case7.iso_lt' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.Case7.page_pq' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.TwoAdic.cases7_facts' depends on axioms: [propext, Quot.sound]

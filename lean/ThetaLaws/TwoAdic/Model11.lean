@@ -5,8 +5,8 @@ import ThetaLaws.TwoAdic.Laws11
 
 `redei7_law_consistent` gives, at each of the 160 cases and each floor `f`, a `Lemma11Setting`, a `Twist`, `lemma3`
 and `Cited` together, so `lemma11` and `redei7_law` are not vacuous. The setting has one prime with the case's bits,
-where the six Selmer matrices of `schaefer` (`t` the line's `t`, `a` or `a'`, and `iso = 0, 1`) have one kernel
-size, 2 or 4, checked by `decide`. The twist has `L ≠ 0`, `v₂|Ш| = 2ρ` and `v₂(V_u) = f + ρ`.
+where both Selmer matrices of `schaefer` (the line's `t`, `iso = 0, 1`) have one kernel size, 2 or 4, checked by
+`decide`. The twist has `L ≠ 0`, `v₂|Ш| = 2ρ` and `v₂(V_u) = f + ρ`.
 -/
 
 namespace ThetaLaws.TwoAdic
@@ -22,13 +22,13 @@ def Case7.selN (c : Case7) (β : Bits7) (t : String) (iso : Nat) : Nat :=
 /-- the exponent `n ≤ 7` with `2^n = N`, or 0 -/
 def exp2 (N : Nat) : Nat := ((List.range 8).find? fun n => 2 ^ n == N).getD 0
 
-/-- the case's dimension at one prime: the exponent of the kernel at `t = a`, `iso = 0` -/
-def Case7.selOne (c : Case7) : Nat := exp2 (c.selN (bits7One c.S) "a0" 0)
+/-- the case's dimension at one prime: the exponent of the kernel at the line's `t`, `iso = 0` -/
+def Case7.selOne (c : Case7) : Nat := exp2 (c.selN (bits7One c.S) c.t 0)
 
-/-- at one prime the sums are `S`, the dimension is at least 1, and all six kernels have size `2^dim` -/
+/-- at one prime the sums are `S`, the dimension is at least 1, and both kernels have size `2^dim` -/
 def Case7.oneOK (c : Case7) : Bool :=
   (bits7One c.S).sums == c.S && decide (1 ≤ c.selOne) &&
-    [c.t, "a0", "a1"].all fun t => [0, 1].all fun iso => c.selN (bits7One c.S) t iso == 2 ^ c.selOne
+    [0, 1].all fun iso => c.selN (bits7One c.S) c.t iso == 2 ^ c.selOne
 
 theorem cases7_oneOK : cases7.all Case7.oneOK = true := by decide +kernel
 
@@ -41,13 +41,13 @@ def Case7.setting (c : Case7) (hc : c ∈ cases7) : Lemma11Setting :=
       exact h.1.1
     sel := fun _ => c.selOne, selDim := 2 * c.selOne, split := by omega,
     schaefer := by
-      intro t ht iso hi
+      intro iso hi
       simp only [Case7.oneOK, Bool.and_eq_true, List.all_eq_true, beq_iff_eq] at h
       have hm : iso ∈ [0, 1] := by
         match iso, hi with
         | 0, _ => simp
         | 1, _ => simp
-      exact (h.2 t ht iso hm).symm }
+      exact (h.2 iso hm).symm }
 
 theorem Case7.setting_one (c : Case7) (hc : c ∈ cases7) : 1 ≤ c.selOne := by
   have h := List.all_eq_true.mp cases7_oneOK c hc
