@@ -1,6 +1,6 @@
 # Proofs: the congruences of (52)–(63)
 
-The statements are on [cm.md](../docs/cm.md) and, for (52), [sqrt-7.md](../docs/sqrt-7.md). The finite check is [congruences/signs.py](congruences/signs.py), with output in [proofs_congruences.txt](../results/proofs_congruences.txt). The method is the Katz measure of [weights-p-adic.md](weights-p-adic.md), as in its proof of (48): Theorem C below compares the central value of a character ramified at one prime over $`p`$ with an Eisenstein sum.
+The statements are on [cm.md](../docs/cm.md) and, for (52), [sqrt-7.md](../docs/sqrt-7.md). The finite checks are [congruences/signs.py](congruences/signs.py) and [congruences/kappa.py](congruences/kappa.py), with output in [proofs_congruences.txt](../results/proofs_congruences.txt) and [proofs_congruences-kappa.txt](../results/proofs_congruences-kappa.txt). The method is the Katz measure of [weights-p-adic.md](weights-p-adic.md), as in its proof of (48): Theorem C below compares the central value of a character ramified at one prime over $`p`$ with an Eisenstein sum.
 
 "The Euler factors are units" means $`p \nmid E_\varphi`$ for every character $`\varphi`$ of the law, with $`E_\varphi`$ as in Theorem C. For (53) and (55) this fails exactly where $`\mathrm{Tr}\, \pi_{\mathfrak p} = \pm 1`$, and for (58) it never fails.
 
@@ -12,7 +12,9 @@ The statements are on [cm.md](../docs/cm.md) and, for (52), [sqrt-7.md](../docs/
 | (52) squared | proved, citing Hida–Tilouine, Betina–Hsieh and Tate | (53) at $`d = 7`$, where $`\mathrm{Tr}\, \pi_{\mathfrak p} \ne \pm 1`$ always |
 | (55) squared | proved, citing Hida–Tilouine, Betina–Hsieh and Tate | Corollary Q at $`d = 2`$, where $`\mathrm{Tr}\, \pi_{\mathfrak p}`$ is even |
 | the signs $`H^*`$ of (52) and $`n^*`$ of (55) | no route found: Theorem C fixes them only up to the sign of $`\Omega_p^{(p-1)/2}`$, which Lemma H does not fix | last section |
-| (56) | no route found: not carried out; the route is Theorem C at $`j \ge 1`$ divided by $`j = 0`$ | last section |
+| (56), where $`\mathrm{Tr}\, \pi_{\mathfrak p} \ne \pm 1`$ and $`p \nmid U`$ | proved, citing Hida–Tilouine, Betina–Hsieh, Tate and Hecke | Theorem D and Lemma K; [kappa.py](congruences/kappa.py) |
+| (56) where $`\mathrm{Tr}\, \pi_{\mathfrak p} = \pm 1`$ or $`p \mid U`$ | no route found: Theorem C at $`j = 0`$ cannot then be divided by | |
+| (56): $`G_2^* = \kappa_d G_6/G_4`$ at $`\Lambda_E`$ | proved, citing Hecke | Lemma K; kappa.py |
 | (57), the congruence | proved where the Euler factors are units, citing Hida–Tilouine, Betina–Hsieh and Tate | Corollary Q at $`v = 1`$; the square of (61) or (62), with Lemma W |
 | (57), the second form | proved from the first, citing Serre and Washington | Remark E |
 | (58), the congruence | proved, citing Hida–Tilouine, Betina–Hsieh and Tate | Corollary Q; signs.py |
@@ -35,6 +37,7 @@ References:
 - [Serre], J.-P. Serre, A Course in Arithmetic, VII §4.
 - [Silverman], J. Silverman, Advanced Topics in the Arithmetic of Elliptic Curves, II.10.5.
 - [Washington], L. Washington, Introduction to Cyclotomic Fields, 2nd ed., Theorem 4.17 and Corollary 5.15.
+- [Zagier], D. Zagier, Elliptic modular forms and their applications, in The 1-2-3 of Modular Forms, Springer 2008: Hecke's trick for $`G_2^*`$, §2.3, and Ramanujan's equations, Proposition 15.
 
 ## Setting
 
@@ -52,7 +55,7 @@ As $`\Lambda_E = c_E(\mathbb Z + z_d \mathbb Z)`$, $`\Delta_E = (2\pi/c_E)^{12} 
 
 $`\chi_E`$ is a quadratic character of $`(\mathcal O/\mathfrak f)^*`$, with $`\mathfrak f`$ supported on the primes over $`d`$, and $`\chi_E(-1) = -1`$. At $`d \ge 7`$ the kernel of $`(\mathcal O/(\sqrt{-d})^j)^* \to \mathbb F_d^*`$ has odd order, so $`\chi_E`$ factors through $`\mathbb F_d^*`$, where the Legendre symbol is the only odd quadratic character. At $`d = 2`$, $`1 + 4\sqrt{-2}\,\mathcal O_v`$ consists of squares by Hensel's lemma, so $`\chi_E`$ factors through $`(\mathcal O/4\sqrt{-2})^*`$. signs.py finds four odd quadratic characters there. $`\chi_E`$ must give $`a_p(E) = \chi_E(\pi)\, \mathrm{Tr}\, \pi`$, and exactly one of the four does at all 35 split $`p < 400`$. At $`d \ge 7`$ signs.py checks the same identity as a test. ∎
 
-Let $`p \ge 5`$ be split in $`K`$ and prime to $`d`$, $`\mathfrak p = (\pi)`$ a prime over $`p`$, and $`a = \mathrm{Tr}\, \pi`$. Then $`0 < \lvert a \rvert < p`$. Fix an embedding $`i_p`$ that induces $`\bar{\mathfrak p}`$, and let $`\mathfrak D`$, $`\Omega_p`$ and $`\Omega_\infty = c_E`$ be as in Steps 3 and 4 of weights-p-adic.md. Their proofs hold for every $`d`$ here.
+Let $`p \ge 5`$ be split in $`K`$ and prime to $`d`$, $`\mathfrak p = (\pi)`$ a prime over $`p`$, and $`a = \mathrm{Tr}\, \pi`$. Below, $`\pi`$ is this generator, except in $`\pi\Omega`$, $`\pi \lvert\eta(z_d)\rvert^2`$ and $`\pi/\mathrm{Im}\,\vartheta`$, where it is the real number. Then $`0 < \lvert a \rvert < p`$. Fix an embedding $`i_p`$ that induces $`\bar{\mathfrak p}`$, and let $`\mathfrak D`$, $`\Omega_p`$ and $`\Omega_\infty = c_E`$ be as in Steps 3 and 4 of weights-p-adic.md. Their proofs hold for every $`d`$ here.
 
 - As $`\pi \equiv a \pmod{\bar{\mathfrak p}}`$, $`i_p(\pi) \equiv a`$, and $`i_p(\bar\beta) \equiv \beta \bmod \mathfrak p`$ for $`\beta \in \mathcal O`$. Let $`\sigma \equiv \sqrt{-d} \pmod{\mathfrak p}`$, the root of the laws. Then $`i_p(\sqrt{-d}) \equiv -\sigma`$.
 - By Lemma H there, $`\Omega_p \in \mathfrak D^\times`$ and $`\Omega_p^{p-1} \equiv a_p(E)^{-1}`$, with $`a_p(E) = \chi_E(\pi)\, a`$ by Lemma A.
@@ -194,11 +197,50 @@ Let $`F`$ be the imaginary subfield of $`\mathbb Q(\zeta_p)`$ of degree $`n = 2^
 
 [Washington, Corollary 5.15] gives $`B_{1,\omega^{k-1}} \equiv B_k/k`$ for even $`k`$ with $`p - 1 \nmid k`$, and $`i_p \circ \chi^e = \omega^{k_e - 1}`$ for a suitable $`\chi`$. With $`k! = k\,(k-1)!`$ and $`\prod_e (k_e - 1)! \equiv 1`$ from Proposition P, this gives $`\prod_e e_{k_e}^2 \equiv 4^{2^{v-1} - 1} (h^-)^2 \prod_e E_{k_e}(c_4, c_6)^2`$. At $`v = 1`$ this is (53)'s $`e_k^2 \equiv h(-p)^2 E_k(c_4, c_6)^2`$, as $`((p-1)/2)!^2 \equiv 1`$ at $`p \equiv 3 \pmod 4`$. ∎
 
+## (56): weight $`2j + 2`$
+
+Keep the setting of (53), or of (55) at $`d = 2`$, with $`\chi = (\cdot/\mathfrak p)`$, $`k = (p+1)/2`$ and $`G_k = e_k`$. Here $`\pi_{\mathfrak p}`$ is the generator of trace $`a_p`$, so $`a = a_p`$. Let $`\delta`$ and $`\kappa_d`$ be as in (56), and $`\delta_S = (2\pi i)^{-1}(\partial_\tau + k/(2i y))`$ the Maass–Shimura operator on weight $`k`$, $`y = \mathrm{Im}\, \tau`$.
+
+**Lemma K.** $`G_2^*(\Lambda_E) = \kappa_d G_6/G_4`$, with $`\kappa_d`$ of the table of (56).
+
+*Proof.* By Hecke's trick [Zagier, §2.3], $`G_2^*(\Lambda) = \lim_{s \to 0^+} \sum'_{\lambda} \lambda^{-2} \lvert\lambda\rvert^{-2s}`$, which is $`\omega^{-2}((\pi^2/3) E_2(\tau) - \pi/y)`$ for $`\Lambda = \omega(\mathbb Z + \tau\mathbb Z)`$. Let $`\Lambda \subset \Lambda'`$ have index $`N`$, and $`f_s(z) = z^{-2}\lvert z \rvert^{-2s}`$, $`f_s(0) = 0`$. For $`s > 0`$, summing over representatives $`t`$ of $`\Lambda'/\Lambda`$,
+
+```math
+G_{2,s}(\Lambda') - N\, G_{2,s}(\Lambda) = \sum_{t \ne 0} \sum_{\lambda \in \Lambda} \bigl(f_s(t + \lambda) - f_s(\lambda)\bigr).
+```
+
+The terms are $`O(\lvert\lambda\rvert^{-3})`$ uniformly for $`0 \le s \le 1`$, so $`s \to 0`$ gives $`\sum_{t \ne 0} \wp_\Lambda(t) = G_2^*(\Lambda') - N\, G_2^*(\Lambda)`$. Take $`\Lambda = \Lambda_E`$ and $`\Lambda' = \Lambda_E/\sqrt{-d}`$, of index $`d`$, with $`G_2^*(\Lambda') = -d\, G_2^*(\Lambda)`$. Then $`G_2^*(\Lambda_E) = -\tfrac{1}{2d} \sum_{t \ne 0} \wp(t)`$ over $`E[\sqrt{-d}]`$.
+
+Complex conjugation maps $`E[\sqrt{-d}]`$ to $`E[-\sqrt{-d}]`$, so it is the kernel of a rational $`d`$-isogeny. kappa.py finds by PARI's ellisomat that $`E`$ has exactly one, takes its exact kernel polynomial, and checks that its roots are the $`\wp(P_s) - b_2/12`$. The trace gives $`G_2^*`$ exactly, and $`G_2^* G_4/G_6 = \kappa_d`$ at all seven $`d`$. The $`q`$-series value agrees to $`10^{-35}`$. ∎
+
+**Theorem D.** For $`j \ge 1`$, let $`\lambda_{j,\mathfrak p}`$ be the component at $`\mathfrak p`$ of $`\varphi_j N^{-1-j}`$. Then, with no condition on the Euler factors,
+
+```math
+(-1)^{k-1} (k-1)!\, (-4)^j\, \Omega_p^{k-1} \frac{\delta^j G_k}{2} \equiv j! \Bigl(\frac{\pi}{\mathrm{Im}\,\vartheta}\Bigr)^j \frac{\lambda_{j,\mathfrak p}(2\vartheta)}{\varepsilon(0, \lambda_{j,\mathfrak p})}\, \frac{L(\varphi_j, j+1)}{c_E^{1+2j}} \pmod{p\mathfrak D}, \qquad \mathrm{Im}\,\vartheta = \tfrac12 \sqrt{\lvert D_K \rvert}.
+```
+
+*Proof.* As for Theorem C, with $`\lambda_B((\beta)) = (\beta/\mathfrak p)\, \beta^j \bar\beta^{-1-j}`$ of weight $`\Sigma + j(1-c)`$ and $`\lambda_A((\beta)) = \beta^j \bar\beta^{-k-j}`$ of weight $`k\Sigma + j(1-c)`$. Their ratio is $`\bar\beta^{1-k} (\beta/\mathfrak p)`$, whose avatar is $`\equiv 1`$.
+
+- The factor $`(-1)^{m_0}\Gamma(m_0 + j)\, \pi^j/\mathrm{Im}(\vartheta)^j`$ of (4.13), as in weights-p-adic.md, has $`m_0 = k`$ and 1. The periods are $`(\Omega_p/c_E)^{k+2j}`$ and $`(\Omega_p/c_E)^{1+2j}`$.
+- At $`\bar{\mathfrak p}`$, $`\lambda_A(\bar{\mathfrak p}) = \bar\pi_{\mathfrak p}^j\pi_{\mathfrak p}^{-k-j}`$ and $`\lambda_B(\bar{\mathfrak p}) = (\bar\pi_{\mathfrak p}/\mathfrak p)\, \bar\pi_{\mathfrak p}^j \pi_{\mathfrak p}^{-1-j}`$ have valuation $`j \ge 1`$, and $`\lambda_A(\mathfrak p)^{-1}p^{-1}`$ has valuation $`k + j - 1`$. So every Euler factor is $`\equiv 1`$.
+- $`\delta_S^j (m\tau + n)^{-k} = (k)_j\, (-4\pi y)^{-j} (m\bar\tau + n)^j (m\tau + n)^{-k-j}`$, by induction on $`j`$. Summed over $`(m, n)`$, absolutely as $`k \ge 3`$, it gives $`\sum'_{\omega \in \Lambda} \bar\omega^j \omega^{-k-j} = (-4\pi A)^j\, \delta_S^j G_k(\Lambda)/(k)_j`$, with $`A`$ the covolume of $`\Lambda`$.
+- Ramanujan's equations [Zagier, Proposition 15], with $`E_2^* = E_2 - 3/(\pi y)`$, give $`\delta_S E_2^* = (E_2^{*2} - E_4)/12`$, $`\delta_S E_4 = (E_2^* E_4 - E_6)/3`$ and $`\delta_S E_6 = (E_2^* E_6 - E_4^2)/2`$. With $`G_2^* = (\pi^2/3) E_2^*`$, $`G_4 = (\pi^4/45) E_4`$ and $`G_6 = (2\pi^6/945) E_6`$, they show $`\delta = \pi^2 \delta_S`$.
+- $`L_{\mathrm{fin}}(0, \lambda_A) = \tfrac12 \sum'_\beta \bar\beta^j \beta^{-k-j}`$. With $`A = \lvert c_E \rvert^2\, \mathrm{Im}\,\vartheta`$ it is $`\tfrac12 c_E^{k+2j} (\mathrm{Im}\,\vartheta/\pi)^j (-4)^j \delta^j G_k/(k)_j`$, evaluated by Lemma K. $`L_{\mathrm{fin}}(0, \lambda_B) = L(\varphi_j, j+1)`$.
+
+Divide both sides by $`-\Omega_p^{1+2j}`$. ∎
+
+**(56).** Let $`p \nmid U`$ and $`a \ne \pm 1`$. Then $`Q_j G_k \equiv (-8\varepsilon\, a_p)^j\, \delta^j G_k`$.
+
+*Proof.* Let $`A_j`$ and $`B_j`$ be the left and right sides of Theorem D, and $`A_0`$, $`B_0`$ those of Theorem C, which has the same form at $`j = 0`$. As $`a \ne \pm 1`$, (53) holds, so $`p \nmid U`$ gives $`p \nmid e_k`$. So $`A_0`$ and $`B_0 \equiv A_0`$ are units, and $`A_j/A_0 \equiv B_j/B_0`$.
+
+$`A_j/A_0 = (-4)^j \delta^j G_k/G_k`$. On the other side, $`\lambda_{j,\mathfrak p}`$ agrees with $`\lambda_{0,\mathfrak p}`$ on units and has $`\lambda_{j,\mathfrak p}(\pi_{\mathfrak p}) = \pi_{\mathfrak p}^j \bar\pi_{\mathfrak p}^{-1-j}`$, so $`\varepsilon(0, \lambda_{0,\mathfrak p})/\varepsilon(0, \lambda_{j,\mathfrak p}) = (\bar\pi_{\mathfrak p}/\pi_{\mathfrak p})^j`$. With $`\pi \lvert\eta(z_d)\rvert^2 = r \lvert c_E \rvert`$, divided by $`\sqrt 2`$ at $`d = 2`$, and $`4r^2 = \sqrt d`$, or $`r^2 = \sqrt 2`$ at $`d = 2`$, this gives $`B_j/B_0 = Q_j\, (\zeta_E^2/2\pi_{\mathfrak p})^j`$. So $`Q_j G_k \equiv (2\zeta_E^2 a_p)^j (-4)^j \delta^j G_k`$. Lemma A gives $`\zeta_E^2 = +1`$ at $`d = 7`$ and $`-1`$ at the other six, which is $`\mathrm{sgn}\, c_6`$ by the values kappa.py prints. ∎
+
+Theorem D needs no condition on the Euler factors. With Proposition T at weight $`2j + 2`$ it would give the squared line of (56), $`X_j^2 \equiv 64^j a_p^{2j} (-d)^{-k/2} (\delta^j G_k)^2`$, also where $`U = 0`$. That was not carried out.
+
 ## What is not covered
 
 - **The Euler factors.** Where $`E_\varphi \equiv 0 \pmod p`$ both sides of Theorem C vanish mod $`p`$, and it says nothing about $`L(\varphi, 1)`$.
 - **Inert $`p`$**, (59), and (60), (61) there. Katz's measure needs $`p`$ split. No inert analogue with an Eisenstein side was found.
-- **The signs of (52) and (55).** Unsquared, Theorem C gives $`L(\varphi, 1)/c_E`$ against $`((p-1)/2)!\, \Omega_p^{(p-1)/2} e_k/2`$. Lemma H fixes $`\Omega_p^{p-1}`$ mod $`p`$, the inverse Hasse invariant, but not the sign of $`\Omega_p^{(p-1)/2}`$. That sign is tied to the trivialization of the formal group behind the measure, and it was not computed. The laws fix their sign by $`H^* \equiv 1 \pmod 4`$, a 2-adic condition. In (61)–(63) the period enters as $`\Omega_p^{(p-1)f/2}`$, which Lemma H fixes. That is why the signed products are proved and the signed $`n = 2`$ lines are not.
+- **The signs of (52) and (55).** Unsquared, Theorem C gives $`L(\varphi, 1)/c_E`$ against $`((p-1)/2)!\, \Omega_p^{(p-1)/2} e_k/2`$. Lemma H fixes $`\Omega_p^{p-1}`$ mod $`p`$, the inverse Hasse invariant, but not the sign of $`\Omega_p^{(p-1)/2}`$. That sign is tied to the trivialization of the formal group behind the measure, and it was not computed. The laws fix their sign by $`H^* \equiv 1 \pmod 4`$, a 2-adic condition. In (61)–(63) the period enters as $`\Omega_p^{(p-1)f/2}`$, which Lemma H fixes. That is why the signed products are proved and the signed $`n = 2`$ lines are not. In (56) the period cancels in the ratio of Theorems D and C.
 - **Betina–Hsieh and the signs.** [BH] has no result on the sign of a square root. Its use here is the local factor of (4.13) at $`\mathfrak P`$. In the (48) section it fixed the sign of a congruence between two $`L`$-values, against (0.10) of [HT]. In (61)–(63) the sign is that of a product over a Galois orbit. There that factor and the period's sign both cancel, so the sign follows from Theorem C at split $`p`$ for either reading of the factor. At inert $`p`$, as in (59), it does not apply.
-- **(56).** Theorem C extends to the weights $`\Sigma + j(1 - c)`$ for $`\varphi_j`$ and $`k\Sigma + j(1-c)`$ for its unramified partner, with the same $`\Omega_p^{k-1}`$. Divided by its case $`j = 0`$, it would give $`L(\varphi_j, j+1)/L(\varphi, 1)`$ against a ratio of Eisenstein–Kronecker numbers, free of $`\Omega_p`$. The ratio of local constants at $`\mathfrak p`$ is $`(\pi/\bar\pi)^j`$, which with the $`\bar\pi^j`$ of $`Q_j`$ supplies the $`a_p^j`$ of (56). Matching the Eisenstein–Kronecker numbers with $`\delta^j G_k`$, through Katz's Theorem 8.0.9 and the values $`\kappa_d`$, and fixing the constant $`-8\varepsilon`$, was not carried out.
 - **Integrality.** The measure shows that the values are $`p`$-integral, not that $`N`$ or $`\tilde N`$ is an integer.
