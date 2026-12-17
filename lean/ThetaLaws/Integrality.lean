@@ -3,6 +3,7 @@ import ThetaLaws.Integrality.CorollaryS
 import ThetaLaws.Integrality.Phases
 import ThetaLaws.Integrality.TheoremI
 import ThetaLaws.Integrality.LemmaE
+import ThetaLaws.Integrality.TheoremCstar
 import ThetaLaws.Integrality.Axioms
 
 /-!
@@ -62,6 +63,18 @@ ring; `TheoremI.Ge v x m` reads `v(x) ≥ m`, with `v(0) = ∞`.
 * **The model**: `LemmaE.weierstrass`, `℘'² = 4℘³ - g_2 ℘ - g_3` on the curve, with `g_2 = c_4/12`, `g_3 = c_6/216`.
 * **The sum**: `LemmaE.lemmaE`, `2N Y_e = -μ Σ_t ξ'_e(t) Σ_i λ'_{t,i}`, the `a'_1` terms summing to 0: the form
   `TheoremI.part2_product` takes as `lemmaE_slopes`.
+
+## Theorem C\*, the trivial zeros (`TheoremCstar.lean`), partly
+
+Power series over `𝔇` are modeled by their values on the maximal ideal.
+
+* **The root step of the division**: `TheoremCstar.factor` (the factor theorem) and `TheoremCstar.roots_zero` (degree
+  `< N` with `N` distinct roots in a domain is zero); `TheoremCstar.division`: with `ν = q ω_e + r`, `deg r < p^e`
+  (`washington_7_3`) and the claim `ν(ξ - 1) = 0`, `r = 0` and `ν = F L^*`.
+* **The last step**: `TheoremCstar.last_step`, `T_m ≡ T_1` and `L^*(T_m) ≡ L^*(T_1)` give Theorem C's congruence.
+* **The valuation of `R_n`**: `TheoremCstar.v_R`, `v(R_n) = -v(𝒢) - v(P)` for every `n`.
+* Not formalized: the claim `ν(ξ - 1) = 0`, a limit `ν(ξ - 1) = lim_n ν(T_n)` that needs the continuity of `ν` and
+  `ν'` on the maximal ideal, with Gross 2.3, Katz78 (5.2.26) and Gross §2.5 formula 2). It is the hypothesis `claim`.
 
 `Axioms.lean` prints the axioms of each main theorem.
 -/
