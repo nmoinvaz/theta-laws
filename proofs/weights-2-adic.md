@@ -4,12 +4,15 @@ The statements are on [cm7.md](../docs/cm7.md) and [cm8.md](../docs/cm8.md), and
 
 | Law | Status | Rests on |
 |---|---|---|
-| (137), the floors at $`j \ge 1`$ and the congruence | proved, citing Hida–Tilouine and Burungale–Flach | Theorem 1 below; the floor at $`j = 0`$ is (123) of [two-adic.md](two-adic.md) |
-| (137), "each $`F_j`$ is reached in every class" | checked | an existence claim; see the remark after Theorem 1 |
+| (137), the floors at $`j \ge 1`$ and the congruence | proved, citing Hida–Tilouine and Burungale–Flach | Theorem 1; the floor at $`j = 0`$ is (123) of [two-adic.md](two-adic.md) |
+| (137), the display after it | proved, citing Hida–Tilouine | Theorem 1 and Proposition 2 |
+| (137), "each $`F_j`$ is reached in every class" | checked, not proved | an existence claim; see the remark after Theorem 1 |
 | (134) | proved, citing Hida–Tilouine | (137) at $`(j, j') = (1, 2)`$ |
-| (135) | proved, citing Hida–Tilouine and Burungale–Flach | (137) at $`(j, j') = (0, 1)`$; the link to $`\mathrm{Sel}_2`$ is (123) |
+| (135) | proved, citing Hida–Tilouine | Theorem 1 at $`(j, j') = (0, 1)`$, where $`m = 0`$; its reading through $`\mathrm{Sel}_2`$ is (123) |
+| (152) at $`\ell \le 2`$, odd $`Z_j`$, and $`Z_{j+n} \equiv Z_j \bmod 2^{v_2(n)+1}`$ | proved, citing Hida–Tilouine | Section 7 |
+| (152) at $`\ell \ge 3`$ | no route found | Section 7: the step-one ratio of the 2-adic Gauss sums and $`M_{j+1} \bmod 4`$ |
 
-The one input not checked line by line here is that Theorem 5.1 and Theorem II of Hida–Tilouine hold at $`p = 2`$. They state no condition on $`p`$ beyond (0.1), that $`p`$ splits; only their Theorem I and the conjecture after it ask $`p > 2`$. The representability of their moduli problems needs $`p^\alpha \ge 4`$ or an auxiliary level $`M \ge 4`$, which they assume tacitly and which holds along the tower at $`p = 2`$. Section 5 below checks a consequence of Theorem 1 that is stronger than (137) against the data, as evidence that nothing breaks at 2.
+The one input not checked line by line here is that Theorem 5.1 and Theorem II of Hida–Tilouine hold at $`p = 2`$. They state no condition on $`p`$ beyond (0.1), that $`p`$ splits; only their Theorem I and the conjecture after it ask $`p > 2`$. The representability of their moduli problems needs $`p^\alpha \ge 4`$ or an auxiliary level $`M \ge 4`$, which they assume tacitly and which holds along the tower at $`p = 2`$. Section 9 checks a consequence of Theorem 1 that is stronger than (137) against the data, as evidence that nothing breaks at 2.
 
 ## 1. Setting
 
@@ -169,12 +172,73 @@ $`\lambda_{u,j}`$ satisfies the hypotheses of Lemma 2 with $`\lvert S \rvert = k
 
 **(134).** The floors are (137) at $`j = 1, 2`$, and the equivalence is (137) at $`(j, j') = (1, 2)`$, where $`b = 1`$ and $`u' = -u`$. ∎
 
-**(135).** At the nine units $`\varepsilon_u`$ is ramified at both primes over 2, so $`g = m = 0`$. (137) at $`(j, j') = (0, 1)`$ is $`\delta_0(u) = 0 \iff \delta_1(-u) = 0`$. By (123), $`\delta_0(u) = 0`$ exactly where $`\mathrm{Sel}_2(E_D/K) = E_D[2]`$. ∎
+**(135).** At the nine units $`\varepsilon_u`$ is ramified at both primes over 2, so $`g = m = 0`$. Theorem 1 at $`(j, j') = (0, 1)`$ is $`\min(\delta_1(-u), 1) = \min(\delta_0(u), 1)`$, and its proof gives $`\delta_0(u) = v(Y_0) - k - e \ge 0`$ by Lemma 2(a), so (123) is not needed. That is $`\delta_0(u) = 0 \iff \delta_1(-u) = 0`$. By (123), $`\delta_0(u) = 0`$ exactly where $`\mathrm{Sel}_2(E_D/K) = E_D[2]`$, the reading that [cm7.md](../docs/cm7.md) gives after (135). ∎
 
 "Each $`F_j`$ is reached in every class" is an existence claim. Theorem 1 reduces it to $`j = 0`$: where $`\delta_0(u) = m = 0`$, $`\delta_j(u_j) = 0`$ for every $`j`$. The data of heegner43.py show it; it is not proved here.
 
-The display after (137), $`X_{j'}(u')/2^{F_{j'}} \equiv \pm(\prod N_{\mathfrak q}/2)^{[j=0]} X_j(u)/2^{F_j} \pmod{2^b}`$, says more than the valuations where $`b - \delta_j \ge 3`$, that is at $`j' - j = 4`$: the odd parts must agree up to sign mod 8. That needs the unit relating $`X_j`$ to $`Y_j`$, which Lemma 3 leaves out; see the section on (152).
+## 6. Residues: the display after (137)
 
-### The check
+Let $`\tilde Z_j(u) = E_j(u)\, X_j(u)/2^{F_j + [j = 0]\, g}`$, in $`\mathbb Z_2`$ by the floors and Lemma 3. Let $`M_j(u) = Y_j(u)/2^{k + e}`$, in $`\mathfrak D`$ by Lemma 2(a). Write $`\lambda = \lambda_{u,j}`$, $`h`$ for the exponent of the 2-part of $`N\mathfrak f`$, and
+
+```math
+g_j(u) = W'(\lambda)\, \Omega_p^{4j+2}\, W_p(\lambda) W_p(\lambda^*)\, \zeta_E^{-(4j+2)} \sqrt 7\, (N\mathfrak c\, 2^h)^{-(2j+1)/2} .
+```
+
+**Lemma 4.** $`M_j(u)^2 = g_j(u)\, \tilde Z_j(u)^2`$, $`g_j(u)`$ is a unit, and
+
+```math
+\frac{g_{j+2}(u)}{g_j(u)} = w^4, \qquad w = \Omega_p^2\, \bar z_7^{-h} \prod_{\mathfrak l \mid \mathfrak c} \bar\pi_{\mathfrak l}^{-1}, \quad \mathfrak l = (\pi_{\mathfrak l}),
+```
+
+with $`w \equiv 1 \pmod 2`$.
+
+*Proof.* By the functional equation in Theorem A, $`Y(\lambda)^2 = W'(\lambda)\, Y(\lambda) Y(\lambda^*)`$. Put in the product computed in the proof of Lemma 3 and $`F_j + [j = 0]\, g = k + e + j + 1`$ from Lemma E; the factor $`4^{-j-1}`$ there cancels $`2^{2(j+1)}`$. The valuations of Lemma 3 make $`g_j`$ a unit.
+
+For the ratio, $`\lambda_{u,j+2} = \lambda\chi`$ with $`\chi((\beta)) = (\beta/\bar\beta)^2`$, a character of conductor 1, as $`\varepsilon_{-1}^2 = 1`$. Its local components are trivial on units, so only the uniformizers move:
+
+- each factor $`G((2\delta)^c, \lambda_{\mathfrak l}^{-1})`$ of $`W'`$ gains $`\chi(\mathfrak l) = (\pi_{\mathfrak l}/\bar\pi_{\mathfrak l})^2`$;
+- $`W_p(\lambda)`$ gains $`\chi(\mathfrak P)^{-a}`$. Since $`(\lambda\chi)^* = \lambda^*\chi`$, as $`\chi(\bar{\mathfrak a})^{-1} = \chi(\mathfrak a)`$, $`W_p(\lambda^*)`$ gains $`\chi(\mathfrak P)^{-b}`$, with $`a + b = h`$ and $`\chi(\mathfrak P)^{-1} = (z_7/\bar z_7)^2`$;
+- $`\Omega_p^8`$, $`\zeta_E^{-8} = 1`$ and $`(N\mathfrak c\, 2^h)^{-2}`$.
+
+The product is $`\Omega_p^8 \prod_{\mathfrak l} \bar\pi_{\mathfrak l}^{-4} \cdot (z_7/(2\bar z_7))^{2h} = w^4`$, as $`z_7/(2\bar z_7) = \bar z_7^{-2}`$. Lemma H of weights-p-adic.md holds at $`p = 2`$ with the same proof, and gives $`\Omega_p \equiv a_2(E)^{-1} = 1 \pmod 2`$; $`\bar z_7`$ and the $`\bar\pi_{\mathfrak l}`$ are odd. ∎
+
+**Proposition 2.** For every $`u`$, parity, $`j \ge 0`$ and even $`n \ge 2`$,
+
+```math
+\tilde Z_{j+n}(u) \equiv \pm \tilde Z_j(u) \pmod{2^{v_2(n) + 1}} .
+```
+
+*Proof.* Work in the integers $`\mathcal O'`$ of a finite extension of $`\mathfrak D[1/2]`$ that contains a square root $`s`$ of $`g_j`$. By Lemma 4, $`\pm\tilde Z_j = M_j/s`$ and $`\pm\tilde Z_{j+n} = M_{j+n} w^{-n}/s`$. Then $`M_{j+n} w^{-n} - M_j = (M_{j+n} - M_j) w^{-n} + M_j (w^{-n} - 1)`$. The first part has valuation at least $`v_2(n) + 1`$ by Lemma 2(b), as $`\lambda_{u,j+n} = \lambda_{u,j}\psi^n`$. The second has it too, as $`w^{-2} \equiv 1 \pmod 4`$ and $`w^{-n} = (w^{-2})^{n/2}`$. Both $`\tilde Z`$ lie in $`\mathbb Z_2`$, and $`2^{v_2(n)+1}\mathcal O' \cap \mathbb Z_2 = 2^{v_2(n)+1}\mathbb Z_2`$. ∎
+
+**The display after (137).** For $`j' - j`$ odd, $`b = 1`$ and it is Theorem 1. For $`j' - j`$ even, $`u' = u`$, and Proposition 2 gives it with $`E_j`$ and $`E_{j'}`$ inside. They drop out at $`j < j' \le 4`$:
+
+- At $`j \ge 1`$ each factor of $`E_j`$ is $`1 - x`$ with $`v(x) = j`$ (Lemma 3). So $`E_{j'} \equiv 1 \pmod{2^b}`$ at $`j' \ge 2`$, as $`b \le j'`$ there, and $`E_1, E_2 \equiv \pm 1 \pmod 4`$, which covers $`(1, 3)`$ and $`(2, 4)`$, where $`b = 2`$.
+- At $`j = 0`$ the factor at $`\mathfrak q`$, with $`\alpha = \varphi_u(\mathfrak q)`$ in $`K_{\mathfrak q}`$, is $`1 - \alpha/2 = -(N_{\mathfrak q}/2)/(\bar\alpha(1 - \alpha))`$. [units.py](weights-2-adic/units.py) gives $`\bar\alpha(1 - \alpha) \equiv 1 \pmod 8`$ where $`N_{\mathfrak q} = 2`$ and $`\equiv 3`$ where $`N_{\mathfrak q} = 4`$. So $`E_0/2^g \equiv \pm 3^m \prod_{\mathfrak q} N_{\mathfrak q}/2 = \pm 6^m \pmod{2^{m+3}}`$. At $`(0, 2)`$, $`3^m \equiv \pm 1 \pmod 4`$. At $`(0, 4)`$, $`6^m \equiv \pm 2^m \pmod 8`$ for $`m \le 2`$.
+
+So the display holds at every pair of (137). With $`E_j`$ and $`E_{j'}`$ kept, as $`\tilde Z_{j'}(u) \equiv \pm \tilde Z_j(u) \pmod{2^b}`$, it holds at every pair with $`j' - j`$ even.
+
+## 7. (152)
+
+$`Z_j(u)`$ of (152) is $`\pm\tilde Z_j(u_j)`$ with $`u_j = (-1)^j u`$, and $`\lambda_{u_j, j} = \lambda_{u,0}\psi^j`$. What is proved:
+
+- $`Z_0`$ is odd exactly where $`\delta_0(u) = m = 0`$, by $`v(E_0) = g + m`$ (Lemma 3).
+- There every $`Z_j`$ is odd: Theorem 1 at $`(0, j)`$ gives $`\delta_j(u_j) = 0`$.
+- (152) at $`\ell = 1, 2`$, from $`Z_j \equiv 1 \pmod 4`$.
+- $`Z_{j+n} \equiv Z_j \pmod{2^{v_2(n)+1}}`$ at every $`n \ge 1`$ and $`j`$, not only $`n \le 4`$. For odd $`n`$ both are odd. For even $`n`$, Proposition 2 gives it up to sign, and the sign is $`+`$ as both are $`1 \bmod 4`$ and $`v_2(n) + 1 \ge 2`$.
+
+What is not proved is (152) at $`\ell \ge 3`$: no route found. The obstacle is this.
+
+- $`Z_j = \pm M_j/\sqrt{g_j}`$ with $`M_j = 2^{-(k+e)} \int \hat\lambda_{u,0} \hat\psi^j\, d\mu_{\mathfrak c}`$. As $`\hat\psi \equiv 1 \pmod 4`$, the measure gives $`v(\nabla^\ell M_j) \ge 2\ell - (k + e)`$: by the induction of Lemma 2, $`Y_j`$ is a combination of products of moments $`\int f \hat\psi^j\, d\mu`$ and powers $`\rho^j`$ with $`\rho \equiv 1 \pmod 4`$, and sequences with $`v(\nabla^\ell) \ge 2\ell`$ are closed under products. At $`\ell = 1`$ Lemma 2(b) gives only $`v(\nabla M_j) \ge 1`$.
+- Along even steps $`\sqrt{g_j}`$ is geometric, by Lemma 4. Along odd steps it is not: the 2-adic conductor of $`\lambda_{u_j, j}`$ is that of $`\varepsilon_u`$ at even $`j`$ and of $`\varepsilon_{-u}`$ at odd $`j`$, so $`g_{j+1}/g_j`$ is a ratio of 2-adic Gauss sums of different conductors.
+- At large $`\ell`$ the bound $`2\ell - (k + e)`$ is far above $`2\lceil \ell/2 \rceil`$; at $`\ell = 15`$ in the data, 27 against 16. So (152) is governed by the step-one ratio of $`\sqrt{g_j}`$ together with $`M_{j+1} \bmod 4`$ against $`M_j`$. Integrality of the measure fixes neither: Lemma 2(b) gives $`M_{j+1} \equiv M_j \pmod 2`$, and the data show that it is sharp, as one bit more than $`b`$ fails in (137).
+
+A proof would need the exact constant $`g_{j+1}/g_j`$, Hida–Tilouine's Gauss sums at conductors $`2^a`$ and $`2^{a'}`$ with their additive character, and a congruence between $`M_{j+1}`$ and $`M_j`$ mod 4 beyond Lemma 2.
+
+## 8. What the statements could become
+
+- (137) holds at every pair $`0 \le j < j'`$, not only $`j' \le 4`$ (Theorem 1), and the display holds at every pair with $`j' - j`$ even when the Euler factors are kept.
+- In (152), "$`Z_{j+n} \equiv Z_j \pmod{2^{v_2(n)+1}}`$ at $`n \le 4`$" holds at every $`n`$, by Section 7, without (152).
+
+## 9. The check
 
 [pairs.py](weights-2-adic/pairs.py) tests the consequence of Theorem 1 at every pair $`0 \le j < j' \le 15`$ on the values of heegner49.py at $`d = 7`$.

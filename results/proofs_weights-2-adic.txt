@@ -18,3 +18,5 @@ u | ramified at z7, zb7 | g | k3 even: e, f_u, 1+e-g | k3 odd: e, f_u, 1+e-g
 f_u = 1 + e - g fails at 0 of 32 classes
 N(1 - z7) = 2; by symmetry the same for zb7
 N(1 - -z7) = 4; by symmetry the same for -zb7
+a = z7 in K_z7: abar (1 - a) = 1 mod 8
+a = -z7 in K_z7: abar (1 - a) = 3 mod 8

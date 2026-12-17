@@ -3,7 +3,8 @@
 For each u in <-1, z7, zb7, sqrt(-7)> mod squares and each parity of k3 it prints the conductor exponents of eps_u at
 z7 and zb7 (0 where K_v(sqrt u)/K_v is unramified), the number g of good primes over 2, the bit e of (134), and f_u of
 (123), and checks f_u = 1 + e - g, the identity that Lemma E uses. It also prints N(1 - a) for the four a = +-z7,
-+-zb7 of norm 2, the counts N_q of (137).
++-zb7 of norm 2, the counts N_q of (137), and abar (1 - a) mod 8 in K_q, the unit of Proposition 2 that relates E_0
+to the product of the N_q / 2.
 
 usage: python proofs/weights-2-adic/units.py
 """
@@ -64,6 +65,10 @@ def main():
         # N(1 - a) for a = s z7: (1 - s z7)(1 - s zb7) = 1 - s + 2
         s = a[1]
         print(f"N(1 - {name}) = {1 - s + 2}; by symmetry the same for {name.replace('z7', 'zb7')}")
+    z = root_z7(1)                        # z7 in K_z7; zb7 = 1 - z7 is a unit there
+    for s in (1, -1):
+        a, ab = s * z % M, s * (1 - z) % M
+        print(f"a = {'-' if s < 0 else ''}z7 in K_z7: abar (1 - a) = {ab * (1 - a) % 8} mod 8")
 
 
 if __name__ == "__main__":
