@@ -13,7 +13,7 @@ The proofs are on [weights-p-adic.md](weights-p-adic.md). This page records, for
 | (32)–(38), (51) | no route found | character sums at CM points with quartic or octic characters mod $`p`$; no comparison theorem covers them |
 | (39), (40), (46) | in part at split $`p`$ | see [hexagonal-congruences.md](hexagonal-congruences.md): (39), the first line of (40) and the squares of (46) at split $`p`$; at inert $`p`$ they wait on (48), and the signs and (46)'s third line have no route |
 | (41)–(44) | proved, citing Rodriguez Villegas–Zagier and Chowla–Selberg | see [rvz-twists.md](rvz-twists.md) |
-| (45) | no route found | needs an explicit Waldspurger formula for the theta series $`\Theta`$ |
+| (45) | first line proved, second at split $`p`$ | see [twists-45.md](twists-45.md): Waldspurger in Purkait's form on Dombrowsky's forms; at inert $`p`$ the second line waits on (48) |
 | (50) | no route found | Burungale–Kobayashi–Ota treat good supersingular reduction; here the rank-1 curve has additive reduction at $`p`$ |
 | (52), (53), (55)–(63) | see [congruences.md](congruences.md) | the congruences at split $`p`$ are proved there where the Euler factors are units, with the signs of (56) and (61)–(63); the signs of (52) and (55) and the inert lines (59)–(61) have no route |
 | (137), (152) | proved, citing Hida–Tilouine | see [weights-2-adic.md](weights-2-adic.md): Hida–Tilouine's measure at $`p = 2`$ with tame quadratic twists gives (137), (134), (135); for (152) a class of sequences closed under products gives even $`\ell`$, and the odd-$`\ell`$ bound depends only on the class, checked at one $`\mathfrak n`$ per class |
