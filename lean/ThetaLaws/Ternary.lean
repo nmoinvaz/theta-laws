@@ -5,6 +5,9 @@ import ThetaLaws.Ternary.Biquadratic
 import ThetaLaws.Ternary.Forms45
 import ThetaLaws.Ternary.Twists45
 import ThetaLaws.Ternary.Twists29
+import ThetaLaws.Ternary.Theta31
+import ThetaLaws.Ternary.Periods28
+import ThetaLaws.Ternary.Integral28
 
 /-!
 # The finite arithmetic of the ternary-form proofs
@@ -77,9 +80,34 @@ Hypotheses: `Waldspurger29` (Purkait, Corollary 5.2, with Steps 1–2 and Serre'
 `w(d) = J(d) - 2K(d)` at `d > 1` and `w(1) = 2/3`, from PARI with Sturm's bound) and `ModSym29` (the 16 values of
 `r` from PARI's modular symbols).
 
+**`twists-28.md`, Step 1, the second line of (31)** (`ThetaLaws/Ternary/Theta31.lean`):
+
+* `th`, `mulS`, `prod3`, `count`, `lhs31`, `rhs31`, `wantL`, `wantR`: theta series and their products to `q^N`.
+* `step1_sides_400`, `step1_left_400`, `step1_right_400`: part 1 of `check28.py`, the two sides equal to `q^400`
+  and each equal to its reading as counts; `step1_sides_36`: equal to the Sturm bound.
+* `law31_identity`: `J'(m) - 3K'(m) = J(2m) - I(2m)` at every `m ≡ 1 (mod 3)`, under `Sturm31` (Shimura's
+  `θ_t ∈ M_{1/2}(4t)` and Sturm's bound) and `Reading31` (the four bullets at every `N`).
+
+**`twists-28.md`, Steps 2 and 4** (`ThetaLaws/Ternary/Periods28.lean`, `Integral28.lean`), over any ordered field
+`R` standing for `ℝ`:
+
+* `Roots`, `Roots.t_sq`, `Roots.f_eq`, `Roots.u_t3`: `3^{1/2} = (3^{1/4})²`, `12^{1/4} = √2 · 3^{1/4}` and
+  `√(2 + √3) · 3^{3/4} = √(9 + 6√3)`, from the defining equations and signs.
+* `step2_first`, `step2_second`: `M_p² = c₂ (J - 2K)²/16` and `(M'_p)² = (I(2p) - J(2p))²/64`, from the cited
+  formulas in `Step2Hyp`; `step2_third`, `step2_fourth`: the third and fourth lines squared.
+* `J_two_mod8`, `I_two_mod8`, `step2_integral`: `J - 2K ≡ 0 (mod 4)` and `I(2p) ≡ J(2p) ≡ 0 (mod 8)`.
+* `period_minus`, `step4_first`, `step4_second`: Step 4, each squared line of (30) and (31) against `Z₁`, `Z₂`
+  and `Z₃`.
+
+Hypotheses: `Step2Hyp` (the first lines of (9) and (10) with `M_p`, `M'_p` from `congruent-hexagonal.md`, (29)
+at `p` and `2p`, the periods `Ω⁺`, `Ω⁻` and the theta constant relation).
+
 ## Not formalized
 
-* Step 2 of `twists-28.md`: Waldspurger's theorem through (9), (10) and (29).
+* The cited theorems of Step 2 of `twists-28.md`: Waldspurger's theorem through (9), (10) and (29).
+* The bullets of Step 1 of `twists-28.md` at every `N`, which are `Reading31`, and the reading of `count` as the
+  number of representations.
+* Taking complex moduli in Steps 2 and 4 of `twists-28.md`, with `|Q_q|² = √n` from (7).
 * Steps 1–2 of `twists-45.md`: the modularity of `θ_Q` and the Hecke computations, done in PARI.
 * The period algebra of Step 5, which turns (48) into `7^{m+1} Z² ≡ 2^{6m+3} Λ`; it is real-number algebra.
 * `σ² = -2(-7)^m` at `(p/7) = -1`, which lives in `𝔽_{p²}`; `step6_fourth` takes it as a hypothesis.
@@ -105,5 +133,16 @@ namespace ThetaLaws.Ternary
 #print axioms law29_first_counts
 #print axioms law29_one
 #print axioms law29_second
+#print axioms step1_sides_400
+#print axioms step1_left_400
+#print axioms step1_right_400
+#print axioms law31_identity
+#print axioms step2_first
+#print axioms step2_second
+#print axioms step2_third
+#print axioms step2_fourth
+#print axioms step2_integral
+#print axioms step4_first
+#print axioms step4_second
 
 end ThetaLaws.Ternary
