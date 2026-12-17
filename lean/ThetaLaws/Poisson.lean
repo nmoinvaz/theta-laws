@@ -109,4 +109,14 @@ theorem parity_even13 (m t : Int) :
     (In2 (m • q13 + t • g13) ∨ In2 (m • q13 + t • g13 - q13)) ↔ t % 2 = 0 :=
   parity_even q13 g13 m t (by decide)
 
+/-- `poisson_phase` at `p = 13`: `h = 7` and `x = 2` meet its hypotheses, as `3·7 + 3·45 = 12·13` -/
+theorem poisson_phase13 (m t : Int) :
+    (6 * 7 * t * m - (1 - 2 * 2) * (norm (m • q13 + (2 * t) • g13) - 13 * m * m)) % (12 * 13) = 0 :=
+  poisson_phase q13 g13 13 7 45 2 m t (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide)
+
+/-- `h_over_b` in `𝔽₁₃`: `w = 3`, `x = 2`, `u = 10`, `h = 6` -/
+theorem h_over_b13 : 3 * (6 : Fin 13) = (1 - 2 * 2) * (2 * 3 + 1) :=
+  h_over_b (3 : Fin 13) 2 10 6 (by decide) (by decide) (by decide)
+
 end ThetaLaws

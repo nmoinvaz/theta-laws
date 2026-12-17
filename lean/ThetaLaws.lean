@@ -64,7 +64,8 @@ they rest on, where a sign or a constant could slip. `ℤ[ω]` is modeled as int
 
 **The instance `p = 13`** (`ThetaLaws/Poisson.lean`): `b9_fails` (`b = 9` has `b² + 3 = 84 ≢ 0 mod 676`),
 `b13` (the odd roots are 45, 293, 383, 631), `setup13` (`q = 4 + ω`, `γ₀ = 7 + 2ω`, `q̄γ₀ = 23 + ω`,
-`q̄² ∣ β₀`), and `parity_odd13`, `parity_even13`.
+`q̄² ∣ β₀`), `parity_odd13`, `parity_even13`, and `poisson_phase13`, `h_over_b13`: the phase step's
+hypotheses hold there, with `h = 7`, `x = 2`.
 
 ## Not formalized
 

@@ -4,7 +4,17 @@
 
 The labels are those of the proof pages: formalized, formalized with hypotheses, partly formalized, and not formalized.
 
-Lean does not check that a theorem's hypotheses can be met together; if nothing satisfies them, the theorem holds vacuously. The congruence library proves its hypotheses on the symbol at 2 consistent by building a model of them at every field it uses. The two-adic library does the same for every law theorem it states, at every class of every field. The weights library gives each cited structure a model in a ring where it says something, with the other premises of the laws that use it. The integrality library builds `ℚ(i)` with the valuation $`v_3(N x)`$ and models Theorem V's and Lemma L's settings and every premise of Theorem C\* in it; there Lemma L's bound is attained. The ternary library proves Euler's criterion, satisfies Waldspurger's relation and the modular-symbol values of (45) and (29) together, and models Theorem F over $`\mathbb{Q}`$; `reciprocity.py` tests the formal statements of the other cited reciprocity laws. The pairing library models its numeric structures, with both answers of (67) and of the Ш step of (82); `criteria.py` finds the Hilbert-symbol criteria it cites equal to PARI's. The congruences library builds a `Symbol4` from PARI's table, so the quartic symbol's hypotheses are consistent, and models `Sym7`, `NeukirchTame` and Theorem C. The other hypotheses are not shown consistent.
+Lean does not check that a theorem's hypotheses can be met together; if nothing satisfies them, the theorem holds vacuously. Each library shows its hypotheses consistent where it can:
+
+- Congruences: a model of the symbol at 2 at every field it uses; a `Symbol4` built from PARI's table; `Sym7`, `NeukirchTame` and Theorem C.
+- Two-adic: a model for every law theorem it states, at every class of every field.
+- Weights: a model of each cited structure in a ring where it says something, with the other premises of the laws that use it.
+- Integrality: `ℚ(i)` with the valuation $`v_3(N x)`$, where Theorem V's and Lemma L's settings and every premise of Theorem C\* hold; there Lemma L's bound is attained.
+- Ternary: Euler's criterion is proved; Waldspurger's relation and the modular-symbol values of (45) and (29) hold together; Theorem F has a model over $`\mathbb{Q}`$. `reciprocity.py` tests the formal statements of the other cited reciprocity laws.
+- Pairing: models of the numeric structures, with both answers of (67) and of the Ш step of (82). `criteria.py` finds the Hilbert-symbol criteria it cites equal to PARI's.
+- Cubic: the hypotheses of the Poisson phase step hold at $`p = 13`$.
+
+The other hypotheses are not shown consistent.
 
 ## Law (19)
 
