@@ -37,6 +37,7 @@ CASES = {
     "(42) X-4 th3": (3, "-4", (0, 0), (1, 1, 1), (1, 0), 0),
     "(42) X-8 th3": (3, "-8", (0, 0), (1, 0, 3), (1, 0), 0),
     "(42) X8 eta": (3, "8", (H, H), (1, 0, 3), (1, 0), 1),
+    "(42) X1 eta z3": (3, "1", (H, H), (1, 1, 1), (1, 0), 1),             # κ = 4 at p ≡ 1 mod 3: L = 0 at even p
     "(42) X1 th2": (3, "1", (H, 0), (1, 0, 3), (1, 0), 0),
     "(42) X1 th4": (3, "1", (0, H), (1, 0, 3), (1, 0), 0),
 }
@@ -209,7 +210,67 @@ def run(name, verbose=True):
     return out
 
 
+def run_x1(verbose=True):
+    """(42) at χ = 1: Φ₂ + Φ₄ = 2 Θ_O(4w) by the count, and Φ₄ − Φ₂ = (2/π) Σ' (12/m)(−4/n) (4mw + n)^(−1),
+    whose lattice sum at w₀ = i/(4√3) is 3 f(√−3) Σ_β W_G(β) f(β) over β = m − n√−3, W_G = (12/m)(−4/n).
+    That sum is imaginary, so the count runs on √−3 W_G, and κ_G is the ratio for √−3 Σ W_G f.
+    The sign comes from (23) with a = 2 at z = (−1 + √−3)/2: there Φ_× = Σ (−1)^n i^(mn) q^(m² + mn + n²), with
+    ∂^p at the same w₀, and κ_× is the ratio for the weight of Re Φ_×."""
+    F = Field(3)
+    z, Dp, s = point(F, 1, 0, 3)
+    Lc = Ledger(F, 5)
+    cols = theta_weights(F, Lc, range(4))
+    W2 = phi_weight(F, H, 0, z, (1, 0))
+    W4 = phi_weight(F, 0, H, z, (1, 0))
+    sol, nrows = decompose(Lc, lambda a: W2(a) + W4(a), [T for _, T in cols], Lc.A)
+    sol = sol[1] if isinstance(sol, tuple) else sol
+    coeffs = [sum((c for (jj, _), c in zip(cols, sol) if jj == j), Fr(0)) for j in range(4)]
+    lats = lattices(F, s, [norm_of(F, j) for j in range(4)])
+    Lv = Ledger(F, 6)
+    Wt = memo(theta_value_weight(F, coeffs, lats), F, Lv.A)
+
+    def WG(a):
+        x, y = F.ab(a)                                                  # β = (x + y√−3)/2 = m − n√−3
+        if x % 2 or y % 2:
+            return (Fr(0), Fr(0))
+        c = kron(4, x // 2) * kron(4, -(y // 2))                        # (12/m) = (−4/m) ε_K(β)
+        return (Fr(-c), Fr(2 * c))                                      # times √−3: W_G(β̄) = −W_G(β)
+    WG = memo(WG, F, Lv.A)
+    assert Lv.stable(WG)
+
+    def WR(a):                                                          # α = m(ω − 1) − n: m = y, n = −x − y
+        m, n = a[1], -a[0] - a[1]
+        sg = -1 if n % 2 else 1
+        return {0: sg, 2: -sg}.get((m * n) % 4, 0)                     # (−1)^n Re i^(mn)
+    assert Lc.stable(WR)
+    WR = memo(WR, F, Lc.A)
+    solx, nrx = decompose(Lc, WR, [memo(T, F, Lc.A) for _, T in cols], Lc.A)
+    solx = solx[1] if isinstance(solx, tuple) else solx
+    cx = [sum((c for (jj, _), c in zip(cols, solx) if jj == j), Fr(0)) for j in range(4)]
+    Wx = memo(theta_value_weight(F, cx, lats), F, Lv.A)
+    out = {"a_t": {norm_of(F, j): c for j, c in enumerate(coeffs) if c != 0},
+           "a_t cross": {norm_of(F, j): c for j, c in enumerate(cx) if c != 0}, "plus": {}, "genus": {}, "cross": {}}
+    for p in range(12):
+        Wl = memo(L_weight(F, "1", p + 1), F, Lv.A)
+        out["plus"][p] = value_other(Lv, lambda a: (Wt(a), Fr(0)), Wl, p, Lv.A)
+        out["genus"][p] = value_other(Lv, WG, Wl, p, Lv.A)
+        out["cross"][p] = value_other(Lv, lambda a: (Wx(a), Fr(0)), Wl, p, Lv.A)
+    if verbose:
+        print(f"(42) X1: Φ₂ + Φ₄ = Σ a_t Θ_O(t w), a_t = {out['a_t']}, {nrows} rows; "
+              f"Re Φ_× = Σ a_t Θ_O(t w), a_t = {out['a_t cross']}, {nrx} rows")
+        for p in range(12):
+            line = []
+            for key, lab in (("plus", "κ₊"), ("genus", "κ_G"), ("cross", "κ_×")):
+                r, n = out[key][p]
+                line.append(f"{lab} {sorted(r, key=str) if r is not None else n}")
+            print(f"   p = {p}: " + ", ".join(line) + f" on {out['cross'][p][1]} classes")
+    return out
+
+
 if __name__ == "__main__":
-    names = sys.argv[1:] or list(CASES)
+    names = sys.argv[1:] or list(CASES) + ["X1"]
     for nm in names:
-        run(nm)
+        if nm == "X1":
+            run_x1()
+        else:
+            run(nm)

@@ -5,6 +5,10 @@ B. θ_(2h)[μ; ν] = (−8)^h ∂^h θ and θ_(2h+1)[1/2; 1/2] = 2 (−8)^h ∂^
    Laguerre's form (RVZ (9)) on the q-series.
 C. (★): (4A/D′)^p ∂^p Φ(w₀) = (−1)^p √(2y) |θ_(p)[μ; ν](z)|², with Φ = Σ_t a_t Θ_O(t w) from cases.py, p ≤ 5.
 D. End to end: L(ψ^(2k−1) ⊗ χ, k) from PARI against 4π√(2y) / (w √D p! κ) · (π √D′/2A)^p |θ_(p)|², k ≤ 8.
+F. (42) at χ = 1: the q-series Φ₂ + Φ₄ = 2 Θ_O(4w), Re Φ_× = Θ_O(4w) and Φ₄ − Φ₂ = 4 Σ_N Σ_{de=N} (12/d)(−4/e) q^N
+   through q^300; (23) at a = 2 at z = (−1 + √−3)/2; its right side against F(h) ∂^hθ₂ ∂^hθ₄ at √−3; the cross
+   identity cos φ_h ∂^hθ₂ ∂^hθ₄ = (∂^hθ₂² + ∂^hθ₄²)/2√2; 64^h (∂^hθ₂² + ∂^hθ₄²) = 4L/N_p; and
+   X_1(2m+1) = ε_m g(m) ḡ(m)/(6·36^m), at k ≤ 9.
 E. The periods: Chowla–Selberg values of |η| at z₇, i, z₃, the real periods, and the relations among θ₃, η and Ω
    at each point that the laws use; and the exact singular moduli λ = θ₂⁴/θ₃⁴ from j.
 
@@ -286,8 +290,76 @@ def part_e():
         print(f"   {nm}: relative error {mp.nstr(abs(a - b) / abs(b), 3)}")
 
 
+def lhs23a(p, mu, nu, z, a, N=30):
+    """the left side of RVZ (23) at α = 0 and this a"""
+    y = mp.im(z)
+    s = 0
+    for m in range(-N, N + 1):
+        for n in range(-N, N + 1):
+            Q = abs(m * z - n) ** 2 / (2 * y)
+            if Q > 60 * a:
+                continue
+            s += mp.exp(2 * IM * mp.pi * (m * nu + n * mu)) * mp.laguerre(p, 0, 2 * mp.pi * Q / a) * \
+                mp.exp(mp.pi * (IM * m * n - Q) / a)
+    return (-1) ** p * mp.factorial(p) / (mp.pi * y) ** p * s
+
+
+def part_f(kmax=9):
+    print("F. (42) at χ = 1")
+    top = 300
+    phi2, phi4, cross, th4w = {}, {}, {}, {}
+    for m in range(-20, 21):
+        for n in range(-25, 26):
+            f = 3 * m * m + n * n
+            if f <= top:
+                phi2[f] = phi2.get(f, 0) + (-1) ** ((n * (m + 1)) % 2)
+                phi4[f] = phi4.get(f, 0) + (-1) ** ((m * (n + 1)) % 2)
+            f = m * m + m * n + n * n
+            if f <= top:
+                cross[f] = cross.get(f, 0) + (-1) ** (n % 2) * {0: 1, 2: -1}.get((m * n) % 4, 0)
+            f = 4 * (m * m + m * n + n * n)
+            if f <= top:
+                th4w[f] = th4w.get(f, 0) + 1
+    ok1 = all(phi2.get(N, 0) + phi4.get(N, 0) == 2 * th4w.get(N, 0) for N in range(top + 1))
+    ok2 = all(cross.get(N, 0) == th4w.get(N, 0) for N in range(top + 1))
+    c12 = {1: 1, 11: 1, 5: -1, 7: -1}
+    sig = {N: sum(c12.get(d % 12, 0) * (0, 1, 0, -1)[(N // d) % 4] for d in range(1, N + 1) if N % d == 0)
+           for N in range(1, top + 1)}
+    ok3 = all(phi4.get(N, 0) - phi2.get(N, 0) == 4 * sig[N] for N in range(1, top + 1))
+    print(f"   through q^{top}: Φ₂ + Φ₄ = 2 Θ_O(4w) {ok1}, Re Φ_× = Θ_O(4w) {ok2}, "
+          f"Φ₄ − Φ₂ = 4 Σ (Σ_(de=N) (12/d)(−4/e)) q^N {ok3}")
+    from hecke import central, pari
+    pari.set_real_precision(45)
+    r3 = mp.sqrt(3)
+    t0 = IM * r3
+    zc = (-1 + IM * r3) / 2
+    O3 = r3 * mp.gamma(mp.mpf(1) / 3) ** 3 / (2 ** (mp.mpf(4) / 3) * mp.pi)
+    th3 = th(3, t0)
+    for k in range(1, kmax + 1, 2):
+        p, m = k - 1, (k - 1) // 2
+        d2 = dpart(m, H, series("th2"), t0)
+        d4 = dpart(m, H, series("th4"), t0)
+        lh, rh = lhs23a(p, H, 0, zc, 2), mp.sqrt(2 * r3) * theta_p(p, 0, 0, zc / 2) * theta_p(p, H, 0, -2 * mp.conj(zc))
+        Fh = 2 * mp.mpf(3) ** (mp.mpf(1) / 4) * 256 ** m * mp.exp(IM * mp.pi * (mp.mpf(1) / 6 + mp.mpf(2 * m) / 3))
+        cosf = mp.cos(mp.pi * (mp.mpf(1) / 6 + mp.mpf(2 * m) / 3))
+        sq = 64 ** m * (d2 ** 2 + d4 ** 2)
+        Np = 4 * mp.pi * mp.sqrt(2 * r3) / (6 * r3 * mp.factorial(p)) * (mp.pi * mp.sqrt(12) / 2) ** p
+        L = mp.mpf(str(central(3, k, "1", 36, 150, root=1)[0])) if k % 6 != 5 else mp.mpf(0)
+        g = (16 * r3) ** m * d2 / (th(2, t0) * th3 ** (4 * m))
+        gb = (16 * r3) ** m * d4 / (th(4, t0) * th3 ** (4 * m))
+        X1 = mp.factorial(p) * (mp.pi / r3) ** p * L / O3 ** (2 * k - 1)
+        eps = {0: 1, 1: -1, 2: 0}[m % 3]
+        e1 = abs(rh - Fh * mp.re(d2) * mp.re(d4)) / max(abs(rh), 1)        # relative, or absolute at h ≡ 2 mod 3
+        e2 = abs(cosf * d2 * d4 - (d2 ** 2 + d4 ** 2) / (2 * mp.sqrt(2))) / max(abs(d2 ** 2 + d4 ** 2), 1e-30)
+        e3 = abs(X1 - eps * mp.re(g * gb) / (6 * 36 ** m))
+        print(f"   k = {k}: (23) at a = 2 {mp.nstr(abs(lh - rh), 3)}, right side − F(h) ∂θ₂ ∂θ₄ {mp.nstr(e1, 3)}, "
+              f"cos φ ∂θ₂ ∂θ₄ − (∂θ₂² + ∂θ₄²)/2√2 {mp.nstr(e2, 3)}, "
+              f"64^h (∂θ₂² + ∂θ₄²) − 4L/N {mp.nstr(abs(sq - 4 * L / Np), 3)}, "
+              f"X₁ = {mp.nstr(X1, 10)}, X₁ − ε g ḡ/(6·36^m) {mp.nstr(e3, 3)}, g = {mp.nstr(mp.re(g), 10)}")
+
+
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["A", "B", "C", "D", "E"]
+    which = sys.argv[1:] or ["A", "B", "C", "D", "E", "F"]
     if "A" in which:
         part_a(CASES)
     if "B" in which:
@@ -298,3 +370,5 @@ if __name__ == "__main__":
         part_d(CASES)
     if "E" in which:
         part_e()
+    if "F" in which:
+        part_f()
