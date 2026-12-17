@@ -3,6 +3,7 @@ import ThetaLaws.Weights.InertP
 import ThetaLaws.Weights.Dv
 import ThetaLaws.Weights.TwoAdic
 import ThetaLaws.Weights.TwoAdicSeq
+import ThetaLaws.Weights.PAdic
 
 /-!
 # The finite arithmetic of the weights pages
@@ -106,4 +107,45 @@ Weaker than the page: Theorem A, Lemma 1 and the measure are hypotheses; Lemma 4
 `C₀`, `C₁`, `w`, and the rest of Lemma 6 (that `κ²` and `ρ` depend only on the class) are not formalized, so
 `Z_j` enters through `Zseq`; the values `X_j` of heegner49.py are numerical and not entered; `Dv` reads
 valuations as divisibility, so `δ` is not a function here.
+
+## `proofs/weights-p-adic.md`: partly formalized, with hypotheses
+
+Module `PAdic`. Congruences in `𝔇` are `Dv p m (x - y)`; residues in `ℤ_p` are integers mod `p`. Hypotheses:
+`KatzMeasure` stands for Theorem W, that is Hida–Tilouine's Theorem II with Steps 1–6, Tate's local constants
+and Lemma H; `local_factor` takes Tate's (3.2.6.2) and `g_p² = (-1/p)p`; `assembly48` takes the congruence that
+Betina–Hsieh (4.13) gives and Lemma H; `B_one_mod_four`, `B_three_mod_four` take Euler's criterion for `c_p`
+and 2, and the sign of the Gauss sum; `curves` and `counter138` are data.
+
+**Theorem W, Steps 1–6** (partly formalized: the arithmetic of each step):
+
+* Step 1: `step1_four_dvd`, `step1_unit_pow`, `step1_shift`: `χ` is well defined and
+  `λ_{j₀ + (p-1)t} = λ_{j₀} χ^t`.
+* Step 2: `step2_avatar`: `χ̂ ≡ 1 (mod p)` at every Frobenius, by `fermat`.
+* Step 3: `step3_table`: `Δ_E` and `j(E)` recomputed from the coefficients, and `r^{12} = |Δ_E|/2^{12}`
+  (`× 2^6` at `d = 2`) for the table's `r⁴`.
+* Step 4: `lemmaH_traces`, the trace argument over `ℚ(i)`. The formal-group part of Lemma H is not
+  formalized.
+* Step 5: `lemmaR_infinity`, `step1_shift`: `W_{j+p-1} = W_j (γ/γ̄)^{p-1}` from its factors.
+* Step 6: `step6_kappa`, `κ = y^{(p-1)/2}`; `step6_euler`, `κ ≡ ±1 (mod p)`.
+
+**The laws**:
+
+* (148): `law148`, the signs agree on a class and `∇^ℓ Z ≡ 0 (mod p^ℓ)`, from `KatzMeasure`.
+* (138): `law138_step`, `E_{j+p-1} X_{j+p-1} ≡ ±[a_𝔮²] E_j X_j`; `euler_factor_one`, `E_m ≡ 1` at `m ≥ 1`;
+  `e0_factor_split`, the factor `1 - 1/ᾱ ≡ -N_𝔮/a_𝔮` of `E_0`; `counter138_check`, the counterexample to
+  `E_j = 1` at `(7, 19)`, on data.
+* (142): `law142`, `Y_{t+3} ≡ Y_t (mod 9)`; `cube_mod_nine`, `u³ ≡ 1 (mod 9)`; `sq_mod_three`, `[a_𝔮²] = 1`.
+
+**(48) and (49) at split `p`**:
+
+* `avatar_AB`: `λ̂_A ≡ λ̂_B` at every Frobenius, by Euler's criterion read as `x^{(p-1)/2}` and `fermat`.
+* `local_factor`: `λ_{B,𝔓}(2ϑ)/ε = p^j ψ(𝔮̄)^{-(2j+1)} (c_p/p) g_p`.
+* `i_pow`: `i^{p-1} = (-1)^{(p-1)/2}`, the periods.
+* `assembly48`: `V(k + j) ≡ P a_p^{-2j} W_j`.
+* `B_core`, `B_one_mod_four`, `B_three_mod_four`, `sign_one_mod_four`, `sign_three_mod_four`: `B ≡ (-1/p)`.
+* `sign_P`: `P ≡ (-1/p)^j`, which is (49), and (48) at `j = 0`.
+
+Weaker than the page: Theorem W's assembly of `A_j` from Theorem II (the real and complex factors), Lemma H's
+formal groups, Lemma I and the values `X_j` are not formalized; `KatzMeasure` takes Theorem W whole for (148),
+(138) and (142).
 -/
