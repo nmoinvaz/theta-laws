@@ -223,7 +223,7 @@ theorem step4_first (A : Roots R) {L X pi th4 sn c2 w Op : R} (hpi : 0 < pi)
     grind
 
 /-- **Step 4, (30) second line and (31) first line, squared.** With `Y = |θ(τ + ½)|²` (or `|S|²`), `g = I(2n) - J(2n)`
-(equal to `J'(n) - 3K'(n)` by Step 1, `law31_identity`), (29) at `n = 2n` (`16 L(E^{(-2n)}, 1) √2 √n = Ω⁻ g²`) and
+(equal to `J'(n) - 3K'(n)` by Step 1, `law31_second`), (29) at `n = 2n` (`16 L(E^{(-2n)}, 1) √2 √n = Ω⁻ g²`) and
 `period_minus`: the squared line `Y = θ₃² g² √n/16` holds exactly when `Z₂(n)` (or `Z₃(n)`):
 `L(E^{(-2n)}, 1) 12^{1/4} n = π Y`. Weaker in the same way as `step4_first`. -/
 theorem step4_second (A : Roots R) {L Y pi th3 sn g Om : R} (hpi : 0 < pi)
