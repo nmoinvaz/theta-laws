@@ -46,9 +46,13 @@ class Cyc:
     def __init__(self, M):
         self.M = M
         self.P = pari(f"polcyclo({M}, y)")
+        self.pow = {}
 
     def z(self, k):
-        return pari(f"Mod(y^{k % self.M}, {self.P})")
+        k %= self.M
+        if k not in self.pow:
+            self.pow[k] = pari.Mod(pari(f"y^{k}"), self.P)
+        return self.pow[k]
 
     def one(self):
         return self.z(0)
@@ -222,6 +226,9 @@ def epsilon(K, unit_inv, at_gen, v, cache=None):
     return at_gen ** (a + v["n"]) * tau, a
 
 
+ETA = {}
+
+
 def root_number(K, chi, pi, j, minus1, cache):
     """W_j (π̄/|π|)^(2j+1) by Proposition T, for φ((β)) = χ(β) (β/𝔫) β^(2j+1), π = π_𝔫, minus1 = (−1/𝔫)"""
     C = K.C
@@ -235,7 +242,10 @@ def root_number(K, chi, pi, j, minus1, cache):
                 at *= C.root(chi.local(w, gen))
             at *= K.hilbert(gen, pi, w)                                          # (ϖ_v/𝔫) by reciprocity
         ephi, a = epsilon(K, lambda y: chi.local(v, y), at, v, cache.setdefault(iv, {}))
-        eeta, b = epsilon(K, lambda y: K.hilbert(pi, y, v), C.one() * K.hilbert(pi, gen, v), v)
+        key = (K.d, K.ab(pi), iv)
+        if key not in ETA:
+            ETA[key] = epsilon(K, lambda y: K.hilbert(pi, y, v), C.one() * K.hilbert(pi, gen, v), v)
+        eeta, b = ETA[key]
         total *= ephi / eeta
         info.append((a, b))
     return total, info
