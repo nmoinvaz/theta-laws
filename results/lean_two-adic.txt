@@ -8,6 +8,7 @@ F2                0.75 s
 F2Rank            0.66 s
 Floor             0.67 s
 Lemma9            0.27 s
+Laws108           0.87 s
 Inert             1.43 s
 InertData         1.62 s
 Psi11           101.38 s
@@ -50,7 +51,7 @@ Lemma12           1.21 s
 Laws12            0.41 s
 Model12          22.66 s
 ModelInert        0.98 s
-total          1618.91 s
+total          1619.78 s
 
 # #print axioms, every theorem of the library
 
@@ -67,6 +68,28 @@ total          1618.91 s
 'ThetaLaws.TwoAdic.qiModel_cited' does not depend on any axioms
 'ThetaLaws.TwoAdic.qiZero_cited' does not depend on any axioms
 'ThetaLaws.TwoAdic.laws_qi_consistent' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108.xs_congr' does not depend on any axioms
+'ThetaLaws.TwoAdic.Laws108.xs_false' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.Laws108.xs_xor' does not depend on any axioms
+'ThetaLaws.TwoAdic.Laws108.xs_and_right' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.Laws108.xs_swap' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.Laws108.xs_append' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.Laws108.xs_single' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108.mv_xor' does not depend on any axioms
+'ThetaLaws.TwoAdic.Laws108.xor_eq_false' does not depend on any axioms
+'ThetaLaws.TwoAdic.Laws108.addDiag_one' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108.ker_As' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.Laws108.ker_Lm' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108.law108' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108.law109' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108.ker_As_control' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108.ker_Lm_control' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108.ker0_one' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108.ker0_zero_fails' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108.law108_consistent' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108.ker1_one' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108.ker1_two_fails' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108.law109_consistent' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.TwoAdic.tables11_ok' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.psiTab11_0' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.psiTab11_1' depends on axioms: [propext]

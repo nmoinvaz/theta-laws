@@ -2,6 +2,7 @@ import ThetaLaws.TwoAdic.F2
 import ThetaLaws.TwoAdic.F2Rank
 import ThetaLaws.TwoAdic.Floor
 import ThetaLaws.TwoAdic.Lemma9
+import ThetaLaws.TwoAdic.Laws108
 import ThetaLaws.TwoAdic.Inert
 import ThetaLaws.TwoAdic.InertData
 import ThetaLaws.TwoAdic.Psi11
@@ -83,6 +84,17 @@ the classes and the Hilbert symbol itself and only checks PARI's values. Every c
 * `lemma9`: where `L ≠ 0`, `v₂|Ш| ≥ 2⌊σ/2⌋`, equal to 0 exactly at `σ = 1`; where `L = 0`, `σ ≥ 2`.
 * `law121`, `law126`, `law128`: the laws from Theorem 1, from the BSD line of Section 6, and from Ш a square.
 * `laws_qi_consistent`: `QiCited` at `σ = 1`, at `σ = 3` with `Ш[2^∞] = (𝒪/(1+i))²`, and at `L = 0`.
+
+**(108), (109): from `σ` to `L + diag s` and `L`** (`Laws108.lean`), at any number `k` of primes:
+
+* `xs`, `mv`, `xs_swap`, `xs_single`, `mv_xor`: sums and matrix products over `𝔽₂`.
+* `addDiag_one`, `ker_As`: zero row sums give `(L + diag s) 𝟏 = s`, so `ker (L + diag s | s) = {0, (𝟏, 1)}`
+  exactly where `ker(L + diag s) = 0`.
+* `ker_Lm`: with `L` symmetric and `Σ mᵢ = 1`, `ker (L | m) = {0, (𝟏, 0)}` exactly where `ker L = {0, 𝟏}`.
+* `law108`, `law109`: with Theorem 1 and Lemma 10 read at `σ = 1`, `v₂(V_u)` is at the floor, with `V_u ≠ 0`,
+  exactly there.
+* `ker_As_control`, `ker_Lm_control`: without `A 𝟏 = s`, or without symmetry, the step fails.
+* `law108_consistent`, `law109_consistent`: the hypotheses hold with both answers of each law.
 
 **The Selmer function `Ψ` of Lemmas 14 and 15** (`Inert.lean`, `Psi11.lean` … `Psi163.lean`):
 
@@ -196,8 +208,9 @@ met together, with `Cited` or `CitedY` at every floor, so none is vacuous.
   `Lemma12Setting`; the splitting `Sel₂ = Sel_(z₇) ⊕ Sel_(z̄₇)` and the `𝔽₄`-structure are `split` and `f4`.
 * The floor `f` or `g` of each line enters through `Cited` and `CitedY`, as in Lemma 15.
 * Lemma 13 at general `k` (the assembly into `R_s`, `R̂_z`) is not formalized.
-* Lemma 10 (`σ' = σ`) and the step from `σ` to `det(L + diag s)` and `rank L` in (108), (109) are not formalized;
-  `law121` is stated with `σ`.
+* Lemma 10 (`σ' = σ`, from the local images at `1 + i`) is the hypothesis `lemma10` of `law108` and `law109`,
+  and `law121` is stated with `σ`. Their kernel forms are read as `det(L + diag s) = 1` and `rank L = k − 1` by
+  standard linear algebra, which is not formalized.
 
 ## Disagreements with the Python
 
