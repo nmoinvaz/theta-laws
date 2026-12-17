@@ -52,6 +52,25 @@ Where the formal statements are weaker:
 - The class checks prove identities among exponents of $`\zeta_8`$. Tate's evaluation of each local phase, the phase of an exact Gauss sum, and Gauss's sign at $`\sqrt{-d}`$ are built into the computation, not derived.
 - Proposition T and the class checks are separate theorems, which Lean does not join.
 
+## Trivial zeros and integrality
+
+[Integrality.lean](../lean/ThetaLaws/Integrality.lean) maps each theorem to its step of [congruences-4.md](../proofs/congruences-4.md), and [lean_integrality.txt](../results/lean_integrality.txt) has the axioms and build times. No theorem uses `native_decide`. A valuation is a function `v : F → ℤ` that adds on products, with fractional valuations scaled to integers.
+
+| Law | Step | Status | Hypotheses |
+|---|---|---|---|
+| (56) | Corollary S: the squared line from Theorems C and D, with $`(j!)^2`$, the ratio of the $`\varepsilon`$-factors, the period ratio $`1/4`$ and $`(\bar\pi_{\mathfrak p}/\pi_{\mathfrak p})^j p^{-j} = \pi_{\mathfrak p}^{-2j}`$ | formalized with hypotheses | Theorem D, from Hida–Tilouine and Betina–Hsieh (4.13); the value of $`F_0`$ from Corollary Q; Tate (3.2.6); Lemma A |
+| (57), (59)–(63) | Lemmas R and W′: the products of local phases at $`\infty`$, $`\mathfrak p`$ and $`v`$ | formalized with hypotheses | Tate (3.5.4), (3.2.5), (3.2.6.1) and (3.2.6.2); $`g(\psi)g(\bar\psi) = \psi(-1)p`$ |
+| (57), (59)–(63) | Theorem I: the constant of $`\tilde N`$ in each law, the valuations at $`\ell`$, at $`d`$ and at 2, and part 3 | formalized with hypotheses | Lemma A; Serre–Tate; the integrality of the slope sums, from Silverman VII.3.1; Theorem C or C\* |
+| (57), (59)–(63) | Lemma E: the telescoping sum and the chord and tangent slopes | formalized with hypotheses | Rubin's 7.12 and 7.15 |
+| (52)–(63) | Theorem C\*: the division step and the last step | partly formalized: the vanishing $`\nu(\xi - 1) = 0`$, Theorem V of [congruences-5.md](../proofs/congruences-5.md), is a hypothesis, as its limit needs analysis | Weierstrass division, from Washington 7.3; Katz; Tate (3.2.6.2) |
+
+Where the formal statements are weaker:
+
+- The ring standing for $`\mathbb C_p`$ is any commutative ring, and the phases and valuations are abstract.
+- $`c_2 = 2`$ enters only through the value of $`F_0`$, which rests on the page and xsq.py.
+- Some proved steps are not joined to the theorems that use them: Lemma R to Corollary S, and Lemma E to the slope hypothesis of Theorem I.
+- Power series in Theorem C\* are modeled by their values on the maximal ideal.
+
 ## Weights
 
 [Weights.lean](../lean/ThetaLaws/Weights.lean) maps each theorem to its step and says where each statement is weaker than its page, and [lean_weights.txt](../results/lean_weights.txt) has the axioms and build times. A valuation $`v(x) \ge m`$ is `Dv b m x`, $`x \in b^m R`$, in any commutative ring $`R`$ that stands for $`\mathfrak D`$. No theorem uses `native_decide`.
