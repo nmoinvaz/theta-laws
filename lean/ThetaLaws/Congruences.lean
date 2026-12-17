@@ -3,6 +3,7 @@ import ThetaLaws.Congruences.ModP
 import ThetaLaws.Congruences.Hexagonal
 import ThetaLaws.Congruences.PropT
 import ThetaLaws.Congruences.RootInert
+import ThetaLaws.Congruences.Higher
 import ThetaLaws.Congruences.Axioms
 
 /-!
@@ -82,6 +83,18 @@ Where the formal statements are weaker than the page: Proposition T takes the lo
 commutative ring, and the class check is an identity of exponents of `ζ₈` with the evaluation of each phase by
 Tate's formula written into `lhsWith`. The Gauss sum at `√-d` enters by its value `((2/d) i)^e`, which rests on
 Gauss's sign [IR, Ch. 6 §4]. `d = 7`, (132) and (133) are not formalized.
+
+## `proofs/root-numbers-higher.md`: (127) and (130) (`Higher.lean`)
+
+* **Propositions Q and S, the pairs**: `Higher.pairs_symbol`. Over the primes with odd exponent,
+  `Π_j Π_{l ≠ j} (π_l/π_j)₂ = Π_{j < l} (π_l/π_j)₂ (π_j/π_l)₂`, the step before the product formula turns each pair
+  into a Hilbert symbol.
+* **Proposition S, the induction**: `Higher.propS_induction`. The finite check of `sextic_root.py` implies
+  `A(u, X) Λ = 1` at every `D`. The check enters as the hypotheses `sexticRoot_one`, `sexticRoot_odd`,
+  `sexticRoot_even`, with `H` multiplicative and trivial on squares.
+* Not formalized: the 2,048 triples of `quartic_root.py` and the 414,305,280 cases of `sextic_root.py`, whose
+  inputs are Gauss sums in `ℚ(ζ₅₁₂)` and `ℚ(ζ₄₈₆)` and Tamagawa numbers from Tate's algorithm; Lemmas J, P, E and S;
+  and the first claims of Propositions Q and S.
 
 `Axioms.lean` prints the axioms of each main theorem: only `propext`, `Classical.choice` and `Quot.sound`. No
 theorem uses `sorry` or `native_decide`; the class checks use `decide +kernel`.

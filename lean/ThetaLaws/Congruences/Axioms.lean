@@ -1,6 +1,7 @@
 import ThetaLaws.Congruences.Hexagonal
 import ThetaLaws.Congruences.PropT
 import ThetaLaws.Congruences.RootInert
+import ThetaLaws.Congruences.Higher
 
 /-!
 # The axioms of the main theorems
@@ -42,4 +43,10 @@ section
 #print axioms Inert.checkWith_congr
 #print axioms law131_inert
 #print axioms law131_control
+end
+
+open ThetaLaws.Congruences.Higher in
+section
+#print axioms pairs_symbol
+#print axioms propS_induction
 end
