@@ -126,7 +126,7 @@ def L_weight(F, chi, k):
         if F.D == 7:
             return (Fr(x, 2), Fr(0))
         if F.D == 3:                                                    # u = ε_K(α) ω^c, ω^c α ≡ 1 mod 2
-            for u in [(1, 0), (0, 1), (-1, 1)]:
+            for u in [(1, 0), (-1, 1), (0, -1)]:                         # the cube roots of 1
                 v = F.mul(u, a)
                 if (v[0] - 1) % 2 == 0 and v[1] % 2 == 0:
                     ub = F.power(F.conj(u), (2 * k - 1) % 6)
