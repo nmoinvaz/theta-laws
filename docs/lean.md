@@ -4,6 +4,8 @@
 
 The labels are those of the proof pages: formalized, formalized with hypotheses, partly formalized, and not formalized.
 
+Lean does not check that a theorem's hypotheses can be met together; if nothing satisfies them, the theorem holds vacuously. The congruence library proves its hypotheses on the symbol at 2 consistent by building a model of them at every field it uses. The other libraries do not prove this for theirs.
+
 ## Law (19)
 
 [ThetaLaws.lean](../lean/ThetaLaws.lean) maps each theorem to its step of [cubic.md](../proofs/cubic.md): the norms and parities of the Poisson step, its phase, the $`(-2/N\beta)`$ weights, the constants $`c_\varphi`$, the orbit sums, and Hecke's Fourier coefficients term by term up to $`M = 200`$. Hecke's limit and expansion and Poisson summation are hypotheses.
@@ -39,9 +41,11 @@ Where the formal statements are weaker:
 | (40) | the first line | formalized with hypotheses | the same, and (42), citing Rodriguez Villegas–Zagier |
 | (46) | the first two lines squared | formalized with hypotheses | the same, Euler's criterion and quadratic reciprocity |
 | (131)–(133), (136) | Proposition T of [root-numbers.md](../proofs/root-numbers.md) | formalized with hypotheses | Tate's local constants, Hecke's triviality on $`K^*`$, Neukirch on tame symbols |
-| (131), (136) | Lemma C and every class at $`d = 11, 19, 43, 67, 163`$: 5,760 cases | formalized with hypotheses | the symbol at 2, citing Neukirch and Hensel; the Gram matrix of PARI's `nfhilbert` at each field, entered |
-| (131) at $`d = 7`$, (132), (133) | the class checks | not formalized | each needs its own model of the places over 2 |
-| (127) | Proposition Q of [root-numbers-higher.md](../proofs/root-numbers-higher.md) | partly formalized: the pairing, not the check of 2,048 triples or Lemmas J and P | — |
+| (131), (136) | Lemma C and every class at $`d = 11, 19, 43, 67, 163`$: 5,760 cases | formalized with hypotheses | the symbol at 2, citing Neukirch and Hensel; the Gram matrix of PARI's `nfhilbert` at each field, entered; Lean builds a model of both |
+| (131), (136) at $`d = 7`$ | the class checks, at both places over 2 | formalized with hypotheses | Serre's formula III.1.2 at the two places over 2; the tame formula at $`\sqrt{-7}`$ |
+| (132) at $`d = 2`$, (133) at $`d = 1`$ | the class checks of local.py | formalized with hypotheses | the symbol at 2, with the Gram matrix of `nfhilbert` entered; Lean builds a model of both |
+| (133) at $`d = 3`$ | the class checks of chi0.py, and the finite check of Lemma E | formalized with hypotheses; Lemma E's check formalized | the same, and the tame symbol at $`\sqrt{-3}`$ |
+| (127) | the check of 2,048 triples, Lemmas J and P, and the first claim of Proposition Q, [root-numbers-higher.md](../proofs/root-numbers-higher.md) | formalized with hypotheses; the second claim of Proposition Q not formalized | the quartic symbol at $`1 + i`$, from PARI's values on generators; the reduction type from Tate's algorithm; Ireland–Rosen on Jacobi and Gauss sums; Tate (3.2.6.2) |
 | (130) | Proposition S | partly formalized: the induction | the check of 414,305,280 cases |
 | (53), (58), (62), (63) | the table and $`(\ast)`$ of Corollary Q, [congruences.md](../proofs/congruences.md), at the five fields where 2 is inert | formalized with hypotheses; not at $`d = 7`$ or 2 | the symbol at 2; $`\zeta_E^2 = -1`$ of Lemma A |
 | (56) | Lemma K, the table of $`\kappa_d`$ | formalized with hypotheses | Hecke's trick; the kernel polynomial of PARI's `ellisomat`, entered |
@@ -51,6 +55,7 @@ Where the formal statements are weaker:
 
 - The class checks prove identities among exponents of $`\zeta_8`$. Tate's evaluation of each local phase, the phase of an exact Gauss sum, and Gauss's sign at $`\sqrt{-d}`$ are built into the computation, not derived.
 - Proposition T and the class checks are separate theorems, which Lean does not join.
+- The quartic symbol at $`1 + i`$ of (127) has no model in Lean, so its hypotheses are not shown consistent.
 
 ## Trivial zeros and integrality
 
