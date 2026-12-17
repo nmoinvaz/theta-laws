@@ -92,3 +92,24 @@ Where the formal statements are weaker:
 - PARI's tables are tied to the true local data only by a hypothesis. Lean checks that they are consistent, not where they come from.
 
 Lean also found that inert1.py, inert2.py and two-adic.md counted 32,768 cases per field. There are 16,384 per field; 32,768 is the total at $`d = 43`$ and 163.
+
+## Pairings
+
+[Pairing.lean](../lean/ThetaLaws/Pairing.lean) maps each theorem to its step of [two-adic-2.md](../proofs/two-adic-2.md) for (82) and Section 8 of [two-adic.md](../proofs/two-adic.md) for (67), and [lean_pairing.txt](../results/lean_pairing.txt) has the axioms and build times. No theorem uses `native_decide`. The check of (82) dominates the build, at about 900 s under load.
+
+| Law | Step | Status | Hypotheses |
+|---|---|---|---|
+| (82) | the Hilbert criteria at $`\nu`$ and in $`L_w`$, the cones and their tangent planes, and primitivity at $`1 \mp \nu`$ | formalized | — |
+| (82) | both identities at every class of $`\beta`$ mod $`\nu^8`$ with $`N(\beta) \equiv 9 \pmod{16}`$, 8,192 in each row; the control fails | formalized | eight exact cone points from a Python search, entered and checked |
+| (82) | the classes cover $`\mathcal O_w^*`$, and the check carries over to $`K_\nu`$ | formalized with hypotheses | Hensel (O'Meara 63:1); the symmetry and multiplicativity of the Hilbert symbol |
+| (82) | $`(\sigma/\mathfrak P) = -(2/p)_8 = (\sigma, \beta)_w`$ | formalized with hypotheses | Euler's criterion, the octic symbol, Hilbert reciprocity in $`L`$ and $`L'`$ |
+| (82) | $`\Theta_2(\nu, \nu) = -(2/p)_8`$, the step to Ш, and the law | formalized with hypotheses | Fisher's Theorem 2.1 and formula; Lemma 13, Cassels, Burungale–Flach, Burungale–Tian |
+| (67) | the constants of cassels7.py and the point of the reciprocity step | formalized | — |
+| (67) | $`\langle \Lambda, \Lambda' \rangle = (s/\mathfrak p)_4 (z_7/\mathfrak p)`$, the step to Ш, and the law | formalized with hypotheses | Cassels's pairing, as restated by Wang and by Fisher; tame symbols and Hilbert reciprocity; the local identity $`A_v = R_v`$ |
+| (67) | $`A_v = R_v`$ at both places over 2 | not formalized: it needs a model of each place, one ramified over $`\mathbb Q_2`$ and one not, and points of $`D_\Lambda`$ over $`\mathbb Q_2`$ | — |
+
+Where the formal statements are weaker:
+
+- Fisher's formula enters at $`f = L_A/L_B`$. That this ratio is a pushout of $`T`$ is argued in one line on two-adic-2.md and is not stated in Fisher's paper, so the hypothesis carries that step.
+- $`K_\nu`$ is an abstract ring described by its hypotheses, not a constructed field. The global objects, $`E_D`$, its Selmer groups, $`\Theta_2`$ and $`V_1`$, are values the hypotheses constrain.
+- Primitivity is proved at $`1 \mp \nu`$ only; the page argues the other odd places.
