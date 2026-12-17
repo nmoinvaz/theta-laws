@@ -5,6 +5,7 @@ import ThetaLaws.Pairing.Local82
 import ThetaLaws.Pairing.Check82
 import ThetaLaws.Pairing.Bridge82
 import ThetaLaws.Pairing.Cone82
+import ThetaLaws.Pairing.Odd82
 import ThetaLaws.Pairing.Octic
 import ThetaLaws.Pairing.Law82
 import ThetaLaws.Pairing.Law67
@@ -44,6 +45,10 @@ symbol's symmetry and multiplicativity (Serre III), and the two finite Hilbert c
   below.
 * `prim_I_point`, `prim_I_plane`, `prim_II_point`, `prim_II_plane`: point and plane have no common factor `1 ∓ ν`
   unless `3 ∣ N(λ)`. This is the step "`z ≡ 2β` mod the prime over `1 ∓ ν`", done in `ℤ[ν]`.
+* `primI_point_odd`, `primI_plane_odd`, `primII_point_odd`, `primII_plane_odd` (`Odd82.lean`): the point and its
+  tangent plane, halved, are primitive at every odd prime element of `ℤ[ν]` but `𝔭`, unless `3 ∣ N(λ)`. A prime
+  dividing the last coordinate `ν(1 − ν)`, `νλ(1 + ν)`, `−λν(1 − ν)` or `−νλ(1 + ν)` divides `λ` or is an associate of
+  `1 ∓ ν`, which the theorems above exclude.
 
 **The finite check** (`Local82.lean`, `Check82.lean`): both identities at every class.
 
@@ -96,8 +101,8 @@ symbol's symmetry and multiplicativity (Serre III), and the two finite Hilbert c
 * The global objects (the curves `E_D`, the Selmer groups, `Θ₂`, `V₁`) are not defined. `Prime82` carries `β, β'` and
   `λ` with their norms, and the law is stated about the values `Θ₂(ν, ν)`, `V₁` and `(2/p)₈` that the hypotheses
   constrain.
-* Primitivity is proved only at `1 ∓ ν`; that this is the one odd prime other than `𝔭` to check (it is the only odd
-  prime dividing the last coordinate) is the page's argument, not formalized. The good reduction of `C₂` at odd
+* Primitivity at the odd places is stated for prime elements of `ℤ[ν]` (`IsPrimeZn`); that `ℤ[ν]` is a principal
+  ideal domain, so that every odd place is such an element, is not formalized. The good reduction of `C₂` at odd
   places is inside `FisherFormula`.
 * The planes are the tangent planes scaled to be primitive away from 2 and `𝔭`: `L_A` of row (I) is the tangent plane
   divided by `2xλ`, the others are halved. The page allows any such scaling.
@@ -191,6 +196,10 @@ classes with `λ ≡ 1 (mod 4)`): it uses `(x, λ) = (−1)^(v(x) ω(λ))` and e
 #print axioms ThetaLaws.Pairing.prim_I_plane
 #print axioms ThetaLaws.Pairing.prim_II_point
 #print axioms ThetaLaws.Pairing.prim_II_plane
+#print axioms ThetaLaws.Pairing.primI_point_odd
+#print axioms ThetaLaws.Pairing.primI_plane_odd
+#print axioms ThetaLaws.Pairing.primII_point_odd
+#print axioms ThetaLaws.Pairing.primII_plane_odd
 #print axioms ThetaLaws.Pairing.octic_step
 #print axioms ThetaLaws.Pairing.sigma_symbol
 #print axioms ThetaLaws.Pairing.sigma_eq_w

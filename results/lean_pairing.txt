@@ -3,7 +3,7 @@
 # no axiom.
 # Timings: `lake env lean ThetaLaws/Pairing/<Module>.lean`, one module at a time, on a 10-core M5 shared with other
 # jobs. Zn to Law82 were run at load average about 105, Check82 as `lake build ThetaLaws.Pairing.Check82` at the same
-# load; Two, Local67, Check67, Bridge67, Law67 and Pairing at load 7 to 22.
+# load; Two, Local67, Check67, Bridge67, Law67, Odd82 and Pairing at load 7 to 65.
 
 Zn           1.03 s
 Lw           5.87 s
@@ -11,6 +11,7 @@ Model        1.57 s
 Local82      1.16 s
 Check82    872.00 s   (418 s user; 8 kernel decides per row of 32,768 classes, and the control)
 Cone82       4.28 s
+Odd82        0.91 s
 Bridge82     3.99 s
 Octic        1.23 s
 Law82        1.47 s
@@ -19,8 +20,8 @@ Two          0.77 s
 Local67     25.95 s   (24 s user; the masks of (γσ, β)_w, recomputed)
 Check67     86.20 s   (32 s user; one kernel decide per place of 4,096 classes, the counts and the controls)
 Bridge67     9.74 s
-Pairing      1.48 s
-total     1019.86 s
+Pairing      0.58 s
+total     1019.87 s
 
 # #print axioms, from ThetaLaws/Pairing.lean
 
@@ -48,6 +49,10 @@ total     1019.86 s
 'ThetaLaws.Pairing.prim_I_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Pairing.prim_II_point' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Pairing.prim_II_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.primI_point_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.primI_plane_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.primII_point_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.primII_plane_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Pairing.octic_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Pairing.sigma_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Pairing.sigma_eq_w' depends on axioms: [propext, Quot.sound]
