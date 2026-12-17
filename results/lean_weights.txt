@@ -1,0 +1,44 @@
+lean/ThetaLaws/Weights: core Lean v4.34.1, no Mathlib
+
+elaboration time of each module, imports prebuilt (lake env lean <file>):
+  ThetaLaws.Weights.Basic                     1.0 s
+  ThetaLaws.Weights.InertP                    2.6 s
+  ThetaLaws.Weights                           0.5 s
+
+axioms (lake env lean ThetaLaws/Weights/Axioms.lean):
+  'ThetaLaws.Weights.fermat' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.four_dvd_phi' depends on axioms: [propext, Quot.sound]
+  'ThetaLaws.Weights.usum_reflect' depends on axioms: [propext, Quot.sound]
+  'ThetaLaws.Weights.usum_id' depends on axioms: [propext, Quot.sound]
+  'ThetaLaws.Weights.InertP.Setting.eight_dvd_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.Setting.four_dvd_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.Setting.r_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.Setting.sig_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.Setting.sig_unit' depends on axioms: [propext, Quot.sound]
+  'ThetaLaws.Weights.InertP.Setting.sig_sig' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.Setting.sig_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.Setting.r_even_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.Setting.sum_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.Setting.sum_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.Setting.cover_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.Setting.cover_123' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.Setting.cover_12_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.Setting.cover_123_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.Setting.zero_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.Setting.zero_only_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.jf_one_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.d1_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.j_r_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.j_zero_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.jf_mono' depends on axioms: [propext, Quot.sound]
+  'ThetaLaws.Weights.InertP.legendre' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.r_even_of_s_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.chi_trivial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.chi_omegaK_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.u_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.Setting.u_pow_sum_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.Setting.two_pow_sum_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.InertP.Setting.pow_sum_k_div_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+uses of native_decide: 0
+uses of sorry: 0
