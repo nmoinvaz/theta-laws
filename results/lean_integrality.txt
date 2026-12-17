@@ -1,9 +1,10 @@
 lean/ThetaLaws/Integrality: core Lean v4.34.1, no Mathlib
 
 elaboration time of each module, imports prebuilt (lake env lean <file>):
-  ThetaLaws.Integrality.Basic                 6.4 s
-  ThetaLaws.Integrality.CorollaryS           12.0 s
-  ThetaLaws.Integrality                       1.6 s
+  ThetaLaws.Integrality.Basic                 1.0 s
+  ThetaLaws.Integrality.CorollaryS            4.1 s
+  ThetaLaws.Integrality.Phases                2.7 s
+  ThetaLaws.Integrality                       1.1 s
 
 axioms (lake env lean ThetaLaws/Integrality/Axioms.lean):
   'ThetaLaws.Integrality.CorollaryS.a_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -13,7 +14,17 @@ axioms (lake env lean ThetaLaws/Integrality/Axioms.lean):
   'ThetaLaws.Integrality.CorollaryS.b0_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Integrality.CorollaryS.bj_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Integrality.CorollaryS.corollaryS' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Phases.uprod_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Phases.phi_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Phases.usum_id_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Phases.lemmaR' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Phases.w_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Phases.gauss_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Phases.w_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Phases.w_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Phases.lemmaW'' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.Phases.real_of_lemmaW'' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 uses of native_decide: 0
 uses of sorry: 0
-load average while timing: 84.29 98.33 100.84
+load average while timing: 148.49 115.18 106.34
