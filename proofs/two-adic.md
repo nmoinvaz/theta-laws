@@ -6,15 +6,12 @@ The statements are on the pages listed in the [README](../README.md#1-laws), and
 |---|---|---|
 | (123), (124), (125) | proved, citing Burungale–Flach and Burungale–Tian | Theorem 1, Lemmas 5 and 6 |
 | (72), (73), (103)–(107) | proved, citing Burungale–Flach and Burungale–Tian | (125), Lemma 7, [inert0.py](two_adic/inert0.py) |
-| (74): $`4 \mid U`$ and $`8 \mid W`$ at every $`\mathfrak n`$; $`8 \mid U`$ and $`16 \mid W`$ where $`g`$ has no root mod two or more $`p_i`$; $`16 \mid W`$ where $`\pi_{\mathfrak n}^3 \equiv -1`$ and $`n \ne 1`$ | proved, citing Burungale–Flach | (125), Lemma 7 |
-| (74), the rest | reduced to $`\rho`$ at $`n = 1`$ | Section 3 |
+| (74) | proved, citing Burungale–Flach and Burungale–Tian | (125), Lemmas 7 and 14, [inert1.py](two_adic/inert1.py) |
 | (52): $`H(p)`$ is an odd integer | proved, citing Burungale–Flach and Burungale–Tian | (123), Lemma 8, [oneprime7.py](two_adic/oneprime7.py) |
 | (53) at $`d = 7`$: $`U(p) \in \mathbb Z`$ and the BSD line | proved, citing Burungale–Flach and Burungale–Tian | (123), Lemma 8 |
 | (58): $`W(p) \in \mathbb Z`$ | proved, citing Burungale–Flach | Theorem 1 |
-| (64) at $`p \equiv 1 \pmod 4`$: $`16 \mid W(p)`$ where $`\pi_{\mathfrak p}^3 \equiv -1`$ and $`g`$ has one root | proved, citing Burungale–Flach | (125), Lemma 7 |
-| (64) at $`p \equiv 1 \pmod 4`$, the rest | reduced to $`\rho`$ at one three-root prime | Section 4 |
-| (55): $`n(p) \in \mathbb Z`$ | proved, citing Burungale–Flach | Theorem 1 |
-| (55): $`n(p)`$ odd | proved, citing Burungale–Flach and Burungale–Tian | Theorem 1, Lemmas 6 and 13 |
+| (64) | proved, citing Burungale–Flach and Burungale–Tian | (125), Lemmas 7 and 14, [inert1.py](two_adic/inert1.py) |
+| (55) | proved, citing Burungale–Flach and Burungale–Tian | Theorem 1, Lemmas 6 and 13 |
 | (126) | proved, citing Burungale–Flach and Burungale–Tian, for $`k \ge 1`$; false at $`D = -1`$ with $`a = 1 + [-D \in K^{*2}]`$ | Section 6, [periods.py](two_adic/periods.py) |
 | (128), (129) | proved, citing Burungale–Flach | Section 6, [periods.py](two_adic/periods.py) |
 | (77)–(80), (93)–(102), (111)–(115): the floors | proved, citing Burungale–Flach | Theorem 1, (123), (124) |
@@ -123,9 +120,21 @@ At $`\sqrt{-d}`$, $`f_v/4 - \delta_v/12 = 0`$ in every class met, and every $`c_
 
 - $`v_2(U) \ge 2`$ and $`v_2(W) \ge 3`$ at every $`\mathfrak n`$.
 - $`g`$ of (64) has 0 or 4 roots mod $`p_i`$ exactly where $`h`$ has three, so no root mod two or more $`p_i`$ gives $`n \ge 2`$: $`8 \mid U`$ and $`16 \mid W`$.
-- $`\pi_{\mathfrak n}^3 \equiv -1`$ is $`\sigma = -1`$, which gives $`16 \mid W`$ at $`n = 0`$, and $`n \ge 2`$ gives it too. ∎
+- $`\pi_{\mathfrak n}^3 \equiv -1`$ is $`\sigma = -1`$, which gives $`16 \mid W`$ at $`n = 0`$, and $`n \ge 2`$ gives it too.
 
-The rest of (74) needs $`\rho`$ at $`n = 1`$.
+**Lemma 14.** At $`d = 43, 163`$, $`u = 1`$ and $`n = 1`$, let $`\mathfrak p_i`$ be the prime that splits in $`L`$. Then $`\rho = 0`$ exactly where $`g`$ of (64) has no root mod $`p_i`$ and, at $`k_3`$ even, $`\pi_{\mathfrak n}^3 \equiv 1 \pmod 4`$.
+
+*Proof.* As in Lemma 7, the $`\mathfrak p_j`$ inert in $`L`$ drop out. Let $`\mathfrak P_m = \sigma^{m-1}\mathfrak P_1`$ be the primes of $`L`$ over $`\mathfrak p_i`$, and $`\varpi`$ a generator of $`\mathfrak P_1`$ with norm $`\lambda_i`$. Then $`\mathrm{Sel}_2`$ lies in the span of the $`\{2, \sqrt{-d}\}`$-units of $`L`$ and the $`\sigma^{m-1}\varpi`$. It is cut out by the norm and the images at 2, $`\sqrt{-d}`$ and $`\mathfrak p_i`$, the last spanned by the images of $`E_D[2]`$. By reciprocity, every symbol at $`\mathfrak P_m`$ is a Hilbert symbol at the prime over 2, given the class $`c`$ of $`\varpi`$ there, except three:
+
+- the spin $`s = (\sigma\varpi/\mathfrak P_1)`$, with $`(\sigma^2\varpi/\mathfrak P_1) = s\,(\varpi, \sigma^2\varpi)_2`$;
+- $`X = (\prod_{j \ne i}\lambda_j/\mathfrak p_i)`$, from $`D`$;
+- the classes $`b`$ of $`\varpi`$ at the three primes over $`\sqrt{-d}`$, of sum $`(\lambda_i/\sqrt{-d}) = 1`$.
+
+$`\theta - \sigma\theta`$ and $`\theta - \sigma^2\theta`$ have valuation 1 at each prime over $`\sqrt{-d}`$ and none at other odd primes. So $`\dim \mathrm{Sel}_2`$ is a function of $`c, b, s, X, w`$ and the class of $`w\pi_{\mathfrak n}`$ at 2. The roots of $`g`$ are $`\pm\sqrt{\upsilon_1} \pm \sqrt{\upsilon_2} \pm \sqrt{\upsilon_3}`$ with sign product 1, over the conjugates of the unit of (64), and each element of $`\mathrm{Gal}(L(\sqrt{\upsilon_1}, \sqrt{\upsilon_2}, \sqrt{\upsilon_3})/L)`$ but 1 fixes none. So $`g`$ has no root exactly where some $`(\upsilon_j, \varpi)_2 = -1`$.
+
+[inert1.py](two_adic/inert1.py) checks this function against the descent of heegner35.py at 140 $`\mathfrak n`$ per field. It then evaluates it at all 32,768 cases of the data: $`\rho = 0`$ exactly where $`g`$ has no root and, at $`k_3`$ even, $`w = 1`$. ∎
+
+With (125), $`v_2(U) = 2`$ and $`v_2(W) = 3`$ exactly where $`\rho = 0`$, so Lemma 14 gives the rest of (74). ∎
 
 ## 4. One prime
 
@@ -139,7 +148,7 @@ The rest of (74) needs $`\rho`$ at $`n = 1`$.
 
 **(55).** $`n(p) = V_1(\mathfrak p)`$ at $`k_1 = 0`$, $`k_3 = 1`$, which is (78) with an empty matrix, and $`n(p)^2 = |Ш|`$ by Theorem 1. Lemma 13 gives $`\mathrm{Sel}_2(E_D/K) = E_D(K)[2]`$, so $`L \ne 0`$ by Lemma 6, and $`n(p)`$ is odd at every $`p \equiv 3 \pmod 8`$. [oneprime2.py](two_adic/oneprime2.py) checks this by the 2-isogeny descent at the four classes of $`D`$ at $`\sqrt{-2}`$. ∎
 
-**(64) at $`p \equiv 1 \pmod 4`$.** $`W(p) = V_1(\mathfrak p)`$ at $`k_3 = 0`$, with $`c = 2`$. Where $`g`$ has one root, $`h`$ has none, $`n = 0`$, and inert0.py gives $`\rho = 2`$ at $`\sigma = -1`$: $`16 \mid W`$. Where $`g`$ has 0 or 4 roots, $`n = 1`$ and $`v_2(W) = 3 + \tfrac12 v_2|Ш|`$, so the rest of the line is: $`\rho = 0`$ exactly where $`g`$ has no root and $`\pi_{\mathfrak p}^3 \equiv 1 \pmod 4`$. That is Theorem A of [cm-twists-mod-8](https://github.com/nmoinvaz/cm-twists-mod-8) for $`D = \pm\lambda`$ in place of $`\pm\sqrt{-d}\,\lambda`$. Its descent then has the three primes of $`L`$ over $`\sqrt{-d}`$ in its support, and its reciprocity step needs Hilbert symbols there too. It was not built here.
+**(64).** $`U(p) = V_1(\mathfrak p)`$ at $`k_3 = 1`$ with $`c = 1`$, and $`W(p) = V_1(\mathfrak p)`$ at $`k_3 = 0`$ with $`c = 2`$. Where $`g`$ has one root, $`h`$ has none and $`n = 0`$, and at $`p \equiv 1 \pmod 4`$ inert0.py gives $`\rho = 2`$ at $`\sigma = -1`$: $`16 \mid W`$. Where $`g`$ has 0 or 4 roots, $`n = 1`$, and Lemma 14 at $`k = 1`$ gives both lines. cm-twists-mod-8 proves the first. ∎
 
 ## 5. The Selmer matrix over Q(i)
 
@@ -208,10 +217,10 @@ Here $`E_D: y^2 = x(x - De_2)(x - De_3)`$ with $`e_2 = -10 - z_7`$ and $`e_3 = \
 Write an element as $`\varepsilon \prod \mu_j^{x_j}`$ with $`\mu_j = (-1)^{t_j}\lambda_j`$ and $`\varepsilon \in \langle -1, z_7, \bar z_7, \sqrt{-7} \rangle`$. Its conditions form a square matrix of size $`k + 4`$.
 
 - At $`\mathfrak p_i`$ the image is $`\langle \delta \rangle`$, as $`\delta`$ has odd valuation and the image has order 2. The row is $`\sum_{j \ne i} R_{ij}(x_j + x_i) + s_i x_i + (\varepsilon/\mathfrak p_i) = 0`$, with $`R_{ij} = [(\mu_j/\mathfrak p_i) = -1]`$ and $`s_i`$ the symbol of $`(-1)^{\sum t_j} uw\kappa`$, $`\kappa = \pm\sqrt{-7}`$.
-- By Hilbert reciprocity with the $`\lambda_i`$, $`(-1/\mathfrak p_i)`$, $`(z_7/\mathfrak p_i)`$, $`(\bar z_7/\mathfrak p_i)`$ and $`(\sqrt{-7}/\mathfrak p_i)`$ are $`(-1)^x`$ with $`x = m_i = a_i + a'_i`$, $`\ell_i = a_i + b_i + a'_i`$, $`\ell'_i = a_i + a'_i + b'_i`$ and $`a_i`$. The same gives $`c_{ij} + c_{ji} = a_ia_j + a'_ia'_j`$.
-- At $`z_7`$, $`\bar z_7`$ and $`\sqrt{-7}`$ the images have orders 4, 2, 2 for $`z_7`$ and 2, 4, 2 for $`\bar z_7`$, by [Schaefer](https://arxiv.org/abs/1507.08324), Lemma 3.8: $`|E(K_v)/\varphi E(K_v)| = |E(K_v)[\varphi]|\, |\varphi'(0)|_v^{-1}`$ for an endomorphism $`\varphi`$. redei7.py finds them by the point search of heegner33.py, at every class of $`D`$, and checks these orders. A row per vector of the annihilator gives 4 rows, whose entries on $`x`$ are $`a + t`$, $`b`$, $`a' + t`$, $`b'`$ or $`t`$, since $`\lambda_j`$ is a square at $`\sqrt{-7}`$.
+- By Hilbert reciprocity with the $`\lambda_i`$, the symbols of $`-1, z_7, \bar z_7, \sqrt{-7}`$ at $`\mathfrak p_i`$ are $`m_i = a_i + a'_i`$, $`\ell_i = a_i + b_i + a'_i`$, $`\ell'_i = a_i + a'_i + b'_i`$ and $`a_i`$. The same gives $`c_{ij} + c_{ji} = a_ia_j + a'_ia'_j`$.
+- At the places over 2 and 7 the images have orders 4, 2, 2 for $`z_7`$ and 2, 4, 2 for $`\bar z_7`$, by [Schaefer](https://arxiv.org/abs/1507.08324), Lemma 3.8: $`|E(K_v)/\varphi E(K_v)| = |E(K_v)[\varphi]|\, |\varphi'(0)|_v^{-1}`$ for an endomorphism $`\varphi`$. redei7.py finds them by the point search of heegner33.py, at every class of $`D`$, and checks these orders. A row per vector of the annihilator gives 4 rows, whose entries on $`x`$ are $`a + t, b, a' + t, b'`$ or $`t`$, since $`\lambda_j`$ is a square at $`\sqrt{-7}`$.
 
-So both this matrix and the page's $`R`$ are a core $`A`$ on the $`\mathfrak p_i`$, with $`A_{ij} = c_{ij} + m_it_j`$ and row sums $`s`$, and a border. The border's columns on the $`\mathfrak p_i`$ and its rows on the $`x_j`$ lie in the span of $`a, b, a', b'`$, and its corner is a function of the classes of $`D`$ at $`z_7`$, $`\bar z_7`$, $`\sqrt{-7}`$. Those classes are functions of $`u`$ and the sums $`\sum a, \sum b, \sum a', \sum b'`$ mod 2. Of $`A`$ the reduction below uses only $`A\mathbf 1 = s`$ and
+So both this matrix and the page's $`R`$ are a core $`A`$ on the $`\mathfrak p_i`$, with $`A_{ij} = c_{ij} + m_it_j`$ and row sums $`s`$, and a border. The border's columns on the $`\mathfrak p_i`$ and its rows on the $`x_j`$ lie in the span of $`a, b, a', b'`$, and its corner is a function of the classes of $`D`$ at the places over 2 and 7. Those are functions of $`u`$ and the sums of $`a, b, a', b'`$ mod 2. Of $`A`$ the reduction below uses only $`A\mathbf 1 = s`$ and
 
 ```math
 \mathbf 1^{\mathsf T} A = \bigl(\textstyle\sum a + 1\bigr)\, a + \bigl(\textstyle\sum a' + 1\bigr)\, a' + \bigl(\textstyle\sum m\bigr)\, t + \bigl(\textstyle\sum t\bigr)\, m + s,
