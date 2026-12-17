@@ -33,9 +33,6 @@ def lam (ε : Int) (b0 b1 : Zn) : Zn := b0 * b0 - ofInt ε * (nu * (b1 * b1))
 /-- `N(λ) ≡ 9 (mod 16)`, read from `λ mod ν⁵` -/
 def classB (l : Zn) : Bool := norm (rd 5 l) % 16 == 9
 
-/-- one of `±λ` is a unit square mod `ν⁵` -/
-def xOK (l : Zn) : Bool := inMask5 sqMask l || inMask5 sqMask (-l)
-
 /-- `x = 1` where `λ` is a square at `ν`, else `-1` -/
 def xOf (l : Zn) : Int := if inMask5 sqMask l then 1 else -1
 
@@ -91,8 +88,10 @@ def candOK (x : Int) (c : Cand) (row1 : Bool) : Bool :=
 theorem cands_ok : (candsI 1).all (candOK 1 · true) = true ∧ (candsI (-1)).all (candOK (-1) · true) = true ∧
     candsII.all (candOK 1 · false) = true := by decide +kernel
 
-/-- row (I) at one candidate: `(X, -ν)_ν`, or `none` where the candidate does not fix it -/
-def symI (b0 b1 : Zn) (c : Cand) : Option Int :=
+/-- row (I) at one candidate: `(X, -ν)_ν` with `(-ν, ·)` read from the mask `mk`, or `none` where the candidate does
+not fix it. The conditions are what `Bridge82.lean` uses: a unit root `t` of `u = λr` mod `ν¹⁰`, and
+`Y mod ν⁸ = ν^v Y'` with `v ≤ 3` and `Y'` a unit. -/
+def symIm (mk : Nat) (b0 b1 : Zn) (c : Cand) : Option Int :=
   let lm := lam 1 b0 b1
   let z0 := b0 - nu * b1
   let z1 := b1 - b0
@@ -100,9 +99,12 @@ def symI (b0 b1 : Zn) (c : Cand) : Option Int :=
   let t := root u
   let Y := rd 8 (((1 - nu) * z0) * c.l - (z0 + ofInt 2 * z1) * c.m - (1 - nu) * (pw c.j * t))
   let v := vmod 8 Y
-  if inMask5 sqMask u && rd 10 (t * t - u) == 0 && v ≤ 3 then
-    some (critM mnuMask c.p * critM mnuMask (strip v Y))
+  let Y' := strip v Y
+  if isUnit t && rd 10 (t * t - u) == 0 && v ≤ 3 && pw v * Y' == Y && isUnit Y' then
+    some (critM mk c.p * critM mk Y')
   else none
+
+def symI := symIm mnuMask
 
 /-- `w = β'(1 + σ')`, times `u' = σ'³ + σ'² - 1 = -(1 + ν) - νσ'` where `x = -1` -/
 def wOf (x : Int) (b0 b1 : Zn) : Zn × Zn :=
@@ -124,8 +126,9 @@ def symII (b0 b1 : Zn) (c : Cand) : Option Int :=
   let Y := rd 8 ((D * ((1 + nu) * w.1)) * c.l + (D * (ofInt 2 * w.2 - w.1)) * c.m -
     lm * ((1 + nu) * (pw c.j * t)))
   let v := vmod 8 Y
-  if inMask5 sqMask u && rd 10 (t * t - u) == 0 && v ≤ 3 then
-    some (critM nuMask c.p * critM nuMask (strip v Y))
+  let Y' := strip v Y
+  if isUnit t && rd 10 (t * t - u) == 0 && v ≤ 3 && pw v * Y' == Y && isUnit Y' then
+    some (critM nuMask c.p * critM nuMask Y')
   else none
 
 /-- the first candidate that fixes the symbol -/
@@ -138,11 +141,13 @@ def firstSome (f : Cand → Option Int) : List Cand → Option Int
 /-- the identity at one class: skipped outside `N(β) ≡ 9 (mod 16)`, else the symbol equals `(σ, β)_w` -/
 def okI (b0 b1 : Zn) : Bool :=
   let lm := lam 1 b0 b1
-  !classB lm || (xOK lm && firstSome (symI b0 b1) (candsI (xOf lm)) == some (critL 1 b0 b1))
+  !classB lm || (isUnit lm && inMask5 sqMask (ofInt (xOf lm) * lm) &&
+    firstSome (symI b0 b1) (candsI (xOf lm)) == some (critL 1 b0 b1))
 
 def okII (b0 b1 : Zn) : Bool :=
   let lm := lam (-1) b0 b1
-  !classB lm || (xOK lm && firstSome (symII b0 b1) candsII == some (critL (-1) b0 b1))
+  !classB lm || (isUnit lm && inMask5 sqMask (ofInt (xOf lm) * lm) &&
+    firstSome (symII b0 b1) candsII == some (critL (-1) b0 b1))
 
 /-- every class of `(b₀ mod ν⁸, b₁ mod ν⁸)` with `b₀` a unit and `a ≡ b₀.a (mod 16)` fixed -/
 def chunk (ok : Zn → Zn → Bool) (a : Nat) : Bool :=
