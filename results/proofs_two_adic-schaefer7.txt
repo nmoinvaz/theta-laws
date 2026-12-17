@@ -1,0 +1,15 @@
+k = 1, every bits and symbols: the six coranks equal corank R + 1 − δ at 160 of 160
+k = 2, every bits and symbols: the six coranks equal corank R + 1 − δ at 5120 of 5120
+k = 3, every bits and symbols: the six coranks equal corank R + 1 − δ at 327680 of 327680
+k = 4, 1500 random bits and symbols: the six coranks equal corank R + 1 − δ at 15026 of 15026
+k = 5, 1500 random bits and symbols: the six coranks equal corank R + 1 − δ at 14936 of 14936
+k = 6, 1500 random bits and symbols: the six coranks equal corank R + 1 − δ at 14890 of 14890
+k = 7, 1500 random bits and symbols: the six coranks equal corank R + 1 − δ at 15020 of 15020
+control, t = zero at k = 2: the same coranks as t = a at 5120 of 5120
+control, t = b0 at k = 2: the same coranks as t = a at 5120 of 5120
+control, t = b1 at k = 2: the same coranks as t = a at 5120 of 5120
+control, t = m at k = 2: the same coranks as t = a at 5120 of 5120
+control, t = lz at k = 2: the same coranks as t = a at 5120 of 5120
+control, t = lzb at k = 2: the same coranks as t = a at 5120 of 5120
+control, c_ji = c_ij at k = 2: the six coranks differ at 496 of 5120
+control, c_ji = c_ij at k = 3: the six coranks differ at 74072 of 327680
