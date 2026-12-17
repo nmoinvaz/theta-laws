@@ -136,11 +136,14 @@ Lean also found that inert1.py, inert2.py and two-adic.md counted 32,768 cases p
 | (82) | $`(\sigma/\mathfrak P) = -(2/p)_8 = (\sigma, \beta)_w`$ | formalized with hypotheses | Euler's criterion, the octic symbol, Hilbert reciprocity in $`L`$ and $`L'`$ |
 | (82) | $`\Theta_2(\nu, \nu) = -(2/p)_8`$, the step to Ш, and the law | formalized with hypotheses | Fisher's Theorem 2.1 and formula; Lemma 13, Cassels, Burungale–Flach, Burungale–Tian |
 | (67) | the constants of cassels7.py and the point of the reciprocity step | formalized | — |
-| (67) | $`\langle \Lambda, \Lambda' \rangle = (s/\mathfrak p)_4 (z_7/\mathfrak p)`$, the step to Ш, and the law | formalized with hypotheses | Cassels's pairing, as restated by Wang and by Fisher; tame symbols and Hilbert reciprocity; the local identity $`A_v = R_v`$ |
-| (67) | $`A_v = R_v`$ at both places over 2 | not formalized: it needs a model of each place, one ramified over $`\mathbb Q_2`$ and one not, and points of $`D_\Lambda`$ over $`\mathbb Q_2`$ | — |
+| (67) | $`\langle \Lambda, \Lambda' \rangle = (s/\mathfrak p)_4 (z_7/\mathfrak p)`$, the step to Ш, and the law | formalized with hypotheses | Cassels's pairing, as restated by Wang and by Fisher; tame symbols and Hilbert reciprocity; the local data at the places over 2 |
+| (67) | $`A_v = R_v`$ at both places over 2: 2,048 classes mod 64 at $`z_7`$ and 1,536 at $`\bar z_7`$, and points of $`D_{\Lambda'}`$ over $`\mathbb Q_2`$ | formalized with hypotheses | Hensel's lemma and Serre's formula for the Hilbert symbol over $`\mathbb Z_2`$; the criterion for $`(\gamma\sigma, \beta)_w`$ at units, checked against PARI's `nfhilbert` |
+| (82) | primitivity of the cone points and planes at every odd prime; the discriminants and resultant of $`V`$ and $`W`$ | formalized with hypotheses | a prime element of $`\mathbb Z[\nu]`$ |
 
 Where the formal statements are weaker:
 
 - Fisher's formula enters at $`f = L_A/L_B`$. That this ratio is a pushout of $`T`$ is Fisher's Lemma 7.1, as two-adic-2.md shows, and the hypothesis carries it with the formula.
 - $`K_\nu`$ is an abstract ring described by its hypotheses, not a constructed field. The global objects, $`E_D`$, its Selmer groups, $`\Theta_2`$ and $`V_1`$, are values the hypotheses constrain.
-- Primitivity is proved at $`1 \mp \nu`$ only; the page argues the other odd places.
+- Primitivity is proved for prime elements of $`\mathbb Z[\nu]`$, without the fact that $`\mathbb Z[\nu]`$ is a principal ideal domain. Good reduction of $`C_2`$ at the odd places stays inside Fisher's formula.
+- $`\mathbb Z_2`$ and the completions $`M_w`$ are structures with cited properties, not constructed.
+- The points of $`D_{\Lambda'}`$ are not joined to (67): its Selmer group stays inside the hypothesis on Ш.
