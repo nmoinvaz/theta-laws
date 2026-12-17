@@ -30,3 +30,21 @@ Where the formal statements are weaker:
 
 - The class checks prove identities among exponents of $`\zeta_8`$. Tate's evaluation of each local phase, the phase of an exact Gauss sum, and Gauss's sign at $`\sqrt{-d}`$ are built into the computation, not derived.
 - Proposition T and the class checks are separate theorems, which Lean does not join.
+
+## Weights
+
+[Weights.lean](../lean/ThetaLaws/Weights.lean) maps each theorem to its step and says where each statement is weaker than its page, and [lean_weights.txt](../results/lean_weights.txt) has the axioms and build times. A valuation $`v(x) \ge m`$ is `Dv b m x`, $`x \in b^m R`$, in any commutative ring $`R`$ that stands for $`\mathfrak D`$. No theorem uses `native_decide`.
+
+| Law | Step | Status | Hypotheses |
+|---|---|---|---|
+| (59)–(61) at inert $`p`$ | the arithmetic of [inert-p.md](../proofs/inert-p.md): the weights $`r_e = k_{e'}`$, $`e \mapsto -pe`$ without fixed points, $`\sum_e (r_e - 1) = (p^2 - 1)f/2`$, coverage exactly at $`p > 2n`$ and, for Rubin's Theorem 4 alone, $`p > 3n`$, the estimates of Lemma R and the exponents of Theorem R | formalized, at every prime $`p \ge 5`$ and every $`n`$ | none; Rubin's theorems are not formalized |
+| (134), (135), (137) | Lemma 2 and Theorem 1 of [weights-2-adic.md](../proofs/weights-2-adic.md) | formalized with hypotheses | Hida–Tilouine Theorem 5.1, (5.6a) and Lemmas 0 and 1, as the inclusion–exclusion they give |
+| (137) | Lemmas 0, 3 and E, and the units $`\bar\alpha(1 - \alpha) \bmod 8`$ | formalized | the table of (123), entered |
+| (152) | Lemma 5 and Theorem 2 | formalized with hypotheses | Hida–Tilouine Theorem II at $`p = 2`$; $`\mathfrak D`$ a discrete valuation ring with uniformizer 2 |
+| (152) | the law in a run | formalized with hypotheses | the above, and $`\nabla^3 Z_0 \equiv 0 \pmod{16}`$ from steps.py |
+| (152) | Lemmas 4 and 6, Theorem 3 | partly formalized: the conductor parities only | — |
+| (148) | Steps 1, 2, 3, 5 and 6 of Theorem W, [weights-p-adic.md](../proofs/weights-p-adic.md) | formalized; Step 4, Lemma H, partly | the curves' coefficients, entered |
+| (148), (138), (142) | the laws from Theorem W | formalized with hypotheses | Theorem W, Hida–Tilouine Theorem II with Tate and Lemma H |
+| (48), (49) at split $`p`$ | the avatars, the local factor, the periods and the sign | formalized with hypotheses | Tate (3.2.6.2), Betina–Hsieh (4.13), Euler's criterion, the sign of the Gauss sum |
+
+Lean found one display false, $`1 - \alpha/2`$ at $`j = 0`$ on weights-2-adic.md, off by a factor 2, and the residue of $`X_7`$ on weights-p-adic.md, off in sign. Both are fixed; neither changes a law.
