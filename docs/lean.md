@@ -4,7 +4,7 @@
 
 The labels are those of the proof pages: formalized, formalized with hypotheses, partly formalized, and not formalized.
 
-Lean does not check that a theorem's hypotheses can be met together; if nothing satisfies them, the theorem holds vacuously. The congruence library proves its hypotheses on the symbol at 2 consistent by building a model of them at every field it uses. The other libraries do not prove this for theirs.
+Lean does not check that a theorem's hypotheses can be met together; if nothing satisfies them, the theorem holds vacuously. The congruence library proves its hypotheses on the symbol at 2 consistent by building a model of them at every field it uses. The two-adic library does the same for Lemma 11 and the laws drawn from it. The other hypotheses are not shown consistent.
 
 ## Law (19)
 
@@ -120,7 +120,7 @@ Lean found one display false, $`1 - \alpha/2`$ at $`j = 0`$ on weights-2-adic.md
 
 Where the formal statements are weaker:
 
-- In Lemma 11 each Selmer group is asked to be the kernel of its matrix at three sign choices at once. Lean proves two of them agree, by duality; redei7.py checks the third at random instances, but Lean does not.
+- In Lemma 11 each Selmer group is asked to be the kernel of its matrix at three sign choices at once. Lean proves two of them agree, by duality, and builds one prime where all agree, at each of the 160 cases, with `Cited` at every floor. [schaefer7.py](../proofs/two_adic/schaefer7.py) finds them equal at every bits and symbols with up to three primes and at random ones up to seven, and finds them apart once reciprocity is broken. Lean does not prove they agree at every $`k`$.
 - Lemma 13 at general $`k`$ is not formalized.
 - The reductions to $`\Psi_0`$, $`\Psi`$ and the Selmer dimension, by descent and reciprocity, are hypotheses.
 - PARI's tables are tied to the true local data only by a hypothesis. Lean checks that they are consistent, not where they come from.
