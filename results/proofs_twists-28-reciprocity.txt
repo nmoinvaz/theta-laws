@@ -1,0 +1,9 @@
+1. JacobiReciprocity, p < 800, odd n < 800: 7925 pairs (p, n) meet the hypotheses, 0 fail
+   control, p ≡ 3 (mod 4) allowed: 17097 pairs, 4592 fail
+2. SecondSupplement, odd p < 1000000: 78497 primes, 0 fail
+   control, 3 for 7 in the residues: 78497 primes, 39322 fail
+3. Reciprocity7, p ≡ 3 (mod 4), p ≠ 7, p < 1000000: 39321 primes, 0 fail
+   control, (p/7) subtracted: 39321 primes, 39321 fail
+4. BiquadraticReciprocity, norm ≤ 5000: 668 primary primes, 444898 pairs with their units, 0 fail
+   control, the sign (-1)^((Nλ-1)/4 (Nπ-1)/4) dropped: 444898 pairs, 112224 fail
+all four statements hold on their ranges; each corrupted copy fails

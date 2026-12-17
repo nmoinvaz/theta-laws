@@ -175,5 +175,6 @@ uv run -q --with numpy python proofs/inert-p/rubin.py > results/proofs_inert-p.t
 { echo "== uv run -q --with cypari2 python proofs/twists-29/check29.py"; uv run -q --with cypari2 python proofs/twists-29/check29.py 2>&1 | grep -v "PARI stack"; } > results/proofs_twists-29.txt
 uv run -q --with cypari2 python proofs/twists-45/check45.py 2>&1 | grep -v "PARI stack" > results/proofs_twists-45.txt
 uv run -q --with cypari2 python proofs/twists-28/check28.py 2>&1 | grep -v "PARI stack" > results/proofs_twists-28.txt
+uv run -q python proofs/twists-28/reciprocity.py > results/proofs_twists-28-reciprocity.txt 2>&1
 # slower, one at a time: qcheck_hex.py 13 37 61; DPS=420 qcheck_hex2.py 13 37;
 # propA_check.py 17 41; PROPA_DPS=700 propA_check.py 73; DPS=160 mod_p2_check.py 5; DPS=1000 mod_p2_check.py 13
