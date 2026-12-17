@@ -6,7 +6,8 @@ of L over 2, the classes of the generators, the local images at 2 and √−d, a
 against. The script asserts that the Hilbert symbol is bilinear and σ linear on the 256 classes,
 so that the 8 × 8 tables carry them, and that each class map is additive where Lean uses XOR.
 
-usage: uv run -q --with numpy --with cypari2 python lean/scripts/two_adic_tables.py lean/ThetaLaws/TwoAdic/InertData.lean
+usage: uv run -q --with numpy --with cypari2 python lean/scripts/two_adic_tables.py \
+           lean/ThetaLaws/TwoAdic/InertData.lean
 """
 
 import os
@@ -17,7 +18,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "laws"))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "proofs", "two_adic"))
 
 from heegner23 import UNITS                                             # noqa: E402
-from inert1 import W_VAL, enc                                           # noqa: E402
+from inert1 import enc                                                  # noqa: E402
 from inert2 import Psi2, classes, units                                 # noqa: E402
 
 W_ORDER = ("1", "-1", "√−d", "-√−d")
@@ -120,7 +121,8 @@ def emit(t):
     for k in ("eta2", "hK", "m1"):
         print(f"  {k} := {t[k]}")
     print()
-    print(f"/-- `Ψ` of `inert1.py` (`Psi.dim`) at d = {d}: entry `c/2` holds the 128 cases of `c` as 4-bit digits, in the")
+    print(f"/-- `Ψ` of `inert1.py` (`Psi.dim`) at d = {d}: entry `c/2` holds the 128 cases of `c` as 4-bit digits, "
+          "in the")
     print("order of `allCases` -/")
     print(f"def psiTab{d} : List Nat := {lst(t['psiTab'])}")
     print()

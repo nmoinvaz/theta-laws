@@ -5,7 +5,8 @@ PARI signature (nfhilbert against −1, √−2, 1 + √−2, 3), and for the im
 x-coordinates x = (a + b√−2)√−2^t of points whose classes span W (from oneprime2.image's search). Lean checks each
 point, the span and the shape of W.
 
-usage: uv run -q --with numpy --with cypari2 python lean/scripts/redei2_tables.py lean/ThetaLaws/TwoAdic/Redei2Data.lean
+usage: uv run -q --with numpy --with cypari2 python lean/scripts/redei2_tables.py \
+           lean/ThetaLaws/TwoAdic/Redei2Data.lean
 """
 
 import itertools
@@ -17,7 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 
 import redei2 as R                                                      # noqa: E402
 
-O, pari = R.O, R.pari
+O, pari = R.O, R.pari                                                   # noqa: E741
 
 
 def enc(bits):
