@@ -4,7 +4,7 @@
 
 The labels are those of the proof pages: formalized, formalized with hypotheses, partly formalized, and not formalized.
 
-Lean does not check that a theorem's hypotheses can be met together; if nothing satisfies them, the theorem holds vacuously. The congruence library proves its hypotheses on the symbol at 2 consistent by building a model of them at every field it uses. The two-adic library does the same for Lemma 11 and the laws drawn from it. The other hypotheses are not shown consistent.
+Lean does not check that a theorem's hypotheses can be met together; if nothing satisfies them, the theorem holds vacuously. The congruence library proves its hypotheses on the symbol at 2 consistent by building a model of them at every field it uses. The two-adic library does the same for every law theorem it states, at every class of every field. The other hypotheses are not shown consistent.
 
 ## Law (19)
 
