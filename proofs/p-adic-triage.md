@@ -9,10 +9,10 @@ The proofs are on [weights-p-adic.md](weights-p-adic.md). This page records, for
 | (17) with its sign, and at inert $`p`$ | no route found | the sign of a square root, as in (3); (48) is proved only at split $`p`$ |
 | (22)–(25), past the proved $`T`$, $`U`$, $`W`$ lines | no route found | exact sixth-power and fourth-power identities of theta values at points of conductor $`p`$; Katz's comparison gives them only mod $`p`$ |
 | (28), (30), (31) | no route found | signed square roots of central values, as in (3) |
-| (29) | no route found | the first line has the shape of Purkait's Waldspurger formula, but the identification of $`\sum (J - 2K) q^n`$ with her weight-3/2 form was not done; the line at even $`\lvert d \rvert`$ has no source |
+| (29) | proved, citing Waldspurger in Purkait's form and Rohrlich | see [twists-29.md](twists-29.md), the line at even $`\lvert d \rvert`$ included |
 | (32)–(38), (51) | no route found | character sums at CM points with quartic or octic characters mod $`p`$; no comparison theorem covers them |
-| (39), (40), (46) | no route found | they combine the square of (48) with count formulas of the kind of (29), which are open |
-| (41)–(44) | no route found | the Factorization Formula (23) of Rodriguez Villegas and Zagier has the right shape, but the derivation was not carried out |
+| (39), (40), (46) | in part at split $`p`$ | see [hexagonal-congruences.md](hexagonal-congruences.md): (39), the first line of (40) and the squares of (46) at split $`p`$; at inert $`p`$ they wait on (48), and the signs and (46)'s third line have no route |
+| (41)–(44) | proved, citing Rodriguez Villegas–Zagier and Chowla–Selberg | see [rvz-twists.md](rvz-twists.md) |
 | (45) | no route found | needs an explicit Waldspurger formula for the theta series $`\Theta`$ |
 | (50) | no route found | Burungale–Kobayashi–Ota treat good supersingular reduction; here the rank-1 curve has additive reduction at $`p`$ |
 | (52), (53), (55)–(63) | see [congruences.md](congruences.md) | the congruences at split $`p`$ are proved there where the Euler factors are units, with the signs of (56) and (61)–(63); the signs of (52) and (55) and the inert lines (59)–(61) have no route |
