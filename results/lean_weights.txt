@@ -8,7 +8,8 @@ elaboration time of each module, imports prebuilt (lake env lean <file>):
   ThetaLaws.Weights.TwoAdic                   2.0 s
   ThetaLaws.Weights.TwoAdicSeq                2.3 s
   ThetaLaws.Weights.Models                    0.2 s
-  ThetaLaws.Weights                           0.7 s
+  ThetaLaws.Weights.Reach137                  2.8 s
+  ThetaLaws.Weights                           0.2 s
 
 axioms (lake env lean ThetaLaws/Weights/Axioms.lean):
   'ThetaLaws.Weights.fermat' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -128,6 +129,11 @@ axioms (lake env lean ThetaLaws/Weights/Axioms.lean):
   'ThetaLaws.Weights.Models.law138_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Weights.Models.isPrime_five' depends on axioms: [propext]
   'ThetaLaws.Weights.Models.setting5' depends on axioms: [propext]
+  'ThetaLaws.Weights.Reach137.reach_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Reach137.pointsE_eq' does not depend on any axioms
+  'ThetaLaws.Weights.Reach137.wits_check' depends on axioms: [propext, Quot.sound]
+  'ThetaLaws.Weights.Reach137.wits_cover' does not depend on any axioms
+  'ThetaLaws.Weights.Reach137.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 uses of native_decide: 0
 uses of sorry: 0

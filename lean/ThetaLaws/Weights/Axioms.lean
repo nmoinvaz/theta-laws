@@ -126,3 +126,9 @@ open ThetaLaws.Weights ThetaLaws.Weights.InertP ThetaLaws.Weights.TwoAdic ThetaL
 #print axioms ThetaLaws.Weights.Models.law138_consistent
 #print axioms ThetaLaws.Weights.Models.isPrime_five
 #print axioms ThetaLaws.Weights.Models.setting5
+
+#print axioms ThetaLaws.Weights.Reach137.reach_step
+#print axioms ThetaLaws.Weights.Reach137.pointsE_eq
+#print axioms ThetaLaws.Weights.Reach137.wits_check
+#print axioms ThetaLaws.Weights.Reach137.wits_cover
+#print axioms ThetaLaws.Weights.Reach137.reach

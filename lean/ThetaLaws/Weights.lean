@@ -3,6 +3,7 @@ import ThetaLaws.Weights.InertP
 import ThetaLaws.Weights.Dv
 import ThetaLaws.Weights.TwoAdic
 import ThetaLaws.Weights.TwoAdicSeq
+import ThetaLaws.Weights.Reach137
 import ThetaLaws.Weights.PAdic
 import ThetaLaws.Weights.Models
 
@@ -85,6 +86,16 @@ root of `x² - x + 2` in `ℤ₂` mod `2^10` and `f_u` from `fUTable`, the table
 **Theorem 1, (134), (135)**: `theorem1`, the floor and `min(δ_{j'}(u'), b) = min(δ_j(u) + [j = 0]m, b)` read on
 `Y`; `delta_one`, the case `b = 1` of (134) and (135); `delta_eq`, `δ_j(u) + [j = 0]m = v(Y_j) - (k + e)` from
 Lemmas 3 and E.
+
+**Proposition R**, each `F_j` reached in every class (module `Reach137`): `wits`, one prime `𝔫 = (λ)` in each of
+the 32 classes, and `wits_check`, by `decide +kernel`: `p` prime of the parity's residue mod 4, `N(λ) = p`, `λ` a
+square mod `√−7`, its bits read in `ℤ₂` at both places, kernels of order 2 for Lemma 11's matrices `selmer7` (so
+`dim Sel₂ = 2`), and `D = uwλ` a square at each good place; `wits_cover`, every class has one; `pointsE_eq`,
+`#Ẽ(𝔽₂) = 2` for 49a1. `reach_step`: from `theorem1` at `c ≥ 1`, `Y_j(u_j)` is exactly at `2^{|S|}` where `Y₀(u)`
+is. `reach`: at a witness, with `AtWit` (Lemma 11's matrix of local conditions at every unit, the cited theorems of
+(123), the trace of a quadratic twist at the good places, Lemma 3 at `j = 0`, and the measure at `(0, j)`),
+`ρ = 0`, `δ₀(u) = 0`, `m = 0`, and `Y_j(u_j)` exactly at `2^{k+e}` for every `j ≥ 1`, which is `δ_j(u_j) = 0` by
+`delta_eq`.
 
 **The display after (137)**: `prop2_units`, `ᾱ(1 - α) ≡ 1, 3 (mod 8)`; `e0_factor`, `(2 - α)ᾱ(1 - α) = -2N`;
 `e0_residue`, `∏ n_𝔮 u_𝔮 ≡ 6^m (mod 2^{m+3})`; `six_pow`, `3^m ≡ ±1 (mod 4)` and `6^m ≡ ±2^m (mod 8)` at

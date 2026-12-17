@@ -1,12 +1,12 @@
 # Proofs: congruences between weights at p = 2
 
-The statements are on [cm7.md](../docs/cm7.md) and [cm8.md](../docs/cm8.md), and the notation is on [notation.md](../docs/notation.md). This page extends [weights-p-adic.md](weights-p-adic.md) to $`p = 2`$ at $`d = 7`$, where 2 splits. The finite checks are [weights-2-adic/units.py](weights-2-adic/units.py) and [weights-2-adic/pairs.py](weights-2-adic/pairs.py), with output in [proofs_weights-2-adic.txt](../results/proofs_weights-2-adic.txt).
+The statements are on [cm7.md](../docs/cm7.md) and [cm8.md](../docs/cm8.md), and the notation is on [notation.md](../docs/notation.md). This page extends [weights-p-adic.md](weights-p-adic.md) to $`p = 2`$ at $`d = 7`$, where 2 splits. The finite checks are [weights-2-adic/units.py](weights-2-adic/units.py), [weights-2-adic/pairs.py](weights-2-adic/pairs.py) and [weights-2-adic/reach.py](weights-2-adic/reach.py), with output in [proofs_weights-2-adic.txt](../results/proofs_weights-2-adic.txt) and [proofs_weights-2-adic-reach.txt](../results/proofs_weights-2-adic-reach.txt).
 
 | Law | Status | Rests on |
 |---|---|---|
 | (137), the floors at $`j \ge 1`$ and the congruence | proved, citing Hida–Tilouine and Burungale–Flach | Theorem 1; the floor at $`j = 0`$ is (123) of [two-adic.md](two-adic.md) |
 | (137), the display after it | proved, citing Hida–Tilouine | Theorem 1 and Proposition 2 |
-| (137), "each $`F_j`$ is reached in every class" | checked, not proved | an existence claim; see the remark after Theorem 1 |
+| (137), "each $`F_j`$ is reached in every class" | proved, citing Hida–Tilouine, Burungale–Flach and Burungale–Tian, at every $`j`$ | Proposition R, with one prime in each class |
 | (134) | proved, citing Hida–Tilouine | (137) at $`(j, j') = (1, 2)`$ |
 | (135) | proved, citing Hida–Tilouine | Theorem 1 at $`(j, j') = (0, 1)`$, where $`m = 0`$; its reading through $`\mathrm{Sel}_2`$ is (123) |
 | (152) | proved, citing Hida–Tilouine, with a finite check at one $`\mathfrak n`$ per class | Theorems 2 and 3: even $`\ell`$ in general, odd $`\ell`$ by class invariance and steps.py |
@@ -175,7 +175,23 @@ $`\lambda_{u,j}`$ satisfies the hypotheses of Lemma 2 with $`\lvert S \rvert = k
 
 **(135).** At the nine units $`\varepsilon_u`$ is ramified at both primes over 2, so $`g = m = 0`$. Theorem 1 at $`(j, j') = (0, 1)`$ is $`\min(\delta_1(-u), 1) = \min(\delta_0(u), 1)`$, and its proof gives $`\delta_0(u) = v(Y_0) - k - e \ge 0`$ by Lemma 2(a), so (123) is not needed. That is $`\delta_0(u) = 0 \iff \delta_1(-u) = 0`$. By (123), $`\delta_0(u) = 0`$ exactly where $`\mathrm{Sel}_2(E_D/K) = E_D[2]`$, the reading that [cm7.md](../docs/cm7.md) gives after (135). ∎
 
-"Each $`F_j`$ is reached in every class" is an existence claim. Theorem 1 reduces it to $`j = 0`$: where $`\delta_0(u) = m = 0`$, $`\delta_j(u_j) = 0`$ for every $`j`$. The data of heegner43.py show it; it is not proved here.
+**Proposition R.** In each of the 32 classes of $`u`$ and the parity of $`k_3`$, and at every $`j \ge 0`$, some $`\mathfrak n`$ has $`\delta_j(u) = 0`$. So each $`F_j`$ is reached in every class.
+
+*Proof.* Theorem 1 at $`(0, j)`$, with $`b \ge 1`$, gives $`\delta_j(u_j) = 0`$ wherever $`\delta_0(u) = m = 0`$, $`u_j = (-1)^j u`$. As $`u \mapsto u_j`$ permutes the 16 units and keeps the parity, it is enough to find, in each class, one $`\mathfrak n`$ with $`\delta_0(u) = m = 0`$. [reach.py](weights-2-adic/reach.py) takes the least prime $`\mathfrak n = (\lambda)`$, $`\lambda`$ normalized as in (93), with $`p \equiv 1 \pmod 4`$ at $`k_3`$ even and $`p \equiv 3`$ at $`k_3`$ odd, where
+
+- $`\rho = 0`$. The first part of the proof of Lemma 11 of [two-adic.md](two-adic.md), the matrix of local conditions of $`\mathrm{Sel}_{z_7}`$ and $`\mathrm{Sel}_{\bar z_7}`$, does not use the line, so it holds at every unit. At the witness both kernels have order 2, so $`\dim \mathrm{Sel}_2 = 2`$. By (123), $`L \ne 0`$ and $`\delta_0(u) = 0`$.
+- $`m = 0`$. At a good $`\mathfrak q`$, $`E_D`$ is the quadratic twist of $`E`$ by $`K_{\mathfrak q}(\sqrt D)`$, which is unramified, so $`a_{\mathfrak q}(E_D) = \pm a_{\mathfrak q}(E)`$, with $`+`$ exactly where $`D`$ is a square in $`K_{\mathfrak q} = \mathbb Q_2`$. 49a1 has $`\#\tilde E(\mathbb F_2) = 2`$, so $`a_{\mathfrak q}(E) = 1`$, and $`N_{\mathfrak q} = 4`$ exactly where $`D \equiv 5 \pmod 8`$ there. At the witness $`D \equiv 1 \pmod 8`$ at each good place.
+
+The 32 witnesses are primes below 140:
+
+| $`k_3`$ | $`u`$: $`p`$ |
+|---|---|
+| even | $`1`$: 137; $`z_7, -2, \pm\sqrt{-7}`$: 113; $`\bar z_7, 2`$: 53; $`\bar z_7\sqrt{-7}, -\bar z_7\sqrt{-7}, -z_7`$: 37; $`-1, -\bar z_7, z_7\sqrt{-7}, \pm 2\sqrt{-7}, -z_7\sqrt{-7}`$: 29 |
+| odd | $`1`$: 71; $`-\bar z_7, -z_7\sqrt{-7}, -\sqrt{-7}`$: 43; $`z_7, -2`$: 23; the other ten: 11 |
+
+∎
+
+[Reach137.lean](../lean/ThetaLaws/Weights/Reach137.lean) checks each witness by computation, from $`\lambda`$: $`N\lambda = p`$, the bits of $`\lambda`$ in $`\mathbb Z_2`$ at both places, the two kernels, and $`D`$ at the good places. It derives $`\rho = 0`$, $`\delta_0(u) = 0`$, $`m = 0`$ and the exact level of $`Y_j(u_j)`$ at every $`j \ge 1`$ from Lemma 11's matrix, the cited theorems of (123), the trace of the twist, Lemma 3 and the measure, as hypotheses. reach.py checks the witnesses against heegner33.py's full 2-descent, $`m`$ by the class of $`D`$ against $`m`$ by the traces of $`\varphi_u`$ at all 3,360 pairs of a unit and a prime below 3,000, and $`\delta_0(u) = \delta_j(u_j) = 0`$ at $`j \le 4`$ at all 32 witnesses.
 
 ## 6. Residues: the display after (137)
 
@@ -313,3 +329,4 @@ Output is in [proofs_weights-2-adic.txt](../results/proofs_weights-2-adic.txt), 
 - [units.py](weights-2-adic/units.py): $`f_u = 1 + e - g`$ at all 32 classes (Lemma E), the residues $`\bar\alpha(1 - \alpha) \bmod 8`$ of Proposition 2, and the conductor parities of Lemma 6.
 - [pairs.py](weights-2-adic/pairs.py): Theorem 1 at every pair $`0 \le j < j' \le 15`$, 59,520 pairs, all passing; one bit more than $`b`$ fails at 10,540 of them. Proposition 2 at all 27,146 pairs with $`j' - j`$ even and both values nonzero; one bit more fails at 9,856.
 - [steps.py](weights-2-adic/steps.py): Theorem 2 and the finite part of (152), above.
+- [reach.py](weights-2-adic/reach.py), output in [proofs_weights-2-adic-reach.txt](../results/proofs_weights-2-adic-reach.txt): the witnesses of Proposition R. As controls, the least prime with $`\rho \ge 1`$ has $`\delta_0(u) > 0`$ in all 31 classes that have one below 3,000, and the least with $`\rho = 0`$ and $`m \ge 1`$ has $`\delta_1(-u) > 0`$ in all 14 classes with a good place.
