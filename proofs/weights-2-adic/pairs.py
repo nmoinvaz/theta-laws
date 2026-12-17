@@ -8,6 +8,12 @@ with δ_j and m of (137). (137) states it at j' ≤ 4; the proof gives it at eve
 j < j' ≤ J, the top weight computed, and counts the pairs where it holds with b + 1, the control, and those where it
 holds with v₂(j' − j) + 2, the bound of the base case of Lemma 2.
 
+It also checks Proposition 2: with Z̃_j(u) = E_j(u) X_j(u) / 2^(F_j + [j = 0] g), E_j of heegner50.py,
+
+    Z̃_j+n(u) ≡ ±Z̃_j(u) mod 2^(v₂(n) + 1)   at every even n,
+
+and counts where it holds with one bit more, the control.
+
 The script reads the values of heegner49.py, computed or from its --dump, so --max, --max2, --maxhi, --top and
 --load are as there.
 
@@ -20,6 +26,7 @@ from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "laws"))
 import heegner49  # noqa: E402
+import heegner50  # noqa: E402
 import twist  # noqa: E402
 from heegner38 import ramified2  # noqa: E402
 from heegner41 import F_U, neg, v2  # noqa: E402
@@ -63,6 +70,19 @@ def main():
                 F_j = k + F_U[u][k3] if j == 0 else k + j + 1 + ee
                 out.append(INF if x == 0 else v2(abs(int(x))) - F_j)
             delta[u] = out
+            zt = []
+            for j, x in enumerate(X):
+                F_j = k + F_U[u][k3] if j == 0 else k + j + 1 + ee
+                E = heegner50.euler(T, e, ps, rs, j, good[u]) >> (len(good[u]) if j == 0 else 0)
+                zt.append(None if x == 0 or v2(abs(int(x))) < F_j else E * (int(x) >> F_j) % 2 ** 40)
+            for j in range(len(zt)):
+                for j2 in range(j + 2, len(zt), 2):
+                    if zt[j] is None or zt[j2] is None:
+                        continue
+                    b = v2(j2 - j) + 1
+                    c["prop2", "n"] += 1
+                    c["prop2"] += (zt[j2] - zt[j]) % 2 ** b == 0 or (zt[j2] + zt[j]) % 2 ** b == 0
+                    c["prop2", "+1"] += (zt[j2] - zt[j]) % 2 ** (b + 1) == 0 or (zt[j2] + zt[j]) % 2 ** (b + 1) == 0
             for j, dl in enumerate(out):
                 c["floor", "n"] += 1
                 c["floor"] += dl >= 0
@@ -80,6 +100,8 @@ def main():
                     c[key, "+1"] += min(lhs, b + 1) == min(rhs, b + 1)
                     c[key, "+2"] += min(lhs, b + 2) == min(rhs, b + 2)
     print(f"floors δ_j ≥ 0: {c['floor']} of {c['floor', 'n']}")
+    print(f"Proposition 2 at every j < j' with j' − j even: {c['prop2']} of {c['prop2', 'n']} pairs; "
+          f"with b + 1: {c['prop2', '+1']}")
     for key, name in (("short", "j' ≤ 4"), ("long", "j' ≥ 5")):
         print(f"Theorem 1 at {name}: {c[key]} of {c[key, 'n']} pairs; with b + 1: {c[key, '+1']}; "
               f"with b + 2: {c[key, '+2']}")

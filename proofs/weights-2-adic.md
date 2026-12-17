@@ -9,8 +9,8 @@ The statements are on [cm7.md](../docs/cm7.md) and [cm8.md](../docs/cm8.md), and
 | (137), "each $`F_j`$ is reached in every class" | checked, not proved | an existence claim; see the remark after Theorem 1 |
 | (134) | proved, citing Hida–Tilouine | (137) at $`(j, j') = (1, 2)`$ |
 | (135) | proved, citing Hida–Tilouine | Theorem 1 at $`(j, j') = (0, 1)`$, where $`m = 0`$; its reading through $`\mathrm{Sel}_2`$ is (123) |
-| (152) at $`\ell \le 2`$, odd $`Z_j`$, and $`Z_{j+n} \equiv Z_j \bmod 2^{v_2(n)+1}`$ | proved, citing Hida–Tilouine | Section 7 |
-| (152) at $`\ell \ge 3`$ | no route found | Section 7: the step-one ratio of the 2-adic Gauss sums and $`M_{j+1} \bmod 4`$ |
+| (152) at even $`\ell`$, odd $`Z_j`$, and $`Z_{j+n} \equiv Z_j \bmod 2^{v_2(n)+1}`$ at every $`n`$ | proved, citing Hida–Tilouine | Section 7, Theorem 2(a) |
+| (152) at odd $`\ell \ge 3`$ | reduced to its case $`(\ell, j) = (3, 0)`$, an explicit congruence $`\kappa^2 \equiv \rho \pmod 8`$ of 2-adic Gauss sums | Theorem 2(c); the congruence was not computed |
 
 The one input not checked line by line here is that Theorem 5.1 and Theorem II of Hida–Tilouine hold at $`p = 2`$. They state no condition on $`p`$ beyond (0.1), that $`p`$ splits; only their Theorem I and the conjecture after it ask $`p > 2`$. The representability of their moduli problems needs $`p^\alpha \ge 4`$ or an auxiliary level $`M \ge 4`$, which they assume tacitly and which holds along the tower at $`p = 2`$. Section 9 checks a consequence of Theorem 1 that is stronger than (137) against the data, as evidence that nothing breaks at 2.
 
@@ -219,25 +219,67 @@ So the display holds at every pair of (137). With $`E_j`$ and $`E_{j'}`$ kept, a
 
 ## 7. (152)
 
-$`Z_j(u)`$ of (152) is $`\pm\tilde Z_j(u_j)`$ with $`u_j = (-1)^j u`$, and $`\lambda_{u_j, j} = \lambda_{u,0}\psi^j`$. What is proved:
+$`Z_j(u)`$ of (152) is $`\pm\tilde Z_j(u_j)`$ with $`u_j = (-1)^j u`$, and $`\lambda_{u_j, j} = \lambda_{u,0}\psi^j`$. Fix $`\mathfrak n`$, $`u`$ and the parity, write $`M_j = Y(\lambda_{u,0}\psi^j)/2^{k+e}`$ and $`g_j = g_j(u_j)`$, and let $`w_0`$, $`w_1`$ and $`h_0`$, $`h_1`$ be the $`w`$ and $`h`$ of Lemma 4 at $`u`$ and $`-u`$. First, what follows from Sections 5 and 6:
 
 - $`Z_0`$ is odd exactly where $`\delta_0(u) = m = 0`$, by $`v(E_0) = g + m`$ (Lemma 3).
 - There every $`Z_j`$ is odd: Theorem 1 at $`(0, j)`$ gives $`\delta_j(u_j) = 0`$.
-- (152) at $`\ell = 1, 2`$, from $`Z_j \equiv 1 \pmod 4`$.
-- $`Z_{j+n} \equiv Z_j \pmod{2^{v_2(n)+1}}`$ at every $`n \ge 1`$ and $`j`$, not only $`n \le 4`$. For odd $`n`$ both are odd. For even $`n`$, Proposition 2 gives it up to sign, and the sign is $`+`$ as both are $`1 \bmod 4`$ and $`v_2(n) + 1 \ge 2`$.
+- $`Z_{j+n} \equiv Z_j \pmod{2^{v_2(n)+1}}`$ at every $`n \ge 1`$ and $`j`$, not only $`n \le 4`$. For odd $`n`$ both are odd. For even $`n`$, Proposition 2 gives it up to sign, and the sign is $`+`$ as both are $`1 \bmod 4`$.
 
-What is not proved is (152) at $`\ell \ge 3`$: no route found. The obstacle is this.
+Let $`\mathcal C`$ be the set of sequences $`(f_j)_{j \ge 0}`$ in $`\mathfrak D`$ with $`v(\nabla^i f) \ge i`$ for every $`i`$ and $`v(\nabla^i f) \ge i + 1`$ for every $`i \ge 2`$.
 
-- $`Z_j = \pm M_j/\sqrt{g_j}`$ with $`M_j = 2^{-(k+e)} \int \hat\lambda_{u,0} \hat\psi^j\, d\mu_{\mathfrak c}`$. As $`\hat\psi \equiv 1 \pmod 4`$, the measure gives $`v(\nabla^\ell M_j) \ge 2\ell - (k + e)`$: by the induction of Lemma 2, $`Y_j`$ is a combination of products of moments $`\int f \hat\psi^j\, d\mu`$ and powers $`\rho^j`$ with $`\rho \equiv 1 \pmod 4`$, and sequences with $`v(\nabla^\ell) \ge 2\ell`$ are closed under products. At $`\ell = 1`$ Lemma 2(b) gives only $`v(\nabla M_j) \ge 1`$.
-- Along even steps $`\sqrt{g_j}`$ is geometric, by Lemma 4. Along odd steps it is not: the 2-adic conductor of $`\lambda_{u_j, j}`$ is that of $`\varepsilon_u`$ at even $`j`$ and of $`\varepsilon_{-u}`$ at odd $`j`$, so $`g_{j+1}/g_j`$ is a ratio of 2-adic Gauss sums of different conductors.
-- At large $`\ell`$ the bound $`2\ell - (k + e)`$ is far above $`2\lceil \ell/2 \rceil`$; at $`\ell = 15`$ in the data, 27 against 16. So (152) is governed by the step-one ratio of $`\sqrt{g_j}`$ together with $`M_{j+1} \bmod 4`$ against $`M_j`$. Integrality of the measure fixes neither: Lemma 2(b) gives $`M_{j+1} \equiv M_j \pmod 2`$, and the data show that it is sharp, as one bit more than $`b`$ fails in (137).
+**Lemma 5.** $`\mathcal C`$ is closed under sums and products. It contains the constants, $`j \mapsto \int f \hat\rho^{\,j}\, d\nu`$ for a $`\mathfrak D`$-valued measure $`\nu`$, $`f`$ with values in $`\mathfrak D`$ and $`\hat\rho \equiv 1 \pmod 4`$, and $`j \mapsto (1 - c\rho^j)/2`$ for $`c \equiv 1 \pmod 2`$ and $`\rho \equiv 1 \pmod 4`$. $`(M_j)`$ lies in $`\mathcal C`$.
 
-A proof would need the exact constant $`g_{j+1}/g_j`$, Hida–Tilouine's Gauss sums at conductors $`2^a`$ and $`2^{a'}`$ with their additive character, and a congruence between $`M_{j+1}`$ and $`M_j`$ mod 4 beyond Lemma 2.
+*Proof.* By Leibniz, $`\nabla^i(fg)_j = \sum_k \binom ik (\nabla^k f)_j (\nabla^{i-k} g)_{j+k}`$. At $`i \ge 2`$ each term has $`k \ge 2`$, or $`i - k \ge 2`$, or $`k = i - k = 1`$ with the factor $`\binom 21 = 2`$, so it has valuation at least $`i + 1`$. The moments have $`\nabla^i = \int f \hat\rho^{\,j} (\hat\rho - 1)^i\, d\nu`$, of valuation at least $`2i`$, and $`\nabla^i (1 - c\rho^j)/2 = -c\rho^j(\rho - 1)^i/2`$ has at least $`2i - 1`$.
+
+For $`M`$, run the inclusion–exclusion of Lemma 2 for all $`\lambda_{u,0}\psi^j`$ at once. With $`c_t = \lambda_T(t)`$, odd, and $`\psi(t) \equiv 1 \pmod 4`$, it reads
+
+```math
+M_S(j) = \pm\int \hat\lambda_\emptyset \hat\psi^j \prod_{t \in S} \frac{1 - \hat\eta_t}2\, d\mu_{\mathfrak c_S} \; \mp \sum_{T \subsetneq S} (-1)^{\lvert T \rvert} \prod_{t \notin T} \frac{1 - c_t \psi(t)^j}2\; M_T(j),
+```
+
+and induction on $`\lvert S \rvert`$ gives $`M = M_S \in \mathcal C`$. ∎
+
+**Theorem 2.** Let $`Z_0`$ be odd. Then:
+
+- (a) $`v(\nabla^\ell Z_j) \ge \ell`$ at every $`\ell \ge 2`$ and $`j`$. So (152) holds at every even $`\ell`$.
+- (b) Either $`v(\nabla^\ell Z_j) = \ell`$ at every even $`\ell \ge 2`$ and every $`j`$, or at none. The first holds exactly where $`\nabla^2 Z_0 \equiv 4 \pmod 8`$.
+- (c) Either $`v(\nabla^\ell Z_j) = \ell`$ at every odd $`\ell \ge 3`$ and every $`j`$, or $`v(\nabla^\ell Z_j) \ge \ell + 1`$ at all of them. The second holds exactly where $`\kappa^2 \equiv \rho \pmod 8`$, with $`\kappa`$ and $`\rho`$ below.
+
+So (152) holds in a run exactly where $`\nabla^3 Z_0 \equiv 0 \pmod{16}`$.
+
+*Proof.* By Lemma 4, $`g_{j+2} = g_j w_{j \bmod 2}^4`$, so $`1/\sqrt{g_j} = C_{j \bmod 2}\, w_{j \bmod 2}^{-j}`$ for two units $`C_0`$, $`C_1`$. As $`\Omega_p^2 \equiv 1 \pmod 4`$, each $`w`$ is $`\pm 1 \bmod 4`$; change its sign, and that of $`C_1`$, to make both $`\equiv 1 \pmod 4`$. Let $`P_j = M_j w_0^{-j}`$, in $`\mathcal C`$ by Lemma 5, and $`\rho = w_0/w_1 \equiv 1 \pmod 4`$. Then $`Z_j = C_0 P_j`$ at even $`j`$ and $`Z_j = C_1 \rho^j P_j`$ at odd $`j`$, the signs of (152) absorbed in $`C_0`$, $`C_1`$: they are constant on each parity, as $`P_{j+2} \equiv P_j \pmod 4`$.
+
+Let $`\kappa = C_1/C_0`$. As $`Z_0`$, $`Z_1`$ are odd and $`P_1 \equiv P_0 \pmod 2`$, $`\kappa \equiv 1 \pmod 2`$. So $`A_j = (1 + \kappa\rho^j)/2`$ and $`q_j = (1 - \kappa\rho^j)/2`$ lie in $`\mathcal C`$, and
+
+```math
+\frac{Z_j}{C_0} = A_j P_j + (-1)^j q_j P_j, \qquad \frac{\nabla^\ell Z_j}{C_0} = \nabla^\ell (AP)_j + (-1)^{j+\ell} \sum_i \binom \ell i 2^{\ell - i} \nabla^i (qP)_j,
+```
+
+as $`\nabla((-1)^j f) = (-1)^{j+1}(2 + \nabla) f`$. $`AP`$ and $`qP`$ lie in $`\mathcal C`$, so at $`\ell \ge 2`$ the first term and the terms $`i \ge 2`$ have valuation at least $`\ell + 1`$, and
+
+```math
+\frac{\nabla^\ell Z_j}{2^\ell C_0} \equiv (qP)_j + \ell\, \frac{\nabla (qP)_j}2 \pmod 2 .
+```
+
+This gives (a). Read everything at index $`j`$ in $`\mathfrak D/2`$: $`p = P_j \ne 0`$, $`p' = \nabla P_j/2`$, $`\alpha = A_j`$, $`\beta = q_j`$, $`\alpha' = \nabla A_j/2 = -\nabla q_j/2`$, with $`\alpha + \beta = 1`$. For $`f, g \in \mathcal C`$, $`\nabla(fg)_j/2 \equiv f_j \nabla g_j/2 + g_j \nabla f_j/2`$.
+
+- At $`\ell = 1`$, $`\nabla Z_j/C_0 = 2\bigl(\nabla(AP)_j/2 \mp (qP)_j \mp \nabla(qP)_j/2\bigr)`$, and $`\nabla Z_j \equiv 0 \pmod 4`$. So $`\alpha p' + \alpha' p = \beta p + \beta p' + \alpha' p`$, that is $`p' = \beta p`$.
+- At even $`\ell`$ the residue is $`\beta p`$. It vanishes exactly where $`q_j`$ is even, and $`q_j \equiv q_0 \pmod 2`$. That is (b), read at $`(\ell, j) = (2, 0)`$.
+- At odd $`\ell \ge 3`$ the residue is $`\beta p + \beta p' + \alpha' p = (\alpha\beta + \alpha') p`$. With $`x = \kappa\rho^j`$ and $`\rho = 1 + 4r`$, $`\alpha\beta + \alpha' \equiv (1 - x^2 + 4rx)/4 \equiv (\rho - \kappa^2)/4 \pmod 2`$, as $`x \equiv 1 \pmod 2`$ and $`\rho^{2j} \equiv 1 \pmod 8`$. It does not depend on $`\ell`$ or $`j`$. That is (c). ∎
+
+What is left is $`\kappa^2 \equiv \rho \pmod 8`$ in each run with $`Z_0`$ odd, so (152) at odd $`\ell \ge 3`$ is reduced to it. Both sides are explicit. $`\rho = \pm\bar z_7^{\,h_1 - h_0} \equiv 5^{h_0 + h_1} \pmod 8`$, as $`\bar z_7 \equiv 3 \pmod 8`$ in $`K_{z_7}`$. $`\kappa^2 = w_1^2 g_0/g_1`$, in which $`\Omega_p`$ cancels:
+
+```math
+\kappa^2 \equiv \frac{g'_0}{g'_1} \pmod 8, \qquad g'_j = W'(\lambda_{u_j,j})\, W_p(\lambda_{u_j,j}) W_p(\lambda_{u_j,j}^*)\, \zeta_E^{-(4j+2)} \sqrt 7\, (N\mathfrak c\, 2^{h_j})^{-(2j+1)/2} .
+```
+
+The tame Gauss sums contribute $`\prod_{\mathfrak l \mid \mathfrak c} \psi(\mathfrak l)^{-1} N\mathfrak l \equiv \prod_{\mathfrak l \mid \mathfrak c} \chi_{-4}(N\mathfrak l) \pmod 8`$. The rest is the ratio of the 2-adic Gauss sums of $`\varepsilon_u`$ and $`\varepsilon_{-u}`$, at conductors that can differ, with Hida–Tilouine's additive character, together with $`\zeta_E^4 = \pm 1`$ and the values $`\lambda(\varpi_{\mathfrak P})`$, which bring in the symbols of $`z_7`$ and $`\bar z_7`$ at the $`\mathfrak p_i`$ where a conductor exponent at 2 changes parity between $`u`$ and $`-u`$. This was not computed. The tame sign varies with $`\mathfrak n`$, so the congruence presumably draws on $`Z_0`$ being odd, which (123) ties to the 2-Selmer group. A proof needs the exact 2-adic constants, and probably the Rédei conditions behind (123).
 
 ## 8. What the statements could become
 
 - (137) holds at every pair $`0 \le j < j'`$, not only $`j' \le 4`$ (Theorem 1), and the display holds at every pair with $`j' - j`$ even when the Euler factors are kept.
 - In (152), "$`Z_{j+n} \equiv Z_j \pmod{2^{v_2(n)+1}}`$ at $`n \le 4`$" holds at every $`n`$, by Section 7, without (152).
+- In (152), the bound at odd $`\ell \ge 3`$ holds in a run exactly where it holds at $`\ell = 3`$ and $`j = 0`$, and the bound at even $`\ell`$ is reached either at every even $`\ell`$ and $`j`$ or at none (Theorem 2).
 
 ## 9. The check
 
