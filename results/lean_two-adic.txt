@@ -5,7 +5,7 @@
 # quieter machine took 68-84 s per Psi module, 36 s for Lemma14 and 220 s for Lemma15Cases.
 
 F2                0.75 s
-F2Rank            1.55 s
+F2Rank            0.66 s
 Floor             0.67 s
 Inert             1.43 s
 InertData         1.62 s
@@ -23,12 +23,31 @@ Zeta8Data         1.03 s
 Zeta8            12.29 s
 Redei2Data        0.82 s
 Redei2            3.65 s
-total          1275.94 s
+Field2            0.74 s
+Form              0.91 s
+FormReduce        0.44 s
+Core              0.31 s
+Frob              0.34 s
+Transpose         0.45 s
+RankBridge        0.34 s
+Redei7Data        0.36 s
+Redei7            0.46 s
+Lemma11Cases     49.35 s
+Lemma11           0.53 s
+Redei7Dual        0.31 s
+Lemma11DualA    143.36 s
+Lemma11DualB     78.30 s
+Lemma11Dual       0.90 s
+Laws11            2.51 s
+Redei3Data        0.47 s
+Redei3            0.42 s
+Lemma12Cases     22.45 s
+Lemma12           1.21 s
+Laws12            0.41 s
+total          1579.62 s
 
 # #print axioms, every theorem of the library
 
-'ThetaLaws.TwoAdic.rank_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ThetaLaws.TwoAdic.kerCount_halve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.floor_law' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.TwoAdic.at_floor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.past_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -207,3 +226,252 @@ total          1275.94 s
 'ThetaLaws.TwoAdic.rows_sqrt2' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.par_small' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.rank_small' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.sum_ite_count' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.count_bitVecs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.length_of_mem_bitVecs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.mem_bitVecs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.all_congr'' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.countP_congr'' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.countP_bij_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.countP_split' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.dot_bitsFrom_xor' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.dot_bitsFrom_zero' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.length_flipAt' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.flipAt_flipAt' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.dot_flipAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.kerCount_halve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.kerCount_nil' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.kerTest_zero' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.testBit_two_pow_self' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.pow_inj' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.two_pow_ne_zero'' does not depend on any axioms
+'ThetaLaws.TwoAdic.lowBit_zero' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lowBit_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.and_two_pow' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.bitAt_two_pow' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.dot_xor' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.reduce_spec' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.pivOK_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.addRow_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.addRows_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.basisRank_eq' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.kerCount_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.kerTest_reverse' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.rank_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.add_zero'' does not depend on any axioms
+'ThetaLaws.TwoAdic.mul_zero'' does not depend on any axioms
+'ThetaLaws.TwoAdic.mul_one'' does not depend on any axioms
+'ThetaLaws.TwoAdic.add_mul'' does not depend on any axioms
+'ThetaLaws.TwoAdic.add_eq_zero_iff' does not depend on any axioms
+'ThetaLaws.TwoAdic.add_add_cancel' does not depend on any axioms
+'ThetaLaws.TwoAdic.add_cancel_left' does not depend on any axioms
+'ThetaLaws.TwoAdic.eq_zero_of_mul' does not depend on any axioms
+'ThetaLaws.TwoAdic.sumN_congr' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sumN_zero' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sumN_add' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.mul_sumN' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.sumN_mul' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sumN_comm' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sumN_single' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sumN_ite' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sumN_skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.skip_lt' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.skip_ne' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.forall_skip' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.length_tab' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.getD_tab' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.getK_tab' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.getK_nil' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.getK_cons_zero' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.getK_cons_succ' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.getK_of_ge' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.getK_addV' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.getK_smulV' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.getK_sumV' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.getK_combo' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.isZeroV_spec' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sumL_cons' does not depend on any axioms
+'ThetaLaws.TwoAdic.sumL_add' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sumL_comm' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sumL_congr' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.sumL_const' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sumL_eq_count' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sumL_elems_eq' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.countP_congr' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.countP_allVecs_succ' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.insertAt_zero' does not depend on any axioms
+'ThetaLaws.TwoAdic.insertAt_succ' does not depend on any axioms
+'ThetaLaws.TwoAdic.length_insertAt' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.getK_insertAt_self' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.getK_insertAt_skip' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.countP_insert' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.count_allVecs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.length_of_mem_allVecs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.countP_eq_sumL' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sumL_elems_ite' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.countP_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.length_allVecs' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.eq_of_getK' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.getD_eraseIdx' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.getD_map'' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.f4_mul_table' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.kerB_iff' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.vecOf_congr' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.vecOf_zero' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.vecOf_addV' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.vecOf_smulV' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.vecOf_sumV' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.rowEv_congr' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.rowEv_add' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.rowEv_smul' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.rowEv_sumV' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sum_vecOf' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sum_primeEv' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sum_rowx' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.leftInv_spec' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sumN_delta' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.rowT_border' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.rowT_kerB' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.colMap_x' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.colMap_y' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sumx_colMap' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sumy_colMap' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.rowEv_colMap' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.primeEv_colMap' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sumN_delta'' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.colT_q' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.colT_p' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.colT_kerB' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.length_colMap' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.colMap_colMap' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.colMap_colMap'' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.colT_kerN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.rowT_kerN' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.delRow_q' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.delCol_p' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.delRow_psi' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.delRow_ent' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.delCol_phi' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.delCol_ent' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sumx_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.sumy_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.rowEv_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.primeEv_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.rowEv_zero' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.prime_ins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.border_ins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.kerN_insert' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.zeroCol_kerN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.zeroRow_kerN' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.unitRow_kerN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.unitCol_kerN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.all_range' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Move.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.runMoves_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.sameForm_sound' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.reduceForm_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.equivalent_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.sameBase_valid' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.checkCase_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.all_of_chunks' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.combs_example' does not depend on any axioms
+'ThetaLaws.TwoAdic.coreA_rows' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sum_offdiag' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.coreA_cols' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.coreA_transpose' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.bool_add' does not depend on any axioms
+'ThetaLaws.TwoAdic.bool_mul' does not depend on any axioms
+'ThetaLaws.TwoAdic.bool_zero' does not depend on any axioms
+'ThetaLaws.TwoAdic.bool_one' does not depend on any axioms
+'ThetaLaws.TwoAdic.getK_frobV' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.frob_sumN' does not depend on any axioms
+'ThetaLaws.TwoAdic.frob_eq_zero' does not depend on any axioms
+'ThetaLaws.TwoAdic.vecOf_frob' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.getD_frobV' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.frobF_phi' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.frobF_psi' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.frobF_ent' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.frobF_p' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.frobF_q' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.frob_valid' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.frob_kerB' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.frobV_frobV' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.frob_kerN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.sumN_append' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.matKerB_iff' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.matKer_congr' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.dot_count_zero' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.mul_inv'' does not depend on any axioms
+'ThetaLaws.TwoAdic.dot_count_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.sumL_mul_right' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.pairCount_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.pairCount_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.bilin_swap' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.matKer_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.mulRow_matF_prime' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.mulRow_matF_border' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.kerN_eq_matKer' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.kerN_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.ofBits_lt' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.bitsFrom_succ' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.toBits_ofBits' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.dotV_eq_sumN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.allVecs_bool' does not depend on any axioms
+'ThetaLaws.TwoAdic.matKer_eq_kerCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.matKer_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.kerN_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.lemma11_cases_0' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lemma11_cases_1' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lemma11_cases_2' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lemma11_cases_3' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lemma11_cases' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Bits7.ev_four' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.Bits7.sum_ev' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Bits7.sums_get' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Bits7.sum_four' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Bits7.valid' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Case7.page_eq' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lemma11_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.lemma11_dual_0' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lemma11_dual_1' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lemma11_dual_2' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lemma11_dual_3' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lemma11_dual_4' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lemma11_dual_5' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lemma11_dual_6' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lemma11_dual_7' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.all_step' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lemma11_dual_cases' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Bits7.ev_m' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.Bits7.ev_a0' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.Bits7.ev_a1' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.Bits7.off_swap' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lemma11_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Case7.iso_lt' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.Case7.page_pq' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.cases7_facts' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.dual_of_case' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.pow2_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.lemma11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.redei7_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.cases7_laws' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lemma12_cases_0' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lemma12_cases_1' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.cases3_length' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.cases3_frob' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lemma12_cases' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.b4_xor' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.b4_and' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.frob_b4' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.Bits3.sums_get' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Bits3.sum_three' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Bits3.valid' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Bits3.ev_frob' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Bits3.frobR_real' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Case3.page_eq' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.lemma12_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.floorY_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.pow4_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.lemma12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.redei3_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.cases3_laws' depends on axioms: [propext]
