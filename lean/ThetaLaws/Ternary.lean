@@ -17,6 +17,9 @@ import ThetaLaws.Ternary.RvzValue
 import ThetaLaws.Ternary.RvzQi
 import ThetaLaws.Ternary.RvzQ3
 import ThetaLaws.Ternary.RvzF
+import ThetaLaws.Ternary.RvzH
+import ThetaLaws.Ternary.RvzP
+import ThetaLaws.Ternary.RvzLaws
 import ThetaLaws.Ternary.Descent27
 import ThetaLaws.Ternary.Models
 
@@ -150,8 +153,9 @@ Hypotheses: (7) as `h7`, `hρ`, `hg`; (29) at `n` and `2n` and the periods, as i
 * `Hecke7`, `Hecke4`, `Hecke3`, `zeta_two`, `zeta_four`, `zeta_unit`, `LWu_period`: Hecke's sum with
   `z = ε_K(π) f₀(π)` and `φ_u = ε_K(u) f₀(u)`, reduced to integers of `𝒪_K` at `p mod 4` or `p mod 3`.
 * `lemmaB_RVZ`, `lemmaB_41`, `lemmaB_44a`, `lemmaB_44b`, `lemmaB_43a`, `lemmaB_43b`, `lemmaB_43c`,
-  `lemmaB_42a`, `lemmaB_42b`, `lemmaB_42c`, `lemmaB_42d`: `S_θ = κ L` at every `p`, with the table's `κ`
-  (4, 0 or 2 by `p mod 4` over `ℚ(i)`; `4/3`, and 4 or 0 by `p mod 3`, over `ℚ(√-3)`).
+  `lemmaB_42a`, `lemmaB_42b`, `lemmaB_42c`, `lemmaB_42d`, `lemmaB_42sum`: `S_θ = κ L` at every `p`, with the
+  table's `κ` (4, 0 or 2 by `p mod 4` over `ℚ(i)`; `4/3`, and 4 or 0 by `p mod 3`, over `ℚ(√-3)`), and
+  `κ_+` (0 at `p ≡ 1 (mod 3)`, 4 otherwise) for `Φ₂ + Φ₄` in (42) at `χ = 1`.
 * `theoremF`, `thmF_RVZ`, `thmF_41`, `thmF_44a`, `thmF_44b`, `thmF_43a`, `thmF_43b`, `thmF_43c`, `thmF_42a`,
   `thmF_42b`, `thmF_42c`, `thmF_42d` (`RvzF.lean`): Step 5, Theorem F at every row and its `p`, from Lemma B.
 
@@ -159,6 +163,35 @@ Hypotheses: `Hecke7`, `Hecke4`, `Hecke3`, Hecke's continuation of `S_s(𝒪_K, �
 Hecke), as linearity and the substitutions `α = πβ` and `α = uβ` on weights periodic mod 8; `FHyp`, Steps 1
 and 3 of Theorem F (RVZ (23) and (9); Hecke's Eisenstein series and RVZ (16), with Step 2). The identity
 `L(ψ^{2k-1} ⊗ χ, k) = S(𝒪_K, W_L)` of the setting is how `theoremF`'s `L` is read.
+
+**`rvz-twists.md`, Lemmas H and P and the laws** (`RvzH.lean` over a field standing for `ℂ`; `RvzP.lean` and
+`RvzLaws.lean` over an ordered field standing for `ℝ`):
+
+* `lemmaH_even`, `lemmaH_odd`, `lemmaH_vanish`, `lemmaH_sq`, `lemmaH_sq_odd`: Lemma H. `θ_{(2h)} = (-8)^h ∂^h f` for
+  `θ₃`, `θ₂`, `θ₄`, and `θ_{(2h+1)}[1/2; 1/2] = 2(-8)^h ∂^h η³`, from a theta series as a linear sum over
+  `n ∈ ℤ + μ`; the other parities vanish under `n ↦ -n`; and the squares at real points.
+* `Sextic`, `lam_sqrt7`, `lam_zprime`, `lam_i`, `lam_sqrt3`, `lam_z3`: each `λ = θ₂⁴/θ₃⁴` of Lemma P is a root of the
+  sextic for its `j`, with `λ(1 - λ) = 1/256, 16, 1/4, 1/16, 1`.
+* `pos_pow_inj`: positive roots are unique. `P7Hyp`, `P4Hyp`, `P3Hyp` and their theorems `theta_sq`, `eta_cube`,
+  `zprime`, `ztheta`, `theta4`, `omega`, `modulus`: P7, P4 and P3.
+* `geom`, `id41`, `id44a`, `id44b`, `id43a`, `id43b`, `id43c`, `id42a`, `id42b`, `id42c`, `id42one`: the constants
+  of each law.
+  Both sides are products of powers with exponents linear in `m`, so each identity follows from `m = 0` and one
+  common ratio.
+* `law41`, `law44a`, `law44b`, `law43a`, `law43b`, `law43c`, `law42a`, `law42b`, `law42c`, `law42_zero`: (41), both
+  lines of (44), the three lines of (43), the lines of `X_{-4}`, `X_{-8}` and `X_8` in (42), and `L = 0` from the
+  zeros row. Each applies `theoremF` to its row, with Lemma B's `κ`, Lemma H squared, `T_f` by its definition and
+  Lemma P.
+* `law42_one`, `law42_one_zero`: the line of `X_1` in (42). At `h ≢ 2 (mod 3)`, `theoremF` on the sum row with
+  `κ_+ = 4`, Lemma H at `θ₂` and `θ₄`, and Step 3's product give `g(h) ḡ(h)/(6 · 36^h) = ε_h X_1(2h+1)`. At
+  `h ≡ 2`, `κ_+ = 0` forces `θ₂`'s derivative to vanish, so `g(h) = 0`, and the zeros row gives `L = 0`.
+
+Hypotheses: in Lemma H, `H_{2h}(x) = (-4)^h h! L_h^{-1/2}(x²)` and its odd form (RVZ, below (10)), RVZ (9) at weights
+1/2 and 3/2, Jacobi's `Σ n e^{πin²z + πin} = iη³`, and the parity of `H_p` and `e_n`; in Lemma P, Jacobi's
+identities, `θ₃(τ) = e^{-πi/12} η((τ+1)/2)²/η(τ)` in modulus, the `SL₂(ℤ)` invariance of `Im(τ)^{1/2} |η(τ)|²`,
+Chowla–Selberg's values and the real periods; in the laws, `theoremF`'s row and Lemma B's `S_θ = κ L`, the square
+roots `√D`, `√D'` and `√(2y)` of the row, at `z'` and `z₃` the reality of `Z₄(m)` and `v(m)`, and for `X_1` the
+real part of RVZ (23) at `a = 2` (Step 3), with `cos φ_h = ε_h √3/2`.
 
 **`twists-28.md`, Step 5, the first line of (27)** (`ThetaLaws/Ternary/Descent27.lean`, with data from
 `lean/scripts/descent27_tables.py` in `Descent27Data.lean`):
@@ -186,8 +219,6 @@ Burungale–Tian (Theorem 1.1), Burungale–Flach (Corollary 2), Rubin's finiten
 * Steps 1–2 of `twists-45.md`: the modularity of `θ_Q` and the Hecke computations, done in PARI.
 * The period algebra of Step 5, which turns (48) into `7^{m+1} Z² ≡ 2^{6m+3} Λ`; it is real-number algebra.
 * `σ² = -2(-7)^m` at `(p/7) = -1`, which lives in `𝔽_{p²}`; `step6_fourth` takes it as a hypothesis.
-* In `rvz-twists.md`: Lemma H (Hermite and `∂`), Lemma P (periods, Chowla–Selberg) and the passage from
-  Theorem F to the laws; so (41)–(44) themselves are not stated.
 
 **The hypotheses can hold** (`ThetaLaws/Ternary/Models.lean`). A theorem whose hypotheses contradict each other says
 nothing, and a clean build cannot tell:
@@ -200,9 +231,12 @@ nothing, and a clean build cannot tell:
 * `Models.law29_consistent`: `w(1) = 2/3`, `w(d) = J(d) - 2K(d)`, `Λ₊ = c₂ w²/(4(3 - (d/3)))` and
   `Λ₋ = (I - J)²/(4(3 - (n/3)))` satisfy `Waldspurger29`, `Step1w` and `ModSym29` together.
 * `Models.theoremF_model`: an `FHyp` over `ℚ`, with Theorem F's value.
+* `Models.lemmaH_even_model`, `Models.lemmaH_odd_model`, `Models.lemmaH_vanish_model`: Lemma H's hypotheses over `ℚ`.
 * `Models.places27`, `Models.bsd27Odd`, `Models.bsd27Even`, `Models.bsd27Zero`, `Models.law27_consistent`: the
   inputs of (27) at `τ = −1` and in both cases at `τ = 1`, with both answers.
-* Not built in Lean: `Roots` and `Step2Hyp` need a real closed field, which core Lean lacks. They hold in `ℝ`: each
+* Not built in Lean: `Roots`, `Step2Hyp`, `P7Hyp`, `P4Hyp` and `P3Hyp` need a real closed field, which core Lean
+  lacks. `P7Hyp`, `P4Hyp` and `P3Hyp` hold in `ℝ` at the theta and eta values; part E of
+  `proofs/rvz-twists/checks.py` checks the `λ`, Chowla–Selberg's values and the conclusions to 50 digits. `Roots` and `Step2Hyp` hold in `ℝ`: each
   root is the positive root of a positive number, and Step 2's relations solve in turn for `th₃` (from `theta`),
   `Ω⁺`, `Ω⁻`, `L₁`, `L₂`, `c₂` and `g`. `HeckeSum` holds at `S = 0`. `Sturm31F` is an identity that
   `proofs/twists-28/check28.py` tests to `q^400`. `SquareRoot51` is an open identity. `Descent27.Local` holds in
@@ -280,6 +314,7 @@ namespace Rvz
 #print axioms lemmaB_42b
 #print axioms lemmaB_42c
 #print axioms lemmaB_42d
+#print axioms lemmaB_42sum
 #print axioms theoremF
 #print axioms thmF_RVZ
 #print axioms thmF_41
@@ -292,6 +327,39 @@ namespace Rvz
 #print axioms thmF_42b
 #print axioms thmF_42c
 #print axioms thmF_42d
+#print axioms lemmaH_even
+#print axioms lemmaH_odd
+#print axioms lemmaH_vanish
+#print axioms lemmaH_sq
+#print axioms lemmaH_sq_odd
+#print axioms lam_sqrt7
+#print axioms lam_zprime
+#print axioms lam_i
+#print axioms lam_sqrt3
+#print axioms lam_z3
+#print axioms pos_pow_inj
+#print axioms P7Hyp.theta_sq
+#print axioms P7Hyp.eta_cube
+#print axioms P7Hyp.zprime
+#print axioms P7Hyp.ztheta
+#print axioms P4Hyp.theta4
+#print axioms P4Hyp.eta_cube
+#print axioms P4Hyp.omega
+#print axioms P3Hyp.eta_cube
+#print axioms P3Hyp.modulus
+#print axioms P3Hyp.omega
+#print axioms law41
+#print axioms law44a
+#print axioms law44b
+#print axioms law43a
+#print axioms law43b
+#print axioms law43c
+#print axioms law42a
+#print axioms law42b
+#print axioms law42c
+#print axioms law42_zero
+#print axioms law42_one
+#print axioms law42_one_zero
 
 end Rvz
 
@@ -307,6 +375,9 @@ end Rvz
 #print axioms Models.law45_consistent
 #print axioms Models.law29_consistent
 #print axioms Models.theoremF_model
+#print axioms Models.lemmaH_even_model
+#print axioms Models.lemmaH_odd_model
+#print axioms Models.lemmaH_vanish_model
 #print axioms Models.law27_consistent
 
 end ThetaLaws.Ternary

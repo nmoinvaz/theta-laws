@@ -47,14 +47,16 @@ The other hypotheses are not shown consistent.
 | (45) | Steps 5 and 6 | formalized with hypotheses; the period algebra that turns (48) into the hypothesis is not | quadratic reciprocity at 7, Euler's criterion, the second supplement, (48); $`\sigma^2 \equiv -2(-7)^m`$ from sqrt-7.md |
 | (51) | Step 7: the table of $`\kappa`$ and (51) squared | the table formalized; (51) squared equivalent to the square-root identity, which is open | as for (45) |
 | (41)–(44) | Step 2 of Theorem F of rvz-twists.md, part 1 of cases.py, at every row | formalized, at every $`N`$ | — |
-| (41)–(44) | Lemma B, part 2 of cases.py: $`S_\theta = \kappa L`$ at every row | formalized with hypotheses, at every $`p`$ | Hecke's continuation of the lattice sum, as linearity and the substitutions $`\alpha = \pi\beta`$ and $`\alpha = u\beta`$, which the zero sum also satisfies |
+| (41)–(44) | Lemma B, part 2 of cases.py: $`S_\theta = \kappa L`$ at every row, and $`\kappa_+`$ of the sum in (42) at $`\chi = 1`$ | formalized with hypotheses, at every $`p`$ | Hecke's continuation of the lattice sum, as linearity and the substitutions $`\alpha = \pi\beta`$ and $`\alpha = u\beta`$, which the zero sum also satisfies |
 | (41)–(44) | Theorem F at every row | formalized with hypotheses | (⋆), from (23) and (9) of Rodriguez Villegas–Zagier; Step 3, from Hecke's Eisenstein series and their (16) |
-| (41)–(44) | Lemmas H and P, and the step from Theorem F to the laws | not formalized | — |
+| (41)–(44) | Lemmas H and P, and the step from Theorem F to each law, with the sign $`\varepsilon_m`$ and $`g(m) = 0`$ in (42) at $`\chi = 1`$ | formalized with hypotheses, at every $`m`$; Lemma P over any ordered field in place of $`\mathbb R`$ | Hermite–Laguerre, (9) of Rodriguez Villegas–Zagier and Jacobi's $`i\eta^3`$ (Lemma H); Jacobi's identities, the $`\eta`$-quotient of $`\theta_3`$, the invariance of $`\mathrm{Im}(\tau)^{1/2}\lvert\eta\rvert^2`$ and Chowla–Selberg (Lemma P); the reality of $`Z_4(m)`$ and $`v(m)`$; the real part of their (23) at $`a = 2`$ |
 
 Where the formal statements are weaker:
 
 - Lemma B is proved with a certificate on $`\alpha`$ mod 8, not through the class averages of Lemma C.
 - The values $`r`$ of the modular symbols and $`w(1)`$ are entered data, and Lean checks only the algebra built on them.
+- In Lemma H a theta series is a linear sum over its index, and the Hermite and Laguerre polynomials enter only through their cited identities. The laws take Lemma H squared and $`T_f`$ as equations at each point.
+- Lean checks that each $`\lambda`$ of Lemma P is a root of its sextic; part E of checks.py picks the root numerically.
 
 ## Congruences and root numbers
 

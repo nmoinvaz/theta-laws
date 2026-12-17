@@ -2,6 +2,7 @@ import ThetaLaws.Ternary.Biquadratic
 import ThetaLaws.Ternary.Twists29
 import ThetaLaws.Ternary.Twists45
 import ThetaLaws.Ternary.RvzF
+import ThetaLaws.Ternary.RvzH
 import ThetaLaws.Ternary.Descent27
 import ThetaLaws.Weights.Basic
 
@@ -15,6 +16,8 @@ import ThetaLaws.Weights.Basic
 * `law29_consistent`: `w(1) = 2/3`, `w(d) = J(d) - 2K(d)`, `Λ₊ = c₂ w²/(4(3 - (d/3)))` and
   `Λ₋ = (I - J)²/(4(3 - (n/3)))` satisfy `Waldspurger29`, `Step1w` and `ModSym29` together.
 * `theoremF_model`: an `FHyp` over `ℚ`, with Theorem F's value.
+* `lemmaH_even_model`, `lemmaH_odd_model`, `lemmaH_vanish_model`: the hypotheses of Lemma H over `ℚ`, with a
+  one-term or two-term sum, `L_h = id`, and `i = 1`, `c = -1` in the odd case.
 * `places27`, `bsd27Odd`, `bsd27Even`, `bsd27Zero`, `law27_consistent`: the inputs of (27) at `p` and `∞` for
   any `(2/p)` and `τ`, and the cited theorems at `τ = −1` and in both cases at `τ = 1`. `Descent27.Local`
   describes `ℤ₂` and `ℤ₃`, which core Lean does not construct.
@@ -172,6 +175,30 @@ def fhyp : Rvz.FHyp Rat 1 1 1 1 (-4) where
 theorem theoremF_model :
     (-4 : Rat) = 4 * fhyp.pi * fhyp.s2y / (1 * fhyp.sD * fhyp.fact * 1) * (fhyp.pi * fhyp.sD' / (2 * 1)) ^ 1 * fhyp.T :=
   Rvz.theoremF fhyp (by grind) (by grind) (by grind) (by grind)
+
+/-! ## Lemma H -/
+
+/-- **Lemma H, `p = 4`, in a model**: `Σ` of one term, `π = 1`, `y = 2`, `s = 2`, `h! = 2`, `L_h = id`; then
+`θ_{(4)} = 8` and `∂² f = 1/8` -/
+theorem lemmaH_even_model : (8 : Rat) = (-8) ^ 2 * (1 / 8) :=
+  Rvz.lemmaH_even (fun f : Unit → Rat => f ()) (fun _ _ => rfl) (pi := 1) (y := 2) (s := 2) (fh := 2)
+    (fun _ => 1) (fun _ => 1) (fun x => (-4) ^ 2 * 2 * (x * x)) (fun t => t)
+    (by grind) (by grind) (by grind) (fun _ => rfl) (by grind)
+
+/-- **Lemma H, `p = 3`, in a model**: as above with `h! = 1`, `i = 1` and `c = -1`; then `θ_{(3)} = 8` and
+`∂ η³ = -1/2` -/
+theorem lemmaH_odd_model : (8 : Rat) = 2 * (-8) ^ 1 * (-1 / 2) :=
+  Rvz.lemmaH_odd (fun f : Unit → Rat => f ()) (fun _ _ => rfl) (pi := 1) (y := 2) (s := 2) (fh := 1) (i := 1)
+    (c := -1) (fun _ => 1) (fun _ => 1) (fun x => 2 * (-4) ^ 1 * 1 * x * (x * x)) (fun t => t)
+    (by grind) (by grind) (by grind) (by grind) (by grind) (fun _ => rfl) (by grind)
+
+/-- **Lemma H's zeros, in a model**: `n = ±1` on `Bool`, `H(x) = x` odd, `e = 1` -/
+theorem lemmaH_vanish_model :
+    (fun f : Bool → Rat => f true + f false) (fun j => (fun x => x) ((if j then 1 else -1) * 1) * 1) = 0 :=
+  Rvz.lemmaH_vanish (fun f : Bool → Rat => f true + f false) (fun _ _ => by grind) not
+    (fun _ => by simp only [Bool.not_true, Bool.not_false]; grind) (ε := -1) (δ := 1)
+    (fun j => if j then 1 else -1) (fun _ => 1) (fun x => x) (fun j => by cases j <;> grind) (fun _ => by grind)
+    (fun _ => by grind) (by grind)
 
 /-! ## (27) -/
 

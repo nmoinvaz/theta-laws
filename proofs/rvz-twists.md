@@ -12,6 +12,8 @@ The statements are (41) and (44) on [sqrt-7.md](../docs/sqrt-7.md), (42) on [hex
 
 RVZ is Rodriguez Villegas and Zagier, *Square roots of central values of Hecke L-series*, Advances in Number Theory (Kingston, 1991), Oxford Univ. Press 1993, 81–99, read in the [MPI preprint 92-68](https://archive.mpim-bonn.mpg.de/3763/1/preprint_1992_68.pdf), whose equation numbers are used here. The proof is their method: the factorization formula (23) turns a theta value into a derivative of a weight-1 theta series, Hecke's Eisenstein series turn that into a lattice sum, and the lattice sum is the L-value. RVZ do this for $`\psi^{2k-1}`$ over $`\mathbb Q(\sqrt{-d})`$, $`d \equiv 7 \pmod 8`$ prime. Their sequels (Rodriguez Villegas, Duke 72, 1993; Rodriguez Villegas–Yang, Duke 98, 1999) take characters of conductor prime to 2 and fields other than $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-3})`$. None covers these twists, so the step from the lattice sum to the L-value is done here, by a finite exact count.
 
+[Ternary.lean](../lean/ThetaLaws/Ternary.lean) formalizes the proof in Lean: Step 2 and Lemma B at every row, Theorem F, Lemmas H and P, and each law with its constants. The cited formulas of RVZ, Hecke, Jacobi and Chowla–Selberg enter as hypotheses ([lean.md](../docs/lean.md#ternary-forms-and-twists)).
+
 ## Setting
 
 $`K = \mathbb Q(\sqrt{-D})`$ with $`D = 7`$, 4 or 3, so $`K = \mathbb Q(\sqrt{-7})`$, $`\mathbb Q(i)`$ or $`\mathbb Q(\sqrt{-3})`$, of class number 1. $`\mathcal O_K = \mathbb Z[\omega]`$ with $`\omega = (1 + \sqrt{-D})/2`$, or $`\omega = i`$. $`w = 2, 4, 6`$ is the number of units, and $`\varepsilon`$ is the odd primitive character of conductor $`D`$: $`(\cdot/7)`$, $`(-4/\cdot)`$ or $`(\cdot/3)`$.
