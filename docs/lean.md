@@ -12,13 +12,24 @@ Lean does not check that a theorem's hypotheses can be met together; if nothing 
 - Integrality: `ℚ(i)` with the valuation $`v_3(N x)`$, where Theorem V's and Lemma L's settings and every premise of Theorem C\* hold; there Lemma L's bound is attained.
 - Ternary: Euler's criterion is proved; Waldspurger's relation and the modular-symbol values of (45) and (29) hold together; Theorem F has a model over $`\mathbb{Q}`$; the inputs of (27) hold with both answers. `reciprocity.py` tests the formal statements of the other cited reciprocity laws, and `descent27.py` checks the images that the model of $`\mathbb Z_2`$ and $`\mathbb Z_3`$ gives against a direct search.
 - Pairing: models of the numeric structures, with both answers of (67) and of the Ш step of (82). `criteria.py` finds the Hilbert-symbol criteria it cites equal to PARI's.
-- Cubic: the hypotheses of the Poisson phase step hold at $`p = 13`$.
+- Cubic: the hypotheses of the Poisson phase step hold at $`p = 13`$; those of (47) hold in $`\mathbb{Z}`$ with the zero derivation.
 
 The other hypotheses are not shown consistent.
 
 ## Law (19)
 
 [ThetaLaws.lean](../lean/ThetaLaws.lean) maps each theorem to its step of [cubic.md](../proofs/cubic.md): the norms and parities of the Poisson step, its phase, the $`(-2/N\beta)`$ weights, the constants $`c_\varphi`$, the orbit sums, and Hecke's Fourier coefficients term by term up to $`M = 200`$. Hecke's limit and expansion and Poisson summation are hypotheses.
+
+## Law (47)
+
+[Eta27.lean](../lean/ThetaLaws/Eta27.lean) maps each theorem to its step of [cubic.md](../proofs/cubic.md#law-47), and [lean_eta27.txt](../results/lean_eta27.txt) has the axioms and build time. Modular forms are elements of a commutative ring with a derivation, and weights are doubled so that every coefficient is an integer.
+
+| Law | Step | Status | Hypotheses |
+|---|---|---|---|
+| (47) | Step 2: $`\mathcal D^{[n]} F_b = b_n(t)\, G^n F_b`$ and $`\mathcal D^{[n]} F_c = c_n(t)\, G^n F_b`$ | formalized, at every $`n`$ | the derivatives of Step 1 |
+| (47) | Step 3: Zagier's formula for $`\partial^n`$ in terms of $`\mathcal D^{[r]}`$ | formalized, at every $`n`$ | $`D(1/y) = 1/(4\pi y^2)`$ |
+| (47) | Step 6: $`b_n(0) = 0`$ unless $`3 \mid n`$, $`c_n(0) = 0`$ unless $`n \equiv 1 \pmod 3`$ | formalized, at every $`n`$ | — |
+| (47) | Steps 4 to 6: the law | formalized with hypotheses | $`a(\rho_3) = 0`$ and $`E_2^*(\rho_3) = 0`$; the Fricke step 5; $`\partial\eta^3/\eta^3 = E_2^*/8`$ |
 
 ## Ternary forms and twists
 

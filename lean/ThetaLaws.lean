@@ -10,6 +10,7 @@ import ThetaLaws.TwoAdic
 import ThetaLaws.Ternary
 import ThetaLaws.Pairing
 import ThetaLaws.Integrality
+import ThetaLaws.Eta27
 
 /-!
 # The finite arithmetic behind law (19)
@@ -76,4 +77,9 @@ hypotheses hold there, with `h = 7`, `x = 2`.
 * Poisson summation, its Gaussian factor, and `|θ_φ|² = Σ_u φ(u) T_u`.
 * The coefficient checks stop at `M ≤ 200`. The brackets are proved for every `e`, but the multiplicativity
   that joins them to `r(M)` at every `M` is not.
+
+## Law (47)
+
+`ThetaLaws/Eta27.lean` proves Steps 2, 3 and 6 of the proof of (47) in `proofs/cubic.md` at every `n`, with the
+identities of Step 1, the values of Step 4 and the Fricke step 5 as hypotheses.
 -/

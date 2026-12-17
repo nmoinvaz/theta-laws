@@ -319,6 +319,8 @@ with $`(x)_m`$ the rising factorial. In the step from $`n`$ to $`n + 1`$, the te
 
 The same steps for $`F_b`$ alone give $`\partial^n\eta^3/\eta^3(\omega) = (G(\rho_3)/3)^n\, b_n(0)`$, RVZ's second branch as their Theorem 4 has it.
 
+[Eta27.lean](../lean/ThetaLaws/Eta27.lean) proves Steps 2, 3 and 6 in Lean at every $`n`$, and the law from Steps 1, 4 and 5 as hypotheses.
+
 [branch.py](cubic_theta/branch.py) checks each step, each with a failing control. The four identities hold as $`q`$-series to $`q^{599}`$, past Sturm's bound, so they are proved. The law of $`a`$ and of $`f`$ under $`\tau \mapsto -1/3\tau`$ hold at 20 random points, and the derivatives of step 1 at 20 more. Step 2 is checked as polynomials to $`n = 24`$, and step 3 formally to $`n = 6`$, with $`k`$ a variable. $`a(\rho_3)`$, $`E_2^*(\rho_3)`$ and the constant of step 6 are checked to 40 digits. Steps 2 to 4 together are checked through RVZ's Proposition 1: the Taylor coefficients of $`(1 - w)^{-3/2} f\bigl((\rho_3 - \bar\rho_3 w)/(1 - w)\bigr)`$ give $`\partial^n f/f(\rho_3)`$ for $`n \le 24`$, for $`F_b`$ and $`F_b - 2F_c`$. [eta27.py](../laws/eta27.py) checks (47) exactly to $`n = 240`$.
 
 ## The T congruence of (23)

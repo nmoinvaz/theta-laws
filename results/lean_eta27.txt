@@ -1,0 +1,28 @@
+# lean/ThetaLaws/Eta27: build timing and axioms
+
+Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Elaborated with
+`cd lean && lake env lean ThetaLaws/Eta27.lean` on an M5 with 10 cores, at load average 3.99 3.99 5.43:
+
+| Module | Content | Wall | CPU |
+|---|---|---|---|
+| Eta27 | (47): Steps 2, 3 and 6 at every n; the law from Steps 1, 4 and 5 | 1.8 s | 4.5 s |
+
+`rvz_table` is the only `decide +kernel` check.
+
+#print axioms:
+
+'ThetaLaws.Eta27.seq_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Eta27.bn_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Eta27.cn_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Eta27.branch_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Eta27.rvz_table' does not depend on any axioms
+'ThetaLaws.Eta27.seq_deg' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Eta27.step2_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Eta27.step2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Eta27.za_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Eta27.zagier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Eta27.Value.map_par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Eta27.Law47.at_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Eta27.Law47.law47_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Eta27.Law47.law47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Eta27.law47_consistent' depends on axioms: [propext, Quot.sound]
