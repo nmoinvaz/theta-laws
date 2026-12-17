@@ -1,6 +1,7 @@
 import ThetaLaws.TwoAdic.F2
 import ThetaLaws.TwoAdic.F2Rank
 import ThetaLaws.TwoAdic.Floor
+import ThetaLaws.TwoAdic.Lemma9
 import ThetaLaws.TwoAdic.Inert
 import ThetaLaws.TwoAdic.InertData
 import ThetaLaws.TwoAdic.Psi11
@@ -74,6 +75,14 @@ the classes and the Hilbert symbol itself and only checks PARI's values. Every c
 * `Cited`: the hypotheses `burungaleFlach` (Theorem 1), `cassels` (Lemma 5) and `burungaleTian` (Lemma 6).
 * `floor_law`, `at_floor_iff`, `past_floor`: where `L = 0`, `ρ ≥ 1`; where `L ≠ 0`, `v₂(V_u) ≥ f + ρ`, equal to `f`
   exactly at `ρ = 0`.
+
+**Lemma 9 and (120), (121), (126), (128), (129)** (`Lemma9.lean`):
+
+* `QiCited`: the descent sequence with the structure of `Ш[(1+i)^∞]` over `ℤ₂[i]` (`structureDVR`), `cassels`, and
+  `burungaleTian` with Lemma 9 (2).
+* `lemma9`: where `L ≠ 0`, `v₂|Ш| ≥ 2⌊σ/2⌋`, equal to 0 exactly at `σ = 1`; where `L = 0`, `σ ≥ 2`.
+* `law121`, `law126`, `law128`: the laws from Theorem 1, from the BSD line of Section 6, and from Ш a square.
+* `laws_qi_consistent`: `QiCited` at `σ = 1`, at `σ = 3` with `Ш[2^∞] = (𝒪/(1+i))²`, and at `L = 0`.
 
 **The Selmer function `Ψ` of Lemmas 14 and 15** (`Inert.lean`, `Psi11.lean` … `Psi163.lean`):
 
@@ -187,6 +196,8 @@ met together, with `Cited` or `CitedY` at every floor, so none is vacuous.
   `Lemma12Setting`; the splitting `Sel₂ = Sel_(z₇) ⊕ Sel_(z̄₇)` and the `𝔽₄`-structure are `split` and `f4`.
 * The floor `f` or `g` of each line enters through `Cited` and `CitedY`, as in Lemma 15.
 * Lemma 13 at general `k` (the assembly into `R_s`, `R̂_z`) is not formalized.
+* Lemma 10 (`σ' = σ`) and the step from `σ` to `det(L + diag s)` and `rank L` in (108), (109) are not formalized;
+  `law121` is stated with `σ`.
 
 ## Disagreements with the Python
 

@@ -7,6 +7,7 @@
 F2                0.75 s
 F2Rank            0.66 s
 Floor             0.67 s
+Lemma9            0.27 s
 Inert             1.43 s
 InertData         1.62 s
 Psi11           101.38 s
@@ -49,13 +50,23 @@ Lemma12           1.21 s
 Laws12            0.41 s
 Model12          22.66 s
 ModelInert        0.98 s
-total          1618.64 s
+total          1618.91 s
 
 # #print axioms, every theorem of the library
 
 'ThetaLaws.TwoAdic.floor_law' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.TwoAdic.at_floor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.past_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.length_le_sum' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sum_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.sha_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.lemma9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.law121' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.law126' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.law128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.qiModel_cited' does not depend on any axioms
+'ThetaLaws.TwoAdic.qiZero_cited' does not depend on any axioms
+'ThetaLaws.TwoAdic.laws_qi_consistent' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.TwoAdic.tables11_ok' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.psiTab11_0' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.psiTab11_1' depends on axioms: [propext]
@@ -302,7 +313,6 @@ total          1618.64 s
 'ThetaLaws.TwoAdic.sumL_const' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.TwoAdic.sumL_eq_count' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.TwoAdic.sumL_elems_eq' depends on axioms: [propext, Quot.sound]
-'ThetaLaws.TwoAdic.countP_congr' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.countP_allVecs_succ' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.TwoAdic.insertAt_zero' does not depend on any axioms
 'ThetaLaws.TwoAdic.insertAt_succ' does not depend on any axioms
@@ -343,13 +353,11 @@ total          1618.64 s
 'ThetaLaws.TwoAdic.sumy_colMap' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.TwoAdic.rowEv_colMap' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.TwoAdic.primeEv_colMap' depends on axioms: [propext, Quot.sound]
-'ThetaLaws.TwoAdic.sumN_delta'' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.TwoAdic.colT_q' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.colT_p' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.colT_kerB' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.TwoAdic.length_colMap' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.colMap_colMap' depends on axioms: [propext, Quot.sound]
-'ThetaLaws.TwoAdic.colMap_colMap'' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.TwoAdic.colT_kerN' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.rowT_kerN' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.TwoAdic.delRow_q' depends on axioms: [propext, Quot.sound]

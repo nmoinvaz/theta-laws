@@ -115,11 +115,14 @@ Lean found one display false, $`1 - \alpha/2`$ at $`j = 0`$ on weights-2-adic.md
 
 ## Two-adic Selmer groups
 
-[TwoAdic.lean](../lean/ThetaLaws/TwoAdic.lean) maps each theorem to its step of [two-adic.md](../proofs/two-adic.md), and [lean_two-adic.txt](../results/lean_two-adic.txt) has the axioms of all 427 theorems and the build times. Every check is `decide +kernel`. The scripts in [lean/scripts](../lean/scripts) export PARI's local data to Lean.
+[TwoAdic.lean](../lean/ThetaLaws/TwoAdic.lean) maps each theorem to its step of [two-adic.md](../proofs/two-adic.md), and [lean_two-adic.txt](../results/lean_two-adic.txt) has the axioms of all 469 theorems and the build times. Every check is `decide +kernel`. The scripts in [lean/scripts](../lean/scripts) export PARI's local data to Lean.
 
 | Law | Step | Status | Hypotheses |
 |---|---|---|---|
 | (123)–(125) | Theorem 1, Lemmas 5 and 6, the floor | formalized with hypotheses | Burungale–Flach with Lemma 4, Cassels, Burungale–Tian |
+| (120), (121), (126) | Lemma 9 and Section 6: from the structure of $`Ш[(1+i)^\infty]`$ to the laws | formalized with hypotheses | Burungale–Flach with Theorem 1 or the period of Section 6, Cassels, Burungale–Tian; the descent sequence and the structure of finite $`\mathbb Z_2[i]`$-modules; stated with $`\sigma'`$, as Lemma 10 is not formalized |
+| (128), (129) | Section 6: from $`\lvert Ш \rvert`$ a square | formalized with hypotheses | Burungale–Flach with the period of Section 6, Cassels |
+| (108), (109) | the step from $`\sigma`$ to $`\det(L + \mathrm{diag}\, s)`$ and $`\mathrm{rank}\, L`$ | not formalized | — |
 | (64), (69)–(76), (88)–(92) | the Selmer function $`\Psi`$ at $`d = 11, 19, 43, 67, 163`$ | formalized: Lean's $`\Psi`$ equals that of inert1.py at all 16,384 cases of each field | PARI's local data, entered: Gram matrices, $`\sigma`$, classes, images, units |
 | (72), (73), (103)–(107) at $`n = 0`$ | Lemma 7, 320 cases | formalized with hypotheses | PARI's data; the descent with Schaefer's Lemma 3.8; $`\dim \mathrm{Sel}_2 = 2\rho`$ |
 | (64), (74) | Lemma 14 at $`d = 43, 163`$ | formalized with hypotheses | the above; Dedekind–Kummer and Hilbert reciprocity; the parity of $`w`$ |
