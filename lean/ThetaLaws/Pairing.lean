@@ -7,15 +7,18 @@ import ThetaLaws.Pairing.Bridge82
 import ThetaLaws.Pairing.Cone82
 import ThetaLaws.Pairing.Octic
 import ThetaLaws.Pairing.Law82
+import ThetaLaws.Pairing.Law67
 
 /-!
-# The pairing law (82)
+# The pairing laws (82) and (67)
 
 Core Lean only, no Mathlib. `proofs/two-adic-2.md`, Section 10, proves (82) with Fisher's pairing for the
 `√−2`-isogeny, Cassels, Burungale–Flach and Burungale–Tian, and a 2-adic check in `fisher2.py`. This library
 formalizes the parts that are ours: the finite check, the algebra of the cone points, the reciprocity step and the
 deductions that combine the cited results. The cited theorems are hypotheses, fields of structures named after
-their source. Every check is kernel `decide` (`decide +kernel`); no `native_decide`, no `sorry`, no `axiom`.
+their source. Every finite check is `decide` or `decide +kernel`; no `native_decide`, no `sorry`, no `axiom`.
+Law (67), `proofs/two-adic.md` Section 8 with Cassels's pairing, is formalized the same way except its finite check
+(see the section on (67) below).
 
 `ℤ[√−2]` is integer pairs (`Zn.lean`). `K_ν = ℚ₂(√−2)` is an abstract ring `𝒪` with `ν² = −2` (`Model.lean`),
 known through its residues mod `ν^k` and the fields of `Local`: Hensel's lemma (from O'Meara 63:1), the Hilbert
@@ -95,6 +98,26 @@ symbol's symmetry and multiplicativity (Serre III), and the two finite Hilbert c
 * The planes are the tangent planes scaled to be primitive away from 2 and `𝔭`: `L_A` of row (I) is the tangent plane
   divided by `2xλ`, the others are halved. The page allows any such scaling.
 
+## Law (67) (`Law67.lean`), `proofs/two-adic.md`, Section 8
+
+Partly formalized: everything but the finite check of `cassels7.py`.
+
+* `Ring67.e2_eq`, `Ring67.e3_eq`: `−sz⁴ = −10 − z` and `sz̄⁴ = −11 + z`, the constants `cassels7.py` uses.
+* `Ring67.point_on_H1`, `Ring67.point_on_H3`, `Ring67.L1L3_at_point`, `Ring67.beta'_eq`: `(z̄²σ, σ, 0, 1)` is on
+  `D_Λ` and gives `L₁L₃ = sβ'γ`, with `β' = 2β₀ − β` (*Reciprocity*).
+* `norm_gamma`: `N(γ) = 2⁶3⁴`. `quartic_step`: `(σ/𝔓) ≡ (s/𝔭)₄ (mod p)`.
+* `pairing_eq`: `⟨Λ, Λ'⟩ = (s/𝔭)₄ (z₇/𝔭)`, with `CasselsFormula67` (Cassels 1998 §7 as stated by Wang §2.2 and
+  Lemma 2, and Fisher 2022 §1), `Reciprocity67` (the tame symbol at `𝔭` and Hilbert reciprocity in `K` and `M`) and
+  `LocalIdentity67`.
+* `sha67_iff`: `W ≡ 4 (mod 8) ⟺ ⟨Λ, Λ'⟩ = −1`, with `Sha67` (Cassels, Lemmas 5 and 8, Burungale–Tian,
+  Burungale–Flach and (123)).
+* `law67`: `W(p) ≡ 4 (mod 8) ⟺ (√−7/𝔭)₄ = −(z₇/𝔭)`.
+
+**Not formalized**: `LocalIdentity67`, the identity `A_v = R_v` at both places over 2 that `cassels7.py` checks, and
+the points of `D_Λ, D_Λ'` over `ℚ₂` that put `Λ, Λ'` in `Sel₂`. A Lean check needs two new local models (`M_w` is
+ramified over `ℚ₂` at `z₇` and unramified at `z̄₇`), a finite criterion for `(γσ, β)_w` in each, and points of
+`D_Λ(ℚ₂)` over a 2-adic `z` that fix `v₂(L₁L₃)` at a bounded depth.
+
 ## Agreement with the Python check
 
 fisher2.py splits classes of `β` to `ν⁹` and finds a local point per class (32,768 class-B classes per row). Lean uses
@@ -129,3 +152,13 @@ classes per row). Both find the identities at every class, in both rows; there i
 #print axioms ThetaLaws.Pairing.octic_step
 #print axioms ThetaLaws.Pairing.sigma_symbol
 #print axioms ThetaLaws.Pairing.sigma_eq_w
+#print axioms ThetaLaws.Pairing.law67
+#print axioms ThetaLaws.Pairing.pairing_eq
+#print axioms ThetaLaws.Pairing.sha67_iff
+#print axioms ThetaLaws.Pairing.quartic_step
+#print axioms ThetaLaws.Pairing.norm_gamma
+#print axioms ThetaLaws.Pairing.Ring67.e2_eq
+#print axioms ThetaLaws.Pairing.Ring67.e3_eq
+#print axioms ThetaLaws.Pairing.Ring67.point_on_H1
+#print axioms ThetaLaws.Pairing.Ring67.point_on_H3
+#print axioms ThetaLaws.Pairing.Ring67.L1L3_at_point

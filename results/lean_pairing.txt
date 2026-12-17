@@ -1,5 +1,6 @@
 # lean/ThetaLaws/Pairing: build timings and #print axioms
-# Lean 4 v4.34.1, core only, no Mathlib. Every check is `decide +kernel`; no native_decide, no sorry, no axiom.
+# Lean 4 v4.34.1, core only, no Mathlib. Every finite check is `decide` or `decide +kernel`; no native_decide, no sorry,
+# no axiom.
 # Timings: `lake env lean ThetaLaws/Pairing/<Module>.lean`, one module at a time, on a 10-core M5 shared with other
 # jobs (load average about 105). Check82 is the `lake build ThetaLaws.Pairing.Check82` run, at the same load.
 
@@ -7,13 +8,14 @@ Zn           1.03 s
 Lw           5.87 s
 Model        1.57 s
 Local82      1.16 s
-Check82    872.00 s   (418 s user; 16 kernel decides over 32,768 classes per row, and the control)
+Check82    872.00 s   (418 s user; 8 kernel decides per row of 32,768 classes, and the control)
 Cone82       4.28 s
 Bridge82     3.99 s
 Octic        1.23 s
 Law82        1.47 s
+Law67        2.17 s
 Pairing      0.56 s
-total      893.16 s
+total      895.33 s
 
 # #print axioms, from ThetaLaws/Pairing.lean
 
@@ -44,3 +46,13 @@ total      893.16 s
 'ThetaLaws.Pairing.octic_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Pairing.sigma_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Pairing.sigma_eq_w' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Pairing.law67' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.pairing_eq' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Pairing.sha67_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.quartic_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.norm_gamma' does not depend on any axioms
+'ThetaLaws.Pairing.Ring67.e2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.Ring67.e3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.Ring67.point_on_H1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.Ring67.point_on_H3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.Ring67.L1L3_at_point' depends on axioms: [propext, Classical.choice, Quot.sound]
