@@ -375,3 +375,45 @@ D_Λ' has a point at every class of λ ≡ 1 mod 4 mod 2^8 at z̄₇: True
 (★) holds with c = 1 at both places
 direct pairing at the 2350 primes 𝔭 = (λ), λ ≡ 1 mod 4, of norm below 100000: -1 at 1198; (s/𝔭)₄ (z/𝔭) differs at 0
 controls: (s/𝔭)₄ (z̄/𝔭) matches at 1146 of 2350, (s/𝔭)₄ alone at 1156 of 2350
+# proofs/two_adic/inert2.py
+d = 11: G_d is the quartic of α; at all 140 𝔫 tried, Ψ = dim Sel₂, G_d has four roots by the rule, p_i mod 4 and λ_i³ mod 4 are read from c, and X of (75) is X_Ψ times the twist
+  (70): 256 cases, against at 0
+  (88): 4096 cases, against at 0
+  (69) with the first line of (89): 1024 cases, a sign ν on 128 classes mod 4√−d over all 8 generators, forced at 128; failures 0
+  (89), second line: 1024 cases, a sign ν on 128 classes mod 4√−d over all 8 generators, forced at 128; failures 0
+  (89), third line: 2048 cases, a sign ν on 256 classes mod 4√−d over all 8 generators, forced at 256; failures 0
+  (75), first line, with (65): 4096 cases, a sign ν on 32 classes mod 4 over all 8 generators, forced at 32; failures 0
+  (75), second line: 4096 cases, a sign ν on 32 classes mod 4 over all 8 generators, forced at 32; failures 0
+  (91): 64 cases, a sign ν on 32 classes mod 4 over all 8 generators, forced at 32; failures 0
+d = 19: G_d is the quartic of α; at all 140 𝔫 tried, Ψ = dim Sel₂, G_d has four roots by the rule, p_i mod 4 and λ_i³ mod 4 are read from c, and X of (75) is X_Ψ times the twist
+  (70): 256 cases, against at 0
+  (88): 4096 cases, against at 0
+  (69) with the first line of (89): 1024 cases, a sign ν on 128 classes mod 4√−d over all 8 generators, forced at 128; failures 0
+  (89), second line: 1024 cases, a sign ν on 128 classes mod 4√−d over all 8 generators, forced at 128; failures 0
+  (89), third line: 2048 cases, a sign ν on 256 classes mod 4√−d over all 8 generators, forced at 256; failures 0
+  (75), first line, with (65): 4096 cases, a sign ν on 32 classes mod 4 over all 8 generators, forced at 32; failures 0
+  (75), second line: 4096 cases, a sign ν on 32 classes mod 4 over all 8 generators, forced at 32; failures 0
+  (91): 64 cases, a sign ν on 32 classes mod 4 over all 8 generators, forced at 32; failures 0
+d = 67: G_d is the quartic of α; at all 140 𝔫 tried, Ψ = dim Sel₂, G_d has four roots by the rule, p_i mod 4 and λ_i³ mod 4 are read from c, and X of (75) is X_Ψ times the twist
+  (70): 256 cases, against at 0
+  (88): 4096 cases, against at 0
+  (69) with the first line of (89): 1024 cases, a sign ν on 128 classes mod 4√−d over all 8 generators, forced at 128; failures 0
+  (89), second line: 1024 cases, a sign ν on 128 classes mod 4√−d over all 8 generators, forced at 128; failures 0
+  (89), third line: 2048 cases, a sign ν on 256 classes mod 4√−d over all 8 generators, forced at 256; failures 0
+  (75), first line, with (65): 4096 cases, a sign ν on 32 classes mod 4 over all 8 generators, forced at 32; failures 0
+  (75), second line: 4096 cases, a sign ν on 32 classes mod 4 over all 8 generators, forced at 32; failures 0
+  (91): 64 cases, a sign ν on 32 classes mod 4 over all 8 generators, forced at 32; failures 0
+d = 43: G_d is the quartic of α; at all 140 𝔫 tried, Ψ = dim Sel₂, G_d has four roots by the rule, p_i mod 4 and λ_i³ mod 4 are read from c, and X of (75) is X_Ψ times the twist
+  (71), first line: 64 cases, a sign ν on 32 classes mod 4√−d over all 8 generators, forced at 32; failures 0
+  (71), second line: 16 cases, against at 0
+  (90): 256 cases, against at 0
+  (76), first line, with (66): 1024 cases, a sign ν on 8 classes mod 4 over all 8 generators, forced at 8; failures 0
+  (76), second line: 1024 cases, a sign ν on 8 classes mod 4 over all 8 generators, forced at 8; failures 0
+  (92): 16 cases, a sign ν on 8 classes mod 4 over all 8 generators, forced at 8; failures 0
+d = 163: G_d is the quartic of α; at all 140 𝔫 tried, Ψ = dim Sel₂, G_d has four roots by the rule, p_i mod 4 and λ_i³ mod 4 are read from c, and X of (75) is X_Ψ times the twist
+  (71), first line: 64 cases, a sign ν on 32 classes mod 4√−d over all 8 generators, forced at 32; failures 0
+  (71), second line: 16 cases, against at 0
+  (90): 256 cases, against at 0
+  (76), first line, with (66): 1024 cases, a sign ν on 8 classes mod 4 over all 8 generators, forced at 8; failures 0
+  (76), second line: 1024 cases, a sign ν on 8 classes mod 4 over all 8 generators, forced at 8; failures 0
+  (92): 16 cases, a sign ν on 8 classes mod 4 over all 8 generators, forced at 8; failures 0

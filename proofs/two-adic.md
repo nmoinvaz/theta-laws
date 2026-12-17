@@ -22,6 +22,7 @@ The statements are on the pages listed in the [README](../README.md#1-laws), and
 | (108), (109), (120), (121) | proved, citing Burungale–Flach and Burungale–Tian | Theorem 1, Lemmas 9 and 10, [qi_selmer.py](two_adic/qi_selmer.py) |
 | (67) | proved, citing Cassels, Burungale–Flach and Burungale–Tian | Section 8, Lemma 8, [cassels7.py](two_adic/cassels7.py) |
 | (68) | proved, citing Burungale–Flach and Burungale–Tian | Lemma 11, Section 8 |
+| (69)–(71), (75), (76), (88)–(92) | proved, citing Burungale–Flach and Burungale–Tian | (125), Lemmas 14 and 15, [inert2.py](two_adic/inert2.py) |
 | the rest of the scope | no route found | Section 9 |
 
 One statement fails at an edge: the formula for $`a`$ in (126) at $`D = -1`$, Section 6.
@@ -48,7 +49,7 @@ Here $`w = \pm 1`$ where $`k_3`$ is even and $`w = \pm\sqrt{-d}`$ where it is od
 \chi_D((\beta)) = \Bigl(\frac{\beta}{\mathfrak n}\Bigr) \Bigl(\frac{\beta}{\sqrt{-d}}\Bigr)^{v_{\sqrt{-d}}(D)} \prod_{v \mid 2} (D, \beta)_v .
 ```
 
-Let $`\varepsilon'_u(\beta) = \prod_{v \mid 2d} (u, \beta)_v`$, an even quadratic character with $`\varepsilon'_u(\lambda) = (u/\mathfrak p)`$ at every generator of every split $`\mathfrak p`$. Write $`D = uy`$. As $`(u, \beta)_{\sqrt{-d}} = (\beta/\sqrt{-d})^{v(u)}`$, $`\psi_E\chi_D = \varphi_u`$ comes down to the following.
+Let $`\varepsilon'_u(\beta) = \prod_{v \mid 2d} (u, \beta)_v`$, an even quadratic character with $`\varepsilon'_u(\lambda) = (u/\mathfrak p)`$ at every generator of every split $`\mathfrak p`$. Write $`D = uy`$. As $`(u, \beta)_{\sqrt{-d}} = (\beta/\sqrt{-d})^{v(u)}, \psi_E\chi_D = \varphi_u`$ comes down to the following.
 
 - $`d = 7`$. $`\varepsilon_u = \varepsilon'_u`$, as both are even and agree at all split primes. $`y \equiv 1 \pmod 4`$ in $`K_{z_7} = \mathbb Q_2`$, and in $`K_{\bar z_7}`$, $`y = N(y)/\bar y`$ with $`N(y) = 7^{[k_3 \text{ odd}]}\prod p_i \equiv 1 \pmod 4`$. A unit $`\equiv 1 \pmod 4`$ of $`\mathbb Q_2`$ pairs trivially with units, so the product over $`v \mid 2`$ is 1. The exponent $`1 + v(y) \equiv [k_3 \text{ even}]`$ of $`(\cdot/\sqrt{-7})`$ is that of (93).
 - Inert fields. The same, with 2 inert: $`y \in \pi_{\mathfrak n}^{-2}(1 + 4\mathcal O)`$, which pairs trivially with units as $`K_2(\sqrt{1 + 4a})/K_2`$ is unramified. The exponent of $`\sqrt{-d}`$ in $`\pi_{\mathfrak n}^3 \bmod 4`$ is the number of $`p_i \equiv 3 \pmod 4`$, as $`N(\lambda^3) = p^3`$.
@@ -56,7 +57,7 @@ Let $`\varepsilon'_u(\beta) = \prod_{v \mid 2d} (u, \beta)_v`$, an even quadrati
 - $`\mathbb Q(i)`$. Evaluate both sides at the primary generator $`\beta`$ of an odd ideal. $`(u, \beta)_{1+i} = \varepsilon_u(\beta)`$, as both are characters of the primary classes equal at primary primes. $`(\pi_{\mathfrak n}, \beta)_{1+i} = 1`$, as the Hilbert pairing is trivial on $`1 + (1+i)^3\mathcal O`$ (bridge.py checks the 16 pairs of classes); this is quadratic reciprocity in $`\mathbb Z[i]`$.
 - $`\mathbb Q(\sqrt{-2})`$. $`\varphi_u/\psi_E = \varepsilon_u \varepsilon_E^{[k_3 \text{ odd}]} (\cdot/\mathfrak n)`$ is quadratic, unramified outside $`2\mathfrak n`$ and ramified at each $`\mathfrak p_i`$, so it is $`\chi_D`$ with $`D = ux\pi_{\mathfrak n}`$ for a 2-unit $`x`$. Then $`(x\pi_{\mathfrak n}, \beta)_{\sqrt{-2}} = \varepsilon_E(\beta)^{[k_3 \text{ odd}]}`$ at odd $`\beta`$, which fixes the class of $`x\pi_{\mathfrak n}`$ up to the unramified class. ∎
 
-**Lemma 2 (local data).** At $`\mathfrak p_i`$, $`E_D`$ is minimal of type $`I_0^*`$, with conductor exponent 2, $`v(\Delta) = 6`$ and Tamagawa number $`1 + r_i, r_i`$ the number of roots of $`h`$ mod $`p_i`$. It is good at every place prime to $`2d\mathfrak n`$. At the places over 2 and $`d`$ its data depend only on the class of $`D`$ in $`K_v^*/K_v^{*2}`$.
+**Lemma 2 (local data).** At $`\mathfrak p_i, E_D`$ is minimal of type $`I_0^*`$, with conductor exponent 2, $`v(\Delta) = 6`$ and Tamagawa number $`1 + r_i, r_i`$ the number of roots of $`h`$ mod $`p_i`$. It is good at every place prime to $`2d\mathfrak n`$. At the places over 2 and $`d`$ its data depend only on the class of $`D`$ in $`K_v^*/K_v^{*2}`$.
 
 *Proof.* $`p_i > 3`$ is prime to the conductor of $`E`$ and $`v_{\mathfrak p_i}(D) = 1`$, so $`E_D`$ is a ramified quadratic twist of a good curve there: $`I_0^*`$, minimal as $`6 < 12`$. The cubic of Tate's algorithm is $`D^{-3}`$ times $`h`$ at $`x/D`$, with $`r_i`$ roots. At other odd places $`D`$ is a unit. $`E_{Dc^2} \cong E_D`$. ∎
 
@@ -74,7 +75,7 @@ So $`r_i = 3`$ at $`d = 7`$, over $`\mathbb Q(\sqrt{-3})`$ and over $`\mathbb Q(
 
 [Burungale and Flach](https://arxiv.org/abs/2206.09874), Corollary 1 and the remark after it: an $`E'/K`$ with CM by $`\mathcal O_K`$ and $`L(E'/K, 1) \ne 0`$ has $`E'(K)`$ and Ш finite, and $`L(E'/K, 1)/\Omega(E') = |Ш| \prod_v c_v / |E'(K)|^2`$. The proof is uniform in the prime, 2 included.
 
-[Burungale and Tian](https://arxiv.org/abs/2506.03465), Theorem 1.1: for $`E'`$ over an imaginary quadratic $`K`$ with CM by an order of $`K`$, and any prime $`p`$, $`\mathrm{corank}\, \mathrm{Sel}_{p^\infty}(E'/K) = 0`$ implies $`L(E'/K, 1) \ne 0`$.
+[Burungale and Tian](https://arxiv.org/abs/2506.03465), Theorem 1.1: for $`E'`$ over an imaginary quadratic $`K`$ with CM by an order of $`K`$, and any prime $`p, \mathrm{corank}\, \mathrm{Sel}_{p^\infty}(E'/K) = 0`$ implies $`L(E'/K, 1) \ne 0`$.
 
 **Theorem 1.** Where $`L(\varphi_u, 1) \ne 0`$,
 
@@ -94,7 +95,7 @@ By Lemma 2 the factor at $`v \mid 2d`$ is a function of the class of $`D`$ there
 | (125) | $`v_2(V_u) = 1 + a + [k_3 \equiv b] + n + \tfrac12 v_2\lvert Ш\rvert`$ | 5 fields, 8 units, 2 parities, 4 classes |
 | (124) | $`v_2(Y_u) = 2k + f_u + v_2\lvert Ш\rvert, f_u`$ of (124) | 8 units, 2 parities, 4 classes |
 | (120), (121) | $`v_2(V_u) = k + f_u + \tfrac12 v_2\lvert Ш\rvert, f_u`$ of (121) | 4 units, 2 parities, 2 classes |
-| (77)–(80) | $`v_2(V_u) = k_1 + \lfloor k_3/2 \rfloor + \delta_u + \tfrac12 v_2\lvert Ш\rvert`$, $`\delta_u`$ the shift of each line | 4 units, 2 parities, 2 classes |
+| (77)–(80) | $`v_2(V_u) = k_1 + \lfloor k_3/2 \rfloor + \delta_u + \tfrac12 v_2\lvert Ш\rvert, \delta_u`$ the shift of each line | 4 units, 2 parities, 2 classes |
 
 At $`\sqrt{-d}, f_v/4 - \delta_v/12 = 0`$ in every class met, and every $`c_v`$ is a power of 2 but $`c_2 = 3`$ at some classes over $`\mathbb Q(\sqrt{-3})`$, where the value $`Y_u`$ is linear in $`V^2`$. So each value is an integer where $`L \ne 0`$, as $`|Ш|`$ is a square. With $`k = 1`$ this gives $`W(p) \in \mathbb Z`$ in (58) and $`n(p) \in \mathbb Z`$ in (55), the latter with $`n(p)^2 = |Ш|`$.
 
@@ -114,17 +115,17 @@ At $`\sqrt{-d}, f_v/4 - \delta_v/12 = 0`$ in every class met, and every $`c_v`$ 
 
 **Lemma 7.** At $`n = 0, \dim \mathrm{Sel}_2(E_D/K)`$ depends only on $`u, k_3 \bmod 2, \sigma`$ and the class of $`y = w\pi_{\mathfrak n}`$ at 2, which is $`1`$ or $`1 + 4\omega`$.
 
-*Proof.* As in [heegner35.py](../laws/heegner35.py), $`\mathrm{Sel}_2`$ is the group of S-units $`\alpha`$ of $`L`$ mod squares with $`N_{L/K}(\alpha)`$ a square, in the local images. At $`n = 0`$ each $`\mathfrak p_i`$ is inert in $`L`$, with prime $`\lambda_i\mathcal O_L`$ of degree 3. The norm condition makes $`v(\alpha)`$ even there, so $`\lambda_i`$ drops out. A unit of the unramified cubic extension of $`K_{\mathfrak p_i}`$ is a square exactly where its norm is, so the condition at $`\mathfrak p_i`$ holds. What is left is the $`\{2, \sqrt{-d}\}`$-units of $`L`$, which do not depend on $`\mathfrak n`$, and the local images at 2 and $`\sqrt{-d}`$, which depend only on the classes of $`D = uy`$ there (Lemma 2). At $`\sqrt{-d}`$, $`y = \sigma\sqrt{-d}^{\,v}\pi_{\mathfrak n}`$ with $`v = [k_3 \text{ odd}]`$, and $`(\sigma\pi_{\mathfrak n}/\sqrt{-d}) = \sigma`$ as $`(\lambda_i/\sqrt{-d}) = 1`$. At 2, $`y \in \pi_{\mathfrak n}^{-2}(1 + 4\mathcal O)`$. ∎
+*Proof.* As in [heegner35.py](../laws/heegner35.py), $`\mathrm{Sel}_2`$ is the group of S-units $`\alpha`$ of $`L`$ mod squares with $`N_{L/K}(\alpha)`$ a square, in the local images. At $`n = 0`$ each $`\mathfrak p_i`$ is inert in $`L`$, with prime $`\lambda_i\mathcal O_L`$ of degree 3. The norm condition makes $`v(\alpha)`$ even there, so $`\lambda_i`$ drops out. A unit of the unramified cubic extension of $`K_{\mathfrak p_i}`$ is a square exactly where its norm is, so the condition at $`\mathfrak p_i`$ holds. What is left is the $`\{2, \sqrt{-d}\}`$-units of $`L`$, which do not depend on $`\mathfrak n`$, and the local images at 2 and $`\sqrt{-d}`$, which depend only on the classes of $`D = uy`$ there (Lemma 2). At $`\sqrt{-d}, y = \sigma\sqrt{-d}^{\,v}\pi_{\mathfrak n}`$ with $`v = [k_3 \text{ odd}]`$, and $`(\sigma\pi_{\mathfrak n}/\sqrt{-d}) = \sigma`$ as $`(\lambda_i/\sqrt{-d}) = 1`$. At 2, $`y \in \pi_{\mathfrak n}^{-2}(1 + 4\mathcal O)`$. ∎
 
 [inert0.py](two_adic/inert0.py) builds $`\mathrm{Sel}_2`$ with the local images of heegner35.py at all 320 cases: five fields, 8 units, 2 parities, 2 signs $`\sigma`$ and 2 classes at 2. Each image is found by a search for points and has the order of $`E_D(K_v)/2`$, 4 at both places, so it is the whole image. At every case, $`\rho = 0`$ exactly where the table's rule holds, at both classes at 2, and $`\rho \ge 1`$ at every case of the 24 classes the table leaves out. In (73), $`\pi_{\mathfrak n}^3 \equiv \sigma(-d)^{k_3/2} \equiv \sigma \pmod 4`$. ∎
 
-**(74).** At $`d = 43, 163`$ and $`u = 1`$, $`c = 1`$ for $`U`$ and $`c = 2`$ for $`W`$. inert0.py gives $`\rho \ge 1`$ at every case at $`n = 0`$, and $`\rho = 2`$ at $`k_3`$ even with $`\sigma = -1`$. With (125):
+**(74).** At $`d = 43, 163`$ and $`u = 1, c = 1`$ for $`U`$ and $`c = 2`$ for $`W`$. inert0.py gives $`\rho \ge 1`$ at every case at $`n = 0`$, and $`\rho = 2`$ at $`k_3`$ even with $`\sigma = -1`$. With (125):
 
 - $`v_2(U) \ge 2, v_2(W) \ge 3`$ at every $`\mathfrak n`$.
 - $`g`$ of (64) has 0 or 4 roots mod $`p_i`$ exactly where $`h`$ has three, so no root mod two or more $`p_i`$ gives $`n \ge 2`$: $`8 \mid U, 16 \mid W`$.
 - $`\pi_{\mathfrak n}^3 \equiv -1`$ is $`\sigma = -1`$, which gives $`16 \mid W`$ at $`n = 0`$, and $`n \ge 2`$ gives it too.
 
-**Lemma 14.** At $`d = 43, 163`$, $`u = 1`$ and $`n = 1`$, let $`\mathfrak p_i`$ be the prime that splits in $`L`$. Then $`\rho = 0`$ exactly where $`g`$ of (64) has no root mod $`p_i`$ and, at $`k_3`$ even, $`\pi_{\mathfrak n}^3 \equiv 1 \pmod 4`$.
+**Lemma 14.** At $`d = 43, 163, u = 1`$ and $`n = 1`$, let $`\mathfrak p_i`$ be the prime that splits in $`L`$. Then $`\rho = 0`$ exactly where $`g`$ of (64) has no root mod $`p_i`$ and, at $`k_3`$ even, $`\pi_{\mathfrak n}^3 \equiv 1 \pmod 4`$.
 
 *Proof.* As in Lemma 7, the $`\mathfrak p_j`$ inert in $`L`$ drop out. Let $`\mathfrak P_m = \sigma^{m-1}\mathfrak P_1`$ be the primes of $`L`$ over $`\mathfrak p_i`$, and $`\varpi`$ a generator of $`\mathfrak P_1`$ with norm $`\lambda_i`$. Then $`\mathrm{Sel}_2`$ lies in the span of the $`\{2, \sqrt{-d}\}`$-units of $`L`$ and the $`\sigma^{m-1}\varpi`$. It is cut out by the norm and the images at 2, $`\sqrt{-d}`$ and $`\mathfrak p_i`$, the last spanned by the images of $`E_D[2]`$. By reciprocity, every symbol at $`\mathfrak P_m`$ is a Hilbert symbol at the prime over 2, given the class $`c`$ of $`\varpi`$ there, except three:
 
@@ -138,6 +139,39 @@ $`\theta - \sigma\theta, \theta - \sigma^2\theta`$ have valuation 1 at each prim
 
 With (125), $`v_2(U) = 2, v_2(W) = 3`$ exactly where $`\rho = 0`$, so Lemma 14 gives the rest of (74). ∎
 
+**Lemma 15.** At every inert field, with $`u = 1, n = 1`$ and $`\mathfrak p_i`$ the prime that splits in $`L, \dim \mathrm{Sel}_2`$ is the function of $`c, b, s, X, w, \tau`$ of Lemma 14, whose proof uses nothing of 43 and 163 outside the roots of $`g`$. In these data:
+
+```math
+\begin{aligned}
+&G_d \text{ has four roots mod } p_i \iff (\alpha_1\alpha_2/\mathfrak P) = (\alpha_1\alpha_3/\mathfrak P) = 1, && \text{roots } \pm\beta_1 \pm \beta_2 \pm \beta_3 \text{ of sign product } 1,\ \beta_k = \sqrt{\alpha_i}\sqrt{\alpha_j} \\
+& && \alpha \text{ a generator of } \mathfrak a \text{ or its product with the unit, } d = \mathfrak a^2\mathfrak b \text{ in the cubic field} \\
+&\lambda_i = \varpi\,\sigma\varpi\,\sigma^2\varpi, \quad \pi_{\mathfrak n} \equiv wy \text{ at } 2, && y = 1 \text{ or } 1 + 4\omega \text{ by } \tau \\
+&X' = \prod_{j \ne i} (\lambda_i/\mathfrak p_j) = X\, (\lambda_i, \pi_{\mathfrak n}/\lambda_i)_2, && p_i \equiv 3 \pmod 4, \ X' = X \text{ at } p_i \equiv 1, \ X' \text{ the } X \text{ of (75)} \\
+&\varepsilon\varpi \text{ has classes } c\,c(\varepsilon),\ b\,b(\varepsilon) \text{ and spin } s\,(\sigma\varepsilon, \varpi)_2, && \varepsilon \in \mathcal O_L^*
+\end{aligned}
+```
+
+*Proof.* An element of $`\mathrm{Gal}(L(\beta_1, \beta_2)/L)`$ but 1 flips two signs, so it moves every root. The other primes of the discriminant of $`G_d`$ are inert in $`K`$. By reciprocity the symbols are functions of $`c, b`$, and the class of $`\lambda_i`$ at 2 gives $`p_i, \lambda_i^3 \bmod 4`$. The third line is quadratic reciprocity in $`K`$, and the last holds as $`\sigma\varepsilon`$ is a unit.
+
+[inert2.py](two_adic/inert2.py) checks the function, the root rule, the classes and the twist against the descent and Legendre symbols at 140 twists per field. It then takes $`\rho`$ at all 32,768 cases of the data and, for each law, solves for a sign $`\nu`$ over the cases of its setting and all eight generators:
+
+```math
+\begin{aligned}
+&\text{(70), (88)} && d = 11, 19, 67,\ w = 1 && \rho = 0 \iff G_d \text{ has no root} \\
+&\text{(69), (89)} && w = -1, \text{ each line} && \rho = 0 \iff sX' = \nu(\varpi \bmod 4\sqrt{-d}) \\
+&\text{(75)} && k_3 \text{ odd, each line} && \rho = 0 \iff sX' = \nu(\varpi \bmod 4) \\
+&\text{(91)} && w = 1,\ G_d \text{ with four roots} && \rho \ge 2 \text{ wherever } s = \nu(\varpi \bmod 4) \\
+&\text{(71), first line} && d = 43, 163,\ w = 1 && \rho \ge 2 \text{ wherever } s = \nu(\varpi \bmod 4\sqrt{-d}) \\
+&\text{(71), second line, (90)} && w = -1,\ G_d \text{ with four roots} && \rho \ge 2 \\
+&\text{(76)} && k_3 \text{ odd, each line} && \rho \ge 2 \text{ wherever } sX' = \nu(\varpi \bmod 4) \\
+&\text{(92)} && w = -1,\ G_d \text{ with four roots} && \rho \ge 3 \text{ wherever } s = \nu(\varpi \bmod 4)
+\end{aligned}
+```
+
+In each the other sign fails at some case, so $`\nu`$ is forced at every class. ∎
+
+**(69)–(71), (75), (76), (88)–(92).** By (125), at $`n = 1, v_2(W) \ge 3`$ and $`v_2(U) \ge 2`$, with equality exactly where $`\rho = 0`$, and elsewhere the value is 0 or $`v_2`$ is at least the floor plus $`\rho`$. With Lemma 15 that is each law. One solve covers (69) and the first line of (89), so they share their sign. (65) is the first line of (75) at one prime, and both decide $`\rho = 0`$, so its sign is $`\nu`$ at every class that holds a prime. The fits of (66), (71), (76), (91) and (92) took each sign from values below the power claimed, where $`\rho`$ is below the bound in the block and so the spin is not $`\nu`$. So each fit agrees with $`\nu`$ wherever it is defined. ∎
+
 ## 4. One prime
 
 **Lemma 8.** At $`d = 7`$ and $`k = 1, \dim \mathrm{Sel}_2(E_D/K)`$ depends only on $`u`$ and the classes of $`\lambda`$ in $`\mathbb Q_2^*/\mathbb Q_2^{*2}`$ at $`z_7, \bar z_7`$.
@@ -146,7 +180,7 @@ With (125), $`v_2(U) = 2, v_2(W) = 3`$ exactly where $`\rho = 0`$, so Lemma 14 g
 
 [oneprime7.py](two_adic/oneprime7.py) finds a prime in each of the 16 classes and prints $`\rho`$ there for all 16 units. As a control, the 16 values agree at the first 20 primes of each class, 320 primes in all.
 
-**(52) and (53) at $`d = 7`$.** Here $`p \equiv 3 \pmod 4`$, $`u = 1`$ and $`k_3 = 1`$, so $`\varphi = \varphi_1, U(p) = V_1(\mathfrak p)`$. $`H(p) = U(p)`$, as $`\Omega = 7^{1/4}|\eta(z_7)|^2`$ by the Chowla–Selberg formula, which bridge.py checks to 38 digits. oneprime7.py gives $`\rho = 0`$ at all 8 classes with $`p \equiv 3 \pmod 4`$. So $`L(\varphi, 1) \ne 0`$ by Lemma 6, and Theorem 1 with $`f_1 = -1, c_{\mathfrak p} = 4`$ and torsion of order 4 gives $`U(p)^2 = |Ш(E_D/K)|`$, odd by Lemma 5. $`E_D`$ is good at 2 and $`\sqrt{-7}`$, so $`D`$ is the $`\gamma`$ of (53), and this is its BSD line $`U(p)^2 = 4t_{\mathfrak p}|Ш|/|E_\gamma(K)_{\mathrm{tors}}|^2`$. ∎
+**(52) and (53) at $`d = 7`$.** Here $`p \equiv 3 \pmod 4, u = 1`$ and $`k_3 = 1`$, so $`\varphi = \varphi_1, U(p) = V_1(\mathfrak p)`$. $`H(p) = U(p)`$, as $`\Omega = 7^{1/4}|\eta(z_7)|^2`$ by the Chowla–Selberg formula, which bridge.py checks to 38 digits. oneprime7.py gives $`\rho = 0`$ at all 8 classes with $`p \equiv 3 \pmod 4`$. So $`L(\varphi, 1) \ne 0`$ by Lemma 6, and Theorem 1 with $`f_1 = -1, c_{\mathfrak p} = 4`$ and torsion of order 4 gives $`U(p)^2 = |Ш(E_D/K)|`$, odd by Lemma 5. $`E_D`$ is good at 2 and $`\sqrt{-7}`$, so $`D`$ is the $`\gamma`$ of (53), and this is its BSD line $`U(p)^2 = 4t_{\mathfrak p}|Ш|/|E_\gamma(K)_{\mathrm{tors}}|^2`$. ∎
 
 **(55).** $`n(p) = V_1(\mathfrak p)`$ at $`k_1 = 0, k_3 = 1`$, which is (78) with an empty matrix, and $`n(p)^2 = |Ш|`$ by Theorem 1. Lemma 13 gives $`\mathrm{Sel}_2(E_D/K) = E_D(K)[2]`$, so $`L \ne 0`$ by Lemma 6, and $`n(p)`$ is odd at every $`p \equiv 3 \pmod 8`$. [oneprime2.py](two_adic/oneprime2.py) checks this by the 2-isogeny descent at the four classes of $`D`$ at $`\sqrt{-2}`$. ∎
 
@@ -161,13 +195,13 @@ With (125), $`v_2(U) = 2, v_2(W) = 3`$ exactly where $`\rho = 0`$, so Lemma 14 g
 
 *Proof.* $`2 = -i(1+i)^2`$, so $`Ш[2^\infty] = Ш[(1+i)^\infty]`$. (1) $`E_D(K) = E_D[2] \cong \mathcal O/(1+i)^2`$ by Lemma 3, so $`E_D(K)/(1+i)`$ has dimension 1 and $`\dim Ш[1+i] = \sigma' - 1 =: m`$. $`\mathbb Z_2[i]`$ is a discrete valuation ring, so $`Ш[(1+i)^\infty] \cong \bigoplus_{j \le m} \mathcal O/(1+i)^{a_j}`$ with $`a_j \ge 1`$, of order $`2^{\sum a_j}`$, a square. So $`\sum a_j`$ is even and at least $`m`$, hence at least $`2\lfloor \sigma'/2 \rfloor`$. (2) $`E_D(K)/(1+i) \subset \mathrm{Sel}_{1+i}`$ forces rank 0 and $`Ш[1+i] = 0`$, so $`\mathrm{Sel}_{2^\infty} = 0`$ and Burungale–Tian applies. ∎
 
-With Theorem 1, (121) holds with $`\sigma'`$ in place of $`\sigma`$, and $`v_2(V_u) = k + f_u`$ exactly where $`\sigma' = 1`$, which is (120). The linear algebra of the page then gives (108) and (109). $`L\mathbf 1 = 0`$, so at $`u \ne 1, s = (L + \mathrm{diag}\, s)\mathbf 1`$ is in the column space and $`\sigma = 1 \iff \det(L + \mathrm{diag}\, s) = 1`$. At $`u = 1`$, $`k_5`$ odd, $`L`$ is symmetric by quadratic reciprocity in $`\mathbb Z[i]`$, so its columns lie in $`\mathbf 1^\perp`$, which does not contain $`m`$, and $`\sigma = 1 \iff \mathrm{rank}\, L = k - 1`$. So all four laws follow from Lemma 10, which the page checked at 123,668 values with [heegner31.py](../laws/heegner31.py).
+With Theorem 1, (121) holds with $`\sigma'`$ in place of $`\sigma`$, and $`v_2(V_u) = k + f_u`$ exactly where $`\sigma' = 1`$, which is (120). The linear algebra of the page then gives (108) and (109). $`L\mathbf 1 = 0`$, so at $`u \ne 1, s = (L + \mathrm{diag}\, s)\mathbf 1`$ is in the column space and $`\sigma = 1 \iff \det(L + \mathrm{diag}\, s) = 1`$. At $`u = 1, k_5`$ odd, $`L`$ is symmetric by quadratic reciprocity in $`\mathbb Z[i]`$, so its columns lie in $`\mathbf 1^\perp`$, which does not contain $`m`$, and $`\sigma = 1 \iff \mathrm{rank}\, L = k - 1`$. So all four laws follow from Lemma 10, which the page checked at 123,668 values with [heegner31.py](../laws/heegner31.py).
 
 **Lemma 10.** $`\mathrm{Sel}_{1+i}(E_D/K) \cong \ker S_u`$, so $`\sigma' = \sigma`$.
 
 *Proof.* $`E_D: y^2 = x(x^2 - D^2)`$ is 2-isogenous to $`y^2 = x(x^2 + 4D^2)`$, its twist by $`2i = (1+i)^2`$, so the isogeny is $`1 + i`$ up to an automorphism, and $`P \mapsto x(P)`$ maps $`E_D(K_v)/(1+i)`$ into $`K_v^*/K_v^{*2}`$, with $`(0, 0) \mapsto -D^2 \equiv 1`$. $`\mathrm{Sel}_{1+i}`$ lies in $`K(S, 2) = \langle i, 1 + i, \lambda_1, \ldots, \lambda_k \rangle`$, as $`-1`$ is a square. Write $`d = i^a(1+i)^b\prod \lambda_j^{x_j}`$.
 
-- At $`\mathfrak p_j`$ the image has the order 2 of $`E_D(K_v)[1+i]`$, as $`p_j`$ is odd, and contains $`x(D, 0) = D`$, so it is $`\{1, D\}`$. That gives the row $`((L + \mathrm{diag}\, s)x)_j + a m_j + b\alpha'_j = 0`$, $`\alpha'_j = [((1+i)/\mathfrak p_j) = -1]`$. As $`L`$ is symmetric with zero row sums, the rows sum to $`s \cdot x + a\chi_i(\pi_{\mathfrak n}) + b\chi_{1+i}(\pi_{\mathfrak n})`$, with $`\chi_e(z) = [(e, z)_{1+i} = -1]`$.
+- At $`\mathfrak p_j`$ the image has the order 2 of $`E_D(K_v)[1+i]`$, as $`p_j`$ is odd, and contains $`x(D, 0) = D`$, so it is $`\{1, D\}`$. That gives the row $`((L + \mathrm{diag}\, s)x)_j + a m_j + b\alpha'_j = 0, \alpha'_j = [((1+i)/\mathfrak p_j) = -1]`$. As $`L`$ is symmetric with zero row sums, the rows sum to $`s \cdot x + a\chi_i(\pi_{\mathfrak n}) + b\chi_{1+i}(\pi_{\mathfrak n})`$, with $`\chi_e(z) = [(e, z)_{1+i} = -1]`$.
 - At $`1 + i`$ the image $`I`$ has order $`2 \cdot |1 + i|^{-1} = 4`$ and depends on the class of $`D`$. $`d \in I`$ exactly where $`(d, e)_{1+i} = 1`$ for all $`e \in I^\perp`$. As $`\lambda_j \equiv 1 \pmod{(1+i)^3}, (\lambda_j, e)`$ is a character of the class of $`\lambda_j`$ in $`C = (1 + (1+i)^3\mathcal O)/\square`$, of order 4. It equals $`(\lambda_j, e')`$ for one 2-unit $`e' \in \{1, i, 1 + i, 1 - i\}`$, and $`(\lambda_j, e') = (e'/\mathfrak p_j)`$ by reciprocity. So $`e`$ gives the Legendre column of $`e'`$ against $`x`$, plus a form in $`(a, b)`$.
 
 [qi_selmer.py](two_adic/qi_selmer.py) finds $`I`$ by a search for points at each of the 16 cases of $`u`$ and the class of $`\pi_{\mathfrak n}`$ in $`C`$, and finds:
@@ -176,7 +210,7 @@ With Theorem 1, (121) holds with $`\sigma'`$ in place of $`\sigma`$, and $`v_2(V
 - the forms in $`(a, b)`$ left from $`e' = 1`$, and from $`e' = u`$ after taking off the sum of the rows at the $`\mathfrak p_j`$, cut $`(a, b)`$ to the line of the unit of $`S_u`$: $`u`$ at $`u \ne 1`$, $`i`$ at $`u = 1`$ with $`k_5`$ even, and 0 at $`u = 1`$ with $`k_5`$ odd;
 - $`e' = i`$ occurs at $`u = 1`$ exactly where $`k_5`$ is even, with the row $`m \cdot x + c\,\chi_{1-i}(\pi_{\mathfrak n})`$ at $`d = i^c\prod\lambda_j^{x_j}`$, and $`\chi_{1-i}(\pi_{\mathfrak n}) = \sum_i \alpha_i`$.
 
-With $`(a, b) = c`$ times the unit, the rows at the $`\mathfrak p_j`$ are those of $`(L + \mathrm{diag}\, s \mid s)`$ or $`(L \mid m)`$, and with the last row at $`u = 1`$, $`k_5`$ even, the system is $`S_u`$. At $`u = 1`$, $`k_5`$ odd, the kernel of $`(L \mid m)`$ has $`c = 0`$, as its rows sum to $`c \sum_i m_i = c`$, so it matches $`c = 0`$. ∎
+With $`(a, b) = c`$ times the unit, the rows at the $`\mathfrak p_j`$ are those of $`(L + \mathrm{diag}\, s \mid s)`$ or $`(L \mid m)`$, and with the last row at $`u = 1, k_5`$ even, the system is $`S_u`$. At $`u = 1, k_5`$ odd, the kernel of $`(L \mid m)`$ has $`c = 0`$, as its rows sum to $`c \sum_i m_i = c`$, so it matches $`c = 0`$. ∎
 
 
 
@@ -194,9 +228,9 @@ At $`\pi_j, c = 2^{t_j}`$ by Tate's algorithm: types III, I0* and III* at $`e_j 
 
 That $`a`$ is $`1 + [-D \in K^{*2}]`$ wherever $`k \ge 1`$. A point $`P`$ with $`2P = (0, 0)`$ has $`x(P)^2 = D, y(P)^2 = 2x(P)^3`$, so $`D \in -K^{*4}`$. A point with $`2P = (x_0, 0), x_0^2 = -D`$, needs $`x_0, 2x_0`$ to be squares, and 2 is not a square in $`K`$. Both fail once some $`e_j \in \{1, 2, 3\}`$.
 
-As in Lemma 9, with one change: $`E_D(K)[2^\infty]`$ is a finite submodule of $`E_D[(1+i)^\infty] \cong K_{1+i}/\mathcal O_{1+i}`$, so it is $`\mathcal O/(1+i)^a`$, with $`a \ge 1`$ by $`(0, 0)`$. So $`\dim Ш[1+i] = \sigma - 1`$, $`Ш[2^\infty] \cong \bigoplus_{j < \sigma} \mathcal O/(1+i)^{a_j}`$, and $`\sum a_j`$ is even and at least $`\sigma - 1`$. That gives $`v \ge f + 2\lfloor \sigma/2 \rfloor, v \equiv f \pmod 2`$, and $`v = f \iff \sigma = 1`$ where $`L \ne 0`$. Where $`\sigma = 1`$, $`L \ne 0`$ by Lemma 9 (2), whose proof holds for every $`D`$. ∎
+As in Lemma 9, with one change: $`E_D(K)[2^\infty]`$ is a finite submodule of $`E_D[(1+i)^\infty] \cong K_{1+i}/\mathcal O_{1+i}`$, so it is $`\mathcal O/(1+i)^a`$, with $`a \ge 1`$ by $`(0, 0)`$. So $`\dim Ш[1+i] = \sigma - 1, Ш[2^\infty] \cong \bigoplus_{j < \sigma} \mathcal O/(1+i)^{a_j}`$, and $`\sum a_j`$ is even and at least $`\sigma - 1`$. That gives $`v \ge f + 2\lfloor \sigma/2 \rfloor, v \equiv f \pmod 2`$, and $`v = f \iff \sigma = 1`$ where $`L \ne 0`$. Where $`\sigma = 1, L \ne 0`$ by Lemma 9 (2), whose proof holds for every $`D`$. ∎
 
-At $`D = -1`$, with no $`\pi_j`$, the formula for $`a`$ fails: $`E_{-1}(K)_{\mathrm{tors}} = \mathbb Z/4 \times \mathbb Z/2`$, $`|V_{-1}|^2 = 1/16, c = 4`$, so $`v = -4`$. With $`a = 3`$ from the torsion, $`f = -4`$ and (126) holds. With $`a = 1 + [-D \in K^{*2}] = 2, f = -2 > v`$. The data of [heegner36.py](../laws/heegner36.py) has at least one prime, so it never meets $`D = -1`$.
+At $`D = -1`$, with no $`\pi_j`$, the formula for $`a`$ fails: $`E_{-1}(K)_{\mathrm{tors}} = \mathbb Z/4 \times \mathbb Z/2, |V_{-1}|^2 = 1/16, c = 4`$, so $`v = -4`$. With $`a = 3`$ from the torsion, $`f = -4`$ and (126) holds. With $`a = 1 + [-D \in K^{*2}] = 2, f = -2 > v`$. The data of [heegner36.py](../laws/heegner36.py) has at least one prime, so it never meets $`D = -1`$.
 
 **(128), (129).** $`E_D: y^2 = x^3 + D`$ over $`\mathbb Q(\sqrt{-3})`$, and the same steps with $`\mu^6 = D`$ and the lattice $`\Lambda_1`$ of $`y^2 = x^3 + 1`$ give $`\Omega(E_D) = N(u)\, |D|^{-1/3}\, \Omega(E_1)`$. periods.py gives $`\Omega(E_1) = \Omega^2/3`$. The model is minimal at each $`\pi_j`$, as $`v(\Delta) = 2e_j < 12`$. So, where $`L \ne 0`$,
 
@@ -236,7 +270,7 @@ $`\dim \mathrm{Sel}_{z_7} = \dim \mathrm{Sel}_{\bar z_7}`$, as Cassels' formula 
 
 As controls, redei7.py checks every step against heegner33.py's full 2-descent at 360 $`\mathfrak n`$ with $`k`$ up to 4, 4,348 cases, and both matrices at 9,600 random bits and symbols with $`k`$ up to 7. Toggling $`s`$ by $`m`$ or dropping the last border breaks the formal match in every case.
 
-With Theorem 1 and Lemmas 5 and 6, Lemma 11 proves the equality of (83), (84) and (93)–(102), for $`u, \bar u`$. Where $`L \ne 0`$, $`v_2(V_u) = k + f + \tfrac12 v_2|Ш| \ge k + f + \rho`$, which is (118) at $`d = 7`$ and (85).
+With Theorem 1 and Lemmas 5 and 6, Lemma 11 proves the equality of (83), (84) and (93)–(102), for $`u, \bar u`$. Where $`L \ne 0, v_2(V_u) = k + f + \tfrac12 v_2|Ш| \ge k + f + \rho`$, which is (118) at $`d = 7`$ and (85).
 
 **Lemma 12 (over $`\mathbb Q(\sqrt{-3})`$).** For each line of (111)–(115), $`\dim_{\mathbb F_4} \mathrm{Sel}_2(E_D/K) = 1 + \mathrm{corank}\, M`$, with $`\hat M`$ for $`M`$ where there is a border. So $`\rho = \mathrm{corank}\, M`$.
 
@@ -260,7 +294,7 @@ redei3.py checks this against heegner34.py's 2-descent at 2,562 cases with $`k`$
 
 [redei2.py](two_adic/redei2.py) checks the facts at $`\sqrt{-2}`$ on the 16 classes mod $`4\sqrt{-2}`$. Let $`\eta = -3`$, the unramified class. A unit of square norm is $`\pm\eta^c`$, so $`\lambda_j \equiv \pm\eta^{\alpha_j}`$ at $`p_j \equiv 1`$, as $`(\lambda_j, \sqrt{-2}) = (\sqrt{-2}/\mathfrak p_j)`$. At $`p_j \equiv 3, \lambda_j \equiv \pm\mu\eta^{e_j}`$ with $`\mu = 1 + \sqrt{-2}`$. Lemma 1 puts $`x\pi_{\mathfrak n}`$ in $`\{1, \eta\}`$ at $`k_3`$ even and in $`\{y_0, y_0\eta\}`$ at $`k_3`$ odd, $`y_0 = -\sqrt{-2}\mu`$. So $`D \equiv u\eta^c`$ or $`uy_0\eta^c`$, with $`c = \sum_j e_j`$. The search for points gives $`w = \sqrt{-2}\,\eta^{z + c}`$ at $`D \equiv (-1)^z\eta^c`$ and $`w = \eta`$ at the other 12 classes.
 
-In (77)–(79), $`D`$ is never $`\pm\eta^c`$, so the row at 2 is $`b = 0`$ and the matrix is $`R_\beta`$, $`R_\beta`$ and $`R_{\alpha+\beta}`$. In (80), $`(\lambda_j, w) = \alpha_j, (\sqrt{-2}, w) = z + c`$, which is $`\hat R_z`$. The column of $`a`$ is zero, which adds 1.
+In (77)–(79), $`D`$ is never $`\pm\eta^c`$, so the row at 2 is $`b = 0`$ and the matrix is $`R_\beta, R_\beta`$ and $`R_{\alpha+\beta}`$. In (80), $`(\lambda_j, w) = \alpha_j, (\sqrt{-2}, w) = z + c`$, which is $`\hat R_z`$. The column of $`a`$ is zero, which adds 1.
 
 $`2 = -\sqrt{-2}^{\,2}`$, so $`\mathrm{Sel}_{2^\infty}`$ is a module over the discrete valuation ring $`\mathbb Z_2[\sqrt{-2}]`$. By Lemma 3, $`\dim \mathrm{Sel}_{\sqrt{-2}} = 1 + \dim \mathrm{Sel}_{2^\infty}[\sqrt{-2}]`$ and $`\dim \mathrm{Sel}_2 = 1 + \dim \mathrm{Sel}_{2^\infty}[2]`$. Both are 1 exactly where $`\mathrm{Sel}_{2^\infty} = 0`$. ∎
 
@@ -293,7 +327,7 @@ redei2.py checks the lemma against a direct descent at 2,480 cases of $`\mathfra
 *Cassels's formula.* Cassels, J. reine angew. Math. 494 (1998), Section 7, as stated by [Wang](https://arxiv.org/abs/1511.03810), Section 2.2 and Lemma 2, and over a number field by [Fisher](https://arxiv.org/abs/2208.14977), Section 1: with a global point on each quadric $`H_i`$ of $`D_\Lambda`$ and its tangent plane $`L_i`$, the pairing is the product in the block, and its factor at an odd place is 1 where the quadrics and planes are integral and reduce to a genus one curve with its tangent planes.
 
 - Here $`d'_2 = 1`$, and $`\lambda`$ is a square at $`s`$, so only $`L_1L_3`$ and the places over $`2\lambda`$ count.
-- $`\mathfrak p`$ splits in $`M`$, and $`N(\beta) = \pm\lambda`$. As $`-\lambda`$ is not a norm at $`s`$, $`N(\beta) = \lambda`$, and the points in the block lie on $`H_1`$ and $`H_3`$. $`L_1, L_3`$ are their tangent planes up to a factor $`\lambda`$.
+- $`\mathfrak p`$ splits in $`M`$, and $`N(\beta) = \pm\lambda`$. As $`-\lambda`$ is not a norm at $`s, N(\beta) = \lambda`$, and the points in the block lie on $`H_1`$ and $`H_3`$. $`L_1, L_3`$ are their tangent planes up to a factor $`\lambda`$.
 
 *Reciprocity.* Complete $`M`$ at $`\mathfrak P`$. The point $`(\bar z_7^2\sigma, \sigma, 0, 1)`$ of $`D_\Lambda`$ gives $`L_1L_3 = s\beta'\gamma`$, with $`\beta' \equiv 2\beta_0, N(\gamma) = 2^6 3^4`$. Use Hilbert reciprocity in $`K`$ for $`(2\beta_0 z_7, \lambda)`$ and $`(-s, \beta_0)`$, with $`\lambda \equiv -s\beta_1^2`$ at the odd primes of $`\beta_0`$, and in $`M`$ for $`(\gamma\sigma, \beta)`$, where $`\gamma`$ has even valuation over 3. The factors at $`s`$ are $`(\beta_0/s)`$ twice, and
 
@@ -301,13 +335,13 @@ redei2.py checks the lemma against a direct descent at 2,480 cases of $`\mathfra
 A_{\mathfrak p} = \Bigl(\frac{2\beta_0}{\mathfrak p}\Bigr) \Bigl(\frac{\gamma}{\mathfrak P}\Bigr), \qquad \Bigl(\frac{s}{\mathfrak p}\Bigr)_4 = \Bigl(\frac{\sigma}{\mathfrak P}\Bigr), \qquad \Bigl(\frac{2\beta_0 z_7}{\mathfrak p}\Bigr) \Bigl(\frac{\gamma\sigma}{\mathfrak P}\Bigr) = R_{z_7} R_{\bar z_7}
 ```
 
-So (67) follows from $`A_v = R_v`$ at both places over 2, where each side depends only on $`\beta`$ at $`w`$. cassels7.py checks it at every class of $`\beta \in \mathcal O_w^*`$ with $`\lambda \equiv 1 \pmod 4`$, in 2-adic arithmetic with tracked precision. It splits a class until every square class it uses is fixed, and takes $`A_v`$ at one point of $`D_\Lambda(\mathbb Q_2)`$ for the whole class. Where $`\beta_0 \equiv 0 \pmod 4`$ at $`z_7`$, $`-s\lambda/(s\beta_1)^2 \equiv 1 \pmod{16}`$ is a square. ∎
+So (67) follows from $`A_v = R_v`$ at both places over 2, where each side depends only on $`\beta`$ at $`w`$. cassels7.py checks it at every class of $`\beta \in \mathcal O_w^*`$ with $`\lambda \equiv 1 \pmod 4`$, in 2-adic arithmetic with tracked precision. It splits a class until every square class it uses is fixed, and takes $`A_v`$ at one point of $`D_\Lambda(\mathbb Q_2)`$ for the whole class. Where $`\beta_0 \equiv 0 \pmod 4`$ at $`z_7, -s\lambda/(s\beta_1)^2 \equiv 1 \pmod{16}`$ is a square. ∎
 
 As a check, the script computes the pairing at each prime directly, and it matches the law at all 2,350 primes of norm below 100,000.
 
 ## 9. No route found
 
 - **Congruences**: those of (52), (53), (55), (56)–(63), with the signs $`H^*, n^*`$. Each gives a central value mod $`p`$ or $`\mathfrak p`$ by an Eisenstein or Hurwitz number. The BSD formula gives $`|Ш|`$, not its residue mod $`p`$, and no interpolation result found reaches these central values. The integrality of $`N(p), \tilde N`$ in (57) and (61)–(63) involves characters of order 4 and more, outside the quadratic twists here.
-- **The next power of 2**: (69)–(71), (75), (76), (81), (82), (86), (87), (88)–(92), (110), (116), (117), (119), (122), and the third lines of (26) and (27). By Theorem 1 each says whether $`Ш[2^\infty]`$ is killed by 2 where $`\dim Ш[2] = 2`$, which is the Cassels–Tate pairing on $`\mathrm{Sel}_2`$. Section 8 computes it at one prime at $`d = 7`$, where the 2-torsion is rational and the conic points lie in one fixed field. At the inert fields and over $`\mathbb Q(\sqrt{-2})`$ the 2-torsion is not rational, and Cassels's method needs conics over the field of the 2-torsion. In (86), (87), (110), (116), (117), (119) and (122), at several primes, the conic point lies in a quadratic extension of $`K`$ that varies with the primes, so the reciprocity step of Section 8 gives no finite check.
+- **The next power of 2**: (81), (82), (86), (87), (110), (116), (117), (119), (122), and the third lines of (26) and (27). Each but (81) fixes the Selmer rank and asks whether $`Ш[2^\infty]`$ is killed by 2, which is the Cassels–Tate pairing on $`\mathrm{Sel}_2`$. Section 8 computes it at one prime at $`d = 7`$, where the 2-torsion is rational and the conic points lie in one fixed field. In (86), (87), (110), (116), (117), (119) and (122), at several primes, the conic point lies in a quadratic extension of $`K`$ that varies with the primes, so the reciprocity step of Section 8 gives no finite check. In (82), Lemma 13 leaves one $`\sqrt{-2}`$-Selmer class beyond the torsion, so $`\rho = 1`$ at every prime, with the 2-torsion not rational. In (81) it leaves two, and $`V_1 \equiv 8 \pmod{16}`$ exactly where $`\rho = 1`$: a 2-descent over $`\mathbb Q(\zeta_8)`$, which was not done.
 - **(127), (130)–(136)**: root-number laws and weight-4 and weight-6 floors, left to another pass.
 - **(26) and (27), first and second lines**: twists over $`\mathbb Q`$ by $`p^3`$. A 2-isogeny descent over $`\mathbb Q`$ with the 2-converse might give the first lines. It was not attempted.
