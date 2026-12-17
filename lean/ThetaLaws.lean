@@ -9,6 +9,7 @@ import ThetaLaws.Weights
 import ThetaLaws.TwoAdic
 import ThetaLaws.Ternary
 import ThetaLaws.Pairing
+import ThetaLaws.Integrality
 
 /-!
 # The finite arithmetic behind law (19)
