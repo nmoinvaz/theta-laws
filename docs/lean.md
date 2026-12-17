@@ -59,7 +59,7 @@ Where the formal statements are weaker:
 
 ## Trivial zeros and integrality
 
-[Integrality.lean](../lean/ThetaLaws/Integrality.lean) maps each theorem to its step of [congruences-4.md](../proofs/congruences-4.md), and [lean_integrality.txt](../results/lean_integrality.txt) has the axioms and build times. No theorem uses `native_decide`. A valuation is a function `v : F → ℤ` that adds on products, with fractional valuations scaled to integers.
+[Integrality.lean](../lean/ThetaLaws/Integrality.lean) maps each theorem to its step of [congruences-4.md](../proofs/congruences-4.md) and [congruences-5.md](../proofs/congruences-5.md), and [lean_integrality.txt](../results/lean_integrality.txt) has the axioms and build times. No theorem uses `native_decide`. A valuation is a function `v : F → ℤ` that adds on products, with fractional valuations scaled to integers.
 
 | Law | Step | Status | Hypotheses |
 |---|---|---|---|
@@ -67,13 +67,17 @@ Where the formal statements are weaker:
 | (57), (59)–(63) | Lemmas R and W′: the products of local phases at $`\infty`$, $`\mathfrak p`$ and $`v`$ | formalized with hypotheses | Tate (3.5.4), (3.2.5), (3.2.6.1) and (3.2.6.2); $`g(\psi)g(\bar\psi) = \psi(-1)p`$ |
 | (57), (59)–(63) | Theorem I: the constant of $`\tilde N`$ in each law, the valuations at $`\ell`$, at $`d`$ and at 2, and part 3 | formalized with hypotheses | Lemma A; Serre–Tate; the integrality of the slope sums, from Silverman VII.3.1; Theorem C or C\* |
 | (57), (59)–(63) | Lemma E: the telescoping sum and the chord and tangent slopes | formalized with hypotheses | Rubin's 7.12 and 7.15 |
-| (52)–(63) | Theorem C\*: the division step and the last step | partly formalized: the vanishing $`\nu(\xi - 1) = 0`$, Theorem V of [congruences-5.md](../proofs/congruences-5.md), is a hypothesis, as its limit needs analysis | Weierstrass division, from Washington 7.3; Katz; Tate (3.2.6.2) |
+| (52)–(63) | Theorem C\*: the division step and the last step, joined to Theorem V for $`\varepsilon = \chi_E`$ | formalized with hypotheses | Weierstrass division, from Washington 7.1 and 7.3; Katz; Tate (3.2.6.2); Theorem V's hypotheses |
+| (63) | Theorem V of congruences-5.md: the Euler factors of the family, the valuation of $`R_n`$, and the vanishing | formalized with hypotheses | Hida–Tilouine Theorem II with (4.13); Katz 8.7.3, 9.4.7 and 10.4.10; Tate (3.2.6.2); the two $`p`$-adic limits |
+| (63) | Lemma L: the split formula, the filter by $`\chi_E`$, the Newton polygon of $`[\sqrt{-d}]`$ and $`v_d(Y_e) \ge 1/2`$ | formalized with hypotheses | Rubin 7.12 and 7.15; Serre–Tate; the formal group and its Teichmüller coordinate; the expansion of the chord slope |
+| (63) | Theorem I′: $`\tilde N`$ integral at $`d`$, at $`p`$ and at every other $`\ell`$ | formalized with hypotheses; the last step, from integral at every prime to $`\tilde N \in \mathbb Z`$, not formalized | the above, and Theorem C\* |
 
 Where the formal statements are weaker:
 
 - The ring standing for $`\mathbb C_p`$ is any commutative ring, and the phases and valuations are abstract.
 - $`c_2 = 2`$ enters only through the value of $`F_0`$, which rests on the page and xsq.py.
-- Some proved steps are not joined to the theorems that use them: Lemma R to Corollary S, and Lemma E to the slope hypothesis of Theorem I.
+- Lemma R is joined to Corollary S, Lemma E to the slope hypothesis of Theorem I at split $`p`$ and in (63), and Theorem V to Theorem C\*. Part 3 of Theorem I still takes Theorem C's integrality as a hypothesis.
+- The two limits of Theorem V are hypotheses; a $`p`$-adic limit is modeled as a sequence whose distance to the limit has valuation tending to infinity.
 - Power series in Theorem C\* are modeled by their values on the maximal ideal.
 
 ## Weights
