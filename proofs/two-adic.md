@@ -300,6 +300,8 @@ In (77)–(79), $`D`$ is never $`\pm\eta^c`$, so the row at 2 is $`b = 0`$ and t
 
 $`2 = -\sqrt{-2}^{\,2}`$, so $`\mathrm{Sel}_{2^\infty}`$ is a module over the discrete valuation ring $`\mathbb Z_2[\sqrt{-2}]`$. By Lemma 3, $`\dim \mathrm{Sel}_{\sqrt{-2}} = 1 + \dim \mathrm{Sel}_{2^\infty}[\sqrt{-2}]`$ and $`\dim \mathrm{Sel}_2 = 1 + \dim \mathrm{Sel}_{2^\infty}[2]`$. Both are 1 exactly where $`\mathrm{Sel}_{2^\infty} = 0`$. ∎
 
+[Lemma13.lean](../lean/ThetaLaws/TwoAdic/Lemma13.lean) checks this reduction in Lean at every $`k`$. It builds the matrix of local conditions from the tame symbols at the $`\mathfrak p_i`$ and the symbols at $`\sqrt{-2}`$, and shows that its kernel is twice that of $`R_s`$ or $`\hat R_z`$.
+
 redei2.py checks the lemma against a direct descent at 2,480 cases of $`\mathfrak n`$ with $`k`$ up to 5. It also checks $`D`$ of Lemma 1 by $`a_{\mathfrak q}(E_D)`$ at 1,800 split $`\mathfrak q`$. With Theorem 1 and Lemmas 5 and 6, Lemma 13 proves the equality of (77)–(80): where the determinant is 1, $`\rho = 0`$, so $`L \ne 0`$ and $`v_2`$ is the floor. Where it is 0, $`\mathrm{Sel}_{2^\infty} \ne 0`$, so $`L = 0`$ or $`v_2|Ш| \ge 2`$.
 
 **(81).** In class A, $`\hat R_0 = 0`$. Lemma 13, the floor of (80) and the action of $`\mathcal O`$ give

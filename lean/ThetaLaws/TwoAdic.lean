@@ -19,6 +19,8 @@ import ThetaLaws.TwoAdic.Zeta8Data
 import ThetaLaws.TwoAdic.Zeta8
 import ThetaLaws.TwoAdic.Redei2Data
 import ThetaLaws.TwoAdic.Redei2
+import ThetaLaws.TwoAdic.Lemma13
+import ThetaLaws.TwoAdic.Model13
 import ThetaLaws.TwoAdic.Field2
 import ThetaLaws.TwoAdic.Form
 import ThetaLaws.TwoAdic.FormReduce
@@ -144,6 +146,18 @@ the classes and the Hilbert symbol itself and only checks PARI's values. Every c
 * `images_sqrt2`: at all 16 classes of `D`, the points exist and span `W(D) = ⟨−1, w⟩`, isotropic, with `w` as claimed.
 * `facts_sqrt2`, `rows_sqrt2`: `η`, the unit cells, Lemma 1's classes, and the row `(d, w) = 0`.
 
+**Lemma 13 at every `k`, and (77)–(80)** (`Lemma13.lean`, `Model13.lean`):
+
+* `Data13.selM`: the Selmer matrix, from the tame symbols at the `𝔭_i` (`tame`, the generators' Legendre symbols)
+  and the Hilbert symbols at `√−2` of `Redei2.lean`.
+* `matKer_zeroCol`, `matKer_unitRow`, `matKer_peel`, `matKer_rows`: a zero column doubles the kernel, unit rows fix
+  coordinates, and the same rows up to zero rows give the same kernel.
+* `lemma13_eta`, `lemma13_border`: the kernel is twice that of `R_s` at `w = η` and of `R̂_z` at
+  `w = √−2 η^{z + c}`; `lemma13_eta_dim`, `lemma13_border_dim`: `dim Sel_√−2 = 1 + corank`.
+* `law77_78`, `law79`, `law80`: the value is at the floor exactly where the matrix is invertible.
+* `law77_78_consistent`, `law79_consistent`, `law80_consistent`: models at one prime with each answer, (80) at both
+  `z`; `selM_direct`: the matrix counted directly agrees; `law77_control`: `R_{α+β}` for `R_β` gives the other answer.
+
 **The border moves, over `𝔽₂` and `𝔽₄`** (`Field2.lean`, `Form.lean`, `FormReduce.lean`, `Core.lean`, `Frob.lean`,
 `Transpose.lean`, `RankBridge.lean`):
 
@@ -220,7 +234,10 @@ met together, with `Cited` or `CitedY` at every floor, so none is vacuous.
   Schaefer's orders and the point search at 2, 7 and `√−3`) is the hypothesis `schaefer` of `Lemma11Setting` and
   `Lemma12Setting`; the splitting `Sel₂ = Sel_(z₇) ⊕ Sel_(z̄₇)` and the `𝔽₄`-structure are `split` and `f4`.
 * The floor `f` or `g` of each line enters through `Cited` and `CitedY`, as in Lemma 15.
-* Lemma 13 at general `k` (the assembly into `R_s`, `R̂_z`) is not formalized.
+* In Lemma 13, the Legendre symbols at the `𝔭_i` (`(−1/p)`, `(2/p)` at `p ≡ 3 (mod 8)`, `(√−2/𝔭) = (2/p)₄`,
+  `((−2 + √2)/p) = (2/p)₄(−4/p)₈`), the classes of `λ_j` at `√−2` from their cells, reciprocity for `(λ_j, √−2)`,
+  and the line's `ux` and class of `D` (Lemma 1) enter as data and the fields of `Symbols13`; that the Selmer group
+  is the kernel of `selM` is `schaefer`, and `dim Sel_√−2 = 1 ⟺ ρ = 0` is the argument `descent`.
 * In (68), the reading of `p_i mod 4` as `m_i`, of `π_𝔫 mod 4` as `Σa`, `Σa'`, and of `λ_i mod 4` as `a_i` is not
   formalized; the theorems take the bits.
 * Lemma 10 (`σ' = σ`, from the local images at `1 + i`) is the hypothesis `lemma10` of `law108` and `law109`,

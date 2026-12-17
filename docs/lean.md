@@ -129,7 +129,7 @@ Lean found one display false, $`1 - \alpha/2`$ at $`j = 0`$ on weights-2-adic.md
 
 ## Two-adic Selmer groups
 
-[TwoAdic.lean](../lean/ThetaLaws/TwoAdic.lean) maps each theorem to its step of [two-adic.md](../proofs/two-adic.md), and [lean_two-adic.txt](../results/lean_two-adic.txt) has the axioms of all 469 theorems and the build times. Every check is `decide +kernel`. The scripts in [lean/scripts](../lean/scripts) export PARI's local data to Lean.
+[TwoAdic.lean](../lean/ThetaLaws/TwoAdic.lean) maps each theorem to its step of [two-adic.md](../proofs/two-adic.md), and [lean_two-adic.txt](../results/lean_two-adic.txt) has the axioms of all 578 theorems and the build times. Every check is `decide +kernel`. The scripts in [lean/scripts](../lean/scripts) export PARI's local data to Lean.
 
 | Law | Step | Status | Hypotheses |
 |---|---|---|---|
@@ -142,7 +142,8 @@ Lean found one display false, $`1 - \alpha/2`$ at $`j = 0`$ on weights-2-adic.md
 | (64), (74) | Lemma 14 at $`d = 43, 163`$ | formalized with hypotheses | the above; Dedekind–Kummer and Hilbert reciprocity; the parity of $`w`$ |
 | (69)–(71), (75), (76), (88)–(92) | Lemma 15: one sign $`\nu`$ per field, at every case and all eight generators | formalized with hypotheses | the above, and the rules of Lemma 15 for roots, classes and twists |
 | (81) | the descent over $`\mathbb Q(\zeta_8)`$ of zeta8.py | formalized with hypotheses | PARI's data at $`\mathbb Q(\zeta_8)`$; reciprocity; Schaefer; Cassels; Lemma 13; Burungale–Flach; Burungale–Tian |
-| (77)–(80) | the local facts of Lemma 13 at $`\sqrt{-2}`$, 16 classes | partly formalized: the facts, not their assembly at general $`k`$ | the laws of the Hilbert symbol; Lean recomputes the classes and symbols, and checks PARI's points |
+| (77)–(80) | the local facts of Lemma 13 at $`\sqrt{-2}`$, 16 classes | formalized | the laws of the Hilbert symbol; Lean recomputes the classes and symbols, and checks PARI's points |
+| (77)–(80) | Lemma 13 at every $`k`$: the matrix of local conditions from the tame symbols at the $`\mathfrak p_i`$ and the symbols at $`\sqrt{-2}`$, its kernel twice that of $`R_s`$ or $`\hat R_z`$, and the laws | formalized with hypotheses | Schaefer's Lemma 3.8 with the local images; $`(\sqrt{-2}/\mathfrak p) = (2/p)_4`$ and $`((-2 + \sqrt 2)/p) = (2/p)_4(-4/p)_8`$; Hilbert reciprocity; $`\dim \mathrm{Sel}_{\sqrt{-2}} = 1 \iff \rho = 0`$; Burungale–Flach, Cassels, Burungale–Tian |
 | — | rank over $`\mathbb F_2`$: the kernel of $`r`$ rows in $`\mathbb F_2^n`$ has $`2^{n - \mathrm{rank}}`$ vectors | formalized | — |
 | (83)–(85), (93)–(102), (118) at $`d = 7`$ | Lemma 11 at every $`k`$: the 160 and 320 cases of redei7.py, the border moves, $`\dim \mathrm{Sel}_{z_7} = \dim \mathrm{Sel}_{\bar z_7}`$ by duality, and the same kernel at every choice of signs $`t`$ | formalized with hypotheses | $`\mathrm{Sel}_2 = \mathrm{Sel}_{z_7} \oplus \mathrm{Sel}_{\bar z_7}`$; Schaefer's Lemma 3.8 with reciprocity, as each Selmer group being the kernel of its matrix; Burungale–Flach, Cassels, Burungale–Tian; $`\dim \mathrm{Sel}_2 = 2 + 2\rho`$ |
 | (68) | Section 8: each line is (83) or (84) at two primes, where $`\det M = \tau_1\tau_2 + \tau_1 c_{21} + \tau_2 c_{12}`$, with Hilbert reciprocity for $`c_{12} + c_{21}`$ | formalized with hypotheses | those of Lemma 11; the bits $`m`$, $`a`$, $`a'`$ for $`p_i \bmod 4`$, $`\pi_{\mathfrak n} \bmod 4`$ and $`\lambda_p \bmod 4`$ |
@@ -150,7 +151,7 @@ Lean found one display false, $`1 - \alpha/2`$ at $`j = 0`$ on weights-2-adic.md
 
 Where the formal statements are weaker:
 
-- Lemma 13 at general $`k`$ is not formalized.
+- In Lemma 13, the Legendre symbols at the $`\mathfrak p_i`$ and the line's class of $`D`$ enter as data.
 - The reductions to $`\Psi_0`$, $`\Psi`$ and the Selmer dimension, by descent and reciprocity, are hypotheses.
 - PARI's tables are tied to the true local data only by a hypothesis. Lean checks that they are consistent, not where they come from.
 

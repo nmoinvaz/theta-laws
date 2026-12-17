@@ -25,6 +25,8 @@ Zeta8Data         1.03 s
 Zeta8            12.29 s
 Redei2Data        0.82 s
 Redei2            3.65 s
+Lemma13           0.47 s
+Model13           0.68 s
 Field2            0.74 s
 Form              0.91 s
 FormReduce        0.44 s
@@ -53,7 +55,7 @@ Lemma12           1.21 s
 Laws12            0.41 s
 Model12          22.66 s
 ModelInert        0.98 s
-total          1621.17 s
+total          1622.32 s
 
 # #print axioms, every theorem of the library
 
@@ -265,6 +267,62 @@ total          1621.17 s
 'ThetaLaws.TwoAdic.images_sqrt2' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.facts_sqrt2' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.rows_sqrt2' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.mulRow_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.matKerB_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.matKer_zeroCol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.matKer_unitRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.matKer_peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.mulRow_congr' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.mulRow_zero' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.matKer_rows' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.norm1_classes' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.unit1_symbols' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.gen_symbols' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.wantK_other' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.wantK_unit' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.wantK_cases' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.hilK_neg_wantK' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Data13.k_eq' does not depend on any axioms
+'ThetaLaws.TwoAdic.Data13.gen_zero' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.Data13.gen_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Data13.gen_rt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Data13.gen_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Data13.selM_prime' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.Data13.selM_neg' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.Data13.selM_w' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Data13.wLoc_three' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.Data13.wLoc_one' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Data13.selM_col_neg' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Data13.selM_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Data13.selM_peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Data13.selM_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Data13.selM_one_rt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Data13.selM_three_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Data13.cls_one' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Data13.toNat_beq_one' does not depend on any axioms
+'ThetaLaws.TwoAdic.Data13.lemma13_eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Data13.lemma13_border' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.lemma13_eta_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.lemma13_border_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.law77_79' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.law77_78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.law79' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.law80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.cell50' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.cell10' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.symbols13One' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.rt_not_unit' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.sel13_eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.sel13_border' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.descent_twistAt' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.rank77' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.rank79' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.rank80' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.law77_78_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.law79_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.law80_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.selM_direct' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.law77_control' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.par_small' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.rank_small' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.sum_ite_count' depends on axioms: [propext, Quot.sound]
