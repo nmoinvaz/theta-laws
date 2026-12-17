@@ -250,8 +250,13 @@ def part_d(F, top_n2, top_n):
             if b is None:
                 continue
             a = math.isqrt(4 * p - d * b * b)
-        if p < top_n2 and a == 1:
-            n2.append((p, "53" if p % 4 == 3 else "58"))
+        k = (p + 1) // 2
+        if p < top_n2 and p % 4 == 3 and (pow(a, k, p) - 1) % p == 0:
+            n2.append(p)                                                 # (53), (55): ε = 1
+        if p < top_n2 and p % 4 == 1 and d != 2:                         # (58): ε = χ_E
+            eps = 1 if pow(a * (d + 1) // 2 % d, (d - 1) // 2, d) == 1 else -1
+            if (pow(a, k, p) - eps) % p == 0:
+                n2.append((p, "58"))
         if p >= top_n:
             continue
         for n in range(3, 49):
@@ -279,7 +284,7 @@ def main():
         msg, chi2 = part_b(pari, F)
         print(f"d = {d}: Λ_E = c_E O with ζ_E² = {z2:+d}, r⁴ = {r4:.12f}; {msg}")
         n2, gen = part_d(F, 50000, 3000)
-        print(f"  Tr π = ±1 at the split p < 50,000, with the law at p: {n2}")
+        print(f"  E_φ ≡ 0 mod p for n = 2 at the split p < 50,000 of (53), (55) and (58): {n2}")
         print(f"  some Euler factor ≡ 0 mod p at {len(gen)} (p, n) with 3 ≤ n ≤ 48, n < p − 1, p < 3,000: {gen}")
         if d == 2:
             pr = F.pr2[0]
