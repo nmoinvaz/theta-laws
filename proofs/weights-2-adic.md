@@ -50,13 +50,13 @@ So $`u'`$ of (137) is the unit that the twist by $`\psi^{j'-j}`$ produces.
 
 We cite [Hida–Tilouine, Anti-cyclotomic Katz p-adic L-functions and congruence modules, Ann. Sci. ÉNS 26 (1993)](https://www.numdam.org/article/ASENS_1993_4_26_2_189_0.pdf), Theorem 5.1, formula (5.6a), and the functional equation of Theorem II.
 
-**Theorem A.** For every ideal $`\mathfrak c'`$ of $`\mathcal O`$ prime to 2 there is a $`\mathfrak D`$-valued measure $`\mu_{\mathfrak c'}`$ on $`G(\mathfrak c') = \mathrm{Gal}(K(\mathfrak c' 2^\infty)/K)`$ such that for every Hecke character $`\lambda`$ of conductor dividing $`\mathfrak c' 2^\infty`$ and infinity type $`\Sigma + j(1 - c)`$, $`j \ge 0`$,
+**Theorem A.** For every divisor $`\mathfrak c'`$ of $`\mathfrak n\sqrt{-7}`$ or of $`\bar{\mathfrak n}\sqrt{-7}`$ there is a $`\mathfrak D`$-valued measure $`\mu_{\mathfrak c'}`$ on $`G(\mathfrak c') = \mathrm{Gal}(K(\mathfrak c' 2^\infty)/K)`$ such that for every Hecke character $`\lambda`$ of conductor dividing $`\mathfrak c' 2^\infty`$ and infinity type $`\Sigma + j(1 - c)`$, $`j \ge 0`$,
 
 ```math
 \int \hat\lambda\, d\mu_{\mathfrak c'} = -\,\Omega_p^{2j+1}\, W_p(\lambda)\, \frac{\pi^j\, j!}{\mathrm{Im}(\delta)^j\, \Omega_\infty^{2j+1}} \prod_{\mathfrak l \mid \mathfrak c'} (1 - \lambda(\mathfrak l))\; (1 - \lambda(\mathfrak P^c))(1 - \lambda^*(\mathfrak P^c))\; L(0, \lambda),
 ```
 
-with $`\lambda(\mathfrak l) = 0`$ where $`\lambda`$ is ramified, $`\lambda^*(\mathfrak a) = \lambda(\bar{\mathfrak a})^{-1} N\mathfrak a^{-1}`$, and $`W_p(\lambda) = N(\mathfrak P^{-a})\, G(2\delta; \lambda_{\mathfrak P})`$, $`a`$ the exponent of $`\mathfrak P`$ in the conductor. Where $`\mathfrak c'`$ is squarefree and prime to $`\bar{\mathfrak c}'`$ away from $`\sqrt{-7}`$, as every divisor of $`\mathfrak n\sqrt{-7}`$ is, and the conductor of $`\lambda`$ is divisible by every prime of $`\mathfrak c'`$,
+with $`\lambda(\mathfrak l) = 0`$ where $`\lambda`$ is ramified, $`\lambda^*(\mathfrak a) = \lambda(\bar{\mathfrak a})^{-1} N\mathfrak a^{-1}`$, and $`W_p(\lambda) = N(\mathfrak P^{-a})\, G(2\delta; \lambda_{\mathfrak P})`$, $`a`$ the exponent of $`\mathfrak P`$ in the conductor. Where the conductor of $`\lambda`$ is divisible by every prime of $`\mathfrak c'`$,
 
 ```math
 \int_{G(\mathfrak c')} \hat\lambda\, d\mu_{\mathfrak c'} = W'(\lambda) \int_{G(\bar{\mathfrak c}')} \hat\lambda^*\, d\mu_{\bar{\mathfrak c}'} .
@@ -65,7 +65,7 @@ with $`\lambda(\mathfrak l) = 0`$ where $`\lambda`$ is ramified, $`\lambda^*(\ma
 The hypotheses, and the reductions of the constants, are those of Step 2 of [weights-p-adic.md](weights-p-adic.md):
 
 - (0.1): 2 splits in $`K`$. (0.2): $`\Sigma = \{c\}`$ is a $`2`$-adic CM type.
-- (4.3): $`\mathfrak F`$ the product of the $`\mathfrak p_i \mid \mathfrak c'`$, $`\mathfrak F_c = \mathcal O`$, $`\mathfrak I`$ the power of $`\sqrt{-7}`$. As the $`p_i`$ are distinct, $`\mathfrak F + \bar{\mathfrak F} = \mathcal O`$.
+- (4.3), which Theorem 5.1 asks of $`\mathfrak c'`$: $`\mathfrak F`$ the product of the $`\mathfrak p_i \mid \mathfrak c'`$, $`\mathfrak F_c = \mathcal O`$, $`\mathfrak I`$ the power of $`\sqrt{-7}`$. As the $`p_i`$ are distinct, $`\mathfrak F + \bar{\mathfrak F} = \mathcal O`$.
 - (0.9): $`\delta = \sqrt{-7}/2`$, $`\mathrm{Im}(\delta) = \sqrt 7/2`$, and the pairing takes $`(1, z_7)`$ to $`\pm 1`$, so the polarization ideal is 1. Hence the factor $`\mathfrak N(\mathfrak c)^{-1}\lambda(\mathfrak c^{-1})`$ of the functional equation is 1.
 - $`(\mathcal O^\times : \mathbb Z^\times) = 1`$, $`\Gamma(m_0 + d) = j!`$, $`(-1)^{m_0} = -1`$.
 
@@ -73,7 +73,7 @@ Theorem 5.1 has no condition (i) of Theorem II: (5.6a) holds for every $`\lambda
 
 The periods are those of Step 3 and Lemma H of weights-p-adic.md, with $`E`$ = 49a1, which has good ordinary reduction at 2: $`\Omega_\infty = c_E`$, $`\Omega_p = \omega_E/\omega_{\mathrm{can}} \in \mathfrak D^\times`$, $`r = \pi\lvert\eta(z_7)\rvert^2/\lvert c_E \rvert`$ with $`r^4 = 7/16`$, and $`\zeta_E = c_E/\lvert c_E \rvert`$ a root of unity. They do not depend on $`\mathfrak c'`$.
 
-**Lemma 1 (two moduli).** If $`\mathfrak c'' \mid \mathfrak c'`$, both squarefree and prime to 2, and $`\lambda`$ has conductor dividing $`\mathfrak c'' 2^\infty`$, then
+**Lemma 1 (two moduli).** If $`\mathfrak c'' \mid \mathfrak c'`$, both as in Theorem A, and $`\lambda`$ has conductor dividing $`\mathfrak c'' 2^\infty`$, then
 
 ```math
 \int \hat\lambda\, d\mu_{\mathfrak c'} = \prod_{\mathfrak l \mid \mathfrak c',\ \mathfrak l \nmid \mathfrak c''} (1 - \lambda(\mathfrak l)) \int \hat\lambda\, d\mu_{\mathfrak c''} .
