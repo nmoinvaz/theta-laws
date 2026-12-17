@@ -4,6 +4,7 @@ import ThetaLaws.Weights.Dv
 import ThetaLaws.Weights.TwoAdic
 import ThetaLaws.Weights.TwoAdicSeq
 import ThetaLaws.Weights.PAdic
+import ThetaLaws.Weights.Models
 
 /-!
 # The finite arithmetic of the weights pages
@@ -149,4 +150,16 @@ and 2, and the sign of the Gauss sum; `curves` and `counter138` are data.
 Weaker than the page: Theorem W's assembly of `A_j` from Theorem II (the real and complex factors), Lemma H's
 formal groups, Lemma I and the values `X_j` are not formalized; `KatzMeasure` takes Theorem W whole for (148),
 (138) and (142).
+## The hypotheses can hold (`Models.lean`)
+
+Each structure that stands for a cited theorem has a model where it says something, together with the other
+premises of the laws that use it, so none of these laws is vacuous:
+
+* `htTwist`, `htTwist_sharp`: `HidaTilouineTwistIE ℤ ℕ` with `Y λ = 2^|S|`, so `v(Y) = |S|` exactly, for
+  `theorem1` and `delta_one`; `htSeq`: `HidaTilouineSeqIE ℤ ℕ` with constant moments.
+* `twoDVR_int`, `theorem2b_consistent`, `law152_consistent`: `ℤ` is a `TwoDVR`, with every premise of
+  `theorem2b` and (152).
+* `katz9`, `law148_consistent`, `law142_consistent`, `law138_consistent`: a `KatzMeasure` over `ℤ/9` at `p = 3`,
+  where 2 is a unit and `p` is not, with every premise of (148), (142) and the step of (138).
+* `setting5`: the inert setting at `p = 5`.
 -/

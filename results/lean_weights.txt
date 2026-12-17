@@ -7,6 +7,7 @@ elaboration time of each module, imports prebuilt (lake env lean <file>):
   ThetaLaws.Weights.PAdic                     2.4 s
   ThetaLaws.Weights.TwoAdic                   2.0 s
   ThetaLaws.Weights.TwoAdicSeq                2.3 s
+  ThetaLaws.Weights.Models                    0.2 s
   ThetaLaws.Weights                           0.7 s
 
 axioms (lake env lean ThetaLaws/Weights/Axioms.lean):
@@ -112,6 +113,21 @@ axioms (lake env lean ThetaLaws/Weights/Axioms.lean):
   'ThetaLaws.Weights.PAdic.B_one_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Weights.PAdic.B_three_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Weights.PAdic.sign_P' depends on axioms: [propext, Quot.sound]
+  'ThetaLaws.Weights.Models.dv_two_pow' depends on axioms: [propext]
+  'ThetaLaws.Weights.Models.htTwist' depends on axioms: [propext, Quot.sound]
+  'ThetaLaws.Weights.Models.htTwist_sharp' depends on axioms: [propext, Quot.sound]
+  'ThetaLaws.Weights.Models.htSeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Models.twoDVR_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Models.theorem2b_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Models.zseq_one' depends on axioms: [propext, Quot.sound]
+  'ThetaLaws.Weights.Models.law152_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Models.katz9' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Models.three_not_unit' depends on axioms: [propext, Quot.sound]
+  'ThetaLaws.Weights.Models.law148_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Models.law142_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Models.law138_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Models.isPrime_five' depends on axioms: [propext]
+  'ThetaLaws.Weights.Models.setting5' depends on axioms: [propext]
 
 uses of native_decide: 0
 uses of sorry: 0

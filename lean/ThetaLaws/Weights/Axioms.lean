@@ -110,3 +110,19 @@ open ThetaLaws.Weights ThetaLaws.Weights.InertP ThetaLaws.Weights.TwoAdic ThetaL
 #print axioms B_one_mod_four
 #print axioms B_three_mod_four
 #print axioms sign_P
+
+#print axioms ThetaLaws.Weights.Models.dv_two_pow
+#print axioms ThetaLaws.Weights.Models.htTwist
+#print axioms ThetaLaws.Weights.Models.htTwist_sharp
+#print axioms ThetaLaws.Weights.Models.htSeq
+#print axioms ThetaLaws.Weights.Models.twoDVR_int
+#print axioms ThetaLaws.Weights.Models.theorem2b_consistent
+#print axioms ThetaLaws.Weights.Models.zseq_one
+#print axioms ThetaLaws.Weights.Models.law152_consistent
+#print axioms ThetaLaws.Weights.Models.katz9
+#print axioms ThetaLaws.Weights.Models.three_not_unit
+#print axioms ThetaLaws.Weights.Models.law148_consistent
+#print axioms ThetaLaws.Weights.Models.law142_consistent
+#print axioms ThetaLaws.Weights.Models.law138_consistent
+#print axioms ThetaLaws.Weights.Models.isPrime_five
+#print axioms ThetaLaws.Weights.Models.setting5
