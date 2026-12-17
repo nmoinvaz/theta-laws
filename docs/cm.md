@@ -162,7 +162,7 @@ In the setting of (60), keep the phase of each $`L`$-value: $`V_e = q^{1/4} L(\v
 ```
 
 - $`\tilde N = \pm N`$, and it does not depend on the generator. So (61) is (60) with its sign. $`4 \mid \varphi(n)`$ at every $`n = 2^v \ge 8`$, so (61) covers (57) where $`8 \mid p - 1`$, and all of (59).
-- At inert $`p`$, $`\bar\pi_{\mathfrak p}/\pi_{\mathfrak p} = 1`$, and $`\prod_e V_e > 0`$ at every case with $`N \ne 0`$. That is the fixed sign $`(-1)^{\varphi(n)/4}`$ of (59) and (60).
+- At inert $`p`$, $`\bar\pi_{\mathfrak p}/\pi_{\mathfrak p} = 1`$, and $`\prod_e V_e > 0`$ at every case with $`N \ne 0`$. That is the fixed sign $`(-1)^{\varphi(n)/4}`$ of (59) and (60). [inert-p.md](../proofs/inert-p.md) proves $`\prod_e V_e \ge 0`$ at every inert $`p`$, as $`\overline{V_e} = V_{-pe}`$.
 - At split $`p`$, both signs occur: $`\tilde N > 0`$ at 428 of the 778 cases. The sign of (57) there is decided by no class of $`\pi_{\mathfrak p}`$ mod 32 or of $`p`$ mod 128, by no 2-, 4- or 8-th power residue symbol of $`2, -1, \pm d, 3, 5, 7, 11`$, and by no class number mod 16 of eight quadratic fields built from $`p`$ and $`d`$, at the 457 primes below 6,000. (61) gives it: it is the sign of the real number $`(\bar\pi_{\mathfrak p}/\pi_{\mathfrak p})^{\varphi(n)/4} \prod_e L(\varphi_e, 1)`$.
 - That number is real because $`L(\varphi_e, 1) = W_e\, \overline{L(\varphi_e, 1)}`$ and $`\prod_e W_e = (\pi_{\mathfrak p}/\bar\pi_{\mathfrak p})^{\varphi(n)/2}`$, which holds numerically to $`10^{-12}`$. So $`\arg \prod_e L(\varphi_e, 1) \equiv \tfrac{\varphi(n)}{2} \arg \pi_{\mathfrak p} \pmod \pi`$, and the content of (61) is the sign.
 - Where $`\varphi(n) \equiv 2 \pmod 4`$, the power $`\varphi(n)/4`$ is not an integer, and (61) does not apply.

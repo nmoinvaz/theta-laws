@@ -18,7 +18,7 @@ The statements are on [cm.md](../docs/cm.md) and, for (52), [sqrt-7.md](../docs/
 | (57), the congruence | proved where the Euler factors are units, citing Hida–Tilouine, Betina–Hsieh and Tate | Corollary Q at $`v = 1`$; the square of (61) or (62), with Lemma W |
 | (57), the second form | proved from the first, citing Serre and Washington | Remark E |
 | (58), the congruence | proved, citing Hida–Tilouine, Betina–Hsieh and Tate | Corollary Q; signs.py |
-| (59), and (60), (61) at inert $`p`$ | no route found: Katz's measure needs $`p`$ split | |
+| (59), and (60), (61) at inert $`p`$ | proved where $`p > 2n`$ in [inert-p.md](inert-p.md), citing Rubin | |
 | (60) at split $`p`$ | proved where the Euler factors are units, citing the same | as (57) |
 | (61) at split $`p`$, the congruence | proved where the Euler factors are units, citing the same | Proposition P |
 | (62), the congruence | proved where the Euler factors are units, citing the same | Proposition P; signs.py |
@@ -240,7 +240,7 @@ Theorem D needs no condition on the Euler factors. With Proposition T at weight 
 ## What is not covered
 
 - **The Euler factors.** Where $`E_\varphi \equiv 0 \pmod p`$ both sides of Theorem C vanish mod $`p`$, and it says nothing about $`L(\varphi, 1)`$.
-- **Inert $`p`$**, (59), and (60), (61) there. Katz's measure needs $`p`$ split. No inert analogue with an Eisenstein side was found.
+- **Inert $`p`$**, (59), and (60), (61) there. Katz's measure needs $`p`$ split. [inert-p.md](inert-p.md) proves them where $`p > 2n`$ from Rubin's congruences; at $`p < 2n`$ no route was found.
 - **The signs of (52) and (55).** Unsquared, Theorem C gives $`L(\varphi, 1)/c_E`$ against $`((p-1)/2)!\, \Omega_p^{(p-1)/2} e_k/2`$. Lemma H fixes $`\Omega_p^{p-1}`$ mod $`p`$, the inverse Hasse invariant, but not the sign of $`\Omega_p^{(p-1)/2}`$. That sign is tied to the trivialization of the formal group behind the measure, and it was not computed. The laws fix their sign by $`H^* \equiv 1 \pmod 4`$, a 2-adic condition. In (61)–(63) the period enters as $`\Omega_p^{(p-1)f/2}`$, which Lemma H fixes. That is why the signed products are proved and the signed $`n = 2`$ lines are not. In (56) the period cancels in the ratio of Theorems D and C.
 - **Betina–Hsieh and the signs.** [BH] has no result on the sign of a square root. Its use here is the local factor of (4.13) at $`\mathfrak P`$. In the (48) section it fixed the sign of a congruence between two $`L`$-values, against (0.10) of [HT]. In (61)–(63) the sign is that of a product over a Galois orbit. There that factor and the period's sign both cancel, so the sign follows from Theorem C at split $`p`$ for either reading of the factor. At inert $`p`$, as in (59), it does not apply.
 - **Integrality.** The measure shows that the values are $`p`$-integral, not that $`N`$ or $`\tilde N`$ is an integer.
