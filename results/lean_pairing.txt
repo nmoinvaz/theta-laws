@@ -1,0 +1,46 @@
+# lean/ThetaLaws/Pairing: build timings and #print axioms
+# Lean 4 v4.34.1, core only, no Mathlib. Every check is `decide +kernel`; no native_decide, no sorry, no axiom.
+# Timings: `lake env lean ThetaLaws/Pairing/<Module>.lean`, one module at a time, on a 10-core M5 shared with other
+# jobs (load average about 105). Check82 is the `lake build ThetaLaws.Pairing.Check82` run, at the same load.
+
+Zn           1.03 s
+Lw           5.87 s
+Model        1.57 s
+Local82      1.16 s
+Check82    872.00 s   (418 s user; 16 kernel decides over 32,768 classes per row, and the control)
+Cone82       4.28 s
+Bridge82     3.99 s
+Octic        1.23 s
+Law82        1.47 s
+Pairing      0.56 s
+total      893.16 s
+
+# #print axioms, from ThetaLaws/Pairing.lean
+
+'ThetaLaws.Pairing.law82' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.theta_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.sha_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.nu_inS3_iff' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Pairing.identityI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.identityII' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.checkI_all' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Pairing.checkII_all' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Pairing.control_fails' depends on axioms: [propext]
+'ThetaLaws.Pairing.cands_ok' does not depend on any axioms
+'ThetaLaws.Pairing.masks_ok' depends on axioms: [propext]
+'ThetaLaws.Pairing.mask_counts' depends on axioms: [propext]
+'ThetaLaws.Pairing.lMask_ok' depends on axioms: [propext]
+'ThetaLaws.Pairing.lMask_count' depends on axioms: [propext]
+'ThetaLaws.Pairing.cone_I_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.cone_I_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.cone_II_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.cone_II_B' does not depend on any axioms
+'ThetaLaws.Pairing.plane_I_coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.plane_II_coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.prim_I_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.prim_I_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.prim_II_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.prim_II_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.octic_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.sigma_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.sigma_eq_w' depends on axioms: [propext, Quot.sound]
