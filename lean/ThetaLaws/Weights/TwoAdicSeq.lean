@@ -462,4 +462,244 @@ theorem theorem2_odd {C0 : α} {A B : Nat → α} (hA : InC A) (hB : InC B) (k :
     by simp only [nabla]; rw [Semiring.pow_succ]; grind] at this
   exact this
 
+/-! ## `M ∈ 𝒞` from the measure -/
+
+theorem InC.list_sum {β : Type} (F : β → Nat → α) :
+    ∀ L : List β, (∀ x ∈ L, InC (F x)) → InC (fun j => (L.map (fun x => F x j)).sum)
+  | [], _ => InC.congr (fun j => by simp) (InC.const 0)
+  | x :: L, h => InC.congr (fun j => by simp) (InC.add (h x (by simp)) (InC.list_sum F L (fun y hy => h y (by simp [hy]))))
+
+theorem InC.list_prod {β : Type} (F : β → Nat → α) :
+    ∀ L : List β, (∀ x ∈ L, InC (F x)) → InC (fun j => (L.map (fun x => F x j)).prod)
+  | [], _ => InC.congr (fun j => by simp) (InC.const 1)
+  | x :: L, h => InC.congr (fun j => by simp) (InC.mul (h x (by simp)) (InC.list_prod F L (fun y hy => h y (by simp [hy]))))
+
+/-- **Hypothesis**, standing for Hida–Tilouine, *Anti-cyclotomic Katz p-adic L-functions and congruence modules*,
+Ann. Sci. ÉNS 26 (1993), Theorem 5.1 and (5.6a) at `p = 2`
+([numdam](https://www.numdam.org/article/ASENS_1993_4_26_2_189_0.pdf)), with Lemmas 0 and 1 of
+`proofs/weights-2-adic.md`: the inclusion–exclusion of Lemma 2 for all `λ_{u,0} ψ^j` at once. `M l` is
+`j ↦ Y(λ ψ^j)/2^{|S|}`. `mom l` is `j ↦ ±∫ λ̂_∅ ψ̂^j ∏_t (1 - η̂_t)/2 dμ`, whose `i`-th difference
+`∫ ⋯ ψ̂^j (ψ̂ - 1)^i dμ` has `v ≥ 2i` as `μ` is `𝔇`-valued and `ψ̂ ≡ 1 (mod 4)`. Each term `(s, F, T)` is
+`s ∏_{(t, r) ∈ F} (1 - (1 + 2t)(1 + 4r)^j)/2 ⋅ M_T(j)`, with `c_t = 1 + 2t` and `ψ(t) = 1 + 4r`. -/
+structure HidaTilouineSeqIE (α Λ : Type) [CommRing α] where
+  size : Λ → Nat
+  M : Λ → Nat → α
+  mom : Λ → Nat → α
+  mom_dv : ∀ l i j, Dv (2 : α) (2 * i) (nab i (mom l) j)
+  terms : Λ → List (α × List (α × α) × Λ)
+  term_size : ∀ l, ∀ x ∈ terms l, size x.2.2 < size l
+  eq : ∀ l j, M l j = mom l j +
+    ((terms l).map (fun x => x.1 * ((x.2.1.map (fun pr => halfSeq pr.1 pr.2 j)).prod * M x.2.2 j))).sum
+
+/-- **Lemma 5**, `(M_j) ∈ 𝒞`, by induction on `|S|` -/
+theorem HidaTilouineSeqIE.inC {Λ : Type} (H : HidaTilouineSeqIE α Λ) : ∀ l, InC (H.M l) := by
+  intro l
+  induction hs : H.size l using Nat.strongRecOn generalizing l with
+  | ind s ih =>
+    refine InC.congr (fun j => (H.eq l j).symm) (InC.add (InC.of_two_mul (H.mom_dv l)) ?_)
+    refine InC.list_sum (fun x j => x.1 * ((x.2.1.map (fun pr => halfSeq pr.1 pr.2 j)).prod * H.M x.2.2 j))
+      (H.terms l) (fun x hx => ?_)
+    refine InC.const_mul _ (InC.mul ?_ (ih _ (hs ▸ H.term_size l x hx) x.2.2 rfl))
+    exact InC.list_prod (fun pr j => halfSeq pr.1 pr.2 j) x.2.1 (fun pr _ => InC.halfSeq pr.1 pr.2)
+
+/-- `P_j = M_j w₀^{-j}` with `w₀^{-1} = 1 + 4r'` lies in `𝒞` -/
+theorem InC.twist {M : Nat → α} (hM : InC M) (r' : α) : InC (fun j => M j * (1 + 4 * r') ^ j) :=
+  InC.mul hM (InC.congr (fun j => by grind) (InC.geom 1 r'))
+
+/-! ## Theorem 2 (b) and (c) -/
+
+/-- **Hypothesis**, standing for the standard fact that `𝔇`, the integers of the completed maximal unramified
+extension of `ℚ₂`, is a discrete valuation ring with uniformizer 2: `2` is prime and not a zero divisor -/
+structure TwoDVR (α : Type) [CommRing α] : Prop where
+  prime : ∀ x y : α, Dv (2 : α) 1 (x * y) → Dv (2 : α) 1 x ∨ Dv (2 : α) 1 y
+  cancel : ∀ x : α, 2 * x = 0 → x = 0
+
+theorem TwoDVR.cancel_pow (D : TwoDVR α) : ∀ (m : Nat) (x : α), 2 ^ m * x = 0 → x = 0
+  | 0, x, h => by rw [Semiring.pow_zero] at h; grind
+  | m + 1, x, h => D.cancel_pow m x (D.cancel _ (by rw [Semiring.pow_succ] at h; grind))
+
+theorem TwoDVR.dv_pow_mul_iff (D : TwoDVR α) (m n : Nat) (x : α) :
+    Dv (2 : α) (m + n) (2 ^ m * x) ↔ Dv (2 : α) n x := by
+  constructor
+  · intro ⟨y, hy⟩
+    refine ⟨y, ?_⟩
+    have := D.cancel_pow m (x - 2 ^ n * y) (by rw [Semiring.pow_add] at hy; grind)
+    grind
+  · intro h; exact Dv.mul (Dv.pow_self m) h
+
+theorem Dv.unit_mul_iff {c u : α} (hc : c * u = 1) (n : Nat) (x : α) : Dv (2 : α) n (u * x) ↔ Dv (2 : α) n x := by
+  constructor
+  · intro h; have := Dv.mul_left c h; rwa [show c * (u * x) = x by grind] at this
+  · exact Dv.mul_left u
+
+theorem Dv.sub_iff {n : Nat} {x y : α} (h : Dv (2 : α) n (x - y)) : Dv (2 : α) n x ↔ Dv (2 : α) n y :=
+  Dv.agree h (Nat.le_refl n)
+
+theorem TwoDVR.odd_mul_iff (D : TwoDVR α) {p : α} (hp : ¬ Dv (2 : α) 1 p) (y : α) :
+    Dv (2 : α) 1 (p * y) ↔ Dv (2 : α) 1 y := by
+  constructor
+  · intro h; rcases D.prime _ _ h with h | h
+    · exact absurd h hp
+    · exact h
+  · exact Dv.mul_left p
+
+/-- a sequence in `𝒞` is constant mod 2 -/
+theorem InC.mod_two {f : Nat → α} (hf : InC f) (j : Nat) : Dv (2 : α) 1 (f j - f 0) := by
+  induction j with
+  | zero => exact ⟨0, by grind⟩
+  | succ j ih =>
+    have h1 : Dv (2 : α) 1 (nabla f j) := by
+      have := hf 1 j; simp only [show ¬ (2 ≤ 1) from by omega, ↓reduceIte] at this; exact this
+    have := Dv.add h1 ih; simp only [nabla] at this
+    rwa [show f (j + 1) - f j + (f j - f 0) = f (j + 1) - f 0 by grind] at this
+
+theorem odd_of_odd_zero {f : Nat → α} (hf : InC f) (h0 : ¬ Dv (2 : α) 1 (f 0)) (j : Nat) :
+    ¬ Dv (2 : α) 1 (f j) := by
+  intro h; exact h0 (by have := Dv.sub h (hf.mod_two j); rwa [show f j - (f j - f 0) = f 0 by grind] at this)
+
+theorem Zseq_fun (C0 t r : α) (P : Nat → α) : Zseq C0 t r P =
+    fun j => C0 * ((fun j => (1 - halfSeq t r j) * P j) j + sgn j * (fun j => halfSeq t r j * P j) j) :=
+  funext (Zseq_eq C0 t r P)
+
+theorem Zseq_zero (C0 t r : α) (P : Nat → α) : Zseq C0 t r P 0 = C0 * P 0 := by simp [Zseq]
+
+/-- **Theorem 2 (b)**: at every even `ℓ ≥ 2` and every `j`, `v(∇^ℓ Z_j) ≥ ℓ + 1` exactly where `q_0` is even,
+so either `v(∇^ℓ Z_j) = ℓ` at all of them or at none -/
+theorem theorem2b (D : TwoDVR α) {C0 c t r : α} (hc : c * C0 = 1) {P : Nat → α} (hP : InC P)
+    (hZ0 : ¬ Dv (2 : α) 1 (Zseq C0 t r P 0)) (k : Nat) (hk : 1 ≤ k) (j : Nat) :
+    Dv (2 : α) (2 * k + 1) (nab (2 * k) (Zseq C0 t r P) j) ↔ Dv (2 : α) 1 (halfSeq t r 0) := by
+  have hq := InC.halfSeq t r
+  have hA : InC (fun j => (1 - halfSeq t r j) * P j) :=
+    InC.mul (InC.congr (fun j => by grind) (InC.add (InC.const 1) (InC.const_mul (-1) hq))) hP
+  have hB : InC (fun j => halfSeq t r j * P j) := InC.mul hq hP
+  have hP0 : ¬ Dv (2 : α) 1 (P 0) := fun h => hZ0 (by rw [Zseq_zero]; exact Dv.mul_left _ h)
+  rw [Zseq_fun, Dv.sub_iff (theorem2_even hA hB k hk j)]
+  have hs := sgn_mul_self (α := α) j
+  rw [Dv.unit_mul_iff hc, Dv.unit_mul_iff hs, show 2 * k + 1 = 2 * k + 1 from rfl, D.dv_pow_mul_iff,
+    show halfSeq t r j * P j = P j * halfSeq t r j by grind, D.odd_mul_iff (odd_of_odd_zero hP hP0 j)]
+  exact Dv.sub_iff (hq.mod_two j)
+
+/-- **Theorem 2 (b)**, read at `(ℓ, j) = (2, 0)`: `v(∇^ℓ Z_j) ≥ ℓ + 1` at an even `ℓ ≥ 2` exactly where
+`∇² Z_0 ≡ 0 (mod 8)` -/
+theorem theorem2b' (D : TwoDVR α) {C0 c t r : α} (hc : c * C0 = 1) {P : Nat → α} (hP : InC P)
+    (hZ0 : ¬ Dv (2 : α) 1 (Zseq C0 t r P 0)) (k : Nat) (hk : 1 ≤ k) (j : Nat) :
+    Dv (2 : α) (2 * k + 1) (nab (2 * k) (Zseq C0 t r P) j) ↔ Dv (2 : α) 3 (nab 2 (Zseq C0 t r P) 0) := by
+  rw [theorem2b D hc hP hZ0 k hk j, ← theorem2b D hc hP hZ0 1 (Nat.le_refl 1) 0]
+
+theorem halfSeq_succ (t r : α) (j : Nat) :
+    halfSeq t r (j + 1) = halfSeq t r j - 2 * r * ((1 + 2 * t) * (1 + 4 * r) ^ j) := by
+  simp only [halfSeq, halfOneSub]; rw [Semiring.pow_succ]; grind
+
+theorem geom_sub_one (r : α) (j : Nat) : ∃ y, (1 + 4 * r) ^ j = 1 + 4 * y := by
+  induction j with
+  | zero => exact ⟨0, by rw [Semiring.pow_zero]; grind⟩
+  | succ j ih => obtain ⟨y, hy⟩ := ih; exact ⟨y + r + 4 * r * y, by rw [Semiring.pow_succ, hy]; grind⟩
+
+theorem sgn_cases (j : Nat) : (sgn j : α) = 1 ∨ (sgn j : α) = -1 := by
+  simp only [sgn]; split
+  · exact Or.inl rfl
+  · exact Or.inr rfl
+
+theorem Dv.add_iff {n : Nat} {x w : α} (h : Dv (2 : α) n (x + w)) : Dv (2 : α) n x ↔ Dv (2 : α) n w := by
+  refine (Dv.sub_iff (y := -w) (by rwa [show x - -w = x + w by grind])).trans ⟨fun h => ?_, fun h => h.neg⟩
+  have := h.neg; rwa [show - -w = w by grind] at this
+
+/-- the residue computation in the proof of Theorem 2 (c), read in `𝔇/2`: from `p' = βp`, given at `ℓ = 1`,
+the residue at odd `ℓ` is `(αβ + α') p`, and `αβ + α' ≡ (ρ - κ²)/4` -/
+theorem c_core (D : TwoDVR α) {p p1 d q q1 r t y s E : α} (hp : ¬ Dv (2 : α) 1 p) (hs : s = 1 ∨ s = -1)
+    (h2q : 2 * q = 1 - (1 + 2 * t) * (1 + 4 * y)) (hp1 : p1 = p + 2 * d)
+    (hq1 : q1 = q - 2 * r * ((1 + 2 * t) * (1 + 4 * y)))
+    (h1 : Dv (2 : α) 2 E) (hE : E = (1 - q1) * p1 - (1 - q) * p + (-1) * (s * (2 * (q * p) + (q1 * p1 - q * p)))) :
+    Dv (2 : α) 2 (q1 * p1 + q * p) ↔ Dv (2 : α) 3 ((1 + 4 * r) - (1 + 2 * t) * (1 + 2 * t)) := by
+  subst hp1 hq1 hE
+  generalize hx : (1 + 2 * t) * (1 + 4 * y) = x at h2q h1 ⊢
+  have hdq : Dv (2 : α) 1 (d - q * p) := by
+    have h4 : ∃ W, (1 - (q - 2 * r * x)) * (p + 2 * d) - (1 - q) * p + (-1) * (s * (2 * (q * p) +
+        ((q - 2 * r * x) * (p + 2 * d) - q * p))) = 2 ^ 1 * (d - q * p) + 2 ^ 2 * W := by
+      rcases hs with rfl | rfl
+      · exact ⟨-(q * d) + r * x * p + 2 * (r * x * d), by rw [Semiring.pow_two, Semiring.pow_one]; grind⟩
+      · exact ⟨q * p, by rw [Semiring.pow_two, Semiring.pow_one]; grind⟩
+    obtain ⟨W, hW⟩ := h4
+    rw [hW] at h1
+    have := (Dv.add_iff h1).2 (Dv.self_mul 2 W)
+    exact (D.dv_pow_mul_iff 1 1 _).1 this
+  obtain ⟨e, he⟩ := hdq
+  rw [Semiring.pow_one] at he
+  have hd : d = q * p + 2 * e := by grind
+  subst hd
+  rw [show (q - 2 * r * x) * (p + 2 * (q * p + 2 * e)) + q * p =
+    2 ^ 1 * (p * (q + q * q - r * x) + 2 ^ 1 * (q * e - r * x * q * p - 2 * r * x * e)) by
+      rw [Semiring.pow_one]; grind]
+  have i1 := D.dv_pow_mul_iff 1 1 (p * (q + q * q - r * x) + 2 ^ 1 * (q * e - r * x * q * p - 2 * r * x * e))
+  have i2 : Dv (2 : α) 1 (p * (q + q * q - r * x) + 2 ^ 1 * (q * e - r * x * q * p - 2 * r * x * e)) ↔
+      Dv (2 : α) 1 (p * (q + q * q - r * x)) :=
+    Dv.sub_iff ⟨q * e - r * x * q * p - 2 * r * x * e, by rw [Semiring.pow_one]; grind⟩
+  have i3 := D.odd_mul_iff hp (q + q * q - r * x)
+  have i4 : Dv (2 : α) 1 (q + q * q - r * x) ↔ Dv (2 : α) 1 (q - q * q + r * x) :=
+    Dv.sub_iff ⟨q * q - r * x, by rw [Semiring.pow_one]; grind⟩
+  have i5 := D.dv_pow_mul_iff 2 1 (q - q * q + r * x)
+  rw [show (2 : α) ^ 2 * (q - q * q + r * x) = 1 - x * x + 4 * r * x by rw [Semiring.pow_two]; grind] at i5
+  have i6 : Dv (2 : α) 3 (1 - x * x + 4 * r * x) ↔ Dv (2 : α) 3 ((1 + 4 * r) - (1 + 2 * t) * (1 + 2 * t)) :=
+    Dv.sub_iff ⟨-((1 + 2 * t) * (1 + 2 * t) * y) - 2 * ((1 + 2 * t) * (1 + 2 * t) * y * y) + r * t +
+      2 * (r * (1 + 2 * t) * y), by
+        rw [← hx, show (2 : α) ^ 3 = 2 * 2 * 2 by rw [Semiring.pow_succ, Semiring.pow_two]]; grind⟩
+  exact i1.trans (i2.trans (i3.trans (i4.trans (i5.symm.trans i6))))
+
+/-- **Theorem 2 (c)**: with `Z_j ≡ Z_{j+1} (mod 4)`, the sign convention of (152), at every odd `ℓ ≥ 3`,
+`v(∇^ℓ Z_j) ≥ ℓ + 1` exactly where `κ² ≡ ρ (mod 8)`, with `κ = 1 + 2t` and `ρ = 1 + 4r` -/
+theorem theorem2c (D : TwoDVR α) {C0 c t r : α} (hc : c * C0 = 1) {P : Nat → α} (hP : InC P)
+    (hZ0 : ¬ Dv (2 : α) 1 (Zseq C0 t r P 0)) (k : Nat) (hk : 1 ≤ k) (j : Nat)
+    (h1 : Dv (2 : α) 2 (nabla (Zseq C0 t r P) j)) :
+    Dv (2 : α) (2 * k + 2) (nab (2 * k + 1) (Zseq C0 t r P) j) ↔
+      Dv (2 : α) 3 ((1 + 4 * r) - (1 + 2 * t) * (1 + 2 * t)) := by
+  have hq := InC.halfSeq t r
+  have hA : InC (fun j => (1 - halfSeq t r j) * P j) :=
+    InC.mul (InC.congr (fun j => by grind) (InC.add (InC.const 1) (InC.const_mul (-1) hq))) hP
+  have hB : InC (fun j => halfSeq t r j * P j) := InC.mul hq hP
+  have hP0 : ¬ Dv (2 : α) 1 (P 0) := fun h => hZ0 (by rw [Zseq_zero]; exact Dv.mul_left _ h)
+  have hp := odd_of_odd_zero hP hP0 j
+  have hs := sgn_mul_self (α := α) j
+  have hodd := theorem2_odd (C0 := C0) hA hB k hk j
+  rw [Zseq_fun]
+  refine (Dv.add_iff hodd).trans ?_
+  refine (Dv.unit_mul_iff hc _ _).trans ?_
+  refine (Dv.unit_mul_iff hs _ _).trans ?_
+  refine (D.dv_pow_mul_iff (2 * k) 2 _).trans ?_
+  rw [Zseq_fun] at h1
+  have h1' : Dv (2 : α) 2 (nab 1 (fun j => C0 * ((fun j => (1 - halfSeq t r j) * P j) j +
+      sgn j * (fun j => halfSeq t r j * P j) j)) j) := h1
+  rw [nab_split, Dv.unit_mul_iff hc, sgn_odd (by decide : 1 % 2 = 1)] at h1'
+  have hd : Dv (2 : α) 1 (nabla P j) := by
+    have := hP 1 j; simp only [show ¬ (2 ≤ 1) from by omega, ↓reduceIte] at this; exact this
+  obtain ⟨d, hd⟩ := hd
+  obtain ⟨y, hy⟩ := geom_sub_one r j
+  have hq1 := halfSeq_succ t r j
+  rw [hy] at hq1
+  have h2q := two_halfSeq t r j
+  rw [hy] at h2q
+  refine c_core D hp (sgn_cases j) h2q (d := d) (by simp only [nabla, Semiring.pow_one] at hd; grind) hq1 h1' ?_
+  simp only [nab, nabla, Tpow, T]
+
+/-- **(152)** in a run with `Z_0` odd: `v(∇^ℓ Z_j) ≥ 2⌈ℓ/2⌉` at every `ℓ ≥ 1` and `j`, given the sign convention
+`Z_j ≡ Z_{j+1} (mod 4)` and `∇³ Z_0 ≡ 0 (mod 16)`, the one value per class that steps.py checks; Lemma 6 carries
+that value across a class -/
+theorem law152 (D : TwoDVR α) {C0 c t r : α} (hc : c * C0 = 1) {P : Nat → α} (hP : InC P)
+    (hZ0 : ¬ Dv (2 : α) 1 (Zseq C0 t r P 0)) (h1 : ∀ j, Dv (2 : α) 2 (nabla (Zseq C0 t r P) j))
+    (h3 : Dv (2 : α) 4 (nab 3 (Zseq C0 t r P) 0)) (l j : Nat) (hl : 1 ≤ l) :
+    Dv (2 : α) (2 * ((l + 1) / 2)) (nab l (Zseq C0 t r P) j) := by
+  have hq := InC.halfSeq t r
+  have hA : InC (fun j => (1 - halfSeq t r j) * P j) :=
+    InC.mul (InC.congr (fun j => by grind) (InC.add (InC.const 1) (InC.const_mul (-1) hq))) hP
+  have hB : InC (fun j => halfSeq t r j * P j) := InC.mul hq hP
+  obtain ⟨k, hk⟩ : ∃ k, l = 2 * k ∨ l = 2 * k + 1 := ⟨l / 2, by omega⟩
+  rcases hk with rfl | rfl
+  · rw [show 2 * ((2 * k + 1) / 2) = 2 * k by omega, Zseq_fun]
+    exact theorem2a hA hB (2 * k) j
+  · rcases Nat.lt_or_ge k 1 with hk | hk
+    · obtain rfl : k = 0 := by omega
+      exact h1 j
+    · rw [show 2 * ((2 * k + 1 + 1) / 2) = 2 * k + 2 by omega]
+      have h30 := (theorem2c D hc hP hZ0 1 (Nat.le_refl 1) 0 (h1 0)).1 h3
+      exact (theorem2c D hc hP hZ0 k hk j (h1 j)).2 h30
+
 end ThetaLaws.Weights.TwoAdicSeq
