@@ -9,10 +9,11 @@ The statements are on [cm7.md](../docs/cm7.md) and [cm8.md](../docs/cm8.md), and
 | (137), "each $`F_j`$ is reached in every class" | checked, not proved | an existence claim; see the remark after Theorem 1 |
 | (134) | proved, citing Hida–Tilouine | (137) at $`(j, j') = (1, 2)`$ |
 | (135) | proved, citing Hida–Tilouine | Theorem 1 at $`(j, j') = (0, 1)`$, where $`m = 0`$; its reading through $`\mathrm{Sel}_2`$ is (123) |
-| (152) at even $`\ell`$, odd $`Z_j`$, and $`Z_{j+n} \equiv Z_j \bmod 2^{v_2(n)+1}`$ at every $`n`$ | proved, citing Hida–Tilouine | Section 7, Theorem 2(a) |
-| (152) at odd $`\ell \ge 3`$ | reduced to its case $`(\ell, j) = (3, 0)`$, an explicit congruence $`\kappa^2 \equiv \rho \pmod 8`$ of 2-adic Gauss sums | Theorem 2(c); the congruence was not computed |
+| (152) | proved, citing Hida–Tilouine, with a finite check at one $`\mathfrak n`$ per class | Theorems 2 and 3: even $`\ell`$ in general, odd $`\ell`$ by class invariance and steps.py |
+| (152), odd $`Z_j`$ and $`Z_{j+n} \equiv Z_j \bmod 2^{v_2(n)+1}`$ at every $`n`$ | proved, citing Hida–Tilouine | Section 7 |
+| (152), "the bound is reached at every $`\ell`$" | checked; reduced to $`\ell = 2`$ at even $`\ell`$ | Theorem 2(b) |
 
-The one input not checked line by line here is that Theorem 5.1 and Theorem II of Hida–Tilouine hold at $`p = 2`$. They state no condition on $`p`$ beyond (0.1), that $`p`$ splits; only their Theorem I and the conjecture after it ask $`p > 2`$. The representability of their moduli problems needs $`p^\alpha \ge 4`$ or an auxiliary level $`M \ge 4`$, which they assume tacitly and which holds along the tower at $`p = 2`$. Section 9 checks a consequence of Theorem 1 that is stronger than (137) against the data, as evidence that nothing breaks at 2.
+The one input not checked line by line here is that Theorem 5.1 and Theorem II of Hida–Tilouine hold at $`p = 2`$. They state no condition on $`p`$ beyond (0.1), that $`p`$ splits; only their Theorem I and the conjecture after it ask $`p > 2`$. The representability of their moduli problems needs $`p^\alpha \ge 4`$ or an auxiliary level $`M \ge 4`$, which they assume tacitly and which holds along the tower at $`p = 2`$. Section 9 checks consequences of Theorems 1 and 2 that are stronger than (137) and (152) against the data, as evidence that nothing breaks at 2.
 
 ## 1. Setting
 
@@ -289,14 +290,26 @@ as $`\psi(\mathfrak l) = \varepsilon_{-1}(\pi_{\mathfrak l})\pi_{\mathfrak l}/\b
 
 *Proof.* Theorem 2 and Lemma 6. ∎
 
-So (152) holds in a class as soon as $`\nabla^3 Z_0 \equiv 0 \pmod{16}`$ at one $`\mathfrak n`$ of the class with $`Z_0`$ odd. [steps.py](weights-2-adic/steps.py) checks this, and the dichotomies of Theorem 2, on the values of heegner49.py.
+So (152) holds in a class as soon as $`\nabla^3 Z_0 \equiv 0 \pmod{16}`$ at one $`\mathfrak n`$ of the class with $`Z_0`$ odd.
+
+**(152).** [steps.py](weights-2-adic/steps.py) finds, on the values of heegner49.py at its defaults, between 1 and 14 runs with $`Z_0`$ odd in each of the 32 classes, 204 in all, and $`\nabla^3 Z_0 \equiv 0 \pmod{16}`$ at every one. By Theorem 3, (152) holds at every $`\mathfrak n`$ with $`Z_0`$ odd in every class. ∎
+
+The finite part rests on $`X_0, \ldots, X_3`$ at one $`\mathfrak n`$ per class, computed to within $`10^{-9}`$ of an integer by heegner49.py; it is a computation, not a certified bound. The rest rests on Hida–Tilouine at $`p = 2`$, as for Theorem 1.
+
+The same run checks Theorem 2 itself: at all 204 runs, $`v(\nabla^\ell Z_j) \ge \ell`$ at every $`\ell \ge 2`$, and both dichotomies hold as $`\nabla^2 Z_0`$ and $`\nabla^3 Z_0`$ predict. The controls of heegner50.py break them: without $`E_j`$ the floor $`\ell`$ holds in 65 of 150 runs, and with $`u`$ for $`u_j`$ in 40 of 84.
+
+"The bound is reached at every $`\ell`$" is an existence claim. At even $`\ell`$, Theorem 2(b) reduces it to $`\ell = 2`$: in a run with $`\nabla^2 Z_0 \equiv 4 \pmod 8`$ it is reached at every even $`\ell`$ and $`j`$. At odd $`\ell`$ it is not proved.
 
 ## 8. What the statements could become
 
 - (137) holds at every pair $`0 \le j < j'`$, not only $`j' \le 4`$ (Theorem 1), and the display holds at every pair with $`j' - j`$ even when the Euler factors are kept.
 - In (152), "$`Z_{j+n} \equiv Z_j \pmod{2^{v_2(n)+1}}`$ at $`n \le 4`$" holds at every $`n`$, by Section 7, without (152).
-- In (152), the bound at odd $`\ell \ge 3`$ holds in a run exactly where it holds at $`\ell = 3`$ and $`j = 0`$, and the bound at even $`\ell`$ is reached either at every even $`\ell`$ and $`j`$ or at none (Theorem 2).
+- In (152), the bound at even $`\ell`$ is reached either at every even $`\ell`$ and $`j`$ of a run or at none, as $`\nabla^2 Z_0 \bmod 8`$ says (Theorem 2).
 
-## 9. The check
+## 9. The checks
 
-[pairs.py](weights-2-adic/pairs.py) tests the consequence of Theorem 1 at every pair $`0 \le j < j' \le 15`$ on the values of heegner49.py at $`d = 7`$.
+Output is in [proofs_weights-2-adic.txt](../results/proofs_weights-2-adic.txt), on the 31 $`\mathfrak n`$ and 496 values per weight of heegner49.py at $`d = 7`$ with its defaults, $`j \le 15`$.
+
+- [units.py](weights-2-adic/units.py): $`f_u = 1 + e - g`$ at all 32 classes (Lemma E), the residues $`\bar\alpha(1 - \alpha) \bmod 8`$ of Proposition 2, and the conductor parities of Lemma 6.
+- [pairs.py](weights-2-adic/pairs.py): Theorem 1 at every pair $`0 \le j < j' \le 15`$, 59,520 pairs, all passing; one bit more than $`b`$ fails at 10,540 of them. Proposition 2 at all 27,146 pairs with $`j' - j`$ even and both values nonzero; one bit more fails at 9,856.
+- [steps.py](weights-2-adic/steps.py): Theorem 2 and the finite part of (152), above.
