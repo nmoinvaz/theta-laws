@@ -48,6 +48,7 @@ Over $`\mathbb{Q}(i)`$, (24) and (25) do the same with a quartic character in th
 - [Twisted square roots](proofs/rvz-twists.md): laws (41)–(44), from the factorization formula of Rodriguez Villegas and Zagier and Hecke's Eisenstein series.
 - [Twists of 36a1](proofs/twists-29.md): law (29) at odd and even $`d`$, from Waldspurger's theorem in Purkait's form, with one $`d`$ per class checked exactly by modular symbols.
 - [Hexagonal congruences](proofs/hexagonal-congruences.md): (39), the first line of (40) and the squares of (46) at split $`p`$, from (29), (42) and (48).
+- [Weights at 2](proofs/weights-2-adic.md): laws (134), (135), the floors and congruence of (137), and the bound of (152), from the Katz measure of Hida and Tilouine at $`p = 2`$, where 2 splits in $`\mathbb Q(\sqrt{-7})`$.
 - [Root numbers](proofs/root-numbers.md): laws (131), (132) and (136), and (133) over $`\mathbb Q(i)`$, from Tate's local constants and Hilbert reciprocity, with every class of $`\pi_{\mathfrak n}`$ checked exactly; (133) over $`\mathbb Q(\sqrt{-3})`$ rests on the character fitted to $`y^2 = x^3 + 1`$.
 - [cm-twists-mod-8](https://github.com/nmoinvaz/cm-twists-mod-8), a separate repository: (54), (65) and the line of (64) at $`p \equiv 3 \pmod 4`$, and at $`d \ne 7`$ the integrality and BSD line of (53); (66) follows from its theorems. A 2-descent decides $`\mathrm{Sel}_2`$ of the twist, and the BSD formula of Burungale and Flach, with the 2-converse of Burungale and Tian, turns it into $`U(p)`$ mod 8.
 
