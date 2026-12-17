@@ -269,7 +269,7 @@ This gives (a). Read everything at index $`j`$ in $`\mathfrak D/2`$: $`p = P_j \
 
 **Lemma 6.** $`\kappa^2`$ and $`\rho`$ depend only on $`u`$ and the parity of $`k_3`$, not on $`\mathfrak n`$.
 
-*Proof.* The conductor exponent of $`x \mapsto (u, x)_2`$ on $`\mathbb Q_2^\times`$ is 3 where $`v_2(u)`$ is odd and 0 or 2 where it is even, and $`u \mapsto -u`$ keeps that parity. So $`a_0 \equiv a_1`$, $`b_0 \equiv b_1`$ and $`h_0 \equiv h_1 \pmod 2`$, where $`a_i`$, $`b_i`$ are the exponents at $`\mathfrak P`$ and $`\mathfrak P^c`$ of $`\varepsilon_u`$ and $`\varepsilon_{-u}`$. $`\rho = \pm\bar z_7^{\,h_1 - h_0}`$ depends on them only.
+*Proof.* The conductor exponent of $`x \mapsto (u, x)_2`$ on $`\mathbb Q_2^\times`$ is 3 where $`v_2(u)`$ is odd and 0 or 2 where it is even, and $`u \mapsto -u`$ keeps that parity, as [units.py](weights-2-adic/units.py) also checks at the 16 units. So $`a_0 \equiv a_1`$, $`b_0 \equiv b_1`$ and $`h_0 \equiv h_1 \pmod 2`$, where $`a_i`$, $`b_i`$ are the exponents at $`\mathfrak P`$ and $`\mathfrak P^c`$ of $`\varepsilon_u`$ and $`\varepsilon_{-u}`$. $`\rho = \pm\bar z_7^{\,h_1 - h_0}`$ depends on them only.
 
 $`\kappa^2 = C_1^2/C_0^2 = w_1^2\, g_0/g_1`$, with $`\lambda_1 = \lambda_0\psi`$. Take $`g_0/g_1`$ factor by factor.
 
