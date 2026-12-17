@@ -4,6 +4,8 @@ import ThetaLaws.Congruences.Hexagonal
 import ThetaLaws.Congruences.PropT
 import ThetaLaws.Congruences.RootInert
 import ThetaLaws.Congruences.Higher
+import ThetaLaws.Congruences.SignsInert
+import ThetaLaws.Congruences.Kappa
 import ThetaLaws.Congruences.Axioms
 
 /-!
@@ -95,6 +97,17 @@ Gauss's sign [IR, Ch. 6 §4]. `d = 7`, (132) and (133) are not formalized.
 * Not formalized: the 2,048 triples of `quartic_root.py` and the 414,305,280 cases of `sextic_root.py`, whose
   inputs are Gauss sums in `ℚ(ζ₅₁₂)` and `ℚ(ζ₄₈₆)` and Tamagawa numbers from Tate's algorithm; Lemmas J, P, E and S;
   and the first claims of Propositions Q and S.
+
+## `proofs/congruences.md`: the 2-adic identities and `κ_d`
+
+* **Corollary Q's table and (∗), at `d = 11, 19, 43, 67, 163`**: `RootInert.signs_inert` (`SignsInert.lean`). At
+  all 48 unit classes mod 8: `e₂(η ω_{1/2}) = -i ζ_E²` where `N x ≡ 3`, `e₂(η ω_{1/2}) (√-d, x)₂ = (2/d) ζ_E²` where
+  `N x ≡ 1 (mod 4)`, and `μ(x) = -ζ_E² (√-d, x)₂`, for every `Symbol2`, given `ζ_E² = -1` (`lemmaA_zetaE_sq`,
+  Lemma A). `signs_control`: with `+i` for `-i` none holds. `d = 7` and `d = 2` are not formalized.
+* **Lemma K**: `Kappa.lemmaK`, `Kappa.kappa_table` (`Kappa.lean`). `κ_d = G₂^* G₄/G₆` in `ℚ` at all seven `d`, from
+  the models and the kernel polynomials, with `zagier_hecke` (Hecke's trick) and `pari_ellisomat` (the kernel
+  polynomial; entered: its degree and `x^{n-1}` coefficient) as hypotheses. `c4_c6` checks `c₄, c₆` against PARI,
+  and `c6_sign` gives `sgn c₆ = ζ_E²`, the last step of (56).
 
 `Axioms.lean` prints the axioms of each main theorem: only `propext`, `Classical.choice` and `Quot.sound`. No
 theorem uses `sorry` or `native_decide`; the class checks use `decide +kernel`.
