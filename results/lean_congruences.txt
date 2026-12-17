@@ -73,6 +73,7 @@ at d = 7 and d = 3 are entered and recomputed by decide.
 'ThetaLaws.Congruences.RootRam.law133_i' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.Congruences.RootRam.law133_i_control' depends on axioms: [propext]
 'ThetaLaws.Congruences.RootRam.symbol2_nonempty' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Congruences.RootEis.lemmaE_finite' does not depend on any axioms
 'ThetaLaws.Congruences.RootEis.law133_sqrt3' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.Congruences.RootEis.law133_sqrt3_control' depends on axioms: [propext]
 'ThetaLaws.Congruences.RootEis.symbol2_nonempty' depends on axioms: [propext, Quot.sound]
@@ -91,6 +92,8 @@ at d = 7 and d = 3 are entered and recomputed by decide.
 'ThetaLaws.Congruences.RootInert.signs_inert' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.Congruences.RootInert.signs_control' depends on axioms: [propext]
 'ThetaLaws.Congruences.Kappa.kappa_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.Kappa.c4_c6' does not depend on any axioms
+'ThetaLaws.Congruences.Kappa.c6_sign' does not depend on any axioms
 'ThetaLaws.Congruences.Kappa.lemmaK' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruences.TheoremC.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruences.TheoremC.half_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
