@@ -11,7 +11,8 @@ What is formalized:
 * the last step: `L^*(T_m) ≡ L^*(T_1)` gives Theorem C's congruence, as `T_m ≡ T_1 (mod p)`;
 * the valuation of `R_n` in the proof of the claim, `v(R_n) = -v(𝒢) - v(P)` for every `n`.
 
-Not formalized: the claim `ν(ξ - 1) = 0` itself. Its proof is a limit, `ν(ξ - 1) = lim ν(T_n)`, by continuity of
+Not formalized here: the claim `ν(ξ - 1) = 0` itself. For `ε = χ_E` it is Theorem V (`TheoremV.lean`), fed in
+by `Join.division_V`. Its proof is a limit, `ν(ξ - 1) = lim ν(T_n)`, by continuity of
 `ν` and `ν'` on the maximal ideal of `𝔇`, and it rests on Gross 2.3, Katz78 (5.2.26) and Gross §2.5 formula 2); the
 continuity is analysis that core Lean does not have here. The existence of the Weierstrass division and the
 congruence `L^*(x) ≡ L^*(y)` for `x ≡ y` are hypotheses, as they need the completeness of `𝔇[[T]]`.

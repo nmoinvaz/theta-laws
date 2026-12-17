@@ -6,6 +6,7 @@ import ThetaLaws.Integrality.TheoremCstar
 import ThetaLaws.Integrality.LemmaL
 import ThetaLaws.Integrality.TheoremIPrime
 import ThetaLaws.Integrality.TheoremV
+import ThetaLaws.Integrality.Join
 
 /-! The axioms of each main theorem of `ThetaLaws.Integrality`. -/
 
@@ -69,3 +70,9 @@ open ThetaLaws.Integrality
 #print axioms TheoremV.ratio
 #print axioms TheoremV.v_R
 #print axioms TheoremV.theoremV
+#print axioms Join.division_V
+#print axioms Join.theoremCstar_V
+#print axioms Join.corollaryS_R
+#print axioms Join.slopes_of_lemmaE
+#print axioms Join.part2_product_E
+#print axioms Join.at_good_E

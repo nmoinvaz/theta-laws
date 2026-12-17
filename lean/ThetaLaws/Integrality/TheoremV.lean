@@ -46,6 +46,17 @@ theorem eq_zero_of_ge {x : F} (hall : ∀ B : Int, Ge v x B) : x = 0 := by
   · exact h0
   · omega
 
+theorem mem_add {x y : F} (hx : O x) (hy : O y) : O (x + y) :=
+  h.toDVal.mem_of_ge (h.ultra (h.toDVal.ge_of_mem hx) (h.toDVal.ge_of_mem hy))
+
+theorem mem_mul {x y : F} (hx : O x) (hy : O y) : O (x * y) :=
+  h.toDVal.mem_of_ge (by
+    have := h.toDVal.ge_mul (h.toDVal.ge_of_mem hx) (h.toDVal.ge_of_mem hy); rwa [Int.add_zero] at this)
+
+theorem mem_sum {α : Type} (f : α → F) (hf : ∀ a, O (f a)) : ∀ l : List α, O ((l.map f).sum)
+  | [] => by rw [List.map_nil, List.sum_nil]; exact h.toDVal.zero
+  | a :: l => by rw [List.map_cons, List.sum_cons]; exact h.mem_add (hf a) (mem_sum f hf l)
+
 end UVal
 
 /-- **The vanishing.** If `∫ λ̂_n d𝓜 → I` (`lim_lambda`), `∫ λ̂_n d𝓜 = R_n ν_n` (`ratio`), `v(R_n) ≥ c` for all `n`,
