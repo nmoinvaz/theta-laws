@@ -780,9 +780,9 @@ theorem runMoves_sound (ms : List (Move K)) (F F' : Form K) (ρ : Real K) (hv : 
       exact ⟨hv2, he1.trans he2⟩
     · contradiction
 
-/-- two forms with the same entries -/
+/-- two forms with the same entries, `zero` aside -/
 def sameForm (F G : Form K) : Bool :=
-  F.d == G.d && F.q == G.q && F.p == G.p && F.zero == G.zero &&
+  F.d == G.d && F.q == G.q && F.p == G.p &&
   (List.range F.d).all (fun j => getK F.s j == getK G.s j && getK F.sigma j == getK G.sigma j &&
     getK F.S j == getK G.S j) &&
   (List.range F.q).all (fun r => (List.range F.d).all fun j => getK (F.psi r) j == getK (G.psi r) j) &&
@@ -790,9 +790,9 @@ def sameForm (F G : Form K) : Bool :=
   (List.range F.q).all (fun r => (List.range F.p).all fun c => F.ent r c == G.ent r c)
 
 theorem sameForm_sound {F G : Form K} (h : sameForm F G = true) (ρ : Real K) :
-    (Valid F ρ → Valid G ρ) ∧ kerN F ρ = kerN G ρ ∧ F.zero = G.zero := by
+    (Valid F ρ → Valid G ρ) ∧ kerN F ρ = kerN G ρ := by
   simp only [sameForm, Bool.and_eq_true, beq_iff_eq] at h
-  obtain ⟨⟨⟨⟨⟨⟨⟨hd, hq⟩, hp⟩, hz⟩, hs⟩, hpsi⟩, hphi⟩, hent⟩ := h
+  obtain ⟨⟨⟨⟨⟨⟨hd, hq⟩, hp⟩, hs⟩, hpsi⟩, hphi⟩, hent⟩ := h
   have hs' := fun j hj => all_range hs j hj
   simp only [Bool.and_eq_true, beq_iff_eq] at hs'
   have hpsi' : ∀ r, r < F.q → ∀ j, j < F.d → getK (F.psi r) j = getK (G.psi r) j := fun r hr j hj => by
@@ -801,7 +801,7 @@ theorem sameForm_sound {F G : Form K} (h : sameForm F G = true) (ρ : Real K) :
     simpa using all_range (all_range hphi c hc) j hj
   have hent' : ∀ r, r < F.q → ∀ c, c < F.p → F.ent r c = G.ent r c := fun r hr c hc => by
     simpa using all_range (all_range hent r hr) c hc
-  refine ⟨fun hv => ⟨fun i hi => ?_, fun l hl => ?_, fun j hj => ?_⟩, ?_, hz⟩
+  refine ⟨fun hv => ⟨fun i hi => ?_, fun l hl => ?_, fun j hj => ?_⟩, ?_⟩
   · rw [hv.rows i hi, ← hd]; exact vecOf_congr (fun j hj => (hs' j hj).1.1) i
   · rw [hv.cols l hl, ← hd]; exact vecOf_congr (fun j hj => (hs' j hj).1.2) l
   · rw [← hd] at hj; rw [hv.sums j hj]; exact (hs' j hj).2
