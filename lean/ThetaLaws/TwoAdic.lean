@@ -12,6 +12,8 @@ import ThetaLaws.TwoAdic.Lemma14
 import ThetaLaws.TwoAdic.Lemma15
 import ThetaLaws.TwoAdic.Lemma15Cases
 import ThetaLaws.TwoAdic.Laws15
+import ThetaLaws.TwoAdic.Zeta8Data
+import ThetaLaws.TwoAdic.Zeta8
 
 /-!
 # The finite parts of the 2-adic proofs
