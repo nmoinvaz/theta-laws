@@ -99,6 +99,8 @@ open ThetaLaws.Weights ThetaLaws.Weights.InertP ThetaLaws.Weights.TwoAdic ThetaL
 #print axioms law138_step
 #print axioms euler_factor_one
 #print axioms e0_factor_split
+#print axioms e0_factor_zero
+#print axioms law139_one
 #print axioms counter138_check
 #print axioms avatar_AB
 #print axioms local_factor
@@ -124,6 +126,7 @@ open ThetaLaws.Weights ThetaLaws.Weights.InertP ThetaLaws.Weights.TwoAdic ThetaL
 #print axioms ThetaLaws.Weights.Models.law148_consistent
 #print axioms ThetaLaws.Weights.Models.law142_consistent
 #print axioms ThetaLaws.Weights.Models.law138_consistent
+#print axioms ThetaLaws.Weights.Models.law139_consistent
 #print axioms ThetaLaws.Weights.Models.isPrime_five
 #print axioms ThetaLaws.Weights.Models.setting5
 #print axioms ThetaLaws.Weights.Models.z2_int

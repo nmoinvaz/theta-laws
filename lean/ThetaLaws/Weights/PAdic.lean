@@ -222,6 +222,32 @@ theorem e0_factor_split {p a ab : α} (ha : Dv p 1 a) :
   rw [show (ab - 1) * (a + ab) + (1 - a) * (1 - ab) * ab = a * ((ab - 1) * (1 + ab)) by grind]
   exact Dv.mul_right _ ha
 
+/-- **(139)** at `a = 1`: where `p ∣ N_𝔮 = (1 - α)(1 - ᾱ)`, `ᾱ ≡ 1 (mod p)`, as `a_𝔮 = α + ᾱ` is a unit. So the
+factor `1 - 1/ᾱ = (ᾱ - 1)/ᾱ` of `E_0` vanishes mod `p` -/
+theorem e0_factor_zero {p a ab ai : α} (ha : Dv p 1 a) (hN : Dv p 1 ((1 - a) * (1 - ab)))
+    (hai : ai * (a + ab) = 1) : Dv p 1 (ab - 1) := by
+  have h := Dv.sub (e0_factor_split (ab := ab) ha) (Dv.mul_right ab hN)
+  rw [show (ab - 1) * (a + ab) + (1 - a) * (1 - ab) * ab - (1 - a) * (1 - ab) * ab = (ab - 1) * (a + ab) by grind]
+    at h
+  have h' := Dv.mul_left ai h
+  rwa [show ai * ((ab - 1) * (a + ab)) = (ai * (a + ab)) * (ab - 1) by grind, hai,
+    show (1 : α) * (ab - 1) = ab - 1 by grind] at h'
+
+/-- **(139)** at `a = 1`: with `E_0 = (ᾱ - 1) w` by `e0_factor_zero`, the step of (138) at `j = 0` gives
+`E_{p-1} X_{p-1} ≡ 0 (mod p)`, and `E_{p-1} ≡ 1` (`euler_factor_one`) is a unit, so `X_{p-1} ≡ 0 (mod p)`.
+`X0` lies in `α` by Lemma I. At `a = 0` (139) is the integrality of `X_{p-1}`. -/
+theorem law139_one (K : KatzMeasure α) {E0 X0 E1 X1 K1 k1 T Tinv s0 s1 e1 ab w : α}
+    (hY0 : K.Y 0 = s0 * K1 * (E0 * X0)) (hY1 : K.Y 1 = s1 * K1 * Tinv * (E1 * X1)) (hk : k1 * K1 = 1)
+    (hT : T * Tinv = 1) (hs1 : s1 * s1 = 1) (hab : Dv K.p 1 (ab - 1)) (hE0 : E0 = (ab - 1) * w)
+    (he1 : e1 * E1 = 1) : Dv K.p 1 X1 := by
+  have h := law138_step K hY0 hY1 hk hT hs1
+  have h2 : Dv K.p 1 (s1 * s0 * T * (E0 * X0)) := by
+    rw [hE0, show s1 * s0 * T * ((ab - 1) * w * X0) = (ab - 1) * (s1 * s0 * T * w * X0) by grind]
+    exact Dv.mul_right _ hab
+  have h3 := Dv.mul_left e1 (Dv.add h h2)
+  rwa [show e1 * (E1 * X1 - s1 * s0 * T * (E0 * X0) + s1 * s0 * T * (E0 * X0)) = (e1 * E1) * X1 by grind, he1,
+    show (1 : α) * X1 = X1 by grind] at h3
+
 /-- **Data**, the counterexample to (138) with `E_j = 1`, from heegner49.py's values at `(p, d) = (7, 19)`, `j = 1`,
 `𝔫` over 11, as constants.py prints them: `(X₁, X₇)` at `u = 1, 2, 2√-19, -1`. `a_𝔮 = ±3`, `a_𝔮² ≡ 2 (mod 7)` -/
 def counter138 : List (Int × Int) :=

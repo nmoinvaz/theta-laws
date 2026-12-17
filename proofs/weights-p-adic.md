@@ -10,7 +10,7 @@ The statements are on [cm8.md](../docs/cm8.md), the values $`X_j`$ are defined a
 | (138) with $`E_j = 1`$ at $`j \ge 1`$ | false at $`(p, d) = (7, 19)`$ | counterexample below |
 | (142) | proved, citing Hida–Tilouine | Theorem W |
 | (139) at $`a = 0`$ | proved | Theorem W |
-| (139) at $`a = 1`$ | proved, citing Hida–Tilouine and Burungale–Flach | (138) at $`j = 0`$ and Lemma I |
+| (139) at $`a = 1`$ | proved, citing Hida–Tilouine and Burungale–Flach; in Lean, `law139_one` | (138) at $`j = 0`$ and Lemma I |
 | (139) at $`a = 2`$ | no route found: needs $`p^2 \mid X_{p-1}`$, while the measure gives $`X_{p-1}`$ only mod $`p`$ | |
 | (48) and (49) at split $`p`$ | proved, citing Hida–Tilouine and Betina–Hsieh | the same measure, with the local constant at $`p`$ of Betina–Hsieh (4.13); see the last section |
 

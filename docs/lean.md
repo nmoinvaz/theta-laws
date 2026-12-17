@@ -111,6 +111,7 @@ Where the formal statements are weaker:
 | (156) | Theorem 4 of [weights-2-adic.md](../proofs/weights-2-adic.md): $`\rho \equiv 1 \pmod 8`$, one parity of $`j`$ or none, period 4 in $`\ell`$ at $`\lvert S \rvert \le 2`$, period 2 where $`8 \mid \nabla^2 Z_0`$ | formalized with hypotheses; the value $`(\rho - \kappa^2)/4`$ is not | (152) at $`\ell = 3`$ and Theorem 2 as above; $`Z_j \in \mathbb Z_2`$ as a set of values with residues 0 and 1; Lemma 7 for $`v(\nabla^m P) \ge m + 2`$ |
 | (148) | Steps 1, 2, 3, 5 and 6 of Theorem W, [weights-p-adic.md](../proofs/weights-p-adic.md) | formalized; Step 4, Lemma H, partly | the curves' coefficients, entered |
 | (148), (138), (142) | the laws from Theorem W | formalized with hypotheses | Theorem W, Hida–Tilouine Theorem II with Tate and Lemma H |
+| (139) at $`a = 1`$ | (138) at $`j = 0`$ with $`p \mid N_{\mathfrak q}`$: $`E_0 \equiv 0`$, so $`X_{p-1} \equiv 0 \pmod p`$ | formalized with hypotheses | Theorem W; Lemma I, the integrality of $`X_0`$ from Burungale–Flach |
 | (48), (49) at split $`p`$ | the avatars, the local factor, the periods and the sign | formalized with hypotheses | Tate (3.2.6.2), Betina–Hsieh (4.13), Euler's criterion, the sign of the Gauss sum |
 
 Lean found one display false, $`1 - \alpha/2`$ at $`j = 0`$ on weights-2-adic.md, off by a factor 2, and the residue of $`X_7`$ on weights-p-adic.md, off in sign. Both are fixed; neither changes a law.

@@ -171,6 +171,8 @@ and 2, and the sign of the Gauss sum; `curves` and `counter138` are data.
 * (138): `law138_step`, `E_{j+p-1} X_{j+p-1} ≡ ±[a_𝔮²] E_j X_j`; `euler_factor_one`, `E_m ≡ 1` at `m ≥ 1`;
   `e0_factor_split`, the factor `1 - 1/ᾱ ≡ -N_𝔮/a_𝔮` of `E_0`; `counter138_check`, the counterexample to
   `E_j = 1` at `(7, 19)`, on data.
+* (139) at `a = 1`: `e0_factor_zero`, `p ∣ N_𝔮` gives `ᾱ ≡ 1`, so `E_0 ≡ 0`; `law139_one`, `X_{p-1} ≡ 0 (mod p)`
+  from the step of (138) at `j = 0`, with `X_0` integral by Lemma I.
 * (142): `law142`, `Y_{t+3} ≡ Y_t (mod 9)`; `cube_mod_nine`, `u³ ≡ 1 (mod 9)`; `sq_mod_three`, `[a_𝔮²] = 1`.
 
 **(48) and (49) at split `p`**:
@@ -194,6 +196,7 @@ premises of the laws that use it, so none of these laws is vacuous:
   `theorem1` and `delta_one`; `htSeq`: `HidaTilouineSeqIE ℤ ℕ` with constant moments.
 * `twoDVR_int`, `theorem2b_consistent`, `law152_consistent`: `ℤ` is a `TwoDVR`, with every premise of
   `theorem2b` and (152).
+* `katz9three`, `law139_consistent`: the measure `Y = 3` over `ℤ/9`, with every premise of (139) at `a = 1`.
 * `katz9`, `law148_consistent`, `law142_consistent`, `law138_consistent`: a `KatzMeasure` over `ℤ/9` at `p = 3`,
   where 2 is a unit and `p` is not, with every premise of (148), (142) and the step of (138).
 * `setting5`: the inert setting at `p = 5`.

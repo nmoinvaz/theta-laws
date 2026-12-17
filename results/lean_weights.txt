@@ -1,16 +1,16 @@
 lean/ThetaLaws/Weights: core Lean v4.34.1, no Mathlib
 
 elaboration time of each module, imports prebuilt (lake env lean <file>):
-  ThetaLaws.Weights.Basic                     0.6 s
-  ThetaLaws.Weights.Dv                        0.6 s
-  ThetaLaws.Weights.InertP                    2.0 s
-  ThetaLaws.Weights.PAdic                     1.3 s
-  ThetaLaws.Weights.TwoAdic                   1.0 s
-  ThetaLaws.Weights.TwoAdicSeq                1.3 s
-  ThetaLaws.Weights.Models                    0.6 s
-  ThetaLaws.Weights.Reach137                  3.4 s
+  ThetaLaws.Weights.Basic                     0.5 s
+  ThetaLaws.Weights.Dv                        0.4 s
+  ThetaLaws.Weights.InertP                    1.5 s
+  ThetaLaws.Weights.PAdic                     1.2 s
+  ThetaLaws.Weights.TwoAdic                   0.8 s
+  ThetaLaws.Weights.TwoAdicSeq                1.1 s
+  ThetaLaws.Weights.Models                    0.5 s
+  ThetaLaws.Weights.Reach137                  3.2 s
   ThetaLaws.Weights.Reach152                  1.1 s
-  ThetaLaws.Weights.Law156                    1.0 s
+  ThetaLaws.Weights.Law156                    0.9 s
   ThetaLaws.Weights                           0.3 s
 
 axioms (lake env lean ThetaLaws/Weights/Axioms.lean):
@@ -105,6 +105,8 @@ axioms (lake env lean ThetaLaws/Weights/Axioms.lean):
   'ThetaLaws.Weights.PAdic.law138_step' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Weights.PAdic.euler_factor_one' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Weights.PAdic.e0_factor_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.PAdic.e0_factor_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.PAdic.law139_one' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Weights.PAdic.counter138_check' does not depend on any axioms
   'ThetaLaws.Weights.PAdic.avatar_AB' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Weights.PAdic.local_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -129,6 +131,7 @@ axioms (lake env lean ThetaLaws/Weights/Axioms.lean):
   'ThetaLaws.Weights.Models.law148_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Weights.Models.law142_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Weights.Models.law138_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Models.law139_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Weights.Models.isPrime_five' depends on axioms: [propext]
   'ThetaLaws.Weights.Models.setting5' depends on axioms: [propext]
   'ThetaLaws.Weights.Models.z2_int' depends on axioms: [propext, Quot.sound]

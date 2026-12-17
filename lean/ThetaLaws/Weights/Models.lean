@@ -17,6 +17,8 @@ premises of the laws that use it:
   `P ∈ 𝒞`, `Z₀` odd, and for (152) `4 ∣ ∇Z` and `16 ∣ ∇³Z₀`.
 * `katz9` with `law148_consistent`, `law142_consistent`, `law138_consistent`: a `KatzMeasure` over `ℤ/9` at `p = 3`,
   where 2 is a unit and `p` is not, with every premise of (148), (142) and the step of (138).
+* `katz9three`, `law139_consistent`: the measure `Y = 3` over `ℤ/9`, with every premise of (139) at `a = 1`,
+  `α = 3`, `ᾱ = 4` and `X_{p-1} = 3`.
 * `setting5`: the `InertP.Setting` at `p = 5`, `n = 8`, `M = 3`.
 * `law156_odd_consistent`, `law156_even_consistent`: the premises of (156) over `ℤ`, with `S = ℤ`. In the first,
   `Z_j = (-1)^j (1 + 2j)`, `∇² Z_0 = 12`; `law156_period_four` shows that there the level of `∇^ℓ Z_0` has
@@ -133,6 +135,25 @@ theorem law138_consistent :
     ∃ (K : KatzMeasure (Fin 9)) (F0 F1 K1 k1 T Tinv s0 s1 : Fin 9), K.Y 0 = s0 * K1 * F0 ∧
       K.Y 1 = s1 * K1 * Tinv * F1 ∧ k1 * K1 = 1 ∧ T * Tinv = 1 ∧ s1 * s1 = 1 :=
   ⟨katz9, 1, 1, 1, 1, 1, 1, 1, 1, by decide, by decide, by decide, by decide, by decide⟩
+
+/-- the constant measure `Y = 3` over `ℤ/9` at `p = 3` -/
+def katz9three : KatzMeasure (Fin 9) where
+  p := 3
+  Y := fun _ => 3
+  diff := fun l t => by
+    match l with
+    | 0 => exact Dv.zero_exp _
+    | l + 1 => rw [nab_const]; exact Dv.zero _
+
+/-- **(139) at `a = 1` has its premises**: `α = 3`, `ᾱ = 4`, so `N_𝔮 = (1 - 3)(1 - 4) ≡ 0` and `a_𝔮 = 7` is a unit;
+`E_0 = ᾱ - 1 = 3`, `X_0 = 1`, `E_{p-1} = 1` and `X_{p-1} = 3` -/
+theorem law139_consistent :
+    ∃ (K : KatzMeasure (Fin 9)) (a ab ai E0 X0 E1 X1 K1 k1 T Tinv s0 s1 e1 w : Fin 9), Dv K.p 1 a ∧
+      Dv K.p 1 ((1 - a) * (1 - ab)) ∧ ai * (a + ab) = 1 ∧ K.Y 0 = s0 * K1 * (E0 * X0) ∧
+      K.Y 1 = s1 * K1 * Tinv * (E1 * X1) ∧ k1 * K1 = 1 ∧ T * Tinv = 1 ∧ s1 * s1 = 1 ∧ E0 = (ab - 1) * w ∧
+      e1 * E1 = 1 ∧ X1 ≠ 0 :=
+  ⟨katz9three, 3, 4, 4, 3, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 1, ⟨1, by decide⟩, ⟨2, by decide⟩, by decide, by decide,
+    by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
 
 theorem isPrime_five : IsPrime 5 := by
   refine ⟨by decide, fun d hd => ?_⟩
