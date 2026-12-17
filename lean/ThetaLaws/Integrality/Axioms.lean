@@ -1,6 +1,7 @@
 import ThetaLaws.Integrality.CorollaryS
 import ThetaLaws.Integrality.Phases
 import ThetaLaws.Integrality.TheoremI
+import ThetaLaws.Integrality.LemmaE
 
 /-! The axioms of each main theorem of `ThetaLaws.Integrality`. -/
 
@@ -36,3 +37,8 @@ open ThetaLaws.Integrality
 #print axioms TheoremI.part2_two
 #print axioms TheoremI.part2_good
 #print axioms TheoremI.part3
+#print axioms LemmaE.telescoping
+#print axioms LemmaE.chord
+#print axioms LemmaE.tangent
+#print axioms LemmaE.weierstrass
+#print axioms LemmaE.lemmaE
