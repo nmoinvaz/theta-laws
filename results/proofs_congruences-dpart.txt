@@ -1,0 +1,14 @@
+Y_e from the split sum against g L(φ_e, 1)/c_E at 4 cases of (63): to 4.8e-14
+d =   7, Q of order 2: v_d(Π S²) = 3, Lemma L bound 3, slope-by-slope bound 1.00; without χ_E, v_d = 0
+d =   7, Q of order 3: v_d(Π S²) = 8, Lemma L bound 8, slope-by-slope bound 2.67; without χ_E, v_d = 0
+d =  11, Q of order 2: v_d(Π S²) = 4, Lemma L bound 3, slope-by-slope bound 1.20; without χ_E, v_d = ∞
+d =  11, Q of order 3: v_d(Π S²) = ∞, Lemma L bound 8, slope-by-slope bound 3.20; without χ_E, v_d = 12
+d =  19, Q of order 2: v_d(Π S²) = 4, Lemma L bound 3, slope-by-slope bound 1.33; without χ_E, v_d = ∞
+d =  19, Q of order 3: v_d(Π S²) = 8, Lemma L bound 8, slope-by-slope bound 3.56; without χ_E, v_d = 12
+d =  43, Q of order 2: v_d(Π S²) = 4, Lemma L bound 3, slope-by-slope bound 1.43; without χ_E, v_d = ∞
+d =  43, Q of order 3: v_d(Π S²) = 8, Lemma L bound 8, slope-by-slope bound 3.81; without χ_E, v_d = 12
+d =  67, Q of order 2: v_d(Π S²) = 4, Lemma L bound 3, slope-by-slope bound 1.45; without χ_E, v_d = ∞
+d =  67, Q of order 3: v_d(Π S²) = 8, Lemma L bound 8, slope-by-slope bound 3.88; without χ_E, v_d = 12
+d = 163, Q of order 2: v_d(Π S²) = 4, Lemma L bound 3, slope-by-slope bound 1.48; without χ_E, v_d = ∞
+d = 163, Q of order 3: v_d(Π S²) = 8, Lemma L bound 8, slope-by-slope bound 3.95; without χ_E, v_d = 12
+all checks hold
