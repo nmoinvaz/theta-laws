@@ -13,6 +13,7 @@ import ThetaLaws.Pairing.Two
 import ThetaLaws.Pairing.Local67
 import ThetaLaws.Pairing.Check67
 import ThetaLaws.Pairing.Bridge67
+import ThetaLaws.Pairing.Points67
 
 /-!
 # The pairing laws (82) and (67)
@@ -158,7 +159,12 @@ Hypotheses of the local identity:
 * `AtTwo67`: `β` at both places, `λ ≡ 1 (mod 4)` and `β₀ ≠ 0` there, `R_v` as the product of its symbols, and `A_v`
   as `(L₁L₃(P_v), λ)_v` at any point `P_v ∈ D_Λ(ℚ₂)` with `L₁L₃(P_v) ≠ 0`, as Cassels's formula takes it.
 
-**Not formalized**: the points of `D_Λ'` over `ℚ₂` that put `Λ'` in `Sel₂` (those of `D_Λ` come with the identity).
+**The points of `D_Λ'`** (`Points67.lean`), *Selmer group*: `Λ'` is soluble at the places over 2.
+
+* `P67.candsD_ok`, `P67.checkD`: two points `(t, z₃)` per place, with `z₃² + e₃t²` a square class mod 64, and one of
+  them with `λ(z₃² + st²)` a square class at each of the 16 classes `λ mod 64` with `λ ≡ 1 (mod 4)`.
+* `AtZ.pointD'`, `AtZb.pointD'`: `D_Λ'` has a point over `ℚ₂` with `t ≠ 0` for every `λ ≡ 1 (mod 4)`, at both places.
+  The points of `D_Λ` come with the local identity.
 
 ## Agreement with the Python check
 
@@ -170,6 +176,8 @@ cassels7.py splits classes of `β` until its points fix every square class, to `
 48,072 at `z̄₇`, and finds `A_v R_v (γσ, β)_w = 1` at all of them. Lean fixes everything at `2^6` (2,048 and 1,536
 classes with `λ ≡ 1 (mod 4)`): it uses `(x, λ) = (−1)^(v(x) ω(λ))` and exact points with a Hensel root of
 `λ(z₂² − st²)`. Both find `A_v = R_v` at every class, at both places; there is no disagreement.
+cassels7.py finds a point of `D_Λ'` at each class of `λ ≡ 1 (mod 4)` mod `2^8`; Lean at each class mod 64, from two
+points per place. Both find a point everywhere.
 -/
 
 #print axioms ThetaLaws.Pairing.law82
@@ -217,6 +225,10 @@ classes with `λ ≡ 1 (mod 4)`): it uses `(x, λ) = (−1)^(v(x) ω(λ))` and e
 #print axioms ThetaLaws.Pairing.P67.wMask_ok
 #print axioms ThetaLaws.Pairing.P67.wMask_group
 #print axioms ThetaLaws.Pairing.law67_of_identity
+#print axioms ThetaLaws.Pairing.AtZ.pointD'
+#print axioms ThetaLaws.Pairing.AtZb.pointD'
+#print axioms ThetaLaws.Pairing.P67.checkD
+#print axioms ThetaLaws.Pairing.P67.candsD_ok
 #print axioms ThetaLaws.Pairing.pairing_eq
 #print axioms ThetaLaws.Pairing.sha67_iff
 #print axioms ThetaLaws.Pairing.quartic_step
