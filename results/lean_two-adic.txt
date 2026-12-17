@@ -5,6 +5,7 @@
 # quieter machine took 68-84 s per Psi module, 36 s for Lemma14 and 220 s for Lemma15Cases.
 
 F2                0.75 s
+F2Rank            1.55 s
 Floor             0.67 s
 Inert             1.43 s
 InertData         1.62 s
@@ -22,10 +23,12 @@ Zeta8Data         1.03 s
 Zeta8            12.29 s
 Redei2Data        0.82 s
 Redei2            3.65 s
-total          1274.39 s
+total          1275.94 s
 
 # #print axioms, every theorem of the library
 
+'ThetaLaws.TwoAdic.rank_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.kerCount_halve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.floor_law' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.TwoAdic.at_floor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.past_floor' depends on axioms: [propext, Classical.choice, Quot.sound]

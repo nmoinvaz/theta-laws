@@ -1,4 +1,5 @@
 import ThetaLaws.TwoAdic.F2
+import ThetaLaws.TwoAdic.F2Rank
 import ThetaLaws.TwoAdic.Floor
 import ThetaLaws.TwoAdic.Inert
 import ThetaLaws.TwoAdic.InertData
@@ -34,6 +35,12 @@ the classes and the Hilbert symbol itself and only checks PARI's values. Every c
 (`decide +kernel`); no `native_decide`, no `sorry`, no `axiom`.
 
 ## Formalized, by step of the proof
+
+**Rank over `𝔽₂`** (`F2Rank.lean`):
+
+* `rank_spec`: for rows below `2ⁿ`, `rank ≤ n` and the kernel in `𝔽₂ⁿ` has `2^(n − rank)` vectors, so `rank` is
+  the dimension of the row space. `kerCount_halve`: a row with a pivot bit, clear in the other rows, halves the
+  kernel.
 
 **Theorem 1, Lemmas 5 and 6, the floor laws (123)–(125)** (`Floor.lean`):
 
@@ -89,7 +96,6 @@ the classes and the Hilbert symbol itself and only checks PARI's values. Every c
 
 ## Weaker than the written proof
 
-* `rank` is Gaussian elimination; that it computes the dimension is not proved in Lean.
 * The reductions to `Ψ₀`, `Ψ`, `dimSel` (the descent, Schaefer's orders, reciprocity) are the hypotheses
   `schaefer`, `reciprocity` and the rules of each setting; Lean checks the functions and the cases.
 * The tables over the inert fields and `ℚ(ζ₈)` are data; `pari` says they are the true local data.
@@ -98,6 +104,6 @@ the classes and the Hilbert symbol itself and only checks PARI's values. Every c
 
 ## Disagreements with the Python
 
-`inert1.py`, `inert2.py` and `two-adic.md` count 32,768 cases per field; the cases are `128 · 4 · 2 · 2 · 4 · 2 =
-16,384` per field. The values agree at every case.
+None. The case count per field, `128 · 4 · 2 · 2 · 4 · 2 = 16,384`, now matches `inert1.py`, `inert2.py` and
+`two-adic.md`, and the values agree at every case.
 -/

@@ -5,8 +5,8 @@ A vector of `𝔽₂ⁿ` is a `Nat` below `2ⁿ`, bit `j` its `j`-th coordinate;
 parity of `f &&& x`. Every function here is structural recursion on lists, and the steps are `Nat` arithmetic with
 no branch where the kernel evaluates them often, so `decide` checks each table with the kernel's fast `Nat` operations.
 
-`rank` is Gaussian elimination: rows go into a triangular basis, each vector with its own pivot bit. Lean checks what this
-elimination returns; that it computes the dimension is the textbook fact, not proved here.
+`rank` is Gaussian elimination: rows go into a triangular basis, each vector with its own pivot bit. `F2Rank.lean`
+proves that it computes the dimension (`rank_spec`).
 -/
 
 namespace ThetaLaws.TwoAdic
