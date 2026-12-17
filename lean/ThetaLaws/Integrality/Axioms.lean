@@ -2,6 +2,7 @@ import ThetaLaws.Integrality.CorollaryS
 import ThetaLaws.Integrality.Phases
 import ThetaLaws.Integrality.TheoremI
 import ThetaLaws.Integrality.LemmaE
+import ThetaLaws.Integrality.TheoremCstar
 
 /-! The axioms of each main theorem of `ThetaLaws.Integrality`. -/
 
@@ -42,3 +43,8 @@ open ThetaLaws.Integrality
 #print axioms LemmaE.tangent
 #print axioms LemmaE.weierstrass
 #print axioms LemmaE.lemmaE
+#print axioms TheoremCstar.factor
+#print axioms TheoremCstar.roots_zero
+#print axioms TheoremCstar.division
+#print axioms TheoremCstar.last_step
+#print axioms TheoremCstar.v_R

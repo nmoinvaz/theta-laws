@@ -1,12 +1,13 @@
 lean/ThetaLaws/Integrality: core Lean v4.34.1, no Mathlib
 
 elaboration time of each module, imports prebuilt (lake env lean <file>):
-  ThetaLaws.Integrality.Basic                 0.9 s
-  ThetaLaws.Integrality.CorollaryS            3.2 s
-  ThetaLaws.Integrality.LemmaE                2.0 s
-  ThetaLaws.Integrality.Phases                2.5 s
-  ThetaLaws.Integrality.TheoremI              2.4 s
-  ThetaLaws.Integrality                       1.1 s
+  ThetaLaws.Integrality.Basic                 1.1 s
+  ThetaLaws.Integrality.CorollaryS            3.0 s
+  ThetaLaws.Integrality.LemmaE                1.8 s
+  ThetaLaws.Integrality.Phases                2.0 s
+  ThetaLaws.Integrality.TheoremCstar          1.6 s
+  ThetaLaws.Integrality.TheoremI              2.8 s
+  ThetaLaws.Integrality                       1.0 s
 
 axioms (lake env lean ThetaLaws/Integrality/Axioms.lean):
   'ThetaLaws.Integrality.CorollaryS.a_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -44,7 +45,12 @@ axioms (lake env lean ThetaLaws/Integrality/Axioms.lean):
   'ThetaLaws.Integrality.LemmaE.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Integrality.LemmaE.weierstrass' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Integrality.LemmaE.lemmaE' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremCstar.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremCstar.roots_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremCstar.division' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremCstar.last_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremCstar.v_R' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 uses of native_decide: 0
 uses of sorry: 0
-load average while timing: 159.00 123.45 112.85
+load average while timing: 85.52 112.79 111.33
