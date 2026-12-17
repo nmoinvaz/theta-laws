@@ -1,0 +1,6 @@
+# sextic symbols: 2401 at 2 and 3025 at √−3
+# e₂³ at 288 classes of D at 2
+# e_s³ at 324 classes of D at √−3
+# G has 864 classes mod 72; 432 split and 12 inert classes of primary primes
+A(u, 1) = 1 at 216 of 216 units u; control, without v₃(c₂) + v₃(c_s) + v_s(u_s): 166
+transitions: the identity holds at 414305280 of 414305280 (u, X, x, e); controls, without H 321926400, without λ 229547520
