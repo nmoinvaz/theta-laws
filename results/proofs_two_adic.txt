@@ -366,3 +366,12 @@ d = 163: Ψ = dim Sel₂ of heegner35.py at all 140 𝔫 with one 𝔭_i split i
   k₃ odd, w = √−d, g four roots: ρ ∈ [1, 2]
   k₃ odd, w = √−d, g no root: ρ ∈ [0]
 # d = 163: at all 32,768 cases, ρ = 0 exactly where g has no root and, at k₃ even, w = 1
+# proofs/two_adic/cassels7.py
+M = Q((−7)^(1/4)): class number 1, certified by bnfcertify; N(γ) = [2, 6; 3, 4]
+(★) at z₇: A_v R_v over 17672 classes of β, split to 2^10: values [1]
+D_Λ' has a point at every class of λ ≡ 1 mod 4 mod 2^8 at z₇: True
+(★) at z̄₇: A_v R_v over 48072 classes of β, split to 2^10: values [1]
+D_Λ' has a point at every class of λ ≡ 1 mod 4 mod 2^8 at z̄₇: True
+(★) holds with c = 1 at both places
+direct pairing at the 2350 primes 𝔭 = (λ), λ ≡ 1 mod 4, of norm below 100000: -1 at 1198; (s/𝔭)₄ (z/𝔭) differs at 0
+controls: (s/𝔭)₄ (z̄/𝔭) matches at 1146 of 2350, (s/𝔭)₄ alone at 1156 of 2350
