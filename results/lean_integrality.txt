@@ -2,13 +2,14 @@ lean/ThetaLaws/Integrality: core Lean v4.34.1, no Mathlib
 
 elaboration time of each module, imports prebuilt (lake env lean <file>):
   ThetaLaws.Integrality.Basic                 0.4 s
-  ThetaLaws.Integrality.CorollaryS            1.7 s
-  ThetaLaws.Integrality.LemmaE                0.9 s
-  ThetaLaws.Integrality.LemmaL                1.6 s
-  ThetaLaws.Integrality.Phases                1.2 s
-  ThetaLaws.Integrality.TheoremCstar          0.7 s
-  ThetaLaws.Integrality.TheoremI              1.1 s
+  ThetaLaws.Integrality.CorollaryS            1.4 s
+  ThetaLaws.Integrality.LemmaE                0.7 s
+  ThetaLaws.Integrality.LemmaL                1.2 s
+  ThetaLaws.Integrality.Phases                0.8 s
+  ThetaLaws.Integrality.TheoremCstar          0.5 s
+  ThetaLaws.Integrality.TheoremI              0.8 s
   ThetaLaws.Integrality.TheoremIPrime         0.6 s
+  ThetaLaws.Integrality.TheoremV              0.9 s
   ThetaLaws.Integrality                       0.3 s
 
 axioms (lake env lean ThetaLaws/Integrality/Axioms.lean):
@@ -64,10 +65,16 @@ axioms (lake env lean ThetaLaws/Integrality/Axioms.lean):
   'ThetaLaws.Integrality.TheoremIPrime.at_d_full' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Integrality.TheoremIPrime.at_p' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Integrality.TheoremIPrime.at_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremV.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremV.factor_Fn' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremV.factor_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremV.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremV.v_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremV.theoremV' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 uses of native_decide: 0
 uses of sorry: 0
-load average while timing: 7.88 8.06 13.56
+load average while timing: 5.57 7.09 12.14
 
 clean build (fresh clone at 078476e, lake build ThetaLaws.Integrality, 10 jobs incl. ThetaLaws.Weights.Basic): 9.9 s wall
 pilot: lake build ThetaLaws.Integrality.CorollaryS with Basic, at load ~100: 10 s

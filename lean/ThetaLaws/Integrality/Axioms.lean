@@ -5,6 +5,7 @@ import ThetaLaws.Integrality.LemmaE
 import ThetaLaws.Integrality.TheoremCstar
 import ThetaLaws.Integrality.LemmaL
 import ThetaLaws.Integrality.TheoremIPrime
+import ThetaLaws.Integrality.TheoremV
 
 /-! The axioms of each main theorem of `ThetaLaws.Integrality`. -/
 
@@ -62,3 +63,9 @@ open ThetaLaws.Integrality
 #print axioms TheoremIPrime.at_d_full
 #print axioms TheoremIPrime.at_p
 #print axioms TheoremIPrime.at_good
+#print axioms TheoremV.vanish
+#print axioms TheoremV.factor_Fn
+#print axioms TheoremV.factor_zero
+#print axioms TheoremV.ratio
+#print axioms TheoremV.v_R
+#print axioms TheoremV.theoremV

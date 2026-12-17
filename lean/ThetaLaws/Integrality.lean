@@ -6,6 +6,7 @@ import ThetaLaws.Integrality.LemmaE
 import ThetaLaws.Integrality.TheoremCstar
 import ThetaLaws.Integrality.LemmaL
 import ThetaLaws.Integrality.TheoremIPrime
+import ThetaLaws.Integrality.TheoremV
 import ThetaLaws.Integrality.Axioms
 
 /-!
@@ -104,6 +105,20 @@ Valuations are scaled: `v(d) = 4u`, so `u` stands for `1/4`.
   `p` by Theorem C\* with Theorem V.
 * **At `ℓ ∤ dp`**: `TheoremIPrime.at_good`, `TheoremI.part2_good` with the constant of (63).
 * Not formalized: `Ñ ∈ ℚ` integral at every `ℓ` is in `ℤ`.
+
+## Theorem V, the vanishing (V) (`TheoremV.lean`), from `proofs/congruences-5.md`
+
+A `p`-adic limit is `TheoremV.Tends`, `v(x_n - l) → ∞`; `TheoremV.UVal` adds the ultrametric inequality to `DVal`.
+
+* **The factors**: `TheoremV.factor_Fn`, Katz's `1 - g(λ̄) ε(⟨λ⟩)/λ̄^{w_n}` is `1 - λ_n ∘ c((λ̄)) = F_n`;
+  `TheoremV.factor_zero`, `1 - ρ(λ̄)/ε₁(λ̄) = 1 - g(λ̄) ε(λ̄) = 1 - η(𝔭̄) = 0`.
+* **The ratio**: `TheoremV.ratio`, `∫ λ̂_n d𝓜 = R_n ν_n` from (4.13) with [HT] and Katz 9.4.7, with no division by
+  `L_fin(0, λ_n)`.
+* **The valuation of `R_n`**: `TheoremV.v_R`, `v(R_n) = v(κ) + v(1/2) - v(𝒢) - v(𝒢_K)`, the `f w_n` terms cancelling.
+* **The vanishing**: `TheoremV.vanish`, `I = 0` from `∫ λ̂_n d𝓜 → I`, `ν_n → 0` and `v(R_n)` bounded below.
+* **Theorem V**: `TheoremV.theoremV`, `∫_G η̂ d𝓜 = 0`. Its hypotheses are the fields of `TheoremV.Setting`:
+  [HT, Theorem II] (`hida_tilouine_II`), Katz 9.4.7 (`katz_9_4_7`, `katz_9_4_7_factor`), 8.7.3 (`katz_8_7_3`),
+  10.4.10 (`katz_10_4_10`), Tate (3.2.6.2) (`tate_3_2_6_2`), and the limits `lim_lambda` and `lim_nu`.
 
 `Axioms.lean` prints the axioms of each main theorem.
 -/
