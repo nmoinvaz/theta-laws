@@ -424,3 +424,11 @@ at all 1100 class A and 1117 class B primes p ≡ 1 mod 8 below 200,000: the cla
   class A: ((1 + ζ^j)/𝔓) = −1 at j = 1, 3, 5, 7: none; dim Sel₂ = 5 at 4 cases (c, s)
   class A: ((1 + ζ^j)/𝔓) = −1 at j = 1, 3, 5, 7: all; dim Sel₂ = 3 at 8 cases (c, s)
   class B: ((1 + ζ^j)/𝔓) = −1 at j = 1, 3, 5, 7: some; dim Sel₂ = 3 at 16 cases (c, s)
+# proofs/two_adic/fisher2.py
+L = Q((−2)^(1/4)): class number 1, certified by bnfcertify
+C₂ covers C₁; the discriminants of V, W have norms [128, 128] and their resultant 1024: powers of 2
+(I), ξ₂ = λ: (X, −ν)_ν (σ, β)_w over 32768 classes of β with N(β) ≡ 9 mod 16, split to ν^9: values [1]; 1536 classes with N(β) ≢ 9 mod 16
+(II), ξ₂ = 1: (X, ν)_ν (σ', β')_w over 32768 classes of β with N(β) ≡ 9 mod 16, split to ν^9: values [1]; 1536 classes with N(β) ≢ 9 mod 16
+at the 595 class B primes below 100000, both rows at one 𝔭: (X, −ν)_ν in (I) and (X, ν)_ν in (II) = (σ/𝔓) = −(2/p)₈ = (σ, β)_w, failures 0; the cone points are primitive at the odd places but 𝔭
+(X, −1)_ν = 1 in exactly one row at 595 of 595
+control: the other symbol, (X, ν)_ν in (I) and (X, −ν)_ν in (II), matches at 595 of 1190
