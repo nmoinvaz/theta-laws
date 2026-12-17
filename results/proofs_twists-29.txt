@@ -1,0 +1,33 @@
+== uv run -q --with cypari2 python proofs/twists-29/check29.py
+1. G = Σ (I − J) q^n: True ;  G₁ = Σ (J − 2K) q^n: True (n ≤ 2400)
+2. level 144: dim S = 4 ; G in S: 1 ; T(25) G = 0: 1 ; T(49) G = −4G: 1
+   T(25) G = 0 from the coefficients, n ≤ 36: True
+   level 576: dim M = 72 ; dim S = 30 ; minpoly T(25): [x - 6, x, x + 2] ; minpoly T(49): [x - 8, x - 4, x, x + 4, x + 8]
+   G₁ in M: 1 ; w in S: 1 ; T(25) w = 0: 1 ; T(49) w = 4w: 1
+   odd part of R = a U₁ + b U₉ with a = -8/3, b = -12, n ≤ 600: True
+3. weight-2 newforms, (a₅, a₇):
+   level | 72: [(24, -2, 0), (36, 0, -4), (72, 2, 0)]
+   level | 288: [(24, -2, 0), (32, -2, 0), (36, 0, -4), (48, -2, 0), (72, 2, 0), (96, 2, -4), (96, 2, 4), (144, 2, 0), (144, 0, 4), (288, 4, 0), (288, 2, 0), (288, -4, 0), (288, -2, 4), (288, -2, -4)]
+4. Ω⁻/Ω⁺ − 1/√3 = 4.073438095228253797 E-61 ; Ω⁺ − √3 Γ(1/3)³/(2^(4/3) π) = -1.9612288542979453281 E-60
+   second line, d = −n: 4 r (3 − (n/3)) √n/√|D| = (I − J)² with r = L √|D| / Ω⁻
+   class (1, 1): n = 1, r = 1, law True (4 vs 4), lfun − r: 1.0e-63
+   class (2, 1, 2): n = 2, r = 2, law True (16 vs 16), lfun − r: 1.8e-64
+   class (5, 2): n = 5, r = 2, law True (16 vs 16), lfun − r: 2.4e-63
+   class (2, 5, 1): n = 10, r = 4, law True (16 vs 16), lfun − r: 6.4e-63
+   class (5, 1): n = 13, r = 4, law True (16 vs 16), lfun − r: 5.6e-63
+   class (2, 7, 2): n = 14, r = 8, law True (64 vs 64), lfun − r: 5.8e-63
+   class (1, 2): n = 17, r = 2, law True (16 vs 16), lfun − r: 9.5e-63
+   class (2, 3, 1): n = 22, r = 16, law True (64 vs 64), lfun − r: 5.8e-63
+   class (2, 1, 1): n = 34, r = 4, law True (16 vs 16), lfun − r: 1.3e-63
+   class (2, 7, 1): n = 46, r = 16, law True (64 vs 64), lfun − r: 3.4e-63
+   class (2, 5, 2): n = 74, r = 8, law True (64 vs 64), lfun − r: 6.1e-63
+   class (2, 3, 2): n = 86, r = 32, law True (256 vs 256), lfun − r: 6.0e-63
+   first line, d > 0: 4 r (3 − (d/3)) = c₂ w(d)² with r = L √d / Ω⁺, w the φ′ part of G₁
+   class (1, 1): d = 1, r = 1/6, law True (4/3 vs 4/3), lfun − r: 2.4e-64
+   class (5, 2): d = 5, r = 1, law True (16 vs 16), lfun − r: 2.1e-64
+   class (5, 1): d = 13, r = 2, law True (16 vs 16), lfun − r: 4.9e-64
+   class (1, 2): d = 17, r = 3, law True (48 vs 48), lfun − r: 9.8e-64
+5. root numbers of E^(d) at the other d prime to 3, one d per class (sign, Q₂^×/□, Q₃^×/□):
+    [(-23, -1), (-19, -1), (-11, -1), (-7, -1), (2, -1), (7, -1), (10, -1), (11, -1), (14, -1), (19, -1), (22, -1), (23, -1), (26, -1), (34, -1), (38, -1), (46, -1)]
+   all −1: True (16 classes)
+   E^(−3) = y² = x³ − 27 is in the isogeny class of E, with an isogeny of degree 3: 1
