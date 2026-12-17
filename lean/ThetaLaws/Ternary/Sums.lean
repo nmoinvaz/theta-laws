@@ -76,4 +76,32 @@ theorem sumZ_even {g : Int → Int} (hg : ∀ x, g (-x) = g x) (B : Nat) : sumZ 
   | zero => simp [sumZ, sumP]
   | succ B ih => simp only [sumZ, sumP, ih, hg]; omega
 
+theorem sumZ_zero {g : Int → Int} {B : Nat} (h : ∀ x : Int, x.natAbs ≤ B → g x = 0) : sumZ g B = 0 := by
+  induction B with
+  | zero => simp only [sumZ]; exact h 0 (by simp)
+  | succ B ih =>
+    simp only [sumZ]
+    rw [ih (fun x hx => h x (by omega)), h _ (by omega), h _ (by omega)]; rfl
+
+/-- a sum over `[-B, B]` of a function that vanishes outside `[-B₀, B₀]` is the sum over `[-B₀, B₀]` -/
+theorem sumZ_shrink {g : Int → Int} {B₀ B : Nat} (hB : B₀ ≤ B) (h : ∀ x : Int, B₀ < x.natAbs → g x = 0) :
+    sumZ g B = sumZ g B₀ := by
+  induction B with
+  | zero => have : B₀ = 0 := by omega
+            rw [this]
+  | succ B ih =>
+    rcases (by omega : B₀ = B + 1 ∨ B₀ ≤ B) with e | e
+    · rw [e]
+    · simp only [sumZ]
+      rw [ih e, h _ (by omega), h _ (by omega)]; omega
+
+theorem sumZ_congr' {f g : Int → Int} {B : Nat} (h : ∀ x : Int, f x = g x) : sumZ f B = sumZ g B :=
+  sumZ_congr fun x _ _ => h x
+
+/-- the sum over `[-B, B]` is unchanged by `x ↦ -x` -/
+theorem sumZ_neg (g : Int → Int) (B : Nat) : sumZ (fun x => g (-x)) B = sumZ g B := by
+  induction B with
+  | zero => simp [sumZ]
+  | succ B ih => simp only [sumZ, ih, Int.neg_neg]; omega
+
 end ThetaLaws.Ternary
