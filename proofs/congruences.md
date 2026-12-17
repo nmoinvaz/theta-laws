@@ -1,29 +1,29 @@
 # Proofs: the congruences of (52)–(63)
 
-The statements are on [cm.md](../docs/cm.md) and, for (52), [sqrt-7.md](../docs/sqrt-7.md). The finite checks are [congruences/signs.py](congruences/signs.py) and [congruences/kappa.py](congruences/kappa.py), with output in [proofs_congruences.txt](../results/proofs_congruences.txt) and [proofs_congruences-kappa.txt](../results/proofs_congruences-kappa.txt). The method is the Katz measure of [weights-p-adic.md](weights-p-adic.md), as in its proof of (48): Theorem C below compares the central value of a character ramified at one prime over $`p`$ with an Eisenstein sum.
+The statements are on [cm.md](../docs/cm.md) and, for (52), [sqrt-7.md](../docs/sqrt-7.md). [congruences-4.md](congruences-4.md) removes the condition on the Euler factors, by the trivial zeros of the measure, and proves the integrality of $`N`$ and $`\tilde N`$; its table supersedes the rows below where they differ. The finite checks are [congruences/signs.py](congruences/signs.py) and [congruences/kappa.py](congruences/kappa.py), with output in [proofs_congruences.txt](../results/proofs_congruences.txt) and [proofs_congruences-kappa.txt](../results/proofs_congruences-kappa.txt). The method is the Katz measure of [weights-p-adic.md](weights-p-adic.md), as in its proof of (48): Theorem C below compares the central value of a character ramified at one prime over $`p`$ with an Eisenstein sum.
 
 "The Euler factors are units" means $`p \nmid E_\varphi`$ for every character $`\varphi`$ of the law, with $`E_\varphi`$ as in Theorem C. For (53) and (55) this fails exactly where $`\mathrm{Tr}\, \pi_{\mathfrak p} = \pm 1`$, and for (58) it never fails.
 
 | Law | Status | Rests on |
 |---|---|---|
 | (53), the congruence, where $`\mathrm{Tr}\, \pi_{\mathfrak p} \ne \pm 1`$ | proved, citing Hida–Tilouine, Betina–Hsieh and Tate | Theorem C, Proposition T of [root-numbers.md](root-numbers.md), Corollary Q; signs.py |
-| (53) where $`\mathrm{Tr}\, \pi_{\mathfrak p} = \pm 1`$ | no route found: the Euler factor of Theorem C vanishes mod $`p`$ | occurs only at $`d \ge 11`$, as at $`(d, p) = (43, 11)`$, $`(19, 43)`$, $`(11, 223)`$ |
+| (53) where $`\mathrm{Tr}\, \pi_{\mathfrak p} = \pm 1`$ | proved, citing Hida–Tilouine, Betina–Hsieh, Tate, Gross and Katz | Theorem C\* of [congruences-4.md](congruences-4.md); occurs only at $`d \ge 11`$, as at $`(d, p) = (43, 11)`$, $`(19, 43)`$, $`(11, 223)`$ |
 | (53), the second form | proved from the first, citing Serre and Washington | Remark E |
 | (52) squared | proved, citing Hida–Tilouine, Betina–Hsieh and Tate | (53) at $`d = 7`$, where $`\mathrm{Tr}\, \pi_{\mathfrak p} \ne \pm 1`$ always |
 | (55) squared | proved, citing Hida–Tilouine, Betina–Hsieh and Tate | Corollary Q at $`d = 2`$, where $`\mathrm{Tr}\, \pi_{\mathfrak p}`$ is even |
 | the signs $`H^*`$ of (52) and $`n^*`$ of (55) | no route found: Theorem C fixes them only up to the sign of $`\Omega_p^{(p-1)/2}`$, which Lemma H does not fix | last section |
 | (56), where $`\mathrm{Tr}\, \pi_{\mathfrak p} \ne \pm 1`$ and $`p \nmid U`$ | proved, citing Hida–Tilouine, Betina–Hsieh, Tate and Hecke | Theorem D and Lemma K; [kappa.py](congruences/kappa.py) |
-| (56) where $`\mathrm{Tr}\, \pi_{\mathfrak p} = \pm 1`$ or $`p \mid U`$ | no route found: Theorem C at $`j = 0`$ cannot then be divided by | |
+| (56) where $`\mathrm{Tr}\, \pi_{\mathfrak p} = \pm 1`$ or $`p \mid U`$ | proved where $`Q_j`$ is $`p`$-integral, which includes $`p \nmid U`$, citing the same and Gross and Katz; the squared line also where $`U = 0`$ | (56) revised and Corollary S of [congruences-4.md](congruences-4.md) |
 | (56): $`G_2^* = \kappa_d G_6/G_4`$ at $`\Lambda_E`$ | proved, citing Hecke | Lemma K; kappa.py |
-| (57), the congruence | proved where the Euler factors are units, citing Hida–Tilouine, Betina–Hsieh and Tate | Corollary Q at $`v = 1`$; the square of (61) or (62), with Lemma W |
+| (57), the congruence | proved, citing Hida–Tilouine, Betina–Hsieh and Tate, and Gross and Katz where an Euler factor vanishes | Corollary Q at $`v = 1`$; the square of (61) or (62), with Lemma W |
 | (57), the second form | proved from the first, citing Serre and Washington | Remark E |
 | (58), the congruence | proved, citing Hida–Tilouine, Betina–Hsieh and Tate | Corollary Q; signs.py |
 | (59), and (60), (61) at inert $`p`$ | no route found: Katz's measure needs $`p`$ split | |
-| (60) at split $`p`$ | proved where the Euler factors are units, citing the same | as (57) |
-| (61) at split $`p`$, the congruence | proved where the Euler factors are units, citing the same | Proposition P |
-| (62), the congruence | proved where the Euler factors are units, citing the same | Proposition P; signs.py |
-| (63), the congruence | proved where the Euler factors are units, citing the same | Proposition P; signs.py |
-| $`N, \tilde N \in \mathbb Z`$ in (57), (59)–(63) | no route found: not addressed; Lemma W shows $`\tilde N`$ real in (61), (62) | |
+| (60) at split $`p`$ | proved, citing the same | as (57) |
+| (61) at split $`p`$, the congruence | proved, citing the same | Proposition P, with Theorem C\* where an Euler factor vanishes |
+| (62), the congruence | proved, citing the same | Proposition P, with Theorem C\* where an Euler factor vanishes; signs.py |
+| (63), the congruence | proved where the Euler factors are units, citing the same; elsewhere proved assuming (V) of congruences-4.md | Proposition P; signs.py |
+| $`N, \tilde N \in \mathbb Z`$ in (57), (59)–(63) | proved at split $`p`$ in (57), (60), (61), (62), citing Rubin, Serre–Tate and Silverman; at inert $`p`$ reduced to $`v_p(\tilde N) \ge 0`$, and in (63) to $`v_d(\tilde N) \ge 0`$ | Theorem I of [congruences-4.md](congruences-4.md) |
 
 The integrality of $`U`$, $`H`$, $`n`$ and $`W`$ in (52), (53), (55) and (58) is proved elsewhere, as [status.md](../docs/status.md) records. Each congruence below holds in $`\mathfrak D`$ through $`i_p`$, for the algebraic values. Where the values are rational, as the laws assert, it is the congruence mod $`p`$ of the law.
 
@@ -235,12 +235,12 @@ Divide both sides by $`-\Omega_p^{1+2j}`$. ∎
 
 $`A_j/A_0 = (-4)^j \delta^j G_k/G_k`$. On the other side, $`\lambda_{j,\mathfrak p}`$ agrees with $`\lambda_{0,\mathfrak p}`$ on units and has $`\lambda_{j,\mathfrak p}(\pi_{\mathfrak p}) = \pi_{\mathfrak p}^j \bar\pi_{\mathfrak p}^{-1-j}`$, so $`\varepsilon(0, \lambda_{0,\mathfrak p})/\varepsilon(0, \lambda_{j,\mathfrak p}) = (\bar\pi_{\mathfrak p}/\pi_{\mathfrak p})^j`$. With $`\pi \lvert\eta(z_d)\rvert^2 = r \lvert c_E \rvert`$, divided by $`\sqrt 2`$ at $`d = 2`$, and $`4r^2 = \sqrt d`$, or $`r^2 = \sqrt 2`$ at $`d = 2`$, this gives $`B_j/B_0 = Q_j\, (\zeta_E^2/2\pi_{\mathfrak p})^j`$. So $`Q_j G_k \equiv (2\zeta_E^2 a_p)^j (-4)^j \delta^j G_k`$. Lemma A gives $`\zeta_E^2 = +1`$ at $`d = 7`$ and $`-1`$ at the other six, which is $`\mathrm{sgn}\, c_6`$ by the values kappa.py prints. ∎
 
-Theorem D needs no condition on the Euler factors. With Proposition T at weight $`2j + 2`$ it would give the squared line of (56), $`X_j^2 \equiv 64^j a_p^{2j} (-d)^{-k/2} (\delta^j G_k)^2`$, also where $`U = 0`$. That was not carried out.
+Theorem D needs no condition on the Euler factors. With the root numbers at weight $`2j + 2`$ it gives the squared line of (56), $`X_j^2 \equiv 64^j a_p^{2j} (-d)^{-k/2} (\delta^j G_k)^2`$, also where $`U = 0`$: Corollary S of [congruences-4.md](congruences-4.md). There the proof of (56) above is also freed of $`a \ne \pm 1`$ and $`p \nmid U`$.
 
 ## What is not covered
 
-- **The Euler factors.** Where $`E_\varphi \equiv 0 \pmod p`$ both sides of Theorem C vanish mod $`p`$, and it says nothing about $`L(\varphi, 1)`$.
+- **The Euler factors.** Where $`E_\varphi \equiv 0 \pmod p`$ both sides of Theorem C vanish mod $`p`$, and it says nothing about $`L(\varphi, 1)`$. Theorem C\* of [congruences-4.md](congruences-4.md) removes the condition for $`\varepsilon = 1`$, and reduces $`\varepsilon = \chi_E`$ to a vanishing statement (V).
 - **Inert $`p`$**, (59), and (60), (61) there. Katz's measure needs $`p`$ split. No inert analogue with an Eisenstein side was found.
 - **The signs of (52) and (55).** Unsquared, Theorem C gives $`L(\varphi, 1)/c_E`$ against $`((p-1)/2)!\, \Omega_p^{(p-1)/2} e_k/2`$. Lemma H fixes $`\Omega_p^{p-1}`$ mod $`p`$, the inverse Hasse invariant, but not the sign of $`\Omega_p^{(p-1)/2}`$. That sign is tied to the trivialization of the formal group behind the measure, and it was not computed. The laws fix their sign by $`H^* \equiv 1 \pmod 4`$, a 2-adic condition. In (61)–(63) the period enters as $`\Omega_p^{(p-1)f/2}`$, which Lemma H fixes. That is why the signed products are proved and the signed $`n = 2`$ lines are not. In (56) the period cancels in the ratio of Theorems D and C.
 - **Betina–Hsieh and the signs.** [BH] has no result on the sign of a square root. Its use here is the local factor of (4.13) at $`\mathfrak P`$. In the (48) section it fixed the sign of a congruence between two $`L`$-values, against (0.10) of [HT]. In (61)–(63) the sign is that of a product over a Galois orbit. There that factor and the period's sign both cancel, so the sign follows from Theorem C at split $`p`$ for either reading of the factor. At inert $`p`$, as in (59), it does not apply.
-- **Integrality.** The measure shows that the values are $`p`$-integral, not that $`N`$ or $`\tilde N`$ is an integer.
+- **Integrality.** The measure shows that the values are $`p`$-integral, not that $`N`$ or $`\tilde N`$ is an integer. Theorem I of [congruences-4.md](congruences-4.md) adds the other primes, by a torsion formula for $`L(\varphi_e, 1)`$.
