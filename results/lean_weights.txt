@@ -9,6 +9,7 @@ elaboration time of each module, imports prebuilt (lake env lean <file>):
   ThetaLaws.Weights.TwoAdicSeq                2.3 s
   ThetaLaws.Weights.Models                    0.2 s
   ThetaLaws.Weights.Reach137                  2.8 s
+  ThetaLaws.Weights.Reach152                  0.8 s
   ThetaLaws.Weights                           0.2 s
 
 axioms (lake env lean ThetaLaws/Weights/Axioms.lean):
@@ -134,6 +135,15 @@ axioms (lake env lean ThetaLaws/Weights/Axioms.lean):
   'ThetaLaws.Weights.Reach137.wits_check' depends on axioms: [propext, Quot.sound]
   'ThetaLaws.Weights.Reach137.wits_cover' does not depend on any axioms
   'ThetaLaws.Weights.Reach137.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Reach152.inG_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Reach152.tpow_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Reach152.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Reach152.reach_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Reach152.reach_odd_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Reach152.reach_even_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Reach152.not_dv_of_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Reach152.zf_levels' depends on axioms: [propext]
+  'ThetaLaws.Weights.Reach152.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 uses of native_decide: 0
 uses of sorry: 0

@@ -106,6 +106,7 @@ Where the formal statements are weaker:
 | (152) | Lemma 5 and Theorem 2 | formalized with hypotheses | Hida–Tilouine Theorem II at $`p = 2`$; $`\mathfrak D`$ a discrete valuation ring with uniformizer 2 |
 | (152) | the law in a run | formalized with hypotheses | the above, and $`\nabla^3 Z_0 \equiv 0 \pmod{16}`$ from steps.py |
 | (152) | Lemmas 4 and 6, Theorem 3 | partly formalized: the conductor parities only | — |
+| (152) | Lemma 7 and Proposition S, the bound reached at every $`\ell`$ | formalized with hypotheses | the above; $`\lvert S \setminus T \rvert + \lvert T \rvert \le \lvert S \rvert`$ in Lemma 2; 2 not a unit; $`Z_0, \ldots, Z_{11}`$ mod $`2^{48}`$ at one run from heegner49.py, checked by `decide +kernel` |
 | (148) | Steps 1, 2, 3, 5 and 6 of Theorem W, [weights-p-adic.md](../proofs/weights-p-adic.md) | formalized; Step 4, Lemma H, partly | the curves' coefficients, entered |
 | (148), (138), (142) | the laws from Theorem W | formalized with hypotheses | Theorem W, Hida–Tilouine Theorem II with Tate and Lemma H |
 | (48), (49) at split $`p`$ | the avatars, the local factor, the periods and the sign | formalized with hypotheses | Tate (3.2.6.2), Betina–Hsieh (4.13), Euler's criterion, the sign of the Gauss sum |

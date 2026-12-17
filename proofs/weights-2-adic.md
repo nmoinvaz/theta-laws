@@ -1,6 +1,6 @@
 # Proofs: congruences between weights at p = 2
 
-The statements are on [cm7.md](../docs/cm7.md) and [cm8.md](../docs/cm8.md), and the notation is on [notation.md](../docs/notation.md). This page extends [weights-p-adic.md](weights-p-adic.md) to $`p = 2`$ at $`d = 7`$, where 2 splits. The finite checks are [weights-2-adic/units.py](weights-2-adic/units.py), [weights-2-adic/pairs.py](weights-2-adic/pairs.py) and [weights-2-adic/reach.py](weights-2-adic/reach.py), with output in [proofs_weights-2-adic.txt](../results/proofs_weights-2-adic.txt) and [proofs_weights-2-adic-reach.txt](../results/proofs_weights-2-adic-reach.txt).
+The statements are on [cm7.md](../docs/cm7.md) and [cm8.md](../docs/cm8.md), and the notation is on [notation.md](../docs/notation.md). This page extends [weights-p-adic.md](weights-p-adic.md) to $`p = 2`$ at $`d = 7`$, where 2 splits. The finite checks are [weights-2-adic/units.py](weights-2-adic/units.py), [weights-2-adic/pairs.py](weights-2-adic/pairs.py), [weights-2-adic/reach.py](weights-2-adic/reach.py) and [weights-2-adic/reach152.py](weights-2-adic/reach152.py), with output in [proofs_weights-2-adic.txt](../results/proofs_weights-2-adic.txt), [proofs_weights-2-adic-reach.txt](../results/proofs_weights-2-adic-reach.txt) and [proofs_weights-2-adic-reach152.txt](../results/proofs_weights-2-adic-reach152.txt).
 
 | Law | Status | Rests on |
 |---|---|---|
@@ -11,7 +11,7 @@ The statements are on [cm7.md](../docs/cm7.md) and [cm8.md](../docs/cm8.md), and
 | (135) | proved, citing Hida–Tilouine | Theorem 1 at $`(j, j') = (0, 1)`$, where $`m = 0`$; its reading through $`\mathrm{Sel}_2`$ is (123) |
 | (152) | proved, citing Hida–Tilouine, with a finite check at one $`\mathfrak n`$ per class | Theorems 2 and 3: even $`\ell`$ in general, odd $`\ell`$ by class invariance and steps.py |
 | (152), odd $`Z_j`$ and $`Z_{j+n} \equiv Z_j \bmod 2^{v_2(n)+1}`$ at every $`n`$ | proved, citing Hida–Tilouine | Section 7 |
-| (152), "the bound is reached at every $`\ell`$" | checked; reduced to $`\ell = 2`$ at even $`\ell`$ | Theorem 2(b) |
+| (152), "the bound is reached at every $`\ell`$" | proved, citing Hida–Tilouine, with a computation at one $`\mathfrak n`$ | Proposition S: Theorem 2(b) at even $`\ell`$, a period of the level at odd $`\ell`$ |
 
 The one input not checked line by line here is that Theorem 5.1 and Theorem II of Hida–Tilouine hold at $`p = 2`$. They state no condition on $`p`$ beyond (0.1), that $`p`$ splits; only their Theorem I and the conjecture after it ask $`p > 2`$. The representability of their moduli problems needs $`p^\alpha \ge 4`$ or an auxiliary level $`M \ge 4`$, which they assume tacitly and which holds along the tower at $`p = 2`$. Section 9 checks consequences of Theorems 1 and 2 that are stronger than (137) and (152) against the data, as evidence that nothing breaks at 2.
 
@@ -314,13 +314,32 @@ The finite part rests on $`X_0, \ldots, X_3`$ at one $`\mathfrak n`$ per class, 
 
 The same run checks Theorem 2 itself: at all 204 runs, $`v(\nabla^\ell Z_j) \ge \ell`$ at every $`\ell \ge 2`$, and both dichotomies hold as $`\nabla^2 Z_0`$ and $`\nabla^3 Z_0`$ predict. The controls of heegner50.py break them: without $`E_j`$ the floor $`\ell`$ holds in 65 of 150 runs, and with $`u`$ for $`u_j`$ in 40 of 84.
 
-"The bound is reached at every $`\ell`$" is an existence claim. At even $`\ell`$, Theorem 2(b) reduces it to $`\ell = 2`$: in a run with $`\nabla^2 Z_0 \equiv 4 \pmod 8`$ it is reached at every even $`\ell`$ and $`j`$. At odd $`\ell`$ it is not proved.
+"The bound is reached at every $`\ell`$" is an existence claim. At even $`\ell`$, Theorem 2(b) reduces it to $`\ell = 2`$. At odd $`\ell`$ the class $`\mathcal C`$ is too coarse, and a finer one gives a period. Let $`\mathcal G_a`$, for $`a \in \mathbb Z`$, be the sequences $`f`$ in $`\mathfrak D`$ with $`v(\nabla^i f_j) \ge 2i + a`$ at every $`i`$ and $`j`$, and $`U = 2 + \nabla`$, so that $`(Uf)_j = f_j + f_{j+1}`$.
+
+**Lemma 7.** $`\mathcal G_a`$ is closed under sums, and $`\mathcal G_a \mathcal G_b \subseteq \mathcal G_{a+b}`$. It contains the moments of Lemma 5 at $`a = 0`$, and $`1 - \kappa\rho^j`$ for odd $`\kappa`$. $`U`$ maps $`\mathcal G_a`$ into $`\mathcal G_{a+1}`$, and $`V_n = U^{2^n} - 2^{2^n}`$ maps it into $`\mathcal G_{a + 2^n + n + 1}`$. With $`c = \lvert S \rvert + 1 = k + e + 1`$, $`2^c A`$ and $`2^c B`$ lie in $`\mathcal G_0`$, where $`A_j = (1 - q_j)P_j`$ and $`B_j = q_j P_j`$ as in the proof of Theorem 2.
+
+*Proof.* Leibniz as in Lemma 5, each term with valuation at least $`2k + a + 2(i - k) + b`$. The moments have $`v(\nabla^i) \ge 2i`$, and $`\nabla^i(1 - \kappa\rho^j) = -\kappa\rho^j(\rho - 1)^i`$. For $`U`$, $`2f \in \mathcal G_{a+1}`$ and $`\nabla f \in \mathcal G_{a+2}`$. $`V_0 = \nabla`$ and $`V_{n+1} = V_n V_n + 2^{2^n + 1} V_n`$, so the gain $`g_n = 2^n + n + 1`$ of $`V_n`$ satisfies $`g_{n+1} = g_n + 2^n + 1`$, as $`g_n \ge 2^n + 1`$. In the inclusion–exclusion of Lemma 5 the term at $`T`$ is $`\lvert S \setminus T \rvert`$ factors $`(1 - c_t\psi(t)^j)/2`$ times $`M_T`$, so induction on $`\lvert S \rvert`$ gives $`2^{\lvert S \rvert} M \in \mathcal G_0`$. Then $`w_0^{-j}`$ is a moment, and $`2q`$ and $`2(1 - q)`$ lie in $`\mathcal G_0`$. ∎
+
+**Proposition S.** Let $`Z_0`$ be odd in a run, and $`Q = 2^{c+1}`$. From $`\ell = c + 2`$ on, $`\min(v(\nabla^\ell Z_0) - \ell, 2)`$ depends only on $`\ell \bmod Q`$. So if $`v(\nabla^\ell Z_0) = \ell + 1`$ at every odd $`\ell`$ with $`3 \le \ell < c + 2 + Q`$, it holds at every odd $`\ell \ge 3`$.
+
+*Proof.* As in the proof of Theorem 2, $`\nabla^\ell Z_0 = C_0\bigl(\nabla^\ell A_0 + (-1)^\ell U^\ell B_0\bigr)`$. By Lemma 7, $`v(\nabla^\ell A_0) \ge 2\ell - c \ge \ell + 2`$ from $`\ell = c + 2`$ on, and
+
+```math
+U^{\ell + Q} B_0 - 2^Q U^\ell B_0 = U^\ell V_{c+1} B_0
+```
+
+has valuation at least $`\ell + Q + (c + 2) - c = \ell + Q + 2`$. So $`\min(v(\nabla^\ell Z_0) - \ell, 2) = \min(v(U^\ell B_0) - \ell, 2)`$, and it agrees at $`\ell`$ and $`\ell + Q`$. Every odd $`\ell \ge c + 2`$ is congruent mod $`Q`$ to an odd $`\ell'`$ with $`c + 2 \le \ell' < c + 2 + Q`$. ∎
+
+**The bound of (152) is reached at every $`\ell`$.** At $`\mathfrak n`$ over 11, $`u = 2`$ and $`k_3`$ odd, $`\lvert S \rvert = 1`$, so $`c = 2`$ and $`Q = 8`$. There [reach152.py](weights-2-adic/reach152.py) finds $`Z_0`$ odd and $`v(\nabla^\ell Z_0) = 2, 2, 4, 4, 6, 6, 8, 8, 10, 10, 12`$ at $`\ell = 1, \ldots, 11`$. Proposition S gives $`v(\nabla^\ell Z_0) = \ell + 1`$ at every odd $`\ell \ge 3`$, and Theorem 2(b) gives $`v(\nabla^\ell Z_0) = \ell`$ at every even $`\ell`$. So $`v(\nabla^\ell Z_0) = 2\lceil \ell/2 \rceil`$ at every $`\ell \ge 1`$. ∎
+
+This rests on $`Z_0, \ldots, Z_{11}`$ at one run, from values within $`2.3 \cdot 10^{-10}`$ of an integer; as for (152), it is a computation, not a certified bound. [Reach152.lean](../lean/ThetaLaws/Weights/Reach152.lean) formalizes Lemma 7 and Proposition S, with Theorem A, Lemma 1 and the measure as hypotheses, and `reached` derives the levels at every $`\ell`$ from the residues of $`Z_0, \ldots, Z_{11}`$ mod $`2^{48}`$, which it checks by `decide +kernel`.
 
 ## 8. What the statements could become
 
 - (137) holds at every pair $`0 \le j < j'`$, not only $`j' \le 4`$ (Theorem 1), and the display holds at every pair with $`j' - j`$ even when the Euler factors are kept.
 - In (152), "$`Z_{j+n} \equiv Z_j \pmod{2^{v_2(n)+1}}`$ at $`n \le 4`$" holds at every $`n`$, by Section 7, without (152).
 - In (152), the bound at even $`\ell`$ is reached either at every even $`\ell`$ and $`j`$ of a run or at none, as $`\nabla^2 Z_0 \bmod 8`$ says (Theorem 2).
+- In (152), the bound at odd $`\ell`$ is reached at every odd $`\ell \le 31`$ of a run or at none, in all 96 runs of reach152.py. Proposition S proves only the period $`2^{c+1}`$.
 
 ## 9. The checks
 
@@ -330,3 +349,4 @@ Output is in [proofs_weights-2-adic.txt](../results/proofs_weights-2-adic.txt), 
 - [pairs.py](weights-2-adic/pairs.py): Theorem 1 at every pair $`0 \le j < j' \le 15`$, 59,520 pairs, all passing; one bit more than $`b`$ fails at 10,540 of them. Proposition 2 at all 27,146 pairs with $`j' - j`$ even and both values nonzero; one bit more fails at 9,856.
 - [steps.py](weights-2-adic/steps.py): Theorem 2 and the finite part of (152), above.
 - [reach.py](weights-2-adic/reach.py), output in [proofs_weights-2-adic-reach.txt](../results/proofs_weights-2-adic-reach.txt): the witnesses of Proposition R. As controls, the least prime with $`\rho \ge 1`$ has $`\delta_0(u) > 0`$ in all 31 classes that have one below 3,000, and the least with $`\rho = 0`$ and $`m \ge 1`$ has $`\delta_1(-u) > 0`$ in all 14 classes with a good place.
+- [reach152.py](weights-2-adic/reach152.py), output in [proofs_weights-2-adic-reach152.txt](../results/proofs_weights-2-adic-reach152.txt), on the 96 runs with $`Z_0`$ odd at one prime below 150 with $`j \le 31`$: the witnesses of Proposition S, 18 runs with $`c = 2`$ and 14 with $`c = 3`$, each also with $`v(\nabla Z_0) = v(\nabla^2 Z_0) = 2`$; and the period itself at all 1,560 pairs $`(\ell, \ell + 2^{c+1})`$ in all 96 runs. As controls, without $`E_j`$ the period fails in 39 of 69 runs, and the odd bound is not reached in 38 of 56 runs with $`c = 2`$ and 26 of 40 with $`c = 3`$. With $`u`$ for $`u_j`$ the sequence has the same shape, and the period holds there too.

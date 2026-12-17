@@ -132,3 +132,13 @@ open ThetaLaws.Weights ThetaLaws.Weights.InertP ThetaLaws.Weights.TwoAdic ThetaL
 #print axioms ThetaLaws.Weights.Reach137.wits_check
 #print axioms ThetaLaws.Weights.Reach137.wits_cover
 #print axioms ThetaLaws.Weights.Reach137.reach
+
+#print axioms ThetaLaws.Weights.Reach152.inG_M
+#print axioms ThetaLaws.Weights.Reach152.tpow_period
+#print axioms ThetaLaws.Weights.Reach152.period
+#print axioms ThetaLaws.Weights.Reach152.reach_odd
+#print axioms ThetaLaws.Weights.Reach152.reach_odd_run
+#print axioms ThetaLaws.Weights.Reach152.reach_even_run
+#print axioms ThetaLaws.Weights.Reach152.not_dv_of_int
+#print axioms ThetaLaws.Weights.Reach152.zf_levels
+#print axioms ThetaLaws.Weights.Reach152.reached

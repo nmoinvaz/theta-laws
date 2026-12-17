@@ -4,6 +4,7 @@ import ThetaLaws.Weights.Dv
 import ThetaLaws.Weights.TwoAdic
 import ThetaLaws.Weights.TwoAdicSeq
 import ThetaLaws.Weights.Reach137
+import ThetaLaws.Weights.Reach152
 import ThetaLaws.Weights.PAdic
 import ThetaLaws.Weights.Models
 
@@ -116,10 +117,22 @@ products, `InC.mul` through `InD.mul'`, `InD a ⋅ InD b ⊆ InD (a + b)`, and `
 and `∇³ Z_0 ≡ 0 (mod 16)`, which steps.py checks at one `𝔫` per class. `lemma6_parity`: the conductor parities
 of Lemma 6.
 
+**Proposition S**, the bound of (152) reached at every `ℓ` (module `Reach152`): `InG a`, `v(∇^i f_j) ≥ 2i + a`,
+closed under sums and, with `a` adding, under products (`InG.mul'`); `InG.geom`, `InG.two_halfSeq`; `inG_M`,
+Lemma 2's inclusion–exclusion puts `2^{|S|} M` in `InG 0` where each term has `|F| + |T| ≤ |S|`; `inG_AB`, so
+`2^c A` and `2^c B` with `c = |S| + 1`. `InG.tpow`, `InG.vOp`: `T = 2 + ∇` raises `a` by 1, and
+`V_n = T^{2^n} - 2^{2^n}` by `2^n + n + 1`; `tpow_period`, `T^{ℓ+P} B_0 ≡ 2^P T^ℓ B_0 (mod 2^{ℓ+P+2})` at
+`P = 2^{c+1}`; `exact_iff_T`, `period`: from `ℓ = c + 2` on, `v(∇^ℓ Z_0) ≥ ℓ + k` for `k ≤ 2` has period `P`;
+`reach_odd`, `reach_odd_run`, `reach_even_run` (Theorem 2 (b)). `nab_intCast`, `nab_agree`, `dv_of_int`,
+`not_dv_of_int`, `nab_data`: levels from residues mod `2^48`. `zs11`, the residues of `Z_0, …, Z_11` at
+`p = 11`, `u = 2`, `k₃` odd, from reach152.py, and `zf_levels`, their levels, by `decide +kernel`; `reached`:
+there `v(∇^ℓ Z_0) = 2⌈ℓ/2⌉` at every `ℓ ≥ 1`.
+
 Weaker than the page: Theorem A, Lemma 1 and the measure are hypotheses; Lemma 4, the square roots and units
 `C₀`, `C₁`, `w`, and the rest of Lemma 6 (that `κ²` and `ρ` depend only on the class) are not formalized, so
-`Z_j` enters through `Zseq`; the values `X_j` of heegner49.py are numerical and not entered; `Dv` reads
-valuations as divisibility, so `δ` is not a function here.
+`Z_j` enters through `Zseq`; the values `X_j` of heegner49.py are numerical and enter only in `reached`, as the
+hypothesis `Z_j ≡ zs11_j (mod 2^48)`; `|F| + |T| ≤ |S|` of Lemma 2 is a hypothesis of `inG_M`, and no model shows
+the hypotheses of `reached` hold together; `Dv` reads valuations as divisibility, so `δ` is not a function here.
 
 ## `proofs/weights-p-adic.md`: partly formalized, with hypotheses
 
