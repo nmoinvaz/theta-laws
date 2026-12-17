@@ -13,7 +13,7 @@ At 𝔓_m every symbol is a Hilbert symbol at the one prime 𝔔 of L over 2, by
 θ − σθ and θ − σ²θ have odd valuation at each 𝔇_k and even elsewhere off 𝔔, so their symbols are 𝔔-symbols too. So
 dim Sel₂ = Ψ(c, b, s, X, w, τ), with c the class of ϖ at 𝔔 and τ ∈ {1, 1 + 4ω} that of w π_𝔫 at 2 (Lemma 7).
 
-The script checks Ψ against the descent of heegner35.py at actual 𝔫, then runs all 32,768 cases: 128 unit classes c,
+The script checks Ψ against the descent of heegner35.py at actual 𝔫, then runs all 16,384 cases: 128 unit classes c,
 4 b, 2 s, 2 X, 4 w and 2 τ. With υ the unit of (64), g has no root mod p exactly where some (σ^j υ, ϖ)_𝔔 = −1, as
 the roots of g are the ±√υ₁ ± √υ₂ ± √υ₃ of sign product 1, on which a Frobenius in Gal(M/L) moves all four or none.
 
@@ -287,7 +287,7 @@ def main():
         out = run(Ph)
         for (v, w, nr), rhos in sorted(out.items()):
             print(f"  k₃ {'odd' if v else 'even'}, w = {w}, g {'no root' if nr else 'four roots'}: ρ ∈ {sorted(rhos)}")
-        print(f"# d = {d}: at all 32,768 cases, ρ = 0 exactly where g has no root and, at k₃ even, w = 1")
+        print(f"# d = {d}: at all 16,384 cases, ρ = 0 exactly where g has no root and, at k₃ even, w = 1")
 
 
 if __name__ == "__main__":

@@ -137,7 +137,7 @@ At $`\sqrt{-d}, f_v/4 - \delta_v/12 = 0`$ in every class met, and every $`c_v`$ 
 
 $`\theta - \sigma\theta, \theta - \sigma^2\theta`$ have valuation 1 at each prime over $`\sqrt{-d}`$ and none at other odd primes. So $`\dim \mathrm{Sel}_2`$ is a function of $`c, b, s, X, w`$ and the class of $`w\pi_{\mathfrak n}`$ at 2. The roots of $`g`$ are $`\pm\sqrt{\upsilon_1} \pm \sqrt{\upsilon_2} \pm \sqrt{\upsilon_3}`$ with sign product 1, over the conjugates of the unit of (64), and each element of $`\mathrm{Gal}(L(\sqrt{\upsilon_1}, \sqrt{\upsilon_2}, \sqrt{\upsilon_3})/L)`$ but 1 fixes none. So $`g`$ has no root exactly where some $`(\upsilon_j, \varpi)_2 = -1`$.
 
-[inert1.py](two_adic/inert1.py) checks this function against the descent of heegner35.py at 140 $`\mathfrak n`$ per field. It then evaluates it at all 32,768 cases of the data: $`\rho = 0`$ exactly where $`g`$ has no root and, at $`k_3`$ even, $`w = 1`$. ∎
+[inert1.py](two_adic/inert1.py) checks this function against the descent of heegner35.py at 140 $`\mathfrak n`$ per field. It then evaluates it at all 16,384 cases of the data in each field: $`\rho = 0`$ exactly where $`g`$ has no root and, at $`k_3`$ even, $`w = 1`$. ∎
 
 With (125), $`v_2(U) = 2, v_2(W) = 3`$ exactly where $`\rho = 0`$, so Lemma 14 gives the rest of (74). ∎
 
@@ -155,7 +155,7 @@ With (125), $`v_2(U) = 2, v_2(W) = 3`$ exactly where $`\rho = 0`$, so Lemma 14 g
 
 *Proof.* An element of $`\mathrm{Gal}(L(\beta_1, \beta_2)/L)`$ but 1 flips two signs, so it moves every root. The other primes of its discriminant are inert in $`K`$. By reciprocity the symbols are functions of $`c, b`$, and the class of $`\lambda_i`$ at 2 gives $`p_i, \lambda_i^3 \bmod 4`$. The third line is quadratic reciprocity in the base field, and the last holds as the conjugates of a unit are units.
 
-[inert2.py](two_adic/inert2.py) checks the function, the root rule, the classes and the twist against the descent and Legendre symbols at 140 twists per field. It then takes $`\rho`$ at all 32,768 cases of the data and, for each law, solves for a sign $`\nu`$ over the cases of its setting and all eight generators:
+[inert2.py](two_adic/inert2.py) checks the function, the root rule, the classes and the twist against the descent and Legendre symbols at 140 twists per field. It then takes $`\rho`$ at all 16,384 cases of the data in each field and, for each law, solves for a sign $`\nu`$ over the cases of its setting and all eight generators:
 
 ```math
 \begin{aligned}

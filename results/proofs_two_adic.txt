@@ -355,7 +355,7 @@ d = 43: Ψ = dim Sel₂ of heegner35.py at all 140 𝔫 with one 𝔭_i split in
   k₃ odd, w = -√−d, g no root: ρ ∈ [0]
   k₃ odd, w = √−d, g four roots: ρ ∈ [1, 2]
   k₃ odd, w = √−d, g no root: ρ ∈ [0]
-# d = 43: at all 32,768 cases, ρ = 0 exactly where g has no root and, at k₃ even, w = 1
+# d = 43: at all 16,384 cases, ρ = 0 exactly where g has no root and, at k₃ even, w = 1
 d = 163: Ψ = dim Sel₂ of heegner35.py at all 140 𝔫 with one 𝔭_i split in L, k = 1 to 3; g has no root exactly where some (σ^j υ, ϖ)_𝔔 = −1 there; the four roots of g are ±√υ₁ ± √υ₂ ± √υ₃
   k₃ even, w = -1, g four roots: ρ ∈ [1, 2, 3]
   k₃ even, w = -1, g no root: ρ ∈ [1]
@@ -365,7 +365,7 @@ d = 163: Ψ = dim Sel₂ of heegner35.py at all 140 𝔫 with one 𝔭_i split i
   k₃ odd, w = -√−d, g no root: ρ ∈ [0]
   k₃ odd, w = √−d, g four roots: ρ ∈ [1, 2]
   k₃ odd, w = √−d, g no root: ρ ∈ [0]
-# d = 163: at all 32,768 cases, ρ = 0 exactly where g has no root and, at k₃ even, w = 1
+# d = 163: at all 16,384 cases, ρ = 0 exactly where g has no root and, at k₃ even, w = 1
 # proofs/two_adic/cassels7.py
 M = Q((−7)^(1/4)): class number 1, certified by bnfcertify; N(γ) = [2, 6; 3, 4]
 (★) at z₇: A_v R_v over 17672 classes of β, split to 2^10: values [1]

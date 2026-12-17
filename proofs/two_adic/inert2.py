@@ -15,10 +15,10 @@ X = (∏_(j≠i) λ_j/𝔭_i), w the twist unit and τ the class of w π_𝔫 at
   - Generators. For a unit ε of L, εϖ has classes c + c(ε), b + b(ε) and spin s + (σε, ϖ)_𝔔.
 
 The script checks Ψ, the root rules, the classes and the twist of X against heegner35.py and Legendre symbols at actual
-𝔫. It then tabulates ρ = dim Sel₂/2 at all 32,768 cases. For each law it takes the cases in its setting, one prime
-(X = 0, π_𝔫 = λ_i) or any, and solves for a sign ν on classes of ϖ mod 4√−d or mod 4, over all eight generators εϖ:
-ρ = 0 exactly where s X = ν(ϖ), or ρ ≥ 2 (ρ ≥ 3 in (92)) wherever s X = ν(ϖ). (70), (88), the second line of (71)
-and (90) need no sign.
+𝔫. It then tabulates ρ = dim Sel₂/2 at all 16,384 cases of each field. For each law it takes the cases in its setting,
+one prime (X = 0, π_𝔫 = λ_i) or any, and solves for a sign ν on classes of ϖ mod 4√−d or mod 4, over all eight
+generators εϖ: ρ = 0 exactly where s X = ν(ϖ), or ρ ≥ 2 (ρ ≥ 3 in (92)) wherever s X = ν(ϖ). (70), (88), the second line
+of (71) and (90) need no sign.
 
 usage: uv run -q --with numpy --with cypari2 python proofs/two_adic/inert2.py
 """
