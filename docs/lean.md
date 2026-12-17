@@ -12,23 +12,26 @@ Lean does not check that a theorem's hypotheses can be met together; if nothing 
 
 ## Ternary forms and twists
 
-[Ternary.lean](../lean/ThetaLaws/Ternary.lean) maps each theorem to its step of [twists-28.md](../proofs/twists-28.md), [twists-29.md](../proofs/twists-29.md) and [twists-45.md](../proofs/twists-45.md), and [lean_ternary.txt](../results/lean_ternary.txt) has the axioms and build times. No theorem uses `native_decide`.
+[Ternary.lean](../lean/ThetaLaws/Ternary.lean) maps each theorem to its step of [twists-28.md](../proofs/twists-28.md), [twists-29.md](../proofs/twists-29.md), [twists-45.md](../proofs/twists-45.md) and [rvz-twists.md](../proofs/rvz-twists.md), and [lean_ternary.txt](../results/lean_ternary.txt) has the axioms and build times. No theorem uses `native_decide`.
 
 | Law | Step | Status | Hypotheses |
 |---|---|---|---|
 | (26) | the first line, Step 3 of twists-28.md: $`(J - 2K)/4`$ is odd exactly when $`3 \mid a`$, when $`(-3/p)_4 = -1`$ and when $`(2h/p) = -1`$ | formalized with hypotheses, at every prime $`p \equiv 1 \pmod{12}`$; the uniqueness of $`p = a^2 + b^2`$ is proved | Euler's criterion, Jacobi reciprocity, the second supplement and biquadratic reciprocity, from Ireland–Rosen; Step 2 for the form with $`M_p`$ |
-| (31) | the second line, Step 1: the theta-product identity and both its readings | formalized with hypotheses, at every $`n`$ | Shimura's Proposition 2.2 and Sturm's bound 36 |
+| (31) | the second line, Step 1: the theta-product identity and both its readings, with Lean's lists proved to count representations | formalized with hypotheses, at every $`n`$ | Shimura's Proposition 2.2 and Sturm's bound 36 |
 | (28) | the four lines squared, Step 2 | formalized with hypotheses, over any ordered field in place of $`\mathbb R`$ | (9), (10), (29) at $`p`$ and $`2p`$, the periods $`\Omega^\pm`$ and $`\theta_4^2`$ in terms of $`\theta_3^2`$ |
-| (30), (31) | the first lines squared, Step 4 | partly formalized: the equivalence with $`Z_1, Z_2, Z_3`$, not the moduli from (7) | (29) and the periods |
+| (30), (31) | the first lines squared, Step 4 | formalized with hypotheses, with $`\mathbb C`$ as pairs over an ordered field | (7), as $`Q_q^2 = \rho g`$ with $`\lvert\rho\rvert = 1`$ and $`\lvert g\rvert^2 = n`$; (29) and the periods |
 | (29) | Steps 3 and 4 of twists-29.md: the class tables | formalized with hypotheses | Waldspurger in Purkait's form with Steps 1 and 2 and Serre's classes; $`w(d)`$ from PARI and Sturm; the 16 values $`r`$, entered |
 | (45) | Steps 3 and 4 of twists-45.md: the class table and $`\kappa`$ | formalized with hypotheses | the same, at $`d = 7`$, with Dombrowsky's four forms; the values $`r`$ from Birch's modular symbols, entered |
 | (45) | Steps 5 and 6 | formalized with hypotheses; the period algebra that turns (48) into the hypothesis is not | quadratic reciprocity at 7, Euler's criterion, the second supplement, (48); $`\sigma^2 \equiv -2(-7)^m`$ from sqrt-7.md |
 | (51) | Step 7: the table of $`\kappa`$ and (51) squared | the table formalized; (51) squared equivalent to the square-root identity, which is open | as for (45) |
-| (41)–(44) | cases.py of [rvz-twists.md](../proofs/rvz-twists.md) | not formalized: it needs exact arithmetic in $`\mathcal O_K`$ at three fields and sums over sublattices | — |
+| (41)–(44) | Step 2 of Theorem F of rvz-twists.md, part 1 of cases.py, at every row | formalized, at every $`N`$ | — |
+| (41)–(44) | Lemma B, part 2 of cases.py: $`S_\theta = \kappa L`$ at every row | formalized with hypotheses, at every $`p`$ | Hecke's continuation of the lattice sum, as linearity and the substitutions $`\alpha = \pi\beta`$ and $`\alpha = u\beta`$, which the zero sum also satisfies |
+| (41)–(44) | Theorem F at every row | formalized with hypotheses | (⋆), from (23) and (9) of Rodriguez Villegas–Zagier; Step 3, from Hecke's Eisenstein series and their (16) |
+| (41)–(44) | Lemmas H and P, and the step from Theorem F to the laws | not formalized | — |
 
 Where the formal statements are weaker:
 
-- Lean computes the theta series of (31) as lists. Nothing proves that the list function counts representations, so the proof goes through box counts instead.
+- Lemma B is proved with a certificate on $`\alpha`$ mod 8, not through the class averages of Lemma C.
 - The values $`r`$ of the modular symbols and $`w(1)`$ are entered data, and Lean checks only the algebra built on them.
 
 ## Congruences and root numbers
