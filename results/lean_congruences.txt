@@ -1,25 +1,45 @@
 # lean/ThetaLaws/Congruences: build timings and axioms
 
 Toolchain leanprover/lean4:v4.34.1, core Lean only. Clean build, cd lean && lake build ThetaLaws.Congruences,
-on an M5 with 10 cores shared with other jobs (load average 138.34 105.16 62.10 at the end):
+on an M5 with 10 cores shared with other jobs (load average 7.24 7.91 13.41 at the start, 7.30 7.77 12.86 at the end):
 
 | Module | Build |
 |---|---|
-| Kappa | 1.5s |
-| Prime | 1.6s |
-| PropT | 1.7s |
-| ModP | 1.0s |
-| Higher | 2.1s |
-| TheoremC | 2.6s |
-| Hexagonal | 7.0s |
-| RootInert | 52s |
-| SignsInert | 22s |
-| Axioms | 537ms |
-| total, wall clock | 76 s |
+| Kappa | 692ms |
+| PropT | 740ms |
+| Prime | 856ms |
+| PropTEval | 1.0s |
+| Local2 | 1.7s |
+| Higher | 1.0s |
+| ModP | 1.2s |
+| TheoremC | 1.3s |
+| Hexagonal | 3.0s |
+| RootRam | 15s |
+| RootSplit | 23s |
+| RootEis | 22s |
+| RootInert | 62s |
+| SignsInert | 8.5s |
+| Quartic | 65s |
+| PropQ | 1.2s |
+| Axioms | 247ms |
+| total, wall clock | 85 s |
 
-The load was high during this build. Earlier clean builds at load 5 to 14 took 8.5 s for Prime, ModP and Hexagonal,
-and 27 s with PropT and RootInert added (RootInert 25 s). RootInert and SignsInert are the `decide +kernel` class
-checks; every other module is under 8 s.
+RootInert, SignsInert, RootSplit, RootRam, RootEis and Quartic hold the decide +kernel class checks. Quartic
+peaks near 5 GB, RootInert near 5 GB, RootSplit near 2 GB.
+
+Kernel checks by module:
+
+- RootSplit: (131) and (136) at d = 7, 768 cases at j = 0 and 1,536 at j = 1, 2; controls.
+- RootRam: (132) at d = 2 and (133) at d = 1, 32 classes each; controls; Symbol2 models.
+- RootEis: (133) at d = 3, 384 cases; the checks of chi0.py on F of Lemma E; controls; Symbol2 model.
+- Quartic: (127), 2,048 triples with Gauss sums in Q(zeta_512), in four parts by m; controls; the 64 pairs of
+  primary units mod 8.
+- RootInert: Symbol2 models at the five inert fields, besides the round-1 checks.
+
+Tables entered, each named in its module: the Gram matrices of nfhilbert at d = 1, 2, 3 and the inert fields;
+the eps_E basis values at d = 2; the c_u tables of (133); PARI's quartic symbols on generators of (O/32)^*
+(Symbol4.pari_hilb4); the 128 masks of log2 c + k from elllocalred (pari_elllocalred). The chi and eta tables
+at d = 7 and d = 3 are entered and recomputed by decide.
 
 #print axioms (lake build ThetaLaws.Congruences.Axioms):
 
@@ -45,6 +65,27 @@ checks; every other module is under 8 s.
 'ThetaLaws.Congruences.RootInert.Inert.checkWith_congr' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.Congruences.RootInert.law131_inert' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.Congruences.RootInert.law131_control' depends on axioms: [propext]
+'ThetaLaws.Congruences.RootInert.symbol2_nonempty' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Congruences.RootSplit.law131_d7' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Congruences.RootSplit.law131_d7_control' depends on axioms: [propext]
+'ThetaLaws.Congruences.RootRam.law132' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Congruences.RootRam.law132_control' depends on axioms: [propext]
+'ThetaLaws.Congruences.RootRam.law133_i' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Congruences.RootRam.law133_i_control' depends on axioms: [propext]
+'ThetaLaws.Congruences.RootRam.symbol2_nonempty' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Congruences.RootEis.law133_sqrt3' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Congruences.RootEis.law133_sqrt3_control' depends on axioms: [propext]
+'ThetaLaws.Congruences.RootEis.symbol2_nonempty' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Congruences.Quartic.law127_finite' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Congruences.Quartic.quartic_control' depends on axioms: [propext]
+'ThetaLaws.Congruences.Quartic.primary_sq' depends on axioms: [propext]
+'ThetaLaws.Congruences.PropQ.lemmaJ_jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.PropQ.lemmaJ_gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.PropQ.lemmaJ_sign' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Congruences.PropQ.lemmaP_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.PropQ.lemmaP_inert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.PropQ.propQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.PropQ.primary_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruences.Higher.pairs_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruences.Higher.propS_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruences.RootInert.signs_inert' depends on axioms: [propext, Quot.sound]
