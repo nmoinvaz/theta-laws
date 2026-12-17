@@ -1,10 +1,11 @@
 lean/ThetaLaws/Integrality: core Lean v4.34.1, no Mathlib
 
 elaboration time of each module, imports prebuilt (lake env lean <file>):
-  ThetaLaws.Integrality.Basic                 1.0 s
-  ThetaLaws.Integrality.CorollaryS            4.1 s
-  ThetaLaws.Integrality.Phases                2.7 s
-  ThetaLaws.Integrality                       1.1 s
+  ThetaLaws.Integrality.Basic                 1.1 s
+  ThetaLaws.Integrality.CorollaryS            3.6 s
+  ThetaLaws.Integrality.Phases                2.3 s
+  ThetaLaws.Integrality.TheoremI              2.6 s
+  ThetaLaws.Integrality                       0.8 s
 
 axioms (lake env lean ThetaLaws/Integrality/Axioms.lean):
   'ThetaLaws.Integrality.CorollaryS.a_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -24,7 +25,20 @@ axioms (lake env lean ThetaLaws/Integrality/Axioms.lean):
   'ThetaLaws.Integrality.Phases.w_v' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Integrality.Phases.lemmaW'' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Integrality.Phases.real_of_lemmaW'' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremI.prod_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremI.const61_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremI.const61_inert' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremI.const62' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremI.i_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremI.const63' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremI.part1_galois' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremI.part2_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremI.v_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremI.part2_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremI.part2_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremI.part2_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Integrality.TheoremI.part3' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 uses of native_decide: 0
 uses of sorry: 0
-load average while timing: 148.49 115.18 106.34
+load average while timing: 115.51 110.56 107.72

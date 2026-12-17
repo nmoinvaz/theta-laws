@@ -1,6 +1,7 @@
 import ThetaLaws.Integrality.Basic
 import ThetaLaws.Integrality.CorollaryS
 import ThetaLaws.Integrality.Phases
+import ThetaLaws.Integrality.TheoremI
 import ThetaLaws.Integrality.Axioms
 
 /-!
@@ -34,6 +35,22 @@ and Lean checks the products.
 * **Lemma W′**: `Phases.w_inf` (`(±i)^f = (-1)^{f/2}`), `Phases.w_p` (`(π_𝔭/π̄_𝔭)^{f/2}`), `Phases.w_v`
   (`(-1)^{f/2}`, from `2 Σ_e e = n f`), and `Phases.lemmaW'`, `∏_e W_e = (π_𝔭/π̄_𝔭)^{f/2}`;
   `Phases.real_of_lemmaW'`, `Ñ/\overline{Ñ} = 1`.
+
+## Theorem I, the constant and the valuations (`TheoremI.lean`)
+
+A discrete valuation is `TheoremI.DVal O v`: `v` is additive on products of nonzero elements and `O` is its valuation
+ring; `TheoremI.Ge v x m` reads `v(x) ≥ m`, with `v(0) = ∞`.
+
+* **The constant**: `TheoremI.prod_V`, `∏_e V_e = (2 d^{-1/4} κ^{1/4} q^{1/4} ζ_E/g)^f ∏_e Y_e` from Lemma A as
+  `c/r = 2 d^{-1/4}`; `TheoremI.const61_split` (`(-1)^{f/4} 2^f d^{-f/4} π̄_𝔭^{-f/2} ∏ Y_e`),
+  `TheoremI.const61_inert` (`p^{-f/2}`), `TheoremI.const62` (times `i^{f/2}`), `TheoremI.i_root`
+  (`i^{f/2} d^{-f/4} = (-1/√-d)^{f/2}`), `TheoremI.const63` (`(-d)^{-f/2}`).
+* **Part 1**: `TheoremI.part1_galois`, `∏_e χ'(u)^{be} = 1` and `χ_E(ū)^f = 1`, from `Σ_e e ≡ 0 (mod n)`, `f` even.
+* **Part 2**: `TheoremI.part2_product`, `v(Ñ) ≥ v(C) - f v(2N_P) + f v(μ)`; `TheoremI.v_mu`, `12 v(μ) = v(Δ_E)`;
+  `TheoremI.part2_d` (`ℓ = d ≥ 7`: `v(μ) = t` cancels `d^{-f/4}`), `TheoremI.part2_two` (`d = ℓ = 2`: `v(μ) = 3t`,
+  `2^{3f/4}` against `2^{-f}`), `TheoremI.part2_good` (`μ = 1`).
+* **Part 3**: `TheoremI.part3`, `v(∏_e L(φ_e, 1)/c_E) ≥ -f/2` and `π̄_𝔭^{-f/2} ∏_e Y_e ∈ 𝔇`, using
+  `Phases.gauss_prod`.
 
 `Axioms.lean` prints the axioms of each main theorem.
 -/
