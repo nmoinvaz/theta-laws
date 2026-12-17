@@ -1,0 +1,34 @@
+# lean/ThetaLaws/Congruences: build timings and axioms
+
+Toolchain leanprover/lean4:v4.34.1, core Lean only. Clean build, cd lean && lake build ThetaLaws.Congruences,
+on an M5 with 10 cores shared by other jobs (load average 12-40):
+
+| Module | Build |
+|---|---|
+| Prime | 1.8 s |
+| ModP | 0.9 s |
+| Hexagonal | 4.7 s |
+| Axioms | 0.4 s |
+| total, wall clock | 8.5 s |
+
+#print axioms (lake build ThetaLaws.Congruences.Axioms):
+
+'ThetaLaws.Congruences.fermat_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.CongP.fermat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.congP_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.Hexagonal.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.Hexagonal.X_eq_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.Hexagonal.X8_eq_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.Hexagonal.law39_X1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.Hexagonal.law39_Xm4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.Hexagonal.law39_Xm8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.Hexagonal.law39_X8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.Hexagonal.law40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.Hexagonal.law40_of_48_29_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.Hexagonal.law46_sq1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.Hexagonal.law46_sq2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.Hexagonal.lambda1_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.Hexagonal.law46_lines_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.Hexagonal.law46_of_48_29_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+No theorem depends on sorryAx or Lean.ofReduceBool: no sorry and no native_decide.

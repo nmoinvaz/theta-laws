@@ -1,0 +1,63 @@
+import ThetaLaws.Congruences.Prime
+import ThetaLaws.Congruences.ModP
+import ThetaLaws.Congruences.Hexagonal
+import ThetaLaws.Congruences.Axioms
+
+/-!
+# The algebra and finite checks behind the congruences and root numbers
+
+Core Lean only, no Mathlib, and no law-(19) module. Each proof page cites deep theorems; here they are explicit
+hypotheses, named after their sources, and Lean certifies the algebra that combines them. A real number is an
+element of a field `R` of characteristic 0, standing for `ℝ`, and `x ≡ y (mod p)` between such numbers is `CongP`:
+`x - y` is `p` times a rational with denominator prime to `p`.
+
+## Shared
+
+* `IsPrime`, `IsPrime.dvd_mul`, `IsPrime.int_dvd_mul`: primes and Euclid's lemma (`Prime.lean`).
+* `fermat_nat`, `fermat_int`, `fermat_int_unit`: Fermat's little theorem, by Ivory's permutation argument.
+* `CongP`, `PInt`, `PUnit`, `congP_int`, `CongP.fermat`, `CongP.fermat_one` (`ModP.lean`): congruences mod `p`
+  between `p`-integral reals, which between integers are `p ∣ m - n`; and `c^p ≡ c` for a `p`-unit `c`.
+
+## `proofs/hexagonal-congruences.md`: (39), (40) and (46) at split `p` (`Hexagonal.lean`)
+
+Hypotheses, for each theorem as it needs them:
+
+* `hidaTilouine_betinaHsieh_48`: (48) for `E : y² = x³ + 1` or its twist by `-4`, `-8` or `8`, with that curve's
+  own period, as weights-p-adic.md proves it from Hida–Tilouine, Theorem II, and Betina–Hsieh (4.13).
+* `waldspurger_purkait_29`: a line of (29), as twists-29.md proves it from Waldspurger via Purkait, Cor. 5.2.
+* `rodriguezVillegasZagier_42`: a line of (42), as rvz-twists.md proves it from Rodriguez Villegas–Zagier.
+* `birch_maninDrinfeld_period`: the twist's period is `c` times `Ω/√3` or `Ω/√6`, `c` a `p`-unit. The page
+  takes these periods up to `ℚ^×` from Birch and Manin–Drinfeld; PARI gives `c = 1`, or `1/2` for one convention
+  of `Ω⁻(E^{(8)})`, so `c` is a `p`-unit at every `p ≥ 3`.
+* `irelandRosen_euler2`, `irelandRosen_euler3_reciprocity`: `4^m = 2^{(p-1)/2} ≡ (2/p)` and
+  `3^{2m} ≡ (3/p) = (p/3)`, Euler's criterion, the supplement for 2 and quadratic reciprocity.
+* `Reals.om_eq`: `6πθ₄(√-3)²/√(9 + 6√3)` is the real period `Ω`, the note to (29) (Chowla–Selberg).
+
+By step of the proof page:
+
+* **Periods**: `rescale`. (48) does not see a factor `c` prime to `p` in the period, as `c^p ≡ c`.
+* **(39), the reduction of each `X_χ` to `V`**: `X_eq_V` (`X_1 = 3^{-t} V_{E, Ω}`,
+  `X_{-4} = 3^{-t} V_{E^{(-4)}, Ω/√3}`, `X_{-8} = 3^{-t} V_{E^{(-8)}, Ω/√6}`) and `X8_eq_V`
+  (`X_8 = 3^{-(3p-1)/4} V_{E^{(8)}, Ω/√6}`).
+* **(39), the right sides from (29)**: `rhs29_p`, `rhs29_mp`, `rhs29_m2p`.
+* **(39)**: `law39_X1`, `law39_Xm4`, `law39_Xm8`, `law39_X8`, the four lines; `law39_X8` includes
+  `3^{-(3p-1)/4} ≡ 3^{(p-3)/4}`.
+* **(40), first line**: `law40`, from (39) and (42), and `law40_of_48_29_42`, from (48), (29) and (42) alone.
+  The statement is `p ∣ 4^m (I(2p) - J(2p))² - 6 (3 - (2p/3)) 3^m u(m)²`.
+* **(46), first two lines squared**: `law46_sq1`, `law46_sq2`, the congruences of the page's two bullets;
+  `lambda1_sq`, the note `Λ₁² ≡ 2 (3 - (p/3)) (2/p) 3^m`; `law46_lines_squared`, the squares of the two lines;
+  and `law46_of_48_29_42`, all of it from the cited laws.
+
+Where the formal statements are weaker than the page:
+
+* The real numbers are elements of an abstract field of characteristic 0, not `ℝ`. `√(2p)` is written `√2 √p`,
+  and the identifications `E^{(-4)} ⊗ (p) ≅ E^{(-p)}` and `L(ψ^{2k-1} ⊗ χ_D, k) = L(ψ_{E^{(D)}}^{2k-1}, k)` are
+  built into how the hypotheses are stated.
+* `p ≥ 5` is assumed, as (48) needs `p ∤ 6N`. The page does not check that the rational factor `c` of the period
+  is prime to `p`; it is a hypothesis here.
+* The signs `(2/p)Δ(μ)`, `(p/3)Δ(μ)`, the third line of (46) and the second line of (40) are not formalized; the
+  page has no proof of them.
+
+`Axioms.lean` prints the axioms of each main theorem: only `propext`, `Classical.choice` and `Quot.sound`. No
+theorem uses `sorry` or `native_decide`.
+-/

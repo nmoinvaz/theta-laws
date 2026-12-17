@@ -1,0 +1,32 @@
+import ThetaLaws.Congruences.Hexagonal
+
+/-!
+# The axioms of the main theorems
+
+`lake build ThetaLaws.Congruences.Axioms` prints them. `propext`, `Classical.choice` and `Quot.sound` are Lean's
+standard axioms. `Lean.ofReduceBool` would mark a use of `native_decide`.
+-/
+
+open ThetaLaws.Congruences
+
+#print axioms fermat_int
+#print axioms CongP.fermat
+#print axioms congP_int
+
+open ThetaLaws.Congruences.Hexagonal in
+section
+#print axioms rescale
+#print axioms X_eq_V
+#print axioms X8_eq_V
+#print axioms law39_X1
+#print axioms law39_Xm4
+#print axioms law39_Xm8
+#print axioms law39_X8
+#print axioms law40
+#print axioms law40_of_48_29_42
+#print axioms law46_sq1
+#print axioms law46_sq2
+#print axioms lambda1_sq
+#print axioms law46_lines_squared
+#print axioms law46_of_48_29_42
+end
