@@ -4,7 +4,8 @@ For each u in <-1, z7, zb7, sqrt(-7)> mod squares and each parity of k3 it print
 z7 and zb7 (0 where K_v(sqrt u)/K_v is unramified), the number g of good primes over 2, the bit e of (134), and f_u of
 (123), and checks f_u = 1 + e - g, the identity that Lemma E uses. It also prints N(1 - a) for the four a = +-z7,
 +-zb7 of norm 2, the counts N_q of (137), and abar (1 - a) mod 8 in K_q, the unit of Proposition 2 that relates E_0
-to the product of the N_q / 2.
+to the product of the N_q / 2. Last, it checks that the conductor exponents of eps_u and eps_-u at z7 and zb7 have the
+same parity, which Lemma 6 uses.
 
 usage: python proofs/weights-2-adic/units.py
 """
@@ -24,6 +25,12 @@ def root_z7(val):
 def v2(x):
     x %= M
     return N if x == 0 else (x & -x).bit_length() - 1
+
+
+def exponent(x):
+    """the conductor exponent of t -> (x, t)_2 on Q_2^x: 3 at odd valuation, else 0 or 2 by the unit part mod 4"""
+    a = v2(x)
+    return 3 if a % 2 else (0 if (x >> a) % 4 == 1 else 2)
 
 
 def unramified(x):
@@ -65,6 +72,18 @@ def main():
         # N(1 - a) for a = s z7: (1 - s z7)(1 - s zb7) = 1 - s + 2
         s = a[1]
         print(f"N(1 - {name}) = {1 - s + 2}; by symmetry the same for {name.replace('z7', 'zb7')}")
+    same = 0
+    for ex in F_U:
+        expo = []
+        for val in (1, 0):
+            z = root_z7(val)
+            gens = (M - 1, z, (1 - z) % M, (2 * z - 1) % M)
+            x = 1
+            for g, k in zip(gens, ex):
+                x = x * pow(g, k, M) % M
+            expo.append((exponent(x), exponent(-x % M)))
+        same += all(a % 2 == b % 2 for a, b in expo)
+    print(f"conductor exponents of eps_u and eps_-u agree mod 2 at both places at {same} of 16 units")
     z = root_z7(1)                        # z7 in K_z7; zb7 = 1 - z7 is a unit there
     for s in (1, -1):
         a, ab = s * z % M, s * (1 - z) % M
