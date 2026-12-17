@@ -1,0 +1,13 @@
+at 2: 256 classes of p mod 2^10, every one decided; 1 image of Sel^phi and 1 of Sel^phihat over all classes
+  Sel^phi(E'): 1, p, -3, -3·p
+  Sel^phihat(E''): 1, p, 3, 3·p, -1, -p, -3, -3·p
+at 3: 243 classes of p mod 3^6, every one decided; 1 image of Sel^phi and 1 of Sel^phihat over all classes
+  Sel^phi(E'): 1, p, 2·3, 2·3·p, -3, -3·p, -2, -2·p
+  Sel^phihat(E''): 1, p, 3, 3·p, -2, -2·p, -2·3, -2·3·p
+at p: the images of Step 5 agree with the search at the 5 primes p = 1 mod 12 below 100 at 320 of 320 (d, group)
+(2/p) = +1, (3/p)_4 = -1: Sel^phi(E') = {1, -3}, Sel^phihat(E'') = {1, 3}
+(2/p) = +1, (3/p)_4 = +1: Sel^phi(E') = {1, p, -3, -3·p}, Sel^phihat(E'') = {1, p, 3, 3·p}
+(2/p) = -1, (3/p)_4 = -1: Sel^phi(E') = {1, -3}, Sel^phihat(E'') = {1, 3}
+(2/p) = -1, (3/p)_4 = +1: Sel^phi(E') = {1, p, -3, -3·p}, Sel^phihat(E'') = {1, p, 3, 3·p}
+dim Sel_2(E') = 1 exactly where (3/p)_4 = -1: 99 of 99 primes p = 1 mod 12 below 3000; dims [1] at (3/p)_4 = -1, [3] at +1
+control, (-3/p)_4 for (3/p)_4: 46 of 99

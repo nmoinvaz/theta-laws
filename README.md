@@ -48,7 +48,7 @@ Over $`\mathbb{Q}(i)`$, (24) and (25) do the same with a quartic character in th
 - [Twisted square roots](proofs/rvz-twists.md): laws (41)–(44), from the factorization formula of Rodriguez Villegas and Zagier and Hecke's Eisenstein series.
 - [Twists of 36a1](proofs/twists-29.md): law (29) at odd and even $`d`$, from Waldspurger's theorem in Purkait's form, with one $`d`$ per class checked exactly by modular symbols.
 - [Twists of 49a1](proofs/twists-45.md): the first line of law (45), from Waldspurger's theorem in Purkait's form on Dombrowsky's ternary forms, with one $`d`$ per class checked exactly; its second line at split $`p`$; and (51) and (38) squared reduced to the square-root identities of Rodriguez Villegas and Zagier.
-- [Hexagonal squares](proofs/twists-28.md): (28) squared, the first line of (26) and the second of (31), from (29) and an identity of theta products; (30) and (31) squared reduced to (19) at composite $`n`$.
+- [Hexagonal squares](proofs/twists-28.md): (28) squared, the first line of (26) and the second of (31), from (29) and an identity of theta products; the first line of (27), by 2-descent; (30) and (31) squared reduced to (19) at composite $`n`$.
 - [Inert p](proofs/inert-p.md): the inert lines of (59)–(61) where $`p > 2n`$, from Rubin's congruences for CM $`L`$-values at supersingular $`p`$, carried one case past his Theorem 4.
 - [Hexagonal congruences](proofs/hexagonal-congruences.md): (39), the first line of (40) and the squares of (46) at split $`p`$, from (29), (42) and (48).
 - [Weights at 2](proofs/weights-2-adic.md): laws (134), (135), (137) and (152), and (156) in part, from the Katz measure of Hida and Tilouine at $`p = 2`$, where 2 splits in $`\mathbb Q(\sqrt{-7})`$.
