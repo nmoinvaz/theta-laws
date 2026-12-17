@@ -2,6 +2,7 @@ import ThetaLaws.Ternary.Biquadratic
 import ThetaLaws.Ternary.Twists29
 import ThetaLaws.Ternary.Twists45
 import ThetaLaws.Ternary.RvzF
+import ThetaLaws.Ternary.Descent27
 import ThetaLaws.Weights.Basic
 
 /-!
@@ -14,6 +15,9 @@ import ThetaLaws.Weights.Basic
 * `law29_consistent`: `w(1) = 2/3`, `w(d) = J(d) - 2K(d)`, `Λ₊ = c₂ w²/(4(3 - (d/3)))` and
   `Λ₋ = (I - J)²/(4(3 - (n/3)))` satisfy `Waldspurger29`, `Step1w` and `ModSym29` together.
 * `theoremF_model`: an `FHyp` over `ℚ`, with Theorem F's value.
+* `places27`, `bsd27Odd`, `bsd27Even`, `bsd27Zero`, `law27_consistent`: the inputs of (27) at `p` and `∞` for
+  any `(2/p)` and `τ`, and the cited theorems at `τ = −1` and in both cases at `τ = 1`. `Descent27.Local`
+  describes `ℤ₂` and `ℤ₃`, which core Lean does not construct.
 -/
 
 namespace ThetaLaws.Ternary.Models
@@ -168,5 +172,78 @@ def fhyp : Rvz.FHyp Rat 1 1 1 1 (-4) where
 theorem theoremF_model :
     (-4 : Rat) = 4 * fhyp.pi * fhyp.s2y / (1 * fhyp.sD * fhyp.fact * 1) * (fhyp.pi * fhyp.sD' / (2 * 1)) ^ 1 * fhyp.T :=
   Rvz.theoremF fhyp (by grind) (by grind) (by grind) (by grind)
+
+/-! ## (27) -/
+
+/-- the images at `p` and `∞` as `Places`, for any `(2/p)` and `τ` -/
+def places27 (leg2 tau : Bool) : Descent27.Places where
+  leg2 := leg2
+  tau := tau
+  atP _ d := Descent27.imgP leg2 tau d = true
+  atInf hat d := Descent27.imgR hat d = true
+  atP_iff _ _ := Iff.rfl
+  atInf_iff _ _ := Iff.rfl
+
+/-- `τ = −1`: `Sel₂(E') = ⟨T⟩`, `Ш(E')` trivial, `M'_p = 1` -/
+def bsd27Odd : Descent27.Bsd27 false where
+  sel2 := 1
+  rank := 0
+  sha2 := 0
+  img := 1
+  seq := by decide
+  img_pos := by decide
+  img_le := by decide
+  desc := rfl
+  L0 := False
+  sha := 1
+  M := 1
+  cw _ := rfl
+  bt _ _ h := h
+  bf _ := by decide
+  m0 h := h.elim
+  sha_even _ := by decide
+
+/-- `τ = 1` and `L(E', 1) ≠ 0`: `dim Sel₂(E') = 3`, `Ш(E') ≅ (ℤ/2)²`, `M'_p = 2` -/
+def bsd27Even : Descent27.Bsd27 true where
+  sel2 := 3
+  rank := 0
+  sha2 := 2
+  img := 2
+  seq := by decide
+  img_pos := by decide
+  img_le := by decide
+  desc := rfl
+  L0 := False
+  sha := 4
+  M := 2
+  cw _ := rfl
+  bt _ h := absurd h (by decide)
+  bf _ := by decide
+  m0 h := h.elim
+  sha_even _ := by decide
+
+/-- `τ = 1` and `L(E', 1) = 0`: rank 2, `M'_p = 0` -/
+def bsd27Zero : Descent27.Bsd27 true where
+  sel2 := 3
+  rank := 2
+  sha2 := 0
+  img := 2
+  seq := by decide
+  img_pos := by decide
+  img_le := by decide
+  desc := rfl
+  L0 := True
+  sha := 0
+  M := 0
+  cw h := absurd trivial h
+  bt h := absurd h (by decide)
+  bf h := absurd trivial h
+  m0 _ := rfl
+  sha_even h := absurd trivial h
+
+/-- both answers of the first line of (27) occur -/
+theorem law27_consistent : bsd27Odd.M % 2 = 1 ∧ bsd27Even.M % 2 = 0 ∧ bsd27Zero.M = 0 ∧
+    (places27 true false).tau = false ∧ (places27 false true).tau = true :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 end ThetaLaws.Ternary.Models

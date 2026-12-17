@@ -10,7 +10,7 @@ Lean does not check that a theorem's hypotheses can be met together; if nothing 
 - Two-adic: a model for every law theorem it states, at every class of every field.
 - Weights: a model of each cited structure in a ring where it says something, with the other premises of the laws that use it.
 - Integrality: `ℚ(i)` with the valuation $`v_3(N x)`$, where Theorem V's and Lemma L's settings and every premise of Theorem C\* hold; there Lemma L's bound is attained.
-- Ternary: Euler's criterion is proved; Waldspurger's relation and the modular-symbol values of (45) and (29) hold together; Theorem F has a model over $`\mathbb{Q}`$. `reciprocity.py` tests the formal statements of the other cited reciprocity laws.
+- Ternary: Euler's criterion is proved; Waldspurger's relation and the modular-symbol values of (45) and (29) hold together; Theorem F has a model over $`\mathbb{Q}`$; the inputs of (27) hold with both answers. `reciprocity.py` tests the formal statements of the other cited reciprocity laws, and `descent27.py` checks the images that the model of $`\mathbb Z_2`$ and $`\mathbb Z_3`$ gives against a direct search.
 - Pairing: models of the numeric structures, with both answers of (67) and of the Ш step of (82). `criteria.py` finds the Hilbert-symbol criteria it cites equal to PARI's.
 - Cubic: the hypotheses of the Poisson phase step hold at $`p = 13`$.
 
@@ -27,6 +27,7 @@ The other hypotheses are not shown consistent.
 | Law | Step | Status | Hypotheses |
 |---|---|---|---|
 | (26) | the first line, Step 3 of twists-28.md: $`(J - 2K)/4`$ is odd exactly when $`3 \mid a`$, when $`(-3/p)_4 = -1`$ and when $`(2h/p) = -1`$ | formalized with hypotheses, at every prime $`p \equiv 1 \pmod{12}`$; the uniqueness of $`p = a^2 + b^2`$ is proved | Euler's criterion, Jacobi reciprocity, the second supplement and biquadratic reciprocity, from Ireland–Rosen; Step 2 for the form with $`M_p`$ |
+| (27) | the first line, Step 5 of twists-28.md: the images at 2 and 3 of both 2-isogeny descents on $`E^{(-2p)}`$, the Selmer groups, and $`M'_p`$ odd exactly when $`(3/p)_4 = -1`$ | formalized with hypotheses, at every prime $`p \equiv 1 \pmod{12}`$; the images at 2 and 3 are proved from 384 and 48 point certificates and trees of residue classes, at 32 classes of $`p`$ mod $`2^7`$ and 3 mod $`3^2`$ | Hensel's lemma for square roots in $`\mathbb Z_2`$ and $`\mathbb Z_3`$, from Serre; the images at $`p`$ and $`\infty`$; the exact sequence of the descent; Coates–Wiles, Rubin, Burungale–Tian, Burungale–Flach and the first line of (10) |
 | (31) | the second line, Step 1: the theta-product identity and both its readings, with Lean's lists proved to count representations | formalized with hypotheses, at every $`n`$ | Shimura's Proposition 2.2 and Sturm's bound 36 |
 | (28) | the four lines squared, Step 2 | formalized with hypotheses, over any ordered field in place of $`\mathbb R`$ | (9), (10), (29) at $`p`$ and $`2p`$, the periods $`\Omega^\pm`$ and $`\theta_4^2`$ in terms of $`\theta_3^2`$ |
 | (30), (31) | the first lines squared, Step 4 | formalized with hypotheses, with $`\mathbb C`$ as pairs over an ordered field | (7), as $`Q_q^2 = \rho g`$ with $`\lvert\rho\rvert = 1`$ and $`\lvert g\rvert^2 = n`$; (29) and the periods |

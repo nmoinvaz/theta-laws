@@ -17,6 +17,7 @@ import ThetaLaws.Ternary.RvzValue
 import ThetaLaws.Ternary.RvzQi
 import ThetaLaws.Ternary.RvzQ3
 import ThetaLaws.Ternary.RvzF
+import ThetaLaws.Ternary.Descent27
 import ThetaLaws.Ternary.Models
 
 /-!
@@ -159,6 +160,26 @@ Hecke), as linearity and the substitutions `α = πβ` and `α = uβ` on weights
 and 3 of Theorem F (RVZ (23) and (9); Hecke's Eisenstein series and RVZ (16), with Step 2). The identity
 `L(ψ^{2k-1} ⊗ χ, k) = S(𝒪_K, W_L)` of the setting is how `theoremF`'s `L` is read.
 
+**`twists-28.md`, Step 5, the first line of (27)** (`ThetaLaws/Ternary/Descent27.lean`, with data from
+`lean/scripts/descent27_tables.py` in `Descent27Data.lean`):
+
+* `Local`, `cong`: `ℤ_q` as a commutative ring with residues mod `q^k`, inverses of elements prime to `q` and
+  Hensel's lemma for square roots.
+* `Quart`, `quart`, `Point`, `point_iff`: the quartics of the two descents, and a point with `M` or `e` prime to
+  `q` as one with `e = 1` or with `M = 1` and `q ∣ e`.
+* `refute`, `refute_sound`, `leaf`: a tree of residue classes of `m`, each closed by a value that is no square mod
+  `q^j`, leaves no point. `certOK`, `cert_sound`: a value `≡ q^(2j) t²` gives one, by Hensel's lemma.
+* `check2`, `check3`, `image_of_check`, `image_at_two`, `image_at_three`: the images at 2 and 3, from 384 and 48
+  certificates and the trees at the 32 classes of `p ≡ 1 (mod 4)` mod `2^7` and the 3 of `p ≡ 1 (mod 3)` mod `3^2`.
+  `check2_control`, `check2_control_p`: the check fails with 2 added to the image at 2, or with `p` taken out.
+* `selmer`, `selClasses_card`: the Lemma, `Sel^φ(E') = ⟨−3⟩` and `Sel^φ̂(E'') = ⟨3⟩` where `τ = −1`, both with
+  `p` where `τ = 1`.
+* `law27_first_line`, `law27`: the Theorem, `M'_p` odd exactly where `τ = −1`.
+
+Hypotheses: the fields of `Local` (Serre, *A Course in Arithmetic*, II.3.3, Theorems 3 and 4), the images at `p`
+and `∞` from the Lemma's proof (`Places`), and in `Bsd27` the exact sequence of the 2-isogeny, Coates–Wiles,
+Burungale–Tian (Theorem 1.1), Burungale–Flach (Corollary 2), Rubin's finiteness of Ш and the first line of (10).
+
 ## Not formalized
 
 * The cited theorems of Step 2 of `twists-28.md`: Waldspurger's theorem through (9), (10) and (29).
@@ -179,10 +200,13 @@ nothing, and a clean build cannot tell:
 * `Models.law29_consistent`: `w(1) = 2/3`, `w(d) = J(d) - 2K(d)`, `Λ₊ = c₂ w²/(4(3 - (d/3)))` and
   `Λ₋ = (I - J)²/(4(3 - (n/3)))` satisfy `Waldspurger29`, `Step1w` and `ModSym29` together.
 * `Models.theoremF_model`: an `FHyp` over `ℚ`, with Theorem F's value.
+* `Models.places27`, `Models.bsd27Odd`, `Models.bsd27Even`, `Models.bsd27Zero`, `Models.law27_consistent`: the
+  inputs of (27) at `τ = −1` and in both cases at `τ = 1`, with both answers.
 * Not built in Lean: `Roots` and `Step2Hyp` need a real closed field, which core Lean lacks. They hold in `ℝ`: each
   root is the positive root of a positive number, and Step 2's relations solve in turn for `th₃` (from `theta`),
   `Ω⁺`, `Ω⁻`, `L₁`, `L₂`, `c₂` and `g`. `HeckeSum` holds at `S = 0`. `Sturm31F` is an identity that
-  `proofs/twists-28/check28.py` tests to `q^400`. `SquareRoot51` is an open identity.
+  `proofs/twists-28/check28.py` tests to `q^400`. `SquareRoot51` is an open identity. `Descent27.Local` holds in
+  `ℤ₂` and `ℤ₃`, and `proofs/twists-28/descent27.py` checks the images it gives against a direct search.
 -/
 
 namespace ThetaLaws.Ternary
@@ -271,9 +295,18 @@ namespace Rvz
 
 end Rvz
 
+#print axioms Descent27.image_at_two
+#print axioms Descent27.image_at_three
+#print axioms Descent27.check2_control
+#print axioms Descent27.check2_control_p
+#print axioms Descent27.selmer
+#print axioms Descent27.selClasses_card
+#print axioms Descent27.law27_first_line
+#print axioms Descent27.law27
 #print axioms Models.eulerCriterion
 #print axioms Models.law45_consistent
 #print axioms Models.law29_consistent
 #print axioms Models.theoremF_model
+#print axioms Models.law27_consistent
 
 end ThetaLaws.Ternary
