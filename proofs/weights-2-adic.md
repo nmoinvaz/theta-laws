@@ -56,7 +56,7 @@ We cite [Hida–Tilouine, Anti-cyclotomic Katz p-adic L-functions and congruence
 \int \hat\lambda\, d\mu_{\mathfrak c'} = -\,\Omega_p^{2j+1}\, W_p(\lambda)\, \frac{\pi^j\, j!}{\mathrm{Im}(\delta)^j\, \Omega_\infty^{2j+1}} \prod_{\mathfrak l \mid \mathfrak c'} (1 - \lambda(\mathfrak l))\; (1 - \lambda(\mathfrak P^c))(1 - \lambda^*(\mathfrak P^c))\; L(0, \lambda),
 ```
 
-with $`\lambda(\mathfrak l) = 0`$ where $`\lambda`$ is ramified, $`\lambda^*(\mathfrak a) = \lambda(\bar{\mathfrak a})^{-1} N\mathfrak a^{-1}`$, and $`W_p(\lambda) = N(\mathfrak P^{-a})\, G(2\delta; \lambda_{\mathfrak P})`$, $`a`$ the exponent of $`\mathfrak P`$ in the conductor. Where the conductor of $`\lambda`$ is divisible by every prime of $`\mathfrak c'`$,
+with $`\lambda(\mathfrak l) = 0`$ where $`\lambda`$ is ramified, $`\lambda^*(\mathfrak a) = \lambda(\bar{\mathfrak a})^{-1} N\mathfrak a^{-1}`$, and $`W_p(\lambda) = N(\mathfrak P^{-a})\, G(2\delta; \lambda_{\mathfrak P})`$, $`a`$ the exponent of $`\mathfrak P`$ in the conductor. Where $`\mathfrak c'`$ is squarefree and prime to $`\bar{\mathfrak c}'`$ away from $`\sqrt{-7}`$, as every divisor of $`\mathfrak n\sqrt{-7}`$ is, and the conductor of $`\lambda`$ is divisible by every prime of $`\mathfrak c'`$,
 
 ```math
 \int_{G(\mathfrak c')} \hat\lambda\, d\mu_{\mathfrak c'} = W'(\lambda) \int_{G(\bar{\mathfrak c}')} \hat\lambda^*\, d\mu_{\bar{\mathfrak c}'} .
