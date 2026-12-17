@@ -123,7 +123,9 @@ structure Step2Hyp (A : Roots R) where
 
 variable {A}
 
-/-- **Step 2, first line**: `M_p² = c₂ (J - 2K)²/16` -/
+/-- **Step 2, first line**: `M_p² = c₂ (J - 2K)²/16`.
+Weaker: over any ordered field, with the L-value, periods and theta constants as variables tied by the cited formulas
+of `Step2Hyp`. -/
 theorem step2_first (H : Step2Hyp A) : 16 * H.M ^ 2 = H.c2 * H.w ^ 2 := by
   have h1 := H.L9; have h2 := H.L29a; have h3 := H.per
   have hr := A.r_pos; have hs := H.sp_pos; have hp := H.pi_pos; have ht := H.th4_ne
@@ -138,7 +140,7 @@ theorem step2_first (H : Step2Hyp A) : 16 * H.M ^ 2 = H.c2 * H.w ^ 2 := by
   have hne : H.pi * H.th4 ^ 2 ≠ 0 := by grind
   grind
 
-/-- **Step 2, second line**: `(M'_p)² = (I(2p) - J(2p))²/64` -/
+/-- **Step 2, second line**: `(M'_p)² = (I(2p) - J(2p))²/64`. Weaker in the same way as `step2_first`. -/
 theorem step2_second (H : Step2Hyp A) : 64 * H.M' ^ 2 = H.g ^ 2 := by
   have h1 := H.L10; have h2 := H.L29b; have h3 := H.per; have h4 := H.perm; have h5 := H.theta
   have hf := A.f_eq; have hu := A.u_t3; have ht := A.t_sq; have ht4 := A.t_four; have hs3 := A.s3_sq
@@ -170,7 +172,7 @@ theorem step2_second (H : Step2Hyp A) : 64 * H.M' ^ 2 = H.g ^ 2 := by
 
 /-- **Step 2, third line**: with `(2/𝔓)₁₂² = (2/p)(2/q)₃²` and `((3/p)₄ ι)² = (2/p)`, the third line of (28) squared,
 `12 (2/𝔓)₁₂² M_p² = ¾ c₂ (2/q)₃² ((3/p)₄ ι)² (J - 2K)²`, is the first line squared. `ζ` is `(2/q)₃²`, a root of unity,
-and `χ = (2/p) = ±1`. -/
+and `χ = (2/p) = ±1`. Weaker: the symbols are variables with `ζ ≠ 0` and `χ² = 1` only. -/
 theorem step2_third {M c2 w ζ χ : R} (hζ : ζ ≠ 0) (hχ : χ * χ = 1) :
     12 * (χ * ζ) * M ^ 2 = 3 / 4 * c2 * ζ * χ * w ^ 2 ↔ 16 * M ^ 2 = c2 * w ^ 2 := by
   have hχ' : χ ≠ 0 := by intro h; rw [h] at hχ; grind
@@ -181,7 +183,8 @@ theorem step2_third {M c2 w ζ χ : R} (hζ : ζ ≠ 0) (hχ : χ * χ = 1) :
     grind
   · intro h; grind
 
-/-- **Step 2, fourth line**: the fourth line of (28) is `±` the second, so its square is the second squared -/
+/-- **Step 2, fourth line**: the fourth line of (28) is `±` the second, so its square is the second squared.
+Weaker: `δ` is any `δ` with `δ² = 1`. -/
 theorem step2_fourth {M' x δ : R} (hδ : δ * δ = 1) : (M' ^ 2 = (δ * x) ^ 2 ↔ M' ^ 2 = x ^ 2) := by
   have : (δ * x) ^ 2 = x ^ 2 := by grind
   rw [this]

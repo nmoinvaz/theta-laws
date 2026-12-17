@@ -72,7 +72,8 @@ theorem I_two_mod8 {p : Nat} (hp2 : p % 2 = 1) (hsq : ∀ x : Int, x * x ≠ p) 
   rw [e0, e1, e3, e5]
   omega
 
-/-- **Step 2, integrality**: at a prime `p ≡ 1 (mod 12)`, `J - 2K ≡ 0 (mod 4)`, and `I(2p)`, `J(2p) ≡ 0 (mod 8)` -/
+/-- **Step 2, integrality**: at a prime `p ≡ 1 (mod 12)`, `J - 2K ≡ 0 (mod 4)`, and `I(2p)`, `J(2p) ≡ 0 (mod 8)`.
+Not weaker: every prime `p ≡ 1 (mod 12)`. -/
 theorem step2_integral {p : Nat} (hp : IsPrime p) (h12 : p % 12 = 1) {a b : Int} (hab : a * a + b * b = p)
     (ha : 0 < a) (hb : 0 < b) (ha2 : a % 2 = 1) (hb2 : b % 2 = 0) :
     (J p - 2 * K p) % 4 = 0 ∧ I (2 * p) % 8 = 0 ∧ J (2 * p) % 8 = 0 :=

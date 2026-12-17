@@ -73,7 +73,8 @@ def wantR (N : Nat) : List Int :=
 
 /-! ## The checks of part 1 of `check28.py` -/
 
-/-- **Step 1, to `q^400`**: the two sides agree to `q^400`, past the Sturm bound 36 -/
+/-- **Step 1, to `q^400`**: the two sides agree to `q^400`, past the Sturm bound 36.
+Weaker: truncated at `q^400`; `law31_second` holds at every `m`. -/
 theorem step1_sides_400 : lhs31 400 = rhs31 400 := by decide +kernel
 
 /-- **Step 1, the left side read as counts**, to `q^400` -/

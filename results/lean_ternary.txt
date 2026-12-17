@@ -1,0 +1,61 @@
+# lean/ThetaLaws/Ternary: build timings and axioms
+
+Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Each module elaborated on its own,
+`cd lean && lake env lean ThetaLaws/Ternary/<Module>.lean`, one at a time, on an M5 with 10 cores shared with
+other jobs (load average 85.05 95.17 99.34 at the end):
+
+| Module | Content | Wall | CPU |
+|---|---|---|---|
+| Sums | box sums | 1.1 s | 0.7 s |
+| Prime | primes, two squares | 1.9 s | 1.4 s |
+| Orbit | orbit count of (26) | 2.9 s | 4.0 s |
+| Biquadratic | first line of (26); `law26_control` | 25.6 s | 13.7 s |
+| Forms45 | Dombrowsky's forms, Θ(d) | 25.4 s | 24.4 s |
+| Twists45 | (45), (51) squared | 13.2 s | 6.9 s |
+| Twists29 | (29) | 22.9 s | 11.4 s |
+| Theta31 | q^400 checks of Step 1 of (31) | 275.8 s | 54.7 s |
+| Periods28 | Steps 2 and 4 of (28) | 3.6 s | 4.1 s |
+| Integral28 | I(2p), J(2p) mod 8 | 1.7 s | 1.7 s |
+| Reading31 | Step 1 of (31) at every n | 11.7 s | 10.8 s |
+| total | | 386 s | 134 s |
+
+Wall times are long because the load stayed near 100 throughout; CPU time is the better measure. The
+`decide +kernel` checks dominate: Theta31 (the two sides and their readings to q^400, 55 s of CPU),
+Forms45 and Twists45 (Θ at the 16 representatives of (45)), Twists29 (the counts of (29)) and Biquadratic
+(`law26_control` at p = 13, about 9 s). `lake build ThetaLaws.Ternary` builds all eleven modules and the
+aggregator.
+
+#print axioms (lake env lean ThetaLaws/Ternary.lean):
+
+'ThetaLaws.Ternary.law26_first_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.law26_first_line_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.law26_control' does not depend on any axioms
+'ThetaLaws.Ternary.table45_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.kappa_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.law45_first_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.step5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.step6_sigma_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.step6_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.step6_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.step7_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.law51_lvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.law51_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.table29_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.law29_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.law29_first_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.law29_one' does not depend on any axioms
+'ThetaLaws.Ternary.law29_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.step1_sides_400' does not depend on any axioms
+'ThetaLaws.Ternary.step1_left_400' depends on axioms: [propext]
+'ThetaLaws.Ternary.step1_right_400' depends on axioms: [propext]
+'ThetaLaws.Ternary.P1_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.P2_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.step1_sturm_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.law31_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.step2_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.step2_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.step2_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.step2_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.step2_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.step4_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.step4_second' depends on axioms: [propext, Classical.choice, Quot.sound]

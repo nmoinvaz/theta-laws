@@ -116,7 +116,8 @@ def kappaC (c : Bool × Nat × Int) : Rat :=
 
 /-- **Step 4, the table.** At each of the 16 representatives: `d` is squarefree and prime to 7, `Θ(d)` counted
 here is the table's and is nonzero, `Λ = r √(d/D)/(2r₀)` is the table's, `κ = Λ/Θ²` is the table's, and it is
-`kappaC` of the class. The representatives have 16 distinct classes. -/
+`kappaC` of the class. The representatives have 16 distinct classes.
+Weaker: the 16 values of `r` are data, not computed; `Θ` is recomputed. -/
 theorem table45_ok :
     table45.all (fun (d, th, r, lam, k) => sqfreeB d && d % 7 != 0 && decide (0 < d) && Θbox d == th &&
       th != 0 && r * sqrtRatio d / (2 * r0) == lam && lam == k * (th : Rat) ^ 2 && k == kappaC (cls d)) ∧
@@ -168,7 +169,9 @@ theorem table45_row {row : Nat × Int × Rat × Rat × Rat} (h : row ∈ table45
 
 /-- **Steps 3–4: `Λ(d) = κ Θ(d)²` on every class.** For every squarefree `d > 0` prime to 7,
 `Λ(d) = kappaC(cls d) Θ(d)²`, given Waldspurger's corollary and the modular-symbol values at the
-representatives. -/
+representatives.
+Weaker: `Λ` is any function that satisfies `Waldspurger45` and `ModSym45`; its link to `L`-values lives in those
+hypotheses. -/
 theorem kappa_all {Λ : Nat → Rat} (hW : Waldspurger45 Λ) (hM : ModSym45 Λ) {d : Nat} (hs : Sqfree d) (hd : 0 < d)
     (h7 : d % 7 ≠ 0) : Λ d = kappaC (cls d) * (Θ d : Rat) ^ 2 := by
   have hc := cls_mem hs h7
@@ -192,7 +195,7 @@ theorem prime_mod7 {p : Nat} (hp : IsPrime p) (h7 : p ≠ 7) : p % 7 ≠ 0 := by
   rcases hp.2 7 (Nat.dvd_of_mod_eq_zero h) with e | e <;> omega
 
 /-- **The first line of (45)**, both equalities, at every prime `p ≡ 3 (mod 4)` other than 7, `p = 3` included:
-`Λ(p) = ½(3 - (p/7)) Θ(p)²` and `Λ(2p) = ½(3 - (p/7)) Θ(2p)²`. -/
+`Λ(p) = ½(3 - (p/7)) Θ(p)²` and `Λ(2p) = ½(3 - (p/7)) Θ(2p)²`. Weaker in the same way as `kappa_all`. -/
 theorem law45_first_line {Λ : Nat → Rat} (hW : Waldspurger45 Λ) (hM : ModSym45 Λ) {p : Nat} (hp : IsPrime p)
     (h4 : p % 4 = 3) (h7 : p ≠ 7) :
     Λ p = ((3 - leg7 p : Int) : Rat) / 2 * (Θ p : Rat) ^ 2 ∧
@@ -236,7 +239,8 @@ theorem leg7_sign {p : Nat} (h7 : p % 7 ≠ 0) : IsSign (leg7 p) := by
 of (45): `2^{6m+3} = (2^{(p-1)/2})³ ≡ (2/p) = -(-1)^m` and `7^{m+1} 7^m = 7^{(p-1)/2} ≡ -(p/7)`.
 
 `h48` is (48) at this `p`: proved at split `p` in `weights-p-adic.md`, citing Hida–Tilouine and Betina–Hsieh, and
-open at inert `p`. The period algebra that turns (48) into `h48` is not formalized. -/
+open at inert `p`. The period algebra that turns (48) into `h48` is not formalized.
+Weaker: `Z` and `L` are integers standing for their residues mod `p`. -/
 theorem step5 (hQR : Reciprocity7) (hS : SecondSupplement) {p : Nat} (hp : IsPrime p) (h4 : p % 4 = 3)
     (h7 : p ≠ 7) {Z L : Int}
     (h48 : (p : Int) ∣ 7 ^ ((p - 3) / 4 + 1) * Z ^ 2 - 2 ^ (6 * ((p - 3) / 4) + 3) * L) :
@@ -280,7 +284,8 @@ theorem step5 (hQR : Reciprocity7) (hS : SecondSupplement) {p : Nat} (hp : IsPri
 /-! ## Step 6: the third and fourth lines squared -/
 
 /-- At `(p/7) = 1` and odd `m`, `σ = (-7)^{(m-1)/2} (x/7) x/y` with `p = x² + 7y²` has `σ² ≡ (-7)^m (mod p)`:
-`((x/7) x/y)² = x²/y² ≡ -7`. Here `σ y ≡ (-7)^{(m-1)/2} t x` with `t = (x/7) = ±1`. -/
+`((x/7) x/y)² = x²/y² ≡ -7`. Here `σ y ≡ (-7)^{(m-1)/2} t x` with `t = (x/7) = ±1`.
+Weaker: `σ` is any integer with `σ y ≡ (-7)^k t x (mod p)`; the choice of `t = (x/7)` does not enter. -/
 theorem step6_sigma_odd {p : Nat} (hp : IsPrime p) {x y σ t : Int} {k : Nat} (hxy : x * x + 7 * (y * y) = p)
     (hy : ¬ (p : Int) ∣ y) (ht : IsSign t) (hσ : (p : Int) ∣ σ * y - (-7) ^ k * t * x) :
     (p : Int) ∣ σ ^ 2 - (-7) ^ (2 * k + 1) := by
@@ -302,7 +307,7 @@ theorem step6_sigma_odd {p : Nat} (hp : IsPrime p) {x y σ t : Int} {k : Nat} (h
   · exact h
 
 /-- the third line squared at `(p/7) = 1`: with `Λ = Θ²` (first line), `Z² ≡ (-7)^m Λ` (second line) and
-`σ² ≡ (-7)^m`, `Z² ≡ σ² Θ² (mod p)` -/
+`σ² ≡ (-7)^m`, `Z² ≡ σ² Θ² (mod p)`. Weaker: `c` stands for `(-7)^m`, and the two congruences are hypotheses. -/
 theorem step6_third {p : Int} {Z θ σ c : Int} (h2 : p ∣ Z ^ 2 - c * θ ^ 2) (hσ : p ∣ σ ^ 2 - c) :
     p ∣ Z ^ 2 - σ ^ 2 * θ ^ 2 := by
   obtain ⟨a, ha⟩ := h2; obtain ⟨b, hb⟩ := hσ
@@ -310,7 +315,8 @@ theorem step6_third {p : Int} {Z θ σ c : Int} (h2 : p ∣ Z ^ 2 - c * θ ^ 2) 
 
 /-- the fourth line squared at `(p/7) = -1`: with `Λ = 2Θ²` and `σ² ≡ -2(-7)^m` (sqrt-7.md), the fourth line
 squared, `Z² ≡ σ² Θ²`, is the second line, `Z² ≡ -(-7)^m Λ`; and both sides of
-`Z₄ Θ(2p) ≡ (-1)^{m+1} Z₈ Θ(p)`, squared, are `-2(-7)^m Θ(p)² Θ(2p)²` -/
+`Z₄ Θ(2p) ≡ (-1)^{m+1} Z₈ Θ(p)`, squared, are `-2(-7)^m Θ(p)² Θ(2p)²`.
+Weaker: `σ² ≡ -2(-7)^m` at `(p/7) = -1`, from sqrt-7.md, is the hypothesis `hσ`. -/
 theorem step6_fourth {p : Int} {Z Z' θ θ' σ c s : Int} (hσ : p ∣ σ ^ 2 - (-2) * c) (hs : s * s = 1) :
     (p ∣ Z ^ 2 - σ ^ 2 * θ ^ 2 ↔ p ∣ Z ^ 2 - (-1) * c * (2 * θ ^ 2)) ∧
     (p ∣ Z ^ 2 - (-1) * c * (2 * θ ^ 2) → p ∣ Z' ^ 2 - (-1) * c * (2 * θ' ^ 2) →
@@ -330,7 +336,8 @@ def chi2 (d : Nat) : Int := if d % 8 = 1 ∨ d % 8 = 7 then 1 else -1
 /-- `k = ½(3 + (d/7))(3 - (2/d))` of (51) -/
 def k51 (d : Nat) : Rat := ((3 + leg7 d : Int) : Rat) * ((3 - chi2 d : Int) : Rat) / 2
 
-/-- **Step 7, the table**: on the four classes of `d ≡ 1 (mod 4)`, `κ = 2(3 + (d/7))/k²` -/
+/-- **Step 7, the table**: on the four classes of `d ≡ 1 (mod 4)`, `κ = 2(3 + (d/7))/k²`.
+Not weaker: an exact check of rationals. -/
 theorem step7_table :
     ([1, 29, 17, 5] : List Nat).all (fun d => kappaC (cls d) == 2 * ((3 + leg7 d : Int) : Rat) / k51 d ^ 2) ∧
     (table45.filter (fun row => row.1 % 4 == 1)).map (fun row => (row.1, row.2.2.2.2, k51 row.1)) =
@@ -347,7 +354,7 @@ theorem kappaC_51 {d : Nat} (h7 : d % 7 ≠ 0) (h41 : d % 4 = 1) :
   rcases ho with h | h <;> rcases hl with l | l <;> rw [h, l] <;> simp <;> decide +kernel
 
 /-- **Step 7, the L-value form of (51) squared**: `Λ(d) = 2(3 + (d/7))/k² · Θ(d)²` at every squarefree
-`d ≡ 1 (mod 4)` prime to 7 -/
+`d ≡ 1 (mod 4)` prime to 7. Weaker in the same way as `kappa_all`. -/
 theorem law51_lvalue {Λ : Nat → Rat} (hW : Waldspurger45 Λ) (hM : ModSym45 Λ) {d : Nat} (hs : Sqfree d)
     (hd : 0 < d) (h7 : d % 7 ≠ 0) (h41 : d % 4 = 1) :
     Λ d = 2 * ((3 + leg7 d : Int) : Rat) / k51 d ^ 2 * (Θ d : Rat) ^ 2 := by
@@ -359,7 +366,8 @@ def SquareRoot51 (Λ B : Nat → Rat) : Prop :=
   ∀ p : Nat, IsPrime p → p % 4 = 1 → p ≠ 7 → Λ p = ((3 + leg7 p : Int) : Rat) / 2 * B p ^ 2
 
 /-- **(51) squared, assuming the square-root identity**: `B(1, p)² = D(p)²/k²` with `D(p) = 2Θ(p)`, at every prime
-`p ≡ 1 (mod 4)` other than 7. Conversely, (51) squared at `p` gives the identity at `p`. -/
+`p ≡ 1 (mod 4)` other than 7. Conversely, (51) squared at `p` gives the identity at `p`.
+Weaker: `B` is any function; the square-root identity is the hypothesis `SquareRoot51`, which is open. -/
 theorem law51_squared {Λ B : Nat → Rat} (hW : Waldspurger45 Λ) (hM : ModSym45 Λ) {p : Nat} (hp : IsPrime p)
     (h41 : p % 4 = 1) (h7 : p ≠ 7) :
     (SquareRoot51 Λ B → B p ^ 2 = (2 * (Θ p : Rat)) ^ 2 / k51 p ^ 2) ∧
