@@ -14,7 +14,7 @@ The statements are on [cm8.md](../docs/cm8.md), the values $`X_j`$ are defined a
 | (139) at $`a = 2`$ | no route found: needs $`p^2 \mid X_{p-1}`$, while the measure gives $`X_{p-1}`$ only mod $`p`$ | |
 | (48) and (49) at split $`p`$ | proved, citing Hida–Tilouine and Betina–Hsieh | the same measure, with the local constant at $`p`$ of Betina–Hsieh (4.13); see the last section |
 
-(138) has two forms. In one $`E_j = 1`$ for $`j \ge 1`$. In the other $`E_j = a_{\mathfrak q}^2`$ for $`j \ge 1`$, with $`a_{\mathfrak q}^2`$ the same at both $`\mathfrak q`$. They agree at $`p = 3`$ and 5, where $`a_{\mathfrak q}^2 \equiv \pm 1`$. At $`(p, d) = (7, 19)`$, $`a_{\mathfrak q} = \pm 3`$ and $`a_{\mathfrak q}^2 \equiv 2 \pmod 7`$, so the first form fails wherever $`7 \nmid X_1`$. At the prime over 11 and $`u = 1`$, $`X_1 = 18`$ and $`X_7 = 11397821952 \equiv 2 \cdot 18 \pmod 7`$, not $`\pm 18`$. Part D of the checks gives three more.
+(138) has two forms. In one $`E_j = 1`$ for $`j \ge 1`$. In the other $`E_j = a_{\mathfrak q}^2`$ for $`j \ge 1`$, with $`a_{\mathfrak q}^2`$ the same at both $`\mathfrak q`$. They agree at $`p = 3`$ and 5, where $`a_{\mathfrak q}^2 \equiv \pm 1`$. At $`(p, d) = (7, 19)`$, $`a_{\mathfrak q} = \pm 3`$ and $`a_{\mathfrak q}^2 \equiv 2 \pmod 7`$, so the first form fails wherever $`7 \nmid X_1`$. At the prime over 11 and $`u = 1`$, $`X_1 = 18`$ and $`X_7 = 11397821952 \equiv -2 \cdot 18 \pmod 7`$, not $`\pm 18`$. Part D of the checks gives three more.
 
 ## Setting
 
