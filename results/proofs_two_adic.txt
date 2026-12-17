@@ -264,14 +264,12 @@ u = 1−i, π_𝔫 class a = 1, k₅ odd: image of order 4; rows of I^⊥ by e':
 u = 1−i, π_𝔫 class a = t, k₅ odd: image of order 4; rows of I^⊥ by e': ['1', '1−i', '1−i']; (a, b) cut to [(0, 0), (1, 1)]; extra row: False
 u = 1−i, π_𝔫 class a = 1 + t, k₅ even: image of order 4; rows of I^⊥ by e': ['1', '1−i', '1−i']; (a, b) cut to [(0, 0), (1, 1)]; extra row: False
 # every case matches S_u
-
 # proofs/two_adic/oneprime2.py
 (55) D ≡ s - 2 at √−2: images of order 4 and 4; Sel^φ̂ and Sel^φ are ⟨−1⟩, so Sel₂(E_D/K) = E_D(K)[2]
 (55) D ≡ s - 6 at √−2: images of order 4 and 4; Sel^φ̂ and Sel^φ are ⟨−1⟩, so Sel₂(E_D/K) = E_D(K)[2]
 (55) D ≡ 5*s - 2 at √−2: images of order 4 and 4; Sel^φ̂ and Sel^φ are ⟨−1⟩, so Sel₂(E_D/K) = E_D(K)[2]
 (55) D ≡ 5*s - 6 at √−2: images of order 4 and 4; Sel^φ̂ and Sel^φ are ⟨−1⟩, so Sel₂(E_D/K) = E_D(K)[2]
 # n(p) is odd at every p ≡ 3 mod 8
-
 # proofs/two_adic/periods.py
 y² = x³ − x over Q(i): Ω(E)/Ω² = 1/1 within 1e-55
 y² = x³ + 1 over Q(√−3): Ω(E)/Ω² = 1/3 within 1e-55
@@ -282,7 +280,6 @@ y² = x³ + 1 over Q(√−3): Ω(E)/Ω² = 1/3 within 1e-55
 π = 3 + 2*t: c = 2^t at all 36 cases with e = 1, 2, 3 (control)
 BSD: Ш = 34 squares and 15 zeros at 49 sample D; N(u) = [1, 2, 3, 4, 12]
   D = t^2 * (1 + t)^0 over Q(i): E_D(K)_tors = [4, 2], |V_D|² = 1/16, ∏ c_v = 4, 2^k = 1
-
 # proofs/two_adic/redei7.py
 z₇ kills (De₃, 0) and z̄₇ kills (De₂, 0)
 one-coordinate images of orders 4, 2, 2 (z₇) and 2, 4, 2 (z̄₇) at z₇, z̄₇, √−7, at every class of D
@@ -314,7 +311,6 @@ at 9600 random bits and symbols, k = 1 to 7, the matrices of R, Sel_(z₇) and S
 control, s + m: a formal match at 0 of 32 cases
 control, last border dropped: a formal match at 0 of 64 cases
 control, t toggled: a formal match at 22 of 96 cases
-
 # proofs/two_adic/redei3.py
 local images: F₄-subspaces of orders 16 at 2 and 4 at √−3, at every class of D
 χ₀(β) = 1 gives β ≡ 1 mod √−3 at all 48 classes of (O/24)*; the unit class at 2 with symbols (m, ℓ', ℓ) against (−1, 2, √−3) is m·[8] + ℓ·[2] + ℓ'·[12], and two such have symbol m₂ℓ₁ + m₁ℓ₂ + m₁m₂
@@ -339,7 +335,6 @@ at 8400 random bits and symbols, k = 1 to 7, the Selmer matrix has the corank of
 control, ω m dropped: a formal match at 0 of 56 cases
 control, s toggled: a formal match at 0 of 56 cases
 control, M for M̂: a formal match at 0 of 32 cases
-
 # proofs/two_adic/redei2.py
 at √−2: η = −3 pairs to 0 with every unit and to 1 with √−2; units of norm 1 mod 8 are ±η^c and of norm 3 are ±μ η^e, μ = 1 + √−2, e = [χ₋₈(a)χ₋₄(b) = −1], at all 16 classes mod 4√−2
 Lemma 1: x π_𝔫 ≡ 1 or η at k₃ even, y₀ = −√−2 μ or y₀ η at k₃ odd
@@ -350,7 +345,6 @@ control, R_(α+β) in (77): 356 of 648
 control, R_(α+β) in (80): 245 of 648
 control, the other z in (80): 158 of 648
 Lemma 1's D: a_𝔮(E_D) = φ_u(𝔮) + its conjugate at all 1800 split 𝔮 below 300 checked
-
 # proofs/two_adic/inert1.py
 d = 43: Ψ = dim Sel₂ of heegner35.py at all 140 𝔫 with one 𝔭_i split in L, k = 1 to 3; g has no root exactly where some (σ^j υ, ϖ)_𝔔 = −1 there; the four roots of g are ±√υ₁ ± √υ₂ ± √υ₃
   k₃ even, w = -1, g four roots: ρ ∈ [1, 2, 3]

@@ -9,7 +9,7 @@ Notation is on [notation.md](notation.md). What is checked, the controls and the
 Let $`K = \mathbb Q(i)`$, $`\mathcal O = \mathbb Z[i]`$, and
 
 ```math
-D = i^m (1+i)^n \pi_1^{e_1} \cdots \pi_k^{e_k}, \qquad 0 \le m, n \le 3, \quad 1 \le e_j \le 3,
+D = i^m (1+i)^n \pi_1^{e_1} \cdots \pi_r^{e_r}, \qquad 0 \le m, n \le 3, \quad 1 \le e_j \le 3,
 ```
 
 with $`\pi_j`$ distinct primary primes, $`\pi \equiv 1 \pmod{2 + 2i}`$, split or inert. $`E_D: y^2 = x^3 + Dx`$ has the character $`\psi_D((\pi)) = \overline{(-D/\pi)_4}\, \pi`$ at primary $`\pi \nmid 2D`$. Let
@@ -20,10 +20,10 @@ V_D = N(D)^{1/8}\, \frac{L(\psi_D, 1)}{\Omega}, \qquad \Omega = 2.6220575\ldots,
 
 the real period of $`y^2 = x^3 - x`$, and $`W`$ the root number of $`\psi_D`$. Then $`\lvert V_D \rvert^2 = 2^v o^2`$ with $`o`$ an odd rational.
 
-Let $`\sigma = \dim \mathrm{Sel}_{1+i}(E_D/K)`$, for the isogeny $`1 + i`$ with kernel $`(0, 0)`$. Let $`t_j = 2`$ where $`e_j = 2`$ and $`D/\pi_j^2`$ is a square mod $`\pi_j`$, and $`t_j = 1`$ else. Let $`c`$ be the Tamagawa number at $`1 + i`$, $`k`$ the valuation at $`1 + i`$ of the change to a minimal model, and $`2^a = \lvert E_D(K)[2^\infty] \rvert`$, so $`a = 1 + [-D \in K^{*2}]`$. With
+Let $`\sigma = \dim \mathrm{Sel}_{1+i}(E_D/K)`$, for the isogeny $`1 + i`$ with kernel $`(0, 0)`$. Let $`t_j = 2`$ where $`e_j = 2`$ and $`D/\pi_j^2`$ is a square mod $`\pi_j`$, and $`t_j = 1`$ else. Let $`c`$ be the Tamagawa number at $`1 + i`$, $`k`$ the valuation at $`1 + i`$ of the change to a minimal model, and $`2^a = \lvert E_D(K)[2^\infty] \rvert`$, so $`a = 1 + [-D \in K^{*2}]`$ at every $`D`$ but $`-1`$, where $`a = 3`$. With
 
 ```math
-f = t_1 + \cdots + t_k + \log_2 c + k - 2a,
+f = t_1 + \cdots + t_r + \log_2 c + k - 2a,
 ```
 
 ```math

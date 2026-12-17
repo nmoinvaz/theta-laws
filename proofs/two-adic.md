@@ -11,8 +11,8 @@ The statements are on the pages listed in the [README](../README.md#1-laws), and
 | (53) at $`d = 7`$: $`U(p) \in \mathbb Z`$ and the BSD line | proved, citing Burungale–Flach and Burungale–Tian | (123), Lemma 8 |
 | (58): $`W(p) \in \mathbb Z`$ | proved, citing Burungale–Flach | Theorem 1 |
 | (64) | proved, citing Burungale–Flach and Burungale–Tian | (125), Lemmas 7 and 14, [inert1.py](two_adic/inert1.py) |
-| (55) | proved, citing Burungale–Flach and Burungale–Tian | Theorem 1, Lemmas 6 and 13 |
-| (126) | proved, citing Burungale–Flach and Burungale–Tian, for $`k \ge 1`$; false at $`D = -1`$ with $`a = 1 + [-D \in K^{*2}]`$ | Section 6, [periods.py](two_adic/periods.py) |
+| (55): $`n(p)`$ is an odd integer | proved, citing Burungale–Flach and Burungale–Tian | Theorem 1, Lemmas 6 and 13; the congruence is in Section 8 |
+| (126) | proved, citing Burungale–Flach and Burungale–Tian; at $`D = -1`$, with no prime factor, $`a = 3`$ and not $`1 + [-D \in K^{*2}]`$ | Section 6, [periods.py](two_adic/periods.py) |
 | (128), (129) | proved, citing Burungale–Flach | Section 6, [periods.py](two_adic/periods.py) |
 | (77)–(80), (93)–(102), (111)–(115): the floors | proved, citing Burungale–Flach | Theorem 1, (123), (124) |
 | (83), (84), (85), (93)–(102): equality, for $`u`$ and $`\bar u`$ | proved, citing Burungale–Flach and Burungale–Tian | Lemma 11, [redei7.py](two_adic/redei7.py) |
