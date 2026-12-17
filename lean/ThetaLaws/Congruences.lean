@@ -14,6 +14,7 @@ import ThetaLaws.Congruences.RootRam
 import ThetaLaws.Congruences.RootEis
 import ThetaLaws.Congruences.Quartic
 import ThetaLaws.Congruences.PropQ
+import ThetaLaws.Congruences.Models
 import ThetaLaws.Congruences.Axioms
 
 /-!
@@ -158,6 +159,23 @@ Entered tables: the Gram matrices at `d = 1, 2, 3` (PARI's `nfhilbert`), the `ε
 * Not formalized: the measure itself and the derivation of the factors of (4.13), Lemma W, (‡), the laws of
   Proposition P, Theorem D, and the substitutions after Corollary Q's square, which combine it with Proposition T
   and the 2-adic identities above.
+
+## The hypotheses can hold (`Models.lean`)
+
+A theorem whose hypotheses contradict each other says nothing, and a clean build cannot tell.
+
+* `Models.symbol4`: a `Symbol4`. A pairing bimultiplicative on units mod 32 is fixed by its values on `i`, `3i`,
+  `1 + 2i` and `1 + i`, and mod 4 the orders 4, 8, 16 of the units put no condition on them. So four rows of `S4`
+  define it, and the rows of `-1 = i²` and `i` must follow; they do. `Models.chi`, the three exponents mod 4, is a
+  character on all 262,144 pairs of units (`decide +kernel`). `Models.law127_hyps`: with `RootRam.F1.Symbol2`, the
+  hypotheses of `law127_finite` hold together.
+* `Models.sym7`, `Models.law131_d7_model`: `Sym7` at Serre's and the tame formula. `Models.law133_hyps`: a
+  `Symbol2` at `d = 3` with `NeukirchTame` at the tame formula.
+* `Models.theoremC_model`: Theorem C's hypotheses in `ℚ` with the zero ideal.
+* `Hexagonal.Reals` is not modelled: core Lean has no field of characteristic 0 with `√2`. It holds in `ℝ`, where
+  nothing ties `sq` to `9 + 6√3`, so `om = 6πθ²/sq` meets `om_eq`.
+
+The other cited facts are arguments of the theorems, not structures, and are not checked here.
 
 `Axioms.lean` prints the axioms of each main theorem: only `propext`, `Classical.choice` and `Quot.sound`. No
 theorem uses `sorry` or `native_decide`; the class checks use `decide +kernel`.

@@ -4,7 +4,7 @@
 
 The labels are those of the proof pages: formalized, formalized with hypotheses, partly formalized, and not formalized.
 
-Lean does not check that a theorem's hypotheses can be met together; if nothing satisfies them, the theorem holds vacuously. The congruence library proves its hypotheses on the symbol at 2 consistent by building a model of them at every field it uses. The two-adic library does the same for every law theorem it states, at every class of every field. The weights library gives each cited structure a model in a ring where it says something, with the other premises of the laws that use it. The integrality library builds `ℚ(i)` with the valuation $`v_3(N x)`$ and models Theorem V's and Lemma L's settings and every premise of Theorem C\* in it; there Lemma L's bound is attained. The ternary library proves Euler's criterion, satisfies Waldspurger's relation and the modular-symbol values of (45) and (29) together, and models Theorem F over $`\mathbb{Q}`$; `reciprocity.py` tests the formal statements of the other cited reciprocity laws. The pairing library models its numeric structures, with both answers of (67) and of the Ш step of (82); `criteria.py` finds the Hilbert-symbol criteria it cites equal to PARI's. The other hypotheses are not shown consistent.
+Lean does not check that a theorem's hypotheses can be met together; if nothing satisfies them, the theorem holds vacuously. The congruence library proves its hypotheses on the symbol at 2 consistent by building a model of them at every field it uses. The two-adic library does the same for every law theorem it states, at every class of every field. The weights library gives each cited structure a model in a ring where it says something, with the other premises of the laws that use it. The integrality library builds `ℚ(i)` with the valuation $`v_3(N x)`$ and models Theorem V's and Lemma L's settings and every premise of Theorem C\* in it; there Lemma L's bound is attained. The ternary library proves Euler's criterion, satisfies Waldspurger's relation and the modular-symbol values of (45) and (29) together, and models Theorem F over $`\mathbb{Q}`$; `reciprocity.py` tests the formal statements of the other cited reciprocity laws. The pairing library models its numeric structures, with both answers of (67) and of the Ш step of (82); `criteria.py` finds the Hilbert-symbol criteria it cites equal to PARI's. The congruences library builds a `Symbol4` from PARI's table, so the quartic symbol's hypotheses are consistent, and models `Sym7`, `NeukirchTame` and Theorem C. The other hypotheses are not shown consistent.
 
 ## Law (19)
 
@@ -58,7 +58,7 @@ Where the formal statements are weaker:
 
 - The class checks prove identities among exponents of $`\zeta_8`$. Tate's evaluation of each local phase, the phase of an exact Gauss sum, and Gauss's sign at $`\sqrt{-d}`$ are built into the computation, not derived.
 - Proposition T and the class checks are separate theorems, which Lean does not join.
-- The quartic symbol at $`1 + i`$ of (127) has no model in Lean, so its hypotheses are not shown consistent.
+- The quartic symbol at $`1 + i`$ of (127) is a hypothesis; `Models.symbol4` builds one with PARI's values, so it is consistent, but Lean does not identify it with the Hilbert symbol.
 
 ## Trivial zeros and integrality
 

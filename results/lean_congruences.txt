@@ -21,8 +21,13 @@ on an M5 with 10 cores shared with other jobs (load average 7.24 7.91 13.41 at t
 | SignsInert | 8.5s |
 | Quartic | 65s |
 | PropQ | 1.2s |
+| Models | 83s, timed alone (see below) |
 | Axioms | 247ms |
 | total, wall clock | 85 s |
+
+Models was added after this build and timed alone, `lake env lean ThetaLaws/Congruences/Models.lean` at load
+average 2.3: 83 s, almost all of it the character check below. It needs Quartic, so a clean build now ends
+after both.
 
 RootInert, SignsInert, RootSplit, RootRam, RootEis and Quartic hold the decide +kernel class checks. Quartic
 peaks near 5 GB, RootInert near 5 GB, RootSplit near 2 GB.
@@ -35,10 +40,13 @@ Kernel checks by module:
 - Quartic: (127), 2,048 triples with Gauss sums in Q(zeta_512), in four parts by m; controls; the 64 pairs of
   primary units mod 8.
 - RootInert: Symbol2 models at the five inert fields, besides the round-1 checks.
+- Models: the exponents of i, 3i, 1 + 2i mod 4 are characters on all 262,144 pairs of units mod 32, in four
+  ranges; the Symbol4 model takes PARI's 24 values.
 
 Tables entered, each named in its module: the Gram matrices of nfhilbert at d = 1, 2, 3 and the inert fields;
 the eps_E basis values at d = 2; the c_u tables of (133); PARI's quartic symbols on generators of (O/32)^*
-(Symbol4.pari_hilb4); the 128 masks of log2 c + k from elllocalred (pari_elllocalred). The chi and eta tables
+(Symbol4.pari_hilb4); the exponent table of the units mod 32 (Models.chiTab, checked by
+the character check and PARI's values); the 128 masks of log2 c + k from elllocalred (pari_elllocalred). The chi and eta tables
 at d = 7 and d = 3 are entered and recomputed by decide.
 
 #print axioms (lake build ThetaLaws.Congruences.Axioms):
@@ -100,6 +108,14 @@ at d = 7 and d = 3 are entered and recomputed by decide.
 'ThetaLaws.Congruences.TheoremC.orbit_factorials' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruences.TheoremC.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruences.TheoremC.corollaryQ_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.Models.symbol4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.Models.law127_hyps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.Models.sym7' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Congruences.Models.law131_d7_model' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Congruences.Models.tame3' does not depend on any axioms
+'ThetaLaws.Congruences.Models.law133_hyps' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Congruences.Models.ideal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruences.Models.theoremC_model' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 No theorem depends on sorryAx or Lean.ofReduceBool: no sorry and no native_decide. The finite checks use
 decide +kernel, which the kernel evaluates.

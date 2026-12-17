@@ -10,6 +10,7 @@ import ThetaLaws.Congruences.RootRam
 import ThetaLaws.Congruences.RootEis
 import ThetaLaws.Congruences.Quartic
 import ThetaLaws.Congruences.PropQ
+import ThetaLaws.Congruences.Models
 
 /-!
 # The axioms of the main theorems
@@ -122,4 +123,16 @@ section
 #print axioms orbit_factorials
 #print axioms theoremC
 #print axioms corollaryQ_sq
+end
+
+open ThetaLaws.Congruences.Models in
+section
+#print axioms symbol4
+#print axioms law127_hyps
+#print axioms sym7
+#print axioms law131_d7_model
+#print axioms tame3
+#print axioms law133_hyps
+#print axioms ideal_zero
+#print axioms theoremC_model
 end
