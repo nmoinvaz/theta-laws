@@ -33,6 +33,7 @@ import ThetaLaws.TwoAdic.Lemma11DualA
 import ThetaLaws.TwoAdic.Lemma11DualB
 import ThetaLaws.TwoAdic.Lemma11Dual
 import ThetaLaws.TwoAdic.Laws11
+import ThetaLaws.TwoAdic.Model11
 import ThetaLaws.TwoAdic.Redei3Data
 import ThetaLaws.TwoAdic.Redei3
 import ThetaLaws.TwoAdic.Lemma12Cases
@@ -132,7 +133,8 @@ the classes and the Hilbert symbol itself and only checks PARI's values. Every c
 * `coreA_rows`, `coreA_cols`, `coreA_transpose`: the core with given off-diagonal entries and row sums.
 
 **Lemma 11, (83), (84), (85), (93)–(102), (118) at `d = 7`** (`Redei7.lean`, `Lemma11Cases.lean`, `Lemma11.lean`,
-`Redei7Dual.lean`, `Lemma11DualA.lean`, `Lemma11DualB.lean`, `Lemma11Dual.lean`, `Laws11.lean`, `redei7.py`):
+`Redei7Dual.lean`, `Lemma11DualA.lean`, `Lemma11DualB.lean`, `Lemma11Dual.lean`, `Laws11.lean`, `Model11.lean`,
+`redei7.py`, `schaefer7.py`):
 
 * `page7`, `selmer7`, `cases7`: `page_form`, `selmer_form` and the 160 cases of `part3`, from `Redei7Data.lean`.
 * `lemma11_cases`: every case passes at the `iso` `part3` takes, with `1 − δ` more zero columns on the Selmer side.
@@ -144,6 +146,8 @@ the classes and the Hilbert symbol itself and only checks PARI's values. Every c
   `dim Sel_(z₇) + δ = 1 + k + q − rank R`.
 * `redei7_law`: with `Cited` and `lemma3`, `ρ = k + q − δ − rank R`; the value is at the floor exactly where
   `rank R = k + q − δ`, and elsewhere `L = 0` or `v₂ ≥ f + ρ`. `cases7_laws`: the lines are (83), (84), (93)–(102).
+* `redei7_law_consistent`: the hypotheses of `redei7_law` hold together at every case and floor, with one prime
+  whose six Selmer matrices have one kernel size, so `lemma11` and `redei7_law` are not vacuous.
 
 **Lemma 12, (111)–(115), (118) over `ℚ(√−3)`** (`Redei3.lean`, `Lemma12Cases.lean`, `Lemma12.lean`, `Laws12.lean`,
 `redei3.py`):
@@ -166,6 +170,10 @@ the classes and the Hilbert symbol itself and only checks PARI's values. Every c
 * In Lemmas 11 and 12, that each Selmer group is the kernel of its matrix (the image at each `𝔭_i`, reciprocity,
   Schaefer's orders and the point search at 2, 7 and `√−3`) is the hypothesis `schaefer` of `Lemma11Setting` and
   `Lemma12Setting`; the splitting `Sel₂ = Sel_(z₇) ⊕ Sel_(z̄₇)` and the `𝔽₄`-structure are `split` and `f4`.
+* `schaefer` asks one corank of the Selmer matrices at the line's `t` and at `t = a, a'`. Lean proves the `a` and
+  `a'` matrices agree across `iso`, and `redei7_law_consistent` gives one prime where all six agree; that they
+  agree at every `k` is checked by `schaefer7.py` (every bits and symbols to `k = 3`, random ones to `k = 7`), not
+  proved.
 * The floor `f` or `g` of each line enters through `Cited` and `CitedY`, as in Lemma 15.
 * Lemma 13 at general `k` (the assembly into `R_s`, `R̂_z`) is not formalized.
 

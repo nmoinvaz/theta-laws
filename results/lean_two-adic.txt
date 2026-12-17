@@ -39,12 +39,13 @@ Lemma11DualA    143.36 s
 Lemma11DualB     78.30 s
 Lemma11Dual       0.90 s
 Laws11            2.51 s
+Model11          43.94 s
 Redei3Data        0.47 s
 Redei3            0.42 s
 Lemma12Cases     22.45 s
 Lemma12           1.21 s
 Laws12            0.41 s
-total          1579.62 s
+total          1623.56 s
 
 # #print axioms, every theorem of the library
 
@@ -455,6 +456,11 @@ total          1579.62 s
 'ThetaLaws.TwoAdic.lemma11' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.redei7_law' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.cases7_laws' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.cases7_oneOK' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Case7.setting' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.Case7.setting_one' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.TwoAdic.cited_twistAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.redei7_law_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.lemma12_cases_0' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.lemma12_cases_1' depends on axioms: [propext]
 'ThetaLaws.TwoAdic.cases3_length' depends on axioms: [propext]
