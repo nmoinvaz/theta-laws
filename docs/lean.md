@@ -107,6 +107,7 @@ Where the formal statements are weaker:
 | (152) | the law in a run | formalized with hypotheses | the above, and $`\nabla^3 Z_0 \equiv 0 \pmod{16}`$ from steps.py |
 | (152) | Lemmas 4 and 6, Theorem 3 | partly formalized: the conductor parities only | — |
 | (152) | Lemma 7 and Proposition S, the bound reached at every $`\ell`$ | formalized with hypotheses | the above; $`\lvert S \setminus T \rvert + \lvert T \rvert \le \lvert S \rvert`$ in Lemma 2; 2 not a unit; $`Z_0, \ldots, Z_{11}`$ mod $`2^{48}`$ at one run from heegner49.py, checked by `decide +kernel` |
+| (156) | Theorem 4 of [weights-2-adic.md](../proofs/weights-2-adic.md): $`\rho \equiv 1 \pmod 8`$, one parity of $`j`$ or none, period 4 in $`\ell`$ at $`\lvert S \rvert \le 2`$, period 2 where $`8 \mid \nabla^2 Z_0`$ | formalized with hypotheses; the value $`(\rho - \kappa^2)/4`$ is not | (152) at $`\ell = 3`$ and Theorem 2 as above; $`Z_j \in \mathbb Z_2`$ as a set of values with residues 0 and 1; Lemma 7 for $`v(\nabla^m P) \ge m + 2`$ |
 | (148) | Steps 1, 2, 3, 5 and 6 of Theorem W, [weights-p-adic.md](../proofs/weights-p-adic.md) | formalized; Step 4, Lemma H, partly | the curves' coefficients, entered |
 | (148), (138), (142) | the laws from Theorem W | formalized with hypotheses | Theorem W, Hida–Tilouine Theorem II with Tate and Lemma H |
 | (48), (49) at split $`p`$ | the avatars, the local factor, the periods and the sign | formalized with hypotheses | Tate (3.2.6.2), Betina–Hsieh (4.13), Euler's criterion, the sign of the Gauss sum |

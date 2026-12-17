@@ -5,6 +5,7 @@ import ThetaLaws.Weights.TwoAdic
 import ThetaLaws.Weights.TwoAdicSeq
 import ThetaLaws.Weights.Reach137
 import ThetaLaws.Weights.Reach152
+import ThetaLaws.Weights.Law156
 import ThetaLaws.Weights.PAdic
 import ThetaLaws.Weights.Models
 
@@ -128,9 +129,19 @@ Lemma 2's inclusion–exclusion puts `2^{|S|} M` in `InG 0` where each term has 
 `p = 11`, `u = 2`, `k₃` odd, from reach152.py, and `zf_levels`, their levels, by `decide +kernel`; `reached`:
 there `v(∇^ℓ Z_0) = 2⌈ℓ/2⌉` at every `ℓ ≥ 1`.
 
+**(156)**, where the odd bound of (152) is reached (module `Law156`), Theorem 4: `zseq_split`, `nab_zseq`,
+`Z_j/C₀ = (1 + t) P_j - κ (GP)_j + (-1)^j (-t P_j + κ (GP)_j)` with `G_j = (1 - ρ^j)/2`; `InC2`, `inC2_G`,
+`InC2.mul`: `GP ∈ 2𝒞` where `ρ ≡ 1 (mod 8)`; `T4_sub`, `T2_sub`, `tpow_shift`; `period4`, `∇^{ℓ+4} Z_j ≡
+16 ∇^ℓ Z_j (mod 2^{ℓ+6})` where `t` is odd and `v(∇^m P) ≥ m + 2` from `m = 4` on; `period2`, `∇^{ℓ+2} Z_j ≡
+4 ∇^ℓ Z_j (mod 2^{ℓ+4})` where `t` is even, from `ℓ = max(2, m₀)` on; `inD_of_inG`, that growth from
+`2^s P ∈ InG 0` at `m₀ = s + 2`. `Z2`, values in `ℤ₂` with residues 0 and 1; `alt_core`, `t_res`, `r_even`
+(`ρ ≡ 1 (mod 8)` from (152) at `ℓ = 3`); `law156_alt`, `law156_const`, the level `ℓ + 1` at odd `ℓ ≥ 3`
+alternates in `j` or is constant as `∇² Z_0 mod 8` says; `law156_odd`, `law156_even`, its period 4 and 2 in `ℓ`.
+
 Weaker than the page: Theorem A, Lemma 1 and the measure are hypotheses; Lemma 4, the square roots and units
 `C₀`, `C₁`, `w`, and the rest of Lemma 6 (that `κ²` and `ρ` depend only on the class) are not formalized, so
-`Z_j` enters through `Zseq`; the values `X_j` of heegner49.py are numerical and enter only in `reached`, as the
+`Z_j` enters through `Zseq`; in `Law156` the values `Z_j ∈ ℤ₂` enter as the set `S` of `Z2`, and `|S| ≤ 2` as
+the growth `v(∇^m P) ≥ m + 2` from `m = 4` on; the values `X_j` of heegner49.py are numerical and enter only in `reached`, as the
 hypothesis `Z_j ≡ zs11_j (mod 2^48)`; `|F| + |T| ≤ |S|` of Lemma 2 is a hypothesis of `inG_M`, and no model shows
 the hypotheses of `reached` hold together; `Dv` reads valuations as divisibility, so `δ` is not a function here.
 

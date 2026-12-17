@@ -1,16 +1,17 @@
 lean/ThetaLaws/Weights: core Lean v4.34.1, no Mathlib
 
 elaboration time of each module, imports prebuilt (lake env lean <file>):
-  ThetaLaws.Weights.Basic                     1.2 s
-  ThetaLaws.Weights.Dv                        1.0 s
-  ThetaLaws.Weights.InertP                    3.0 s
-  ThetaLaws.Weights.PAdic                     2.4 s
-  ThetaLaws.Weights.TwoAdic                   2.0 s
-  ThetaLaws.Weights.TwoAdicSeq                2.3 s
-  ThetaLaws.Weights.Models                    0.2 s
-  ThetaLaws.Weights.Reach137                  2.8 s
-  ThetaLaws.Weights.Reach152                  0.8 s
-  ThetaLaws.Weights                           0.2 s
+  ThetaLaws.Weights.Basic                     0.6 s
+  ThetaLaws.Weights.Dv                        0.6 s
+  ThetaLaws.Weights.InertP                    2.0 s
+  ThetaLaws.Weights.PAdic                     1.3 s
+  ThetaLaws.Weights.TwoAdic                   1.0 s
+  ThetaLaws.Weights.TwoAdicSeq                1.3 s
+  ThetaLaws.Weights.Models                    0.6 s
+  ThetaLaws.Weights.Reach137                  3.4 s
+  ThetaLaws.Weights.Reach152                  1.1 s
+  ThetaLaws.Weights.Law156                    1.0 s
+  ThetaLaws.Weights                           0.3 s
 
 axioms (lake env lean ThetaLaws/Weights/Axioms.lean):
   'ThetaLaws.Weights.fermat' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -130,6 +131,11 @@ axioms (lake env lean ThetaLaws/Weights/Axioms.lean):
   'ThetaLaws.Weights.Models.law138_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Weights.Models.isPrime_five' depends on axioms: [propext]
   'ThetaLaws.Weights.Models.setting5' depends on axioms: [propext]
+  'ThetaLaws.Weights.Models.z2_int' depends on axioms: [propext, Quot.sound]
+  'ThetaLaws.Weights.Models.inC_linP' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Models.law156_odd_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Models.law156_period_four' depends on axioms: [propext, Quot.sound]
+  'ThetaLaws.Weights.Models.law156_even_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Weights.Reach137.reach_step' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Weights.Reach137.pointsE_eq' does not depend on any axioms
   'ThetaLaws.Weights.Reach137.wits_check' depends on axioms: [propext, Quot.sound]
@@ -144,6 +150,18 @@ axioms (lake env lean ThetaLaws/Weights/Axioms.lean):
   'ThetaLaws.Weights.Reach152.not_dv_of_int' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ThetaLaws.Weights.Reach152.zf_levels' depends on axioms: [propext]
   'ThetaLaws.Weights.Reach152.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Law156.inC2_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Law156.tpow_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Law156.period4' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Law156.period2' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Law156.inD_of_inG' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Law156.alt_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Law156.t_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Law156.r_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Law156.law156_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Law156.law156_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Law156.law156_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ThetaLaws.Weights.Law156.law156_even' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 uses of native_decide: 0
 uses of sorry: 0

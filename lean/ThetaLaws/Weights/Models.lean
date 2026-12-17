@@ -2,6 +2,7 @@ import ThetaLaws.Weights.TwoAdic
 import ThetaLaws.Weights.TwoAdicSeq
 import ThetaLaws.Weights.PAdic
 import ThetaLaws.Weights.InertP
+import ThetaLaws.Weights.Law156
 
 /-!
 # The hypotheses of the weights laws can hold
@@ -17,6 +18,9 @@ premises of the laws that use it:
 * `katz9` with `law148_consistent`, `law142_consistent`, `law138_consistent`: a `KatzMeasure` over `ℤ/9` at `p = 3`,
   where 2 is a unit and `p` is not, with every premise of (148), (142) and the step of (138).
 * `setting5`: the `InertP.Setting` at `p = 5`, `n = 8`, `M = 3`.
+* `law156_odd_consistent`, `law156_even_consistent`: the premises of (156) over `ℤ`, with `S = ℤ`. In the first,
+  `Z_j = (-1)^j (1 + 2j)`, `∇² Z_0 = 12`; `law156_period_four` shows that there the level of `∇^ℓ Z_0` has
+  period 4 and not 2 in `ℓ`, so the period 2 seen with one prime does not follow from the premises.
 -/
 
 namespace ThetaLaws.Weights.Models
@@ -145,5 +149,76 @@ def setting5 : InertP.Setting where
   nM := by decide
   M_odd := by decide
   one_lt_M := by decide
+
+/-! ## (156) -/
+
+theorem z2_int : Law156.Z2 (fun _ : Int => True) where
+  sub := fun _ _ _ _ => trivial
+  half := fun _ _ _ _ => trivial
+  res := by
+    intro x _
+    rcases Int.emod_two_eq x with h | h
+    · exact Or.inl ⟨x / 2, by simp only [Int.pow_one]; omega⟩
+    · exact Or.inr ⟨(x - 1) / 2, by simp only [Int.pow_one]; omega⟩
+
+/-- `P_j = 1 + 2j` -/
+def linP (j : Nat) : Int := 1 + 2 * (j : Int)
+
+theorem nab_zero_fun : ∀ (i j : Nat), nab i (fun _ => (0 : Int)) j = 0
+  | 0, _ => rfl
+  | i + 1, j => nab_const i 0 j
+
+theorem nab_linP (i j : Nat) : nab (i + 2) linP j = 0 := by
+  rw [← Law156.nab_nab 2 i linP]
+  have e : nab 2 linP = fun _ => (0 : Int) := by funext j; simp only [nab, nabla, linP]; omega
+  rw [e, nab_zero_fun]
+
+theorem inC_linP : InC linP := by
+  intro i j
+  match i with
+  | 0 => exact Dv.zero_exp _
+  | 1 => refine ⟨1, ?_⟩; simp [nab, nabla, linP]; omega
+  | i + 2 => rw [nab_linP]; exact Dv.zero _
+
+theorem zseq_lin (j : Nat) : Zseq (1 : Int) (-1) 0 linP j = if j % 2 = 0 then linP j else -linP j := by
+  simp only [Zseq]; split <;> simp [Int.one_pow]
+
+theorem dv_of_emod {m : Nat} {x : Int} (h : x % 2 ^ m = 0) : Dv (2 : Int) m x :=
+  ⟨x / 2 ^ m, by have := Int.emod_add_mul_ediv x (2 ^ m); omega⟩
+
+theorem not_dv_of_emod {m : Nat} {x : Int} (h : x % 2 ^ m ≠ 0) : ¬ Dv (2 : Int) m x := by
+  intro ⟨y, hy⟩; exact h (by rw [hy]; exact Int.mul_emod_right _ _)
+
+/-- **(156)'s premises where `∇² Z_0 ≡ 4 (mod 8)` hold together**: over `ℤ`, `P_j = 1 + 2j`, `κ = -1`, `ρ = 1` -/
+theorem law156_odd_consistent :
+    ∃ (S : Int → Prop) (C0 c t r : Int) (P : Nat → Int), Law156.Z2 S ∧ c * C0 = 1 ∧ InC P ∧ InD 6 (nab 4 P) ∧
+      (∀ j, S (Zseq C0 t r P j)) ∧ ¬ Dv (2 : Int) 1 (Zseq C0 t r P 0) ∧
+      (∀ j, Dv (2 : Int) 2 (nabla (Zseq C0 t r P) j)) ∧ Dv (2 : Int) 4 (nab 3 (Zseq C0 t r P) 0) ∧
+      ¬ Dv (2 : Int) 3 (nab 2 (Zseq C0 t r P) 0) := by
+  refine ⟨fun _ => True, 1, 1, -1, 0, linP, z2_int, rfl, inC_linP,
+    InD.zero_seq 6 (fun j => nab_linP 2 j), fun _ => trivial, ?_, fun j => ?_, ?_, ?_⟩
+  · rw [zseq_lin]; exact not_dv_of_emod (by simp [linP])
+  · apply dv_of_emod; simp only [nabla, zseq_lin, linP]; split <;> split <;> omega
+  · apply dv_of_emod; simp [nab, nabla, zseq_lin, linP]
+  · apply not_dv_of_emod; simp [nab, nabla, zseq_lin, linP]
+
+/-- **The period is 4, not 2**: in the model of `law156_odd_consistent`, `∇^ℓ Z_0 = -2^ℓ (ℓ + 1)` at odd `ℓ`, so
+`v(∇³ Z_0) = 5` while `v(∇⁵ Z_0) = 6`: the bound of (152) is reached at `ℓ = 5` and not at `ℓ = 3` -/
+theorem law156_period_four :
+    Dv (2 : Int) 5 (nab 3 (Zseq (1 : Int) (-1) 0 linP) 0) ∧ ¬ Dv (2 : Int) 7 (nab 5 (Zseq (1 : Int) (-1) 0 linP) 0) := by
+  refine ⟨dv_of_emod ?_, not_dv_of_emod ?_⟩ <;> simp [nab, nabla, zseq_lin, linP]
+
+/-- **(156)'s premises where `8 ∣ ∇² Z_0` hold together**: over `ℤ`, `Z = 1`, with `m₀ = 1` -/
+theorem law156_even_consistent :
+    ∃ (S : Int → Prop) (C0 c t r : Int) (P : Nat → Int) (m0 : Nat), Law156.Z2 S ∧ c * C0 = 1 ∧ InC P ∧
+      InD (m0 + 2) (nab m0 P) ∧ (∀ j, S (Zseq C0 t r P j)) ∧ ¬ Dv (2 : Int) 1 (Zseq C0 t r P 0) ∧
+      (∀ j, Dv (2 : Int) 2 (nabla (Zseq C0 t r P) j)) ∧ Dv (2 : Int) 4 (nab 3 (Zseq C0 t r P) 0) ∧
+      Dv (2 : Int) 3 (nab 2 (Zseq C0 t r P) 0) := by
+  refine ⟨fun _ => True, 1, 1, 0, 0, fun _ => 1, 1, z2_int, rfl, InC.const 1,
+    InD.zero_seq 3 (fun j => nab_const 0 1 j), fun _ => trivial, ?_, fun j => ?_, ?_, ?_⟩
+  · intro ⟨y, hy⟩; simp only [Zseq, Nat.zero_mod, ↓reduceIte, Int.pow_one] at hy; omega
+  · rw [zseq_one]; have := nab_const 0 (1 : Int) j; simp only [nab] at this; rw [this]; exact Dv.zero _
+  · rw [zseq_one, nab_const]; exact Dv.zero _
+  · rw [zseq_one, nab_const]; exact Dv.zero _
 
 end ThetaLaws.Weights.Models

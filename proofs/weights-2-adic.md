@@ -367,7 +367,7 @@ So at odd $`\ell \ge 3`$ the bound of (152) is reached at the $`j`$ of one parit
 
 What is left of (156) is checked only: at $`\ell < \lvert S \rvert + 2`$ where $`8 \mid \nabla^2 Z_0`$, the period 4 at $`\lvert S \rvert = 3`$, and the same half at every $`\ell`$ with one prime. The last does not follow from the premises of Theorem 4: over $`\mathbb Z`$, $`Z_j = (-1)^j (1 + 2j)`$ meets them with $`\lvert S \rvert = 1`$, and $`v(\nabla^\ell Z_0) = \ell + v_2(\ell + 1)`$ at odd $`\ell`$, so the bound is reached at $`\ell = 5`$ and not at $`\ell = 3`$.
 
-law156.py checks Theorem 4 on the same 204 runs: (a) at all 8,568 pairs $`(\ell, j)`$, (b) at all 4,840 pairs with $`\lvert S \rvert \le 2`$, and (c) at all 5,652; and on the 96 runs at one prime below 150 with $`j \le 31`$, at all 20,160, 18,954 and 15,282. As controls, (b) with period 2 fails at 770 of 5,720, (c) at $`\ell < \lvert S \rvert + 2`$ fails at 288 of 2,148, and without $`E_j`$ (a), (b) and (c) fail at 1,289 of 6,300, 1,898 of 3,795 and 1,994 of 4,010.
+law156.py checks Theorem 4 on the same 204 runs: (a) at all 8,568 pairs $`(\ell, j)`$, (b) at all 4,840 pairs with $`\lvert S \rvert \le 2`$, and (c) at all 5,652; and on the 96 runs at one prime below 150 with $`j \le 31`$, at all 20,160, 18,954 and 15,282. As controls, (b) with period 2 fails at 770 of 5,720, (c) at $`\ell < \lvert S \rvert + 2`$ fails at 288 of 2,148, and without $`E_j`$ (a), (b) and (c) fail at 1,289 of 6,300, 1,898 of 3,795 and 1,994 of 4,010. [Law156.lean](../lean/ThetaLaws/Weights/Law156.lean) formalizes (a)–(c) without the value in (c), with $`\mathbb Z_2`$ as a set of values with residues 0 and 1.
 
 ## 8. What the statements could become
 

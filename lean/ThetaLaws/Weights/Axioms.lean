@@ -126,6 +126,11 @@ open ThetaLaws.Weights ThetaLaws.Weights.InertP ThetaLaws.Weights.TwoAdic ThetaL
 #print axioms ThetaLaws.Weights.Models.law138_consistent
 #print axioms ThetaLaws.Weights.Models.isPrime_five
 #print axioms ThetaLaws.Weights.Models.setting5
+#print axioms ThetaLaws.Weights.Models.z2_int
+#print axioms ThetaLaws.Weights.Models.inC_linP
+#print axioms ThetaLaws.Weights.Models.law156_odd_consistent
+#print axioms ThetaLaws.Weights.Models.law156_period_four
+#print axioms ThetaLaws.Weights.Models.law156_even_consistent
 
 #print axioms ThetaLaws.Weights.Reach137.reach_step
 #print axioms ThetaLaws.Weights.Reach137.pointsE_eq
@@ -142,3 +147,16 @@ open ThetaLaws.Weights ThetaLaws.Weights.InertP ThetaLaws.Weights.TwoAdic ThetaL
 #print axioms ThetaLaws.Weights.Reach152.not_dv_of_int
 #print axioms ThetaLaws.Weights.Reach152.zf_levels
 #print axioms ThetaLaws.Weights.Reach152.reached
+
+#print axioms ThetaLaws.Weights.Law156.inC2_G
+#print axioms ThetaLaws.Weights.Law156.tpow_shift
+#print axioms ThetaLaws.Weights.Law156.period4
+#print axioms ThetaLaws.Weights.Law156.period2
+#print axioms ThetaLaws.Weights.Law156.inD_of_inG
+#print axioms ThetaLaws.Weights.Law156.alt_core
+#print axioms ThetaLaws.Weights.Law156.t_res
+#print axioms ThetaLaws.Weights.Law156.r_even
+#print axioms ThetaLaws.Weights.Law156.law156_alt
+#print axioms ThetaLaws.Weights.Law156.law156_const
+#print axioms ThetaLaws.Weights.Law156.law156_odd
+#print axioms ThetaLaws.Weights.Law156.law156_even
