@@ -9,11 +9,11 @@ Each line of (68) is (83) or (84) at two primes, where `redei7_law` gives the va
 the field `recip` of `Bits7`, gives `c₁₂ + c₂₁ = a₁a₂ + a'₁a'₂`.
 
 * `rank_two_iff`: at `k = 2`, `rank R = 2` exactly where `det M = 1`, at every case of (83) and (84).
-* `law68_first`, `law68_second`, `law68_third`: the three lines.
+* `law68_first`, `law68_second`, `law68_third`, `law68_fourth`: the four lines.
 
 The bits stand for `m_i = [p_i ≡ 3 (mod 4)]`, the symbol of `−1` at `𝔭_i`, and `a_i`, `a'_i` for `λ_i ≡ −1` at the two
-places over 2. So `π_𝔫 ≡ −1 (mod 4)` is `a₁ + a₂ = a'₁ + a'₂ = 1`, and `π_𝔫 ≡ 1` is `a₁ + a₂ = a'₁ + a'₂ = 0`. That
-reading is not formalized.
+places over 2. So `π_𝔫 ≡ −1 (mod 4)` is `a₁ + a₂ = a'₁ + a'₂ = 1`, `π_𝔫 ≡ 1` is `a₁ + a₂ = a'₁ + a'₂ = 0`, and at
+`p_i ≡ 1 (mod 4)` `λ_i ≡ −1 (mod 4)` is `a_i = 1`. That reading is not formalized.
 -/
 
 namespace ThetaLaws.TwoAdic
@@ -146,6 +146,10 @@ theorem det_third : ∀ a0 a1 b0 b1 c01 c10 : Bool, (a0 ^^ b0) = true → (a1 ^^
     (b0 ^^ b1) = false → (c01 ^^ c10) = ((a0 && a1) ^^ (b0 && b1)) → ((a0 && a1) ^^ (a0 && c10) ^^ (a1 && c01)) = false := by
   decide
 
+theorem det_fourth : ∀ a0 a1 b0 b1 c01 c10 : Bool, (a0 ^^ b0) = false → (a1 ^^ b1) = false → (a0 ^^ a1) = false →
+    (c01 ^^ c10) = ((a0 && a1) ^^ (b0 && b1)) → ((a0 && a1) ^^ (a0 && c10) ^^ (a1 && c01)) = a0 := by
+  decide
+
 /-- **(68), first line**: `p ≡ 3`, `q ≡ 1 (mod 4)`. `U(𝔭𝔮) ≡ 2 (mod 4)` exactly where `(λ_p/𝔮) = −1`, else `4 ∣ U`. -/
 theorem law68_first (x : Lemma11Setting) (hl : x.c.law = 83) (hk : x.β.k = 2) (hp : x.β.ev (vec7 "m") 0 = true)
     (hq : x.β.ev (vec7 "m") 1 = false) (t : Twist) {f : Int} (lemma3 : x.selDim = 2 + 2 * t.rho) (h : Cited t f) :
@@ -187,5 +191,23 @@ theorem law68_third (x : Lemma11Setting) (hl : x.c.law = 84) (hk : x.β.k = 2) (
   have := (law_two x (Or.inr hl) hk t lemma3 h).2
   rw [h0, h1] at this
   exact this hd
+
+/-- **(68), fourth line**: `p ≡ q ≡ 1 (mod 4)` and `π_𝔫 ≡ 1 (mod 4)`, so `λ_p ≡ λ_q (mod 4)`.
+`W(𝔭𝔮) ≡ 4 (mod 8)` exactly where `λ_p ≡ λ_q ≡ −1 (mod 4)`, else `8 ∣ W`. -/
+theorem law68_fourth (x : Lemma11Setting) (hl : x.c.law = 84) (hk : x.β.k = 2) (hp : x.β.ev (vec7 "m") 0 = false)
+    (hq : x.β.ev (vec7 "m") 1 = false) (ha : (x.β.e 0 0 ^^ x.β.e 0 1) = false) (t : Twist) {f : Int}
+    (lemma3 : x.selDim = 2 + 2 * t.rho) (h : Cited t f) :
+    ((¬ t.Lzero ∧ t.v2V = f) ↔ x.β.e 0 0 = true) ∧ (x.β.e 0 0 = false → t.Lzero ∨ f + 1 ≤ t.v2V) ∧
+      x.β.e 0 0 = x.β.e 0 1 := by
+  obtain ⟨-, -, -, -, hs⟩ := cases_83_84 x.c x.hc (Or.inr hl)
+  have h0 : tau x 0 = x.β.e 0 0 := by unfold tau; rw [hs hl, ev_a]
+  have h1 : tau x 1 = x.β.e 0 1 := by unfold tau; rw [hs hl, ev_a]
+  rw [ev_m] at hp hq
+  have hr := x.β.recip 0 1 (by omega) (by omega) (by omega)
+  have hd := det_fourth _ _ _ _ _ _ hp hq ha hr
+  have := law_two x (Or.inr hl) hk t lemma3 h
+  rw [h0, h1, hd] at this
+  refine ⟨this.1, this.2, ?_⟩
+  revert ha; cases x.β.e 0 0 <;> cases x.β.e 0 1 <;> decide
 
 end ThetaLaws.TwoAdic

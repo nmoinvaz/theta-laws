@@ -11,6 +11,7 @@ With 𝔫, λ_i, π_𝔫, U(𝔫) and W(𝔫) as in (72), let 𝔫 = 𝔭𝔮 ov
     (68) U(𝔭𝔮) ≡ 2 (mod 4) ⟺ (λ_p/𝔮) = −1, else 4 | U(𝔭𝔮),         p ≡ 3, q ≡ 1 mod 4 (or q ≡ 3, p ≡ 1)
          W(𝔭𝔮) ≡ 4 (mod 8) ⟺ (λ_p/𝔮) = −1, where π_𝔫 ≡ −1 mod 4,   p ≡ q mod 4
          8 | W(𝔭𝔮) where π_𝔫 ≡ 1 mod 4,                              p ≡ q ≡ 3 mod 4
+         W(𝔭𝔮) ≡ 4 (mod 8) ⟺ λ_p ≡ λ_q ≡ −1 (mod 4), where π_𝔫 ≡ 1 mod 4,   p ≡ q ≡ 1 mod 4
 
 At one prime U(p) is odd and W(p) ≡ 2 mod 4 exactly where π_𝔭 ≡ −1 mod 4, by (52) and (58). (67) settles the next
 power of 2 at the other half of p ≡ 1 mod 4, so L(φ, 1) ≠ 0 at three quarters of those primes. (68) does the same at
@@ -158,12 +159,19 @@ def main():
                 t["W plus", p % 4] += 1
                 t["W ctrl", p % 4] += low == (a == -1)
                 t["W plus 8 |", p % 4] += X % 8 == 0
+                if p % 4 == 1:
+                    cp, cq = (lp[0] % 4, lp[1] % 4), (lq[0] % 4, lq[1] % 4)
+                    assert cp == cq and cp in ((1, 0), (3, 0))                # λ_p ≡ λ_q ≡ ±1 mod 4
+                    t["W plus low"] += low
+                    t["W plus law"] += low == (cp == (3, 0))
     print(f"(68) d = 7, U: {t['U n']} 𝔫 with p ≢ q mod 4, U even at {t['U 2 |']}; U ≡ 2 mod 4 at {t['U low']}, and "
           f"exactly where (λ_p/𝔮) = −1 at {t['U law']} (λ_p of the prime ≡ 3 mod 4); control, (λ_q/𝔭): {t['U ctrl']}")
     for m in (3, 1):
         print(f"(68) d = 7, W, p ≡ q ≡ {m} mod 4: {t['W n', m]} 𝔫; π_𝔫 ≡ −1 mod 4 at {t['W minus', m]}, W ≡ 4 mod 8 "
               f"at {t['W low', m]}, and exactly where (λ_p/𝔮) = −1 at {t['W law', m]}; π_𝔫 ≡ 1 at {t['W plus', m]}, "
               f"8 | W at {t['W plus 8 |', m]}; control, the law at π_𝔫 ≡ 1: {t['W ctrl', m]} of {t['W plus', m]}")
+    print(f"(68) d = 7, W, p ≡ q ≡ 1 mod 4, π_𝔫 ≡ 1 mod 4: W ≡ 4 mod 8 at {t['W plus low']} of {t['W plus', 1]}, "
+          f"and exactly where λ_p ≡ λ_q ≡ −1 mod 4 at {t['W plus law']}")
     print(f"(68) d = 7: 4 | W at {t['W 4 |']} of {t['W n', 3] + t['W n', 1]}")
 
 

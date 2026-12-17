@@ -44,8 +44,8 @@ Lemma11Dual       0.90 s
 Lemma11Sign       4.92 s
 Laws11            1.84 s
 Model11          10.90 s
-Law68             0.33 s
-Model68           0.83 s
+Law68             0.34 s
+Model68           1.05 s
 Redei3Data        0.47 s
 Redei3            0.42 s
 Lemma12Cases     22.45 s
@@ -53,7 +53,7 @@ Lemma12           1.21 s
 Laws12            0.41 s
 Model12          22.66 s
 ModelInert        0.98 s
-total          1620.94 s
+total          1621.17 s
 
 # #print axioms, every theorem of the library
 
@@ -524,9 +524,12 @@ total          1620.94 s
 'ThetaLaws.TwoAdic.det_first' does not depend on any axioms
 'ThetaLaws.TwoAdic.det_second' does not depend on any axioms
 'ThetaLaws.TwoAdic.det_third' does not depend on any axioms
+'ThetaLaws.TwoAdic.det_fourth' does not depend on any axioms
 'ThetaLaws.TwoAdic.law68_first' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.law68_second' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.law68_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.law68_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.beta4_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.beta1_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.beta2_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.beta3_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -537,6 +540,7 @@ total          1620.94 s
 'ThetaLaws.TwoAdic.law68_first_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.law68_second_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.law68_third_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.law68_fourth_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.TwoAdic.law68_first_control' does not depend on any axioms
 'ThetaLaws.TwoAdic.law68_third_control' does not depend on any axioms
 'ThetaLaws.TwoAdic.lemma12_cases_0' depends on axioms: [propext]

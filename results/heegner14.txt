@@ -4,4 +4,5 @@
 (68) d = 7, U: 2414 𝔫 with p ≢ q mod 4, U even at 2414; U ≡ 2 mod 4 at 1236, and exactly where (λ_p/𝔮) = −1 at 2414 (λ_p of the prime ≡ 3 mod 4); control, (λ_q/𝔭): 1046
 (68) d = 7, W, p ≡ q ≡ 3 mod 4: 1624 𝔫; π_𝔫 ≡ −1 mod 4 at 812, W ≡ 4 mod 8 at 404, and exactly where (λ_p/𝔮) = −1 at 812; π_𝔫 ≡ 1 at 812, 8 | W at 812; control, the law at π_𝔫 ≡ 1: 406 of 812
 (68) d = 7, W, p ≡ q ≡ 1 mod 4: 812 𝔫; π_𝔫 ≡ −1 mod 4 at 402, W ≡ 4 mod 8 at 197, and exactly where (λ_p/𝔮) = −1 at 402; π_𝔫 ≡ 1 at 410, 8 | W at 132; control, the law at π_𝔫 ≡ 1: 202 of 410
+(68) d = 7, W, p ≡ q ≡ 1 mod 4, π_𝔫 ≡ 1 mod 4: W ≡ 4 mod 8 at 278 of 410, and exactly where λ_p ≡ λ_q ≡ −1 mod 4 at 410
 (68) d = 7: 4 | W at 2436 of 2436

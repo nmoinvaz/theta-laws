@@ -326,10 +326,10 @@ At $`\mathfrak p`$ the image is spanned by the 2-torsion, as the reduction is ad
 
 ## 8. The next power at d = 7
 
-**(68).** Each line is (83), (84) or (85) at two primes, which Lemma 11 proves, once the determinant is known. By Hilbert reciprocity $`c_{12} + c_{21}`$ counts the places over 2 at which both $`\lambda_i \equiv -1 \pmod 4`$. In the second line one of them is $`\equiv -1`$ at each place, as $`\pi_{\mathfrak n} \equiv -1`$. In the third, $`\pi_{\mathfrak n} \equiv 1`$ makes $`\tau_1 = \tau_2`$, and if both are 1 the $`\lambda_i`$ are $`\equiv -1`$ at $`z_7`$ alone, as $`p_i \equiv 3`$. So
+**(68).** Each line is (83), (84) or (85) at two primes, which Lemma 11 proves, once the determinant is known. By Hilbert reciprocity $`c_{12} + c_{21}`$ counts the places over 2 at which both $`\lambda_i \equiv -1 \pmod 4`$. In the second line one of them is $`\equiv -1`$ at each place, as $`\pi_{\mathfrak n} \equiv -1`$. In the third, $`\pi_{\mathfrak n} \equiv 1`$ makes $`\tau_1 = \tau_2`$, and if both are 1 the $`\lambda_i`$ are $`\equiv -1`$ at $`z_7`$ alone, as $`p_i \equiv 3`$. In the fourth, $`\pi_{\mathfrak n} \equiv 1`$ makes $`\tau_1 = \tau_2 = \tau`$, and as $`p_i \equiv 1`$ each $`\lambda_i \equiv \pm 1 \pmod 4`$, the same at both places, so $`c_{12} + c_{21} = 2\tau = 0`$ and $`\tau = [\lambda_p \equiv -1 \pmod 4]`$. So
 
 ```math
-\det M = \tau_1\tau_2 + \tau_1 c_{21} + \tau_2 c_{12} = \begin{cases} c_{21} = [(\lambda_p/\mathfrak q) = -1] & \text{first line, } \tau = (1, 0) \\ c_{12} = c_{21} & \text{second line, } \tau_1 + \tau_2 = 1 \\ 0 & \text{third line, } \tau_1 = \tau_2, \text{ and } 8 \mid W \text{ by (85)} \end{cases}
+\det M = \tau_1\tau_2 + \tau_1 c_{21} + \tau_2 c_{12} = \begin{cases} c_{21} = [(\lambda_p/\mathfrak q) = -1] & \text{first line, } \tau = (1, 0) \\ c_{12} = c_{21} & \text{second line, } \tau_1 + \tau_2 = 1 \\ 0 & \text{third line, } \tau_1 = \tau_2, \text{ and } 8 \mid W \text{ by (85)} \\ \tau & \text{fourth line, } \tau_1 = \tau_2 = \tau \end{cases}
 ```
 
 [Law68.lean](../lean/ThetaLaws/TwoAdic/Law68.lean) checks this in Lean: at two primes the page's $`R`$ is $`M`$, invertible exactly where the determinant is 1, and each line follows from Lemma 11 with the bits as hypotheses.

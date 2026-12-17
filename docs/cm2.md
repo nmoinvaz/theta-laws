@@ -34,15 +34,16 @@ At $`d = 7`$, with $`\mathfrak n = \mathfrak p\mathfrak q`$ over two primes $`p`
 \text{(68)}\quad \begin{aligned}
 & U(\mathfrak p\mathfrak q) \equiv 2 \pmod 4 \iff (\lambda_p/\mathfrak q) = -1, \text{ else } 4 \mid U(\mathfrak p\mathfrak q), && p \equiv 3,\ q \equiv 1 \pmod 4 \\
 & W(\mathfrak p\mathfrak q) \equiv 4 \pmod 8 \iff (\lambda_p/\mathfrak q) = -1, \text{ where } \pi_{\mathfrak n} \equiv -1 \pmod 4, && p \equiv q \pmod 4 \\
-& 8 \mid W(\mathfrak p\mathfrak q) \text{ where } \pi_{\mathfrak n} \equiv 1 \pmod 4, && p \equiv q \equiv 3 \pmod 4
+& 8 \mid W(\mathfrak p\mathfrak q) \text{ where } \pi_{\mathfrak n} \equiv 1 \pmod 4, && p \equiv q \equiv 3 \pmod 4 \\
+& W(\mathfrak p\mathfrak q) \equiv 4 \pmod 8 \iff \lambda_p \equiv \lambda_q \equiv -1 \pmod 4, \text{ where } \pi_{\mathfrak n} \equiv 1 \pmod 4, && p \equiv q \equiv 1 \pmod 4
 \end{aligned}
 ```
 
-- $`U(p)`$ is odd at $`d = 7`$ by (52). At two primes every value is even, and (68) gives the next power: $`L(\varphi, 1) \ne 0`$ at half the pairs of mixed class and a quarter of those of one class. It takes one Legendre symbol.
+- $`U(p)`$ is odd at $`d = 7`$ by (52). At two primes every value is even, and (68) gives the next power: $`L(\varphi, 1) \ne 0`$ at half the pairs of mixed class and 879 of the 2,436 of one class below 100,000. It takes one Legendre symbol, or the class of $`\lambda_p`$ mod 4.
 - In the second line $`(\lambda_p/\mathfrak q) = (\lambda_q/\mathfrak p)`$, so the order of the primes does not matter.
-- Below $`pq < 100{,}000`$, at both $`\mathfrak p\mathfrak q`$ and $`\mathfrak p\bar{\mathfrak q}`$: mixed class at 2,414 $`\mathfrak n`$, $`U \equiv 2 \pmod 4`$ at 1,236, and the first line at all. At $`p \equiv q \equiv 3`$, $`\pi_{\mathfrak n} \equiv -1`$ at 812, the second line at all, with $`W \equiv 4 \pmod 8`$ at 404, and $`8 \mid W`$ at all 812 with $`\pi_{\mathfrak n} \equiv 1`$. At $`p \equiv q \equiv 1`$, the second line holds at all 402 with $`\pi_{\mathfrak n} \equiv -1`$.
+- Below $`pq < 100{,}000`$, at both $`\mathfrak p\mathfrak q`$ and $`\mathfrak p\bar{\mathfrak q}`$: mixed class at 2,414 $`\mathfrak n`$, $`U \equiv 2 \pmod 4`$ at 1,236, and the first line at all. At $`p \equiv q \equiv 3`$, $`\pi_{\mathfrak n} \equiv -1`$ at 812, the second line at all, with $`W \equiv 4 \pmod 8`$ at 404, and $`8 \mid W`$ at all 812 with $`\pi_{\mathfrak n} \equiv 1`$. At $`p \equiv q \equiv 1`$, the second line holds at all 402 with $`\pi_{\mathfrak n} \equiv -1`$, and the fourth at all 410 with $`\pi_{\mathfrak n} \equiv 1`$, with $`W \equiv 4 \pmod 8`$ at 278.
 - Controls: $`(\lambda_q/\mathfrak p)`$ for $`(\lambda_p/\mathfrak q)`$ in the first line holds at 1,046 of 2,414. The second line where $`\pi_{\mathfrak n} \equiv 1`$ holds at 406 of 812 and 202 of 410.
-- Open: $`p \equiv q \equiv 1`$ with $`\pi_{\mathfrak n} \equiv 1`$, where $`v_2(W) = 2`$ at 278 of 410; and three primes, where $`v_2(U) \ge 2`$ and the rank of the matrix of $`(\lambda_i/\mathfrak p_j)`$ does not decide equality.
+- Open: three primes, where $`v_2(U) \ge 2`$ and the rank of the matrix of $`(\lambda_i/\mathfrak p_j)`$ does not decide equality.
 - (68) came from asking what (52) becomes at two primes. $`(\lambda_p/\mathfrak q)`$ is an entry of a matrix of Legendre symbols, as in Monsky's matrices for the congruent number curves. [Cai, Li and Zhai](https://arxiv.org/abs/1712.01271) and [Zhai](https://arxiv.org/abs/2102.11798) treat twists over $`\mathbb Q`$ by products of primes. No source found gives (67) or (68).
 
 ## The next power of 2 at three-root primes
