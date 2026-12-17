@@ -8,8 +8,8 @@ import ThetaLaws.TwoAdic.Floor
 `Lemma11Setting` is one `𝔫`: the line and side of `cases7` and its class of the sums, the bits and symbols `β`, and
 the dimensions of `Sel_(z₇)`, `Sel_(z̄₇)` and `Sel₂`, with two named hypotheses: the splitting of `Sel₂` as an
 `𝒪`-module and the identification of each Selmer group with the kernel of its matrix (Schaefer, reciprocity and the
-point search). `lemma11` proves `dim Sel_(z₇) = dim Sel_(z̄₇) = 1 + corank R` with
-`corank R = k + q − δ − rank R`, the rank of `F2.lean`. `redei7_law` joins it with `Cited` and Lemma 3 (as
+point search). `lemma11` proves `dim Sel_(z₇) = dim Sel_(z̄₇)` and `dim Sel_(z₇) + δ = 1 + k + q − rank R`, with the
+rank of `F2.lean`, so `dim Sel_(z₇) = 1 + corank R`. `redei7_law` joins it with `Cited` and Lemma 3 (as
 `dim Sel₂ = 2 + 2ρ`): `ρ = corank R`, the value is at the floor exactly where `rank R = k + q − δ`, and elsewhere it
 vanishes or is at least the floor plus `ρ`. That is (93)–(102) at `u` and `ū`, (83) and (84) at `u = 1` (`t = 0`,
 no border, `R = M`), and (85) and (118) at `d = 7` from the last part.
