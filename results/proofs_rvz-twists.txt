@@ -1,0 +1,191 @@
+== uv run -q python proofs/rvz-twists/cases.py
+RVZ: D′ = 7, a_t = {1: Fraction(-1, 1), 2: Fraction(4, 1), 4: Fraction(-2, 1)}, M_t = [2, 1, 1, 1, 1, 1], 21 rows
+   p = all p: ratio [Fraction(2, 1)] on 46080 classes
+(41): D′ = 28, a_t = {1: Fraction(1, 1), 2: Fraction(-2, 1), 4: Fraction(2, 1), 8: Fraction(-4, 1), 16: Fraction(4, 1)}, M_t = [4, 2, 1, 1, 1, 1], 21 rows
+   p = all p: ratio [Fraction(4, 1)] on 1024 classes
+(44) -4: D′ = 7, a_t = {1: Fraction(-1, 1), 4: Fraction(2, 1)}, M_t = [2, 1, 1, 1, 1, 1], 21 rows
+   p = all p: ratio [Fraction(4, 1)] on 1024 classes
+(44) -8: D′ = 28, a_t = {1: Fraction(-1, 1), 2: Fraction(2, 1), 8: Fraction(-4, 1), 16: Fraction(4, 1)}, M_t = [4, 2, 1, 1, 1, 1], 21 rows
+   p = all p: ratio [Fraction(4, 1)] on 1024 classes
+(43) Y1 th3: D′ = 4, a_t = {1: Fraction(1, 1), 2: Fraction(-2, 1), 4: Fraction(2, 1)}, M_t = [1, 1, 1, 1, 1, 1], 6 rows
+   p = 0: ratio [(Fraction(4, 1), Fraction(0, 1))] on 2048 classes
+   p = 1: ratio [(Fraction(0, 1), Fraction(0, 1))] on 2048 classes
+   p = 2: ratio [(Fraction(0, 1), Fraction(0, 1))] on 2048 classes
+   p = 3: ratio [(Fraction(4, 1), Fraction(0, 1))] on 2048 classes
+   p = 4: ratio [(Fraction(4, 1), Fraction(0, 1))] on 2048 classes
+   p = 5: ratio [(Fraction(0, 1), Fraction(0, 1))] on 2048 classes
+   p = 6: ratio [(Fraction(0, 1), Fraction(0, 1))] on 2048 classes
+   p = 7: ratio [(Fraction(4, 1), Fraction(0, 1))] on 2048 classes
+   p = 8: ratio [(Fraction(4, 1), Fraction(0, 1))] on 2048 classes
+   p = 9: ratio [(Fraction(0, 1), Fraction(0, 1))] on 2048 classes
+   p = 10: ratio [(Fraction(0, 1), Fraction(0, 1))] on 2048 classes
+   p = 11: ratio [(Fraction(4, 1), Fraction(0, 1))] on 2048 classes
+(43) Y1 eta: D′ = 4, a_t = {1: Fraction(-1, 1), 4: Fraction(2, 1)}, M_t = [1, 1, 1, 1, 1, 1], 6 rows
+   p = 0: ratio [(Fraction(0, 1), Fraction(0, 1))] on 2048 classes
+   p = 1: ratio [(Fraction(4, 1), Fraction(0, 1))] on 2048 classes
+   p = 2: ratio [(Fraction(4, 1), Fraction(0, 1))] on 2048 classes
+   p = 3: ratio [(Fraction(0, 1), Fraction(0, 1))] on 2048 classes
+   p = 4: ratio [(Fraction(0, 1), Fraction(0, 1))] on 2048 classes
+   p = 5: ratio [(Fraction(4, 1), Fraction(0, 1))] on 2048 classes
+   p = 6: ratio [(Fraction(4, 1), Fraction(0, 1))] on 2048 classes
+   p = 7: ratio [(Fraction(0, 1), Fraction(0, 1))] on 2048 classes
+   p = 8: ratio [(Fraction(0, 1), Fraction(0, 1))] on 2048 classes
+   p = 9: ratio [(Fraction(4, 1), Fraction(0, 1))] on 2048 classes
+   p = 10: ratio [(Fraction(4, 1), Fraction(0, 1))] on 2048 classes
+   p = 11: ratio [(Fraction(0, 1), Fraction(0, 1))] on 2048 classes
+(43) Y8 th4: D′ = 4, a_t = {2: Fraction(1, 1)}, M_t = [1, 1, 1, 1, 1, 1], 6 rows
+   p = 0: ratio [(Fraction(2, 1), Fraction(0, 1))] on 2048 classes
+   p = 1: ratio [(Fraction(2, 1), Fraction(0, 1))] on 2048 classes
+   p = 2: ratio [(Fraction(2, 1), Fraction(0, 1))] on 2048 classes
+   p = 3: ratio [(Fraction(2, 1), Fraction(0, 1))] on 2048 classes
+   p = 4: ratio [(Fraction(2, 1), Fraction(0, 1))] on 2048 classes
+   p = 5: ratio [(Fraction(2, 1), Fraction(0, 1))] on 2048 classes
+   p = 6: ratio [(Fraction(2, 1), Fraction(0, 1))] on 2048 classes
+   p = 7: ratio [(Fraction(2, 1), Fraction(0, 1))] on 2048 classes
+   p = 8: ratio [(Fraction(2, 1), Fraction(0, 1))] on 2048 classes
+   p = 9: ratio [(Fraction(2, 1), Fraction(0, 1))] on 2048 classes
+   p = 10: ratio [(Fraction(2, 1), Fraction(0, 1))] on 2048 classes
+   p = 11: ratio [(Fraction(2, 1), Fraction(0, 1))] on 2048 classes
+(42) X-4 th3: D′ = 3, a_t = {1: Fraction(1, 3), 4: Fraction(2, 3)}, M_t = [2, 1, 1, 1], 4 rows
+   p = 0: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 1: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 2: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 3: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 4: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 5: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 6: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 7: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 8: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 9: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 10: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 11: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+(42) X-8 th3: D′ = 12, a_t = {1: Fraction(1, 3), 4: Fraction(-2, 3), 16: Fraction(4, 3)}, M_t = [4, 1, 1, 1], 4 rows
+   p = 0: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 1: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 2: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 3: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 4: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 5: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 6: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 7: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 8: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 9: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 10: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 11: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+(42) X8 eta: D′ = 12, a_t = {1: Fraction(-1, 3), 16: Fraction(4, 3)}, M_t = [4, 1, 1, 1], 4 rows
+   p = 0: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 1: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 2: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 3: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 4: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 5: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 6: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 7: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 8: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 9: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 10: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+   p = 11: ratio [(Fraction(4, 3), Fraction(0, 1))] on 3072 classes
+(42) X1 eta z3: D′ = 3, a_t = {1: Fraction(-1, 1), 4: Fraction(2, 1)}, M_t = [2, 1, 1, 1], 4 rows
+   p = 0: ratio [(Fraction(0, 1), Fraction(0, 1))] on 3072 classes
+   p = 1: ratio [(Fraction(4, 1), Fraction(0, 1))] on 3072 classes
+   p = 2: ratio [(Fraction(0, 1), Fraction(0, 1))] on 3072 classes
+   p = 3: ratio [(Fraction(0, 1), Fraction(0, 1))] on 3072 classes
+   p = 4: ratio [(Fraction(4, 1), Fraction(0, 1))] on 3072 classes
+   p = 5: ratio [(Fraction(0, 1), Fraction(0, 1))] on 3072 classes
+   p = 6: ratio [(Fraction(0, 1), Fraction(0, 1))] on 3072 classes
+   p = 7: ratio [(Fraction(4, 1), Fraction(0, 1))] on 3072 classes
+   p = 8: ratio [(Fraction(0, 1), Fraction(0, 1))] on 3072 classes
+   p = 9: ratio [(Fraction(0, 1), Fraction(0, 1))] on 3072 classes
+   p = 10: ratio [(Fraction(4, 1), Fraction(0, 1))] on 3072 classes
+   p = 11: ratio [(Fraction(0, 1), Fraction(0, 1))] on 3072 classes
+(42) X1 th2: Φ is not Σ a_t Θ_O(t w) on averaged weights (5 distinct rows)
+(42) X1 th4: Φ is not Σ a_t Θ_O(t w) on averaged weights (5 distinct rows)
+(42) X1: Φ₂ + Φ₄ = Σ a_t Θ_O(t w), a_t = {4: Fraction(2, 1)}, 4 rows; Re Φ_× = Σ a_t Θ_O(t w), a_t = {4: Fraction(1, 1)}, 4 rows
+   p = 0: κ₊ [(Fraction(4, 1), Fraction(0, 1))], κ_G [(Fraction(-3, 1), Fraction(0, 1))], κ_× [(Fraction(2, 1), Fraction(0, 1))] on 3072 classes
+   p = 1: κ₊ [(Fraction(0, 1), Fraction(0, 1))], κ_G [(Fraction(0, 1), Fraction(0, 1))], κ_× [(Fraction(0, 1), Fraction(0, 1))] on 3072 classes
+   p = 2: κ₊ [(Fraction(4, 1), Fraction(0, 1))], κ_G [(Fraction(3, 1), Fraction(0, 1))], κ_× [(Fraction(2, 1), Fraction(0, 1))] on 3072 classes
+   p = 3: κ₊ [(Fraction(4, 1), Fraction(0, 1))], κ_G [(Fraction(-3, 1), Fraction(0, 1))], κ_× [(Fraction(2, 1), Fraction(0, 1))] on 3072 classes
+   p = 4: κ₊ [(Fraction(0, 1), Fraction(0, 1))], κ_G [(Fraction(0, 1), Fraction(0, 1))], κ_× [(Fraction(0, 1), Fraction(0, 1))] on 3072 classes
+   p = 5: κ₊ [(Fraction(4, 1), Fraction(0, 1))], κ_G [(Fraction(3, 1), Fraction(0, 1))], κ_× [(Fraction(2, 1), Fraction(0, 1))] on 3072 classes
+   p = 6: κ₊ [(Fraction(4, 1), Fraction(0, 1))], κ_G [(Fraction(-3, 1), Fraction(0, 1))], κ_× [(Fraction(2, 1), Fraction(0, 1))] on 3072 classes
+   p = 7: κ₊ [(Fraction(0, 1), Fraction(0, 1))], κ_G [(Fraction(0, 1), Fraction(0, 1))], κ_× [(Fraction(0, 1), Fraction(0, 1))] on 3072 classes
+   p = 8: κ₊ [(Fraction(4, 1), Fraction(0, 1))], κ_G [(Fraction(3, 1), Fraction(0, 1))], κ_× [(Fraction(2, 1), Fraction(0, 1))] on 3072 classes
+   p = 9: κ₊ [(Fraction(4, 1), Fraction(0, 1))], κ_G [(Fraction(-3, 1), Fraction(0, 1))], κ_× [(Fraction(2, 1), Fraction(0, 1))] on 3072 classes
+   p = 10: κ₊ [(Fraction(0, 1), Fraction(0, 1))], κ_G [(Fraction(0, 1), Fraction(0, 1))], κ_× [(Fraction(0, 1), Fraction(0, 1))] on 3072 classes
+   p = 11: κ₊ [(Fraction(4, 1), Fraction(0, 1))], κ_G [(Fraction(3, 1), Fraction(0, 1))], κ_× [(Fraction(2, 1), Fraction(0, 1))] on 3072 classes
+
+== uv run -q --with mpmath --with cypari2 python proofs/rvz-twists/checks.py
+A. RVZ (23) at a = 1, α = 0: max relative error over p ≤ 5
+   RVZ: 3.0e-50
+   (41): 1.29e-50
+   (44) -4: 2.11e-50
+   (44) -8: 2.65e-48
+   (43) Y1, θ₃: 9.61e-51
+   (43) Y1, η³: 1.22e-50
+   (43) Y8, θ₄: 1.63e-50
+   (42) X−4, θ₃: 7.05e-51
+   (42) X−8, θ₃: 1.58e-50
+   (42) X8, η³: 1.52e-50
+B. θ_(p)[μ; ν](z) against ∂^h of θ₃, θ₂, θ₄ or η³: max relative error over h ≤ 3 (absolute where both are below 10^−20)
+   RVZ: th2, 8.59e-51; the other parity of p: |θ_(p)| ≤ 1.06e-52
+   (41): th3, 2.75e-50; the other parity of p: |θ_(p)| ≤ 1.08e-53
+   (44) -4: eta3, 9.1e-51; the other parity of p: |θ_(p)| ≤ 1.68e-50
+   (44) -8: eta3, 1.15e-49; the other parity of p: |θ_(p)| ≤ 1.57e-52
+   (43) Y1, θ₃: th3, 2.53e-51; the other parity of p: |θ_(p)| ≤ 2.92e-52
+   (43) Y1, η³: eta3, 1.27e-50; the other parity of p: |θ_(p)| ≤ 2.61e-51
+   (43) Y8, θ₄: th4, 2.1e-51; the other parity of p: |θ_(p)| ≤ 8.25e-52
+   (42) X−4, θ₃: th3, 3.62e-51; the other parity of p: |θ_(p)| ≤ 7.17e-52
+   (42) X−8, θ₃: th3, 2.55e-51; the other parity of p: |θ_(p)| ≤ 1.1e-52
+   (42) X8, η³: eta3, 1.67e-49; the other parity of p: |θ_(p)| ≤ 2.64e-52
+C. (4A/D′)^p ∂^p Φ(w₀) = (−1)^p √(2y) |θ_(p)|², Φ = Σ a_t Θ_O(t w): max relative error over p ≤ 5
+   RVZ: 2.57e-31
+   (41): 1.46e-30
+   (44) -4: 5.35e-31
+   (44) -8: 2.67e-30
+   (43) Y1, θ₃: 4.19e-31
+   (43) Y1, η³: 5.35e-31
+   (43) Y8, θ₄: 1.05e-31
+   (42) X−4, θ₃: 3.23e-31
+   (42) X−8, θ₃: 9.82e-32
+   (42) X8, η³: 7.32e-33
+D. L(ψ^(2k−1) ⊗ χ, k) from PARI over the master formula, at the k of the right parity, k ≤ 8
+   RVZ: 2.45e-45
+   (41): 1.39e-43
+   (44) -4: 7.82e-45
+   (44) -8: 3.95e-43
+   (43) Y1, θ₃: 1.15e-45
+   (43) Y1, η³: 2.26e-45
+   (43) Y8, θ₄: 3.22e-45
+   (42) X−4, θ₃: 5.43e-45
+   (42) X−8, θ₃: 4.42e-45
+   (42) X8, η³: 5.06e-44
+E. Periods and singular moduli
+   λ(√−7) = 1/2 + -3/16·√7: root of the j = 16581375 sextic exactly: True; |λ − X| = 1.15e-52; |j(z) − j| = 1.35e-43
+   λ((3 + √−7)/4) = 1/2 + 3/2·√-7: root of the j = -3375 sextic exactly: True; |λ − X| = 3.21e-50; |j(z) − j| = 6.57e-47
+   λ(√−3) = 1/2 + -1/4·√3: root of the j = 54000 sextic exactly: True; |λ − X| = 3.34e-52; |j(z) − j| = 6.13e-46
+   λ(z₃) = 1/2 + 1/2·√-3: root of the j = 0 sextic exactly: True; |λ − X| = 5.51e-51; |j(z) − j| = 2.16e-148
+   λ(i) = 1/2 + 0·√-1: root of the j = 1728 sextic exactly: True; |λ − X| = 0.0; |j(z) − j| = 0.0
+   Ω(y² = x³ − x) from PARI = Γ(1/4)²/(2√(2π)): relative error 2.04e-51
+   Ω(y² = x³ + 1) from PARI = √3 Γ(1/3)³/(2^(4/3) π): relative error 2.54e-51
+   Chowla–Selberg: Ω₇ = 7^(1/4) |η(z₇)|²: relative error 3.28e-51
+   Chowla–Selberg: |η(i)| = Γ(1/4)/(2π^(3/4)): relative error 1.74e-51
+   Chowla–Selberg: |η(z₃)| = 3^(1/8) Γ(1/3)^(3/2)/(2π): relative error 1.67e-51
+   θ₃(τ) = e^(−πi/12) η((τ+1)/2)²/η(τ) at τ = √−7: relative error 2.93e-51
+   2η³ = θ₂θ₃θ₄ at (3 + √−7)/4: relative error 2.24e-51
+   θ₃(√−7)² = 2Ω₇/7^(1/4): relative error 0.0
+   η(√−7)⁶ = θ₃(√−7)⁶/64: relative error 0.0
+   |η((3 + √−7)/4)|² = √2 Ω₇/7^(1/4): relative error 1.89e-51
+   |θ₃((3 + √−7)/4)| = |η((3 + √−7)/4)|: relative error 1.59e-51
+   Ω(x³ − x) = π θ₃(i)²/√2: relative error 2.04e-51
+   θ₄(i)⁴ = θ₃(i)⁴/2: relative error 1.92e-51
+   η(i)³ = θ₃(i)³/(2√2): relative error 1.47e-51
+   Ω(x³ + 1) = 3^(1/4) π θ₃(√−3)²: relative error 2.54e-51
+   |θ₃(z₃)| = θ₃(√−3): relative error 3.52e-52
+   θ₃(√−3)⁶ = 16 η(√−3)⁶: relative error 2.54e-51
+F. (42) at χ = 1
+   through q^300: Φ₂ + Φ₄ = 2 Θ_O(4w) True, Re Φ_× = Θ_O(4w) True, Φ₄ − Φ₂ = 4 Σ (Σ_(de=N) (12/d)(−4/e)) q^N True
+   k = 1: (23) at a = 2 1.89e-50, right side − F(h) ∂θ₂ ∂θ₄ 5.65e-51, cos φ ∂θ₂ ∂θ₄ − (∂θ₂² + ∂θ₄²)/2√2 0.0, 64^h (∂θ₂² + ∂θ₄²) − 4L/N 5.12e-46, X₁ = 0.1666666667, X₁ − ε g ḡ/(6·36^m) 6.85e-47, g = 1.0
+   k = 3: (23) at a = 2 1.13e-50, right side − F(h) ∂θ₂ ∂θ₄ 1.02e-50, cos φ ∂θ₂ ∂θ₄ − (∂θ₂² + ∂θ₄²)/2√2 7.51e-52, 64^h (∂θ₂² + ∂θ₄²) − 4L/N 2.51e-46, X₁ = 0.009259259259, X₁ − ε g ḡ/(6·36^m) 1.04e-47, g = 2.732050808
+   k = 5: (23) at a = 2 2.18e-51, right side − F(h) ∂θ₂ ∂θ₄ 8.33e-102, cos φ ∂θ₂ ∂θ₄ − (∂θ₂² + ∂θ₄²)/2√2 3.7e-77, 64^h (∂θ₂² + ∂θ₄²) − 4L/N 4.29e-103, X₁ = 0.0, X₁ − ε g ḡ/(6·36^m) 0.0, g = 1.246846954e-50
+   k = 7: (23) at a = 2 1.2e-49, right side − F(h) ∂θ₂ ∂θ₄ 2.43e-51, cos φ ∂θ₂ ∂θ₄ − (∂θ₂² + ∂θ₄²)/2√2 1.31e-51, 64^h (∂θ₂² + ∂θ₄²) − 4L/N 9.91e-47, X₁ = 0.0005144032922, X₁ − ε g ḡ/(6·36^m) 3.99e-49, g = -12.0
+   k = 9: (23) at a = 2 4.78e-50, right side − F(h) ∂θ₂ ∂θ₄ 1.22e-50, cos φ ∂θ₂ ∂θ₄ − (∂θ₂² + ∂θ₄²)/2√2 1.83e-51, 64^h (∂θ₂² + ∂θ₄²) − 4L/N 3.67e-47, X₁ = 0.0001143118427, X₁ − ε g ḡ/(6·36^m) 4.6e-50, g = 65.56921938
