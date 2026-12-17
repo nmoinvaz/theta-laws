@@ -332,6 +332,8 @@ At $`\mathfrak p`$ the image is spanned by the 2-torsion, as the reduction is ad
 \det M = \tau_1\tau_2 + \tau_1 c_{21} + \tau_2 c_{12} = \begin{cases} c_{21} = [(\lambda_p/\mathfrak q) = -1] & \text{first line, } \tau = (1, 0) \\ c_{12} = c_{21} & \text{second line, } \tau_1 + \tau_2 = 1 \\ 0 & \text{third line, } \tau_1 = \tau_2, \text{ and } 8 \mid W \text{ by (85)} \end{cases}
 ```
 
+[Law68.lean](../lean/ThetaLaws/TwoAdic/Law68.lean) checks this in Lean: at two primes the page's $`R`$ is $`M`$, invertible exactly where the determinant is 1, and each line follows from Lemma 11 with the bits as hypotheses.
+
 **(67).** Here $`u = 1, k = 1, k_3 = 0`$ and $`\lambda \equiv 1 \pmod 4`$, so $`D = \lambda`$ and $`W(p) = V_1(\mathfrak p)`$. With $`s = \sqrt{-7}`$ and $`M = \mathbb Q((-7)^{1/4})`$, of class number 1, let
 
 ```math

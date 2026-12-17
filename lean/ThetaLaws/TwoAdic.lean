@@ -38,6 +38,8 @@ import ThetaLaws.TwoAdic.Lemma11Dual
 import ThetaLaws.TwoAdic.Lemma11Sign
 import ThetaLaws.TwoAdic.Laws11
 import ThetaLaws.TwoAdic.Model11
+import ThetaLaws.TwoAdic.Law68
+import ThetaLaws.TwoAdic.Model68
 import ThetaLaws.TwoAdic.Redei3Data
 import ThetaLaws.TwoAdic.Redei3
 import ThetaLaws.TwoAdic.Lemma12Cases
@@ -174,6 +176,16 @@ the classes and the Hilbert symbol itself and only checks PARI's values. Every c
 * `kerN_shear`, `kerN_shear7`, `lemma11_sign`: changing `t` adds `m δᵀ` to the core and shears the column of `−1`,
   so at every `k` the Selmer kernel at the line's `t` is the kernel at `t = a` and at `t = a'`.
 
+**(68): (83) and (84) at two primes** (`Law68.lean`, `Model68.lean`):
+
+* `kerN_ker0`, `ker0_congr`, `ker0_real2`: with no border `R` is the core `M`, and at `k = 2` it is invertible
+  exactly where `det M = τ₀τ₁ + τ₀c₁₀ + τ₁c₀₁ = 1`. `rank_two_iff`, `law_two`: so with `redei7_law` the value is at
+  the floor exactly there, and elsewhere `L = 0` or `v₂ ≥ f + 1`.
+* `law68_first`, `law68_second`, `law68_third`: the three lines, from `τ` and Hilbert reciprocity (`recip`).
+* `law68_first_consistent`, `law68_second_consistent`, `law68_third_consistent`: models at two primes, the first two
+  lines with both answers. `law68_first_control`, `law68_third_control`: `(λ_q/𝔭)` for `(λ_p/𝔮)`, and the third
+  line without `π_𝔫 ≡ 1`, fail.
+
 **Lemma 12, (111)–(115), (118) over `ℚ(√−3)`** (`Redei3.lean`, `Lemma12Cases.lean`, `Lemma12.lean`, `Laws12.lean`,
 `redei3.py`):
 
@@ -208,6 +220,8 @@ met together, with `Cited` or `CitedY` at every floor, so none is vacuous.
   `Lemma12Setting`; the splitting `Sel₂ = Sel_(z₇) ⊕ Sel_(z̄₇)` and the `𝔽₄`-structure are `split` and `f4`.
 * The floor `f` or `g` of each line enters through `Cited` and `CitedY`, as in Lemma 15.
 * Lemma 13 at general `k` (the assembly into `R_s`, `R̂_z`) is not formalized.
+* In (68), the reading of `p_i mod 4` as `m_i` and of `π_𝔫 mod 4` as `Σa`, `Σa'` is not formalized; the theorems
+  take the bits.
 * Lemma 10 (`σ' = σ`, from the local images at `1 + i`) is the hypothesis `lemma10` of `law108` and `law109`,
   and `law121` is stated with `σ`. Their kernel forms are read as `det(L + diag s) = 1` and `rank L = k − 1` by
   standard linear algebra, which is not formalized.
