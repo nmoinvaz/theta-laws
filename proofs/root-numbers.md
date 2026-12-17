@@ -9,8 +9,8 @@ The statements are on [cm5.md](../docs/cm5.md), [cm6.md](../docs/cm6.md) and [cm
 | (132) | proved, citing Tate and Neukirch | Proposition T and Lemma C; local.py at the 8 classes mod $`4\sqrt{-2}`$ |
 | (133) over $`\mathbb Q(i)`$ | proved, citing Tate and Neukirch | Proposition T and Lemma C; local.py at the 8 classes mod 8 |
 | (133) over $`\mathbb Q(\sqrt{-3})`$ | proved, citing Tate, Neukirch and Ireland–Rosen | the same, at the 48 classes mod 24; Lemma E and chi0.py: the $`\chi_0`$ of eisenstein.py is the character of $`y^2 = x^3 + 1`$ |
-| (127) | no route found: not carried out; the Jacobi-sum extension of Proposition T and the match with $`f`$ at the primes over 2 and 3 remain | last section |
-| (130) | no route found: not carried out; the Jacobi-sum extension of Proposition T and the match with $`f`$ at the primes over 2 and 3 remain | last section |
+| (127) | proved, citing Tate, Neukirch and Ireland–Rosen | [root-numbers-higher.md](root-numbers-higher.md) |
+| (130) | proved, citing Tate, Neukirch, Ireland–Rosen and Tate's algorithm | [root-numbers-higher.md](root-numbers-higher.md) |
 
 References:
 
@@ -140,11 +140,4 @@ A generator $`x`$ of $`\mathfrak p`$ is fixed by its trace: another one with the
 
 ## (127) and (130)
 
-These are the quartic twists over $`\mathbb Q(i)`$ and the sextic twists over $`\mathbb Q(\sqrt{-3})`$, by any $`D`$. Proposition T extends in part, with $`\eta`$ the quartic or sextic Kummer character of $`\prod_j \pi_j^{e_j}`$.
-
-- At $`\pi_j`$ with $`e_j`$ prime to the order, $`e(\Phi_{\pi_j})`$ carries a quartic or sextic Gauss sum, whose phase is not a function of the class of $`\pi_j`$. The laws state $`W^2`$ and $`W^3`$, where $`g(\chi)^2 = J(\chi, \chi)\, g(\chi^2)`$ and its cubic analogue turn these into Jacobi sums, explicit at primary $`\pi_j`$. $`\eta^2`$ and $`\eta^3`$ are quadratic, with root number 1, which removes the remaining Gauss sums as in Proposition T.
-- At $`e_j = 2`$ (and $`e_j = 3`$ for sextic twists), the square of the local constant carries $`(D/\pi_j^{e_j} \,/\, \pi_j)`$, which is where $`t_j`$ of (127) enters.
-- At inert $`\pi_j`$ the Gauss sums are pure, by Stickelberger's theorem.
-- What remains is to match the local constants at $`1 + i`$, or at 2 and $`\sqrt{-3}`$, with the Tamagawa numbers, torsion and minimal-model terms in $`f`$ and $`f_3`$, class by class of $`D`$ mod fourth or sixth powers.
-
-None of these steps was carried out, so both laws stay open here.
+These are proved in [root-numbers-higher.md](root-numbers-higher.md), by the same method with Jacobi sums at the primes of $`D`$.
