@@ -1,0 +1,2 @@
+j = 1: 2 X_j² line at 59 of 59 primes p ≡ 3 mod 8 below 1500; control, X_j² as stated: 0; p | X_j at 0
+j = 2: 2 X_j² line at 59 of 59 primes p ≡ 3 mod 8 below 1500; control, X_j² as stated: 0; p | X_j at 0

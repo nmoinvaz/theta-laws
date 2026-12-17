@@ -1,0 +1,17 @@
+d = 7, p = 11: |torsion sum − L(φ, 1)| = 2.5e-16 (L = 0.2745714431+0.8185491053j, cut error 2.8e-17)
+d = 7, p = 23: |torsion sum − L(φ, 1)| = 1.3e-15 (L = 0.6324120540-0.3399341608j, cut error 1.5e-16)
+d = 7, p = 43: |torsion sum − L(φ, 1)| = 1.8e-15 (L = -0.3353352663-0.5143590190j, cut error 1.2e-16)
+d = 7, p = 67: |torsion sum − L(φ, 1)| = 5.7e-16 (L = 0.5453955946+0.0676560068j, cut error 8.3e-17)
+d = 11, p = 23: |torsion sum − L(φ, 1)| = 2.6e-15 (L = 0.9877624085+0.6886941002j, cut error 5.6e-16)
+d = 11, p = 31: |torsion sum − L(φ, 1)| = 1.6e-15 (L = 0.2578578131+1.0874071860j, cut error 4.5e-16)
+d = 11, p = 47: |torsion sum − L(φ, 1)| = 3.1e-16 (L = 1.7349513297-1.0233407458j, cut error 1.1e-16)
+d = 11, p = 59: |torsion sum − L(φ, 1)| = 4.4e-15 (L = 0.7418770282+0.5957602279j, cut error 1.1e-16)
+d = 19, p = 7: |torsion sum − L(φ, 1)| = 1.2e-15 (L = 1.1783554251+0.3663128681j, cut error 2.3e-16)
+d = 19, p = 11: |torsion sum − L(φ, 1)| = 3.3e-15 (L = 1.0032232404+0.4563362832j, cut error 4.8e-16)
+d = 19, p = 23: |torsion sum − L(φ, 1)| = 1.1e-15 (L = 1.7908387773-0.3912379035j, cut error 3.4e-16)
+d = 19, p = 43: |torsion sum − L(φ, 1)| = 1.3e-15 (L = -0.0299045731+0.7832478356j, cut error 1.1e-16)
+d = 43, p = 11: |torsion sum − L(φ, 1)| = 8.1e-15 (L = 1.2360880670-0.0937091422j, cut error 6.7e-16)
+d = 43, p = 31: |torsion sum − L(φ, 1)| = 5.7e-15 (L = 1.7055384560+0.8675676548j, cut error 6.5e-16)
+d = 43, p = 47: |torsion sum − L(φ, 1)| = 8.1e-15 (L = 2.5583727707-0.3814739444j, cut error 1.1e-15)
+15 cases; ζ* periodic to 2.8e-36, torsion sum = L(φ, 1) to 8.1e-15, addition formula to 8.3e-37
+all checks hold
