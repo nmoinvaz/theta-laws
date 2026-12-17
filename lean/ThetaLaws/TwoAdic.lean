@@ -9,6 +9,9 @@ import ThetaLaws.TwoAdic.Psi67
 import ThetaLaws.TwoAdic.Psi163
 import ThetaLaws.TwoAdic.Lemma7
 import ThetaLaws.TwoAdic.Lemma14
+import ThetaLaws.TwoAdic.Lemma15
+import ThetaLaws.TwoAdic.Lemma15Cases
+import ThetaLaws.TwoAdic.Laws15
 
 /-!
 # The finite parts of the 2-adic proofs
