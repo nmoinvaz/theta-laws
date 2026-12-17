@@ -9,8 +9,8 @@ The statements are on [cm5.md](../docs/cm5.md), [cm6.md](../docs/cm6.md) and [cm
 | (132) | proved, citing Tate and Neukirch | Proposition T and Lemma C; local.py at the 8 classes mod $`4\sqrt{-2}`$ |
 | (133) over $`\mathbb Q(i)`$ | proved, citing Tate and Neukirch | Proposition T and Lemma C; local.py at the 8 classes mod 8 |
 | (133) over $`\mathbb Q(\sqrt{-3})`$ | proved, citing Tate and Neukirch | the same, at the 48 classes mod 24; $`\chi_0`$ is the table that eisenstein.py fits to $`a_p`$ |
-| (127) | no route found: see the last section | |
-| (130) | no route found: see the last section | |
+| (127) | no route found: not carried out; the Jacobi-sum extension of Proposition T and the match with $`f`$ at the primes over 2 and 3 remain | last section |
+| (130) | no route found: not carried out; the Jacobi-sum extension of Proposition T and the match with $`f`$ at the primes over 2 and 3 remain | last section |
 
 References:
 
@@ -71,7 +71,7 @@ Triviality of $`\Phi^u`$ on $`\pi_i`$ gives $`\Phi^u_{\mathfrak p_i}(\pi_i) = (\
 \prod_i \mu_i(\pi_i) = \Bigl(\frac{\pi_{\mathfrak n}}{\lvert \pi_{\mathfrak n} \rvert}\Bigr)^{2j+1} \chi(\pi_{\mathfrak n}) \Bigl(\frac{-1}{\mathfrak n}\Bigr).
 ```
 
-It remains to show $`\prod_i e(\eta_{\mathfrak p_i} \omega_{1/2}) = \prod_{v \in S} e_v(\eta_v \omega_{1/2})^{-1}`$, which is $`\varepsilon(\eta, 1/2) = 1`$ by the first two items. Let $`L = K(\sqrt{\pi_{\mathfrak n}})`$, a quadratic extension as $`\pi_{\mathfrak n}`$ is not a square. By [Neukirch V (3.2)], $`\eta_v(x) = 1`$ exactly where $`x`$ is a norm from $`L_v`$, so the Euler factors of $`\zeta_L`$ over each prime of $`K`$ are those of $`\zeta_K L(\eta)`$. $`L`$ has two complex places and $`K`$ one, so $`\Lambda_L = \Lambda_K \Lambda(\eta)`$ for the completed functions with the factors $`\Gamma_{\mathbb C}`$ of (3.1.2). (3.5.4) for $`\Lambda_L`$, $`\Lambda_K`$ and $`\Lambda(\eta)`$, with $`\eta = \eta^{-1}`$, gives $`\varepsilon(1_L, s) = \varepsilon(1_K, s)\, \varepsilon(\eta, s)`$. By (3.2.6.1) and (3.2.5), $`\varepsilon(1_F, s) = \lvert d_F \rvert^{1/2 - s}`$ for every number field $`F`$, which is 1 at $`s = 1/2`$. So $`\varepsilon(\eta, 1/2) = 1`$.
+It remains to show $`\prod_i e(\eta_{\mathfrak p_i} \omega_{1/2}) = \prod_{v \in S} e_v(\eta_v \omega_{1/2})^{-1}`$, which is $`\varepsilon(\eta, 1/2) = 1`$ by the first two items. Let $`L = K(\sqrt{\pi_{\mathfrak n}})`$, a quadratic extension as $`\pi_{\mathfrak n}`$ is not a square. By [Neukirch V (3.2)], $`\eta_v(x) = 1`$ exactly where $`x`$ is a norm from $`L_v`$, so the Euler factors of $`\zeta_L`$ over each prime of $`K`$ are those of $`\zeta_K L(\eta)`$. $`L`$ has two complex places and $`K`$ one, so $`\Lambda_L = \Lambda_K \Lambda(\eta)`$ for the completed functions with the factors $`\Gamma_{\mathbb C}`$ of (3.1.2). (3.5.4) for $`\Lambda_L`$, $`\Lambda_K`$ and $`\Lambda(\eta)`$, with $`\eta = \eta^{-1}`$, gives $`\varepsilon(1_L, s) = \varepsilon(1_K, s)\, \varepsilon(\eta, s)`$. By (3.2.6.1) and (3.2.5), every local factor of $`\varepsilon(1_F, 1/2)`$ is positive, for every number field $`F`$. So $`\varepsilon(\eta, 1/2) > 0`$, and as its absolute value is 1, it is 1.
 
 At $`\mathfrak p_i`$ the norm is $`p_i`$, so $`(-1/\mathfrak p_i) = (-1/p_i)`$, and $`(-1/\mathfrak n) = (-1)^{k_3}`$ with $`k_3`$ the number of $`p_i \equiv 3 \pmod 4`$. ∎
 
@@ -124,4 +124,11 @@ At both fields the script checks $`\varepsilon = \prod_{v \in S}(u, \cdot)_v`$ o
 
 ## (127) and (130)
 
-These are the quartic twists over $`\mathbb Q(i)`$ and the sextic twists over $`\mathbb Q(\sqrt{-3})`$, by any $`D`$. The route above extends in part. At $`\pi_j`$ with $`e_j`$ prime to the order, $`\varepsilon(\Phi_{\pi_j})`$ is a quartic or sextic Gauss sum, whose phase is not a function of the class of $`\pi_j`$. The laws state $`W^2`$ and $`W^3`$, where Jacobi sums make these explicit, and $`\eta^2`$ or $`\eta^3`$ is quadratic with root number 1. The right sides carry Tamagawa numbers, torsion and the minimal model at 2 and 3 through $`f`$ and $`f_3`$. Matching those with the local constants at $`1 + i`$ and $`\sqrt{-3}`$, and at inert $`\pi_j`$, where Stickelberger's theorem gives the Gauss sums, was not done.
+These are the quartic twists over $`\mathbb Q(i)`$ and the sextic twists over $`\mathbb Q(\sqrt{-3})`$, by any $`D`$. Proposition T extends in part, with $`\eta`$ the quartic or sextic Kummer character of $`\prod_j \pi_j^{e_j}`$.
+
+- At $`\pi_j`$ with $`e_j`$ prime to the order, $`e(\Phi_{\pi_j})`$ carries a quartic or sextic Gauss sum, whose phase is not a function of the class of $`\pi_j`$. The laws state $`W^2`$ and $`W^3`$, where $`g(\chi)^2 = J(\chi, \chi)\, g(\chi^2)`$ and its cubic analogue turn these into Jacobi sums, explicit at primary $`\pi_j`$. $`\eta^2`$ and $`\eta^3`$ are quadratic, with root number 1, which removes the remaining Gauss sums as in Proposition T.
+- At $`e_j = 2`$ (and $`e_j = 3`$ for sextic twists), the square of the local constant carries $`(D/\pi_j^{e_j} \,/\, \pi_j)`$, which is where $`t_j`$ of (127) enters.
+- At inert $`\pi_j`$ the Gauss sums are pure, by Stickelberger's theorem.
+- What remains is to match the local constants at $`1 + i`$, or at 2 and $`\sqrt{-3}`$, with the Tamagawa numbers, torsion and minimal-model terms in $`f`$ and $`f_3`$, class by class of $`D`$ mod fourth or sixth powers.
+
+None of these steps was carried out, so both laws stay open here.
