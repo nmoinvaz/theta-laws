@@ -1,4 +1,6 @@
 import ThetaLaws.Congruences.Hexagonal
+import ThetaLaws.Congruences.PropT
+import ThetaLaws.Congruences.RootInert
 
 /-!
 # The axioms of the main theorems
@@ -29,4 +31,15 @@ section
 #print axioms lambda1_sq
 #print axioms law46_lines_squared
 #print axioms law46_of_48_29_42
+end
+
+open ThetaLaws.Congruences.PropT in
+#print axioms propT
+
+open ThetaLaws.Congruences.RootInert in
+section
+#print axioms Inert.Symbol2.eq_hil
+#print axioms Inert.checkWith_congr
+#print axioms law131_inert
+#print axioms law131_control
 end
