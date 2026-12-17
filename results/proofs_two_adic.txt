@@ -417,3 +417,10 @@ d = 163: G_d is the quartic of α; at all 140 𝔫 tried, Ψ = dim Sel₂, G_d h
   (76), first line, with (66): 1024 cases, a sign ν on 8 classes mod 4 over all 8 generators, forced at 8; failures 0
   (76), second line: 1024 cases, a sign ν on 8 classes mod 4 over all 8 generators, forced at 8; failures 0
   (92): 16 cases, a sign ν on 8 classes mod 4 over all 8 generators, forced at 8; failures 0
+# proofs/two_adic/zeta8.py
+F = Q(ζ₈): class number 1; the image of E(K_v)/2 at √−2 has order 8
+at all 1100 class A and 1117 class B primes p ≡ 1 mod 8 below 200,000: the class at 2 and the symbols follow c; dim Sel₂ ∈ {3, 5} in A with dim 3 exactly where ((1 + ζ)/p) = −1, and 3 in B
+  class A: ((1 + ζ^j)/𝔓) = −1 at j = 1, 3, 5, 7: none; dim Sel₂ = even at 4 cases (c, s)
+  class A: ((1 + ζ^j)/𝔓) = −1 at j = 1, 3, 5, 7: none; dim Sel₂ = 5 at 4 cases (c, s)
+  class A: ((1 + ζ^j)/𝔓) = −1 at j = 1, 3, 5, 7: all; dim Sel₂ = 3 at 8 cases (c, s)
+  class B: ((1 + ζ^j)/𝔓) = −1 at j = 1, 3, 5, 7: some; dim Sel₂ = 3 at 16 cases (c, s)
