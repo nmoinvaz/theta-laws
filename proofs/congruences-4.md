@@ -1,6 +1,6 @@
 # Proofs: trivial zeros, the squared line of (56), and integrality in (52)–(63)
 
-This page continues [congruences.md](congruences.md) and keeps its setting, notation and results: Lemma A, Theorem C, Proposition P, Lemma W, Corollary Q, Lemma K and Theorem D. Here $`\pi_{\mathfrak p}`$ is the generator of $`\mathfrak p`$ and $`\pi`$ the real number. The statements are on [cm.md](../docs/cm.md). The checks are [congruences/xsq.py](congruences/xsq.py), [congruences/trivial.py](congruences/trivial.py) and [congruences/torsion.py](congruences/torsion.py), with output in [proofs_congruences-xsq.txt](../results/proofs_congruences-xsq.txt), [proofs_congruences-trivial.txt](../results/proofs_congruences-trivial.txt) and [proofs_congruences-torsion.txt](../results/proofs_congruences-torsion.txt).
+This page continues [congruences.md](congruences.md) and keeps its setting, notation and results: Lemma A, Theorem C, Proposition P, Lemma W, Corollary Q, Lemma K and Theorem D. Here $`\pi_{\mathfrak p}`$ is the generator of $`\mathfrak p`$ and $`\pi`$ the real number. The statements are on [cm.md](../docs/cm.md). The checks are [congruences/xsq.py](congruences/xsq.py), [congruences/trivial.py](congruences/trivial.py), [congruences/torsion.py](congruences/torsion.py) and [congruences/integral.py](congruences/integral.py), with output in [proofs_congruences-xsq.txt](../results/proofs_congruences-xsq.txt), [proofs_congruences-trivial.txt](../results/proofs_congruences-trivial.txt), [proofs_congruences-torsion.txt](../results/proofs_congruences-torsion.txt) and [proofs_congruences-integral.txt](../results/proofs_congruences-integral.txt).
 
 | Law | Status | Rests on |
 |---|---|---|
@@ -11,7 +11,7 @@ This page continues [congruences.md](congruences.md) and keeps its setting, nota
 | (56) where $`p \mid U \ne 0`$ and $`v_p(Q_j) < 0`$ | no route found: Theorems C\* and D give $`A_0 \equiv B_0 \equiv 0`$, and nothing finer | needs $`\lvert U \rvert \ge p`$ |
 | (57), (60) at split $`p`$, (61) at split $`p`$, (62): the congruences where an Euler factor vanishes | proved, citing Hida–Tilouine, Betina–Hsieh, Tate, Gross and Katz | Theorem C\*, Proposition P |
 | (63) where an Euler factor vanishes | proved assuming (V) | Theorem C\*; (V) is the vanishing that Gross's formula gives at conductors dividing $`p^\infty`$, here at $`(\sqrt{-d})\, \mathfrak p^f`$ |
-| $`\tilde N \in \mathbb Z`$ in (61) at split $`p`$ and (62); $`N \in \mathbb Z`$ in (57), and (60) at split $`p`$ | proved, citing Rubin, Serre–Tate, Silverman, Betina–Hsieh, Gross, Katz and Tate | Theorem I; torsion.py |
+| $`\tilde N \in \mathbb Z`$ in (61) at split $`p`$ and (62); $`N \in \mathbb Z`$ in (57), and (60) at split $`p`$ | proved, citing Rubin, Serre–Tate, Silverman, Betina–Hsieh, Gross, Katz and Tate | Theorem I; torsion.py, integral.py |
 | $`\tilde N \in \mathbb Z`$ in (61) at inert $`p`$; $`N \in \mathbb Z`$ in (59), and (60) at inert $`p`$ | reduced to $`v_p(\tilde N) \ge 0`$: $`\tilde N \in \mathbb Z[1/p]`$ is proved | Theorem I |
 | $`\tilde N \in \mathbb Z`$ in (63) | reduced to $`v_d(\tilde N) \ge 0`$: $`\tilde N \in \mathbb Z[1/d]`$ is proved where the Euler factors are units, $`\mathbb Z[1/dp]`$ elsewhere | Theorem I, Lemma W′ |
 | $`X_j \in \mathbb Z`$ and $`Q_j \in \mathbb Q`$ in (56) | no route found: the torsion formula of Theorem I has no weight $`2j + 2`$ form here | |
@@ -169,7 +169,7 @@ By [Rubin, Proposition 7.12], $`E_1(z) = \zeta(z) - s_2 z - \bar z/\mathcal A`$ 
 
 For $`2v \ne 0`$, $`A(u, v) = (\wp'(u) - \wp'(v))/(2(\wp(u) - \wp(v)))`$: both sides are elliptic in $`u`$, with simple poles of residue $`-1`$ at $`u = 0`$ and $`+1`$ at $`u = -v`$ and no other, so they differ by a constant, and at $`u \to 0`$ both are $`-1/u + O(u)`$. At $`u = v`$ the limit is $`\wp''(u)/(2\wp'(u))`$. The lattice of $`\omega'`$ is $`\mu\Lambda_E`$, and $`\zeta_{\mu\Lambda}(\mu z) = \mu^{-1}\zeta_\Lambda(z)`$. In the model of $`\omega'`$, $`\wp = x' + b'_2/12`$ and $`\wp' = 2y' + a'_1 x' + a'_3`$ [AEC, III.1 and VI.3], so $`(\wp'(u) - \wp'(v))/(\wp(u) - \wp(v)) = 2\lambda' + a'_1`$, and the tangent case is the limit. ∎
 
-torsion.py checks the first formula against the $`L`$-value of heegner.py, and the second against $`E_1`$ itself, at 15 cases with $`\chi = (\cdot/\mathfrak p)`$: to $`10^{-14}`$ and $`10^{-36}`$.
+torsion.py checks the first formula against the $`L`$-value of heegner.py, and the second against $`E_1`$ itself, at 15 cases with $`\chi = (\cdot/\mathfrak p)`$: to $`10^{-14}`$ and $`10^{-36}`$. integral.py checks it with the characters of (61) at split and inert $`p`$, (62) and (63), at 19 cases in five fields, against the $`L`$-values of heegner4.py, heegner6.py and heegner10.py: to $`2 \cdot 10^{-13}`$.
 
 **Lemma W′.** In (63), $`\prod_e W_e = (\pi_{\mathfrak p}/\bar\pi_{\mathfrak p})^{f/2}`$, so $`\tilde N`$ is real.
 
@@ -196,7 +196,7 @@ So $`\tilde N \in \mathbb Z`$ in (61) at split $`p`$ and in (62), $`\tilde N \in
 \tilde N = \pm\, 2^f\, d^{-f/4}\, \bar\pi_{\mathfrak p}^{-f/2} \prod_e Y_e \ \text{(61) split}, \qquad \pm\, 2^f\, d^{-f/4}\, p^{-f/2} \prod_e Y_e \ \text{(61) inert}, \qquad \pm\, 2^f\, (-d)^{-f/2}\, \bar\pi_{\mathfrak p}^{-f/2} \prod_e Y_e \ \text{(63)},
 ```
 
-and in (62) the first form times $`i^{f/2}`$, with $`i^{f/2} d^{-f/4} = (-1/\sqrt{-d})^{f/2}`$. Each constant lies in $`K`$.
+and in (62) the first form times $`i^{f/2}`$, with $`i^{f/2} d^{-f/4} = (-1/\sqrt{-d})^{f/2}`$. Each constant lies in $`K`$. integral.py checks the product formula at its 19 cases, to $`10^{-12}`$, and that $`\tilde N`$ of the laws is an integer there, (63) included.
 
 **1.** Let $`\sigma \in \mathrm{Gal}(\bar{\mathbb Q}/K)`$. It commutes with $`\mathcal O`$, so $`\sigma(tP) = u_\sigma tP`$ for some $`u_\sigma \in (\mathcal O/\bar{\mathfrak f})^\times`$, and $`\sigma(\xi'_e(t)) = \xi'_{eb}(t)`$ for some $`b`$ prime to $`n`$. $`A`$ is a rational function over $`\mathbb Q`$ of the coordinates in the minimal model, so Lemma E gives $`\sigma(Y_e) = \xi'_{eb}(u_\sigma)^{-1} Y_{eb}`$. Over $`e`$, $`\prod_e \xi'_{eb}(u_\sigma) = \chi'(u_\sigma)^{b \sum_e e}`$, times $`\chi_E(\bar u_\sigma)^f`$ in (63), which is 1: $`f`$ is even and $`\sum_e e \equiv 0 \pmod n`$. So $`\prod_e Y_e \in K`$ and $`\tilde N \in K`$. It is real: in (61) and (62) at split $`p`$ by Lemma W, in (63) by Lemma W′. At inert $`p`$, $`\bar P = \zeta_E^2 P`$ and conjugation is the Frobenius of $`\mathcal O/p`$, so $`\overline{E_1(tP)} = E_1(\bar t \bar P)`$ gives $`\bar Y_e = \pm Y_{-ep}`$ with one sign, and $`\prod_e \bar Y_e = \prod_e Y_e`$. So $`\tilde N \in K \cap \mathbb R = \mathbb Q`$.
 
