@@ -50,6 +50,8 @@ symbol's symmetry and multiplicativity (Serre III), and the two finite Hilbert c
   tangent plane, halved, are primitive at every odd prime element of `ℤ[ν]` but `𝔭`, unless `3 ∣ N(λ)`. A prime
   dividing the last coordinate `ν(1 − ν)`, `νλ(1 + ν)`, `−λν(1 − ν)` or `−νλ(1 + ν)` divides `λ` or is an associate of
   `1 ∓ ν`, which the theorems above exclude.
+* `disc_res_VW` (`Odd82.lean`): the discriminants of `V, W` are `±ν⁷` and their resultant `−ν¹⁰`, the finite part of
+  *Only ν counts*; the good reduction of `C₂` it gives at the odd places stays inside `FisherFormula`.
 
 **The finite check** (`Local82.lean`, `Check82.lean`): both identities at every class.
 
@@ -208,6 +210,7 @@ points per place. Both find a point everywhere.
 #print axioms ThetaLaws.Pairing.primI_plane_odd
 #print axioms ThetaLaws.Pairing.primII_point_odd
 #print axioms ThetaLaws.Pairing.primII_plane_odd
+#print axioms ThetaLaws.Pairing.disc_res_VW
 #print axioms ThetaLaws.Pairing.octic_step
 #print axioms ThetaLaws.Pairing.sigma_symbol
 #print axioms ThetaLaws.Pairing.sigma_eq_w
