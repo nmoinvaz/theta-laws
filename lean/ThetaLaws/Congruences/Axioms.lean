@@ -2,6 +2,8 @@ import ThetaLaws.Congruences.Hexagonal
 import ThetaLaws.Congruences.PropT
 import ThetaLaws.Congruences.RootInert
 import ThetaLaws.Congruences.Higher
+import ThetaLaws.Congruences.SignsInert
+import ThetaLaws.Congruences.Kappa
 
 /-!
 # The axioms of the main theorems
@@ -49,4 +51,18 @@ open ThetaLaws.Congruences.Higher in
 section
 #print axioms pairs_symbol
 #print axioms propS_induction
+end
+
+open ThetaLaws.Congruences.RootInert in
+section
+#print axioms signs_inert
+#print axioms signs_control
+end
+
+open ThetaLaws.Congruences.Kappa in
+section
+#print axioms kappa_table
+#print axioms c4_c6
+#print axioms c6_sign
+#print axioms lemmaK
 end
