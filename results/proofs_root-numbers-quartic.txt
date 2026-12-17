@@ -1,0 +1,4 @@
+quadratic symbol at 1 + i of primary units mod 8: 1 at 64 of 64 pairs
+# (O/32)* has generators [(0, 1), (0, 3), (1, 2)]; 24 quartic symbols by the product formula
+e(Φ_D)² = i^m ζ₈^n (u, P)₂ (−1)^(log₂ c + k) at 2048 of 2048 (m, n, P mod 32)
+Φ_D at 1 + i is i^(−x(β)) of qtwist.py at 172032 of 172032 (D, β)
