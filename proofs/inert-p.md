@@ -13,6 +13,8 @@ Rubin proves congruences mod $`p`$ at inert $`p`$ among the values $`L(\bar\psi^
 | $`N, \tilde N \in \mathbb Z`$ at inert $`p`$ | no route found: not addressed | |
 | (48) at inert $`p`$ | no route found: its left side is a central value, of two variables, and every congruence at inert $`p`$ in the literature is in one | the (48) section |
 | (39) at $`p \equiv 2 \pmod 3`$, (40) first line at $`p \equiv 11 \pmod{12}`$, (46) squared at $`p \equiv 5 \pmod{12}`$ | no route found: they wait on (48) at inert $`p`$ | hexagonal-congruences.md |
+| (140), (141), (145), (150), (151) | no route found: central values on the diagonal, as in (48) | the $`X_j`$ section |
+| (139) at $`a = 2`$ | no route found: split $`p`$, and the measure gives only mod $`p`$ | the $`X_j`$ section |
 
 $`n`$ is the order of $`\chi`$, so $`n = 2^w`$ in (59). Over the laws' ranges, rubin.py finds $`p > 2n`$ at 143 of the 166 $`(d, p)`$ of (59) with $`11 \le p < 250`$ and $`w \le 6`$, at 67 of the 126 $`(d, p, n)`$ of (60), and at 151 of the 235 of (61). At $`n = 8`$ that is every inert $`p \ge 19`$ with $`8 \,\|\, p^2 - 1`$.
 
@@ -167,6 +169,10 @@ So $`\lambda_A/\lambda_B \equiv \beta^{p-1} \equiv \bar\beta/\beta`$, not 1. Wha
 - A direct Lubin–Tate argument is what [Rubin] §3 carries out, after Katz: the $`\pi`$-torsion of the Lubin–Tate group is 0 and $`\mu_{q-1} u`$, and sums over it pick out one class of derivatives mod $`q - 1`$. It reaches values of infinity type $`\beta^{-k}`$, such as the right side of (48), but not $`\lambda_A`$, of infinity type $`\beta^m \bar\beta^{-m-1}`$.
 
 So (48) at inert $`p`$ has no route, and with it (39) at $`p \equiv 2 \pmod 3`$, the first line of (40) at $`p \equiv 11 \pmod{12}`$ and the squares of (46) at $`p \equiv 5 \pmod{12}`$.
+
+## The values X_j at inert p
+
+(140), (141), (145), (150) and (151) on [cm8.md](../docs/cm8.md) compare the values $`X_j(u)`$ of (134) at inert $`p`$. $`X_j`$ is $`L(\varphi_u^{(j)}, j + 1)`$ with $`\varphi_u^{(j)}((\beta)) = \varepsilon(\beta)(\beta/\mathfrak n)\beta^{2j+1}`$, so $`\varphi_u^{(j)} N^{-(j+1)}`$ has infinity type $`\beta^j \bar\beta^{-j-1}`$. These are central values on the diagonal, as in (48), and the anticyclotomic twists $`(\beta/\bar\beta)^j`$ run along the second variable. Rubin's congruences move only along $`\beta^{-k}`$, so they do not reach these laws, and [BK] §4 is the obstacle again. (141) is at $`p = 2`$, where Theorem 4 does not apply. (139) is at split $`p`$, outside this file's method: at $`a = 2`$, $`p^2 \mid N_{\mathfrak q} N_{\bar{\mathfrak q}}`$, but the Katz measure gives $`X_{p-1} \equiv \pm N_{\mathfrak q} N_{\bar{\mathfrak q}} X_0`$ only mod $`p`$. All six stay at no route found.
 
 ## What the proof does not cover
 
