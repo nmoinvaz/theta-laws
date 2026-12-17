@@ -2,7 +2,8 @@
 # Lean 4 v4.34.1, core only, no Mathlib. Every finite check is `decide` or `decide +kernel`; no native_decide, no sorry,
 # no axiom.
 # Timings: `lake env lean ThetaLaws/Pairing/<Module>.lean`, one module at a time, on a 10-core M5 shared with other
-# jobs (load average about 105). Check82 is the `lake build ThetaLaws.Pairing.Check82` run, at the same load.
+# jobs. Zn to Law82 were run at load average about 105, Check82 as `lake build ThetaLaws.Pairing.Check82` at the same
+# load; Two, Local67, Check67, Bridge67, Law67 and Pairing at load 7 to 22.
 
 Zn           1.03 s
 Lw           5.87 s
@@ -13,9 +14,13 @@ Cone82       4.28 s
 Bridge82     3.99 s
 Octic        1.23 s
 Law82        1.47 s
-Law67        2.17 s
-Pairing      0.56 s
-total      895.33 s
+Law67        3.12 s
+Two          0.77 s
+Local67     25.95 s   (24 s user; the masks of (γσ, β)_w, recomputed)
+Check67     86.20 s   (32 s user; one kernel decide per place of 4,096 classes, the counts and the controls)
+Bridge67     9.74 s
+Pairing      1.48 s
+total     1019.86 s
 
 # #print axioms, from ThetaLaws/Pairing.lean
 
@@ -47,6 +52,19 @@ total      895.33 s
 'ThetaLaws.Pairing.sigma_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Pairing.sigma_eq_w' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.Pairing.law67' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.localIdentity67' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.AtZ.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.AtZb.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.Z2Place.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Pairing.P67.checkZ' does not depend on any axioms
+'ThetaLaws.Pairing.P67.checkZb' does not depend on any axioms
+'ThetaLaws.Pairing.P67.nClasses_eq' does not depend on any axioms
+'ThetaLaws.Pairing.P67.control_z' does not depend on any axioms
+'ThetaLaws.Pairing.P67.control_zb' does not depend on any axioms
+'ThetaLaws.Pairing.P67.cands_ok' does not depend on any axioms
+'ThetaLaws.Pairing.P67.wMask_ok' depends on axioms: [propext]
+'ThetaLaws.Pairing.P67.wMask_group' does not depend on any axioms
+'ThetaLaws.Pairing.law67_of_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Pairing.pairing_eq' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.Pairing.sha67_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Pairing.quartic_step' depends on axioms: [propext, Classical.choice, Quot.sound]
