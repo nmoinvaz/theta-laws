@@ -1,0 +1,14 @@
+# K = Q(i): 16 𝔫, 16 one prime below 150, 0 two below 0, 0 three below 0, all conjugates but the first; weights 2 to 64; values within 1.0e-25 of an integer up to 1.3e+100
+# s = t at 50 of 50 (𝔫, u)
+(153) u = 1+i, k₅ even: k = 1: 7 of 7, at the floor 4, a zero at 3; control, the condition of 1−i 7 of 7
+(153) u = 1+i, k₅ odd: k = 1: 9 of 9, at the floor 3, a zero at 2; control, the condition of 1−i 0 of 9
+(153) u = 1−i, k₅ even: k = 1: 7 of 7, at the floor 4, a zero at 1; control, the condition of 1+i 7 of 7
+(153) u = 1−i, k₅ odd: k = 1: 9 of 9, at the floor 6, a zero at 2; control, the condition of 1+i 0 of 9
+(153) u = i, k₅ odd: k = 1: 9 of 9, at the floor 9, a zero at 0; control, the condition of 1+i 3 of 9
+(153) u = 1, k₅ odd: k = 1: 9 of 9, at the floor 9, a zero at 0; control, rank L = k 0 of 9
+# (153) the floor at one prime is reached at every j ≤ 31 at u = 1+i yes, 1−i yes, i yes, 1 yes
+(154) u = 1 ± i: 17 of 17 𝔫 at every ℓ ≤ 31 and j; bound reached at 31 of 31 ℓ; equality at every j where ℓ ≡ 0, 3 mod 4 at 17; controls, bound + 1 where ℓ ≡ 1, 2 mod 4 0, unsigned 0; least [2, 2, 2, 3, 5, 5, 5, 6, 8, 8, 8, 9, 11, 11, 11, 12, 14, 14, 14, 15, 17, 17, 17, 18, 20, 20, 20, 21, 23, 23, 23]
+(154) u = i, control: 0 of 9 𝔫 at every ℓ ≤ 31 and j; bound reached at 5 of 31 ℓ; equality at every j where ℓ ≡ 0, 3 mod 4 at 0; controls, bound + 1 where ℓ ≡ 1, 2 mod 4 0, unsigned 0; least [2, 2, 3, 3, 3, 3, 4, 6, 7, 7, 7, 7, 9, 10, 10, 12, 12, 12, 13, 14, 15, 15, 15, 15, 17, 17, 18, 18, 18, 18, 19]
+(154) u = 1, control: 0 of 9 𝔫 at every ℓ ≤ 31 and j; bound reached at 4 of 31 ℓ; equality at every j where ℓ ≡ 0, 3 mod 4 at 0; controls, bound + 1 where ℓ ≡ 1, 2 mod 4 0, unsigned 0; least [2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 9, 9, 9, 9, 10, 10, 11]
+# (154) bound [2, 2, 2, 3, 5, 5, 5, 6, 8, 8, 8, 9, 11, 11, 11, 12, 14, 14, 14, 15, 17, 17, 17, 18, 20, 20, 20, 21, 23, 23, 23]
+# (154) Z_(j+3) Z_(j+1)³ / (Z_(j+2)³ Z_j) ≡ 13 at even j and 5 at odd j mod 16 at 17 of 17 𝔫; 29 and 5 mod 32 at 17 of 17 at one prime, 0 of 0 at more

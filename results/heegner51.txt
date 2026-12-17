@@ -1,0 +1,14 @@
+# K = Q(i): 312 𝔫, 180 one prime below 2,500, 96 two below 1,500, 36 three below 4,500, all conjugates but the first; weights 2 to 32; values within 2.8e-23 of an integer up to 1.3e+56
+# s = t at 948 of 948 (𝔫, u)
+(153) u = 1+i, k₅ even: k = 1: 84 of 84, at the floor 47, a zero at 10; k = 2: 50 of 50, at the floor 37, a zero at 9; k = 3: 16 of 16, at the floor 10, a zero at 3; control, the condition of 1−i 119 of 150
+(153) u = 1+i, k₅ odd: k = 1: 96 of 96, at the floor 47, a zero at 7; k = 2: 46 of 46, at the floor 36, a zero at 2; k = 3: 20 of 20, at the floor 7, a zero at 8; control, the condition of 1−i 33 of 162
+(153) u = 1−i, k₅ even: k = 1: 84 of 84, at the floor 47, a zero at 3; k = 2: 50 of 50, at the floor 16, a zero at 8; k = 3: 16 of 16, at the floor 6, a zero at 4; control, the condition of 1+i 119 of 150
+(153) u = 1−i, k₅ odd: k = 1: 96 of 96, at the floor 49, a zero at 10; k = 2: 46 of 46, at the floor 22, a zero at 8; k = 3: 20 of 20, at the floor 8, a zero at 5; control, the condition of 1+i 33 of 162
+(153) u = i, k₅ odd: k = 1: 96 of 96, at the floor 96, a zero at 0; k = 2: 46 of 46, at the floor 26, a zero at 6; k = 3: 20 of 20, at the floor 13, a zero at 3; control, the condition of 1+i 89 of 162
+(153) u = 1, k₅ odd: k = 1: 96 of 96, at the floor 96, a zero at 0; k = 2: 46 of 46, at the floor 26, a zero at 8; k = 3: 20 of 20, at the floor 9, a zero at 5; control, rank L = k 31 of 162
+# (153) the floor at one prime is reached at every j ≤ 15 at u = 1+i yes, 1−i yes, i yes, 1 yes
+(154) u = 1 ± i: 332 of 332 𝔫 at every ℓ ≤ 15 and j; bound reached at 15 of 15 ℓ; equality at every j where ℓ ≡ 0, 3 mod 4 at 332; controls, bound + 1 where ℓ ≡ 1, 2 mod 4 0, unsigned 6; least [2, 2, 2, 3, 5, 5, 5, 6, 8, 8, 8, 9, 11, 11, 11]
+(154) u = i, control: 0 of 135 𝔫 at every ℓ ≤ 15 and j; bound reached at 4 of 15 ℓ; equality at every j where ℓ ≡ 0, 3 mod 4 at 0; controls, bound + 1 where ℓ ≡ 1, 2 mod 4 0, unsigned 0; least [2, 2, 3, 3, 3, 3, 4, 6, 7, 7, 7, 7, 9, 10, 10]
+(154) u = 1, control: 0 of 131 𝔫 at every ℓ ≤ 15 and j; bound reached at 4 of 15 ℓ; equality at every j where ℓ ≡ 0, 3 mod 4 at 0; controls, bound + 1 where ℓ ≡ 1, 2 mod 4 0, unsigned 0; least [2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 6]
+# (154) bound [2, 2, 2, 3, 5, 5, 5, 6, 8, 8, 8, 9, 11, 11, 11]
+# (154) Z_(j+3) Z_(j+1)³ / (Z_(j+2)³ Z_j) ≡ 13 at even j and 5 at odd j mod 16 at 332 of 332 𝔫; 29 and 5 mod 32 at 190 of 190 at one prime, 98 of 142 at more

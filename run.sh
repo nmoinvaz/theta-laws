@@ -93,6 +93,8 @@ deep="--fields 7 --top 31 --max 150 --max2 0 --maxhi 150"
 uv run --with numpy --with cypari2 --with mpmath python laws/heegner49.py --jobs 4 $deep --dump "$h49/deep" 2>&1 | grep -v "PARI stack" > results/heegner49-deep.txt
 uv run --with numpy --with cypari2 --with mpmath python laws/heegner50.py --load "$h49/n" 2>&1 | grep -v "PARI stack" > results/heegner50.txt
 uv run --with numpy --with cypari2 --with mpmath python laws/heegner50.py $deep --load "$h49/deep" 2>&1 | grep -v "PARI stack" > results/heegner50-deep.txt
+uv run --with numpy --with cypari2 --with mpmath python laws/heegner51.py --jobs 4 2>&1 | grep -v "PARI stack" > results/heegner51.txt
+uv run --with numpy --with cypari2 --with mpmath python laws/heegner51.py --jobs 4 --top 31 --max 150 --max2 0 --max3 0 2>&1 | grep -v "PARI stack" > results/heegner51-deep.txt
 $py laws/eta27.py > results/eta27.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/ringclass.py > results/ringclass.txt
 uv run --with numpy --with mpmath --with cypari2 python laws/fermat.py > results/fermat.txt
