@@ -8,6 +8,27 @@ The labels are those of the proof pages: formalized, formalized with hypotheses,
 
 [ThetaLaws.lean](../lean/ThetaLaws.lean) maps each theorem to its step of [cubic.md](../proofs/cubic.md): the norms and parities of the Poisson step, its phase, the $`(-2/N\beta)`$ weights, the constants $`c_\varphi`$, the orbit sums, and Hecke's Fourier coefficients term by term up to $`M = 200`$. Hecke's limit and expansion and Poisson summation are hypotheses.
 
+## Ternary forms and twists
+
+[Ternary.lean](../lean/ThetaLaws/Ternary.lean) maps each theorem to its step of [twists-28.md](../proofs/twists-28.md), [twists-29.md](../proofs/twists-29.md) and [twists-45.md](../proofs/twists-45.md), and [lean_ternary.txt](../results/lean_ternary.txt) has the axioms and build times. No theorem uses `native_decide`.
+
+| Law | Step | Status | Hypotheses |
+|---|---|---|---|
+| (26) | the first line, Step 3 of twists-28.md: $`(J - 2K)/4`$ is odd exactly when $`3 \mid a`$, when $`(-3/p)_4 = -1`$ and when $`(2h/p) = -1`$ | formalized with hypotheses, at every prime $`p \equiv 1 \pmod{12}`$; the uniqueness of $`p = a^2 + b^2`$ is proved | Euler's criterion, Jacobi reciprocity, the second supplement and biquadratic reciprocity, from Ireland–Rosen; Step 2 for the form with $`M_p`$ |
+| (31) | the second line, Step 1: the theta-product identity and both its readings | formalized with hypotheses, at every $`n`$ | Shimura's Proposition 2.2 and Sturm's bound 36 |
+| (28) | the four lines squared, Step 2 | formalized with hypotheses, over any ordered field in place of $`\mathbb R`$ | (9), (10), (29) at $`p`$ and $`2p`$, the periods $`\Omega^\pm`$ and $`\theta_4^2`$ in terms of $`\theta_3^2`$ |
+| (30), (31) | the first lines squared, Step 4 | partly formalized: the equivalence with $`Z_1, Z_2, Z_3`$, not the moduli from (7) | (29) and the periods |
+| (29) | Steps 3 and 4 of twists-29.md: the class tables | formalized with hypotheses | Waldspurger in Purkait's form with Steps 1 and 2 and Serre's classes; $`w(d)`$ from PARI and Sturm; the 16 values $`r`$, entered |
+| (45) | Steps 3 and 4 of twists-45.md: the class table and $`\kappa`$ | formalized with hypotheses | the same, at $`d = 7`$, with Dombrowsky's four forms; the values $`r`$ from Birch's modular symbols, entered |
+| (45) | Steps 5 and 6 | formalized with hypotheses; the period algebra that turns (48) into the hypothesis is not | quadratic reciprocity at 7, Euler's criterion, the second supplement, (48); $`\sigma^2 \equiv -2(-7)^m`$ from sqrt-7.md |
+| (51) | Step 7: the table of $`\kappa`$ and (51) squared | the table formalized; (51) squared equivalent to the square-root identity, which is open | as for (45) |
+| (41)–(44) | cases.py of [rvz-twists.md](../proofs/rvz-twists.md) | not formalized: it needs exact arithmetic in $`\mathcal O_K`$ at three fields and sums over sublattices | — |
+
+Where the formal statements are weaker:
+
+- Lean computes the theta series of (31) as lists. Nothing proves that the list function counts representations, so the proof goes through box counts instead.
+- The values $`r`$ of the modular symbols and $`w(1)`$ are entered data, and Lean checks only the algebra built on them.
+
 ## Congruences and root numbers
 
 [Congruences.lean](../lean/ThetaLaws/Congruences.lean) maps each theorem to its step, and [lean_congruences.txt](../results/lean_congruences.txt) has the axioms and build times. No theorem uses `native_decide`; the class checks use `decide +kernel`.
