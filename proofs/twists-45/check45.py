@@ -11,7 +11,7 @@
    exactly by modular symbols, D the discriminant of Q(√d), and κ = Λ(d) / Θ(d)² with Λ(d) = √(7d) L(E^(d), 1)/(2πΩ).
    (45) is κ = (3 − (d/7))/2 on the classes of d = p and d = 2p with p ≡ 3 mod 4. The square of (51), read through
    the L-value of sqrt-7.md, is κ = 2 (3 + (d/7)) / k² on the classes of d ≡ 1 mod 4.
-6. Ω⁻ of E^(−4) and E^(−8) against Ω⁺ of E, through Birch's formula at D = −3.
+6. Ω⁻ of E^(−4) and E^(−8) against Ω⁺ of E, through Birch's formula at D = −3, and Ω⁺ of E^(8).
 
 usage: uv run -q --with cypari2 python proofs/twists-45/check45.py
 """
@@ -175,6 +175,11 @@ def part6():
         err = float(abs(num - pari(str(r))))
         print(f"   E_{j}: conductor {pari('ellglobalred(e)[1]')}, r = {r} (lfun − r: {err:.1e}); "
               f"Ω⁻(E_{j}) = {ratio} Ω⁺(E){' / √2' if j == 8 else ''}; PARI's periods give {per}")
+    pari(f"e = ellinit(elltwist({E}, 8)); [Mj, xj] = msfromell(e, 1);")
+    r = Fr(str(pari("mseval(Mj, xj, [oo, 0])")))
+    per = pari(f"e.omega[1] / ellinit({E}).omega[1] * sqrt(2)")
+    print(f"   E^(8): conductor {pari('ellglobalred(e)[1]')}, L(E^(8), 1)/Ω⁺(E^(8)) = {r}; with L(E^(8), 1) = Ω⁺(E)/√2 "
+          f"from part 5 at d = 2, Ω⁺(E^(8)) = {Fr(1) / r} Ω⁺(E) / √2; PARI's periods give {per}")
 
 
 if __name__ == "__main__":

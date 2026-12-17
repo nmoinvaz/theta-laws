@@ -11,6 +11,8 @@ The statement is (45) on [sqrt-7.md](../docs/sqrt-7.md). The finite checks are [
 | Fourth line squared, with its last congruence squared | reduced to (48) at inert $`p`$ | Step 6 |
 | The signs of the third and fourth lines | no route found | each is the sign of a square root mod $`p`$, which the squared laws do not see |
 | (51), first line squared | proved assuming the square-root identity for $`B(1, p)`$ of sqrt-7.md | Step 7 |
+| (38) squared, at split $`p`$ | proved assuming the square-root identity for $`B_2(p)`$ of sqrt-7.md, citing Hida–Tilouine and Betina–Hsieh | Step 8: (48) for $`E^{(8)}`$, (41) |
+| (38) squared, at inert $`p`$ | reduced to (48) at inert $`p`$ and the same identity | Step 8 |
 
 The proof of the first line is Tunnell's, as in [twists-29.md](twists-29.md). Dombrowsky ([arXiv:2510.25251](https://arxiv.org/abs/2510.25251), Lemma 3.11 and §4) put her four ternary forms in the part of $`S_{3/2}(196, (28/\cdot))`$ that belongs to 49a1, and used Waldspurger to decide when $`L(E^{(d)}, 1) = 0`$, assuming BSD only to speak of ranks. She did not fix the constants, and her Step 3 reads the twist at 2 through an Euler factor that depends on the class of $`d`$. Steps 1–2 below redo her membership argument with exact checks, and Step 4 fixes the constant of each class from an exact L-value.
 
@@ -149,6 +151,32 @@ once the square-root identity holds. Part 5 gives exactly this $`\kappa`$ on the
 | 5 | 5 | $`-1`$ | 4 | $`1/4`$ | $`1/4`$ |
 
 So the L-value form of (51) squared is proved, citing Waldspurger and RVZ. (51) squared itself follows from it and the square-root identity, which sqrt-7.md checks with PARI and [p-adic-triage.md](p-adic-triage.md) also leaves open. Conversely, the square-root identity is now equivalent to (51) squared. The sign $`\varepsilon`$ of (51) is untouched.
+
+## Step 8: (38) squared
+
+Let $`p \equiv 1 \pmod 4`$, $`m = (p-1)/4`$ and $`k = (p+1)/2 = 2m + 1`$. As sqrt-7.md notes, $`S(\chi)(r)^2 \equiv (3 + (p/7))\, 7^{-m}`$, so (38) squared reads $`C(2m+1)^2 \equiv (3 + (p/7))\, 7^{-m} B_2(p)^2`$. The square-root identity for $`B_2(p)`$ of sqrt-7.md, $`L(E^{(2p)}, 1) = (3 + (p/7)) \cdot \tfrac{2\pi}{\sqrt7} \cdot \tfrac{\Omega}{\sqrt{2p}}\, B_2(p)^2`$, reads $`\Lambda(2p) = (3 + (p/7))\, B_2(p)^2`$. With it, (38) squared is $`C(2m+1)^2 \equiv 7^{-m} \Lambda(2p) \pmod p`$.
+
+$`E^{(8)}`$ has conductor 3136, CM by $`\mathbb Z[(1 + \sqrt{-7})/2]`$ and Hecke character $`\psi \cdot (\chi_8 \circ N)`$, whose $`(2k-1)`$-th power is the $`\psi^{2k-1} \otimes (8/\cdot)`$ of (41). Modular symbols give $`L(E^{(8)}, 1)/\Omega^+(E^{(8)}) = 2`$, and part 5 at $`d = 2`$ gives $`L(E^{(8)}, 1) = \Omega^+/\sqrt2`$, so $`\Omega^+(E^{(8)}) = \tfrac12\, \Omega^+/\sqrt2`$ (part 6). With (41), as in Step 5,
+
+```math
+\frac{(k-1)!\, \pi^{k-1}\, L(\psi^{2k-1} \otimes (8/\cdot), k)}{(\Omega^+/\sqrt2)^{2k-1}} = \Bigl(\frac{\sqrt7}{2}\Bigr)^{2m} 2^{2m}\, C(2m+1)^2 = 7^m\, C(2m+1)^2 ,
+```
+
+and the right side of (48) is $`\sqrt p\, L(E^{(2p)}, 1)/(\Omega^+/\sqrt2) = \Lambda(2p)`$, as $`(E^{(8)})^{(p)} = E^{(2p)}`$. So (48) for $`E^{(8)}`$ at split $`p`$, proved in weights-p-adic.md, gives
+
+```math
+C(2m+1)^2 \equiv 7^{-m}\, \Lambda(2p) \equiv 7^{-m}\, \Theta(2p)^2 \pmod p, \qquad (p/7) = 1,
+```
+
+the second by Step 4, where $`\kappa = 1`$ on the split classes of $`2p`$. This is proved, and (38) squared follows from it and the identity for $`B_2(p)`$. By Step 4 that identity is equivalent to $`\lvert B_2(p) \rvert = \lvert \Theta(2p) \rvert/2`$ at split $`p`$ and $`\lvert B_2(p) \rvert = \lvert \Theta(2p) \rvert`$ at inert $`p`$, the analog of (51) for $`B_2`$.
+
+The same algebra with $`V(k) = 2^{1-2m}\, 7^m B(2m+1)^2`$ of [p-adic-triage.md](p-adic-triage.md) and $`\Lambda(p) = \kappa\, \Theta(p)^2`$ gives, at split $`p \equiv 1 \pmod 4`$ and without the identity for $`B(1, p)`$,
+
+```math
+B(2m+1)^2 \equiv (2/p)\, 7^m \Bigl(\frac{2\, \Theta(p)}{k}\Bigr)^2 \pmod p, \qquad k = \tfrac12\, \bigl(3 + (p/7)\bigr)\bigl(3 - (2/p)\bigr) .
+```
+
+With (51) squared this is (17) squared, so that law now needs only the identity for $`B(1, p)`$ through (51). Rodriguez Villegas and Zagier announce that identity in §8 of their paper and defer its proof to a later publication; no proof was found.
 
 ## Notes
 
