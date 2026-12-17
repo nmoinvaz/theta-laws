@@ -67,7 +67,7 @@ class Cyc:
 
 
 class Field:
-    """K = Q(√−d) = Q[x]/(pol), x = i, √−2, e^(iπ/3) or (1 + √−d)/2, embedded in Q(ζ_M) with x in the upper half plane"""
+    """K = Q(√−d) = Q[x]/(pol), x = i, √−2, e^(iπ/3) or (1 + √−d)/2, in Q(ζ_M) with x in the upper half plane"""
 
     def __init__(self, d):
         self.d = d
@@ -84,7 +84,8 @@ class Field:
         elif d == 3:
             self.x = C.z(M // 6)
         else:
-            g = sum(int(pari.kronecker(t, d)) * C.z(8 * t) for t in range(1, d))   # Gauss: Σ (t/d) ζ_d^t = i√d
+            g = sum(int(pari.kronecker(t, d)) * C.z(8 * t) for t in range(1, d))
+            assert g * g == -d and C.num(g).imag > math.sqrt(d) / 2                # g = i√d, the upper root
             self.x = (1 + g) / 2
         self.i = C.z(M // 4)
         self.sqrt2 = C.z(M // 8) + C.z(-M // 8)
@@ -97,7 +98,7 @@ class Field:
                 e, f = (int(t) for t in EF(pr))
                 gen = pari.nfbasistoalg(self.nf, pari.bnfisprincipal(self.bnf, pr)[1])
                 self.S.append({"pr": pr, "q": q, "gen": gen, "e": e, "f": f, "n": int(pari.idealval(self.nf, diff, pr)),
-                               "kmax": 2 * e + 1 if q == 2 else 2})
+                               "kmax": (2 * e + 1 if e == 1 else 2 * e + 2) if q == 2 else 2})
         self.reps_cache = {}
 
     def el(self, a, b):
@@ -279,7 +280,13 @@ def law131(d, args, out, tally):
     assert len(reps) == (16 if d == 7 else 48)
     kron = 1 if (-d) % 8 == 1 else -1
     zz = K.phase(K.el(0, 1)) ** 2 if d == 7 else K.C.one()                      # z₇/z̄₇
-    M = pari(f"8*(-1 + 2*x)")
+    M = pari("8*(-1 + 2*x)")
+    good = 0
+    for name in H.U:
+        t = F.chars[F.unit_char(H.U[name], P)]
+        u = K.el(*H.U[name])
+        good += all(t[a, b] == math.prod(K.hilbert(u, K.el(a, b), v) for v in K.S if v["q"] == 2) for a, b in t)
+    out.append(f"# d = {d}: ε_u = Π_(v ∣ 2) (u, ·)_v on (O/8)* at {good} of {len(H.U)} units")
     chars, caches = {}, {}
     for name in H.U:
         for k3 in (False, True):
@@ -307,6 +314,8 @@ def law131(d, args, out, tally):
                 law = "(131)" if j == 0 else "(136)"
                 tally[law, d, "n"] += 1
                 tally[law, d, "ok"] += lhs == rhs
+                tally[law, d, "c1"] += lhs == rhs * sign * kron
+                tally[law, d, "c2"] += lhs == (-1) ** j * sign
                 if lhs != rhs:
                     out.append(f"FAIL {law} d = {d}, u = {name}, p = {p}, j = {j}")
                 if p < args.check:
@@ -314,20 +323,162 @@ def law131(d, args, out, tally):
                     xw = twist.values(F, [p], [r], [H.FAMS[name, k3]], j=j, phase=True)[0][1]
                     tally[law, d, "num"] += 1
                     tally[law, d, "num ok"] += abs(W - xw) < 1e-6
-    report(out, tally, "(131)", d, "(unit, class) pairs at j = 0")
-    report(out, tally, "(136)", d, "(unit, class, j) at j = 1, 2")
+    for law, what in (("(131)", "(unit, class) pairs at j = 0"), ("(136)", "(unit, class, j) at j = 1, 2")):
+        report(out, tally, law, d, what)
+        out.append(f"    controls: without (−1)^[d ∣ N(D)] {tally[law, d, 'c1']}"
+                   + (f", without (z₇/z̄₇)^s {tally[law, d, 'c2']}" if d == 7 else ""))
+
+
+def normalized(K, items, ok):
+    """the items whose λ passes ok"""
+    out = [it for it in items if ok(K.el(*it[2]))]
+    assert len(out) == len(items)
+    return out
+
+
+def law132(args, out, tally):
+    """(132): Q(√−2), classes of λ mod 4√−2"""
+    d, H = 2, heegner18
+    K = Field(d)
+    P = H.split(pari, max(3001, args.check))
+    eps = heegner39.EPS_E
+
+    def norm(a, b):
+        e = eps[(a % 8, b % 4)]
+        return a * e, b * e
+    items = [(p, r, norm(a, b)) for p, (r, a, b) in sorted(P.items())]
+    items += [(p, (-r) % p, norm(a, -b)) for p, (r, a, b) in sorted(P.items())]
+    reps = classes(K, pari("4*x"), normalized(K, items, lambda e: eps[(K.ab(e)[0] % 8, K.ab(e)[1] % 4)] == 1))
+    out.append(f"# d = 2: {len(reps)} classes of λ mod 4√−2 among the normalized split primes below {max(P)}")
+    assert len(reps) == 8
+    M = pari("4*x")
+    rt2 = K.el(0, 1)
+    good = 0
+    for name in H.U:
+        t = H.character(H.EVEN[name])
+        u = K.el(*heegner39.UNIT[name])
+        good += all(t[a, b] == K.hilbert(u, K.el(a, b), K.S[0]) for a, b in t)
+    out.append(f"# d = 2: ε_u = (u, ·)_√−2 on (O/4√−2)* at {good} of {len(H.U)} units")
+    for p, r, lam in reps:
+        k3 = p % 8 == 3
+        pi = K.el(*lam)
+        S = H.series(not k3)
+        leg = symbol(K, rt2, pi)
+        assert leg == heegner39.EPS_S[(lam[0] % 8, lam[1] % 4)] == int(pari.kronecker(r, p))
+        for name in H.U:
+            t, c = S[name]
+            chi = Character(K, M, lambda a, b, t=t: complex(t[(a % 8, b % 4)]))
+            u = K.el(*heegner39.UNIT[name])
+            w = rt2 if k3 else K.el(1, 0)
+            vD = (name in ("sqrt-2", "-sqrt-2")) + k3
+            cu = heegner39.table(name, k3)
+            assert cu == -(-1) ** ((c > 0) * vD)
+            X, _ = root_number(K, chi, pi, 0, -1 if k3 else 1, {})
+            lhs = X * K.phase(K.conj(u * w))
+            tally["(132)", d, "n"] += 1
+            tally["(132)", d, "ok"] += lhs == cu * leg
+            tally["(132)", d, "c1"] += lhs == cu
+            tally["(132)", d, "c2"] += lhs == -(-1) ** vD * leg
+            if lhs != cu * leg:
+                out.append(f"FAIL (132) u = {name}, p = {p}")
+            if p < args.check:
+                W = K.C.num(X) * cphase(K, pi)
+                xw = H.lval([p], [r], t, c, phase=True)[1]
+                tally["(132)", d, "num"] += 1
+                tally["(132)", d, "num ok"] += abs(W - xw) < 1e-6
+    report(out, tally, "(132)", d, "(unit, class) pairs")
+    out.append(f"    controls: without (√−2/𝔫) {tally['(132)', d, 'c1']}, without [t > 0] {tally['(132)', d, 'c2']}")
+
+
+def law133(d, args, out, tally):
+    """(133): Q(i), classes of λ mod 8, and Q(√−3), classes of λ mod 24"""
+    K = Field(d)
+    if d == 1:
+        E, conj, units, M = gaussian.Gauss(), heegner24.conj, heegner24.UNITS, pari("8")
+    else:
+        E, conj, units, M = eisenstein.Eisen(), heegner26.conj, heegner26.UNITS, pari("24")
+    P = E.primes(max(3001, args.check))
+    items = [(p, r, (A, B)) for p, (r, A, B) in sorted(P.items())]
+    items += [(p, *conj(p, r, A, B)[:1], conj(p, r, A, B)[1:]) for p, (r, A, B) in sorted(P.items())]
+    items = [(p, r, tuple(lam)) for p, r, lam in items]
+    if d == 1:
+        ok = lambda e: abs(E.chi0[K.ab(e)[0] % 8, K.ab(e)[1] % 8] - 1) < 1e-9          # noqa: E731
+    else:
+        ok = lambda e: abs(E.chi0[K.ab(e)[0] % 24, K.ab(e)[1] % 24] - 1) < 1e-9        # noqa: E731
+    reps = classes(K, M, normalized(K, items, ok))
+    out.append(f"# d = {d}: {len(reps)} classes of λ mod {M} among the primary split primes below {max(P)}")
+    assert len(reps) == (8 if d == 1 else 48)
+    fams = {}
+    for name, x in units.items():
+        for sgn, fam in E.family(x, P).items():
+            fams[name, sgn] = fam
+    good, mod = 0, 8 if d == 1 else 24
+    prim = [(a, b) for a, b in E.units if ok(K.el(a, b))]
+    for (name, sgn), fam in fams.items():
+        u = K.el(*units[name])
+        T = fam[0]
+        good += all(abs(T[a, b] - math.prod(K.hilbert(u, K.el(a, b), v) for v in K.S)) < 1e-9 for a, b in prim)
+        unit = (0, 1) if d == 1 else (mod - 1, 0)                                # i, or −1
+        good += abs(T[unit] / E.chi0[unit] - sgn) < 1e-9
+    out.append(f"# d = {d}: ε_u = Π_(v ∈ S) (u, ·)_v at the primary classes, and ε_u({'i' if d == 1 else '−1'}) = "
+               f"the sign, at {good} of {2 * len(fams)} (unit, sign) checks")
+    two, three = (K.el(1, 1), None) if d == 1 else (K.el(2, 0), K.el(1, -2))       # 1 + i; 2, −√−3
+    for p, r, lam in reps:
+        pi = K.el(*lam)
+        if d == 1:
+            par = -1 if p % 8 == 5 else 1
+            minus1, sym3 = 1, 1
+            sym2 = symbol(K, two, pi)
+            assert sym2 == int(pari.kronecker(1 + r, p))
+        else:
+            par = p % 12 == 7
+            minus1 = -1 if par else 1
+            sym2, sym3 = symbol(K, two, pi), symbol(K, three, pi)
+            assert sym2 == int(pari.kronecker(2, p)) and sym3 == int(pari.kronecker(-(2 * r - 1), p))
+        for name in units:
+            if d == 1:
+                t, c = fams[name, par]
+                chi = Character(K, M, lambda a, b, t=t: complex(t[a % 8, b % 8]))
+                cu = heegner40.C1[par, name]
+            else:
+                T, c = fams[name, -1 if par else 1]
+                chi = Character(K, M, lambda a, b, T=T: complex(T[a % 24, b % 24]))
+                cu = heegner40.C3[par, name]
+            u = K.el(*units[name])
+            X, _ = root_number(K, chi, pi, 0, minus1, {})
+            lhs = X * K.phase(K.conj(u))
+            rhs = K.C.root(cu) * sym3 * (sym2 if name == "1" else 1)
+            tally["(133)", d, "n"] += 1
+            tally["(133)", d, "ok"] += lhs == rhs
+            tally["(133)", d, "c1"] += lhs == K.C.root(cu) * sym3
+            tally["(133)", d, "c2"] += lhs == K.C.root(cu) * (sym2 if name == "1" else 1)
+            if lhs != rhs:
+                out.append(f"FAIL (133) d = {d}, u = {name}, p = {p}")
+            if p < args.check:
+                W = K.C.num(X) * cphase(K, pi)
+                vals = gaussian.values if d == 1 else eisenstein.values
+                xw = vals(E, [p], [r], [fams[name, par if d == 1 else (-1 if par else 1)]], phase=True)[0][1]
+                tally["(133)", d, "num"] += 1
+                tally["(133)", d, "num ok"] += abs(W - xw) < 1e-6
+    report(out, tally, "(133)", d, "(unit, class) pairs")
+    out.append(f"    controls: without the symbol at u = 1 {tally['(133)', d, 'c1']}"
+               + (f", without (−√−3/𝔫) {tally['(133)', d, 'c2']}" if d == 3 else ""))
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", type=int, default=400)
-    ap.add_argument("--fields", default="7,11,19,43,67,163")
+    ap.add_argument("--fields", default="7,11,19,43,67,163,2,1,3")
     args = ap.parse_args()
     tally = Counter()
     for d in (int(x) for x in args.fields.split(",")):
         out = []
         if d in (7, 11, 19, 43, 67, 163):
             law131(d, args, out, tally)
+        elif d == 2:
+            law132(args, out, tally)
+        else:
+            law133(d, args, out, tally)
         print("\n".join(out), flush=True)
 
 
