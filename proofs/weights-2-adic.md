@@ -267,13 +267,29 @@ This gives (a). Read everything at index $`j`$ in $`\mathfrak D/2`$: $`p = P_j \
 - At even $`\ell`$ the residue is $`\beta p`$. It vanishes exactly where $`q_j`$ is even, and $`q_j \equiv q_0 \pmod 2`$. That is (b), read at $`(\ell, j) = (2, 0)`$.
 - At odd $`\ell \ge 3`$ the residue is $`\beta p + \beta p' + \alpha' p = (\alpha\beta + \alpha') p`$. With $`x = \kappa\rho^j`$ and $`\rho = 1 + 4r`$, $`\alpha\beta + \alpha' \equiv (1 - x^2 + 4rx)/4 \equiv (\rho - \kappa^2)/4 \pmod 2`$, as $`x \equiv 1 \pmod 2`$ and $`\rho^{2j} \equiv 1 \pmod 8`$. It does not depend on $`\ell`$ or $`j`$. That is (c). ∎
 
-What is left is $`\kappa^2 \equiv \rho \pmod 8`$ in each run with $`Z_0`$ odd, so (152) at odd $`\ell \ge 3`$ is reduced to it. Both sides are explicit. $`\rho = \pm\bar z_7^{\,h_1 - h_0} \equiv 5^{h_0 + h_1} \pmod 8`$, as $`\bar z_7 \equiv 3 \pmod 8`$ in $`K_{z_7}`$. $`\kappa^2 = w_1^2 g_0/g_1`$, in which $`\Omega_p`$ cancels:
+**Lemma 6.** $`\kappa^2`$ and $`\rho`$ depend only on $`u`$ and the parity of $`k_3`$, not on $`\mathfrak n`$.
+
+*Proof.* The conductor exponent of $`x \mapsto (u, x)_2`$ on $`\mathbb Q_2^\times`$ is 3 where $`v_2(u)`$ is odd and 0 or 2 where it is even, and $`u \mapsto -u`$ keeps that parity. So $`a_0 \equiv a_1`$, $`b_0 \equiv b_1`$ and $`h_0 \equiv h_1 \pmod 2`$, where $`a_i`$, $`b_i`$ are the exponents at $`\mathfrak P`$ and $`\mathfrak P^c`$ of $`\varepsilon_u`$ and $`\varepsilon_{-u}`$. $`\rho = \pm\bar z_7^{\,h_1 - h_0}`$ depends on them only.
+
+$`\kappa^2 = C_1^2/C_0^2 = w_1^2\, g_0/g_1`$, with $`\lambda_1 = \lambda_0\psi`$. Take $`g_0/g_1`$ factor by factor.
+
+- $`W'(\lambda_0)/W'(\lambda_1) = \prod_{\mathfrak l \mid \mathfrak c} \psi(\mathfrak l)^{-1}`$, as $`\psi`$ is unramified at $`\mathfrak l`$, so the sums in the Gauss sums agree.
+- $`W_p(\lambda_0)/W_p(\lambda_1) = 2^{a_1 - a_0} \lambda_0(\varpi_{\mathfrak P})^{a_1 - a_0} \psi_{\mathfrak P}(\varpi_{\mathfrak P})^{a_1}\, \tau_0/\tau_1`$, with $`\tau_i`$ the sums of the Gauss sums of $`\varepsilon_{\pm u}`$ at $`\mathfrak P`$. Here $`\lambda_0(\varpi_{\mathfrak P}) = \pm z_7^{-1}`$, the sign carrying the symbols of $`\bar z_7`$ at the $`\mathfrak p_i`$, and it drops out as $`a_1 - a_0`$ is even. $`\psi_{\mathfrak P}(\varpi_{\mathfrak P})`$ is the inverse of $`\psi_\infty(\bar z_7)\psi_{\mathfrak P^c}(\bar z_7)`$. The same holds for $`\lambda^*`$ with $`b`$.
+- $`\Omega_p^{-4}`$, $`\zeta_E^4`$ and $`N\mathfrak c\, 2^{(3h_1 - h_0)/2}`$.
+
+With $`w_1^2 = \Omega_p^4 \bar z_7^{-2h_1} \prod_{\mathfrak l} \bar\pi_{\mathfrak l}^{-2}`$, the part that depends on $`\mathfrak n`$ is
 
 ```math
-\kappa^2 \equiv \frac{g'_0}{g'_1} \pmod 8, \qquad g'_j = W'(\lambda_{u_j,j})\, W_p(\lambda_{u_j,j}) W_p(\lambda_{u_j,j}^*)\, \zeta_E^{-(4j+2)} \sqrt 7\, (N\mathfrak c\, 2^{h_j})^{-(2j+1)/2} .
+\prod_{\mathfrak l \mid \mathfrak c} \psi(\mathfrak l)^{-1} N\mathfrak l\, \bar\pi_{\mathfrak l}^{-2} = \prod_{\mathfrak l \mid \mathfrak c} \varepsilon_{-1}(\pi_{\mathfrak l}) = \prod_{\mathfrak l \mid \mathfrak c} \chi_{-4}(N\mathfrak l) = (-1)^{k_3 + e},
 ```
 
-The tame Gauss sums contribute $`\prod_{\mathfrak l \mid \mathfrak c} \psi(\mathfrak l)^{-1} N\mathfrak l \equiv \prod_{\mathfrak l \mid \mathfrak c} \chi_{-4}(N\mathfrak l) \pmod 8`$. The rest is the ratio of the 2-adic Gauss sums of $`\varepsilon_u`$ and $`\varepsilon_{-u}`$, at conductors that can differ, with Hida–Tilouine's additive character, together with $`\zeta_E^4 = \pm 1`$ and the values $`\lambda(\varpi_{\mathfrak P})`$, which bring in the symbols of $`z_7`$ and $`\bar z_7`$ at the $`\mathfrak p_i`$ where a conductor exponent at 2 changes parity between $`u`$ and $`-u`$. This was not computed. The tame sign varies with $`\mathfrak n`$, so the congruence presumably draws on $`Z_0`$ being odd, which (123) ties to the 2-Selmer group. A proof needs the exact 2-adic constants, and probably the Rédei conditions behind (123).
+as $`\psi(\mathfrak l) = \varepsilon_{-1}(\pi_{\mathfrak l})\pi_{\mathfrak l}/\bar\pi_{\mathfrak l}`$ and $`k_3`$ counts the $`p_i \equiv 3 \pmod 4`$. ∎
+
+**Theorem 3.** In each of the 32 classes of $`u`$ and $`k_3 \bmod 2`$, either (152) holds at every $`\mathfrak n`$ where $`Z_0`$ is odd, or it fails at every odd $`\ell \ge 3`$ and every $`j`$ at every such $`\mathfrak n`$.
+
+*Proof.* Theorem 2 and Lemma 6. ∎
+
+So (152) holds in a class as soon as $`\nabla^3 Z_0 \equiv 0 \pmod{16}`$ at one $`\mathfrak n`$ of the class with $`Z_0`$ odd. [steps.py](weights-2-adic/steps.py) checks this, and the dichotomies of Theorem 2, on the values of heegner49.py.
 
 ## 8. What the statements could become
 

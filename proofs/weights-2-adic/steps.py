@@ -8,14 +8,13 @@ Theorem 2 says that where Z_0 is odd, for every ℓ ≥ 2 and j, v₂(∇^ℓ Z_
 So (152) holds in a run exactly where it holds at ℓ = 3 and j = 0. The script counts the runs that follow each
 dichotomy, and the same for the controls of heegner50.py: Z_j without E_j, and with u for u_j.
 
-It also lists, for each unit and parity, the signs Π χ₋₄(p_i) over the runs with Z_0 odd. Section 7 finds that the
-conductor exponents at 2 of ε_u and ε₋ᵤ have the same parity, so the only dependence of κ² on 𝔫 is this sign, and
-κ² ≡ ρ mod 8 asks it to be constant in each class.
+Section 7 shows that κ² and ρ depend only on the unit and the parity of k₃, so (152) holds at every 𝔫 of a class
+where it holds at ℓ = 3 and j = 0 at one 𝔫 with Z_0 odd. The script lists, for each of the 32 classes, the runs with
+Z_0 odd and those with ∇³ Z_0 ≡ 0 mod 16.
 
 usage: uv run -q --with numpy --with cypari2 --with mpmath python proofs/weights-2-adic/steps.py [--load PREFIX]
 """
 
-import math
 import os
 import sys
 from collections import Counter, defaultdict
@@ -25,7 +24,7 @@ import heegner49  # noqa: E402
 import heegner50  # noqa: E402
 import twist  # noqa: E402
 from heegner38 import ramified2  # noqa: E402
-from heegner41 import F_U, v2  # noqa: E402
+from heegner41 import F_U, neg, v2  # noqa: E402
 
 INF = 10 ** 6
 
@@ -58,19 +57,34 @@ def check(R):
     return c
 
 
-def signs(rows, good):
-    """the signs Π χ₋₄(p_i) at the runs with Z_0 odd, by unit and parity"""
+def run(ps, rs, k3, D, u, good):
+    """Z_0, Z_1, ... of (152) at one 𝔫, parity and unit, as in heegner50.runs, stopping at the first even Z_j"""
+    Z, k = [], len(ps)
+    for j in range(len(D[u])):
+        uj = neg(u) if j % 2 else u
+        T, _, e = heegner49.FAMS[uj, k3]
+        f = int(("√−7" in uj) + k3) % 2 == 0
+        F = k + F_U[uj][k3] + len(good[uj]) if j == 0 else k + j + 1 + f
+        x = int(D[uj][j]) * heegner50.euler(T, e, ps, rs, j, good[uj]) % 2 ** (heegner50.K + F + 8)
+        if x == 0 or v2(x) != F:
+            break
+        z = (x >> F) % 2 ** heegner50.K
+        Z.append(z if z % 4 == 1 else -z % 2 ** heegner50.K)
+    return Z
+
+
+def classes(rows, good):
+    """by unit and parity: the runs with Z_0 odd and j ≤ 3 at least, and those with ∇³ Z_0 ≡ 0 mod 16"""
     by = defaultdict(dict)
     for ps, rs, u, k3, X in rows:
         by[ps, rs, k3][u] = X
-    out = defaultdict(Counter)
+    out = Counter()
     for (ps, rs, k3), D in by.items():
-        for u, X in D.items():
-            T, _, e = heegner49.FAMS[u, k3]
-            F0 = len(ps) + F_U[u][k3] + len(good[u])
-            x = int(X[0]) * heegner50.euler(T, e, ps, rs, 0, good[u])
-            if x and v2(abs(x)) == F0:
-                out[u, k3][math.prod(-1 if p % 4 == 3 else 1 for p in ps)] += 1
+        for u in D:
+            Z = run(ps, rs, k3, D, u, good)
+            if len(Z) >= 4:
+                out[u, k3, "runs"] += 1
+                out[u, k3, "ok"] += heegner50.diffs(Z, 3)[0] % 16 == 0
     return out
 
 
@@ -91,10 +105,10 @@ def main():
               f"even ℓ one way in {c['even one way']}, as v₂(∇² Z_0) predicts in {c['even predicted']}; "
               f"odd ℓ ≥ 3 one way in {c['odd one way']}, as ∇³ Z_0 mod 16 predicts in {c['odd predicted']}, "
               f"above ℓ in {c['odd above']}")
-    for (u, k3), c in sorted(signs(rows, good).items()):
-        print(f"u = {u}, k₃ {'odd' if k3 else 'even'}: runs with Z_0 odd by Π χ₋₄(p_i): "
-              + ", ".join(f"{s:+d}: {n}" for s, n in sorted(c.items())))
-
+    c = classes(rows, good)
+    for u in sorted(heegner49.U):
+        print(f"u = {u}: runs with Z_0 odd, and with ∇³ Z_0 ≡ 0 mod 16, "
+              + "; ".join(f"k₃ {'odd' if k3 else 'even'} {c[u, k3, 'runs']}, {c[u, k3, 'ok']}" for k3 in (False, True)))
 
 if __name__ == "__main__":
     main()
