@@ -2,7 +2,7 @@
 
 Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Each module elaborated on its own,
 `cd lean && lake env lean ThetaLaws/Ternary/<Module>.lean`, one at a time, on an M5 with 10 cores shared with
-other jobs (load average 85.05 95.17 99.34 at the end):
+other jobs. The first eleven were timed at load average 85.05 95.17 99.34, the last eight at 10.14 37.16 33.55:
 
 | Module | Content | Wall | CPU |
 |---|---|---|---|
@@ -17,13 +17,21 @@ other jobs (load average 85.05 95.17 99.34 at the end):
 | Periods28 | Steps 2 and 4 of (28) | 3.6 s | 4.1 s |
 | Integral28 | I(2p), J(2p) mod 8 | 1.7 s | 1.7 s |
 | Reading31 | Step 1 of (31) at every n | 11.7 s | 10.8 s |
-| total | | 386 s | 134 s |
+| Count31 | `count` as numbers of representations | 3.9 s | 1.7 s |
+| Moduli28 | complex moduli of (30), (31) in Step 4 | 4.8 s | 2.0 s |
+| Lattice | 𝒪_K as ℤ², lattice sums and substitutions | 4.6 s | 2.3 s |
+| RvzCount | Step 2 of Theorem F, (41)–(44) | 9.7 s | 4.7 s |
+| RvzValue | Lemma B: certificate; ℚ(√-7) rows | 23.0 s | 14.0 s |
+| RvzQi | Lemma B: (43) over ℚ(i) | 82.6 s | 74.5 s |
+| RvzQ3 | Lemma B: (42) over ℚ(√-3) | 70.0 s | 67.4 s |
+| RvzF | Theorem F, Step 5, every row | 1.2 s | 1.4 s |
+| total | | 585 s | 302 s |
 
-Wall times are long because the load stayed near 100 throughout; CPU time is the better measure. The
-`decide +kernel` checks dominate: Theta31 (the two sides and their readings to q^400, 55 s of CPU),
-Forms45 and Twists45 (Θ at the 16 representatives of (45)), Twists29 (the counts of (29)) and Biquadratic
-(`law26_control` at p = 13, about 9 s). `lake build ThetaLaws.Ternary` builds all eleven modules and the
-aggregator.
+Wall times of the first eleven are long because the load stayed near 100; CPU time is the better measure. The
+`decide +kernel` checks dominate: Theta31 (the two sides and their readings to q^400), RvzQi and RvzQ3
+(the mod 8 certificates of Lemma B at each residue of p), Forms45 and Twists45 (Θ at the 16
+representatives of (45)), Twists29 (the counts of (29)) and Biquadratic (`law26_control` at p = 13).
+`lake build ThetaLaws.Ternary` builds all nineteen modules and the aggregator.
 
 #print axioms (lake env lean ThetaLaws/Ternary.lean):
 
@@ -52,6 +60,8 @@ aggregator.
 'ThetaLaws.Ternary.P2_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Ternary.step1_sturm_range' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Ternary.law31_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.step1_counts_400' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Ternary.step2_first' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Ternary.step2_second' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Ternary.step2_third' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -59,3 +69,47 @@ aggregator.
 'ThetaLaws.Ternary.step2_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Ternary.step4_first' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Ternary.step4_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.modulus_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.unit_line_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.step4_first_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.step4_second_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.rsum_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.thetaO_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.rsum_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.step2_RVZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.step2_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.step2_44a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.step2_44b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.step2_43a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.step2_43b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.step2_43c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.step2_42a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.step2_42b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.step2_42c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.step2_42d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.step2_42_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.step2_42_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.lemmaB_RVZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.lemmaB_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.lemmaB_44a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.lemmaB_44b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.lemmaB_43a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.lemmaB_43b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.lemmaB_43c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.lemmaB_42a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.lemmaB_42b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.lemmaB_42c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.lemmaB_42d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.theoremF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.thmF_RVZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.thmF_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.thmF_44a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.thmF_44b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.thmF_43a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.thmF_43b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.thmF_43c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.thmF_42a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.thmF_42b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.thmF_42c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Rvz.thmF_42d' depends on axioms: [propext, Classical.choice, Quot.sound]
