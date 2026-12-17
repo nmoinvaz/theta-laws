@@ -491,6 +491,96 @@ theorem checkWith_eq (hc : F.coordOK = true) (hg : F.gramOK = true) (hu : F.unit
 
 end Symbol2
 
+/-! ## A model of `Symbol2`
+
+The Gram form of the coordinates, on classes of units, has the properties of `Symbol2`. So its hypotheses are
+consistent, and the theorems that assume them are not vacuous. -/
+
+/-- the coordinates of the 64 codes -/
+def coordTab : List Nat := (List.range 64).map F.coordU
+
+theorem coordTab_get {x : Nat} (hx : x < 64) : F.coordTab.getD x 8 = F.coordU x := by
+  simp [coordTab, List.getD_eq_getElem?_getD, hx]
+
+theorem unit_lt {y : Nat} (hy : y ∈ F.units) : y < 64 := by
+  unfold units at hy
+  have := (List.mem_filter.1 hy).1
+  simpa using this
+
+/-- the finite facts behind `model`: coordinates add under products of units, and `hil` is bilinear, symmetric and
+`G` on the basis -/
+def modelOK : Bool :=
+  (F.units.all fun y => F.units.all fun z =>
+    F.coordTab.getD (F.mul y z) 8 == (F.coordTab.getD y 8 ^^^ F.coordTab.getD z 8))
+    && ((List.range 16).all fun c => (List.range 16).all fun c' => (List.range 16).all fun d =>
+      F.hil (c ^^^ c') d == (F.hil c d + F.hil c' d) % 2)
+    && ((List.range 16).all fun c => (List.range 16).all fun d => F.hil c d == F.hil d c)
+    && ((List.range 4).all fun i => (List.range 4).all fun j => F.symG (F.bcls i) (F.bcls j) == F.G i j)
+
+/-- the Gram form on classes of units, and 0 elsewhere -/
+def modelHb (a b : Nat × Nat) : Nat := if F.units.contains a.2 && F.units.contains b.2 then F.symG a b else 0
+
+theorem hil_lt (c d : Nat) : F.hil c d < 2 := by
+  unfold hil
+  exact Nat.mod_lt _ (by decide)
+
+theorem bits_xor : ∀ p, p < 2 → ∀ q, q < 2 → ∀ c, c < 8 → ∀ c', c' < 8 →
+    (p + q) % 2 + 2 * (c ^^^ c') = (p + 2 * c) ^^^ (q + 2 * c') := by decide
+
+theorem coordU_lt (hc : F.coordOK = true) {y : Nat} (hy : y ∈ F.units) : F.coordU y < 8 := by
+  unfold coordOK at hc
+  have := List.all_eq_true.1 hc y hy
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at this
+  exact this.1
+
+theorem units_contains {y : Nat} (hy : y ∈ F.units) : F.units.contains y = true := by
+  simp only [List.contains_iff_mem]
+  exact hy
+
+/-- The model: `modelHb` is a `Symbol2`. -/
+def model (hc : F.coordOK = true) (hu : F.unitsOK = true) (hm : F.modelOK = true) : F.Symbol2 where
+  hb := F.modelHb
+  bit_lt a b := by
+    unfold modelHb symG
+    split
+    · exact F.hil_lt _ _
+    · decide
+  mul_left a b c ha hb hc' := by
+    simp only [modelOK, Bool.and_eq_true, List.all_eq_true, beq_iff_eq, List.mem_range] at hm
+    obtain ⟨⟨⟨hmul, hlin⟩, _⟩, _⟩ := hm
+    unfold modelHb
+    rw [F.units_contains (F.mul_mem hu ha hb), F.units_contains ha, F.units_contains hb, F.units_contains hc']
+    simp only [Bool.and_self, ↓reduceIte]
+    unfold symG
+    have hm' := hmul a.2 ha b.2 hb
+    rw [F.coordTab_get (F.unit_lt (F.mul_mem hu ha hb)), F.coordTab_get (F.unit_lt ha),
+      F.coordTab_get (F.unit_lt hb)] at hm'
+    rw [hm', show (a.1 + b.1) % 2 = (a.1 % 2 + b.1 % 2) % 2 by omega,
+      bits_xor (a.1 % 2) (by omega) (b.1 % 2) (by omega) _ (F.coordU_lt hc ha) _ (F.coordU_lt hc hb)]
+    have h1 := F.coordU_lt hc ha
+    have h2 := F.coordU_lt hc hb
+    have h3 := F.coordU_lt hc hc'
+    exact hlin _ (by omega) _ (by omega) _ (by omega)
+  symm a b := by
+    simp only [modelOK, Bool.and_eq_true, List.all_eq_true, beq_iff_eq, List.mem_range] at hm
+    obtain ⟨⟨_, hsym⟩, _⟩ := hm
+    unfold modelHb
+    rw [Bool.and_comm]
+    split
+    · rename_i h
+      simp only [Bool.and_eq_true, List.contains_iff_mem] at h
+      unfold symG
+      have h1 := F.coordU_lt hc h.1
+      have h2 := F.coordU_lt hc h.2
+      exact hsym _ (by omega) _ (by omega)
+    · rfl
+  pari_nfhilbert i j hi hj := by
+    simp only [modelOK, Bool.and_eq_true, List.all_eq_true, beq_iff_eq, List.mem_range] at hm
+    unfold modelHb
+    rw [F.units_contains (F.bcls_mem hu i), F.units_contains (F.bcls_mem hu j)]
+    simp only [Bool.and_self, ↓reduceIte]
+    exact hm.2 i hi j hj
+
 end Inert
 
 /-! ## The five fields
@@ -551,6 +641,14 @@ theorem law131_inert (F : Inert) (hF : F ∈ [F11, F19, F43, F67, F163]) (S : F.
   · exact check_d43
   · exact check_d67
   · exact check_d163
+
+/-- `Symbol2` has a model at each of the five fields, the Gram form of `Inert.model`, so `law131_inert` is not
+vacuous. -/
+theorem model_inert : [F11, F19, F43, F67, F163].all Inert.modelOK = true := by decide +kernel
+
+theorem symbol2_nonempty (F : Inert) (hF : F ∈ [F11, F19, F43, F67, F163]) : Nonempty F.Symbol2 := by
+  obtain ⟨hc, _, hu, _⟩ := data_of F hF
+  exact ⟨F.model hc hu (List.all_eq_true.1 model_inert F hF)⟩
 
 /-- The control: without `(-1)^{[d ∣ N(D)]}` the identity holds at 288 of the 1,152 cases, as in `local.py`. -/
 theorem law131_control :

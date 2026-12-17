@@ -232,4 +232,14 @@ theorem law133_i (S : F1.Symbol2) : check1Sym (symOf K1 F1 (1, 1) S.hb) = true :
 /-- The control of `local.py`: without the symbol at `u = 1` the identity holds at 28 of the 32 cases. -/
 theorem law133_i_control : count1 1 = 28 := by decide +kernel
 
+/-- `Symbol2` has a model at `d = 1` and `d = 2`, the Gram form of `Two.model`, so `law132` and `law133_i` are not
+vacuous. -/
+theorem symbol2_nonempty : Nonempty F1.Symbol2 ∧ Nonempty F2.Symbol2 := by
+  have h1 : F1.modelOK = true := by decide +kernel
+  have h2 : F2.modelOK = true := by decide +kernel
+  have d1 := data1
+  have d2 := data2
+  simp only [Two.dataOK, Bool.and_eq_true] at d1 d2
+  exact ⟨⟨F1.model d1.1.1.1 d1.1.2 h1⟩, ⟨F2.model d2.1.1.1 d2.1.2 h2⟩⟩
+
 end ThetaLaws.Congruences.RootRam

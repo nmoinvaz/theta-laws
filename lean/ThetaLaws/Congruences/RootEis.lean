@@ -227,4 +227,11 @@ theorem law133_sqrt3_control :
     [1, 2].map (fun ctl => (cases ctl (symOf F3.symG (tameBit 3)) chiTab3 etaTab3).countP id) = [360, 192] := by
   decide +kernel
 
+/-- `Symbol2` has a model at `d = 3`, the Gram form of `Two.model`, so `law133_sqrt3` is not vacuous. -/
+theorem symbol2_nonempty : Nonempty F3.Symbol2 := by
+  have h3 : F3.modelOK = true := by decide +kernel
+  have d3 := data3
+  simp only [Two.dataOK, Bool.and_eq_true] at d3
+  exact ⟨F3.model d3.1.1.1 d3.1.2 h3⟩
+
 end ThetaLaws.Congruences.RootEis
