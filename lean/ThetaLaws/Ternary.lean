@@ -9,6 +9,7 @@ import ThetaLaws.Ternary.Theta31
 import ThetaLaws.Ternary.Periods28
 import ThetaLaws.Ternary.Integral28
 import ThetaLaws.Ternary.Reading31
+import ThetaLaws.Ternary.Count31
 
 /-!
 # The finite arithmetic of the ternary-form proofs
@@ -93,6 +94,10 @@ Hypotheses: `Waldspurger29` (Purkait, Corollary 5.2, with Steps 1–2 and Serre'
 * `step1_sturm_range`: the two sides agree at `n ≤ 36`.
 * `law31_second`: `J'(m) - 3K'(m) = J(2m) - I(2m)` at every `m ≡ 1 (mod 3)`, under `Sturm31F` (Shimura's
   `θ_t ∈ M_{1/2}(4t, (t/·))` and Sturm's bound 36).
+* `getD_mulS`, `th_sum`, `sum3_swap13`, `count_eq` (`Count31.lean`): the entry of the list `count a b c N` at
+  `n ≤ N` is `Tri a b c n`, the number of representations.
+* `wantL_entry`, `wantR_entry`, `step1_counts_400`: so the three checks to `q^400` give
+  `J'(m) - 3K'(m) = J(2m) - I(2m)` at every `m ≡ 1 (mod 3)` with `2m ≤ 400`, with no hypothesis.
 
 **`twists-28.md`, Steps 2 and 4** (`ThetaLaws/Ternary/Periods28.lean`, `Integral28.lean`), over any ordered field
 `R` standing for `ℝ`:
@@ -111,8 +116,6 @@ at `p` and `2p`, the periods `Ω⁺`, `Ω⁻` and the theta constant relation).
 ## Not formalized
 
 * The cited theorems of Step 2 of `twists-28.md`: Waldspurger's theorem through (9), (10) and (29).
-* That the list `count` of `Theta31.lean` is the number of representations; the proof uses `Tri` instead, and the
-  lists are only the recomputation of `check28.py`.
 * Taking complex moduli in Steps 2 and 4 of `twists-28.md`, with `|Q_q|² = √n` from (7).
 * Steps 1–2 of `twists-45.md`: the modularity of `θ_Q` and the Hecke computations, done in PARI.
 * The period algebra of Step 5, which turns (48) into `7^{m+1} Z² ≡ 2^{6m+3} Λ`; it is real-number algebra.
@@ -148,6 +151,8 @@ namespace ThetaLaws.Ternary
 #print axioms P2_reading
 #print axioms step1_sturm_range
 #print axioms law31_second
+#print axioms count_eq
+#print axioms step1_counts_400
 #print axioms step2_first
 #print axioms step2_second
 #print axioms step2_third
