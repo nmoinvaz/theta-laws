@@ -22,8 +22,8 @@ The statements are on [cm.md](../docs/cm.md) and, for (52), [sqrt-7.md](../docs/
 | (60) at split $`p`$ | proved, citing the same | as (57) |
 | (61) at split $`p`$, the congruence | proved, citing the same | Proposition P, with Theorem C\* where an Euler factor vanishes |
 | (62), the congruence | proved, citing the same | Proposition P, with Theorem C\* where an Euler factor vanishes; signs.py |
-| (63), the congruence | proved where the Euler factors are units, citing the same; elsewhere proved assuming (V) of congruences-4.md | Proposition P; signs.py |
-| $`N, \tilde N \in \mathbb Z`$ in (57), (59)–(63) | proved at split $`p`$ in (57), (60), (61), (62), citing Rubin, Serre–Tate and Silverman; at inert $`p`$ reduced to $`v_p(\tilde N) \ge 0`$, which [inert-p.md](inert-p.md) gives where $`p > 2n`$, and in (63) to $`v_d(\tilde N) \ge 0`$ | Theorem I of [congruences-4.md](congruences-4.md) |
+| (63), the congruence | proved, citing the same, and Katz where an Euler factor vanishes | Proposition P, with Theorem C\* and Theorem V of [congruences-5.md](congruences-5.md) where an Euler factor vanishes; signs.py |
+| $`N, \tilde N \in \mathbb Z`$ in (57), (59)–(63) | proved at split $`p`$ in (57), (60), (61), (62), citing Rubin, Serre–Tate and Silverman; in (63), citing also Hida–Tilouine, Betina–Hsieh, Katz and Tate; at inert $`p`$ reduced to $`v_p(\tilde N) \ge 0`$, which [inert-p.md](inert-p.md) gives where $`p > 2n`$ | Theorem I of [congruences-4.md](congruences-4.md), Theorem I′ of [congruences-5.md](congruences-5.md) |
 
 The integrality of $`U`$, $`H`$, $`n`$ and $`W`$ in (52), (53), (55) and (58) is proved elsewhere, as [status.md](../docs/status.md) records. Each congruence below holds in $`\mathfrak D`$ through $`i_p`$, for the algebraic values. Where the values are rational, as the laws assert, it is the congruence mod $`p`$ of the law.
 

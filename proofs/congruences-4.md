@@ -10,10 +10,10 @@ This page continues [congruences.md](congruences.md) and keeps its setting, nota
 | (56) where $`p \nmid U`$, any trace, and where $`p \mid U \ne 0`$ with $`Q_j`$ $`p`$-integral | proved, citing the same and Hecke | Theorem C\*, Theorem D; (56) revised |
 | (56) where $`p \mid U \ne 0`$ and $`v_p(Q_j) < 0`$ | no route found: Theorems C\* and D give $`A_0 \equiv B_0 \equiv 0`$, and nothing finer | needs $`\lvert U \rvert \ge p`$ |
 | (57), (60) at split $`p`$, (61) at split $`p`$, (62): the congruences where an Euler factor vanishes | proved, citing Hida–Tilouine, Betina–Hsieh, Tate, Gross and Katz | Theorem C\*, Proposition P |
-| (63) where an Euler factor vanishes | proved assuming (V) | Theorem C\*; (V) is the vanishing that Gross's formula gives at conductors dividing $`p^\infty`$, here at $`(\sqrt{-d})\, \mathfrak p^f`$ |
+| (63) where an Euler factor vanishes | proved, citing Hida–Tilouine, Betina–Hsieh, Tate and Katz | Theorem C\*, with (V) proved as Theorem V of [congruences-5.md](congruences-5.md) |
 | $`\tilde N \in \mathbb Z`$ in (61) at split $`p`$ and (62); $`N \in \mathbb Z`$ in (57), and (60) at split $`p`$ | proved, citing Rubin, Serre–Tate, Silverman, Betina–Hsieh, Gross, Katz and Tate | Theorem I; torsion.py, integral.py |
 | $`\tilde N \in \mathbb Z`$ in (61) at inert $`p`$; $`N \in \mathbb Z`$ in (59), and (60) at inert $`p`$ | reduced to $`v_p(\tilde N) \ge 0`$: $`\tilde N \in \mathbb Z[1/p]`$ is proved | Theorem I |
-| $`\tilde N \in \mathbb Z`$ in (63) | reduced to $`v_d(\tilde N) \ge 0`$: $`\tilde N \in \mathbb Z[1/d]`$ is proved where the Euler factors are units, $`\mathbb Z[1/dp]`$ elsewhere | Theorem I, Lemma W′ |
+| $`\tilde N \in \mathbb Z`$ in (63) | proved, citing Rubin, Serre–Tate, Silverman, Hida–Tilouine, Betina–Hsieh, Katz and Tate | Theorem I, Lemma W′, and Lemma L and Theorem V of [congruences-5.md](congruences-5.md) |
 | $`X_j \in \mathbb Z`$ and $`Q_j \in \mathbb Q`$ in (56) | no route found: the torsion formula of Theorem I has no weight $`2j + 2`$ form here | |
 | the signs $`H^*`$ of (52) and $`n^*`$ of (55) | no route found: no new idea since congruences.md | |
 
@@ -135,7 +135,7 @@ So $`v(R_n) = -v(\mathcal G) - v(P)`$. Now $`\nu'(\xi - 1) = \langle \eta', \mu_
 
   Then $`\nu(\xi - 1) = 0`$ directly, and the rest of the proof is unchanged.
 
-  [Katz76] 10.4.10 gives the value at such $`\eta`$ for a prime-to-$`p`$ conductor $`N_0`$, with the factor $`1 - \rho(\bar\lambda)/\varepsilon_1(\bar\lambda)`$, in the normalization of his Eisenstein measure. Matching it to (4.13) at $`N_0 = d`$, as Gross does at $`N_0 = 1`$, was not done.
+  [Katz76] 10.4.10 gives the value at such $`\eta`$ for a prime-to-$`p`$ conductor $`N_0`$, with the factor $`1 - \rho(\bar\lambda)/\varepsilon_1(\bar\lambda)`$, in the normalization of his Eisenstein measure. Theorem V of [congruences-5.md](congruences-5.md) matches it to (4.13) at $`N_0 = d`$ and proves (V).
 
 ## (56), revised
 
@@ -211,5 +211,5 @@ Write $`\tilde N`$ as its constant times $`(2N_P)^{-f} \prod_e (2N_P Y_e)`$. In 
 **What is left.**
 
 - At inert $`p`$, $`E[p]`$ lies in the formal group at $`p`$, and Lemma E gives no bound on $`v_p(\tilde N)`$. Where $`p > 2n`$, Theorem R of [inert-p.md](inert-p.md) gives it: there $`\prod_e V_e`$ is $`p`$-integral, so $`N`$ and $`\tilde N`$ are integers. Katz's measure does not exist there.
-- In (63), $`P`$ has order $`dp`$, and its $`\sqrt{-d}`$-part lies in the formal group at $`d`$, while $`\tilde N`$ carries $`d^{-f/2}`$. No route at $`d`$ was found.
+- In (63), $`P`$ has order $`dp`$, and its $`\sqrt{-d}`$-part lies in the formal group at $`d`$, while $`\tilde N`$ carries $`d^{-f/2}`$. Lemma L of [congruences-5.md](congruences-5.md) gives $`v_d(\tilde N) \ge 0`$: the quadratic character $`\chi_E`$ kills the pole and every power of the formal parameter below $`(d-1)/2`$.
 - $`X_j`$ in (56) would need the torsion formula for $`E_{j+1}`$ of weight $`(j+1, j)`$, the non-holomorphic Eisenstein–Kronecker values, with denominators to bound. That was not done.
