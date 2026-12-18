@@ -4,9 +4,10 @@ import ThetaLaws.Sqrt2.Law158Three
 import ThetaLaws.Sqrt2.Law159
 import ThetaLaws.Sqrt2.Law160
 import ThetaLaws.Sqrt2.Law162
+import ThetaLaws.Sqrt2.Law163
 
 /-!
-# Shimura's multiplier of law (157), the phases of laws (158) and (159), and the sign of law (160) over `ℚ(√-2)`
+# Law (157)'s multiplier, the phases of laws (158), (159) and (163), the sign of (160) and the square of (162)
 
 Core Lean only, no Mathlib. `proofs/sqrt-2.md`, "## Law (157)", moves `τ = (b + √-2)/(2n²)` to `√-2/2` at `b` even and
 to `(1 + √-2)/2` at `b` odd with a matrix `γ ∈ Γ₀(4)`, and reads `θ₀(τ)` from Shimura's multiplier
@@ -56,6 +57,12 @@ proves the rest at every `λ = x + y√-2` with `x` odd, `y ≠ 0` and `gcd(x, y
 
 * `law162_root_even`, `law162_root_odd`: `i^{xy}` is `(-1)^{y/2}` at `y` even and `i χ₋₄(y) χ₈(x)` at `y` odd, so
   `(-2)^m` times (160) times (161) is the square of (162).
+
+## The phase of (163) (`ThetaLaws/Sqrt2/Law163.lean`)
+
+* `law163_e`: `e ≡ 1 (mod 4)` at `y` even; `law158_three_m` gives `m ≡ 2 (mod 4)` at `b ≡ 0 (mod 4)`.
+* `law163_twoadic`: `16f ∣ e n² (e - ē b'²)` and `4 ∣ ē b' - 1`, so `S₈(ℓ) = S₈(0) e(-ℓ/4)`.
+* `law163_phase`: the unit `χ(2f) ζ = (-1)^{(n-1)/8}`, as in `law158_phase`.
 
 ## Not formalized
 

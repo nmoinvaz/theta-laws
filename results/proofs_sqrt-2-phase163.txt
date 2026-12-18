@@ -1,0 +1,6 @@
+squarefree n ≡ 1 mod 8 below 200, b ≡ 0 mod 8: 32 (n, b), 16 at primes
+(a) F₁(Mz)/F₁(z) = χ(2f) n^(−3/2) j³ at two points: 32 (control −χ(2f): 0); j² = Cz + A: 32 (control −(Cz + A): 0)
+(b) e ≡ 1, m ≡ 2 mod 4, f even, 16f | e − ē b'² and 4 | ē b' − 1: 32
+(c) S₈(ℓ) = S₈(0) e(−ℓ/4) at every ℓ: 32 (control e(+ℓ/4): 0); S₈(0)² = 8if: 32
+(d) F₁(τ) = i T'(w) and G(τ) = χ₋₈(x) (−1)^(y/2) λ θ₄(√−2): 32
+(e) χ(2f) ζ = (−1)^((n−1)/8): 32; T'² = (−1)^((n−1)/8) λ³ |T'|²/n^(3/2): 32 of the 32 with T' ≠ 0 (control σ = 1: 20); T' = 0 at 0

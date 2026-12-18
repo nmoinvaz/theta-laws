@@ -14,7 +14,7 @@ Lean does not check that a theorem's hypotheses can be met together; if nothing 
 - Pairing: models of the numeric structures, with both answers of (67) and of the Ш step of (82). `criteria.py` finds the Hilbert-symbol criteria it cites equal to PARI's.
 - Cubic: the hypotheses of the Poisson phase step hold at $`p = 13`$; those of (47) hold in $`\mathbb{Z}`$ with the zero derivation.
 - Congruent: no model of `Jacobi`, which would be a proof of quadratic reciprocity. [jacobi.py](../proofs/multiplier/jacobi.py) tests its seven formal statements against the symbol built from Legendre symbols, each with a corrupted copy that fails, the four laws of `GSym` against $`(\mathrm{Re}\,\alpha + r\, \mathrm{Im}\,\alpha / n)`$ with $`r \equiv -x/y \pmod n`$, the three laws of `QSym` against Euler's criterion mod $`\pi`$, and the four laws of `WSym` against $`(\alpha_a + w\, \alpha_b / p)`$ with $`w \equiv -a/b \pmod p`$.
-- Sqrt2: the same `Jacobi`. Part 5 of [jacobi.py](../proofs/multiplier/jacobi.py), [phase158.py](../proofs/sqrt-2/phase158.py), [phase158n3.py](../proofs/sqrt-2/phase158n3.py), [phase159.py](../proofs/sqrt-2/phase159.py) and [division160.py](../proofs/sqrt-2/division160.py) test the statements of (157)–(160) and (162) as Lean states them.
+- Sqrt2: the same `Jacobi`. Part 5 of [jacobi.py](../proofs/multiplier/jacobi.py), [phase158.py](../proofs/sqrt-2/phase158.py), [phase158n3.py](../proofs/sqrt-2/phase158n3.py), [phase159.py](../proofs/sqrt-2/phase159.py), [phase163.py](../proofs/sqrt-2/phase163.py) and [division160.py](../proofs/sqrt-2/division160.py) test the statements of (157)–(160), (162) and (163) as Lean states them.
 
 The other hypotheses are not shown consistent.
 
@@ -51,6 +51,7 @@ Shimura's transformation formula $`\theta_0(\gamma\tau) = j(\gamma, \tau)\, \the
 | (159) | the phase: $`e \equiv 1 \pmod 4`$, $`\chi(2f) = \chi_{-8}(x)\chi_{-4}(y)`$, the unit $`i\chi_{-4}(y)`$; $`M`$ by law158_matrix | formalized with hypotheses, at every $`x`$, $`y`$ odd with $`\gcd(x, y) = 1`$ | the same |
 | (160) | $`(-xy/n)`$ in closed form; $`\sigma = \chi_{-4}(n)\, \varepsilon(\lambda)\, (-xy/n)`$ is $`\chi_{-4}(x)(-1)^{y/2}`$ or $`-\chi_{-4}(y)`$, and $`(-1)^{(n-1)/8}`$ at $`x \equiv 1, 3 \pmod 8`$ | formalized with hypotheses, at every $`x`$ odd and $`y \ne 0`$ with $`\gcd(x, y) = 1`$ | the same |
 | (162) | the root of the square: $`xy \equiv 2(y/2) \pmod 4`$ at $`y`$ even, and $`xy \equiv 1 \pmod 4`$ exactly when $`\chi_{-4}(y)\chi_8(x) = 1`$ at $`y`$ odd | formalized, at every odd $`x`$ and even $`y`$, and at $`x \equiv 1, 3 \pmod 8`$ and odd $`y`$ | none; Vélu's formula is cited |
+| (163) | the phase: $`e \equiv 1 \pmod 4`$, $`16f \mid e n^2 (e - \bar e b'^2)`$ and $`4 \mid \bar e b' - 1`$, so the sum mod $`8f`$ is $`S_8(0)\, \mathbf e(-\ell/4)`$; the unit $`(-1)^{(n-1)/8}`$ by law158_phase; $`m \equiv 2 \pmod 4`$ by law158_three_m | formalized with hypotheses, at every $`x \equiv 1, 3 \pmod 8`$ and even $`y \ne 0`$ with $`\gcd(x, y) = 1`$ | the same as (158) |
 
 Shimura's transformation formula and its form for $`\theta_0(z) - \theta_0(4z)`$ on $`\Gamma_0(16)`$, the Poisson step, the theta values at $`\sqrt{-2}`$, and the action of $`\gamma`$ and $`M`$ on the upper half-plane are not formalized, nor the division polynomial, the formal group, Deuring's theorem and the Grössencharakter of (160).
 

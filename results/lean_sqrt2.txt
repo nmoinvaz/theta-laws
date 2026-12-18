@@ -12,6 +12,7 @@ average 1.62 2.49 5.06 from other work:
 | Law159 | the phase of (159): e ≡ 1 (mod 4), χ(2f) = χ₋₈(x) χ₋₄(y), the unit iχ₋₄(y) | 0.7 s | 0.8 s |
 | Law160 | (160): (-xy/n) by reciprocity, the sign χ₋₄(n) ε(λ) (-xy/n) and its closed form | 3.2 s | 5.8 s |
 | Law162 | (162): the root of unity that makes its square (-2)^m times (160) times (161) | 0.5 s | 0.5 s |
+| Law163 | the phase of (163): e ≡ 1 (mod 4), the congruence mod 16f, the unit (-1)^((n-1)/8) | 0.4 s | 0.6 s |
 | total | | 14 s | 31 s |
 
 No `decide +kernel` checks: the time is in case splits over signs and residues mod 8 and 16. Mutants that take
@@ -22,8 +23,10 @@ and mutants of (160) that drop the sign of (-1/n), take χ₋₈ for χ₈ at y 
 or take χ₋₈(x) for χ₋₄(x) in the closed form. So do mutants of (159) that claim e ≡ 3 (mod 4), (2/n) = 1, or
 the unit -iχ₋₄(y) or χ₋₄(y), and of (158) at n ≡ 3 (mod 8) that claim e ≡ 1 or m ≡ 0 (mod 4),
 drop the linear term, take 32f for 16f, or take the unit +iχ₋₄(y) or -χ₋₄(y). So do mutants of (162) that
-claim i^{xy} = 1 at y even, take -i for i or drop χ₈(x) at y odd, or allow x ≡ 5 (mod 8).
-`lake build ThetaLaws.Sqrt2` builds the six modules and the aggregator.
+claim i^{xy} = 1 at y even, take -i for i or drop χ₈(x) at y odd, or allow x ≡ 5 (mod 8), and of (163) that
+claim e ≡ 3 or e ≡ 1 (mod 8), b ≡ 2 (mod 4), f odd, e ≡ 3 in the congruence, 32f for 16f, 4 | ē b' + 1, or the
+unit -(-1)^((n-1)/8).
+`lake build ThetaLaws.Sqrt2` builds the seven modules and the aggregator.
 
 ## Axioms
 
@@ -53,4 +56,7 @@ claim i^{xy} = 1 at y even, take -i for i or drop χ₈(x) at y odd, or allow x 
 'ThetaLaws.Sqrt2.law158_three_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Sqrt2.law162_root_even' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Sqrt2.law162_root_odd' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Sqrt2.law163_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.law163_twoadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.law163_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```

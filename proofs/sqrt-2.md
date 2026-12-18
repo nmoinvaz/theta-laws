@@ -140,6 +140,49 @@ That $`m_n`$ is an integer, odd at primes, and the $`L`$ line are checked, not p
 
 [Sqrt2/Law159.lean](../lean/ThetaLaws/Sqrt2/Law159.lean) proves $`e \equiv 1 \pmod 4`$, $`\chi(2f) = \chi_{-8}(x)\chi_{-4}(y)`$ and that the unit is $`i\chi_{-4}(y)`$, at every $`x`$, $`y`$ odd with $`\gcd(x, y) = 1`$, with the laws of the Jacobi symbol as hypotheses. law158_matrix proves $`M`$ at any $`y`$.
 
+## The phase of law (163)
+
+Let $`n \equiv 1 \pmod 8`$ be squarefree and $`b \equiv 0 \pmod 8`$, so $`y`$ is even, and keep $`e`$, $`f = -xy`$, $`m`$ and $`M = (A, B; C, A)`$ of (158). Now $`\chi = (\cdot/n)`$ is even and $`f`$ is even. Let
+
+```math
+F_1(z) = \sum_k k\, \chi(k)\, i^k\, \mathbf e(k^2 z/4), \qquad G(z) = \sum_k i^k\, \mathbf e(k^2 z/4) = \theta_0(z + \tfrac12).
+```
+
+The terms at even $`k`$ cancel in $`F_1`$, and at odd $`k > 0`$, $`k\chi(k)(i^k - i^{-k}) = 2i\, k\, \chi_{-4}(k)\, (n/k)`$ by reciprocity. So $`F_1(\tau) = i\, T'_n(w)`$.
+
+Poisson summation over $`k \bmod 8fn`$ runs as in (158) at $`n \equiv 3 \pmod 8`$, with the factor $`(Cz + A)/n`$ of (159) from the weight 3/2.
+
+- The sum mod $`n`$ is the Gauss sum of the even $`\chi`$, $`\chi(2f)\sqrt n`$.
+- The sum mod $`8f`$ is $`S_8(\ell) = S_8(0)\, \mathbf e\bigl((\ell^2(e - \bar e b'^2) - 4f\ell \bar e b')/(16f)\bigr)`$, as there.
+- From $`1 = e(x^2 - 2y^2) - 2xy\, \mathrm{Re}\,\nu`$ with $`x^2 - 2y^2 \equiv 1 \pmod 8`$ and $`4 \mid 2xy`$, $`e \equiv 1 \pmod 4`$. With $`m \equiv 2 \pmod 4`$ and $`f`$ even, $`4 \mid be + mf`$, so $`n^2 e^2 = 1 - 4f(be + mf)`$ gives $`16f \mid e n^2 (e - \bar e b'^2)`$. And $`\bar e \equiv b' \equiv 1 \pmod 4`$, so $`4 \mid \bar e b' - 1`$. So $`S_8(\ell) = S_8(0)\, \mathbf e(-\ell/4)`$, where (158) at $`n \equiv 3`$ had $`\mathbf e(\ell/4)`$.
+- $`S_8(0)^2 = 8if`$ by the quadratic Gauss sum. It enters squared, as $`F_1`$ and $`G^3`$ each carry one $`S_8(0)`$ per theta.
+
+As $`n \equiv 1 \pmod 4`$, the dual sums are $`F_1(z)`$ and $`G(n^2 z)`$ after $`\ell \mapsto -\ell`$. With $`j = G(Mz)/G(n^2 z)`$, for all $`z`$,
+
+```math
+\frac{F_1(Mz)}{F_1(z)} = \frac{\chi(2f)}{n^{3/2}}\, j^3, \qquad j^2 = Cz + A.
+```
+
+At $`z = \tau`$:
+
+- $`F_1(-\bar\tau) = -\overline{F_1(\tau)}`$ and $`G(-\bar\tau) = \overline{G(\tau)}`$.
+- $`G(n^2\tau) = \theta_4(\sqrt{-2})`$ and $`C\tau + A = \bar\lambda^2`$.
+- $`G(\tau) = \zeta\, \lambda\, \theta_4(\sqrt{-2})`$ by (157) at the odd $`b + n^2`$, with $`\zeta = \chi_{-8}(x)\, (-1)^{y/2}`$.
+
+So $`j = \zeta\bar\lambda`$, $`j^3 = \zeta\bar\lambda^3`$, and $`\overline{F_1}/F_1 = -\chi(2f)\, \zeta\, \bar\lambda^3/n^{3/2}`$. Law158_symbol gives $`\chi(2f) = \chi_8(x)`$, and law158_sigma gives $`\chi_8(x)\, \zeta = (-1)^{(n-1)/8}`$. As $`F_1^2 = -T_n'^2`$,
+
+```math
+T'_n(w)^2 = (-1)^{(n-1)/8}\, \frac{\lambda^3}{n^{3/2}}\, |T'_n(w)|^2, \qquad n \equiv 1 \pmod 8.
+```
+
+This is the phase of (163), whose first line is $`T_n'^2 = \sigma_n\, 2m_n^2\, \theta_4(\sqrt{-2})^6\, \lambda^3`$ with $`m_n^2 > 0`$, at primes and composite $`n`$. ∎
+
+That $`m_n`$ is an integer and the $`L`$ line are checked, not proved.
+
+[phase163.py](sqrt-2/phase163.py) checks each step at all 32 pairs $`(n, b)`$ with $`n \equiv 1 \pmod 8`$ below 200, 16 at primes: the identity and $`j^2 = Cz + A`$ at two points off $`\tau`$, $`e`$ and $`m \bmod 4`$ and the congruences, $`S_8(\ell) = S_8(0)\, \mathbf e(-\ell/4)`$ at every $`\ell \bmod 16f`$ and $`S_8(0)^2 = 8if`$ summed exactly, $`F_1(\tau) = i\, T'_n(w)`$ and $`G(\tau)`$ with (157), the unit, and the phase. Its controls, $`-\chi(2f)`$, $`j^2 = -(Cz + A)`$ and $`\mathbf e(\ell/4)`$, fail at all 32, and $`\sigma = 1`$ at 12.
+
+[Sqrt2/Law163.lean](../lean/ThetaLaws/Sqrt2/Law163.lean) proves $`e \equiv 1 \pmod 4`$, both congruences, and the unit, at every $`x \equiv 1, 3 \pmod 8`$ and even $`y \ne 0`$ with $`\gcd(x, y) = 1`$, with the laws of the Jacobi symbol as hypotheses. law158_three_m gives $`m \equiv 2 \pmod 4`$, and the unit is law158_phase. Poisson summation and the Gauss sums are cited.
+
 ## Law (160)
 
 Let $`f(X) = X^3 + 4X^2 + 2X`$, with roots $`0`$ and $`e_{1,2} = -2 \pm \sqrt2`$ and 2-torsion points $`T = (0, 0)`$, $`T_{1,2} = (e_{1,2}, 0)`$. Let $`\lambda`$ be primitive of odd norm $`n`$, $`m = (n-1)/2`$, $`H`$ a half of $`E[\lambda] \setminus 0`$ and $`B(X) = \prod_{P \in H} (X - x(P))`$, so $`R = \prod_P x(P) = (-1)^m B(0)`$.
