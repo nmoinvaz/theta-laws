@@ -1,4 +1,4 @@
-"""Checks of the steps in the proofs of laws (168) and (169), proofs/sqrt-2.md.
+"""Checks of the steps in the proofs of laws (168) and (169), proofs/sqrt-2-congruences.md.
 
 With D = q d/dq, q = e^(2πiτ), θ_i(τ) of nome e^(πiτ), B = θ₄⁴, a = θ₂⁴/θ₄⁴ and x = 2a + 1:
 

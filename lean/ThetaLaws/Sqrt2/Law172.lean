@@ -1,7 +1,7 @@
 import ThetaLaws.Sqrt2.Law168
 
 /-!
-# Laws (172) and (173): `proofs/sqrt-2.md`, "## Laws (172) and (173)"
+# Laws (172) and (173): `proofs/sqrt-2-congruences.md`, "## Laws (172) and (173)"
 
 `𝒟^[M+h] f ≡ ε (𝒟^[M] f + (2M + δ − 1) P 𝒟^[M−1] f) mod p` for `M ≥ 1 − δ`, `h = (p − 1)/2`, with `f = θ₄` or `θ₃`
 (`δ = 0`, weight `1/2`, `ε = 2^(−h)`) and `f = η³` (`δ = 1`, weight `3/2`, `ε = 8^(−h)`). Core Lean only.

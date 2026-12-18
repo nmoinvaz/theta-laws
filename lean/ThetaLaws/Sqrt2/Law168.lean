@@ -1,7 +1,7 @@
 import ThetaLaws.Eta27
 
 /-!
-# Laws (168) and (169): `proofs/sqrt-2.md`, "## Law (168)" and "## Law (169)"
+# Laws (168) and (169): `proofs/sqrt-2-congruences.md`, "## Law (168)" and "## Law (169)"
 
 `∂ʳ f(√−2) = q_r(1) G(√−2)ʳ f(√−2)` for `f = θ₄` (`δ = 0`, weight `1/2`) and `f = η³` (`δ = 1`, weight `3/2`), with
 `q₀ = 1`, `q₋₁ = 0` and `q_{r+1} = 4(2y² − 1) q_r' − (4r + 1 − 2δ) y q_r − 2r(2r − 1 + 2δ) y² q_{r−1}`. Core Lean only.
@@ -202,8 +202,8 @@ theorem map_ev_one {A : DiffRing} (V : Value A) (t : A.R) (ht : V.φ t = 1) (x :
     show _ = ((isum x N + x N : Int) : V.K)
     rw [Lean.Grind.Ring.intCast_add]; grind
 
-/-- The hypotheses of `proofs/sqrt-2.md`, "## Law (168)": Jacobi's derivatives, Ramanujan's equation, and the values
-at `√−2`. `κ = 1 + 2δ` doubles the weight; `P = φ/24`, `Y = 1/(8πy)`, so that `P − Y = φ*/24`. -/
+/-- The hypotheses of `proofs/sqrt-2-congruences.md`, "## Law (168)": Jacobi's derivatives, Ramanujan's equation,
+and the values at `√−2`. `κ = 1 + 2δ` doubles the weight; `P = φ/24`, `Y = 1/(8πy)`, so that `P − Y = φ*/24`. -/
 structure Law168 (A : DiffRing) extends Value A where
   /-- `0` for `θ₄`, `1` for `η³` -/
   δ : Int

@@ -1,4 +1,4 @@
-"""Check the steps of the proofs of laws (172) and (173) in proofs/sqrt-2.md.
+"""Check the steps of the proofs of laws (172) and (173) in proofs/sqrt-2-congruences.md.
 
 Weights are doubled as in lean/ThetaLaws/Eta27.lean: on weight κ/2, 𝒟 = D − κP with P = φ/24, Q = 2P² − DP, and
 F_(n+1) = D F_n − (κ + 4n) P F_n − n(κ + 2n − 2) Q F_(n−1). With h = (p − 1)/2 and ε = 2^(−h) for θ₄, θ₃ and 8^(−h) for
