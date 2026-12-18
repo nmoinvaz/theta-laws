@@ -192,6 +192,7 @@ uv run -q python proofs/twists-28/reciprocity.py > results/proofs_twists-28-reci
 uv run -q --with cypari2 python proofs/twists-28/descent27.py 2>&1 | grep -v "PARI stack" > results/proofs_twists-28-descent27.txt
 uv run -q python proofs/multiplier/jacobi.py > results/proofs_multiplier.txt 2>&1
 uv run -q --with numpy --with cypari2 --with mpmath python proofs/sqrt-2/phase158.py --max 1000 2>&1 | grep -v "PARI stack" > results/proofs_sqrt-2-phase158.txt
+uv run -q --with numpy --with cypari2 --with mpmath python proofs/sqrt-2/phase158n3.py 2>&1 | grep -v "PARI stack" > results/proofs_sqrt-2-phase158n3.txt
 uv run -q --with numpy --with cypari2 --with mpmath python proofs/sqrt-2/phase159.py 2>&1 | grep -v "PARI stack" > results/proofs_sqrt-2-phase159.txt
 uv run -q --with numpy --with cypari2 python proofs/sqrt-2/division160.py 2>&1 | grep -v "PARI stack" > results/proofs_sqrt-2-division160.txt
 # slower, one at a time: qcheck_hex.py 13 37 61; DPS=420 qcheck_hex2.py 13 37;

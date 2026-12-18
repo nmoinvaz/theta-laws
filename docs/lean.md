@@ -14,7 +14,7 @@ Lean does not check that a theorem's hypotheses can be met together; if nothing 
 - Pairing: models of the numeric structures, with both answers of (67) and of the Ш step of (82). `criteria.py` finds the Hilbert-symbol criteria it cites equal to PARI's.
 - Cubic: the hypotheses of the Poisson phase step hold at $`p = 13`$; those of (47) hold in $`\mathbb{Z}`$ with the zero derivation.
 - Congruent: no model of `Jacobi`, which would be a proof of quadratic reciprocity. [jacobi.py](../proofs/multiplier/jacobi.py) tests its seven formal statements against the symbol built from Legendre symbols, each with a corrupted copy that fails, the four laws of `GSym` against $`(\mathrm{Re}\,\alpha + r\, \mathrm{Im}\,\alpha / n)`$ with $`r \equiv -x/y \pmod n`$, the three laws of `QSym` against Euler's criterion mod $`\pi`$, and the four laws of `WSym` against $`(\alpha_a + w\, \alpha_b / p)`$ with $`w \equiv -a/b \pmod p`$.
-- Sqrt2: the same `Jacobi`. Part 5 of [jacobi.py](../proofs/multiplier/jacobi.py), [phase158.py](../proofs/sqrt-2/phase158.py), [phase159.py](../proofs/sqrt-2/phase159.py) and [division160.py](../proofs/sqrt-2/division160.py) test the statements of (157)–(160) as Lean states them.
+- Sqrt2: the same `Jacobi`. Part 5 of [jacobi.py](../proofs/multiplier/jacobi.py), [phase158.py](../proofs/sqrt-2/phase158.py), [phase158n3.py](../proofs/sqrt-2/phase158n3.py), [phase159.py](../proofs/sqrt-2/phase159.py) and [division160.py](../proofs/sqrt-2/division160.py) test the statements of (157)–(160) as Lean states them.
 
 The other hypotheses are not shown consistent.
 
@@ -42,12 +42,12 @@ Shimura's transformation formula $`\theta_0(\gamma\tau) = j(\gamma, \tau)\, \the
 
 ## Laws (157)–(160)
 
-[Sqrt2.lean](../lean/ThetaLaws/Sqrt2.lean) maps each theorem to its step of [sqrt-2.md](../proofs/sqrt-2.md#law-157), and [lean_sqrt2.txt](../results/lean_sqrt2.txt) has the axioms, build times and mutants. $`\mathbb Z[\sqrt{-2}]`$ is integer pairs. Parts 5 and 5b of [jacobi.py](../proofs/multiplier/jacobi.py) check the multiplier statements at 5,184 and 2,592 pairs $`(\lambda, b)`$, [phase158.py](../proofs/sqrt-2/phase158.py) and [phase159.py](../proofs/sqrt-2/phase159.py) the phase steps at 186 and 36 pairs $`(n, b)`$, and [division160.py](../proofs/sqrt-2/division160.py) the sign of (160) at 276, against controls that fail.
+[Sqrt2.lean](../lean/ThetaLaws/Sqrt2.lean) maps each theorem to its step of [sqrt-2.md](../proofs/sqrt-2.md#law-157), and [lean_sqrt2.txt](../results/lean_sqrt2.txt) has the axioms, build times and mutants. $`\mathbb Z[\sqrt{-2}]`$ is integer pairs. Parts 5 and 5b of [jacobi.py](../proofs/multiplier/jacobi.py) check the multiplier statements at 5,184 and 2,592 pairs $`(\lambda, b)`$, [phase158.py](../proofs/sqrt-2/phase158.py), [phase158n3.py](../proofs/sqrt-2/phase158n3.py) and [phase159.py](../proofs/sqrt-2/phase159.py) the phase steps at 186, 36 and 36 pairs $`(n, b)`$, and [division160.py](../proofs/sqrt-2/division160.py) the sign of (160) at 276, against controls that fail.
 
 | Law | Step | Status | Hypotheses |
 |---|---|---|---|
 | (157) | $`\gamma \in \Gamma_0(4)`$ at $`b`$ even and odd, and $`\gamma \in \Gamma_0(16)`$ for the $`\theta_2`$ line, with $`\det\gamma = 1`$, $`cz_0 + d = s\lambda^2`$ and $`\gamma z_0 = \tau`$ or $`w/8`$; $`d \bmod 4`$ and $`(4sxy/d)`$ by reciprocity; the root; $`j(\gamma) = \zeta\lambda`$ | formalized with hypotheses, at every $`x`$ odd, $`y \ne 0`$, $`\gcd(x, y) = 1`$ | the laws of the Jacobi symbol |
-| (158) | the phase at $`n \equiv 1 \pmod 8`$: $`\det M = n^2`$, $`n^2 e + 2f(b + \sqrt{-2}) = \bar\lambda^2`$, $`(2f/n) = \chi_8(x)`$, $`\chi_8(x)\, \zeta = (-1)^{(n-1)/8}`$ | formalized with hypotheses, at every $`x \equiv 1, 3 \pmod 8`$ and even $`y \ne 0`$ | the same |
+| (158) | the phase at $`n \equiv 1 \pmod 8`$: $`\det M = n^2`$, $`n^2 e + 2f(b + \sqrt{-2}) = \bar\lambda^2`$, $`(2f/n) = \chi_8(x)`$, $`\chi_8(x)\, \zeta = (-1)^{(n-1)/8}`$; at $`n \equiv 3`$, $`e \equiv 3`$ and $`m \equiv 2 \pmod 4`$, the congruence mod $`16f`$ of the sum mod $`8f`$, the unit $`-i\chi_{-4}(y)`$ | formalized with hypotheses, at every $`x \equiv 1, 3 \pmod 8`$ and even $`y \ne 0`$, and at $`x`$, $`y`$ odd | the same |
 | (159) | the phase: $`e \equiv 1 \pmod 4`$, $`\chi(2f) = \chi_{-8}(x)\chi_{-4}(y)`$, the unit $`i\chi_{-4}(y)`$; $`M`$ by law158_matrix | formalized with hypotheses, at every $`x`$, $`y`$ odd with $`\gcd(x, y) = 1`$ | the same |
 | (160) | $`(-xy/n)`$ in closed form; $`\sigma = \chi_{-4}(n)\, \varepsilon(\lambda)\, (-xy/n)`$ is $`\chi_{-4}(x)(-1)^{y/2}`$ or $`-\chi_{-4}(y)`$, and $`(-1)^{(n-1)/8}`$ at $`x \equiv 1, 3 \pmod 8`$ | formalized with hypotheses, at every $`x`$ odd and $`y \ne 0`$ with $`\gcd(x, y) = 1`$ | the same |
 

@@ -68,11 +68,53 @@ So $`\overline{\theta(\tau)}/\theta(\tau) = \chi_8(x)\, (-1)^{y/2}\, \bar\lambda
 
 This is the phase of (158), whose second line is $`\theta(\tau)^2 = \sigma_n\, c_n\, Ш\, \theta_4(\sqrt{-2})^2\, \lambda`$ with $`c_n Ш > 0`$. It is also the sign-free form $`\theta(\tau)^2 = \chi_8(x)\, \theta_0(\tau)\, |\theta(\tau)|^2/(\sqrt n\, \theta_4(\sqrt{-2}))`$. ∎
 
-The magnitude, the $`L`$ line, and (158) at $`n \equiv 3 \pmod 8`$ are checked, not proved. At $`n \equiv 3 \pmod 8`$, $`\Theta_n(w) = \sum_k \psi(k)\, e^{2\pi i k^2 w/8}`$ with $`\psi = (\cdot/n)\,\chi_{-4}`$ of conductor $`4n`$, and the step above would need $`n^2e^2 + 16bef + 64mf^2 = 1`$. That form has discriminant $`-512`$ and reduces to $`(9, \pm 8, 16)`$ at all 72 pairs $`(n, b)`$ below 400, so it does not represent 1. No $`D = -8`$ analogue of Guo–Ye–Yin's $`L(E_n, 1) = \pi |\theta|^2/(4\sqrt2\, n)`$ is known to us.
+The magnitude and the $`L`$ line are checked, not proved. No $`D = -8`$ analogue of Guo–Ye–Yin's $`L(E_n, 1) = \pi |\theta|^2/(4\sqrt2\, n)`$ is known to us.
 
 [phase158.py](sqrt-2/phase158.py) checks each step at all 186 pairs $`(n, b)`$ with $`n \equiv 1 \pmod 8`$ below 1,000, primes and composite: the Poisson identity at a point off the CM point, the matrix, $`\chi(2f) = \chi_8(x)`$, (157) and the phase. Each control fails.
 
 [Sqrt2/Law158.lean](../lean/ThetaLaws/Sqrt2/Law158.lean) proves $`\det M = n^2`$, $`n^2 e + 2f(b + \sqrt{-2}) = \bar\lambda^2`$, $`\chi(2f) = \chi_8(x)`$ and $`\chi_8(x)\, \zeta = (-1)^{(n-1)/8}`$ at every $`x \equiv 1, 3 \pmod 8`$ and even $`y \ne 0`$ with $`\gcd(x, y) = 1`$, with the laws of the Jacobi symbol as hypotheses.
+
+## The phase of law (158) at n ≡ 3 (mod 8)
+
+Let $`b \equiv 0 \pmod 8`$, so $`y`$ is odd, and keep $`e`$, $`f`$, $`m`$ and $`M`$, as law158_matrix holds at any $`y`$. Let $`\chi = (\cdot/n)`$, which is odd, $`\mathbf e(t) = e^{2\pi i t}`$, and
+
+```math
+F(z) = \sum_k \chi(k)\, i^k\, \mathbf e(k^2 z/4), \qquad G(z) = \sum_k i^k\, \mathbf e(k^2 z/4) = \theta_0(z + \tfrac12).
+```
+
+The terms at even $`k`$ cancel in $`F`$, and at odd $`k`$, $`\chi(k)(i^k - i^{-k}) = 2i\chi(k)\chi_{-4}(k) = 2i\,(n/k)`$ by reciprocity. As $`w = 2\tau`$, $`F(\tau) = i\,\Theta_n(w)`$.
+
+Write $`Mz = A/C - n^2/(C(Cz + A))`$ with $`A/(4C) = e/(16f)`$. The coefficient $`\chi(k)\, i^k\, \mathbf e(k^2 e/(16f))`$ has period $`8fn`$, and Poisson summation over $`k \bmod 8fn`$ turns $`F(Mz)`$ into a Gaussian factor in $`Cz + A`$ times $`\sum_\ell S(\ell)\, \mathbf e(\ell^2 z/4)`$, as $`\ell^2 (Cz + A)/(16fn^2) = \ell^2 z/4 + \ell^2 e/(16f)`$. With $`b'n \equiv 1 \pmod{8f}`$ and $`8fu \equiv 1 \pmod n`$, $`S(\ell)`$ splits into a sum mod $`n`$ and a sum mod $`8f`$.
+
+- The sum mod $`n`$ is the Gauss sum of the odd $`\chi`$, $`\chi(u\ell)\, i\sqrt n = i\chi(2f)\chi(\ell)\sqrt n`$. For $`G`$ it is $`n`$ at $`n \mid \ell`$ and 0 otherwise.
+- The sum mod $`8f`$ is $`S_8(\ell) = \sum_{r \bmod 8f} \mathbf e\bigl((r^2 e + 4fr + 2\ell b' r + \ell^2 e)/(16f)\bigr)`$. With $`\bar e e \equiv 1 \pmod{64f}`$, the shift $`r \mapsto r - \bar e(2f + \ell b')`$ completes the square, and $`S_8(\ell) = S_8(0)\, \mathbf e\bigl((\ell^2(e - \bar e b'^2) - 4f\ell \bar e b')/(16f)\bigr)`$.
+- From $`1 = e(x^2 - 2y^2) - 2xy\, \mathrm{Re}\,\nu`$ with $`x^2 - 2y^2 \equiv 3 \pmod 4`$ and $`\mathrm{Re}\,\nu`$ even, $`e \equiv 3 \pmod 4`$, and $`m \equiv 2 \pmod 4`$. Then $`16f`$ divides $`e n^2 \bigl(\ell^2(e - \bar e b'^2) - 4f\ell(\bar e b' + 1)\bigr)`$, and $`e n^2`$ is prime to $`16f`$. So $`S_8(\ell) = S_8(0)\, \mathbf e(\ell/4)`$.
+
+So the dual sum of $`F`$ is $`i\chi(2f)\sqrt n\, S_8(0)\, F(z)`$. That of $`G`$ is $`n\, S_8(0) \sum_{\ell'} \mathbf e(n\ell'/4)\, \mathbf e(\ell'^2 n^2 z/4) = n\, S_8(0)\, G(n^2 z)`$, as $`n \equiv -1 \pmod 4`$. For all $`z`$,
+
+```math
+\frac{F(Mz)}{G(Mz)} = \frac{i\chi(2f)}{\sqrt n} \cdot \frac{F(z)}{G(n^2 z)}.
+```
+
+At $`z = \tau`$:
+
+- $`F(-\bar\tau) = -\overline{F(\tau)}`$ and $`G(-\bar\tau) = \overline{G(\tau)}`$.
+- $`G(n^2\tau) = \theta_0(\tfrac b2 + \tfrac{1 + \sqrt{-2}}{2}) = \theta_4(\sqrt{-2})`$.
+- $`G(\tau) = \theta_0\bigl((b + n^2 + \sqrt{-2})/(2n^2)\bigr) = \chi_{-8}(x)\, \lambda\, \theta_4(\sqrt{-2})`$ by (157) at the odd $`b + n^2`$.
+
+So $`\overline{F}/F = -i\chi(2f)\chi_{-8}(x)\, \bar\lambda/\sqrt n`$. With $`\chi(2f) = \chi_{-8}(x)\chi_{-4}(y)`$ from the phase of (159), $`F(\tau)^2 = i\chi_{-4}(y)\, \lambda\, |F(\tau)|^2/\sqrt n`$, and
+
+```math
+\Theta_n(w)^2 = -i\chi_{-4}(y)\, \frac{\lambda}{\sqrt n}\, |\Theta_n(w)|^2, \qquad n \equiv 3 \pmod 8.
+```
+
+This is the phase of (158), whose third line has $`\sigma_n = -i\chi_{-4}(y)`$. It holds at composite $`n`$ too. ∎
+
+Without the factor $`i^k`$, $`\Theta_n(w) = \sum_k \psi(k)\, \mathbf e(k^2 w/8)`$ with $`\psi = (\cdot/n)\,\chi_{-4}`$ of conductor $`4n`$, and the step would need $`n^2e^2 + 16bef + 64mf^2 = 1`$. That form has discriminant $`-512`$ and reduces to $`(9, \pm 8, 16)`$ at all 72 pairs $`(n, b)`$ below 400, so it does not represent 1.
+
+[phase158n3.py](sqrt-2/phase158n3.py) checks each step at all 36 pairs $`(n, b)`$ with $`n \equiv 3 \pmod 8`$ below 200, 24 at primes: the identity at two points off $`\tau`$, $`e`$ and $`m \bmod 4`$ and the congruence at every $`\ell \bmod 16f`$, $`S_8(\ell) = S_8(0)\, \mathbf e(\ell/4)`$ summed exactly, $`F(\tau) = i\,\Theta_n(w)`$ with (157), and the phase at the 32 with $`\Theta_n(w) \ne 0`$. Its controls, $`-i\chi(2f)`$ and no $`i`$, fail at all 36 and 32. At odd $`b`$ the congruence and the sum hold at only 18 of 36.
+
+[Sqrt2/Law158Three.lean](../lean/ThetaLaws/Sqrt2/Law158Three.lean) proves $`e \equiv 3`$ and $`m \equiv 2 \pmod 4`$, the congruence times $`e n^2`$, and that the unit is $`-i\chi_{-4}(y)`$, at every $`x`$, $`y`$ odd with $`\gcd(x, y) = 1`$, with the laws of the Jacobi symbol as hypotheses. Poisson summation and the sign of the Gauss sum are cited.
 
 ## The phase of law (159)
 

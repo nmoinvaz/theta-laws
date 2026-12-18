@@ -1,5 +1,6 @@
 import ThetaLaws.Sqrt2.Law157
 import ThetaLaws.Sqrt2.Law158
+import ThetaLaws.Sqrt2.Law158Three
 import ThetaLaws.Sqrt2.Law159
 import ThetaLaws.Sqrt2.Law160
 
@@ -30,6 +31,13 @@ proves the rest at every `λ = x + y√-2` with `x` odd, `y ≠ 0` and `gcd(x, y
 * `law158_symbol`: `(2f/n) = (-2xy/n) = χ₈(x)`.
 * `law158_sigma`, `law158_phase`: `(2f/n) ζ = (-1)^{(n-1)/8}` at `x ≡ 1, 3 (mod 8)`.
 
+## The phase of (158) at `n ≡ 3 (mod 8)` (`ThetaLaws/Sqrt2/Law158Three.lean`), `y` odd, `b ≡ 0 (mod 8)`
+
+* `law158_three_e`, `law158_three_m`: `e ≡ 3` and `m ≡ 2 (mod 4)`.
+* `law158_three_twoadic`: `16f ∣ e n² (ℓ²(e - ē b'²) - 4fℓ(ē b' + 1))`, so the sum mod `8f` of the Poisson step for
+  `Σ χ(k) i^k e(k²z/4)` is `C₀ e(ℓ/4)`.
+* `law158_three_phase`: `-i χ(2f) ζ = -i χ₋₄(y)`, so `Θ_n(w)² = -i χ₋₄(y) λ |Θ_n(w)|²/√n`.
+
 ## The phase of (159) (`ThetaLaws/Sqrt2/Law159.lean`), `b` and `y` odd
 
 * `law159_e`: `e = Im ν ≡ 1 (mod 4)`, so the cube of `θ₀`'s multiplier matches `T`'s.
@@ -45,7 +53,7 @@ proves the rest at every `λ = x + y√-2` with `x` odd, `y ≠ 0` and `gcd(x, y
 
 ## Not formalized
 
-Shimura's transformation formula, Poisson summation, the laws of the Jacobi symbol (the fields of `Jacobi`),
-(158) at `n ≡ 3 (mod 8)`, and for (160) the division polynomial, the formal group, Deuring's theorem and the
+Shimura's transformation formula, Poisson summation, the sign of the Gauss sum, the laws of the Jacobi symbol (the
+fields of `Jacobi`), and for (160) the division polynomial, the formal group, Deuring's theorem and the
 Grössencharakter.
 -/

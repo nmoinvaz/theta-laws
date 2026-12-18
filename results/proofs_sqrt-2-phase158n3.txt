@@ -1,0 +1,6 @@
+squarefree n ≡ 3 mod 8 below 200, b ≡ 0 mod 8: 36 (n, b), 24 at primes
+(a) F(Mz)/G(Mz) = iχ(2f) n^(−1/2) F(z)/G(n²z) at two points: 36 (control −iχ(2f): 0)
+(b) e ≡ 3, m ≡ 2 mod 4, and the congruence mod 16f at every ℓ: 36 (control, b odd: 18)
+(c) the part mod 8f is C₀ e(ℓ/4) at every ℓ, summed exactly: 36 (control, b odd: 18)
+(d) Θ_n(w) = −iF(τ) and G(τ) = χ₋₈(x) λ θ₄(√−2): 36
+(e) Θ_n(w)² = −iχ₋₄(y) λ |Θ_n(w)|²/√n: 32 of the 32 with Θ_n(w) ≠ 0 (control, no i: 0); Θ_n(w) = 0 at 4
