@@ -321,6 +321,16 @@ Divide $`U`$ by $`f G^{M+h}`$ with $`G`$ of (168), or by $`\theta_3^{4(M+h)+1}/4
 
 [Law172.lean](../lean/ThetaLaws/Sqrt2/Law172.lean) formalizes Steps 1 and 2 in a ring with a derivation where $`2h + 1 = 0`$: the induction step for any $`P`$, and the bases from Fermat's $`D^{h+1} f = \varepsilon Df`$ and $`D^h f = \varepsilon f`$ through the factor $`\kappa + 2n - 2`$ of (169). Steps 3 and 4 are cited.
 
+## Law (174)
+
+The proof of (172) applies with these changes.
+
+*Over $`\mathbb Q(\sqrt{-3})`$.* $`f = F_b = \eta(3\tau)^3`$ or $`F_c = a\eta/6`$, both of weight 3/2, so $`\delta = 1`$, with $`a, b, c`$ the cubic theta functions of [cubic.md](cubic.md#law-47). From the Borweins' $`b(q) = \bigl(3a(q^3) - a(q)\bigr)/2`$ and $`c(q) = \bigl(a(q^{1/3}) - a(q)\bigr)/2`$, with $`b = \eta(\tau)^3/\eta(3\tau)`$ and $`c = 3\eta(3\tau)^3/\eta(\tau)`$, $`a\eta = \eta(\tau/3)^3 + 3\eta(3\tau)^3`$. So both are $`\sum_m a_m\, m\, q^{m^2/24}`$, and Step 1 gives $`f_{[h]} \equiv 24^{-h} f`$ for both. Step 2 is that of (47): $`\mathcal D^{[n]} F_b = b_n(t)\, G^n F_b`$ and $`\mathcal D^{[n]} F_c = c_n(t)\, G^n F_b`$, with $`t = a/2c`$ and $`G = c^2/6`$. $`E_4 = a(a^3 + 8c^3)`$ and $`E_6 = a^6 - 20a^3c^3 - 8c^6`$, so in Step 3 every form is a homogeneous polynomial in $`a`$ and $`c`$ with $`p`$-integral coefficients, and the modulus is $`E_{p-1}/c^{p-1}`$ written in $`t`$. By Step 1, $`b_h \equiv 24^{-h} 6^h\, E_{p-1}/c^{p-1}`$, so $`b_h`$ is the modulus up to a constant. At $`\rho_3`$, $`t = 0`$ and $`j = 0`$, supersingular at $`p \equiv 2 \pmod 3`$.
+
+*Over $`\mathbb Q(\sqrt{-7})`$.* $`f = B = \sum_{n \text{ odd} > 0} q^{n^2/8}`$, of weight 1/2, so $`\delta = 0`$ and Step 1 gives $`\varepsilon = 8^{-h}`$. Rodriguez Villegas and Zagier, §7, give Step 2: $`f_{[n]} = 2(A/21)^n B\, b_n(x)`$ with $`x = 441 B^8/A^2 + 7/64`$, and the modular forms on $`\Gamma_0(2)`$ are $`\mathbb C[A, B^8]`$. The modulus is $`E_{p-1}/A^h`$ written in $`x`$. At $`z_0 = (1 + \sqrt{-7})/2`$, $`x = 0`$, which fixes 441, and $`j = -3375`$, supersingular at the $`p`$ inert in $`\mathbb Q(\sqrt{-7})`$.
+
+The rest is Steps 3 and 4 and Katz's theorem as for (172). [rvz_shift.py](../laws/rvz_shift.py) checks (174) in $`\mathbb F_p[x]`$ for $`p < 102`$, that $`b_h`$ is a multiple of the Hesse polynomial $`H_3`$, so that $`H_3`$ is the modulus up to a constant for those $`p`$, and the values at $`x = 0`$ for the inert $`p < 400`$.
+
 ## Law (160)
 
 Let $`f(X) = X^3 + 4X^2 + 2X`$, with roots $`0`$ and $`e_{1,2} = -2 \pm \sqrt2`$ and 2-torsion points $`T = (0, 0)`$, $`T_{1,2} = (e_{1,2}, 0)`$. Let $`\lambda`$ be primitive of odd norm $`n`$, $`m = (n-1)/2`$, $`H`$ a half of $`E[\lambda] \setminus 0`$ and $`B(X) = \prod_{P \in H} (X - x(P))`$, so $`R = \prod_P x(P) = (-1)^m B(0)`$.
