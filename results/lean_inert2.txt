@@ -1,0 +1,25 @@
+# lean/ThetaLaws/Inert2.lean: build timing and axioms
+
+Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Elaborated on its own,
+`cd lean && lake env lean ThetaLaws/Inert2.lean`, on an M5 with 10 cores, at load average 1.70 2.31 2.30
+from other work:
+
+| Module | Content | Wall | CPU |
+|---|---|---|---|
+| Inert2 | (177) at d = 11, 19, 43, 67, 163: the lines, the ideal nZ + β₀Z, N(α) = 4n N(γ), the phase mod 2m and the need for (-1)^t, the multiplicativity of (·/d) by Euler's criterion and (2(2mj + kn'x)/d) = (j/d), the Gauss sum of χ₋d mod X^d - 1, the expansion for N ≤ 300 by decide +kernel, the constants | 28.8 s | 29.2 s |
+
+Axioms (`#print axioms`):
+
+| Theorem | Axioms |
+|---|---|
+| line_member, ideal_mul, line_norm, even_mul_succ, line_phase, line_weight | propext, Classical.choice, Quot.sound |
+| leg_mul | propext, Quot.sound |
+| odd_mul, leg_emod | propext |
+| line_phase_sign, leg_congr, mul_11, mul_19, mul_43, mul_67, mul_163, four_11_163, gauss_sq, chi_sum, expansion_coeffs, exponent_line | none |
+
+Mutants, each in a copy of the module: (1 - u) for (1 + u) in line_member, (b - 1)b for (b + 1)b in
+ideal_mul, 2n for 4n in line_norm, line_phase without mt, (2mj + kn'x/d) for (2(2mj + kn'x)/d) in
+line_weight, (a/d) for (a/d)(b/d) in mulOK, 1 + d for 1 - d in gauss_sq, 1 for 0 in chi_sum, Σ_{δ ∣ N} for
+2 Σ_{δ ∣ N} in the expansion, and 2 for 1 in exponent_line. All ten fail to compile: those of line_member,
+ideal_mul, line_phase and line_weight at a type or a rewrite, that of line_norm at grind, and the rest
+at a counterexample by decide. line_phase_sign proves that the claim of the line_phase mutant is false.

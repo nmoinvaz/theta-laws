@@ -15,6 +15,7 @@ import ThetaLaws.Eta27
 import ThetaLaws.Congruent
 import ThetaLaws.Sqrt2
 import ThetaLaws.Sqrt7
+import ThetaLaws.Inert2
 
 /-!
 # The finite arithmetic behind law (19)
@@ -110,6 +111,12 @@ of the sign of `Q_n`, and the matrix of Step 3 and the constants of Step 6 of (1
 
 `ThetaLaws/Sqrt7.lean` proves the finite steps of the `L` line over `ℚ(√-7)`: the lines, the norm and phase of
 the Poisson step, the weight, the Gauss sum of `χ₋₇` mod `X⁷ - 1`, and the expansion's coefficients for `N ≤ 300`.
+
+## Law (177)
+
+`ThetaLaws/Inert2.lean` proves the finite steps of the `L` line over the five fields of class number 1 where 2 is
+inert: the ideal of the Poisson step, its norm and phase mod `2m`, the multiplicativity of `(·/d)` and the weight,
+the Gauss sum of `χ_{-d}` mod `X^d - 1`, and the expansion's coefficients for `N ≤ 300`, at `d = 11, 19, 43, 67, 163`.
 
 ## Laws (157)–(160) and (162)
 

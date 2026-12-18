@@ -15,6 +15,7 @@ Lean does not check that a theorem's hypotheses can be met together; if nothing 
 - Cubic: the hypotheses of the Poisson phase step hold at $`p = 13`$; those of (47) hold in $`\mathbb{Z}`$ with the zero derivation.
 - Congruent: no model of `Jacobi`, which would be a proof of quadratic reciprocity. [jacobi.py](../proofs/multiplier/jacobi.py) tests its seven formal statements against the symbol built from Legendre symbols, each with a corrupted copy that fails, the four laws of `GSym` against $`(\mathrm{Re}\,\alpha + r\, \mathrm{Im}\,\alpha / n)`$ with $`r \equiv -x/y \pmod n`$, the three laws of `QSym` against Euler's criterion mod $`\pi`$, and the four laws of `WSym` against $`(\alpha_a + w\, \alpha_b / p)`$ with $`w \equiv -a/b \pmod p`$.
 - Sqrt2: the same `Jacobi`. Part 5 of [jacobi.py](../proofs/multiplier/jacobi.py), [phase158.py](../proofs/sqrt-2/phase158.py), [phase158n3.py](../proofs/sqrt-2/phase158n3.py), [phase159.py](../proofs/sqrt-2/phase159.py), [phase163.py](../proofs/sqrt-2/phase163.py), [phase164.py](../proofs/sqrt-2/phase164.py) and [division160.py](../proofs/sqrt-2/division160.py) test the statements of (157)–(160) and (162)–(164) as Lean states them, and [roots161.py](../proofs/sqrt-2/roots161.py) the table of Law161 against the congruence it encodes, at 912 pairs.
+- Inert2: the hypotheses of the phase step hold at $`m = 3`$, the model of `line_phase_sign`, and those of the weight at $`m = 1`$.
 
 The other hypotheses are not shown consistent.
 
@@ -70,6 +71,10 @@ Shimura's transformation formula and its form for $`\theta_0(z) - \theta_0(4z)`$
 ## Law (176)
 
 [Sqrt7.lean](../lean/ThetaLaws/Sqrt7.lean) maps each theorem to its step of [sqrt-7-lines.md](../proofs/sqrt-7-lines.md): the membership of the lines, the norm $`N(\alpha) = 8n\, N(\gamma)`$ and the phase mod $`2m`$ of the Poisson step, the weight $`(2mj + kn'x/7) = (j/7)`$, the Gauss sum of $`\chi_{-7}`$ as $`g^2 = -7 + \Phi_7`$ and $`g(X^\nu) = (\nu/7)\, g`$ in $`\mathbb Z[X]/(X^7 - 1)`$, the coefficients of the expansion for $`N \le 300`$, and the constants, with Rodriguez Villegas and Yang's $`\kappa`$. Hecke's limit, the sign of the Gauss sum, Lipschitz's formula and Poisson summation are hypotheses. [lean_sqrt7.txt](../results/lean_sqrt7.txt) has the axioms, the build time and the mutants.
+
+## Law (177)
+
+[Inert2.lean](../lean/ThetaLaws/Inert2.lean) maps each theorem to its step of [inert-2-lines.md](../proofs/inert-2-lines.md), at $`d = 11, 19, 43, 67, 163`$: the membership of the lines, the ideal $`n\mathbb Z + \beta_0\mathbb Z`$, the norm $`N(\alpha) = 4n\, N(\gamma)`$ and the phase mod $`2m`$ of the Poisson step, with a counterexample without the sign $`(-1)^t`$, the multiplicativity of $`(\cdot/d)`$ by Euler's criterion and the weight $`(2(2mj + kn'x)/d) = (j/d)`$, the Gauss sum of $`\chi_{-d}`$ as $`g^2 = -d + \sum_s X^s`$ in $`\mathbb Z[X]/(X^d - 1)`$, the coefficients of the expansion for $`N \le 300`$, and the constants. Hecke's limit, the sign of the Gauss sum, Lipschitz's formula, Poisson summation and $`(m/d) = 1`$ by quadratic reciprocity are hypotheses. [lean_inert2.txt](../results/lean_inert2.txt) has the axioms, the build time and the mutants.
 
 ## Law (47)
 

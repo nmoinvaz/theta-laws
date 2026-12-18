@@ -1,0 +1,45 @@
+d = 11: E = [0, -1, 1, -7, 10], conductor 121; a_p = ψ(π) + ψ(π̄) at 93 of the 93 primes p < 500
+  n = 3: 2 lines (0 mixed); expansions at 2, with x + 2m (control) at 0 of 2; Poisson sums at 2, with Θ for conj Θ (control) at 0 of 0, without (−4/k) (control) at 0 of 2; per-line identities at 2, with ε = 1 (control) at 0 of 2
+  n = 5: 4 lines (0 mixed); expansions at 4, with x + 2m (control) at 0 of 4; Poisson sums at 4, with Θ for conj Θ (control) at 0 of 2, without (−4/k) (control) at 0 of 4; per-line identities at 4, with ε = 1 (control) at 0 of 4
+  n = 23: 22 lines (0 mixed); expansions at 22, with x + 2m (control) at 0 of 21; Poisson sums at 22, with Θ for conj Θ (control) at 0 of 20, without (−4/k) (control) at 0 of 22; per-line identities at 22, with ε = 1 (control) at 0 of 22
+  n = 31: 30 lines (0 mixed); expansions at 30, with x + 2m (control) at 0 of 29; Poisson sums at 30, with Θ for conj Θ (control) at 0 of 28, without (−4/k) (control) at 0 of 30; per-line identities at 30, with ε = 1 (control) at 0 of 30
+  n = 15 = 3·5: 8 lines (4 mixed); expansions at 8, with x + 2m (control) at 0 of 8; Poisson sums at 8, with Θ for conj Θ (control) at 0 of 4, without (−4/k) (control) at 0 of 8; per-line identities at 8, with ε = 1 (control) at 0 of 8
+  n = 69 = 3·23: 44 lines (22 mixed); expansions at 44, with x + 2m (control) at 0 of 43; Poisson sums at 44, with Θ for conj Θ (control) at 0 of 40, without (−4/k) (control) at 0 of 44; per-line identities at 44, with ε = 1 (control) at 0 of 44
+  n = 115 = 5·23: 88 lines (24 mixed); expansions at 88, with x + 2m (control) at 0 of 87; Poisson sums at 88, with Θ for conj Θ (control) at 0 of 84, without (−4/k) (control) at 0 of 88; per-line identities at 88, with ε = 1 (control) at 0 of 88
+  n = 23: 21 characters nontrivial at each prime (11 odd); the line at 21 (10 with both sides 0), the Hecke step at 21; worst functional equation 2^-45; ϑ_φ̄ (control) at 0 of 10, θ_φ (control) at 0 of 21
+  n = 15: 3 characters nontrivial at each prime (1 odd); the line at 3 (2 with both sides 0), the Hecke step at 3; worst functional equation 2^-43; ϑ_φ̄ (control) at 0 of 0, θ_φ (control) at 0 of 3
+  n = 69: 21 characters nontrivial at each prime (10 odd); the line at 21 (11 with both sides 0), the Hecke step at 21; worst functional equation 2^-40; ϑ_φ̄ (control) at 0 of 10, θ_φ (control) at 0 of 21
+  φ = (·/n) against L(E⁽ⁿ*⁾, 1) of PARI's twist, at the 58 split squarefree n < 400: 58 of 58 (29 with L = 0)
+d = 19: E = [0, 0, 1, -38, 90], conductor 361; a_p = ψ(π) + ψ(π̄) at 93 of the 93 primes p < 500
+  n = 5: 4 lines (0 mixed); expansions at 4, with x + 2m (control) at 0 of 4; Poisson sums at 4, with Θ for conj Θ (control) at 0 of 2, without (−4/k) (control) at 0 of 4; per-line identities at 4, with ε = 1 (control) at 0 of 4
+  n = 7: 6 lines (0 mixed); expansions at 6, with x + 2m (control) at 0 of 6; Poisson sums at 6, with Θ for conj Θ (control) at 0 of 4, without (−4/k) (control) at 0 of 6; per-line identities at 6, with ε = 1 (control) at 0 of 6
+  n = 11: 10 lines (0 mixed); expansions at 10, with x + 2m (control) at 0 of 10; Poisson sums at 10, with Θ for conj Θ (control) at 0 of 8, without (−4/k) (control) at 0 of 10; per-line identities at 10, with ε = 1 (control) at 0 of 10
+  n = 17: 16 lines (0 mixed); expansions at 16, with x + 2m (control) at 0 of 16; Poisson sums at 16, with Θ for conj Θ (control) at 0 of 14, without (−4/k) (control) at 0 of 16; per-line identities at 16, with ε = 1 (control) at 0 of 16
+  n = 35 = 5·7: 24 lines (8 mixed); expansions at 24, with x + 2m (control) at 0 of 23; Poisson sums at 24, with Θ for conj Θ (control) at 0 of 20, without (−4/k) (control) at 0 of 24; per-line identities at 24, with ε = 1 (control) at 0 of 24
+  n = 55 = 5·11: 40 lines (12 mixed); expansions at 40, with x + 2m (control) at 0 of 39; Poisson sums at 40, with Θ for conj Θ (control) at 0 of 36, without (−4/k) (control) at 0 of 40; per-line identities at 40, with ε = 1 (control) at 0 of 40
+  n = 23: 21 characters nontrivial at each prime (11 odd); the line at 21 (10 with both sides 0), the Hecke step at 21; worst functional equation 2^-44; ϑ_φ̄ (control) at 0 of 10, θ_φ (control) at 0 of 21
+  n = 35: 15 characters nontrivial at each prime (7 odd); the line at 15 (8 with both sides 0), the Hecke step at 15; worst functional equation 2^-46; ϑ_φ̄ (control) at 0 of 6, θ_φ (control) at 0 of 15
+  φ = (·/n) against L(E⁽ⁿ*⁾, 1) of PARI's twist, at the 54 split squarefree n < 400: 54 of 54 (27 with L = 0)
+d = 43: E = [0, 0, 1, -860, 9707], conductor 1849; a_p = ψ(π) + ψ(π̄) at 93 of the 93 primes p < 500
+  n = 11: 10 lines (0 mixed); expansions at 10, with x + 2m (control) at 0 of 10; Poisson sums at 10, with Θ for conj Θ (control) at 0 of 8, without (−4/k) (control) at 0 of 10; per-line identities at 10, with ε = 1 (control) at 0 of 10
+  n = 13: 12 lines (0 mixed); expansions at 12, with x + 2m (control) at 0 of 12; Poisson sums at 12, with Θ for conj Θ (control) at 0 of 10, without (−4/k) (control) at 0 of 12; per-line identities at 12, with ε = 1 (control) at 0 of 12
+  n = 17: 16 lines (0 mixed); expansions at 16, with x + 2m (control) at 0 of 16; Poisson sums at 16, with Θ for conj Θ (control) at 0 of 14, without (−4/k) (control) at 0 of 16; per-line identities at 16, with ε = 1 (control) at 0 of 16
+  n = 143 = 11·13: 120 lines (20 mixed); expansions at 120, with x + 2m (control) at 0 of 119; Poisson sums at 120, with Θ for conj Θ (control) at 0 of 116, without (−4/k) (control) at 0 of 120; per-line identities at 120, with ε = 1 (control) at 0 of 120
+  n = 11: 9 characters nontrivial at each prime (5 odd); the line at 9 (5 with both sides 0), the Hecke step at 9; worst functional equation 2^-45; ϑ_φ̄ (control) at 0 of 4, θ_φ (control) at 0 of 8
+  n = 13: 11 characters nontrivial at each prime (6 odd); the line at 11 (5 with both sides 0), the Hecke step at 11; worst functional equation 2^-44; ϑ_φ̄ (control) at 0 of 6, θ_φ (control) at 0 of 11
+  φ = (·/n) against L(E⁽ⁿ*⁾, 1) of PARI's twist, at the 48 split squarefree n < 400: 48 of 48 (27 with L = 0)
+d = 67: E = [0, 0, 1, -7370, 243528], conductor 4489; a_p = ψ(π) + ψ(π̄) at 93 of the 93 primes p < 500
+  n = 17: 16 lines (0 mixed); expansions at 16, with x + 2m (control) at 0 of 16; Poisson sums at 16, with Θ for conj Θ (control) at 0 of 14, without (−4/k) (control) at 0 of 16; per-line identities at 16, with ε = 1 (control) at 0 of 16
+  n = 19: 18 lines (0 mixed); expansions at 18, with x + 2m (control) at 0 of 18; Poisson sums at 18, with Θ for conj Θ (control) at 0 of 16, without (−4/k) (control) at 0 of 18; per-line identities at 18, with ε = 1 (control) at 0 of 18
+  n = 23: 22 lines (0 mixed); expansions at 22, with x + 2m (control) at 0 of 22; Poisson sums at 22, with Θ for conj Θ (control) at 0 of 20, without (−4/k) (control) at 0 of 22; per-line identities at 22, with ε = 1 (control) at 0 of 22
+  n = 323 = 17·19: 288 lines (32 mixed); expansions at 288, with x + 2m (control) at 0 of 287; Poisson sums at 288, with Θ for conj Θ (control) at 0 of 284, without (−4/k) (control) at 0 of 288; per-line identities at 288, with ε = 1 (control) at 0 of 288
+  n = 17: 15 characters nontrivial at each prime (8 odd); the line at 15 (7 with both sides 0), the Hecke step at 15; worst functional equation 2^-47; ϑ_φ̄ (control) at 0 of 8, θ_φ (control) at 0 of 15
+  n = 19: 17 characters nontrivial at each prime (9 odd); the line at 17 (10 with both sides 0), the Hecke step at 17; worst functional equation 2^-43; ϑ_φ̄ (control) at 0 of 6, θ_φ (control) at 0 of 15
+  φ = (·/n) against L(E⁽ⁿ*⁾, 1) of PARI's twist, at the 42 split squarefree n < 400: 42 of 42 (20 with L = 0)
+d = 163: E = [0, 0, 1, -2174420, 1234136692], conductor 26569; a_p = ψ(π) + ψ(π̄) at 93 of the 93 primes p < 500
+  n = 41: 40 lines (0 mixed); expansions at 40, with x + 2m (control) at 0 of 40; Poisson sums at 40, with Θ for conj Θ (control) at 0 of 38, without (−4/k) (control) at 0 of 40; per-line identities at 40, with ε = 1 (control) at 0 of 40
+  n = 43: 42 lines (0 mixed); expansions at 42, with x + 2m (control) at 0 of 42; Poisson sums at 42, with Θ for conj Θ (control) at 0 of 40, without (−4/k) (control) at 0 of 42; per-line identities at 42, with ε = 1 (control) at 0 of 42
+  n = 47: 46 lines (0 mixed); expansions at 46, with x + 2m (control) at 0 of 46; Poisson sums at 46, with Θ for conj Θ (control) at 0 of 44, without (−4/k) (control) at 0 of 46; per-line identities at 46, with ε = 1 (control) at 0 of 46
+  n = 1763 = 41·43: 1680 lines (80 mixed); expansions at 1680, with x + 2m (control) at 0 of 1679; Poisson sums at 1680, with Θ for conj Θ (control) at 0 of 1676, without (−4/k) (control) at 0 of 1680; per-line identities at 1680, with ε = 1 (control) at 0 of 1680
+  n = 41: 39 characters nontrivial at each prime (20 odd); the line at 39 (19 with both sides 0), the Hecke step at 39; worst functional equation 2^-40; ϑ_φ̄ (control) at 0 of 20, θ_φ (control) at 0 of 39
+  φ = (·/n) against L(E⁽ⁿ*⁾, 1) of PARI's twist, at the 30 split squarefree n < 400: 30 of 30 (14 with L = 0)
