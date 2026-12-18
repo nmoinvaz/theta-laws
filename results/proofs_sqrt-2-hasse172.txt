@@ -4,3 +4,4 @@
 (d) D = −4: F_r = θ₃ (θ₃⁴/48)^r P_r(u) for r < 9: 9 of 9
 (e) H_p((√2 − 1)²) ≡ 0 at 42 of the 42 inert p < 400 of Q(√−2), at 0 of 35 split p (control); H_p(1/2) ≡ 0 at 40 of the 40 p ≡ 3 mod 4, at 0 of 37 p ≡ 1 mod 4 (control)
 (f) J!/(pt)! ≡ (j + t)! ≢ 0 mod p, J = j + t(p + 1), j + t < p, p < 60: 8595 of 8595
+(g) gcd(q⁽¹⁾_h, q⁽⁰⁾_(h+1)) = 1 at 76 of the 76 p with 5 ≤ p < 400, gcd(H_p((1 + u)/2), P_(h+1)) = 1 at 76 of 76; index h for h + 1 (control): 35 and 36 of 76

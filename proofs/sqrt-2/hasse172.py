@@ -18,15 +18,23 @@ by induction on M, and then moves the E₂ in P to E_(p+1) and divides by the Ha
 (e) The Hasse invariant at the CM points: H_p((√2 − 1)²) ≡ 0 mod p at the inert p < 400 of Q(√−2), and H_p(1/2) ≡ 0
     at the p ≡ 3 mod 4 below 400; the split p (control) give no zeros.
 (f) The factorial step: J!/(pt)! ≡ (j + t)! mod p for J = j + t(p + 1), j + t < p, p < 60.
+(g) Sharpness: gcd(q⁽¹⁾_h, q⁽⁰⁾_(h+1)) = 1 in F_p[y] and gcd(H_p((1 + u)/2), P_(h+1)) = 1 in F_p[u], as Katz's
+    Theorem 3.1 (E_(p−1) and E_(p+1) have no common zero mod p) implies, at 5 ≤ p < 400. Control: index h for h + 1.
 
 usage: uv run --with numpy --with cypari2 --with mpmath --with sympy python proofs/sqrt-2/hasse172.py
 """
 
 import math
+import os
+import sys
 
 import sympy as sp
 
 from recursion168 import mul, series_mod
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "laws"))
+from inert_taylor import hasse_u, romik_polys as romik_int  # noqa: E402
+from sqrt2_recursion import qpolys  # noqa: E402
 
 PRIMES = (5, 7, 11, 13, 17, 19, 23, 29, 31)
 
@@ -198,6 +206,42 @@ def part_f(top=60):
     return ok, tot
 
 
+def trim(a, p):
+    a = [c % p for c in a]
+    while a and a[-1] == 0:
+        a.pop()
+    return a
+
+
+def gcd_deg(a, b, p):
+    """degree of gcd(a, b) in F_p[x]"""
+    a, b = trim(a, p), trim(b, p)
+    while b:
+        inv = pow(b[-1], p - 2, p)
+        while a and len(a) >= len(b):
+            c, s = a[-1] * inv % p, len(a) - len(b)
+            for i, x in enumerate(b):
+                a[s + i] = (a[s + i] - c * x) % p
+            a = trim(a, p)
+        a, b = b, a
+    return len(a) - 1
+
+
+def part_g(top=400):
+    ps = [p for p in range(5, top) if all(p % q for q in range(2, int(p ** 0.5) + 1))]
+    q0, q1 = qpolys(top // 2 + 2, 0), qpolys(top // 2 + 2, 1)
+    R = romik_int(top // 2 + 2)
+    out = [0, 0, 0, 0]
+    for p in ps:
+        h = (p - 1) // 2
+        hu = hasse_u(p)
+        out[0] += gcd_deg(q1[h], q0[h + 1], p) == 0
+        out[1] += gcd_deg(hu, R[h + 1], p) == 0
+        out[2] += gcd_deg(q1[h], q0[h], p) == 0
+        out[3] += gcd_deg(hu, R[h], p) == 0
+    return len(ps), out
+
+
 def main():
     a, ac = part_a(), part_a(shift=1)
     print(f"(a) the induction step at 2h + 1 = 0, δ = 0, 1: {a}; 2M + δ for 2M + δ − 1 (control): {ac}")
@@ -213,6 +257,9 @@ def main():
           f"H_p(1/2) ≡ 0 at {z4} of the {n4} p ≡ 3 mod 4, at {s4} of {m4} p ≡ 1 mod 4 (control)")
     ok, tot = part_f()
     print(f"(f) J!/(pt)! ≡ (j + t)! ≢ 0 mod p, J = j + t(p + 1), j + t < p, p < 60: {ok} of {tot}")
+    n, g = part_g()
+    print(f"(g) gcd(q⁽¹⁾_h, q⁽⁰⁾_(h+1)) = 1 at {g[0]} of the {n} p with 5 ≤ p < 400, gcd(H_p((1 + u)/2), P_(h+1)) = 1 "
+          f"at {g[1]} of {n}; index h for h + 1 (control): {g[2]} and {g[3]} of {n}")
 
 
 if __name__ == "__main__":
