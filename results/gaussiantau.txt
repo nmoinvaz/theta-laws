@@ -1,0 +1,20 @@
+N = 5 = 5: 4 lines (0 mixed); i𝔟_u = 𝔟_(−u) at 4; E_w = E₀(𝔟_u) + E₀(𝔟_(−u)) at 4; expansions at 4, with +iχ₋₄(A₀) (control) at 0 of 4; Poisson sums at 4, with +iχ₋₄(A₀) (control) at 0 of 4; per-line identities at 4, with 2E₀(𝔟_u) (control) at 0 of 4
+N = 13 = 13: 12 lines (0 mixed); i𝔟_u = 𝔟_(−u) at 12; E_w = E₀(𝔟_u) + E₀(𝔟_(−u)) at 12; expansions at 12, with +iχ₋₄(A₀) (control) at 0 of 12; Poisson sums at 12, with +iχ₋₄(A₀) (control) at 0 of 12; per-line identities at 12, with 2E₀(𝔟_u) (control) at 0 of 12
+N = 17 = 17: 16 lines (0 mixed); i𝔟_u = 𝔟_(−u) at 16; E_w = E₀(𝔟_u) + E₀(𝔟_(−u)) at 16; expansions at 16, with +iχ₋₄(A₀) (control) at 0 of 15; Poisson sums at 16, with +iχ₋₄(A₀) (control) at 0 of 15; per-line identities at 16, with 2E₀(𝔟_u) (control) at 0 of 16
+N = 29 = 29: 28 lines (0 mixed); i𝔟_u = 𝔟_(−u) at 28; E_w = E₀(𝔟_u) + E₀(𝔟_(−u)) at 28; expansions at 28, with +iχ₋₄(A₀) (control) at 0 of 27; Poisson sums at 28, with +iχ₋₄(A₀) (control) at 0 of 27; per-line identities at 28, with 2E₀(𝔟_u) (control) at 0 of 28
+N = 37 = 37: 36 lines (0 mixed); i𝔟_u = 𝔟_(−u) at 36; E_w = E₀(𝔟_u) + E₀(𝔟_(−u)) at 36; expansions at 36, with +iχ₋₄(A₀) (control) at 0 of 35; Poisson sums at 36, with +iχ₋₄(A₀) (control) at 0 of 35; per-line identities at 36, with 2E₀(𝔟_u) (control) at 0 of 36
+N = 65 = 5 13: 48 lines (14 mixed); i𝔟_u = 𝔟_(−u) at 48; E_w = E₀(𝔟_u) + E₀(𝔟_(−u)) at 48; expansions at 48, with +iχ₋₄(A₀) (control) at 0 of 47; Poisson sums at 48, with +iχ₋₄(A₀) (control) at 0 of 47; per-line identities at 48, with 2E₀(𝔟_u) (control) at 0 of 48
+N = 85 = 5 17: 64 lines (18 mixed); i𝔟_u = 𝔟_(−u) at 64; E_w = E₀(𝔟_u) + E₀(𝔟_(−u)) at 64; expansions at 64, with +iχ₋₄(A₀) (control) at 0 of 63; Poisson sums at 64, with +iχ₋₄(A₀) (control) at 0 of 63; per-line identities at 64, with 2E₀(𝔟_u) (control) at 0 of 64
+N = 221 = 13 17: 192 lines (26 mixed); i𝔟_u = 𝔟_(−u) at 192; E_w = E₀(𝔟_u) + E₀(𝔟_(−u)) at 192; expansions at 192, with +iχ₋₄(A₀) (control) at 0 of 189; Poisson sums at 192, with +iχ₋₄(A₀) (control) at 0 of 189; per-line identities at 192, with 2E₀(𝔟_u) (control) at 0 of 192
+N = 25 = 5^2: 20 lines (4 mixed); i𝔟_u = 𝔟_(−u) at 20; E_w = E₀(𝔟_u) + E₀(𝔟_(−u)) at 20; expansions at 20, with +iχ₋₄(A₀) (control) at 0 of 19; Poisson sums at 20, with +iχ₋₄(A₀) (control) at 0 of 19; per-line identities at 20, with 2E₀(𝔟_u) (control) at 0 of 20
+N = 125 = 5^3: 100 lines (24 mixed); i𝔟_u = 𝔟_(−u) at 100; E_w = E₀(𝔟_u) + E₀(𝔟_(−u)) at 100; expansions at 100, with +iχ₋₄(A₀) (control) at 0 of 99; Poisson sums at 100, with +iχ₋₄(A₀) (control) at 0 of 99; per-line identities at 100, with 2E₀(𝔟_u) (control) at 0 of 100
+N = 169 = 13^2: 156 lines (12 mixed); i𝔟_u = 𝔟_(−u) at 156; E_w = E₀(𝔟_u) + E₀(𝔟_(−u)) at 156; expansions at 156, with +iχ₋₄(A₀) (control) at 0 of 153; Poisson sums at 156, with +iχ₋₄(A₀) (control) at 0 of 153; per-line identities at 156, with 2E₀(𝔟_u) (control) at 0 of 156
+N = 325 = 5^2 13: 240 lines (74 mixed); i𝔟_u = 𝔟_(−u) at 240; E_w = E₀(𝔟_u) + E₀(𝔟_(−u)) at 240; expansions at 240, with +iχ₋₄(A₀) (control) at 0 of 237; Poisson sums at 240, with +iχ₋₄(A₀) (control) at 0 of 237; per-line identities at 240, with 2E₀(𝔟_u) (control) at 0 of 240
+N = 289 = 17^2: 272 lines (16 mixed); i𝔟_u = 𝔟_(−u) at 272; E_w = E₀(𝔟_u) + E₀(𝔟_(−u)) at 272; expansions at 272, with +iχ₋₄(A₀) (control) at 0 of 267; Poisson sums at 272, with +iχ₋₄(A₀) (control) at 0 of 267; per-line identities at 272, with 2E₀(𝔟_u) (control) at 0 of 272
+N = 25 = 5^2: 8 even primitive Φ; π|θ_Φ(τ_N)|²/(4√2 N) = L(E₀ ⊗ Φ, 1) at 8 (4 with both sides 0); worst functional equation 2^-44; θ_Φ̄ (control) at 0 of 4
+N = 125 = 5^3: 40 even primitive Φ; π|θ_Φ(τ_N)|²/(4√2 N) = L(E₀ ⊗ Φ, 1) at 40 (20 with both sides 0); worst functional equation 2^-39; θ_Φ̄ (control) at 0 of 20
+N = 169 = 13^2: 72 even primitive Φ; π|θ_Φ(τ_N)|²/(4√2 N) = L(E₀ ⊗ Φ, 1) at 72 (36 with both sides 0); worst functional equation 2^-39; θ_Φ̄ (control) at 0 of 36
+N = 289 = 17^2: 128 even primitive Φ; π|θ_Φ(τ_N)|²/(4√2 N) = L(E₀ ⊗ Φ, 1) at 128 (64 with both sides 0); worst functional equation 2^-37; θ_Φ̄ (control) at 0 of 64
+real 12.72
+user 19.90
+sys 0.63

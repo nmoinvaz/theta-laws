@@ -17,6 +17,7 @@ import ThetaLaws.Sqrt2
 import ThetaLaws.Sqrt7
 import ThetaLaws.Sqrt7N
 import ThetaLaws.Powers
+import ThetaLaws.GaussianTau
 import ThetaLaws.Inert2
 import ThetaLaws.Gaussian
 
@@ -139,7 +140,9 @@ the Gauss sum of `χ_{-d}` mod `X^d - 1`, and the expansion's coefficients for `
 `ThetaLaws/Gaussian.lean` proves the finite steps of the `L` line over `ℚ(i)`: the lines and when their elements are
 primary, the ideal of the Poisson step and its norms, the cancellation of the odd frequencies, the phases at `b` odd,
 at `b` even with the sign `(-1)^t` and over all `k, l` with the orbit of `iα`, the expansion's coefficients for
-`N ≤ 300` at the four curves and Hecke's constants.
+`N ≤ 300` at the four curves and Hecke's constants. `ThetaLaws/GaussianTau.lean` proves the steps of its `θ(τ_N)` form at
+even characters: `i𝔟_u = 𝔟_{-u}`, the weight at odd `k`, and the phase of the Poisson step at `b` even, with models
+at every line of three `N`.
 
 ## Laws (157)–(160) and (162)
 

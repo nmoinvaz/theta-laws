@@ -84,6 +84,42 @@ Summing against $`\varphi`$ gives the claim. ∎
 
 $`T'_u = T'_{-u}`$, as $`k \mapsto -k`$ keeps the class, so $`E_2(\mathfrak b_u) = E_2(\mathfrak b_{-u})`$ and $`L(E_2 \otimes \varphi, 1) = 0`$ at odd $`\varphi`$, where $`\theta_\varphi = 0`$. At $`\varphi = (\cdot/n)`$, $`\varphi(\bar\beta/\beta) = (N\beta/n)`$, the character of $`\mathbb Q(\sqrt n)`$, so $`E_\kappa \otimes \varphi = E_\kappa^{(n)}`$: $`y^2 = x^3 - n^2x`$ at $`\kappa = 0`$, the congruent number curve, and $`y^2 = x^3 + n^2x`$ at $`\kappa = 2`$, isogenous to $`y^2 = x^3 - 4n^2x`$.
 
+## The θ(τ_n) form at even φ
+
+At $`b`$ even, $`8w = (b + i)/(2n^2)`$ is the $`\tau_n`$ of (3), and the claim is
+
+```math
+L(E_0 \otimes \varphi, 1) = \frac{\pi\, |\theta_\varphi(8w)|^2}{4\sqrt2\, n} \quad (b \text{ even}, \ \varphi \text{ even}).
+```
+
+**Rotation.** $`\bar\beta \equiv u\beta \pmod q`$ gives $`\overline{i\beta} = -i\bar\beta \equiv -u \cdot i\beta`$, so $`i\mathfrak b_u = \mathfrak b_{-u}`$. As $`1/\overline{i\beta} = i/\bar\beta`$,
+
+```math
+E_0(\mathfrak b_u) + E_0(\mathfrak b_{-u}) = \sum_{\beta \in \mathfrak b_u} \frac{[\beta \text{ primary}] + i\, [i\beta \text{ primary}]}{\bar\beta}.
+```
+
+**Expansion.** With $`\beta = mj + kn'(x + i)`$, $`i\beta = -kn' + (mj + kn'x)\, i`$ is primary exactly when $`k`$ is odd and $`j \equiv x \pmod 4`$. The class of $`j`$ is the same at $`k \equiv 1`$ and $`k \equiv 3 \pmod 4`$, so Hecke's constant gets nothing from odd $`k`$. By Lipschitz, $`\sum_{j \equiv x \ (4)} 1/(j + kz) = \tfrac\pi4 \cot\tfrac{\pi(x + kz)}{4}`$, and the terms at $`\pm k`$ give $`\pi\, \chi(x) \sum_{rk = N} \chi(r)`$ at $`e^{2\pi i Nz/4}`$, for odd $`k`$ and $`N`$. So the odd $`k`$ give $`\tfrac\pi4 \chi(x)\, \Theta_{\mathrm{odd}}(z/4)`$, with $`\Theta_{\mathrm{odd}}`$ the part of $`\Theta`$ at odd norms, and with the expansion of $`E_0`$,
+
+```math
+\frac{4m}{\pi} \big(E_0(\mathfrak b_u) + E_0(\mathfrak b_{-u})\big) = \overline{\Theta(z/2) - i\chi(x)\, \Theta_{\mathrm{odd}}(z/4)}.
+```
+
+**Poisson at $`b`$ even.** The sum for $`T'_u`$ over $`M, t`$ is as at $`b`$ odd. Now $`c`$ is odd, so $`i\alpha`$ has $`M' \equiv t \pmod 2`$ and the odd $`M`$ stay. $`\alpha`$ runs over $`\mu\mathbb Z[i]`$ once, $`N(\alpha) = n\, N(\gamma)`$ with $`N(\gamma) = nct^2 - 2bMt + nM^2`$, and the Gaussian is $`e^{-2\pi\, \mathrm{Im}(z/4) N(\gamma)}`$.
+
+- $`l \equiv \bar v t \pmod m`$ with $`v = (u - 1)/n'`$, so $`s = (2\bar v + n')t + mK`$, with $`K`$ even as $`s \equiv t \pmod 2`$. $`2\bar v + n' \equiv -hn' \pmod m`$, so $`n'xb - 2\bar v - n' = mR`$ with $`R`$ odd, as $`b`$ is even.
+- Then $`2Ms + n'x\, N(\gamma) = mY`$ with $`Y = 2MK + n'^2x(ct^2 + M^2) - 2RMt`$. As $`c \equiv 1 \pmod 4`$, $`Y \equiv 0 \pmod 4`$ at $`t \equiv M \pmod 2`$ and $`Y \equiv x`$ otherwise, while $`N(\gamma) \equiv t + M \pmod 2`$.
+- So the phase $`e^{\pi i M s/m}`$ is $`i^Y e^{-2\pi i\, \mathrm{Re}(z/4) N(\gamma)}`$, with $`i^Y = 1`$ at even $`N(\gamma)`$ and $`i^x = i\chi(x)`$ at odd $`N(\gamma)`$. The even norms give $`\overline{\Theta(z/2)}`$.
+
+So $`T'_u = (n/(\sqrt2\, m))\, \overline{\Theta(z/2) - i\chi(x)\, \Theta_{\mathrm{odd}}(z/4)}`$, and at every line
+
+```math
+T'_u = \frac{2\sqrt2\, n}{\pi} \big(E_0(\mathfrak b_u) + E_0(\mathfrak b_{-u})\big) \quad (b \text{ even}).
+```
+
+At even $`\varphi`$, $`\varphi(-u) = \varphi(u)`$, so $`\sum_u \varphi(u)\, T'_u = (4\sqrt2\, n/\pi)\, L(E_0 \otimes \varphi, 1)`$. ∎
+
+By (180) the same steps hold at every conductor $`N`$ built from primes $`\equiv 1 \pmod 4`$, for $`\Phi`$ primitive mod $`N`$, with the lines $`m\mathbb Z + (A_0 + n'i)\mathbb Z`$ of [power-lines.md](power-lines.md) and $`A_0`$ for $`n'x`$.
+
 ## Checks
 
 [gaussianlines.py](../laws/gaussianlines.py), output in [gaussianlines.txt](../results/gaussianlines.txt):
@@ -93,8 +129,15 @@ $`T'_u = T'_{-u}`$, as $`k \mapsto -k`$ keeps the class, so $`E_2(\mathfrak b_u)
 - The line against PARI at every character of six $`n`$, 134 at each curve, and the Hecke step at all. Both sides are 0 at 73, 134, 72 and 6 of them.
 - At $`\varphi = (\cdot/n)`$, against $`L(E_\kappa^{(n)}, 1)`$ of PARI's twist, at all 47 squarefree $`n < 400`$ with every prime $`\equiv 1 \pmod 4`$, at each curve.
 - At the two quartic $`\varphi`$ mod each prime $`p \equiv 1 \pmod 4`$ below 400, the pair of values at $`\kappa = 0`$ against $`L(1)`$ of $`y^2 = x^3 - px`$ and $`y^2 = x^3 - p^3x`$, and at $`\kappa = 2`$ against $`y^2 = x^3 + px`$ and $`y^2 = x^3 + p^3x`$: 37 of 37 at each.
-- At the 66 even $`\varphi`$ of those six $`n`$, $`L(E_0 \otimes \varphi, 1) = \pi\, |\theta_\varphi(\tau_n)|^2/(4\sqrt2\, n)`$ with $`\tau_n`$ of (3). That form is checked, not proved.
+- At the 66 even $`\varphi`$ of those six $`n`$, $`L(E_0 \otimes \varphi, 1) = \pi\, |\theta_\varphi(\tau_n)|^2/(4\sqrt2\, n)`$ with $`\tau_n`$ of (3).
 
 Controls, counted where they predict a different value: $`x + m`$ for $`x`$ in the expansion, $`\Theta`$ for $`\overline\Theta`$ in the Poisson sum, $`T_u`$ at $`b`$ even for $`b`$ odd in the line, $`S_{\bar\varphi}`$ for $`S_\varphi`$, and $`\theta_\varphi(w)`$ for $`S_\varphi(w)`$ against PARI. Each holds at none.
 
-[Gaussian.lean](../lean/ThetaLaws/Gaussian.lean) proves the membership of the lines and when their elements are primary, that $`n\mathbb Z + \beta_0\mathbb Z`$ is an ideal and its norms, the cancellation of odd $`M`$ by $`\pm\alpha`$ and by $`i\alpha`$, and the phases of the three Poisson sums. Counterexamples show that the phase at $`b`$ odd needs $`x`$ odd and that at $`b`$ even needs $`(-1)^t`$. It proves the coefficients of the four expansions for $`N \le 300`$, with $`\Theta'(v) = \Theta(2v + \tfrac12)`$, Hecke's constants and the constants.
+[gaussiantau.py](../laws/gaussiantau.py), output in [gaussiantau.txt](../results/gaussiantau.txt), checks the $`\theta(\tau_n)`$ form at every conductor of (180):
+
+- $`i\mathfrak b_u = \mathfrak b_{-u}`$, the paired sum, its expansion, the Poisson sum at $`b`$ even and the per-line identity at all 1,188 lines of 13 $`N`$, 188 of them mixed. Five $`N`$ have a square factor: 25, 125, 169, 289 and $`325 = 5^2 \cdot 13`$.
+- The form against PARI at all 248 even primitive $`\Phi`$ mod 25, 125, 169 and 289, with both sides 0 at 124.
+
+Controls, counted where they predict a different value: $`+i\chi`$ for $`-i\chi`$ in the expansion and the Poisson sum, $`2E_0(\mathfrak b_u)`$ for $`E_0(\mathfrak b_u) + E_0(\mathfrak b_{-u})`$ in the line, and $`\theta_{\bar\Phi}`$ for $`\theta_\Phi`$ against PARI. Each holds at none.
+
+[Gaussian.lean](../lean/ThetaLaws/Gaussian.lean) proves the membership of the lines and when their elements are primary, that $`n\mathbb Z + \beta_0\mathbb Z`$ is an ideal and its norms, the cancellation of odd $`M`$ by $`\pm\alpha`$ and by $`i\alpha`$, and the phases of the three Poisson sums. Counterexamples show that the phase at $`b`$ odd needs $`x`$ odd and that at $`b`$ even needs $`(-1)^t`$. It proves the coefficients of the four expansions for $`N \le 300`$, with $`\Theta'(v) = \Theta(2v + \tfrac12)`$, Hecke's constants and the constants. [GaussianTau.lean](../lean/ThetaLaws/GaussianTau.lean) proves the steps of the $`\theta(\tau_n)`$ form in the notation of (180): $`i\mathfrak b_u = \mathfrak b_{-u}`$, when $`i\beta`$ is primary, the phase of the Poisson step at $`b`$ even with its value mod 4, and the parities of $`K`$, $`R`$ and $`c`$. It proves the rotation at every line of $`N = 25`$, 65 and 125 by decide.

@@ -35,7 +35,7 @@ The squarefree laws (19), (158), (176), (177) and (178) take $`N = n`$. At every
 over $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-2})`$, $`\mathbb Q(\sqrt{-3})`$ and the inert fields, with the first line of $`\mathbb Q(\sqrt{-3})`$ at $`\Phi(w) \ne \omega^2`$. It is proved on [power-lines.md](../proofs/power-lines.md), by the squarefree proofs with lines cut by $`\gcd(u - 1, N)`$.
 
 - (9) and (10) are the first and third lines of (19) at $`\varphi = (\cdot/p)`$, $`p \equiv 1 \pmod{12}`$.
-- The $`\lvert \theta \rvert^2`$ of (3) is (178) at $`\varphi = (\cdot/n)`$. Its $`\theta(\tau_n + \tfrac12)`$ is the line of $`y^2 = x^3 + x`$, and its $`\theta(\tau_n)`$ is a second form of the line of $`y^2 = x^3 - x`$ at even $`\varphi`$, checked but not proved.
+- The $`\lvert \theta \rvert^2`$ of (3) is (178) at $`\varphi = (\cdot/n)`$. Its $`\theta(\tau_n + \tfrac12)`$ is the line of $`y^2 = x^3 + x`$, and its $`\theta(\tau_n)`$ is a second form of the line of $`y^2 = x^3 - x`$ at even $`\varphi`$, proved on [gaussian-lines.md](../proofs/gaussian-lines.md#the-θτ_n-form-at-even-φ).
 - The $`L`$-values of (24) and (25) are (178) at a quartic $`\varphi`$, and those of (22) and (23) are (20) at a sextic $`\varphi`$.
 - Rodriguez Villegas and Yang's Theorem 3.2 is (176) at $`\varphi = (\cdot/n)`$, and Guo, Ye and Yin's formulas are (178) there.
 - (179) contains (176), and (180) contains the $`L`$ lines of (19), (158), (177) and (178). (179) holds at 2-power conductors too: as 2 splits in $`\mathbb Q(\sqrt{-7})`$, the twists by characters of 2-power conductor need no new curve, and at $`\Phi = (D/\cdot)`$ it gives $`L(E^{(D)}, 1)`$ at every $`D > 0`$ built from split primes.
@@ -116,5 +116,4 @@ Where a family covers some fields and not others:
 
 - Family 1 has one curve at $`\mathbb Q(\sqrt{-2})`$, $`\mathbb Q(\sqrt{-7})`$ and the five inert fields, but three or four at $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-3})`$, the twists by characters of 2-power conductor. (179) closes this at $`\mathbb Q(\sqrt{-7})`$, where 2 splits.
 - Family 2 at every character: the signs are known at quadratic $`\varphi`$ and, at a prime, at quartic and sextic $`\varphi`$. Families 1 and 5 give only $`\lvert \theta \rvert^2`$ elsewhere.
-- The $`\theta(\tau_n)`$ form of (178) at even $`\varphi`$ is checked, not proved.
 - Family 2's elliptic products exist over $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(\sqrt{-2})`$ only.

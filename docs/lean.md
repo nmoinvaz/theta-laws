@@ -17,6 +17,7 @@ Lean does not check that a theorem's hypotheses can be met together; if nothing 
 - Sqrt2: the same `Jacobi`. Part 5 of [jacobi.py](../proofs/multiplier/jacobi.py), [phase158.py](../proofs/sqrt-2/phase158.py), [phase158n3.py](../proofs/sqrt-2/phase158n3.py), [phase159.py](../proofs/sqrt-2/phase159.py), [phase163.py](../proofs/sqrt-2/phase163.py), [phase164.py](../proofs/sqrt-2/phase164.py) and [division160.py](../proofs/sqrt-2/division160.py) test the statements of (157)–(160) and (162)–(164) as Lean states them, and [roots161.py](../proofs/sqrt-2/roots161.py) the table of Law161 against the congruence it encodes, at 912 pairs.
 - Inert2: the hypotheses of the phase step hold at $`m = 3`$, the model of `line_phase_sign`, and those of the weight at $`m = 1`$.
 - Gaussian: the hypotheses of the phases hold at $`m = 5`$, the models of `phase_odd_x` and `phase_even_sign`, and those of both cancellations at `cancel_models`.
+- GaussianTau: the hypotheses of `odd_weight`, `tau_phase`, `tau_mod4` and `tau_parities` hold at every line of three $`(N, b)`$ with $`b`$ even, by `tau_models`.
 - Powers: the hypotheses of `cong177`, `cong178`, `cong158` and `cong19` hold at every line of 19 $`(N, b)`$, by `models`, and the congruences with them.
 - Sqrt7N: the hypotheses of `line_member`, `phase_even`, `phase_odd` and `line_phase` hold at every line of nine $`N`$, by `models`, and those of `norm_two` at the nine $`(N, b)`$ of `table_roots`.
 
@@ -86,6 +87,8 @@ Shimura's transformation formula and its form for $`\theta_0(z) - \theta_0(4z)`$
 ## Law (178)
 
 [Gaussian.lean](../lean/ThetaLaws/Gaussian.lean) maps each theorem to its step of [gaussian-lines.md](../proofs/gaussian-lines.md): the membership of the lines and when their elements are primary, the ideal $`n\mathbb Z + \beta_0\mathbb Z`$ and the norms of the Poisson steps, the cancellation of the odd frequencies by $`\pm\alpha`$ and by $`i\alpha`$, and the phases at $`b`$ odd, at $`b`$ even and over all $`k, l`$. Counterexamples show that the first needs $`x`$ odd and the second the sign $`(-1)^t`$. It proves the coefficients of the four expansions for $`N \le 300`$, with $`\Theta'(v) = \Theta(2v + \tfrac12)`$, Hecke's constants and the constants. Hecke's limit, Lipschitz's formula, Poisson summation, primary generators, Jacobi's $`r(N)`$ and $`\theta_3\theta_4(q) = \theta_4(q^2)^2`$ past 300 are hypotheses. [lean_gaussian.txt](../results/lean_gaussian.txt) has the axioms, the build time and the mutants.
+
+[GaussianTau.lean](../lean/ThetaLaws/GaussianTau.lean) maps each theorem to its step of the $`\theta(\tau_n)`$ form on the same page, in the notation of (180): $`i\mathfrak b_u = \mathfrak b_{-u}`$, when $`i\beta`$ is primary, the phase of the Poisson step at $`b`$ even with its value mod 4, and the parities of $`K`$, $`R`$ and $`c`$. `rotations` checks the rotation at every line of $`N = 25`$, 65 and 125, and `tau_models` the hypotheses there with $`b`$ even. Hecke's limit, Lipschitz's formula, the expansion of $`E_0`$ and Poisson summation are hypotheses. [lean_gaussiantau.txt](../results/lean_gaussiantau.txt) has the axioms, the build time and twelve mutants, each of which fails.
 
 ## Law (177)
 

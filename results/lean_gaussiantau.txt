@@ -1,0 +1,24 @@
+# lean/ThetaLaws/GaussianTau.lean: build timing and axioms
+
+Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Elaborated on its own,
+`cd lean && lake env lean ThetaLaws/GaussianTau.lean`, on an M5 with 10 cores, at load average 3.26 2.99 3.65
+from other work, with a peak resident size of 1.1 GB:
+
+| Module | Content | Wall | CPU |
+|---|---|---|---|
+| GaussianTau | the θ(τ_N) form of (178) at even Φ: i𝔟_u = 𝔟_{-u}, the odd-k weight of E₀(𝔟_u) + E₀(𝔟_{-u}), the phase of the Poisson step at b even and its value mod 4, the parities of K, R and c, the rotation at every line of N = 25, 65 and 125, and the phase's hypotheses at every line there with b even, by decide +kernel | 3.4 s | 3.8 s |
+
+Axioms (`#print axioms`):
+
+| Theorem | Axioms |
+|---|---|
+| rotate, odd_weight, tau_phase, tau_mod4, tau_parities | propext, Classical.choice, Quot.sound |
+| rotations, tau_models | none |
+
+Mutants, each in a copy of the module: b² - 1 for b² + 1 and 1 - u for 1 + u in rotate, n' ≡ 3 for 1
+(mod 4) and j ≡ A₀ + 2 for A₀ (mod 4) in odd_weight, A₀b + 2w for A₀b - 2w in tau_phase, c ≡ 3 for 1
+(mod 4) and K odd in tau_mod4, b odd and s ≡ t + 1 (mod 2) in tau_parities, 𝔟_u for 𝔟_{-u} in rotOk,
+b = 808 for 807 at N = 25 in rotations, and b = 807 for 182 in tau_models. All twelve fail to compile:
+the first nine at omega, the last three at a counterexample by decide.
+
+Full build, `cd lean && lake build`: 183 jobs.
