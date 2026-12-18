@@ -170,6 +170,62 @@ def main():
         print(f"{name:8} {g:>7} of {t:<7} {b:>7} of {t:<7}")
         assert g == t and b < t
     print()
+    print("Part 1c. The laws of `QSym` (Law34.lean) with (α/π)₄ = i^k ≡ (Re α + r Im α)^{(p-1)/4} (mod p), and")
+    print("(3) ⇔ (4) at primes: (i/π)₄ = (2i/π)₄ i^{(p-1)/4} ((1-i)/π)₂ (2/p) and")
+    print("(-2/π)₄ = (2i/π)₂ i^{(p-1)/4} ((1-i)/π)₂ (2/p), at every primary π = x + yi of prime norm p < 1000;")
+    print("α, β over Re, Im in [-6, 6]")
+
+    def gmul(u, v):
+        return (u[0] * v[0] - u[1] * v[1], u[0] * v[1] + u[1] * v[0])
+
+    def gpow(u, k):
+        out = (1, 0)
+        for _ in range(k):
+            out = gmul(out, u)
+        return out
+
+    qs = {"mul": [0, 0, 0], "unit_i": [0, 0, 0], "rat_sq": [0, 0, 0], "odd": [0, 0, 0], "even": [0, 0, 0]}
+    for x in range(-31, 32):
+        for y in range(-31, 32):
+            p = x * x + y * y
+            if x % 2 != 1 or (x + y) % 4 != 1 or y == 0 or p >= 1000 or factor(p) != {p: 1}:
+                continue
+            r = -x * pow(y, -1, p) % p
+            k = (p - 1) // 4
+            units = {1: (1, 0), r: (0, 1), p - 1: (-1, 0), p - r: (0, -1), 0: (0, 0)}
+
+            def chi(u, p=p, r=r, k=k, units=units):
+                return units[pow(u[0] + r * u[1], k, p)]
+
+            for i, al in enumerate(box):
+                be = box[(7 * i + 3) % len(box)]
+                cb = (chi(be)[0], -chi(be)[1])
+                for law, good, bad in (
+                    ("mul", chi(gmul(al, be)) == gmul(chi(al), chi(be)), chi(gmul(al, be)) == gmul(chi(al), cb)),
+                    ("rat_sq", gmul(chi((al[0], 0)), chi((al[0], 0))) == (J(al[0], p), 0),
+                     chi((al[0], 0)) == (J(al[0], p), 0)),
+                ):
+                    qs[law][0] += good
+                    qs[law][1] += bad
+                    qs[law][2] += 1
+            ik, two = gpow((0, 1), k), (J(2, p), 0)
+            c2 = gmul(chi((1, -1)), chi((1, -1)))
+            qs["unit_i"][0] += chi((0, 1)) == ik
+            qs["unit_i"][1] += chi((0, 1)) == (1, 0)
+            odd = gmul(gmul(gmul(chi((0, 2)), ik), c2), two)
+            qs["odd"][0] += chi((0, 1)) == odd
+            qs["odd"][1] += chi((0, 1)) == gmul(gmul(chi((0, 2)), ik), c2)
+            even = gmul(gmul(gmul(gmul(chi((0, 2)), chi((0, 2))), ik), c2), two)
+            qs["even"][0] += chi((-2, 0)) == even
+            qs["even"][1] += chi((-2, 0)) == gmul(gmul(gmul(chi((0, 2)), ik), c2), two)
+            for law in ("unit_i", "odd", "even"):
+                qs[law][2] += 1
+    print(f"{'law':8} {'holds':>16} {'control holds':>16}")
+    for name, (g, b, t) in qs.items():
+        print(f"{name:8} {g:>7} of {t:<7} {b:>7} of {t:<7}")
+        assert g == t and b < t
+    print("controls: χ(αβ) = χ(α) conj χ(β); χ(a) = (a/p); χ(i) = 1; odd without (2/p); even with (2i/π)₄ for (2i/π)₂")
+    print()
     print("Part 2. Law (2): Shimura's multiplier (c/d) e_d^{-1} root = x + yi, Law2.lean's statement")
 
     def mul(u, v):

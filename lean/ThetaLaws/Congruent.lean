@@ -3,18 +3,20 @@ import ThetaLaws.Congruent.Law2
 import ThetaLaws.Congruent.Law3
 import ThetaLaws.Congruent.Symbols
 import ThetaLaws.Congruent.Law3Sym
+import ThetaLaws.Congruent.Law34
 import ThetaLaws.Congruent.Law8
 import ThetaLaws.Congruent.Law16
 
 /-!
-# Shimura's multipliers of laws (2), (3) and (8), the Fricke matrices of (3), and the matrix of (16)
+# Shimura's multipliers of laws (2), (3) and (8), the Fricke matrices of (3), (3) ⇔ (4), and the matrix of (16)
 
 Core Lean only, no Mathlib. `proofs/congruent-hexagonal.md` proves laws (2) and (8), and the even line of (3), by moving `τ` to a point where
 `θ₀` is known, with a matrix `γ ∈ Γ₀(4)` and Shimura's multiplier `j(γ) = (c/d) ε_d⁻¹ √(cτ + d)`. Shimura's
 transformation formula and the Jacobi symbol's laws are cited. This library proves the rest: the matrices, the
 symbols by reciprocity, the branch of the root, and that the multiplier comes out as `π_n`, `(2/n) π_n`, `q*` and
 `(-2/p) q*`. For law (3) it also proves the matrices of the Fricke step and the symbols `(d/n)` and `(f/n)`
-they need, read through the quadratic symbol mod `π_n` in `ℤ[i]`.
+they need, read through the quadratic symbol mod `π_n` in `ℤ[i]`, and the quartic-symbol identities to which
+(3) ⇔ (4) reduces at primes.
 
 ## Formalized, by step of the proof
 
@@ -49,6 +51,13 @@ they need, read through the quadratic symbol mod `π_n` in `ℤ[i]`.
   `n²e + 2f(b' + i) = π̄_n² v` with `v = ±1`.
 * `law3_even_f`: `(f/n) = (i/π_n)₂ = (-1)^{(n-1)/4}` and `(2f/n) = 1`.
 
+**Laws (3) and (4) at primes** (`ThetaLaws/Congruent/Law34.lean`), `π` a primary prime of norm `p ≡ 1 (mod 4)`:
+
+* `QSym.two_supp`: `(-1)^{(p-1)/4} (2/p) = 1`.
+* `QSym.one_sub_i_four`, `QSym.two_i`: `((1-i)/π)₄⁴ = (i/π)₄² (2/p)` and `(2i/π)₂ = (2/p) (-1)^{(p-1)/4}`.
+* `QSym.odd`: `(i/π)₄ = (2i/π)₄ i^{(p-1)/4} ((1-i)/π)₂ (2/p)`.
+* `QSym.even`: `(-2/π)₄ = (2i/π)₂ i^{(p-1)/4} ((1-i)/π)₂ (2/p)`.
+
 **Law (16), theta side, Steps 3 and 6** (`ThetaLaws/Congruent/Law16.lean`), `N = np`, `N² ∣ b² + 1`,
 `π_p = x + yi`, `p ∣ x + by`, `e = ±1`:
 
@@ -81,6 +90,11 @@ as a residue), `of_residue_int`, `coprime_of_lin`, `three` (`(3/m)` from `m mod 
 and `(i/π)₂ = (-1)^{(n-1)/4}` (Ireland and Rosen, Ch. 9). `jacobi.py` builds it as `(Re α + r Im α / n)` with
 `r ≡ -x/y (mod n)` and checks the four laws, each with a corrupted copy that fails.
 
+`QSym S π` (`ThetaLaws/Congruent/Law34.lean`) is the quartic symbol `(α/π)₄` at a primary prime `π` of norm
+`p ≡ 1 (mod 4)`: multiplicative, `(i/π)₄ = i^{(p-1)/4}`, and `(a/π)₄² = (a/p)` on rational `a` (Ireland and Rosen,
+Ch. 9, §8). `jacobi.py` builds it from Euler's criterion, `i^k ≡ (Re α + r Im α)^{(p-1)/4} (mod p)`, at the 160
+primary primes of norm below 1,000, and checks its laws and the two identities, each with a corrupted copy.
+
 `Jacobi` collects the laws of `(a/n)` for odd `n > 0`: multiplicativity in `a` and in `n`, periodicity, the two
 supplements, reciprocity, and `±1` on `a` prime to `n` (Ireland and Rosen, Ch. 5, §2). No model is built: one
 would be a proof of quadratic reciprocity. `proofs/multiplier/jacobi.py` checks each law against `(a/n)` defined
@@ -94,6 +108,7 @@ matrices and symbols of (3) at 1,326 pairs `(π_n, b)`.
   `θ₄(√-3)`, `θ₃(√-3)` the laws are stated with.
 * That `γ` maps `i/2` to `τ_n` and `τ₀` to `τ`: Lean proves the integer identities the map rests on, not the
   Möbius action on `ℍ`.
+* Of (3) ⇔ (4): Matthews's formula for `G₄(π)`, Gauss's lemma on his product, and the step with `β² = -1`.
 * The rest of law (3): Poisson summation, the Fricke relation, the Gauss sum `χ(2f)√n`, Guo–Ye–Yin's formula
   and Tunnell's theorem.
 * The rest of law (16): Katz's comparison, the period step, and the lemma `P_{np} = (π_n(r)/p) P_n P_p`.
@@ -113,6 +128,11 @@ namespace ThetaLaws.Congruent
 #print axioms law3_odd_symbol
 #print axioms law3_even_M
 #print axioms law3_even_f
+#print axioms QSym.two_supp
+#print axioms QSym.one_sub_i_four
+#print axioms QSym.two_i
+#print axioms QSym.odd
+#print axioms QSym.even
 #print axioms law8_matrix
 #print axioms law8_multiplier
 #print axioms law8_half_matrix

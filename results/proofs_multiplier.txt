@@ -16,6 +16,18 @@ period     10478 of 10478      4812 of 10478
 rat        10478 of 10478      7566 of 10478  
 unit_i        62 of 62           32 of 62     
 
+Part 1c. The laws of `QSym` (Law34.lean) with (α/π)₄ = i^k ≡ (Re α + r Im α)^{(p-1)/4} (mod p), and
+(3) ⇔ (4) at primes: (i/π)₄ = (2i/π)₄ i^{(p-1)/4} ((1-i)/π)₂ (2/p) and
+(-2/π)₄ = (2i/π)₂ i^{(p-1)/4} ((1-i)/π)₂ (2/p), at every primary π = x + yi of prime norm p < 1000;
+α, β over Re, Im in [-6, 6]
+law                 holds    control holds
+mul        27040 of 27040     14116 of 27040  
+unit_i       160 of 160          38 of 160    
+rat_sq     27040 of 27040     11726 of 27040  
+odd          160 of 160          74 of 160    
+even         160 of 160          79 of 160    
+controls: χ(αβ) = χ(α) conj χ(β); χ(a) = (a/p); χ(i) = 1; odd without (2/p); even with (2i/π)₄ for (2i/π)₂
+
 Part 2. Law (2): Shimura's multiplier (c/d) e_d^{-1} root = x + yi, Law2.lean's statement
 primary x + yi with |x|, |y| <= 40: 662 of 662; control, c = 4xy without s: 316 of 662
 

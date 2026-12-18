@@ -2,7 +2,7 @@
 
 Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Each module elaborated on its own,
 `cd lean && lake env lean ThetaLaws/Congruent/<Module>.lean`, one at a time, on an M5 with 10 cores, at load
-average 7.61 4.77 3.97, Law16 at 5.14 4.46 4.03, and Symbols and Law3Sym at 2.50 2.39 2.59:
+average 7.61 4.77 3.97, Law16 at 5.14 4.46 4.03, Symbols and Law3Sym at 2.50 2.39 2.59, and Law34 at 1.89 2.40 2.59:
 
 | Module | Content | Wall | CPU |
 |---|---|---|---|
@@ -13,14 +13,16 @@ average 7.61 4.77 3.97, Law16 at 5.14 4.46 4.03, and Symbols and Law3Sym at 2.50
 | Law16 | (16): the matrix of Step 3 and (d/n) = 1; the constants of Step 6 | 1.0 s | 1.5 s |
 | Symbols | the quadratic symbol mod π in Z[i] as a hypothesis; Z[i] norms and units | 0.3 s | 0.4 s |
 | Law3Sym | (3): the Fricke matrices, odd and even, (d/n) = (2/n), (f/n) = (2/n) | 1.3 s | 3.2 s |
-| total | | 68 s | 130 s |
+| Law34 | (3) ⇔ (4) at primes: the quartic-symbol identities, odd and even | 0.6 s | 1.0 s |
+| total | | 69 s | 131 s |
 
 No `decide +kernel` checks: the time is in case splits over signs and residues mod 8 and 12. Mutants that flip
 Shimura's sign, the branch of the root, or (-2/p) to (2/p) or (-1/p), that change the sign of δ in γ' of (8),
 that drop (2/n) from (3) or take d + c/2 for d - c/2, that take T^{1/2} on both sides in γ' of (3), and that flip
 the sign of β or of 2bxy in γ of (16), take n ≡ 3 (mod 4), or drop (-1)^m from Step 6, fail to compile. So do mutants of (3) that claim (d/n) = 1 or
-(f/n) = 1, u = ±1 in the odd line, or π² for π̄² in the first bullet. `lake build ThetaLaws.Congruent` builds all
-seven modules and the aggregator.
+(f/n) = 1, u = ±1 in the odd line, or π² for π̄² in the first bullet, and mutants of (3) ⇔ (4) that drop (2/p),
+take (2i/π)₄ for (2i/π)₂, i^{(p-1)/2} for i^{(p-1)/4}, or (2/π)₄ for (-2/π)₄. `lake build ThetaLaws.Congruent`
+builds all eight modules and the aggregator.
 
 #print axioms (lake env lean ThetaLaws/Congruent.lean):
 
@@ -36,6 +38,11 @@ seven modules and the aggregator.
 'ThetaLaws.Congruent.law3_odd_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruent.law3_even_M' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruent.law3_even_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruent.QSym.two_supp' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Congruent.QSym.one_sub_i_four' does not depend on any axioms
+'ThetaLaws.Congruent.QSym.two_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruent.QSym.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruent.QSym.even' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruent.law8_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruent.law8_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruent.law8_half_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]

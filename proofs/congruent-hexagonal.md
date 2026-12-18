@@ -124,6 +124,8 @@ Both follow from these identities:
 - $`(2i/\pi)_2 = (2/p)\, (-1)^{(p-1)/4}`$;
 - $`(-1)^{(p-1)/4}\, (2/p) = 1`$. ∎
 
+[Congruent/Law34.lean](../lean/ThetaLaws/Congruent/Law34.lean) proves both identities from these four, with the laws of the quartic symbol as hypotheses.
+
 ## Law (7) at primes
 
 This is Matthews's appendix method, carried to $`E_3: Y^2 = 4X^3 - 1`$. Let $`X = \wp/\lambda^2`$ and $`Y = \wp'/\lambda^3`$ with $`\lambda^6 = g_3(\mathbb{Z} + \mathbb{Z}\omega)`$, so $`\kappa' f = (\kappa'/\lambda)(-2X/Y)`$. Let $`\varpi_1 = -\pi_1`$ and $`f_1 = \rho/\varpi_1`$, with $`\rho`$ a generator of the period lattice. Eisenstein's $`\prod_{r=1}^{p-1} X(rf_1) = \varpi_1^{-2}`$ (Matthews I, (3.6)) reduces (7) to
