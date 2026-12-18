@@ -15,8 +15,9 @@ and `m(p) ≡ 0`. This file derives the consequences in any commutative ring whe
 
 ## Not formalized
 
-The congruence `m(J + p + 1) ≡ (J + 1) C m(J)` and `m(p) ≡ 0`: Steps 1 and 2 are `Law172.lean`, and the rest of the
-proof, the `q`-expansion principle and Deuring's theorem at the CM points, is cited.
+The congruence `m(J + p + 1) ≡ (J + 1) C m(J)` and `m(p) ≡ 0`: Steps 1 and 2 are `Law172.lean`, the matrix that
+takes `√-2` to the CM point is `law157_matrix` of `Law157.lean`, and the rest of the proof, the `q`-expansion
+principle and Deuring's theorem at the CM points, is cited.
 -/
 
 namespace ThetaLaws.Sqrt2.Law166
