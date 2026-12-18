@@ -1,0 +1,27 @@
+# lean/ThetaLaws/Powers.lean: build timing and axioms
+
+Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Elaborated on its own,
+`cd lean && lake env lean ThetaLaws/Powers.lean`, on an M5 with 10 cores, at load average 3.71 4.54 4.86
+from other work, with a peak resident size of 5.8 GB:
+
+| Module | Content | Wall | CPU |
+|---|---|---|---|
+| Powers | (180), the L lines of (19), (158), (177) and (178) at every conductor built from split primes: the lines mZ + (A₀ + n'θ)Z with n' = gcd(u - 1, N), the four congruences that replace 1 - u prime to m, the phases of the Poisson steps from those of Inert2, Gaussian, Sqrt2 and Composite19 at n' = 1, primary elements, the squarefree lattice failing where p divides m and A₀, models of the recipe at every line of 19 (N, b) by decide +kernel, the line set against the lattice at four N and six lines of a fifth, and three counterexamples | 30.6 s | 32.3 s |
+
+Axioms (`#print axioms`):
+
+| Theorem | Axioms |
+|---|---|
+| line_member, cancel, key177, key178, key158, key19, cong177, cong178, cong158, cong19, phase177, phase178_odd, phase178_even, phase178_plain, pm178, phase158, phase19, primary_gen, shape_fails | propext, Classical.choice, Quot.sound |
+| roots, models, members, old_shapes | none |
+
+Mutants, each in a copy of the module: A₀v - B for A₀v + B in line_member, b² - d for b² + d in key177,
+b² + 2 for b² + 1 in key178, A₀v - b(1 + u) in key158, b = 2y - 1 for 2y + 1 in key19, dg = 2 + mG in
+cong177, L ≡ t for L ≡ 1 + t (mod 2) in phase177, c odd for c even in phase178_odd, A₀ + m odd in
+phase178_plain, 4 ∣ A₀ for 8 ∣ A₀ in phase158, A₀ ≡ 1 for 2 (mod 3) in phase19, n' ≡ 3 for 1 (mod 4) in
+primary_gen, b = 33 for 31 at N = 9 in the models, the lattice test mod N for mod m in membersOk, and
+n' = 1, m = 25 in old_shapes. All fifteen fail to compile: line_member, the four key mutants, phase178_plain,
+phase19 and primary_gen at omega, cong177, phase177, phase178_odd and phase158 where the cited theorem
+rejects the changed hypothesis, and the last three at a counterexample by decide.
+
+Full build, `cd lean && lake build`: 182 jobs.

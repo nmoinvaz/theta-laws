@@ -6,7 +6,7 @@ Guo, Ye and Yin write the central L-value of the congruent number curves as $`|\
 
 <!-- GitHub stops rendering math after about 1,100 expressions on one page, so the laws and proofs have their own pages. -->
 - [Notation](docs/notation.md): the symbols of every page.
-- [Families](docs/families.md): the eleven families of laws, the most general laws of each and the laws they contain, and the open cells.
+- [Families](docs/families.md): the eleven families of laws, the most general laws of each, among them (180), the laws they contain, and the open cells.
 - [y² = x³ − x and its twists](docs/congruent.md): the congruent number curves, (1)–(6), (16), (33), (34) and (43), the quartic twists, (24) and (25), and (178), the $`L`$ line at every character.
 - [The twists of y² = x³ + 1](docs/hexagonal.md): (7)–(12), (19), (26)–(32), (35), (36), (39), (40), (42) and (46).
 - [x³ + y³ and its twists](docs/cubes.md): sums of two cubes, (13)–(15) and (21), ring class twists, (20), and sextic twists, (22), (23) and (47).
@@ -43,10 +43,11 @@ Guo, Ye and Yin write the central L-value of the congruent number curves as $`|\
 - [Q(√−2)](proofs/sqrt-2.md): law (157), from Shimura's multiplier, the phases of (158), (159) and (163)–(165), from the Poisson step of (3) and (157) and the Maass derivative, the $`L`$ lines of (158), (159), (163)–(165) and (168) at every character, from one identity per line of $`\mathbb Z[\sqrt{-2}]/n`$ as for (19), with Hermite weights and Groenewold's formula at higher weight, and with them all of (158), citing Burungale and Flach, and of (168) ([sqrt-2-lines.md](proofs/sqrt-2-lines.md)), law (160), from the formal group, Deuring's theorem and the Grössencharakter of Hashimoto, Long and Yang, and (161) and (162), their roots of unity by Artin reciprocity for $`\mathbb Q(\zeta_8, (2/\varepsilon)^{1/4})`$ and $`\mathbb Q(\zeta_8, (8/\varepsilon)^{1/8})`$ over $`\mathbb Q(\sqrt{-2})`$.
 - [Q(√−7)](proofs/sqrt-7-lines.md): law (176), $`L(E \otimes \varphi, 1)`$ of 49a1 at every character as $`|\theta_\varphi|^2`$ at one CM point, by the lines of (19); Rodriguez Villegas and Yang's Theorem 3.2 at the quadratic one.
 - [Q(√−7) at every conductor](proofs/sqrt-7-conductors.md): law (179), (176) at every conductor prime to 7, with lines cut by $`\gcd(u - 1, N)`$; it gives the twists of 49a1 by $`-4`$, 8 and $`-8`$.
+- [Every conductor](proofs/power-lines.md): law (180), the $`L`$ lines of (19), (158), (177) and (178) at every odd conductor built from split primes, prime powers included, by the same lines.
 - [2 inert](proofs/inert-2-lines.md): law (177), the same at the five fields of class number 1 where 2 is inert, by the lines of (176) with the weights $`(-4/k)`$ of the fourth line of (19).
 - [Q(i)](proofs/gaussian-lines.md): law (178), the same for $`y^2 = x^3 - x`$, $`y^2 = x^3 + x`$ and $`y^2 = x^3 \pm 2x`$, by the lines of (177) with primary generators.
 - [Congruences over Q(√−2)](proofs/sqrt-2-congruences.md): laws (168), (169) and (172)–(175), from Zagier's modified derivatives and the Hasse invariant, and (166), (167) and (170) mod $`p`$ at every $`n`$, from the $`q`$-expansion principle at the CM points.
-- [Lean](docs/lean.md): the steps of the proofs of (19), (26)–(31), (39)–(49), (51)–(64), (67)–(85), (88)–(109), (111)–(115), (118), (120), (121), (123)–(139), (142), (148), (152), (156)–(166), (168)–(170), (172), (173) and (176)–(179) that are ours, checked in core Lean with the cited theorems as hypotheses.
+- [Lean](docs/lean.md): the steps of the proofs of (19), (26)–(31), (39)–(49), (51)–(64), (67)–(85), (88)–(109), (111)–(115), (118), (120), (121), (123)–(139), (142), (148), (152), (156)–(166), (168)–(170), (172), (173) and (176)–(180) that are ours, checked in core Lean with the cited theorems as hypotheses.
 - [cm-twists-mod-8](https://github.com/nmoinvaz/cm-twists-mod-8), a separate repository: (54), (65) and the line of (64) at $`p \equiv 3 \pmod 4`$, and at $`d \ne 7`$ the integrality and BSD line of (53); (66) follows from its theorems. A 2-descent decides $`\mathrm{Sel}_2`$ of the twist, and the BSD formula of Burungale and Flach, with the 2-converse of Burungale and Tian, turns it into $`U(p)`$ mod 8.
 
 ### Not proved

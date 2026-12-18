@@ -21,6 +21,7 @@ Its Hecke character is $`\varepsilon(\beta)\, \beta`$ with $`\varepsilon((a + c\
 ```
 
 - At even $`\varphi`$ both sides vanish. At $`\varphi = (\cdot/n)`$, $`L(E \otimes \varphi, 1) = L(E^{(n^*)}, 1)`$ with $`n^* = (-1/n)\, n`$, so (177) gives $`L(E^{(-n)}, 1)`$ at $`n \equiv 3 \pmod 4`$.
+- By (180) on [families.md](families.md#1-l1-as-one-theta-square), (177) holds at every odd conductor $`N`$ built from split primes, prime powers included, for $`\Phi`$ primitive mod $`N`$.
 - The proof is that of (176), line by line ([inert-2-lines.md](../proofs/inert-2-lines.md)). Where 2 splits, the dual lattice of the Poisson step is an ideal of norm $`2n`$. Here there is none, and the weights $`(-4/k)`$ restrict $`k`$ to odd values. That makes the dual lattice the ideal of norm $`n`$ over $`(b + \sqrt{-d})/2`$, and gives the sign $`(-1)^t`$ that the phase needs mod 2.
 - With weight 1, as in (176), $`\pi\, |\theta_\varphi(\tau)|^2/(d^{1/4} n)`$ matches $`L(E \otimes \varphi, 1)`$ at no character. At $`\tau = (b + \sqrt{-d})/(2n^2)`$ the Poisson sum of $`\theta_\varphi`$ runs over a lattice of discriminant $`-4d`$, of class number 3, whose theta series has a cusp form part.
 - The constant is $`d^{1/4}`$, as $`28^{1/4}`$ is in (176) and $`12^{1/4}`$ in the fourth line of (19).

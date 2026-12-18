@@ -16,6 +16,7 @@ import ThetaLaws.Congruent
 import ThetaLaws.Sqrt2
 import ThetaLaws.Sqrt7
 import ThetaLaws.Sqrt7N
+import ThetaLaws.Powers
 import ThetaLaws.Inert2
 import ThetaLaws.Gaussian
 
@@ -119,6 +120,13 @@ the Poisson step, the weight, the Gauss sum of `χ₋₇` mod `X⁷ - 1`, and th
 `ThetaLaws/Sqrt7N.lean` proves the finite steps of (176) at every conductor `N` prime to 7: the lines
 `mℤ + (A₀ + n'√-7)/2 ℤ` with `n' = gcd(u - 1, N)`, at `m` odd and even, the ideal `2Nℤ + (ω + r)ℤ` of the Poisson
 step, and its phase mod `2m`, with models at nine `N` and a counterexample to (176)'s lattice at `N = 121`.
+
+## Law (180)
+
+`ThetaLaws/Powers.lean` proves the finite steps of the `L` lines of (19), (158), (177) and (178) at every
+conductor built from split primes: the lines `mℤ + (A₀ + n'θ)ℤ` with `n' = gcd(u - 1, N)`, the congruence that
+replaces `1 - u` prime to `m` in each field, and the phases of the Poisson steps from those of the squarefree
+files at `n' = 1`, with models at 19 `(N, b)` and counterexamples to the squarefree lattice.
 
 ## Law (177)
 

@@ -88,6 +88,7 @@ For a character $`\varphi`$ of $`(\mathbb Z/n)^\times`$ nontrivial at each prime
 ```
 
 - $`S_\varphi`$ serves both parities. It is $`\tfrac12 \sum_{k \text{ odd}} \varphi(k)\, e^{2\pi i k^2 w}`$ at even $`\varphi`$ and $`\tfrac12 \sum_k (-4/k)\, \varphi(k)\, e^{2\pi i k^2 w}`$ at odd $`\varphi`$. Moving $`b`$ by $`n^2`$ moves $`w`$ by $`1/16`$ and turns $`E_0`$ into $`E_3`$.
+- By (180) on [families.md](families.md#1-l1-as-one-theta-square), the three lines of (178) hold at every odd conductor $`N`$ built from split primes, prime powers included, for $`\Phi`$ primitive mod $`N`$.
 - With $`b`$ odd, $`8w = (b + i)/(2n^2)`$ is the $`\tau_n + \tfrac12`$ of (3). At odd $`\varphi`$ both sides of the $`E_2`$ line are 0.
 - At $`\varphi = (\cdot/n)`$, $`E_0 \otimes \varphi = E_n`$, and $`E_2 \otimes \varphi`$ is $`y^2 = x^3 + n^2x`$, isogenous to $`E_{2n}`$. At even $`\varphi`$, $`L(E_0 \otimes \varphi, 1) = \pi\, |\theta_\varphi(\tau_n)|^2/(4\sqrt2\, n)`$ too, with the $`\theta(\tau_n)`$ of (3) at $`\varphi = (\cdot/n)`$. That form is checked at 66 characters, not proved.
 - At the two quartic $`\varphi`$ mod a prime $`p`$, (178) gives $`L(1)`$ of $`y^2 = x^3 - px`$ and $`y^2 = x^3 - p^3x`$ at $`\kappa = 0`$, and of $`y^2 = x^3 + px`$ and $`y^2 = x^3 + p^3x`$ at $`\kappa = 2`$. Those are the $`S`$, $`S'`$, $`S^+`$ and $`S'^+`$ of (24) and (25). (178) also covers $`p \equiv 5 \pmod 8`$, where the quartic $`\varphi`$ are odd.
