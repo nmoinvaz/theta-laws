@@ -1,0 +1,4 @@
+(174) Q(√−3) in F_p[x] mod H₃, the 24 primes 5 ≤ p < 102, n < 2p, both branches: 4624 of 4624; 2n + 3 for 2n + 2 (control): 192; s_(n+h) for s_(n+h+1) (control): 98; b_h a multiple of H₃: 24 of 24
+(174) Q(√−7) in F_p[x] mod H₇, the 23 primes 5 ≤ p < 102, p ≠ 7, k < 2p: 2298 of 2298; 2k + 2 for 2k + 1 (control): 46; b_(k+h) for b_(k+h+1) (control): 27
+(174) at x = 0, p < 400: H₃(0) ≡ 0 at 39 of the 39 p ≡ 2 mod 3 and at 0 of the 37 p ≡ 1 mod 3 (control); H₇(0) ≡ 0 at 40 of the 40 p inert in Q(√−7) and at 0 of the 35 split (control)
+(174) at x = 0, the inert p < 400, n + h + 1 ≤ h + 3p: Q(√−3) 41670 of 41670, p ∤ K(0) at 39 of 39; Q(√−7) 21930 of 21930, p ∤ K(0) at 40 of 40
