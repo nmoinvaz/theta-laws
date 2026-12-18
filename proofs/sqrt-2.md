@@ -319,6 +319,8 @@ Divide $`U`$ by $`f G^{M+h}`$ with $`G`$ of (168), or by $`\theta_3^{4(M+h)+1}/4
 
 [hasse172.py](sqrt-2/hasse172.py) checks the steps. It checks the induction step symbolically, and Steps 1 and 2 as $`q`$-series for $`\theta_4`$, $`\eta^3`$ and $`\theta_3`$ at $`p = 5, \ldots, 31`$. It also checks $`E_{p\pm1}`$ mod $`p`$, $`P_r = 48^r f_{[r]}/\theta_3^{4r+1}`$ against Krattenthaler and Müller's recursion, the zeros of $`H_p`$ at the CM points for $`p < 400`$, and the factorial step. Its controls: $`2M + \delta`$ for $`2M + \delta - 1`$, and the split primes, which give no zeros.
 
+[Law172.lean](../lean/ThetaLaws/Sqrt2/Law172.lean) formalizes Steps 1 and 2 in a ring with a derivation where $`2h + 1 = 0`$: the induction step for any $`P`$, and the bases from Fermat's $`D^{h+1} f = \varepsilon Df`$ and $`D^h f = \varepsilon f`$ through the factor $`\kappa + 2n - 2`$ of (169). Steps 3 and 4 are cited.
+
 ## Law (160)
 
 Let $`f(X) = X^3 + 4X^2 + 2X`$, with roots $`0`$ and $`e_{1,2} = -2 \pm \sqrt2`$ and 2-torsion points $`T = (0, 0)`$, $`T_{1,2} = (e_{1,2}, 0)`$. Let $`\lambda`$ be primitive of odd norm $`n`$, $`m = (n-1)/2`$, $`H`$ a half of $`E[\lambda] \setminus 0`$ and $`B(X) = \prod_{P \in H} (X - x(P))`$, so $`R = \prod_P x(P) = (-1)^m B(0)`$.

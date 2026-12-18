@@ -7,6 +7,7 @@ import ThetaLaws.Sqrt2.Law162
 import ThetaLaws.Sqrt2.Law163
 import ThetaLaws.Sqrt2.Law164
 import ThetaLaws.Sqrt2.Law168
+import ThetaLaws.Sqrt2.Law172
 
 /-!
 # Law (157)'s multiplier, the phases of laws (158), (159), (163) and (164), the sign of (160), the square of (162)
@@ -79,11 +80,18 @@ proves the rest at every `λ = x + y√-2` with `x` odd, `y ≠ 0` and `gcd(x, y
 * `za_closed`, `za_factor`, `par_zero`: Zagier's coefficients in closed form; `Dⁿ f − 𝒟^[n] f` has the factor
   `κ + 2n − 2`, which is `p` at `κ = 3`, `n = (p − 1)/2`.
 
+## Laws (172) and (173) (`ThetaLaws/Sqrt2/Law172.lean`)
+
+* `step`, `first`: the induction step of `𝒟^[M+h] f ≡ ε (𝒟^[M] f + (2M + δ − 1) P 𝒟^[M−1] f)` at `2h + 1 = 0`,
+  `κ = 1 + 2δ`, `δ = 0, 1`, for any `P`.
+* `base0`, `base1`: Fermat's `D^{h+1} f = ε Df` and `D^h f = ε f` give the bases through `par_zero`.
+* `shift0`, `shift1`: the congruence for every `M ≥ 1`; `two_h_add_one`: `p = 0` gives `2h + 1 = 0`.
+
 ## Not formalized
 
 Shimura's transformation formula, Poisson summation, the sign of the Gauss sum, the laws of the Jacobi symbol (the
 fields of `Jacobi`), for (160) the division polynomial, the formal group, Deuring's theorem and the Grössencharakter,
 for (162) Vélu's formula for `x ∘ [√-2]`, for (164) the equivariance of the Maass derivative, and for (168) and (169)
 the identities of Jacobi and Ramanujan, the values at `√−2`, and the congruences of Fermat, Lucas and Jacobi's `θ₃² =
-₂F₁`.
+₂F₁`, and for (172) and (173) the congruences of `E_{p±1}`, the division by the Hasse polynomial and Deuring's theorem.
 -/
