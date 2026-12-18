@@ -40,7 +40,7 @@ The other hypotheses are not shown consistent.
 
 Shimura's transformation formula $`\theta_0(\gamma\tau) = j(\gamma, \tau)\, \theta_0(\tau)`$ (his Proposition 2.2), the theta values at $`i`$ and $`\sqrt{-3}`$, and the action of $`\gamma`$ on the upper half-plane are not formalized, nor the rest of (3): Poisson summation, the Fricke relation, the Gauss sum, Guo–Ye–Yin's formula and Tunnell's theorem. Of (3) $`\Leftrightarrow`$ (4), Matthews's formula, Gauss's lemma on his product and the step with $`\beta^2 = -1`$ are not formalized. Of (7), the elliptic-function identities, and of the sign of $`Q_n`$, the split, the reduction mod $`\mathfrak P`$, the count and the product over pairs of primes are not formalized. Of (9) and (10), the class-group step that gives $`e, f`$, the theta values at $`p^2 w`$ and Burungale–Flach's formula are not formalized. Of (16), Katz's comparison, the period step and the lemma on $`P_{np}`$ are not formalized.
 
-## Laws (157)–(160) and (162)
+## Laws (157)–(160), (162) and (163)
 
 [Sqrt2.lean](../lean/ThetaLaws/Sqrt2.lean) maps each theorem to its step of [sqrt-2.md](../proofs/sqrt-2.md#law-157), and [lean_sqrt2.txt](../results/lean_sqrt2.txt) has the axioms, build times and mutants. $`\mathbb Z[\sqrt{-2}]`$ is integer pairs. Parts 5 and 5b of [jacobi.py](../proofs/multiplier/jacobi.py) check the multiplier statements at 5,184 and 2,592 pairs $`(\lambda, b)`$, [phase158.py](../proofs/sqrt-2/phase158.py), [phase158n3.py](../proofs/sqrt-2/phase158n3.py) and [phase159.py](../proofs/sqrt-2/phase159.py) the phase steps at 186, 36 and 36 pairs $`(n, b)`$, and [division160.py](../proofs/sqrt-2/division160.py) the sign of (160) at 276 and the square of (162) at 138, against controls that fail.
 

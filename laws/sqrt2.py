@@ -1,4 +1,4 @@
-"""Laws 157–159 and 163: theta values at the CM points of Q(√−2) as square roots of central values, with their phases.
+"""Laws 157–159, 163 and 164: theta values at the CM points of Q(√−2) as square roots of central values, with phases.
 
 Let n be odd and squarefree with every prime p | n split in K = Q(√−2), so p ≡ 1 or 3 mod 8, k₁ and k₃ of each. Let
 b² ≡ −2 mod n², λ = x + y√−2 the divisor of b − √−2 of norm n with x ≡ 1 or 3 mod 8, τ = (b + √−2)/(2n²) and
@@ -18,13 +18,18 @@ y² = x³ + 4dx² + 2d²x.
     (163) n ≡ 1 mod 8, b ≡ 0 mod 8, T' = Σ_(k odd) k χ₋₄(k) (n/|k|) e^(πik²w/4):  T'² = σ 2 m² θ₄(√−2)⁶ λ³ with m an
           integer and σ = (−1)^((n−1)/8), and |L(φ', 2)| = π² |T'|²/(2^(1/4) n³) for φ'((β)) = ε_E ε₁(β) (Nβ/n) β³ of
           conductor (√−2)⁵ (n)
+    (164) ∂ϑ² = σ c m² θ₄(√−2)¹⁰ λ⁵/512 with ϑ, σ and c of (158) and m an integer, and
+          |L(φ'', 3)| = 2^(21/4) π³ |∂ϑ|²/n⁵ for φ''((β)) = ε_E ε(β) (Nβ/n) β⁵, ε = ε₋₁ at n ≡ 1 and ε₁ at n ≡ 3 mod 8,
+          where ∂ = (1/2πi) d/dw − 1/(8π Im w) is the Maass derivative of weight 1/2 in w, θ(τ) read as a function of
+          w = 2τ
 
 Ш is the analytic order of Ш(E^(−n)), and c is the product of its Tamagawa numbers at the p | n, which the script reads
 from PARI. ε_E and ε₋₁ are the characters of laws (77)–(80). θ₄(√−2)² = 2 |η(√−2)|².
 
 Controls: in (157), λ̄ for λ, and no unit; in (158), θ at b even for n ≡ 1 mod 8, Θ_n at n ≡ 1 mod 8, σ = 1, and λ̄ for
 λ; in (159), Ш(E^(−p)) for m² at primes, and σ = 1; in (163), σ = 1, λ̄ for λ and odd b in the square line, and
-(159)'s φ, of root number −1, in the L line.
+(159)'s φ, of root number −1, in the L line; in (164), σ = 1 and λ̄ for λ in the square line, the holomorphic
+derivative (1/2πi) dϑ/dw in the L line, and the other seven characters ε_E^(0,1) ε(β) (Nβ/n) β⁵ in the L line.
 
 usage: uv run --with numpy --with cypari2 python laws/sqrt2.py [--max 1500] [--max-l 1000] [--max4 600] [--jobs 4]
 """
@@ -101,6 +106,16 @@ def rsum(n, b, chi):
     ph = (k * k % den) * (b % den) % den
     decay = np.exp(-2 * math.pi * S2 * k.astype(float) ** 2 / den)
     return complex(2 * np.sum(ch * np.exp(2j * np.pi * ph / den) * decay))
+
+
+def dsum(n, b, ks, coef, den):
+    """2 Σ_(k ∈ ks) a(k) (k²/den − t) e(k²w/den) and the same without t, w = (b + √−2)/n², t = 1/(8π Im w)"""
+    mod = den * n * n
+    ph = (ks * ks % mod) * (b % mod) % mod
+    nu = ks.astype(float) ** 2 / den
+    terms = 2 * coef * np.exp(2j * np.pi * ph / mod) * np.exp(-2 * math.pi * S2 * nu / (n * n))
+    t = n * n / (8 * math.pi * S2)
+    return complex(np.sum(terms * (nu - t))), complex(np.sum(terms * nu))
 
 
 def close(a, b):
@@ -251,6 +266,54 @@ def law163(task):
     return res
 
 
+def law164(task):
+    """(164) at squarefree n ≡ 1, 3 mod 8, at every b"""
+    n, fs = task
+    H.init()
+    u = "-1" if n % 8 == 1 else "1"
+    t, f = H.series(True)[u]
+    args = ideal_n(n, fs, roots(n)[0])
+    Lv, rn = H.lval(*args, t, f, phase=True, j=2)
+    Lv = abs(Lv)
+    others = [abs(H.lval(*args, *H.series(odd)[v], j=2)) for odd in (True, False) for v in H.U
+              if (odd, v) != (True, u)]
+    c = math.prod(4 if q % 8 == 1 else 2 for q in fs)
+    if n % 8 == 1:
+        ks = np.arange(1, 12 * n + 1, dtype=np.int64)
+        tab = np.array([jacobi(j, n) for j in range(n)], dtype=float)
+        coef, den = tab[ks % n], 2
+    else:
+        ks = np.arange(1, 24 * n + 1, 2, dtype=np.int64)
+        coef, den = np.array([jacobi(n, int(j)) for j in ks], dtype=float), 8
+    res = dict(n=n, k=len(fs), f=f, rn=round(rn.real), rows=0, m_err=0.0, value=0, phase=0, zero=0, odd=0,
+               ctl_sig=0, ctl_conj=0, live=0, ctl_hol=0, ctl_char=0, ms=[])
+    for b0 in roots(n):
+        x, y = lam(n, b0)
+        b = lift(b0, n, 2, 1) if n % 8 == 1 else lift(b0, n, 8, 0)
+        D, Dh = dsum(n, b, ks, coef, den)
+        sig = (-1) ** ((n - 1) // 8) if n % 8 == 1 else -1j * chi4(y)
+        m = abs(D) * math.sqrt(512 / c) / (TH4 ** 5 * n ** 1.25)
+        L, Lb = complex(x, y * S2), complex(x, -y * S2)
+        sq = c * round(m) ** 2 * TH4 ** 10 / 512
+        pred = 2 ** 5.25 * math.pi ** 3 * abs(D) ** 2 / n ** 5
+        res["rows"] += 1
+        res["m_err"] = max(res["m_err"], abs(m - round(m)))
+        res["ms"].append(round(m))
+        res["value"] += close(Lv, pred)
+        res["phase"] += close(D * D, sig * sq * L ** 5)
+        res["odd"] += round(m) % 2 == 1
+        if abs(D - Dh) > TOL * abs(D):                                   # ϑ ≠ 0, else ∂ϑ is holomorphic
+            res["live"] += 1
+            res["ctl_hol"] += close(Lv, 2 ** 5.25 * math.pi ** 3 * abs(Dh) ** 2 / n ** 5)
+        if round(m) == 0:
+            res["zero"] += 1
+            continue
+        res["ctl_sig"] += close(D * D, sq * L ** 5)
+        res["ctl_conj"] += close(D * D, sig * sq * Lb ** 5)
+        res["ctl_char"] += sum(close(v, pred) for v in others)
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=1500)
@@ -296,6 +359,7 @@ def main():
     with multiprocessing.Pool(args.jobs) as pool:
         r4 = pool.map(law159, [t for t in tasks if t[0] % 8 == 3], chunksize=1)
         r5 = pool.map(law163, [t for t in tasks if t[0] % 8 == 1], chunksize=1)
+        r6 = pool.map(law164, tasks, chunksize=1)
     for name, rr in (("(159)", r4), ("(163)", r5)):
         pr = [r for r in rr if r["k"] == 1]
         rows = sum(r["rows"] for r in rr)
@@ -319,6 +383,23 @@ def main():
                   f"σ = 1 (control): {sum(r['ctl_sig'] for r in rr)}; λ̄ (control): "
                   f"{sum(r['ctl_conj'] for r in rr)}; b odd (control): {sum(r['ctl_odd'] for r in rr)}; "
                   f"(159)'s φ in the L line (control): {sum(r['ctl_l159'] for r in rr)}")
+    for cls in (1, 3):
+        rr = [r for r in r6 if r["n"] % 8 == cls]
+        pr = [r for r in rr if r["k"] == 1]
+        rows = sum(r["rows"] for r in rr)
+        zero = sum(r["zero"] for r in rr)
+        ms = sorted({m for r in pr for m in r["ms"]})
+        print(f"(164) n ≡ {cls} mod 8 below {args.max4:,}: {len(rr)} n ({len(pr)} prime), {rows} (n, b); root number "
+              f"+1 at {sum(r['rn'] == 1 for r in rr)}; m within {max(r['m_err'] for r in rr):.1e} of an integer, m at "
+              f"primes {ms[:12]}…; L(φ'', 3) line at {sum(r['value'] for r in rr)} of {rows}; square line at "
+              f"{sum(r['phase'] for r in rr)}; f = {sorted({r['f'] for r in rr})}")
+        print(f"      ∂ϑ = 0 = L at {zero} (n, b); m odd at {sum(r['odd'] for r in pr)} of the "
+              f"{sum(r['rows'] for r in pr)} at primes and {sum(r['odd'] for r in rr if r['k'] > 1)} of the "
+              f"{rows - sum(r['rows'] for r in pr)} at composite n; holomorphic derivative in the L line (control): "
+              f"{sum(r['ctl_hol'] for r in rr)} of the {sum(r['live'] for r in rr)} with ϑ ≠ 0; of the {rows - zero} "
+              f"with ∂ϑ ≠ 0: σ = 1 (control): {sum(r['ctl_sig'] for r in rr)}; λ̄ (control): "
+              f"{sum(r['ctl_conj'] for r in rr)}; the other seven "
+              f"characters in the L line (control): {sum(r['ctl_char'] for r in rr)}")
 
 
 if __name__ == "__main__":
