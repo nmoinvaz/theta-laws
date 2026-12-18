@@ -64,7 +64,7 @@ Over $`\mathbb{Q}(\sqrt{-2})`$, where 2 ramifies and no published square-root fo
 
 ### Not proved
 
-- (159) and (163)–(165) apart from their phases, (166) and (170) beyond mod $`p`$, (167) at $`p = 3`$, (171) beyond what (172)–(174) give, the $`L`$ lines of (158) and (168), and the roots of unity in (161) and (162) are checked only.
+- (159) and (163)–(165) apart from their phases, (166) and (170) beyond mod $`p`$, (171) beyond what (172)–(174) give, the $`L`$ lines of (158) and (168), and the roots of unity in (161) and (162) are checked only.
 - (14) and the first line of (21) rest on Rosu's Lemma 6.4, Lemma 5.4 and Proposition 5.6.
 - (5), (6) and (16), and their lines in (18), need the sign in (3). (17), the second line of (21) where $`S_p = 0`$, the other lines of (18), and (22)–(25) apart from their $`T`$, $`U`$ and $`W`$ congruences are checked only.
 - (15) and the second line of (21) use Rodriguez Villegas and Zagier's (RVZ) $`\sqrt{S_p} \equiv \pm(\sqrt{-3})^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\, B_{(p-1)/9} \pmod p`$ and $`S_p < p/2`$. The theta side gives the cube, which fixes the sign. Where $`S_p = 0`$, the second line of (21) is known only up to a cube root of unity. The (15) line of (18) is open where $`t_p = t'_p = 0`$: at $`p = 271`$ below 1,600.

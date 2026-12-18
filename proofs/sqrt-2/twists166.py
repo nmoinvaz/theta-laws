@@ -7,8 +7,11 @@
     so D^(h+1) f ≡ den^(−h) Df at δ = 0 and D^h f ≡ den^(−h) f at δ = 1 mod p, with den^(−h) ≡ 2^(−h).
 (c) The consequence at inert p: m(J + p + 1) ≡ (J + 1) n m₁(p + 1) m(J) mod p at every J, the 26 (n, b) below 60,
     p = 5, …, 47, J + p + 1 ≤ 50. Control: the factor n dropped, where p ∤ m(J) and n ≢ 1 mod p.
-(d) The consequence at split p ∤ n: m(j + p − 1) ≡ m₁(p) m(j) mod p for j ≥ 1, p = 11, 17, 19, 41, 43. Control:
+(d) The consequence at split p ∤ n: m(j + p − 1) ≡ m₁(p) m(j) mod p for j ≥ 1, p = 3, 11, 17, 19, 41, 43. Control:
     −m₁(p), where p ∤ m(j). It also counts the split p | n, which the proof does not cover.
+(e) The forms at p = 3, mod 9 as q-series in q^(1/8): A = θ₂⁴ + θ₃⁴ ≡ 1 mod 3, and for each of the three forms g of
+    the SL₂(Z)-orbit of (θ₂⁴ + θ₃⁴)/4, (E₂ − g)/24 is 3-integral and (W₄ − A g)/24 ≡ (E₂ − g)/24 mod 3, with
+    W₄ = 2A² − E₄. Control: E₄ for W₄.
 
 usage: uv run --with numpy --with cypari2 --with mpmath python proofs/sqrt-2/twists166.py [--top 50] [--jobs 8]
 """
@@ -23,7 +26,10 @@ from sqrt2 import lam, lift, moduli, roots  # noqa: E402
 from sqrt2_recursion import mseq  # noqa: E402
 from sqrt2_weights import INERT, part2, shape  # noqa: E402
 
-SPLIT = (11, 17, 19, 41, 43)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from recursion168 import mul, series_mod  # noqa: E402
+
+SPLIT = (3, 11, 17, 19, 41, 43)
 
 
 def zmul(a, b):
@@ -63,6 +69,31 @@ def part_b(top):
                 tot += 1
                 ok += den in (2, 8) and all(c / c0 in (0, 1, -1) for c in chi)
     return ok, tot
+
+
+def part_e(M=800):
+    """the p = 3 forms mod 9, in s = q^(1/8)"""
+    p = 9
+    th3, th4, _ = series_mod(p, M)
+    T3 = mul(mul(th3, th3, p, M), mul(th3, th3, p, M), p, M)
+    T4 = mul(mul(th4, th4, p, M), mul(th4, th4, p, M), p, M)
+    T2 = [(a - b) % p for a, b in zip(T3, T4)]
+    E2, E4 = [1] + [0] * (M - 1), [1] + [0] * (M - 1)
+    for n in range(1, (M - 1) // 8 + 1):
+        E2[8 * n] = -24 * sum(d for d in range(1, n + 1) if n % d == 0) % p
+        E4[8 * n] = 240 * sum(d ** 3 for d in range(1, n + 1) if n % d == 0) % p
+    A = [(a + b) % p for a, b in zip(T2, T3)]
+    W4 = [(2 * a - b) % p for a, b in zip(mul(A, A, p, M), E4)]
+    orbit = ([(a + b) % p for a, b in zip(T2, T3)], [(b - a) % p for a, b in zip(T2, T4)],
+             [-(a + b) % p for a, b in zip(T3, T4)])      # 4g for the three forms g
+    hasse = (A[0] - 1) % 3 == 0 and all(a % 3 == 0 for a in A[1:])
+    ok = ctl = 0
+    for G in orbit:
+        AG = mul(A, G, p, M)
+        integral = all((4 * e - g) % 3 == 0 for e, g in zip(E2, G))
+        ok += integral and all((4 * w - ag - 4 * e + g) % 9 == 0 for w, ag, e, g in zip(W4, AG, E2, G))
+        ctl += all((4 * w - ag - 4 * e + g) % 9 == 0 for w, ag, e, g in zip(E4, AG, E2, G))
+    return hasse, ok, ctl, M
 
 
 def main():
@@ -111,6 +142,9 @@ def main():
                     div += hold
     print(f"(d) m(j + p − 1) ≡ m₁(p) m(j), p ∤ n, j ≥ 1, p = {', '.join(map(str, SPLIT))}: {ok} of {tot}; −m₁(p) "
           f"where p ∤ m(j) (control): {ctl} of {ctltot}; at p | n, outside the proof: {div} of {divtot}")
+    hasse, ok, ctl, M = part_e()
+    print(f"(e) p = 3, {M} coefficients in q^(1/8): A ≡ 1 mod 3 {hasse}; (E₂ − g)/24 3-integral and (W₄ − A g)/24 ≡ "
+          f"(E₂ − g)/24 mod 3 at {ok} of 3 forms g; E₄ for W₄ (control): {ctl} of 3")
 
 
 if __name__ == "__main__":

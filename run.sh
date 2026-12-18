@@ -203,6 +203,6 @@ uv run -q --with numpy --with cypari2 --with mpmath python proofs/sqrt-2/phase16
 uv run -q --with numpy --with cypari2 python proofs/sqrt-2/division160.py 2>&1 | grep -v "PARI stack" > results/proofs_sqrt-2-division160.txt
 uv run -q --with numpy --with cypari2 --with mpmath --with sympy python proofs/sqrt-2/recursion168.py 2>&1 | grep -v "PARI stack" > results/proofs_sqrt-2-recursion168.txt
 uv run -q --with numpy --with cypari2 --with mpmath --with sympy python proofs/sqrt-2/hasse172.py 2>&1 | grep -v "PARI stack" > results/proofs_sqrt-2-hasse172.txt
-uv run -q --with numpy --with cypari2 --with mpmath python proofs/sqrt-2/twists166.py 2>&1 | grep -v "PARI stack" > results/proofs_sqrt-2-twists166.txt
+uv run -q --with numpy --with cypari2 --with mpmath --with sympy python proofs/sqrt-2/twists166.py 2>&1 | grep -v "PARI stack" > results/proofs_sqrt-2-twists166.txt
 # slower, one at a time: qcheck_hex.py 13 37 61; DPS=420 qcheck_hex2.py 13 37;
 # propA_check.py 17 41; PROPA_DPS=700 propA_check.py 73; DPS=160 mod_p2_check.py 5; DPS=1000 mod_p2_check.py 13
