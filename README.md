@@ -6,6 +6,7 @@ Guo, Ye and Yin write the central L-value of the congruent number curves as $`|\
 
 <!-- GitHub stops rendering math after about 1,100 expressions on one page, so the laws and proofs have their own pages. -->
 - [Notation](docs/notation.md): the symbols of every page.
+- [Families](docs/families.md): the eleven families of laws, the most general laws of each and the laws they contain, and the open cells.
 - [y² = x³ − x and its twists](docs/congruent.md): the congruent number curves, (1)–(6), (16), (33), (34) and (43), the quartic twists, (24) and (25), and (178), the $`L`$ line at every character.
 - [The twists of y² = x³ + 1](docs/hexagonal.md): (7)–(12), (19), (26)–(32), (35), (36), (39), (40), (42) and (46).
 - [x³ + y³ and its twists](docs/cubes.md): sums of two cubes, (13)–(15) and (21), ring class twists, (20), and sextic twists, (22), (23) and (47).

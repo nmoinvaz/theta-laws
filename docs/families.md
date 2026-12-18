@@ -1,0 +1,110 @@
+# Families of laws
+
+Notation is on [notation.md](notation.md). What is proved and checked is on [status.md](status.md) and [status2.md](status2.md).
+
+The 178 laws fall into eleven families. In each family one shape recurs over fields, curves and characters, and most of its laws share one proof. This page gives each family's shape, its most general laws, and the laws they contain. A contained law is a case of a more general one, but it keeps its number, as later laws, scripts and proofs cite it.
+
+## 1. L(1) as one theta square
+
+```math
+L(E \otimes \varphi, 1) = \frac{\pi\, \lvert \vartheta_\varphi(\tau) \rvert^2}{c\, n}
+```
+
+$`\varphi`$ is a ring class character of conductor $`n`$, nontrivial at each prime of $`n`$, and $`\tau`$ is a CM point of conductor $`n`$. Each law is proved line by line, as (19) is on [composite-19.md](../proofs/composite-19.md). The weight-one Eisenstein sum of each line expands as a theta series, and Poisson summation turns the product of two theta sums into the same series.
+
+| Field | Law | Curve | Sum over $`k`$ | $`\tau`$ | $`c`$ |
+|---|---|---|---|---|---|
+| $`\mathbb Q(i)`$ | (178) | $`y^2 = x^3 - x`$ | $`k \equiv 1 \pmod 4`$ | $`(b + i)/(16n^2)`$, $`b`$ odd | 2 |
+| | (178) | $`y^2 = x^3 + 2x`$ | $`k \equiv 1 \pmod 4`$ | $`(b + i)/(16n^2)`$, $`b`$ even | 1 |
+| | (178) | $`y^2 = x^3 + x`$ | all | $`(b + i)/(2n^2)`$, $`b`$ odd | $`2\sqrt2`$ |
+| $`\mathbb Q(\sqrt{-2})`$ | (158) | the curve of (158), $`y^2 = x^3 + 4x^2 + 2x`$ | as in (158) | $`(b + \sqrt{-2})/(2n^2)`$ | $`2^{3/4}`$ |
+| $`\mathbb Q(\sqrt{-3})`$ | (19) | $`y^2 = x^3 + 1`$ | all | $`(b + \sqrt{-3})/(2n^2)`$ | $`c_\varphi`$, by $`\varphi(w)`$ |
+| | (19) | $`y^2 = x^3 - 8`$ | all | $`\tau + \tfrac12`$ | $`12^{1/4}`$ |
+| | (19) | $`y^2 = x^3 + 8`$ | weights $`(-4/k)`$ | $`\tau/4`$ | $`12^{1/4}`$ |
+| | (20) | $`x^3 + y^3 = 1`$ | as in (20) | as in (20) | $`9 \cdot 3^{1/4}/2`$ |
+| $`\mathbb Q(\sqrt{-7})`$ | (176) | 49a1 | all | $`(b + \sqrt{-7})/(8n^2)`$ | $`28^{1/4}`$ |
+| $`d = 11, \ldots, 163`$ | (177) | conductor $`d^2`$ | weights $`(-4/k)`$ | $`(b + \sqrt{-d})/(16n^2)`$ | $`d^{1/4}`$ |
+
+- (9) and (10) are the first and third lines of (19) at $`\varphi = (\cdot/p)`$, $`p \equiv 1 \pmod{12}`$.
+- The $`\lvert \theta \rvert^2`$ of (3) is (178) at $`\varphi = (\cdot/n)`$. Its $`\theta(\tau_n + \tfrac12)`$ is the line of $`y^2 = x^3 + x`$, and its $`\theta(\tau_n)`$ is a second form of the line of $`y^2 = x^3 - x`$ at even $`\varphi`$, checked but not proved.
+- The $`L`$-values of (24) and (25) are (178) at a quartic $`\varphi`$, and those of (22) and (23) are (20) at a sextic $`\varphi`$.
+- Rodriguez Villegas and Yang's Theorem 3.2 is (176) at $`\varphi = (\cdot/n)`$, and Guo, Ye and Yin's formulas are (178) there.
+- At even $`\varphi`$ in (177), and at odd $`\varphi`$ in the line of $`y^2 = x^3 + x`$, both sides vanish. $`y^2 = x^3 - 2x`$, of rank 1, has every line 0.
+
+## 2. θ itself, sign included
+
+The theta value is a root of unity or residue symbol, times a theta constant at the base point, times an integer such as Tunnell's count or $`\sqrt{Ш}`$, times an elliptic product whose square is the prime.
+
+| Field | Trivial character | Square root, sign included | Elliptic product |
+|---|---|---|---|
+| $`\mathbb Q(i)`$ | (2) | (3), (4); (24), (25) at a quartic $`\varphi`$ | (1) |
+| $`\mathbb Q(\sqrt{-3})`$ | (8) | (28) at a prime, (30) at squarefree $`n`$, (31) | (7) |
+| $`x^3 + y^3`$ | | (13), (14), (21); (22), (23) at a sextic $`\varphi`$ | |
+| $`\mathbb Q(\sqrt{-2})`$ | (157) | (158) | (160)–(162) |
+| Every CM curve, at a prime | | (52), (53), (55), (58): $`\lvert L(\varphi, 1) \rvert`$ as the integers $`H`$, $`U`$, $`n`$, $`W`$ | |
+
+- (161) follows from (160) and (162), and adds one sign.
+- (52) squared is (53) at $`d = 7`$.
+
+## 3. Counts of ternary forms
+
+(26)–(29) and (45) give the integers of family 2 as differences of ternary counts, as Tunnell does with the $`A - 2B`$ and $`C - 2D`$ of (3)–(6). (29) and the first line of (45) come from Waldspurger's theorem in Purkait's form ([twists-29.md](../proofs/twists-29.md), [twists-45.md](../proofs/twists-45.md)).
+
+## 4. The integer mod p is a Taylor coefficient
+
+Mod $`p`$, the integer of family 2 is a Taylor coefficient of the theta constant at the base point, of index $`(p - 1)/r`$: (5), (6), (11), (12), (15), (16), (17), (18), (38), (39), (40), (46), and the congruences of (22)–(25), (52), (53) and (55)–(63).
+
+- (16) is (5) and (6) at $`n = 1`$, and by CRT it gives $`A - 2B`$ and $`C - 2D`$ at every $`n`$.
+- (18) carries them to $`p^2`$.
+- (39) with (42) at $`k = (p + 1)/2`$ gives (12) squared at $`p \equiv 1 \pmod{12}`$ and (40) at $`p \equiv 3 \pmod 4`$.
+
+## 5. Central values of higher weight as squares
+
+$`L(\psi^{2k-1} \otimes \chi, k)`$, over the period, is a square: (41)–(44), (159), (163)–(165) and (168).
+
+- (163) is (159) at $`n \equiv 1 \pmod 8`$, and (168) is (165) at $`n = 1`$, with $`m_{1,j}`$ a value of the polynomials of family 7.
+- The lines of (159) and (163)–(165) hold at every character, as in family 1 ([sqrt-2-lines.md](../proofs/sqrt-2-lines.md)).
+
+## 6. Rodriguez Villegas's B(1, p)
+
+Sums $`\sum_n \chi(n^2 + d)\, \theta_{1/2}\bigl((n + \sqrt{-d})/p\bigr)`$, with a quartic $`\chi`$, are a constant times the integer of family 2: (32)–(37) and (51), with (17) and (38) mod $`p`$.
+
+## 7. Recursions at supersingular primes
+
+The integers $`m_{n,j}`$ of (165) and their analogues over other fields satisfy recursions mod $`p`$ in $`j`$: (166), (167) and (169)–(175).
+
+- (175) is (172) before the reduction, and at the split primes it proves (167).
+
+## 8. The 2-part of BSD
+
+The 2-adic valuation of the integers of family 2 at twists by products of primes and by S-units is a floor plus a term from a Rédei matrix or the 2-Selmer group: (54), (64)–(126), (128) and (129). They come from the BSD formula of Burungale and Flach and the 2-converse of Burungale and Tian ([two-adic.md](../proofs/two-adic.md)). The most general are (118), (121) and (123)–(125), which bound $`v_2`$ by the corank or the 2-Selmer rank, and (126) for the quartic twists. (128) is the 3-part at the sextic twists.
+
+- At one prime, (72)–(74) are (54), (58) and (64); (75) and (76) are (65) and (66); (88)–(90) are (70), (69) and the second line of (71); and (86) is (67).
+- Shape repeats: (103)–(107) of (72) and (73), (110) of (86) and (87), (119) of (117) at $`u = 1`$, (121) of (118), (122) of (110), (116) and (117), (124) and (125) of (123), and (128) and (129) of (126).
+- (118) contains (85), carried to the S-unit twists.
+
+## 9. Root numbers
+
+(127), (130)–(133) and (136) give the root numbers of the twists of family 8 in closed form, at $`L = 0`$ too. (132), (133) and (136) are (131) over the other fields and at weights 4 and 6.
+
+## 10. Congruences between weights
+
+Central values at different weights, linked mod powers of $`p`$: (48)–(50) for the curves themselves, and (134), (135) and (137)–(156) for the twists of family 8 at weights 2 to 64.
+
+- (48) ties the weight $`(p + 1)/2`$ to weight 2 mod $`p`$, and (49) carries it to every weight at split $`p`$. Squared, (17) is (48) for 49a1, and (39) is (48) for 36a1 and its twists.
+- (137) contains (134) and (135).
+- (139) follows from (138) at $`a = 1`$, but not at $`a = 2`$.
+- (145) is (140) at $`j = 0`$ and 1, and (150) and (151) are the floor and the next digit at every inert odd $`p`$.
+
+## 11. Derivatives at a CM point
+
+(47) gives the third branch of Rodriguez Villegas and Zagier as the Taylor coefficients of $`\eta^3`$ at the CM point.
+
+## Open cells
+
+Where a family covers some fields and not others:
+
+- Family 1 has one curve at $`\mathbb Q(\sqrt{-2})`$, $`\mathbb Q(\sqrt{-7})`$ and the five inert fields, but three or four at $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-3})`$, the twists by characters of 2-power conductor. The twists of 49a1 by $`(-4/\cdot)`$, $`(8/\cdot)`$ and $`(-8/\cdot)`$, whose higher-weight values are in (41) and (44), have no line yet.
+- Family 2 at every character: the signs are known at quadratic $`\varphi`$ and, at a prime, at quartic and sextic $`\varphi`$. Families 1 and 5 give only $`\lvert \theta \rvert^2`$ elsewhere.
+- The $`\theta(\tau_n)`$ form of (178) at even $`\varphi`$ is checked, not proved.
+- Family 2's elliptic products exist over $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(\sqrt{-2})`$ only.
