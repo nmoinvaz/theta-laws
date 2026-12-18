@@ -1,0 +1,8 @@
+n ≡ 1 mod 8 below 200: 32 (n, b), 16 at primes
+(a) θ(Mz) = κ n^(−1/2) j θ(z): 32; (∂θ)(Mz) = κ n^(−5/2) j⁵ (∂θ)(z): 32 (controls j³: 0, j: 0); j² = Cz + A: 32 (control −(Cz + A): 0)
+(c) j(τ) = ζ λ̄: 32
+(d) (∂ϑ)² = σ λ⁵ |∂ϑ|²/n^(5/2): 32 of the 32 with ∂ϑ ≠ 0 (control σ = 1: 20)
+n ≡ 3 mod 8 below 200: 36 (n, b), 24 at primes
+(b) F(Mz) = κ n^(−1/2) j F(z): 36; (∂F)(Mz) = κ n^(−5/2) j⁵ (∂F)(z): 36 (controls j³: 0, j: 0); j² = Cz + A: 36 (control −(Cz + A): 0)
+(c) j(τ) = ζ λ̄: 36
+(d) (∂ϑ)² = σ λ⁵ |∂ϑ|²/n^(5/2): 36 of the 36 with ∂ϑ ≠ 0 (control σ = 1: 0)

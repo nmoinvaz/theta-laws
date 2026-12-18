@@ -5,9 +5,10 @@ import ThetaLaws.Sqrt2.Law159
 import ThetaLaws.Sqrt2.Law160
 import ThetaLaws.Sqrt2.Law162
 import ThetaLaws.Sqrt2.Law163
+import ThetaLaws.Sqrt2.Law164
 
 /-!
-# Law (157)'s multiplier, the phases of laws (158), (159) and (163), the sign of (160) and the square of (162)
+# Law (157)'s multiplier, the phases of laws (158), (159), (163) and (164), the sign of (160), the square of (162)
 
 Core Lean only, no Mathlib. `proofs/sqrt-2.md`, "## Law (157)", moves `τ = (b + √-2)/(2n²)` to `√-2/2` at `b` even and
 to `(1 + √-2)/2` at `b` odd with a matrix `γ ∈ Γ₀(4)`, and reads `θ₀(τ)` from Shimura's multiplier
@@ -64,9 +65,14 @@ proves the rest at every `λ = x + y√-2` with `x` odd, `y ≠ 0` and `gcd(x, y
 * `law163_twoadic`: `16f ∣ e n² (e - ē b'²)` and `4 ∣ ē b' - 1`, so `S₈(ℓ) = S₈(0) e(-ℓ/4)`.
 * `law163_phase`: the unit `χ(2f) ζ = (-1)^{(n-1)/8}`, as in `law158_phase`.
 
+## The phase of (164) (`ThetaLaws/Sqrt2/Law164.lean`)
+
+* `law164_j`: `j(τ)² = (ζ λ̄)² = n²e + 2f(b + √-2) = Cτ + A` at `ζ = ±1`, so `J² = (Cz + A)/n` exactly.
+* `law164_phase`, `law164_three_phase`: the units of (158), `law158_phase` and `law158_three_phase` restated.
+
 ## Not formalized
 
 Shimura's transformation formula, Poisson summation, the sign of the Gauss sum, the laws of the Jacobi symbol (the
 fields of `Jacobi`), for (160) the division polynomial, the formal group, Deuring's theorem and the
-Grössencharakter, and for (162) Vélu's formula for `x ∘ [√-2]`.
+Grössencharakter, for (162) Vélu's formula for `x ∘ [√-2]`, and for (164) the equivariance of the Maass derivative.
 -/

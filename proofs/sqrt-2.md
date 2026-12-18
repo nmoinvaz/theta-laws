@@ -183,6 +183,38 @@ That $`m_n`$ is an integer and the $`L`$ line are checked, not proved.
 
 [Sqrt2/Law163.lean](../lean/ThetaLaws/Sqrt2/Law163.lean) proves $`e \equiv 1 \pmod 4`$, both congruences, and the unit, at every $`x \equiv 1, 3 \pmod 8`$ and even $`y \ne 0`$ with $`\gcd(x, y) = 1`$, with the laws of the Jacobi symbol as hypotheses. law158_three_m gives $`m \equiv 2 \pmod 4`$, and the unit is law158_phase. Poisson summation and the Gauss sums are cited.
 
+## The phase of law (164)
+
+Let $`\vartheta`$ be $`\theta(z)`$ at $`n \equiv 1 \pmod 8`$, $`b`$ odd, or $`F(z)`$ of (158) at $`n \equiv 3 \pmod 8`$, $`b \equiv 0 \pmod 8`$, with $`F(z) = i\,\Theta_n(2z)`$. Let $`\partial_k = \frac{1}{2\pi i}\frac{d}{dz} - \frac{k}{4\pi\, \mathrm{Im}\, z}`$. As $`\partial`$ in $`w = 2z`$ is $`\partial_{1/2}/2`$, it suffices to work in $`z`$.
+
+The proofs of (158) give, for all $`z`$, $`\vartheta(Mz) = \kappa\, n^{-1/2}\, j(z)\, \vartheta(z)`$, with $`j = \theta_0(Mz)/\theta_0(n^2 z)`$ and $`\kappa = \chi(2f)`$ at $`n \equiv 1`$, and $`j = G(Mz)/G(n^2 z)`$ and $`\kappa = i\chi(2f)`$ at $`n \equiv 3`$. The same Poisson step makes $`j^2 = u\,(Cz + A)`$ with $`u`$ a constant. At $`z = \tau`$, $`j(\tau) = \zeta\bar\lambda`$ with $`\zeta = \pm1`$ by (157), and $`C\tau + A = \bar\lambda^2`$, so $`u = 1`$.
+
+So $`J = j/\sqrt n`$ satisfies $`J^2 = cz + d`$ for $`g = M/n = (a, b; c, d) \in \mathrm{SL}_2(\mathbb R)`$, and $`\vartheta|_{1/2}\, g = \kappa\vartheta`$ with $`(f|_k g)(z) = J(z)^{-2k} f(gz)`$. The Maass derivative is equivariant:
+
+```math
+\partial_k (f|_k g) = (\partial_k f)|_{k+2}\, g.
+```
+
+For $`h = J^{-2k} f(gz)`$, $`h' = -kc\,(cz + d)^{-1} h + J^{-2k} (cz + d)^{-2} f'(gz)`$. Also $`\frac{c}{2\pi i (cz + d)} + \frac{1}{4\pi y} = \frac{c\bar z + d}{4\pi y\, (cz + d)}`$ and $`\frac{1}{\mathrm{Im}\, gz} = \frac{(cz + d)(c\bar z + d)}{y}`$. So $`\partial_k h = J^{-2k-4} (\partial_k f)(gz)`$. With $`k = 1/2`$,
+
+```math
+(\partial\vartheta)(Mz) = \kappa\, n^{-5/2}\, j(z)^5\, (\partial\vartheta)(z).
+```
+
+At $`z = \tau`$, $`(\partial\vartheta)(-\bar\tau)`$ is $`\overline{(\partial\vartheta)(\tau)}`$ at $`n \equiv 1`$ and $`-\overline{(\partial\vartheta)(\tau)}`$ at $`n \equiv 3`$, as for $`\vartheta`$, since $`\mathrm{Im}`$ is the same at $`\tau`$ and $`-\bar\tau`$. And $`j(\tau)^5 = \zeta\bar\lambda^5`$ where (158) had $`j(\tau) = \zeta\bar\lambda`$. So the unit is that of (158), and
+
+```math
+(\partial\vartheta_n)^2 = \sigma_n\, \frac{\lambda^5}{n^{5/2}}\, |\partial\vartheta_n|^2,
+```
+
+with $`\sigma_n = (-1)^{(n-1)/8}`$ at $`n \equiv 1`$ and $`-i\chi_{-4}(y)`$ at $`n \equiv 3 \pmod 8`$. This is the phase of (164), whose first line is $`(\partial\vartheta_n)^2 = \sigma_n\, c_n\, m_n^2\, \theta_4(\sqrt{-2})^{10}\, \lambda^5/512`$ with $`c_n m_n^2 > 0`$. The proof works for every power $`\partial^r`$ of the raising operator, giving $`\lambda^{4r + 1}`$. ∎
+
+That $`m_n`$ is an integer and the $`L`$ line are checked, not proved.
+
+[phase164.py](sqrt-2/phase164.py) checks each step at all 68 pairs $`(n, b)`$ with $`n \equiv 1`$ or $`3 \pmod 8`$ below 200, 40 at primes: the identities for $`\vartheta`$ and $`\partial\vartheta`$ and $`j^2 = Cz + A`$ at two points off $`\tau`$, $`j(\tau) = \zeta\bar\lambda`$, and the phase. Its controls, $`j^3`$ and $`j`$ for $`j^5`$ and $`-(Cz + A)`$ for $`j^2`$, fail at all 68, and $`\sigma = 1`$ fails wherever $`\sigma_n \ne 1`$.
+
+[Sqrt2/Law164.lean](../lean/ThetaLaws/Sqrt2/Law164.lean) proves $`(\zeta\bar\lambda)^2 = n^2 e + 2f(b + \sqrt{-2})`$ at $`\zeta = \pm1`$ and any $`y`$, and restates the units of law158_phase and law158_three_phase. Poisson summation and the equivariance of $`\partial`$ are cited.
+
 ## Law (160)
 
 Let $`f(X) = X^3 + 4X^2 + 2X`$, with roots $`0`$ and $`e_{1,2} = -2 \pm \sqrt2`$ and 2-torsion points $`T = (0, 0)`$, $`T_{1,2} = (e_{1,2}, 0)`$. Let $`\lambda`$ be primitive of odd norm $`n`$, $`m = (n-1)/2`$, $`H`$ a half of $`E[\lambda] \setminus 0`$ and $`B(X) = \prod_{P \in H} (X - x(P))`$, so $`R = \prod_P x(P) = (-1)^m B(0)`$.
