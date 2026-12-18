@@ -12,6 +12,7 @@ import ThetaLaws.Pairing
 import ThetaLaws.Integrality
 import ThetaLaws.Eta27
 import ThetaLaws.Congruent
+import ThetaLaws.Sqrt2
 
 /-!
 # The finite arithmetic behind law (19)
@@ -86,6 +87,12 @@ matrices, the Jacobi symbols by reciprocity and the branch of the root, with the
 proves the Fricke matrices of (3) with their symbols `(d/n)` and `(f/n)`, the quartic-symbol identities behind
 (3) ⇔ (4) at primes, the phases and third-line identities of (9) and (10), the algebra of (7) at composite `n` and
 of the sign of `Q_n`, and the matrix of Step 3 and the constants of Step 6 of (16) on the theta side.
+
+## Laws (157) and (158)
+
+`ThetaLaws/Sqrt2.lean` proves Shimura's multiplier of the `θ₀` lines of (157) over `ℚ(√-2)`: the matrices at `b` even
+and odd, the Jacobi symbols by reciprocity, the branch of the root, and that the multiplier is `ζ λ`. For the phase of
+(158) at `n ≡ 1 (mod 8)` it proves the matrix of the Poisson step, `(2f/n) = χ₈(x)` and the sign `(-1)^{(n-1)/8}`.
 
 ## Law (47)
 

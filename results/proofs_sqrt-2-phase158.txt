@@ -1,0 +1,5 @@
+The phase of (158) at n ≡ 1 mod 8: 63 n below 1,000, primes and composite, 186 (n, b) with b odd
+  (a) Poisson identity at z = (b + 0.37 + 1.3i)/(2n²): 186 of 186; control, 1 for χ(2f): 86
+  (b) det, n²e + 2f(b + √−2) = λ̄², χ(2f) = χ₈(x): 186 of 186; control, λ²: 0
+  (c) θ₀(τ) = (−1)^(y/2) λ θ₄(√−2) and θ₀(n²τ) = θ₄(√−2): 186 of 186
+  (d) θ/θ̄ = (−1)^((n−1)/8) λ/√n: 170 of 170 with θ ≠ 0 (16 zeros); control, σ = 1: 78

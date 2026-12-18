@@ -70,3 +70,9 @@ Part 4. Law (8) at τ + 1/2: Shimura's (c/d') sign(a) = (-2/p), d' = a² - 3t₁
 primary q* with |s|, |t| <= 40: 497, of which 270 have N(q*) prime
   at τ:       497 of 497; control, without Shimura's sign: 431 of 497
   at τ + 1/2: 497 of 497; control, (2/p) for (-2/p): 253 of 497
+
+Part 5. Law (157), Sqrt2/Law157.lean: at λ = x + y√-2 primitive with x odd, b with λ² | b - √-2,
+ν = (b + √-2)/λ̄², γ = s (Im ν, Re ν/2; 4xy, Q), Q = x² - 2y² at b even, and
+γ = s (Im ν, (Re ν - Im ν)/2; 4xy, Q), Q = x² - 2xy - 2y² at b odd, s = sign Q: γ integral, det 1,
+γ z₀ = τ with z₀ = √-2/2 or (1 + √-2)/2, cz₀ + d = s λ², and ε_d⁻¹ (c/d) √(s λ²) = ζ λ
+(λ, b) with |x|, |y| <= 40: matrix 5184 of 5184; multiplier 5184 of 5184; control, c = 4xy without s: 2744 of 5184

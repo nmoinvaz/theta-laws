@@ -1,0 +1,31 @@
+# lean/ThetaLaws/Sqrt2: build timings and axioms
+
+Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Each module elaborated on its own,
+`cd lean && lake env lean ThetaLaws/Sqrt2/<Module>.lean`, one at a time, on an M5 with 10 cores, at load
+average 40.84 19.84 11.90 from other work:
+
+| Module | Content | Wall | CPU |
+|---|---|---|---|
+| Law157 | (157): ℤ[√-2], the matrices at b even and odd, (4sxy/d) by reciprocity, the root, multiplier ζλ | 17.1 s | 26.8 s |
+| Law158 | (158) at n ≡ 1 (mod 8): the Poisson matrix M, (2f/n) = χ₈(x), the sign (-1)^((n-1)/8) | 4.1 s | 7.1 s |
+| total | | 21 s | 34 s |
+
+No `decide +kernel` checks: the time is in case splits over signs and residues mod 8 and 16. Mutants that take
++i for -i in ζ at b even, drop (-1)^(y/2) from ζ at b odd, take +i sign y for the root, take χ₋₄ for χ₋₈, take λ²
+for λ̄² in either matrix, claim (2f/n) = 1, drop χ₈(x) from σ, or take f = xy, fail to compile.
+`lake build ThetaLaws.Sqrt2` builds both modules and the aggregator.
+
+## Axioms
+
+```text
+'ThetaLaws.Sqrt2.law157_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.law157_even_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.law157_odd_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.law157_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.law157_even_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.law157_odd_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.law158_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.law158_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.law158_sigma' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Sqrt2.law158_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

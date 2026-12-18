@@ -552,6 +552,68 @@ def main():
     print(f"  at τ:       {ok3} of {t3}; control, without Shimura's sign: {bad3} of {t3}")
     print(f"  at τ + 1/2: {ok4} of {t3}; control, (2/p) for (-2/p): {bad4} of {t3}")
     assert ok3 == t3 and bad3 < t3 and ok4 == t3 and bad4 < t3
+    print()
+    print("Part 5. Law (157), Sqrt2/Law157.lean: at λ = x + y√-2 primitive with x odd, b with λ² | b - √-2,")
+    print("ν = (b + √-2)/λ̄², γ = s (Im ν, Re ν/2; 4xy, Q), Q = x² - 2y² at b even, and")
+    print("γ = s (Im ν, (Re ν - Im ν)/2; 4xy, Q), Q = x² - 2xy - 2y² at b odd, s = sign Q: γ integral, det 1,")
+    print("γ z₀ = τ with z₀ = √-2/2 or (1 + √-2)/2, cz₀ + d = s λ², and ε_d⁻¹ (c/d) √(s λ²) = ζ λ")
+
+    def smul(u, v):
+        return (u[0] * v[0] - 2 * u[1] * v[1], u[0] * v[1] + u[1] * v[0])
+
+    def c4(t):
+        return 1 if t % 4 == 1 else -1
+
+    def c8(t):
+        return 1 if t % 8 in (1, 7) else -1
+
+    def c8m(t):
+        return 1 if t % 8 in (1, 3) else -1
+
+    tot5 = ok5 = bad5 = mat5 = 0
+    for x in range(-R, R + 1):
+        for y in range(-R, R + 1):
+            if x % 2 != 1 or y == 0 or gcd(abs(x), abs(y)) != 1:
+                continue
+            n = x * x + 2 * y * y
+            lam2 = smul((x, y), (x, y))
+            b0 = (-lam2[0] * pow(lam2[1], -1, n * n)) % (n * n)
+            for b in (b0, b0 + n * n):
+                even = b % 2 == 0
+                Q = x * x - 2 * y * y if even else x * x - 2 * x * y - 2 * y * y
+                s = 1 if Q > 0 else -1
+                d, c = abs(Q), 4 * s * x * y
+                cb = smul((b, -1), (lam2[0], -lam2[1]))
+                assert cb[0] % (n * n) == 0 and cb[1] % (n * n) == 0
+                lb2 = smul((x, -y), (x, -y))
+                nu = smul((b, 1), lam2)
+                nu = (nu[0] // (n * n), nu[1] // (n * n))
+                assert smul(nu, lb2) == (b, 1)
+                if even:
+                    a, bb, dd = s * nu[1], s * nu[0] // 2, s * Q
+                    integral = nu[0] % 2 == 0
+                    top, bot = (2 * n * n * bb, n * n * a), smul((b, 1), (dd, c // 2))
+                    czd = (dd, c // 2)
+                else:
+                    a, bb, dd = s * nu[1], s * (nu[0] - nu[1]) // 2, s * Q
+                    integral = nu[0] % 2 == 1 and nu[1] % 2 == 1
+                    top, bot = (n * n * (a + 2 * bb), n * n * a), smul((b, 1), (c // 2 + dd, c // 2))
+                    czd = (c // 2 + dd, c // 2)
+                mat5 += (integral and a * dd - bb * c == 1 and c % 4 == 0 and top == bot
+                         and czd == (s * lam2[0], s * lam2[1]))
+                root = (sgn(x), 0) if s == 1 else (0, -sgn(y))
+                eps = (1, 0) if d % 4 == 1 else (0, -1)
+                j = mul(mul(eps, (J(c, d), 0)), root)
+                if even:
+                    zeta = (c8m(x), 0) if y % 2 == 0 else (0, -c8(x) * c4(y))
+                else:
+                    zeta = (c8m(x) * (1 if y % 4 == 0 else -1), 0) if y % 2 == 0 else (c8m(x), 0)
+                tot5 += 1
+                ok5 += j == zeta
+                bad5 += mul(mul(eps, (J(4 * x * y, d), 0)), root) == zeta
+    print(f"(λ, b) with |x|, |y| <= {R}: matrix {mat5} of {tot5}; multiplier {ok5} of {tot5}; control, c = 4xy "
+          f"without s: {bad5} of {tot5}")
+    assert mat5 == tot5 and ok5 == tot5 and bad5 < tot5
 
 
 if __name__ == "__main__":
