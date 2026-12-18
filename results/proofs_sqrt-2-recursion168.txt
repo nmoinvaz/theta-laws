@@ -1,0 +1,7 @@
+(a) Jacobi and Ramanujan at two points: worst 6.4e-33
+(b) 2E₂(2τ) − E₂(τ) = θ₂(2τ)⁴ + θ₃(2τ)⁴: worst 2.7e-51; a(√−2) − (√2 − 1)/2: 1.3e-51; E₂*(√−2) − (θ₂⁴ + θ₃⁴)/4: 6.7e-52
+(c) modified-derivative lemma, n ≤ 8, nonholomorphic and holomorphic: 16 of 16
+(d) Ω = 9B²x²/16: True; Da = B*a*(a + 1)/2; ϑ(f B^r P)/(f B^(r+1)) at δ = 0: -(8*P*a*r + 2*P*a + 4*P*r + P - 16*a**2*dP - 16*a*dP)/32; at δ = 1: -(8*P*a*r - 2*P*a + 4*P*r - P - 16*a**2*dP - 16*a*dP)/32
+(e) p_r(a) = 2^(−9r/2) q_r((2a + 1)/√2), r ≤ 12, both δ: 26 of 26; at √−2: [1, -1, -1, -19, 17, 215], …
+    g = 0 (control): 2 of 26 agree; its values at √−2: [1, -4/3, 4/3, -176/9], …
+(f) D^h η³ ≡ 8^(−h) η³, θ₃^(4h) H_p(λ) ≡ 1 and F ≡ H_p F^p, p = 5, …, 31: 27 of 27; 8^(−h+1) (control): 19 of 27, 8 failing

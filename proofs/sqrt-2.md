@@ -223,6 +223,64 @@ That $`m_n`$ is an integer and the $`L`$ line are checked, not proved.
 
 [Sqrt2/Law164.lean](../lean/ThetaLaws/Sqrt2/Law164.lean) proves $`(\zeta\bar\lambda)^2 = n^2 e + 2f(b + \sqrt{-2})`$ at $`\zeta = \pm1`$ and any $`y`$, and restates the units of law158_phase and law158_three_phase. Poisson summation and the equivariance of $`\partial`$ are cited.
 
+## Law (168)
+
+Let $`D = q\, \frac{d}{dq}`$ with $`q = e^{2\pi i\tau}`$, $`\theta_i = \theta_i(\tau)`$ of nome $`e^{\pi i\tau}`$, $`B = \theta_4^4`$, $`a = \theta_2^4/\theta_4^4`$ and $`x = 2a + 1`$. Jacobi's and Ramanujan's equations are
+
+```math
+D \log \theta_2,\ D \log \theta_3,\ D \log \theta_4 = \frac{E_2 + \theta_2^4 + 2\theta_4^4}{24},\ \frac{E_2 + \theta_2^4 - \theta_4^4}{24},\ \frac{E_2 - 2\theta_2^4 - \theta_4^4}{24}, \qquad DE_2 = \frac{E_2^2 - E_4}{12}, \qquad E_4 = \theta_2^8 + \theta_2^4\theta_4^4 + \theta_4^8,
+```
+
+so $`Da = Ba(a + 1)/2`$.
+
+*Lemma.* Let $`f`$ have weight $`k`$, $`g`$ be modular of weight 2, $`\varphi = E_2 - g`$, $`\Omega = E_4 + 12(Dg - E_2 g/6) + g^2`$, $`\vartheta_k = D - k\varphi/12`$, and $`f_{[0]} = f`$, $`f_{[r+1]} = \vartheta_{k+2r} f_{[r]} - r(k + r - 1)\, \frac{\Omega}{144}\, f_{[r-1]}`$. With $`\varphi^* = \varphi - 3/(\pi\, \mathrm{Im}\, \tau)`$ and $`\partial^n`$ the $`n`$-fold Maass derivative,
+
+```math
+\partial^n f = \sum_{r=0}^n \binom nr \prod_{i=r}^{n-1} (k + i)\, \Bigl(\frac{\varphi^*}{12}\Bigr)^{n-r} f_{[r]},
+```
+
+and the same holds with $`D`$ for $`\partial`$ and $`\varphi`$ for $`\varphi^*`$. *Proof.* $`\partial_{k+2r} f_{[r]} = f_{[r+1]} + r(k + r - 1)\frac{\Omega}{144} f_{[r-1]} + (k + 2r)\frac{\varphi^*}{12} f_{[r]}`$ and $`\partial_2 \frac{\varphi^*}{12} = \bigl(\frac{\varphi^*}{12}\bigr)^2 - \frac{\Omega}{144}`$, as $`DE_2 - E_2^2/12 = -E_4/12`$. Apply $`\partial_{k+2n}`$ to the sum and collect: induction on $`n`$, as in Zagier's case $`g = 0`$. The holomorphic case is the same computation with $`1/\mathrm{Im}\,\tau`$ set to 0. ∎
+
+At $`\tau_0 = \sqrt{-2}`$, $`\theta_2^4/\theta_3^4 = (\sqrt2 - 1)^2`$, the singular modulus $`k_2 = \sqrt2 - 1`$ squared, so $`a = (\sqrt2 - 1)/2`$ and $`x = \sqrt2`$. $`\tau_0`$ is fixed by $`\tau \mapsto -2/\tau`$, and $`E_2^*(-1/\tau) = \tau^2 E_2^*(\tau)`$ at $`\tau = \tau_0/2`$ gives $`E_2^*(\tau_0) = -E_2^*(\tau_0/2)/2`$. The nonholomorphic parts cancel in $`2E_2^*(2\tau) - E_2^*(\tau) = \theta_2(2\tau)^4 + \theta_3(2\tau)^4`$, so $`E_2^*(\tau_0/2) = 2E_2^*(\tau_0) - (\theta_2^4 + \theta_3^4)(\tau_0)`$ and
+
+```math
+E_2^*(\sqrt{-2}) = \frac{(\theta_2^4 + \theta_3^4)(\sqrt{-2})}{4}.
+```
+
+Take $`g = (\theta_2^4 + \theta_3^4)/4 = Bx/4`$. Then $`\varphi^*(\tau_0) = 0`$, so $`\partial^n f(\tau_0) = f_{[n]}(\tau_0)`$, and $`\Omega = 9B^2x^2/16`$. For $`f = \theta_4`$, $`k = 1/2`$, $`\delta = 0`$, and $`f = \eta^3 = \theta_2\theta_3\theta_4/2`$, $`k = 3/2`$, $`\delta = 1`$, write $`f_{[r]} = f B^r p_r(a)`$. The equations above give
+
+```math
+p_{r+1} = \frac{a(a+1)}{2}\, p_r' - \frac{(4r + 1 - 2\delta)\, x}{32}\, p_r - \frac{r(2r - 1 + 2\delta)\, x^2}{512}\, p_{r-1},
+```
+
+and $`p_r(a) = 2^{-9r/2} q_r(x/\sqrt2)`$ turns this into the recursion of (168), with $`y = x/\sqrt2 = 1`$ at $`\tau_0`$. There $`\theta_2^4\theta_3^4 = B^2 a(a + 1) = B^2/4`$, so $`\eta^3(\tau_0) = 2^{-3/2}\theta_4(\tau_0)^3`$, and
+
+```math
+\partial^r f(\tau_0) = q_r(1)\, \theta_4(\sqrt{-2})^{2j+1}\, 2^{-(9j - 3\delta)/4}, \qquad j = 2r + \delta.
+```
+
+At $`n = 1`$, (165) has $`\lambda = 1`$, $`c_1 = 1`$ and $`u = 1`$, and its $`\vartheta^{(j)}`$ is this: $`\theta(w/2) = \sum e^{\pi i k^2 w}`$ at $`w = 1 + \sqrt{-2}`$ is $`\theta_4(\sqrt{-2})`$, and $`T'(w)/2`$ at $`w = \sqrt{-2}`$ is $`\eta^3`$ by Jacobi. So $`m_{1,j} = q_{\lfloor j/2 \rfloor}(1)`$, with the sign of (167). ∎ The $`L`$ line of (168) is that of (165) at $`n = 1`$, checked only.
+
+## Law (169)
+
+Let $`p \ge 5`$, $`h = (p - 1)/2`$, $`f = \eta^3`$ and $`k = 3/2`$. In the holomorphic form of the lemma at $`n = h`$, every term with $`r < h`$ has the factor $`k + h - 1 = p/2`$, and the rest is $`p`$-integral. So $`f_{[h]} \equiv D^h \eta^3 \pmod p`$ as series in $`q^{1/8}`$. By Fermat,
+
+```math
+D^h \eta^3 = \sum_{n \ge 0} (-1)^n (2n + 1) \Bigl(\frac{(2n+1)^2}{8}\Bigr)^h q^{(2n+1)^2/8} \equiv 8^{-h}\, \eta^3 \pmod p,
+```
+
+as the terms with $`p \mid 2n + 1`$ vanish on both sides. Dividing by $`\eta^3`$, $`B^h p_h(a) \equiv 8^{-h}`$.
+
+Let $`F(\lambda) = {}_2F_1(\tfrac12, \tfrac12; 1; \lambda) = \sum_n \binom{2n}n^2 (\lambda/16)^n`$. Its coefficients are $`\equiv \binom hn^2`$ for $`n < p`$, as $`-1/2 \equiv h`$, and by Lucas they factor over the base $`p`$ digits, so $`F(\lambda) \equiv H_p(\lambda)\, F(\lambda)^p \pmod p`$. Jacobi's $`\theta_3^2 = F(\lambda)`$ with $`\lambda = \theta_2^4/\theta_3^4`$ then gives
+
+```math
+\theta_3^{4h}\, H_p(\lambda) = \sum_{i=0}^h \binom hi^2 \theta_2^{4i}\, \theta_3^{4(h-i)} \equiv 1 \pmod p,
+```
+
+the Hasse invariant of the Legendre family. So $`B^h p_h(a) \equiv 8^{-h}\theta_3^{4h} H_p(\lambda)`$ as series. Both sides are $`\sum_i c_i\, \theta_2^{4i}\theta_4^{4(h-i)}`$ with $`p`$-integral $`c_i`$, and $`\theta_2^{4i}\theta_4^{4(h-i)} = 16^i q^{i/2}(1 + O(q^{1/2}))`$, so the $`c_i`$ agree mod $`p`$. With $`\theta_2^4 = B(x - 1)/2`$ and $`\theta_3^4 = B(x + 1)/2`$, $`p_h(a) \equiv 16^{-h} \sum_i \binom hi^2 (x - 1)^i (x + 1)^{h-i}`$, and $`p_h = 2^{-9h/2} q_h(x/\sqrt2)`$ gives (169). At $`p = 3`$, $`q_1(y) = y`$, and $`x/2 \equiv 2x \pmod 3`$. ∎
+
+[recursion168.py](sqrt-2/recursion168.py) checks the steps: the equations of Jacobi and Ramanujan and $`2E_2(2\tau) - E_2(\tau) = \theta_2(2\tau)^4 + \theta_3(2\tau)^4`$ at two points, $`a`$ and $`E_2^*`$ at $`\sqrt{-2}`$, the lemma symbolically for $`n \le 8`$, $`\Omega`$ and the step of $`p_r`$ symbolically, $`p_r = 2^{-9r/2} q_r`$ for $`r \le 12`$, and for $`p = 5, \ldots, 31`$ the three congruences of (169) past the Sturm bound. Its controls: $`g = 0`$, whose values at $`\sqrt{-2}`$ are not integers, and $`8^{-h+1}`$, which fails wherever $`8 \not\equiv 1`$.
+
 ## Law (160)
 
 Let $`f(X) = X^3 + 4X^2 + 2X`$, with roots $`0`$ and $`e_{1,2} = -2 \pm \sqrt2`$ and 2-torsion points $`T = (0, 0)`$, $`T_{1,2} = (e_{1,2}, 0)`$. Let $`\lambda`$ be primitive of odd norm $`n`$, $`m = (n-1)/2`$, $`H`$ a half of $`E[\lambda] \setminus 0`$ and $`B(X) = \prod_{P \in H} (X - x(P))`$, so $`R = \prod_P x(P) = (-1)^m B(0)`$.
