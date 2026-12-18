@@ -78,7 +78,11 @@ def theta(n, B, weighted=True):
 
 def eis(m, n1, x, c, e):
     """E_c(𝔟) for e = 1, E¹⁶_c(𝔟) for e = 2, by Hecke's expansion in a reduced basis of 𝔟"""
-    v1, v2 = R.reduced(m, n1, x)
+    return eis_basis(*R.reduced(m, n1, x), c, e)
+
+
+def eis_basis(v1, v2, c, e):
+    """E_c or E¹⁶_c of v1·Z + v2·Z, for a reduced basis with Im(v2/v1) > 0"""
     t = np.zeros((24, 24), complex)
     for j in range(24):
         for k in range(24):
@@ -118,16 +122,21 @@ def lvalue(pari, ch, lat, e, level, top):
     return float(pari.real(pari.lfun(best[2], 1))), best[0], best[1]
 
 
+def jlattice(n, w, top):
+    """R.lattice with j(β) of each β"""
+    N, beta, u = R.lattice(n, w, top)
+    X = np.round(beta.real + beta.imag / S3).astype(int)
+    Y = np.round(2 * beta.imag / S3).astype(int)
+    return N, beta, u, np.array([JCLS[(x % 3, y % 3)] for x, y in zip(X, Y)])
+
+
 def against_pari(ps):
     pari = cypari2.Pari()
     pari.allocatemem(2 * 10 ** 9)
     pari.set_real_precision(40)
     n, b, w = R.base(ps)
     top = int(20 * math.sqrt(108) * n)
-    N, beta, u = R.lattice(n, w, top)
-    X = np.round(beta.real + beta.imag / S3).astype(int)
-    Y = np.round(2 * beta.imag / S3).astype(int)
-    lat = (N, beta, u, np.array([JCLS[(x % 3, y % 3)] for x, y in zip(X, Y)]))
+    lat = jlattice(n, w, top)
     B = shift(n, b)
     th, plain = theta(n, B), theta(n, B, False)
     E = {uu: [eis(*R.line(ps, n, w, uu)[:3], cc, 1) for cc in range(3)] for uu in range(1, n) if math.gcd(uu, n) == 1}

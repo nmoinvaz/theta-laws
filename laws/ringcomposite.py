@@ -102,7 +102,11 @@ def cx(v):
 
 def reduced(m, n1, x):
     """a reduced basis (v1, v2) of mZ + n'(x + ω)Z in Z[ω] coordinates, Im(v2/v1) > 0, by exact Gauss reduction"""
-    v1, v2 = (m, 0), (n1 * x, n1)
+    return reduce_pair((m, 0), (n1 * x, n1))
+
+
+def reduce_pair(v1, v2):
+    """a reduced basis of v1·Z + v2·Z in Z[ω] coordinates, Im(v2/v1) > 0, by exact Gauss reduction"""
     while True:
         if nrm(v2) < nrm(v1):
             v1, v2 = v2, v1
