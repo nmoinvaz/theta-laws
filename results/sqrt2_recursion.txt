@@ -4,3 +4,5 @@
 (167) at n = 1 from (168), 54 split p < 600, 1 ≤ j ≤ 600 + 1 − p: 16820 of 16820; −a_p (control) 0 of the 16576 with m(j) ≢ 0; j = 0 (control): 0 of 54
 (166) at n = 1 from (168), 54 inert p < 600, j ≤ 600: v_p(m) equal to the bound at 32103, above at 351, below at 0
 (169) at the 77 odd p < 400: 77 of 77; δ = 0 (control) 0; h + 1 for h (control) 0; m(p) ≡ 0 at 42 of 42 inert p and ≡ a_p at 35 of 35 split p; at inert p, m(p + 1) ≡ 2 q_h'(1) at 42
+(172) in F_p[y] mod q⁽¹⁾_h at the 25 odd p < 102, r ≤ 3p, both δ: 7004 of 7004; j + 2 for j + 1 (control): 423; q_(r+h) for q_(r+h+1) (control): 283; mod p without q⁽¹⁾_h at p < 15 (control): 12 of 244
+(172) at y = 1, the 42 inert p < 400, j + p + 1 ≤ 600: m(j + p + 1) ≡ (j + 1) m(p + 1) m(j) at 17430 of 17430; p ∤ m(p + 1) at 42 of 42; m(p² − 1) ≡ −1 and the last j ≤ 600 with p ∤ m(j) is p² − 1 at p = 5, 7, 13, 23 of 5, 7, 13, 23

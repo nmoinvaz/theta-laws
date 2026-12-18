@@ -1,4 +1,5 @@
-"""Laws 168–169: the untwisted square roots over Q(√−2) from an integer recursion, and its Hasse polynomial mod p.
+"""Laws 168, 169 and 172: the untwisted square roots over Q(√−2) from an integer recursion, its Hasse polynomial
+mod p, and its congruence mod the Hasse polynomial.
 
 At n = 1 law (165) reads ϑ^(j) = m(j) θ₄(√−2)^(2j+1) / 2^((9j − 3δ)/4), δ = j mod 2, with ϑ^(2r) = ∂_(1/2)^r θ₄ and
 ϑ^(2r+1) = ∂_(3/2)^r η³ at τ = √−2, and m(j) is the signed m of (167). With r = ⌊j/2⌋,
@@ -8,6 +9,9 @@ At n = 1 law (165) reads ϑ^(j) = m(j) θ₄(√−2)^(2j+1) / 2^((9j − 3δ)/4
     (169) at δ = 1 and every odd prime p, with h = (p − 1)/2 and x = √2 y,
           2^(−h/2) q_h(x/√2) ≡ Σ_i C(h, i)² (x − 1)^i (x + 1)^(h−i) = (x + 1)^h H_p((x − 1)/(x + 1)) mod p,
           where H_p(λ) = Σ_i C(h, i)² λ^i is the Hasse invariant of y² = x(x − 1)(x − λ)
+    (172) at every odd prime p and r ≥ 0, with q⁽⁰⁾ and q⁽¹⁾ the two branches,
+          q_(r+h+1) ≡ (2r + δ + 1) q⁽⁰⁾_(h+1) q_r mod (p, q⁽¹⁾_h); at inert p, y = 1 is a root of q⁽¹⁾_h mod p, so
+          m(j + p + 1) ≡ (j + 1) m(p + 1) m(j) mod p, m(j) ≡ 0 mod p for j ≥ p², and m(p² − 1) ≡ −1 where p ∤ m(p + 1)
 
 The recursion is Zagier's modified derivative f_[r+1] = ϑ f_[r] − r(k + r − 1) Ω/144 f_[r−1] with
 φ = E₂ − (θ₂⁴ + θ₃⁴)/4, whose E₂* version vanishes at √−2, written in y = (2θ₂⁴ + θ₄⁴)/(√2 θ₄⁴), so y(√−2) = 1.
@@ -16,13 +20,15 @@ m(p + 1) ≡ 2 q_h'(1).
 
 Part 1 computes ϑ^(j) at n = 1 in mpmath from its q-series and checks (168) for j ≤ --hp-j, and the L line with
 heegner18 for j ≤ --max-j. Part 2 checks (166) and (167) at n = 1 for j ≤ --far-j from the recursion. Part 3 checks
-(169) at the odd p below --max-p.
+(169) at the odd p below --max-p. Part 4 checks (172) in F_p[y] at the odd p below --hasse-p for r ≤ 3p, and at y = 1
+at the inert p below --max-p for j ≤ --far-j.
 
 Controls: in (168), the Ω term dropped, and the other seven characters in the L line; in (167), −a_p and
-j = 0; in (169), δ = 0, and h + 1 for h.
+j = 0; in (169), δ = 0, and h + 1 for h; in (172), j + 2 for j + 1, q_(r+h) for q_(r+h+1), and mod p without the
+Hasse polynomial.
 
 usage: uv run --with numpy --with cypari2 --with mpmath python laws/sqrt2_recursion.py [--hp-j 60] [--max-j 10]
-       [--far-j 600] [--max-p 400]
+       [--far-j 600] [--max-p 400] [--hasse-p 102]
 """
 
 import argparse
@@ -121,12 +127,62 @@ def same(a, b, p):
     return all(((a[i] if i < len(a) else 0) - (b[i] if i < len(b) else 0)) % p == 0 for i in range(n))
 
 
+def pmul(a, b, p):
+    out = [0] * (len(a) + len(b))
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            out[i + j] = (out[i + j] + x * y) % p
+    return out
+
+
+def reduces(a, m, p):
+    """whether m divides a in F_p[y]"""
+    a = [c % p for c in a]
+    m = [c % p for c in m]
+    while m and m[-1] == 0:
+        m.pop()
+    inv = pow(m[-1], p - 2, p)
+    while True:
+        while a and a[-1] == 0:
+            a.pop()
+        if len(a) < len(m):
+            return not a
+        c, s = a[-1] * inv % p, len(a) - len(m)
+        for i, mc in enumerate(m):
+            a[s + i] = (a[s + i] - c * mc) % p
+
+
+def hasse172(top_p):
+    """(172) in F_p[y] at the odd p < top_p, r ≤ 3p, with its three controls"""
+    ok = tot = c_j = c_h = c_p = tot_p = 0
+    for p in primes(top_p):
+        h = (p - 1) // 2
+        q = {d: qpolys(3 * p + h + 1, d) for d in (0, 1)}
+        hp, c = q[1][h], q[0][h + 1]
+        for d in (0, 1):
+            for r in range(3 * p + 1):
+                j, lhs, base = 2 * r + d, q[d][r + h + 1], pmul(c, q[d][r], p)
+                tot += 1
+
+                def diff(f, x):
+                    return [(x[i] if i < len(x) else 0) - f * (base[i] if i < len(base) else 0)
+                            for i in range(max(len(x), len(base)))]
+                ok += reduces(diff(j + 1, lhs), hp, p)
+                c_j += reduces(diff(j + 2, lhs), hp, p)
+                c_h += reduces(diff(j + 1, q[d][r + h]), hp, p)
+                if p < 15:
+                    tot_p += 1
+                    c_p += not any(x % p for x in diff(j + 1, lhs))
+    return ok, tot, c_j, c_h, c_p, tot_p
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--hp-j", type=int, default=60)
     ap.add_argument("--max-j", type=int, default=10)
     ap.add_argument("--far-j", type=int, default=600)
     ap.add_argument("--max-p", type=int, default=400)
+    ap.add_argument("--hasse-p", type=int, default=102)
     args = ap.parse_args()
 
     ms = mseq(max(args.hp_j, args.far_j))
@@ -204,6 +260,26 @@ def main():
     print(f"(169) at the {len(ps)} odd p < {args.max_p}: {hold} of {len(ps)}; δ = 0 (control) {ctl0}; h + 1 for h "
           f"(control) {ctl1}; m(p) ≡ 0 at {ins} of {sum(p % 8 in (5, 7) for p in ps)} inert p and ≡ a_p at {sps} "
           f"of {sum(p % 8 in (1, 3) for p in ps)} split p; at inert p, m(p + 1) ≡ 2 q_h'(1) at {dq}")
+
+    ok, tot, c_j, c_h, c_p, tot_p = hasse172(args.hasse_p)
+    print(f"(172) in F_p[y] mod q⁽¹⁾_h at the {len(primes(args.hasse_p))} odd p < {args.hasse_p}, r ≤ 3p, both δ: "
+          f"{ok} of {tot}; j + 2 for j + 1 (control): {c_j}; q_(r+h) for q_(r+h+1) (control): {c_h}; mod p "
+          f"without q⁽¹⁾_h at p < 15 (control): {c_p} of {tot_p}")
+    inert = [p for p in ps if p % 8 in (5, 7)]
+    ok = tot = nz = 0
+    ends = []
+    for p in inert:
+        nz += ms[p + 1] % p != 0
+        for j in range(args.far_j - p):
+            tot += 1
+            ok += (ms[j + p + 1] - (j + 1) * ms[p + 1] * ms[j]) % p == 0
+        if p * p <= args.far_j:
+            last = max(j for j in range(args.far_j + 1) if ms[j] % p)
+            ends.append((p, ms[p * p - 1] % p == p - 1, last == p * p - 1))
+    print(f"(172) at y = 1, the {len(inert)} inert p < {args.max_p}, j + p + 1 ≤ {args.far_j}: m(j + p + 1) ≡ "
+          f"(j + 1) m(p + 1) m(j) at {ok} of {tot}; p ∤ m(p + 1) at {nz} of {len(inert)}; m(p² − 1) ≡ −1 and the "
+          f"last j ≤ {args.far_j} with p ∤ m(j) is p² − 1 at p = "
+          f"{', '.join(str(p) for p, a, b in ends if a and b)} of {', '.join(str(p) for p, _, _ in ends)}")
 
 
 if __name__ == "__main__":
