@@ -1,4 +1,4 @@
-"""Laws 165 and 166: the central values of every odd power of E's character over Q(√−2), from Maass derivatives.
+"""Laws 165–167: the central values of every odd power of E's character over Q(√−2), from Maass derivatives.
 
 Let n, b, λ = x + y√−2, τ, w, θ(τ), Θ_n(w), c = 4^k₁ 2^k₃ and σ be those of law (158), and T, T' those of (159) and
 (163). Let ∂_κ^r = ∂_(κ+2r−2) ⋯ ∂_κ with ∂_κ = (1/2πi) d/dw − κ/(4π Im w), so that on e(νw) it is
@@ -14,18 +14,21 @@ with θ(w/2) and T(w/2) read as functions of w. Let φ_j = ψ_E^(2j+1) ⊗ (χ_(
           |L(φ_j, j + 1)| = 2^((14j − 3)/4) π^(j+1) |ϑ^(j)|² / ((1 + δ) j! n^(2j+1))
     (166) at every prime p ≡ 5, 7 mod 8, inert in Q(√−2), v_p(m) ≥ v_p(j!/(p⌊j/(p+1)⌋)!), with equality for the
           least v_p(m) over the n checked
+    (167) with the sign of m fixed by ϑ^(j) = m √(u c/2^((9j − 3δ)/2)) θ₄(√−2)^(2j+1) λ^j √λ, principal roots: at
+          every prime p ≡ 1, 3 mod 8, split in Q(√−2), with p ∤ n, m(j + p − 1) ≡ a_p m(j) mod p for j ≥ 1, where
+          a_p is the trace of Frobenius of E, ≡ its Hasse invariant
 
 j = 0 is the L line of (158) with m² = Ш, j = 1 is (159) and (163), and j = 2 is (164).
 
 Part 1 checks both lines of (165) in floating point at j ≤ 7, with L from heegner18. Part 2 recomputes m in mpmath at
-j ≤ 40 and small n, where floating point cannot tell an integer, and checks (166) there.
+j ≤ 50 and small n, where floating point cannot tell an integer, and checks (166) and (167) there.
 
 Controls: in (165), σ = 1 and λ̄ for λ in the square line, the factor 1 + δ dropped in the L line, and the other
 seven characters ε_E^(0,1) ε(β) (Nβ/n) β^(2j+1) in the L line; in (166), the same bound at the split primes 3, 11,
-17, 19, 41, 43.
+17, 19, 41, 43; in (167), −a_p for a_p, and j = 0.
 
 usage: uv run --with numpy --with cypari2 --with mpmath python laws/sqrt2_weights.py [--max 300] [--max-j 7]
-       [--hp-j 40] [--jobs 4]
+       [--hp-j 50] [--jobs 4]
 """
 
 import argparse
@@ -144,8 +147,12 @@ def mhp(n, fs, b0, j):
             X += 2 * mp.mpf(ak) * mp.fsum(cs[i] * nu ** (r - i) * t ** i for i in range(r + 1)) * mp.expjpi(2 * nu * w)
     c = math.prod(4 if q % 8 == 1 else 2 for q in fs)
     th4 = mp.jtheta(4, 0, mp.exp(-mp.pi * mp.sqrt(2)))
-    return abs(X) * mp.sqrt(mp.mpf(2) ** (mp.mpf(9 * j - 3 * (j % 2)) / 2) / c) / (
-        th4 ** (2 * j + 1) * mp.mpf(n) ** (mp.mpf(2 * j + 1) / 4))
+    x, y = lam(n, b0)
+    L = mp.mpc(x, y * mp.sqrt(2))
+    _, _, _, _, unit = shape(n, b0, j)
+    root = mp.sqrt(mp.mpc(unit) * c / mp.mpf(2) ** (mp.mpf(9 * j - 3 * (j % 2)) / 2)) * th4 ** (2 * j + 1) * L ** j \
+        * mp.sqrt(L)
+    return X / root
 
 
 def part2(task):
@@ -155,16 +162,28 @@ def part2(task):
     out = []
     for j in range(top + 1):
         m = mhp(n, fs, b0, j)
-        mi = int(mp.nint(m))
+        mi = int(mp.nint(m.real))
         out.append((j, mi, float(abs(m - mi))))
     return n, out
+
+
+def frob(p):
+    """a_p of E, from its Hasse invariant mod p and the bound |a_p| < 2√p"""
+    poly = [1]
+    for _ in range((p - 1) // 2):
+        new = [0] * (len(poly) + 3)
+        for i, c in enumerate(poly):
+            for d, e in ((1, 2), (2, 4), (3, 1)):
+                new[i + d] = (new[i + d] + c * e) % p
+        poly = new
+    return poly[p - 1] % p
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=300)
     ap.add_argument("--max-j", type=int, default=7)
-    ap.add_argument("--hp-j", type=int, default=40)
+    ap.add_argument("--hp-j", type=int, default=50)
     ap.add_argument("--jobs", type=int, default=4)
     args = ap.parse_args()
 
@@ -190,7 +209,7 @@ def main():
         res = pool.map(part2, hp[::-1], chunksize=1)
     err = max(e for _, out in res for _, _, e in out)
     print(f"(165) in mpmath at 220 digits, {len(hp)} (n, b) over {len(small)} n below 60, j ≤ {args.hp_j}: m within "
-          f"{err:.1e} of an integer")
+          f"{err:.1e} of an integer, real with the sign of (167)")
     exact = above = 0
     ctl = 0
     for j in range(args.hp_j + 1):
@@ -203,10 +222,31 @@ def main():
         for p in SPLIT:
             want = vp(math.factorial(j), p) - vp(math.factorial(p * (j // (p + 1))), p)
             ctl += want > 0 and min(vp(m, p) for m, (n, _) in zip(ms, res) if n % p) >= want
+    kum = dict(n=0, ok=0, neg=0, zero=0, j0=0, j0n=0)
+    for p in SPLIT:
+        ap = frob(p)
+        for n, out in res:
+            if n % p == 0:
+                continue
+            for j in range(args.hp_j + 2 - p):
+                a, b = out[j][1], out[j + p - 1][1]
+                if j == 0:
+                    kum["j0n"] += 1
+                    kum["j0"] += (b - ap * a) % p == 0
+                    continue
+                kum["n"] += 1
+                kum["ok"] += (b - ap * a) % p == 0
+                kum["neg"] += (b + ap * a) % p == 0
+                kum["zero"] += a % p == 0
     tot = (args.hp_j + 1) * len(INERT)
     print(f"(166) p = {', '.join(map(str, INERT))}, j ≤ {args.hp_j}: least v_p(m) over the {len(hp)} (n, b) equals "
           f"v_p(j!/(p⌊j/(p+1)⌋)!) at {exact} of {tot} (j, p), exceeds it at {above}; the bound at split p "
           f"(control): holds at {ctl} of the (j, p) where it is positive")
+    print(f"(167) p = {', '.join(map(str, SPLIT))}, p ∤ n, j ≥ 1, j + p − 1 ≤ {args.hp_j}: m(j + p − 1) ≡ a_p m(j) "
+          f"mod p at {kum['ok']} of {kum['n']} (j, p, n, b); −a_p (control): {kum['neg']}, the "
+          f"{kum['zero']} with m(j) ≡ 0; "
+          f"at j = 0 (control): {kum['j0']} of {kum['j0n']}; a_p mod p = "
+          f"{', '.join(f'{frob(p)} at {p}' for p in SPLIT)}")
     first = sorted({n: out for n, out in res}.items())[:4]
     for j in (5, 7, 13, 23, 25, 29):
         if j <= args.hp_j:
