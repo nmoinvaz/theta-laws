@@ -125,3 +125,45 @@ At split $`p`$, the CM point is ordinary. [Katz](https://web.math.princeton.edu/
 For $`m_{1,p}`$: write $`t^2 + 4t + 2 = (t - \alpha)(t - \beta)`$ with $`-\alpha = \sqrt2(\sqrt2 - 1)`$ and $`-\beta = \sqrt2(\sqrt2 + 1)`$. Then $`[t^h](t^2 + 4t + 2)^h = \sum_i \binom hi^2 (-\alpha)^{h-i}(-\beta)^i`$, which is $`2^{h/2}`$ times the right side of (169) at $`x = \sqrt2`$. So $`m_{1,p} = q^{(1)}_h(1) \equiv [x^{p-1}](x^3 + 4x^2 + 2x)^h \equiv a_p`$, by $`\#E(\mathbb F_p) \equiv 1 - [x^{p-1}] f(x)^h`$ for $`E: y^2 = f(x)`$. This is (167) at $`n = 1`$ and $`p \ge 5`$. ∎
 
 [sqrt2_recursion.py](../laws/sqrt2_recursion.py) checks (175) in $`\mathbb F_p[y]`$ for $`p < 102`$, $`e(1) \equiv 0`$ at the 34 split $`p < 400`$, and the congruence at $`y = 1`$. Its controls: $`2r + \delta + 2`$, which holds nowhere, and $`e(1)`$ at the inert $`p`$, where it is $`m_{1,p+1} \not\equiv 0`$.
+
+## Laws (166), (167) and (170) mod p at every n
+
+Let $`n`$, $`w = (b + \sqrt{-2})/n^2`$, $`\lambda`$ and $`\vartheta^{(j)}_n = \partial^r F(w)`$ be those of (165), with $`j = 2r + \delta`$ and $`F`$ the theta of weight $`\kappa/2`$, $`\kappa = 1 + 2\delta`$. Let $`p \ge 5`$ be a prime not dividing $`n`$, $`h = (p - 1)/2`$ and $`\varepsilon = 2^{-h}`$.
+
+*The CM points.* As $`b^2 \equiv -2 \pmod{n^2}`$, $`\mathbb Z + \mathbb Z w`$ is a $`\mathbb Z[\sqrt{-2}]`$-module. It contains $`\lambda^{-2} = \bar\lambda^2/n^2`$ and has the covolume $`\sqrt2/n^2`$ of $`\lambda^{-2}\mathbb Z[\sqrt{-2}]`$, so the two are equal. Hence $`w = \gamma\sqrt{-2}`$ for a $`\gamma \in \mathrm{SL}_2(\mathbb Z)`$ of bottom row $`(c, d)`$ with $`c\sqrt{-2} + d = \pm\lambda^2`$, and $`G(w) = \lambda^{2k} G(\sqrt{-2})`$ for $`G = E_k`$ and $`E_2^*`$.
+
+*Maass derivatives.* Let $`g`$ be that of (168), with $`g(\sqrt{-2}) = E_2^*(\sqrt{-2})`$, and $`g_n = g|_2\gamma^{-1}`$. $`\Gamma(2)`$ is normal in $`\mathrm{SL}_2(\mathbb Z)`$, and $`S`$ and $`T`$ permute $`\theta_2^4`$, $`\theta_3^4`$ and $`\theta_4^4`$ up to sign. So $`g_n`$ is a form on $`\Gamma(2)`$ with coefficients in $`\frac14\mathbb Z`$, and $`g_n(w) = (c\sqrt{-2} + d)^2 g(\sqrt{-2}) = E_2^*(w)`$. By the lemma of (168) with $`g_n`$, $`\partial^r F(w) = F_{[r]}(w)`$, the iterates of (172) with $`P = (E_2 - g_n)/24`$.
+
+*Steps 1 and 2.* $`F = 2\sum_{\ell \ge 1} s\, \chi(\ell)\, \ell^\delta\, e(\ell^2 w/\nu)`$ with $`\nu \in \{2, 8\}`$, $`s \in \{1, \frac12\}`$ and $`\chi(\ell) \in \{0, \pm1\}`$. So Fermat gives $`D^{h+1} F \equiv \nu^{-h} DF`$ at $`\delta = 0`$ and $`D^h F \equiv \nu^{-h} F`$ at $`\delta = 1`$, and $`\nu^{-h} \equiv \varepsilon`$ as $`4^{-h} \equiv 1`$. At $`\delta = 1`$ the lemma's factor $`\kappa + 2h - 2 = p`$ gives $`F_{[h]} \equiv D^h F`$. Every $`q`$-expansion is $`p`$-integral, and Step 2 holds for any $`P`$, so Steps 1 and 2 of (172) hold for $`F`$. With $`\alpha = 2M + \delta - 1`$ and $`g_n`$ for $`g`$, $`U \equiv V \equiv V E_{p-1}`$ as $`q`$-series, with $`U`$ and $`V`$ of Step 3.
+
+*The $`q`$-expansion principle.* $`W = U - V E_{p-1}`$ is a modular form of weight $`\kappa/2 + 2M + 2h`$, with the multiplier of $`F`$, of level prime to $`p`$, and its $`q`$-expansion is $`\equiv 0`$. $`W^2`$ has integral weight and $`q`$-expansion $`\equiv 0 \pmod{p^2}`$, so by the $`q`$-expansion principle, as in [Katz](https://web.math.princeton.edu/~nmk/old/padicinterp.pdf), $`W^2/p^2`$ is $`p`$-integral. Its value at $`w`$ is then $`p`$-integral over the period of $`\mathbb C/(\mathbb Z + \mathbb Z w) = \lambda^{-2}\, \mathbb C/\mathbb Z[\sqrt{-2}]`$, a CM curve of good reduction at $`p`$. That period is $`(\lambda\, \theta_4(\sqrt{-2}))^2`$ up to a $`p`$-unit: $`\theta_3^2`$ is the period of the Legendre curve, which has good reduction at odd $`p`$, and $`\theta_4^4/\theta_3^4 = 2(\sqrt2 - 1)`$ at $`\sqrt{-2}`$. Write
+
+```math
+\langle G \rangle = \frac{G(w)}{(\lambda\, \theta_4(\sqrt{-2}))^{2\,\mathrm{wt}\, G}}.
+```
+
+Then $`\langle W \rangle \equiv 0`$ modulo every prime $`\mathfrak p`$ over $`p`$. $`\langle G \rangle`$ does not depend on $`n`$ for $`G = E_k`$ or $`E_2^*`$, and $`\langle g_n \rangle = \langle E_2^* \rangle`$. By (165), $`\langle \vartheta^{(j)}_n \rangle = m_{n,j}\, \sigma\, 2^{-9j/4} \lambda^{-j}`$ with $`\sigma = \sqrt{u_{n,j} c_n 2^{3\delta/2}}\, \sqrt\lambda/\lambda`$, a $`\mathfrak p`$-unit that depends on $`j`$ only through $`\delta`$, as $`\lambda\bar\lambda = n`$ is prime to $`p`$. So
+
+```math
+\langle \partial^{M+h} F \rangle - \varepsilon\alpha\, \frac{\langle E_{p+1} \rangle}{24}\, \langle \partial^{M-1} F \rangle \equiv \varepsilon \langle E_{p-1} \rangle \Bigl(\langle \partial^M F \rangle - \alpha\, \frac{\langle E_2^* \rangle}{24}\, \langle \partial^{M-1} F \rangle\Bigr) \pmod{\mathfrak p}.
+```
+
+*Inert $`p`$.* By Deuring the curve is supersingular at $`p`$, and $`E_{p-1}`$ reduces to the Hasse invariant, so $`\langle E_{p-1} \rangle \equiv 0`$. With $`j = 2M - 2 + \delta`$, so $`\alpha = j + 1`$, the units above give
+
+```math
+m_{n,j+p+1} \equiv (j + 1)\, C \lambda^{p+1}\, m_{n,j}, \qquad C = \varepsilon\, 2^{9(p+1)/4}\, \frac{\langle E_{p+1} \rangle}{24},
+```
+
+with $`C`$ the same at every $`n`$. Frobenius at the inert $`p`$ is conjugation, so $`\lambda^{p+1} \equiv \lambda\bar\lambda = n`$, and $`n = 1`$, $`j = 0`$ gives $`C \equiv m_{1,p+1}`$. At $`\delta = 1`$, $`M = 0`$, $`\alpha = 0`$ and $`p \mid m_{n,p}`$. The consequences of (172) follow with $`n\, m_{1,p+1}`$ for $`m_{1,p+1}`$. $`p \mid m_{n,J}`$ wherever the bound of (166) is positive, and that bound is at most 1 for $`J < p^2`$, so (166) holds in full there. $`R_{n,J+p+1} \equiv n\, m_{1,p+1} R_{n,J}`$ where the bound at $`J + p + 1`$ is 0, which is (170) there.
+
+*Split $`p`$.* The curve is ordinary, and $`\langle E_{p+1} \rangle \equiv \langle E_2^* \rangle \langle E_{p-1} \rangle`$, as in (175) at $`\sqrt{-2}`$ and so at every $`w`$. The $`\alpha`$ terms cancel, and with $`j = 2M + \delta \ge 1`$,
+
+```math
+m_{n,j+p-1} \equiv C' \lambda^{p-1}\, m_{n,j}, \qquad C' = \varepsilon\, 2^{9(p-1)/4}\, \langle E_{p-1} \rangle.
+```
+
+$`\lambda^{p-1} \equiv 1`$ modulo either prime over $`p`$, and $`n = 1`$, $`j = 1`$ gives $`C' \equiv m_{1,p} \equiv a_p`$ by (175). This is (167) for $`p \ge 5`$. ∎
+
+$`p = 3`$ stays checked only: $`E_{p-1} = E_2`$ is not modular. (167) also holds at the split $`p \mid n`$ checked, where $`F`$ has level divisible by $`p`$. There $`\lambda`$ lies in one prime $`\mathfrak p`$ over $`p`$, and the $`p`$-part of the level structure at $`w`$ is the $`\bar{\mathfrak p}`$-power torsion, the canonical subgroup at $`\bar{\mathfrak p}`$. So the argument should go through at $`\bar{\mathfrak p}`$ with Katz's $`p`$-adic modular forms. That is not written out here.
+
+[twists166.py](sqrt-2/twists166.py) checks the steps: the lattice $`\mathbb Z + \mathbb Z w = \lambda^{-2}\mathbb Z[\sqrt{-2}]`$ at the 276 $`(n, b)`$ with $`n < 400`$, the shape of the four thetas, and both congruences on the $`m_{n,j}`$ of 26 $`(n, b)`$ with $`n < 60`$, $`j \le 50`$. Its controls: $`\bar\lambda`$ for $`\lambda`$, the factor $`n`$ dropped, and $`-m_{1,p}`$ for $`m_{1,p}`$.

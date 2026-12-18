@@ -1,0 +1,4 @@
+(a) Z + Zw = λ^(−2) Z[√−2], both parities of b, n < 400: 276 of 276 (n, b); λ̄ for λ (control): 0
+(b) the thetas of (165) are Σ a(k) e(k² w/den), den ∈ {2, 8}, a(k) = c χ(k) k^δ: 104 of 104 (n, parity)
+(c) m(J + p + 1) ≡ (J + 1) n m₁(p + 1) m(J), 26 (n, b), p = 5, 7, 13, 23, 29, 31, 37, 47, every J: 5408 of 5408; n dropped, where p ∤ m(J) and n ≢ 1 (control): 258 of 3544
+(d) m(j + p − 1) ≡ m₁(p) m(j), p ∤ n, j ≥ 1, p = 11, 17, 19, 41, 43: 2552 of 2552; −m₁(p) where p ∤ m(j) (control): 0 of 2420; at p | n, outside the proof: 672 of 672
