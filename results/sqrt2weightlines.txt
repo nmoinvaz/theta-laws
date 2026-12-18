@@ -1,0 +1,14 @@
+∂^r e(Aw) = r!·(−4πv)^(−r)·L_r^(κ−1)(4πAv) exactly at κ = 1/2, 1, 3/2 and r ≤ 12: True
+the ambiguity function of h_j, j ≤ 5, at three points each: worst relative error 5e-16
+n = 1: 24 line identities at j ≤ 7 on six shapes (0 on mixed lines): 24 hold; the other G (control) at 0 of 24, κ + 1 (control) at 0 of 9, no (−1)^j (control) at 0 of 8
+n = 3: 48 line identities at j ≤ 7 on six shapes (0 on mixed lines): 48 hold; the other G (control) at 0 of 48, κ + 1 (control) at 0 of 36, no (−1)^j (control) at 0 of 24
+n = 11: 240 line identities at j ≤ 7 on six shapes (0 on mixed lines): 240 hold; the other G (control) at 0 of 240, κ + 1 (control) at 0 of 180, no (−1)^j (control) at 0 of 120
+n = 17: 384 line identities at j ≤ 7 on six shapes (0 on mixed lines): 384 hold; the other G (control) at 0 of 384, κ + 1 (control) at 0 of 288, no (−1)^j (control) at 0 of 192
+n = 19: 432 line identities at j ≤ 7 on six shapes (0 on mixed lines): 432 hold; the other G (control) at 0 of 429, κ + 1 (control) at 0 of 324, no (−1)^j (control) at 0 of 216
+n = 41: 960 line identities at j ≤ 7 on six shapes (0 on mixed lines): 960 hold; the other G (control) at 0 of 936, κ + 1 (control) at 0 of 720, no (−1)^j (control) at 0 of 480
+n = 33 = 3·11: 480 line identities at j ≤ 7 on six shapes (240 on mixed lines): 480 hold; the other G (control) at 0 of 462, κ + 1 (control) at 0 of 360, no (−1)^j (control) at 0 of 240
+n = 51 = 3·17: 768 line identities at j ≤ 7 on six shapes (384 on mixed lines): 768 hold; the other G (control) at 0 of 744, κ + 1 (control) at 0 of 576, no (−1)^j (control) at 0 of 384
+n = 187 = 11·17: 3840 line identities at j ≤ 7 on six shapes (576 on mixed lines): 3840 hold; the other G (control) at 0 of 3762, κ + 1 (control) at 0 of 2880, no (−1)^j (control) at 0 of 1920
+n = 3, j = 1, 2, 3, both shapes, every φ nontrivial at each prime: 6 of 6 L-values against PARI (3 with both sides 0), the Hecke step at 6; worst functional equation 2^-47; θ_φ̄ (control) at 0 of 0
+n = 11, j = 1, 2, 3, both shapes, every φ nontrivial at each prime: 54 of 54 L-values against PARI (27 with both sides 0), the Hecke step at 54; worst functional equation 2^-40; θ_φ̄ (control) at 0 of 24
+n = 17, j = 1, 2, 3, both shapes, every φ nontrivial at each prime: 90 of 90 L-values against PARI (45 with both sides 0), the Hecke step at 90; worst functional equation 2^-39; θ_φ̄ (control) at 0 of 42

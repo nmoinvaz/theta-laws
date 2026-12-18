@@ -112,7 +112,8 @@ the `θ₂` line, the Jacobi symbols by reciprocity, the branch of the root, and
 phase of (158) at `n ≡ 1 (mod 8)` it proves the matrix of the Poisson step, `(2f/n) = χ₈(x)` and the sign
 `(-1)^{(n-1)/8}`, and at `n ≡ 3 (mod 8)` that `e ≡ 3`, `m ≡ 2 (mod 4)`, the congruence mod `16f` of the
 Poisson step and the unit `-i χ₋₄(y)`. For the `L` line of (158) it proves the norm, phase and classes mod 2 of the
-Poisson step over `ℤ[√-2]` and both expansions for `N ≤ 300`. For the phase of (159) it proves `e ≡ 1 (mod 4)`, `χ(2f)` and the unit
+Poisson step over `ℤ[√-2]` and both expansions for `N ≤ 300`, and for the `L` lines of (159), (163)–(165) and (168) the Laguerre form of
+the Maass derivative and the Hermite weights. For the phase of (159) it proves `e ≡ 1 (mod 4)`, `χ(2f)` and the unit
 `i χ₋₄(y)`. For (160) it proves `(-xy/n)` and the sign `χ₋₄(n) ε(λ) (-xy/n)` of the `λ`-division values,
 and for (162) the root of unity that makes its square `(-2)^m` times (160) times (161).
 

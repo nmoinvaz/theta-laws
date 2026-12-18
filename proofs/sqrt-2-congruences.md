@@ -38,7 +38,7 @@ and $`p_r(a) = 2^{-9r/2} q_r(x/\sqrt2)`$ turns this into the recursion of (168),
 \partial^r f(\tau_0) = q_r(1)\, \theta_4(\sqrt{-2})^{2j+1}\, 2^{-(9j - 3\delta)/4}, \qquad j = 2r + \delta.
 ```
 
-At $`n = 1`$, (165) has $`\lambda = 1`$, $`c_1 = 1`$ and $`u = 1`$, and its $`\vartheta^{(j)}`$ is this: $`\theta(w/2) = \sum e^{\pi i k^2 w}`$ at $`w = 1 + \sqrt{-2}`$ is $`\theta_4(\sqrt{-2})`$, and $`T'(w)/2`$ at $`w = \sqrt{-2}`$ is $`\eta^3`$ by Jacobi. So $`m_{1,j} = q_{\lfloor j/2 \rfloor}(1)`$, with the sign of (167). ∎ The $`L`$ line of (168) is that of (165) at $`n = 1`$, checked only.
+At $`n = 1`$, (165) has $`\lambda = 1`$, $`c_1 = 1`$ and $`u = 1`$, and its $`\vartheta^{(j)}`$ is this: $`\theta(w/2) = \sum e^{\pi i k^2 w}`$ at $`w = 1 + \sqrt{-2}`$ is $`\theta_4(\sqrt{-2})`$, and $`T'(w)/2`$ at $`w = \sqrt{-2}`$ is $`\eta^3`$ by Jacobi. So $`m_{1,j} = q_{\lfloor j/2 \rfloor}(1)`$, with the sign of (167). ∎ The $`L`$ line of (168) is that of (165) at $`n = 1`$, proved on [sqrt-2-lines.md](sqrt-2-lines.md#the-l-lines-of-159-163165-and-168).
 
 ## Law (169)
 

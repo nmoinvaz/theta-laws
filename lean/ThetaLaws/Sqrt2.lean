@@ -2,6 +2,7 @@ import ThetaLaws.Sqrt2.Law157
 import ThetaLaws.Sqrt2.Law158
 import ThetaLaws.Sqrt2.Law158Three
 import ThetaLaws.Sqrt2.Law158Line
+import ThetaLaws.Sqrt2.Law165Line
 import ThetaLaws.Sqrt2.Law159
 import ThetaLaws.Sqrt2.Law160
 import ThetaLaws.Sqrt2.Law161
@@ -56,6 +57,13 @@ proves the rest at every `λ = x + y√-2` with `x` odd, `y ≠ 0` and `gcd(x, y
 * `expansion_lines`, `weights_split`: both expansions `(√2m/π) E(𝔟) = conj G(z)` coefficient by coefficient for
   `N ≤ 300`, against the points of `a² + 2c² = N`.
 * `tpp_sign`: `(-1)^{Mt + M + t} = 1` exactly at `M, t` even.
+
+## The `L` lines of (159), (163)–(165) and (168) (`ThetaLaws/Sqrt2/Law165Line.lean`)
+
+* `maass_laguerre`: `∂^r e(Aw) = r! (-4πv)^{-r} L_r^{(κ-1)}(4πAv) e(Aw)` at `κ = 1/2, 1, 3/2`, `r ≤ 12`.
+* `hermite_laguerre`: `H_{2r}` and `H_{2r+1}` from `L_r^{(∓1/2)}`, `r ≤ 10`, so the weights are Hermite functions.
+* `moment_r1`: the case `j = 2` by the moments of the shifted Gaussian.
+* `exponent_line`, `exponent_168`: the constants `2^{(14j-3)/4}/(1 + δ)` and that of (168).
 
 ## The phase of (159) (`ThetaLaws/Sqrt2/Law159.lean`), `b` and `y` odd
 
@@ -118,7 +126,8 @@ proves the rest at every `λ = x + y√-2` with `x` odd, `y ≠ 0` and `gcd(x, y
 
 Shimura's transformation formula, Poisson summation, the sign of the Gauss sum, the laws of the Jacobi symbol (the
 fields of `Jacobi`), for the `L` line of (158) Hecke's limit and expansion, Dirichlet's `r(N)`, the period and the
-formula of Birch and Swinnerton-Dyer, for (160) the division polynomial, the formal group, Deuring's theorem and the Grössencharakter,
+formula of Birch and Swinnerton-Dyer, for the `L` lines of (159) and (163)–(168) the raising operator on Hecke's
+series and Groenewold's formula, for (160) the division polynomial, the formal group, Deuring's theorem and the Grössencharakter,
 for (162) Vélu's formula for `x ∘ [√-2]`, for the roots of (161) and (162) Kummer theory, Artin reciprocity and the
 prime case at one prime per class, for (164) the equivariance of the Maass derivative, and for (168) and (169)
 the identities of Jacobi and Ramanujan, the values at `√−2`, and the congruences of Fermat, Lucas and Jacobi's `θ₃² =
