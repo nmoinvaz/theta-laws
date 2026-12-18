@@ -68,7 +68,7 @@ So $`\overline{\theta(\tau)}/\theta(\tau) = \chi_8(x)\, (-1)^{y/2}\, \bar\lambda
 
 This is the phase of (158), whose second line is $`\theta(\tau)^2 = \sigma_n\, c_n\, Ш\, \theta_4(\sqrt{-2})^2\, \lambda`$ with $`c_n Ш > 0`$. It is also the sign-free form $`\theta(\tau)^2 = \chi_8(x)\, \theta_0(\tau)\, |\theta(\tau)|^2/(\sqrt n\, \theta_4(\sqrt{-2}))`$. ∎
 
-The magnitude, the $`L`$ line, and (158) at $`n \equiv 3 \pmod 8`$ are checked, not proved. No $`D = -8`$ analogue of Guo–Ye–Yin's $`L(E_n, 1) = \pi |\theta|^2/(4\sqrt2\, n)`$ is known to us.
+The magnitude, the $`L`$ line, and (158) at $`n \equiv 3 \pmod 8`$ are checked, not proved. At $`n \equiv 3 \pmod 8`$, $`\Theta_n(w) = \sum_k \psi(k)\, e^{2\pi i k^2 w/8}`$ with $`\psi = (\cdot/n)\,\chi_{-4}`$ of conductor $`4n`$, and the step above would need $`n^2e^2 + 16bef + 64mf^2 = 1`$. That form has discriminant $`-512`$ and reduces to $`(9, \pm 8, 16)`$ at all 72 pairs $`(n, b)`$ below 400, so it does not represent 1. No $`D = -8`$ analogue of Guo–Ye–Yin's $`L(E_n, 1) = \pi |\theta|^2/(4\sqrt2\, n)`$ is known to us.
 
 [phase158.py](sqrt-2/phase158.py) checks each step at all 186 pairs $`(n, b)`$ with $`n \equiv 1 \pmod 8`$ below 1,000, primes and composite: the Poisson identity at a point off the CM point, the matrix, $`\chi(2f) = \chi_8(x)`$, (157) and the phase. Each control fails.
 
