@@ -17,6 +17,7 @@ $`\Phi`$ is a primitive ring class character of conductor $`N`$, built from prim
 | $`\mathbb Q(i)`$ | (178), (180) | $`y^2 = x^3 - x`$ | $`k \equiv 1 \pmod 4`$ | $`(b + i)/(16N^2)`$, $`b`$ odd | 2 |
 | | (178), (180) | $`y^2 = x^3 + 2x`$ | $`k \equiv 1 \pmod 4`$ | $`(b + i)/(16N^2)`$, $`b`$ even | 1 |
 | | (178), (180) | $`y^2 = x^3 + x`$ | all | $`(b + i)/(2N^2)`$, $`b`$ odd | $`2\sqrt2`$ |
+| | (178), (180) | $`y^2 = x^3 - x`$, $`\Phi`$ even | all | $`(b + i)/(2N^2)`$, $`b`$ even | $`4\sqrt2`$ |
 | $`\mathbb Q(\sqrt{-2})`$ | (158), (180) | the curve of (158), $`y^2 = x^3 + 4x^2 + 2x`$ | as in (158) | $`(b + \sqrt{-2})/(2N^2)`$ | $`2^{3/4}`$ |
 | $`\mathbb Q(\sqrt{-3})`$ | (19), (180) | $`y^2 = x^3 + 1`$ | all | $`(b + \sqrt{-3})/(2N^2)`$ | $`c_\Phi`$, by $`\Phi(w)`$ |
 | | (19), (180) | $`y^2 = x^3 - 8`$ | all | $`\tau + \tfrac12`$ | $`12^{1/4}`$ |
