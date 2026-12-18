@@ -15,7 +15,7 @@ with θ(w/2) and T(w/2) read as functions of w. Let φ_j = ψ_E^(2j+1) ⊗ (χ_(
     (166) at every prime p ≡ 5, 7 mod 8, inert in Q(√−2), v_p(m) ≥ v_p(j!/(p⌊j/(p+1)⌋)!), with equality for the
           least v_p(m) over the n checked
     (167) with the sign of m fixed by ϑ^(j) = m √(u c/2^((9j − 3δ)/2)) θ₄(√−2)^(2j+1) λ^j √λ, principal roots: at
-          every prime p ≡ 1, 3 mod 8, split in Q(√−2), with p ∤ n, m(j + p − 1) ≡ a_p m(j) mod p for j ≥ 1, where
+          every prime p ≡ 1, 3 mod 8, split in Q(√−2), m(j + p − 1) ≡ a_p m(j) mod p for j ≥ 1, where
           a_p is the trace of Frobenius of E, ≡ its Hasse invariant
     (170) at every inert p, with R(j) = m (p⌊j/(p+1)⌋)!/j!, p-integral by (166): R(j + p + 1) ≡ n m_1(p + 1) R(j) mod
           p for j ≥ 0, with m_1 the m of n = 1, from (168)
@@ -228,8 +228,6 @@ def main():
     for p in SPLIT:
         ap = frob(p)
         for n, out in res:
-            if n % p == 0:
-                continue
             for j in range(args.hp_j + 2 - p):
                 a, b = out[j][1], out[j + p - 1][1]
                 if j == 0:
@@ -244,7 +242,7 @@ def main():
     print(f"(166) p = {', '.join(map(str, INERT))}, j ≤ {args.hp_j}: least v_p(m) over the {len(hp)} (n, b) equals "
           f"v_p(j!/(p⌊j/(p+1)⌋)!) at {exact} of {tot} (j, p), exceeds it at {above}; the bound at split p "
           f"(control): holds at {ctl} of the (j, p) where it is positive")
-    print(f"(167) p = {', '.join(map(str, SPLIT))}, p ∤ n, j ≥ 1, j + p − 1 ≤ {args.hp_j}: m(j + p − 1) ≡ a_p m(j) "
+    print(f"(167) p = {', '.join(map(str, SPLIT))}, every n, j ≥ 1, j + p − 1 ≤ {args.hp_j}: m(j + p − 1) ≡ a_p m(j) "
           f"mod p at {kum['ok']} of {kum['n']} (j, p, n, b); −a_p (control): {kum['neg']}, the "
           f"{kum['zero']} with m(j) ≡ 0; "
           f"at j = 0 (control): {kum['j0']} of {kum['j0n']}; a_p mod p = "

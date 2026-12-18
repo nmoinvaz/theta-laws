@@ -9,7 +9,7 @@
   j = 7: 108 (n, b); root number +1 at 41 of 41 n; m within 4.7e-05 of an integer; square line 108; L line 108; m = 0 = L at 0; of the 108 with m ≠ 0: σ = 1 (control) 28, λ̄ (control) 0, 1 + δ dropped at odd j (control) 0, other characters (control) 0
 (165) in mpmath at 220 digits, 26 (n, b) over 10 n below 60, j ≤ 50: m within 2.2e-138 of an integer, real with the sign of (167)
 (166) p = 5, 7, 13, 23, 29, 31, 37, 47, j ≤ 50: least v_p(m) over the 26 (n, b) equals v_p(j!/(p⌊j/(p+1)⌋)!) at 408 of 408 (j, p), exceeds it at 0; the bound at split p (control): holds at 0 of the (j, p) where it is positive
-(167) p = 3, 11, 17, 19, 41, 43, p ∤ n, j ≥ 1, j + p − 1 ≤ 50: m(j + p − 1) ≡ a_p m(j) mod p at 3128 of 3128 (j, p, n, b); −a_p (control): 420, the 420 with m(j) ≡ 0; at j = 0 (control): 10 of 120; a_p mod p = 1 at 3, 5 at 11, 11 at 17, 17 at 19, 6 at 41, 10 at 43
+(167) p = 3, 11, 17, 19, 41, 43, every n, j ≥ 1, j + p − 1 ≤ 50: m(j + p − 1) ≡ a_p m(j) mod p at 4472 of 4472 (j, p, n, b); −a_p (control): 640, the 640 with m(j) ≡ 0; at j = 0 (control): 46 of 156; a_p mod p = 1 at 3, 5 at 11, 11 at 17, 17 at 19, 6 at 41, 10 at 43
 (170) p = 5, 7, 13, 23, 29, 31, 37, 47, j + p + 1 ≤ 50: R(j + p + 1) ≡ n m_1(p + 1) R(j) mod p at 5408 of 5408 (j, p, n, b); the factor n dropped (control): 0 of 4404 with n ≢ 1 mod p
       j = 5: m at n = 3, 11, 17, 19: -5, 1195, -710, 1865
       j = 7: m at n = 3, 11, 17, 19: 721, -31703, 414442, -831397
