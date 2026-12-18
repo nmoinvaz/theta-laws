@@ -2,6 +2,8 @@
 
 Notation is on [notation.md](notation.md). What is proved, what is checked, the controls and the scripts are on [status.md](status.md).
 
+With a sextic character, (20) gives the sextic twists $`y^2 = x^3 \mp 432p`$ and $`y^2 = x^3 \mp 432p^5`$. In (22) and (23), their Ш are squares of theta sums. Mod $`p`$, the square roots are RVZ's sequences: the first branch for even characters and the third for odd ones. The product of the two square roots needs no choice of root. By (47), the third branch is the Taylor expansion of $`\eta^3`$ at a point of discriminant $`-27`$.
+
 ## Sums of two cubes
 
 Let $`p \equiv 1 \pmod 9`$ be prime and $`\pi_1 = -(a + b\omega)`$ primary of norm $`p`$. Rosu's sum $`R_p = \sum_r (r/\bar\pi_1)_3\, \theta_r/\theta_0`$ gives $`L(1)`$ of $`x^3 + y^3 = p`$. $`g = \sum_k (k/\bar\pi_1)_3\, e^{2\pi i k/p}`$ is the cubic Gauss sum. $`B_k`$ is Rodriguez Villegas and Zagier's sequence (OEIS A206309).

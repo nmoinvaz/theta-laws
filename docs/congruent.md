@@ -2,6 +2,10 @@
 
 Notation is on [notation.md](notation.md). What is proved, what is checked, the controls and the scripts are on [status.md](status.md).
 
+Mod $`p`$, the integer in each $`\theta`$, Tunnell's count or $`\sqrt{Ш}`$, is a Taylor coefficient of the same theta constant at the same CM point. For (5), (6), (11) and (12) this is proved on the theta side, through Katz's comparison at a canonical level structure of level $`p^2`$. At $`np`$ it is, mod $`p`$, a Taylor coefficient of the theta twisted by $`(\cdot/n)`$ at $`\tau_n`$. So Tunnell's counts at every $`n`$ follow by CRT. Mod $`p^2`$, it is the Taylor coefficient of index $`p(p-1)/4`$, scaled by a power of the unit root of Frobenius. That is proved on the theta side too. (43) and (42) hold at every weight, exactly. The Taylor coefficients at $`i`$ and $`\sqrt{-3}`$ are square roots of the central values of $`\psi^{2k-1}`$ and its twists, as Rodriguez Villegas and Zagier found over $`\mathbb{Q}(\sqrt{-7})`$.
+
+Over $`\mathbb{Q}(i)`$, (24) and (25) put a quartic character in the theta of (3), as (22) and (23) put a sextic one on [cubes.md](cubes.md). The sums give $`Ш`$ of $`y^2 = x^3 \mp px`$ and $`y^2 = x^3 \mp p^3x`$, and mod $`p`$ their square roots are Taylor coefficients of $`\theta_3`$ and $`\theta_4`$ at $`i`$ of index $`(p-1)/8`$ and $`3(p-1)/8`$.
+
 ## The congruent number curves
 
 ```math

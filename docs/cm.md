@@ -2,6 +2,8 @@
 
 Notation is on [notation.md](notation.md). What is proved, what is checked, the controls and the scripts are on [status.md](status.md).
 
+(48) puts the squares of the laws on the other pages in one form, for every elliptic curve over $`\mathbb Q`$ with complex multiplication: mod $`p`$, $`\sqrt p\, L(E^{(p^*)}, 1)/\Omega`$ is a central value of $`\psi^p`$, with no constant and no sign, at split and inert primes alike. (49) extends it to every weight at split primes, and (50) gives the $`p`$-adic logarithm of a rational point where that central value vanishes by its sign. (53) does the same for Hopkins's characters of conductor a prime over $`p`$, over the six fields $`\mathbb Q(\sqrt{-d})`$ of class number 1 with $`d \equiv 3 \pmod 4`$ prime, and (55) over $`\mathbb Q(\sqrt{-2})`$. Mod $`p`$ it gives Ш of a twist of the curve, as Ônishi and Goto have it over $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-3})`$. (56) carries it to every weight, (57) and (60) to characters of every order, and (59) to the inert primes, and (61)–(63) give its sign. (54), (64) and (65) give its power of 2: from the 2-division cubic, from an $`S_4`$ quartic at $`d = 43`$ and 163, and at $`d = 11`$, 19 and 67 from the spin of a prime of $`K(E[2])`$, which is no Frobenius class.
+
 $`E`$ is an elliptic curve over $`\mathbb Q`$ of conductor $`N`$ with complex multiplication by an order of discriminant $`D`$, $`\psi`$ is its Hecke character, and $`\Omega^+`$ and $`\Omega^-`$ are its real and imaginary periods. For a prime $`p \nmid 6N`$ let $`p^* = (-1)^{(p-1)/2}\, p`$, and let $`\Omega = \Omega^+`$ at $`p \equiv 1`$ and $`\Omega = \Omega^-`$ at $`p \equiv 3 \pmod 4`$. Then
 
 ```math
