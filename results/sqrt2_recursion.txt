@@ -6,3 +6,5 @@
 (169) at the 77 odd p < 400: 77 of 77; δ = 0 (control) 0; h + 1 for h (control) 0; m(p) ≡ 0 at 42 of 42 inert p and ≡ a_p at 35 of 35 split p; at inert p, m(p + 1) ≡ 2 q_h'(1) at 42
 (172) in F_p[y] mod q⁽¹⁾_h at the 25 odd p < 102, r ≤ 3p, both δ: 7004 of 7004; j + 2 for j + 1 (control): 423; q_(r+h) for q_(r+h+1) (control): 283; mod p without q⁽¹⁾_h at p < 15 (control): 12 of 244
 (172) at y = 1, the 42 inert p < 400, j + p + 1 ≤ 600: m(j + p + 1) ≡ (j + 1) m(p + 1) m(j) at 17430 of 17430; p ∤ m(p + 1) at 42 of 42; m(p² − 1) ≡ −1 and the last j ≤ 600 with p ∤ m(j) is p² − 1 at p = 5, 7, 13, 23 of 5, 7, 13, 23
+(175) in F_p[y] at the 24 p with 5 ≤ p < 102, r < 2p, both δ: 4624 of 4624; 2r + δ + 2 for 2r + δ + 1 (control): 0
+(175) e(1) ≡ 0 at 34 of the 34 split p < 400, and at 0 of the 42 inert (control); m(j + p − 1) ≡ m(p) m(j), 1 ≤ j ≤ 600 − p + 1, split p: 14322 of 14322

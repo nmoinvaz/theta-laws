@@ -1,5 +1,5 @@
-"""Laws 168, 169 and 172: the untwisted square roots over Q(√−2) from an integer recursion, its Hasse polynomial
-mod p, and its congruence mod the Hasse polynomial.
+"""Laws 168, 169, 172 and 175: the untwisted square roots over Q(√−2) from an integer recursion, its Hasse
+polynomial mod p, and its congruences mod p.
 
 At n = 1 law (165) reads ϑ^(j) = m(j) θ₄(√−2)^(2j+1) / 2^((9j − 3δ)/4), δ = j mod 2, with ϑ^(2r) = ∂_(1/2)^r θ₄ and
 ϑ^(2r+1) = ∂_(3/2)^r η³ at τ = √−2, and m(j) is the signed m of (167). With r = ⌊j/2⌋,
@@ -12,6 +12,8 @@ At n = 1 law (165) reads ϑ^(j) = m(j) θ₄(√−2)^(2j+1) / 2^((9j − 3δ)/4
     (172) at every odd prime p and r ≥ 0, with q⁽⁰⁾ and q⁽¹⁾ the two branches,
           q_(r+h+1) ≡ (2r + δ + 1) q⁽⁰⁾_(h+1) q_r mod (p, q⁽¹⁾_h); at inert p, y = 1 is a root of q⁽¹⁾_h mod p, so
           m(j + p + 1) ≡ (j + 1) m(p + 1) m(j) mod p, m(j) ≡ 0 mod p for j ≥ p², and m(p² − 1) ≡ −1 where p ∤ m(p + 1)
+    (175) at every prime p ≥ 5 and r ≥ 0, in F_p[y], with e = q⁽⁰⁾_(h+1) − q⁽¹⁾_h q⁽⁰⁾_1,
+          q_(r+h+1) ≡ q⁽¹⁾_h q_(r+1) + (2r + δ + 1) e q_r; at split p, e(1) ≡ 0, so m(j + p − 1) ≡ m(p) m(j) for j ≥ 1
 
 The recursion is Zagier's modified derivative f_[r+1] = ϑ f_[r] − r(k + r − 1) Ω/144 f_[r−1] with
 φ = E₂ − (θ₂⁴ + θ₃⁴)/4, whose E₂* version vanishes at √−2, written in y = (2θ₂⁴ + θ₄⁴)/(√2 θ₄⁴), so y(√−2) = 1.
@@ -21,11 +23,12 @@ m(p + 1) ≡ 2 q_h'(1).
 Part 1 computes ϑ^(j) at n = 1 in mpmath from its q-series and checks (168) for j ≤ --hp-j, and the L line with
 heegner18 for j ≤ --max-j. Part 2 checks (166) and (167) at n = 1 for j ≤ --far-j from the recursion. Part 3 checks
 (169) at the odd p below --max-p. Part 4 checks (172) in F_p[y] at the odd p below --hasse-p for r ≤ 3p, and at y = 1
-at the inert p below --max-p for j ≤ --far-j.
+at the inert p below --max-p for j ≤ --far-j. Part 5 checks (175) in F_p[y] at the p below --hasse-p, and at y = 1
+at the split p below --max-p for j ≤ --far-j.
 
 Controls: in (168), the Ω term dropped, and the other seven characters in the L line; in (167), −a_p and
 j = 0; in (169), δ = 0, and h + 1 for h; in (172), j + 2 for j + 1, q_(r+h) for q_(r+h+1), and mod p without the
-Hasse polynomial.
+Hasse polynomial; in (175), 2r + δ + 2 for 2r + δ + 1, and e(1) at the inert p.
 
 usage: uv run --with numpy --with cypari2 --with mpmath python laws/sqrt2_recursion.py [--hp-j 60] [--max-j 10]
        [--far-j 600] [--max-p 400] [--hasse-p 102]
@@ -176,6 +179,29 @@ def hasse172(top_p):
     return ok, tot, c_j, c_h, c_p, tot_p
 
 
+def law175(top_p):
+    """(175) exactly in F_p[y] at the primes 5 ≤ p < top_p, r < 2p, with its control"""
+    ok = tot = ctl = 0
+    for p in primes(top_p):
+        if p < 5:
+            continue
+        h = (p - 1) // 2
+        q = {d: qpolys(2 * p + h + 1, d) for d in (0, 1)}
+        hp = q[1][h]
+        e = [(a - b) % p for a, b in zip(q[0][h + 1] + [0] * 3, pmul(hp, q[0][1], p) + [0] * 3)]
+        for d in (0, 1):
+            for r in range(2 * p):
+                lhs, a, b = q[d][r + h + 1], pmul(hp, q[d][r + 1], p), pmul(e, q[d][r], p)
+                n = max(len(lhs), len(a), len(b))
+
+                def at(x, i):
+                    return x[i] if i < len(x) else 0
+                tot += 1
+                ok += all((at(lhs, i) - at(a, i) - (2 * r + d + 1) * at(b, i)) % p == 0 for i in range(n))
+                ctl += all((at(lhs, i) - at(a, i) - (2 * r + d + 2) * at(b, i)) % p == 0 for i in range(n))
+    return ok, tot, ctl
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--hp-j", type=int, default=60)
@@ -280,6 +306,24 @@ def main():
           f"(j + 1) m(p + 1) m(j) at {ok} of {tot}; p ∤ m(p + 1) at {nz} of {len(inert)}; m(p² − 1) ≡ −1 and the "
           f"last j ≤ {args.far_j} with p ∤ m(j) is p² − 1 at p = "
           f"{', '.join(str(p) for p, a, b in ends if a and b)} of {', '.join(str(p) for p, _, _ in ends)}")
+
+    ok, tot, ctl = law175(args.hasse_p)
+    n175 = len([p for p in primes(args.hasse_p) if p >= 5])
+    print(f"(175) in F_p[y] at the {n175} p with 5 ≤ p < {args.hasse_p}, r < 2p, both δ: {ok} of {tot}; "
+          f"2r + δ + 2 for 2r + δ + 1 (control): {ctl}")
+    e1 = {}
+    for p in [p for p in ps if p >= 5]:
+        h = (p - 1) // 2
+        e1[p] = (ms[p + 1] - ms[p] * ms[2]) % p == 0        # e(1) = q⁽⁰⁾_(h+1)(1) − q⁽¹⁾_h(1) q⁽⁰⁾_1(1)
+    split = [p for p in e1 if p % 8 in (1, 3)]
+    ok = tot = 0
+    for p in split:
+        for j in range(1, args.far_j - p + 2):
+            tot += 1
+            ok += (ms[j + p - 1] - ms[p] * ms[j]) % p == 0
+    print(f"(175) e(1) ≡ 0 at {sum(e1[p] for p in split)} of the {len(split)} split p < {args.max_p}, and at "
+          f"{sum(e1[p] for p in e1 if p % 8 in (5, 7))} of the {sum(p % 8 in (5, 7) for p in e1)} inert (control); "
+          f"m(j + p − 1) ≡ m(p) m(j), 1 ≤ j ≤ {args.far_j} − p + 1, split p: {ok} of {tot}")
 
 
 if __name__ == "__main__":
