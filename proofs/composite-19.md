@@ -161,6 +161,8 @@ So $`T_u = 3^{1/4} (n/m)(X - \eta Y)/\sqrt2`$, and with the expansion, at every 
 
 At a prime $`p`$, every $`\varphi`$ with $`\varphi(w) = \omega`$ is nontrivial, so $`\vartheta_\varphi(\tau') = 0`$ at all of them, which is the relation $`\vartheta_r + \omega\vartheta_{wr} + \omega^2\vartheta_{w^2 r} = 0`$.
 
+With lines cut by $`\gcd(u - 1, N)`$, the same proof gives (182) at every odd conductor $`N`$ built from split primes, prime powers included, as a line of (180) on [power-lines.md](power-lines.md).
+
 **$`\varphi = (\cdot/n)`$.** As above, $`\varphi(\bar\beta/\beta \bmod q) = (N\beta/n)`$, and $`\varphi(w) = 1`$. At $`n \equiv 1 \pmod 4`$, $`E^{(4)} \otimes \varphi`$ is $`y^2 = x^3 + 4n^3`$, and at $`n \equiv 3 \pmod 4`$ it is $`y^2 = x^3 - 4n^3`$.
 
 [hexcube4.py](../laws/hexcube4.py) checks the line at every $`\varphi`$ of 12 values of $`n`$ against PARI, $`\vartheta_\varphi(\tau') = 0`$ at $`\varphi(w) = \omega`$, $`L(E^{(16)} \otimes \varphi, 1) = 0`$ at $`\varphi(w) \ne 1`$, and the relation at six primes. It checks each step at every line of 12 values of $`n`$, among them $`n = 1729`$ and 4123 with 774 mixed lines, and $`\varphi = (\cdot/n)`$ against $`L(1)`$ of $`y^2 = x^3 \pm 4n^3`$ at the 155 squarefree $`n < 1500`$ with every prime $`\equiv 1 \pmod 3`$. Its output is [hexcube4.txt](../results/hexcube4.txt). The finite steps are formalized in [Hex182.lean](../lean/ThetaLaws/Hex182.lean).

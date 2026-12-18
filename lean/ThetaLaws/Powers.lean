@@ -3,10 +3,10 @@ import ThetaLaws.Inert2
 import ThetaLaws.Gaussian
 import ThetaLaws.Sqrt2
 import ThetaLaws.Composite19
-import ThetaLaws.Hex181
+import ThetaLaws.Hex182
 
 /-!
-# Law (180): the `L` lines of (19), (158), (177), (178) and (181) at every conductor built from split primes
+# Law (180): the `L` lines of (19), (158), (177), (178), (181) and (182) at every conductor built from split primes
 
 Core Lean only, no Mathlib. `proofs/power-lines.md`. Let `N` be odd, prime to the discriminant, with every prime
 split in `K`, `b² ≡ -D (mod N²)` and `q` the kernel of `O_K → ℤ/N`. For `u ∈ (ℤ/N)*` the line has
@@ -31,6 +31,11 @@ of (177) it is `mℤ + (A₀ + n'√-d)/2 ℤ`, as in law (179). `A₀` takes th
   of the Poisson step of (181) at `τ/2`, from `Hex181.phase` at `n' = 1`, `x = A₀ - (n' - 1)/2`,
   `h = -(2w + n')`, with the congruence of `cong19`. The terms in `N` differ from those in `m` by
   `(2A₀ - n')m(n' - 1)(ct² + M²)`, a multiple of `6m`.
+* `cube182`, `phase182`, `roots182`: on `(mj + kA₀) + kn'ω`, `j(β) ≡ k (mod 3)` at `j ≡ 1 (mod 3)`, and the phase
+  of the Poisson step of (182) at `τ'`, from `Hex182.phase` at `n' = 1`, `x = A₀ - (n' - 1)/2`,
+  `h = -(2w + n')` and `b₃ = 3ℓ ≡ b (mod m)`, with the congruence of `cong19` divided by 3. The terms in `N` differ
+  from those in `m` by `12m j((2A₀ - n')2Ct² + 3(A₀ - 3j - 1)M²)` with `n' = 6j + 1`. `roots182` gives `b₃` at
+  the `N` of `t19`.
 * `shape_fails`: where a prime `p` divides `m` and `A₀`, it divides `B`. As `B ≢ 0 (mod p)` at `u ≡ 1 (mod p)`,
   the squarefree lattice `mℤ + n'(x + θ)ℤ` fails where `p ∣ gcd(m, n')`.
 * `models`, `members`, `old_shapes`: the recipe's hypotheses at every line of 19 `(N, b)`, the line set equal to the
@@ -292,6 +297,52 @@ theorem primary181 {m n' A₀ j k : Int} (hm : m % 6 = 1) (hn : n' % 6 = 1) (hA 
     rw [e2]
     omega
 
+/-- **The phase of (182).** With `N = mn'`, `s = (2w + n')t + mK ≡ t (mod 2)`, `(n' - 2A₀)b + 3(2w + n') = mK'`,
+`b - 3ℓ = mL`, `A₀ ≡ 2 (mod 3)`, `m ≡ n' ≡ 1 (mod 6)` and `ℓ` odd, `12m ∣ 6Ms + (2A₀ - n')N(γ) - 3m(2A₀ - 1)M²` for
+`N(γ) = 4NCt² - 6ℓtM + 3NM²`. -/
+theorem phase182 {N m n' A₀ b l w C M t s K K' L : Int} (hN : N = m * n') (hs : s = (2 * w + n') * t + m * K)
+    (hK : (n' - 2 * A₀) * b + 3 * (2 * w + n') = m * K') (hL : b - 3 * l = m * L) (hA : A₀ % 3 = 2)
+    (hn : n' % 6 = 1) (hm : m % 6 = 1) (hl : l % 2 = 1) (hst : s % 2 = t % 2) :
+    (6 * M * s + (2 * A₀ - n') * (4 * N * C * t * t - 6 * l * t * M + 3 * N * M * M) -
+      3 * m * (2 * A₀ - 1) * M * M) % (12 * m) = 0 := by
+  obtain ⟨j, rfl⟩ : ∃ j, n' = 6 * j + 1 := ⟨n' / 6, by omega⟩
+  obtain ⟨a, rfl⟩ : ∃ a, m = 6 * a + 1 := ⟨m / 6, by omega⟩
+  have E1 : b - 3 * l - (6 * a + 1) * L = 0 := by omega
+  have E2 : (6 * j + 1 - 2 * A₀) * b + 3 * (2 * w + (6 * j + 1)) - (6 * a + 1) * K' = 0 := by omega
+  have key : -(2 * w + (6 * j + 1)) - (1 - 2 * (A₀ - 3 * j)) * l -
+      (6 * a + 1) * ((2 * A₀ - (6 * j + 1)) * l - (2 * w + (6 * j + 1)) +
+        2 * a * ((2 * A₀ - (6 * j + 1)) * L + K')) =
+      2 * a * ((2 * A₀ - (6 * j + 1)) * (b - 3 * l - (6 * a + 1) * L) +
+        ((6 * j + 1 - 2 * A₀) * b + 3 * (2 * w + (6 * j + 1)) - (6 * a + 1) * K')) := by grind
+  rw [E1, E2] at key
+  have h0 := Hex182.phase (m := 6 * a + 1) (n1 := 1) (h := -(2 * w + (6 * j + 1))) (B := l) (x := A₀ - 3 * j)
+    (C := C) (M := M) (t := t) (s := s) (K := K)
+    (H := (2 * A₀ - (6 * j + 1)) * l - (2 * w + (6 * j + 1)) + 2 * a * ((2 * A₀ - (6 * j + 1)) * L + K'))
+    (by rw [hs]; grind) (by omega) (by omega) (by omega) (by decide) (by omega) hl hst
+  have e : 6 * M * s + (2 * A₀ - (6 * j + 1)) * (4 * N * C * t * t - 6 * l * t * M + 3 * N * M * M) -
+      3 * (6 * a + 1) * (2 * A₀ - 1) * M * M =
+      (6 * M * s + (2 * (A₀ - 3 * j) - 1) * 1 * (4 * ((6 * a + 1) * 1) * C * t * t - 6 * l * t * M +
+        3 * ((6 * a + 1) * 1) * M * M) - 3 * (6 * a + 1) * (2 * (A₀ - 3 * j) - 1) * M * M) +
+        12 * (6 * a + 1) * (j * ((2 * A₀ - 6 * j - 1) * 2 * C * t * t + 3 * M * M * (A₀ - 3 * j - 1))) := by
+    rw [hN]; grind
+  rw [e, Int.add_mul_emod_self_left]
+  exact h0
+
+/-- **Classes mod 3 of (182).** With `m ≡ n' ≡ 1 (mod 6)` and `A₀ ≡ 2 (mod 3)`, `β = (mj + kA₀) + kn'ω` has
+`a + b ≡ j (mod 3)`, and at `j ≡ 1 (mod 3)`, `a ≡ 1 + 2k` and `b ≡ k`, so `β ≡ ω^k (mod 3)`. -/
+theorem cube182 {m n' A₀ j k : Int} (hm : m % 6 = 1) (hn : n' % 6 = 1) (hA : A₀ % 3 = 2) :
+    (m * j + k * A₀ + k * n') % 3 = j % 3 ∧
+      (j % 3 = 1 → (m * j + k * A₀) % 3 = (1 + 2 * k) % 3 ∧ (k * n') % 3 = k % 3) := by
+  obtain ⟨M, rfl⟩ : ∃ M, m = 6 * M + 1 := ⟨m / 6, by omega⟩
+  obtain ⟨Y, rfl⟩ : ∃ Y, n' = 6 * Y + 1 := ⟨n' / 6, by omega⟩
+  obtain ⟨X, rfl⟩ : ∃ X, A₀ = 3 * X + 2 := ⟨A₀ / 3, by omega⟩
+  have e1 : (6 * M + 1) * j + k * (3 * X + 2) + k * (6 * Y + 1) = j + 3 * (2 * M * j + k * X + k + 2 * k * Y) := by
+    grind
+  have e2 : (6 * M + 1) * j + k * (3 * X + 2) = j + 2 * k + 3 * (2 * M * j + k * X) := by grind
+  have e3 : k * (6 * Y + 1) = k + 3 * (2 * k * Y) := by grind
+  rw [e1, e2, e3]
+  omega
+
 /-- **Primary elements.** With `m ≡ n' ≡ 1 (mod 4)` and `A₀` odd, `mj + 2k₁(A₀ + n'i)` is primary exactly at
 `j ≡ 1 (mod 4)`. -/
 theorem primary_gen {m n' A₀ j k₁ : Int} (hm : m % 4 = 1) (hn : n' % 4 = 1) (hx : A₀ % 2 = 1) :
@@ -344,6 +395,15 @@ def t158 : List (Nat × Nat) := [(9, 103), (27, 1237), (81, 2695), (121, 1917)]
 
 /-- `(N, b, y)` over `ℚ(√-3)`, `b` odd with `b² ≡ -3 (mod 4N²)` and `y = (b - 1)/2 mod N` -/
 def t19 : List (Nat × Nat × Nat) := [(49, 2095, 18), (169, 15255, 22), (343, 165363, 18)]
+
+/-- `(N, b, b₃)` over `ℚ(√-3)` for (182): `b₃ ≡ 3 (mod 6)`, `b₃ ≡ b (mod N²)`, `ℓ = b₃/3` odd with
+`3ℓ² + 1 ≡ 0 (mod 4N²)` -/
+def t182 : List (Int × Int × Int) := [(49, 2095, 6897), (169, 15255, 15255), (343, 165363, 165363)]
+
+theorem roots182 : t182.all (fun (N, b, b3) => b3 % 6 == 3 && (b3 - b) % (N * N) == 0 && (b3 / 3) % 2 == 1 &&
+    (3 * (b3 / 3) * (b3 / 3) + 1) % (4 * N * N) == 0) = true ∧
+    t182.map (fun (N, b, _) => (N.toNat, b.toNat)) = t19.map (fun (N, b, _) => (N, b)) := by
+  decide
 
 theorem roots : t177.all (fun (d, N, b) => b % 2 == 1 && (b * b + d) % (4 * N * N) == 0) = true ∧
     t178.all (fun (N, b) => (b * b + 1) % (N * N) == 0) = true ∧
