@@ -15,6 +15,7 @@ import ThetaLaws.Eta27
 import ThetaLaws.Congruent
 import ThetaLaws.Sqrt2
 import ThetaLaws.Sqrt7
+import ThetaLaws.Sqrt7N
 import ThetaLaws.Inert2
 import ThetaLaws.Gaussian
 
@@ -112,6 +113,12 @@ of the sign of `Q_n`, and the matrix of Step 3 and the constants of Step 6 of (1
 
 `ThetaLaws/Sqrt7.lean` proves the finite steps of the `L` line over `ℚ(√-7)`: the lines, the norm and phase of
 the Poisson step, the weight, the Gauss sum of `χ₋₇` mod `X⁷ - 1`, and the expansion's coefficients for `N ≤ 300`.
+
+## Law (179)
+
+`ThetaLaws/Sqrt7N.lean` proves the finite steps of (176) at every conductor `N` prime to 7: the lines
+`mℤ + (A₀ + n'√-7)/2 ℤ` with `n' = gcd(u - 1, N)`, at `m` odd and even, the ideal `2Nℤ + (ω + r)ℤ` of the Poisson
+step, and its phase mod `2m`, with models at nine `N` and a counterexample to (176)'s lattice at `N = 121`.
 
 ## Law (177)
 

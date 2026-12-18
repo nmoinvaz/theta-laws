@@ -1,0 +1,29 @@
+# lean/ThetaLaws/Sqrt7N.lean: build timing and axioms
+
+Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Elaborated on its own,
+`cd lean && lake env lean ThetaLaws/Sqrt7N.lean`, on an M5 with 10 cores, at load average 4.67 6.64 8.58
+from other work:
+
+| Module | Content | Wall | CPU |
+|---|---|---|---|
+| Sqrt7N | (179) over Q(√-7) at every conductor prime to 7: the lines mZ + (A₀ + n'√-7)/2 Z with n' = gcd(u - 1, N), at m odd and even, the norm of ω + r and the ideal 2NZ + (ω + r)Z, the phase mod 2m at m odd and even and the need for X even at m odd, models of the recipe at every line of nine N (2-power ones included) by decide +kernel, the line set against the lattice at five N, and (176)'s lattice failing at N = 121 | 24.3 s | 25.2 s |
+
+Axioms (`#print axioms`):
+
+| Theorem | Axioms |
+|---|---|
+| line_member, line_even, norm_two, ideal_closed, phase_seven, phase_even, phase_odd, line_phase | propext, Classical.choice, Quot.sound |
+| phase_odd_needs_even, table_roots, models, members, old_shape | none |
+
+Mutants, each in a copy of the module: A₀v - b(1 + u) for A₀v + b(1 + u) in line_member, line_even
+without A₀ ≡ n' (mod 2) and with m even, 8N²c for 16N²c in norm_two, ω² = ω + 2 for ω² = ω - 2 in
+ideal_closed, vw = 2 + mT in phase_seven, phase_odd with a vacuous parity hypothesis, vw ≡ 1 mod m for
+mod 2m in phase_even, +2w for -2w in line_phase, b = 205 for 203 at N = 4 in the table, b(1 - u) for
+b(1 + u) in the recipe, the lattice test mod m for mod 2m in membersOk, and n' = 1, m = 121 in
+old_shape. All thirteen fail to compile: line_member, ideal_closed and line_phase at a rewrite, both
+line_even mutants and phase_odd at omega, norm_two, phase_seven and phase_even at grind, and the last
+four at a counterexample by decide. The parity hypothesis of phase_odd is needed: m = 1, v = 2, w = 1,
+T = 1, g = 1, G = 6, X = 1, Y = 7 meet the others with X ≢ 0 (mod 2m), by
+phase_odd_needs_even.
+
+Full build, `cd lean && lake build`: 181 jobs.

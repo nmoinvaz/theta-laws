@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md). What is proved and checked is on [status.md](status.md) and [status2.md](status2.md).
 
-The 178 laws fall into eleven families. In each family one shape recurs over fields, curves and characters, and most of its laws share one proof. This page gives each family's shape, its most general laws, and the laws they contain. A contained law is a case of a more general one, but it keeps its number, as later laws, scripts and proofs cite it.
+The 179 laws fall into eleven families. In each family one shape recurs over fields, curves and characters, and most of its laws share one proof. This page gives each family's shape, its most general laws, and the laws they contain. A contained law is a case of a more general one, but it keeps its number, as later laws, scripts and proofs cite it.
 
 ## 1. L(1) as one theta square
 
@@ -22,13 +22,14 @@ $`\varphi`$ is a ring class character of conductor $`n`$, nontrivial at each pri
 | | (19) | $`y^2 = x^3 - 8`$ | all | $`\tau + \tfrac12`$ | $`12^{1/4}`$ |
 | | (19) | $`y^2 = x^3 + 8`$ | weights $`(-4/k)`$ | $`\tau/4`$ | $`12^{1/4}`$ |
 | | (20) | $`x^3 + y^3 = 1`$ | as in (20) | as in (20) | $`9 \cdot 3^{1/4}/2`$ |
-| $`\mathbb Q(\sqrt{-7})`$ | (176) | 49a1 | all | $`(b + \sqrt{-7})/(8n^2)`$ | $`28^{1/4}`$ |
+| $`\mathbb Q(\sqrt{-7})`$ | (176), (179) | 49a1 and its twists by $`-4`$, 8, $`-8`$ | all | $`(b + \sqrt{-7})/(8N^2)`$, every $`N`$ prime to 7 | $`28^{1/4}`$ |
 | $`d = 11, \ldots, 163`$ | (177) | conductor $`d^2`$ | weights $`(-4/k)`$ | $`(b + \sqrt{-d})/(16n^2)`$ | $`d^{1/4}`$ |
 
 - (9) and (10) are the first and third lines of (19) at $`\varphi = (\cdot/p)`$, $`p \equiv 1 \pmod{12}`$.
 - The $`\lvert \theta \rvert^2`$ of (3) is (178) at $`\varphi = (\cdot/n)`$. Its $`\theta(\tau_n + \tfrac12)`$ is the line of $`y^2 = x^3 + x`$, and its $`\theta(\tau_n)`$ is a second form of the line of $`y^2 = x^3 - x`$ at even $`\varphi`$, checked but not proved.
 - The $`L`$-values of (24) and (25) are (178) at a quartic $`\varphi`$, and those of (22) and (23) are (20) at a sextic $`\varphi`$.
 - Rodriguez Villegas and Yang's Theorem 3.2 is (176) at $`\varphi = (\cdot/n)`$, and Guo, Ye and Yin's formulas are (178) there.
+- (179) contains (176): it is the same line at every conductor $`N`$ prime to 7, 2-power and prime-power parts included, with $`\Phi`$ primitive. As 2 splits in $`\mathbb Q(\sqrt{-7})`$, the twists by characters of 2-power conductor need no new curve, and at $`\Phi = (D/\cdot)`$ it gives $`L(E^{(D)}, 1)`$ at every $`D > 0`$ built from split primes.
 - At even $`\varphi`$ in (177), and at odd $`\varphi`$ in the line of $`y^2 = x^3 + x`$, both sides vanish. $`y^2 = x^3 - 2x`$, of rank 1, has every line 0.
 
 ## 2. θ itself, sign included
@@ -104,7 +105,7 @@ Central values at different weights, linked mod powers of $`p`$: (48)–(50) for
 
 Where a family covers some fields and not others:
 
-- Family 1 has one curve at $`\mathbb Q(\sqrt{-2})`$, $`\mathbb Q(\sqrt{-7})`$ and the five inert fields, but three or four at $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-3})`$, the twists by characters of 2-power conductor. The twists of 49a1 by $`(-4/\cdot)`$, $`(8/\cdot)`$ and $`(-8/\cdot)`$, whose higher-weight values are in (41) and (44), have no line yet.
+- Family 1 has one curve at $`\mathbb Q(\sqrt{-2})`$, $`\mathbb Q(\sqrt{-7})`$ and the five inert fields, but three or four at $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-3})`$, the twists by characters of 2-power conductor. (179) closes this at $`\mathbb Q(\sqrt{-7})`$, where 2 splits.
 - Family 2 at every character: the signs are known at quadratic $`\varphi`$ and, at a prime, at quartic and sextic $`\varphi`$. Families 1 and 5 give only $`\lvert \theta \rvert^2`$ elsewhere.
 - The $`\theta(\tau_n)`$ form of (178) at even $`\varphi`$ is checked, not proved.
 - Family 2's elliptic products exist over $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(\sqrt{-2})`$ only.

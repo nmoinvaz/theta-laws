@@ -17,6 +17,7 @@ Lean does not check that a theorem's hypotheses can be met together; if nothing 
 - Sqrt2: the same `Jacobi`. Part 5 of [jacobi.py](../proofs/multiplier/jacobi.py), [phase158.py](../proofs/sqrt-2/phase158.py), [phase158n3.py](../proofs/sqrt-2/phase158n3.py), [phase159.py](../proofs/sqrt-2/phase159.py), [phase163.py](../proofs/sqrt-2/phase163.py), [phase164.py](../proofs/sqrt-2/phase164.py) and [division160.py](../proofs/sqrt-2/division160.py) test the statements of (157)–(160) and (162)–(164) as Lean states them, and [roots161.py](../proofs/sqrt-2/roots161.py) the table of Law161 against the congruence it encodes, at 912 pairs.
 - Inert2: the hypotheses of the phase step hold at $`m = 3`$, the model of `line_phase_sign`, and those of the weight at $`m = 1`$.
 - Gaussian: the hypotheses of the phases hold at $`m = 5`$, the models of `phase_odd_x` and `phase_even_sign`, and those of both cancellations at `cancel_models`.
+- Sqrt7N: the hypotheses of `line_member`, `phase_even`, `phase_odd` and `line_phase` hold at every line of nine $`N`$, by `models`, and those of `norm_two` at the nine $`(N, b)`$ of `table_roots`.
 
 The other hypotheses are not shown consistent.
 
@@ -72,6 +73,10 @@ Shimura's transformation formula and its form for $`\theta_0(z) - \theta_0(4z)`$
 ## Law (176)
 
 [Sqrt7.lean](../lean/ThetaLaws/Sqrt7.lean) maps each theorem to its step of [sqrt-7-lines.md](../proofs/sqrt-7-lines.md): the membership of the lines, the norm $`N(\alpha) = 8n\, N(\gamma)`$ and the phase mod $`2m`$ of the Poisson step, the weight $`(2mj + kn'x/7) = (j/7)`$, the Gauss sum of $`\chi_{-7}`$ as $`g^2 = -7 + \Phi_7`$ and $`g(X^\nu) = (\nu/7)\, g`$ in $`\mathbb Z[X]/(X^7 - 1)`$, the coefficients of the expansion for $`N \le 300`$, and the constants, with Rodriguez Villegas and Yang's $`\kappa`$. Hecke's limit, the sign of the Gauss sum, Lipschitz's formula and Poisson summation are hypotheses. [lean_sqrt7.txt](../results/lean_sqrt7.txt) has the axioms, the build time and the mutants.
+
+## Law (179)
+
+[Sqrt7N.lean](../lean/ThetaLaws/Sqrt7N.lean) maps each theorem to its step of [sqrt-7-conductors.md](../proofs/sqrt-7-conductors.md): the membership of the lines $`m\mathbb Z + (A_0 + n'\sqrt{-7})/2\, \mathbb Z`$ with $`n' = \gcd(u - 1, N)`$ and their parity at odd $`m`$, the norm $`N(\omega + r) = 4N^2c`$ and the ideal $`2N\mathbb Z + \beta_0\mathbb Z`$, and the phase mod $`2m`$ at $`m`$ odd and even. A counterexample shows that the phase at odd $`m`$ needs $`X`$ even. `models` checks every hypothesis at every line of nine $`N`$, 2-power ones included, `members` the line set against the lattice at five $`N`$, and `old_shape` that (176)'s lattice fails at $`N = 121`$. The expansion and the weight are those of (176). [lean_sqrt7n.txt](../results/lean_sqrt7n.txt) has the axioms, the build time and thirteen mutants, each of which fails.
 
 ## Law (178)
 
