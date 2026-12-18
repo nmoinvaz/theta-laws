@@ -96,6 +96,7 @@ uv run --with numpy --with cypari2 --with mpmath python laws/heegner50.py $deep 
 uv run -q --with numpy --with cypari2 --with mpmath python proofs/weights-2-adic/reach152.py $deep --load "$h49/deep" 2>&1 | grep -v "PARI stack" > results/proofs_weights-2-adic-reach152.txt
 uv run --with numpy --with cypari2 --with mpmath python laws/heegner53.py --load "$h49/n" 2>&1 | grep -v "PARI stack" > results/heegner53.txt
 uv run --with numpy --with cypari2 --with mpmath python laws/heegner53.py $deep --load "$h49/deep" 2>&1 | grep -v "PARI stack" > results/heegner53-deep.txt
+uv run --with numpy --with cypari2 python laws/sqrt2.py --max 1500 --max-l 1000 --max4 600 --jobs 4 2>&1 | grep -v "PARI stack" > results/sqrt2.txt
 uv run -q --with numpy --with cypari2 --with mpmath python proofs/weights-2-adic/law156.py --load "$h49/n" 2>&1 | grep -v "PARI stack" > results/proofs_weights-2-adic-law156.txt
 uv run -q --with numpy --with cypari2 --with mpmath python proofs/weights-2-adic/law156.py $deep --load "$h49/deep" 2>&1 | grep -v "PARI stack" > results/proofs_weights-2-adic-law156-deep.txt
 prod="--fields 7 --max 0 --max2 3000 --maxhi 0"

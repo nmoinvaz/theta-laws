@@ -1,0 +1,8 @@
+# θ₄(√−2)² − 2|η(√−2)|² = -2.2e-16
+(157) 189 n below 1,500, primes and composite, every b: 1638 of 1638; λ̄ for λ (control): 0; no unit (control): 956
+(158) n ≡ 1 mod 8 below 1,000: 63 n (37 prime), 93 (n, b); Ш within 3.9e-42 of an integer, largest 25; c = 4^k₁ 2^k₃ at 63 of 63
+      L line at 85 of 85; ϑ = 0 at 8 of the 8 (n, b) with L = 0; square line at 85 of 85; σ = 1 (control): 39; λ̄ (control): 0; θ at b even and Θ_n in the L line (control): 0 of 170
+(158) n ≡ 3 mod 8 below 1,000: 65 n (44 prime), 88 (n, b); Ш within 2.1e-41 of an integer, largest 49; c = 4^k₁ 2^k₃ at 65 of 65
+      L line at 76 of 76; ϑ = 0 at 12 of the 12 (n, b) with L = 0; square line at 76 of 76; σ = 1 (control): 0; λ̄ (control): 0
+(159) 30 primes p ≡ 3 mod 8 below 600: m within 2.5e-14 of an integer, odd at 30, values [1, 3, 11, 13, 15, 17, 19, 21, 27, 29, 35, 39]…; L(φ, 2) line at 30; square line at 30; f = [5]
+      m² = Ш(E^(−p)) (control): 5; σ = 1 (control): 0; the L(φ, 2) line at composite n ≡ 3 mod 8 below 400 (control): 0 of 8
