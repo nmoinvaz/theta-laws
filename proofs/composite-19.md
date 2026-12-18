@@ -93,6 +93,8 @@ T_u = 48^{1/4}\, \frac{n}{\pi}\, E^{(-1)}(\mathfrak b_u).
 
 Summing against $`\varphi`$ gives (181). As $`\theta_{-r} = \theta_r`$, $`T_{-u} = T_u`$, so both sides vanish at odd $`\varphi`$ and $`E^{(-1)}(\mathfrak b_{-u}) = E^{(-1)}(\mathfrak b_u)`$. The proof uses only $`b^2 \equiv -3 \pmod{4n^2}`$ and $`b \equiv 2w + 1 \pmod n`$, so it holds at both classes of $`b`$ mod $`4n^2`$. ∎
 
+With lines cut by $`\gcd(u - 1, N)`$, the same proof gives (181) at every odd conductor $`N`$ built from split primes, prime powers included, as a line of (180) on [power-lines.md](power-lines.md).
+
 **$`\varphi = (\cdot/n)`$.** As above, $`\varphi(\bar\beta/\beta \bmod q) = (N\beta/n)`$. At $`n \equiv 1 \pmod 4`$ this is the character of $`\mathbb Q(\sqrt n)`$, so $`E^{(-1)} \otimes \varphi = E^{(-n)}`$, which is $`y^2 = x^3 - n^3`$. At $`n \equiv 3 \pmod 4`$, $`\varphi`$ is odd, and both sides vanish at $`E^{(-1)} \otimes \varphi`$, which is $`y^2 = x^3 + n^3`$.
 
 [hextwist4.py](../laws/hextwist4.py) checks the line at every $`\varphi`$ of 12 values of $`n`$ against PARI, at both classes of $`b`$. It checks each step at every line of 12 values of $`n`$, among them $`n = 1729`$ and 4123 with 774 mixed lines, and $`\varphi = (\cdot/n)`$ against $`L(1)`$ of $`y^2 = x^3 \mp n^3`$ at the 155 squarefree $`n < 1500`$ with every prime $`\equiv 1 \pmod 3`$. Its output is [hextwist4.txt](../results/hextwist4.txt). The finite steps are formalized in [Hex181.lean](../lean/ThetaLaws/Hex181.lean).

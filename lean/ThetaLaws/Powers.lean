@@ -3,9 +3,10 @@ import ThetaLaws.Inert2
 import ThetaLaws.Gaussian
 import ThetaLaws.Sqrt2
 import ThetaLaws.Composite19
+import ThetaLaws.Hex181
 
 /-!
-# Law (180): the `L` lines of (19), (158), (177) and (178) at every conductor built from split primes
+# Law (180): the `L` lines of (19), (158), (177), (178) and (181) at every conductor built from split primes
 
 Core Lean only, no Mathlib. `proofs/power-lines.md`. Let `N` be odd, prime to the discriminant, with every prime
 split in `K`, `b² ≡ -D (mod N²)` and `q` the kernel of `O_K → ℤ/N`. For `u ∈ (ℤ/N)*` the line has
@@ -26,6 +27,10 @@ of (177) it is `mℤ + (A₀ + n'√-d)/2 ℤ`, as in law (179). `A₀` takes th
   `1 - 2x = n' - 2A₀`. The terms in `N` differ from those in `m` by `A₀ m(n' - 1)(...)`, a multiple of `2m`, or
   of `8m` at `8 ∣ A₀`.
 * `primary_gen`: `mj + k(A₀ + n'i)` is primary exactly at `k = 2k₁`, `j ≡ 1 (mod 4)`.
+* `primary181`, `phase181`: `(mj + kA₀) + kn'ω` is primary exactly at `k` even and `j ≡ 1 (mod 6)`, and the phase
+  of the Poisson step of (181) at `τ/2`, from `Hex181.phase` at `n' = 1`, `x = A₀ - (n' - 1)/2`,
+  `h = -(2w + n')`, with the congruence of `cong19`. The terms in `N` differ from those in `m` by
+  `(2A₀ - n')m(n' - 1)(ct² + M²)`, a multiple of `6m`.
 * `shape_fails`: where a prime `p` divides `m` and `A₀`, it divides `B`. As `B ≢ 0 (mod p)` at `u ≡ 1 (mod p)`,
   the squarefree lattice `mℤ + n'(x + θ)ℤ` fails where `p ∣ gcd(m, n')`.
 * `models`, `members`, `old_shapes`: the recipe's hypotheses at every line of 19 `(N, b)`, the line set equal to the
@@ -248,6 +253,44 @@ theorem phase19 (q g : ZW) (N m n' w b A₀ M T : Int) (hq : ZW.norm q = N) (htr
     grind
   rw [e]
   exact h0
+
+/-- **The phase of (181).** With `N = mn'`, `s = (2w + n')t + mK ≡ t (mod 2)`, `(n' - 2A₀)b + 3(2w + n') = mK'`,
+`A₀ ≡ 2 (mod 3)`, `n' ≡ 1 (mod 6)`, `m` prime to 6 and `b, c` odd, `6m ∣ 3Ms + (2A₀ - n')N(γ) - 3m(t + M)` for
+`N(γ) = Nct² - bMt + NM²`. -/
+theorem phase181 {N m n' A₀ b w c M t s K K' : Int} (hN : N = m * n') (hs : s = (2 * w + n') * t + m * K)
+    (hK : (n' - 2 * A₀) * b + 3 * (2 * w + n') = m * K') (hA : A₀ % 3 = 2) (hn : n' % 6 = 1) (hm3 : m % 3 ≠ 0)
+    (hm : m % 2 = 1) (hb : b % 2 = 1) (hc : c % 2 = 1) (hst : s % 2 = t % 2) :
+    (3 * M * s + (2 * A₀ - n') * (N * c * t * t - b * M * t + N * M * M) - 3 * m * (t + M)) % (6 * m) = 0 := by
+  obtain ⟨j, rfl⟩ : ∃ j, n' = 6 * j + 1 := ⟨n' / 6, by omega⟩
+  have h0 := Hex181.phase (m := m) (n1 := 1) (h := -(2 * w + (6 * j + 1))) (b := b) (x := A₀ - 3 * j) (c := c)
+    (M := M) (t := t) (s := s) (K := K) (H := -K') (by rw [hs]; grind) (by grind) (by omega) hm3 hm (by decide)
+    (by omega) hb hc hst
+  have e : 3 * M * s + (2 * A₀ - (6 * j + 1)) * (N * c * t * t - b * M * t + N * M * M) - 3 * m * (t + M) =
+      (3 * M * s + (2 * (A₀ - 3 * j) - 1) * 1 * (m * 1 * c * t * t - b * M * t + m * 1 * M * M) - 3 * m * (t + M)) +
+        6 * m * (j * (2 * A₀ - (6 * j + 1)) * (c * t * t + M * M)) := by rw [hN]; grind
+  rw [e, Int.add_mul_emod_self_left]
+  exact h0
+
+/-- **Primary elements of (181).** With `m ≡ n' ≡ 1 (mod 6)` and `A₀ ≡ 2 (mod 3)`, `(mj + kA₀) + kn'ω` has `a` odd,
+`b` even and `a + b ≡ 1 (mod 3)` exactly when `k` is even and `j ≡ 1 (mod 6)`. -/
+theorem primary181 {m n' A₀ j k : Int} (hm : m % 6 = 1) (hn : n' % 6 = 1) (hA : A₀ % 3 = 2) :
+    ((m * j + k * A₀) % 2 = 1 ∧ (k * n') % 2 = 0 ∧ (m * j + k * A₀ + k * n') % 3 = 1) ↔
+      (k % 2 = 0 ∧ j % 6 = 1) := by
+  obtain ⟨M, rfl⟩ : ∃ M, m = 6 * M + 1 := ⟨m / 6, by omega⟩
+  obtain ⟨Y, rfl⟩ : ∃ Y, n' = 6 * Y + 1 := ⟨n' / 6, by omega⟩
+  obtain ⟨X, rfl⟩ : ∃ X, A₀ = 3 * X + 2 := ⟨A₀ / 3, by omega⟩
+  rcases (by omega : k % 2 = 0 ∨ k % 2 = 1) with hk | hk
+  · obtain ⟨k', rfl⟩ : ∃ k', k = 2 * k' := ⟨k / 2, by omega⟩
+    have e1 : (6 * M + 1) * j + 2 * k' * (3 * X + 2) = j + 2 * (3 * M * j + 3 * k' * X + 2 * k') := by grind
+    have e2 : 2 * k' * (6 * Y + 1) = 2 * (6 * k' * Y + k') := by grind
+    have e3 : (6 * M + 1) * j + 2 * k' * (3 * X + 2) + 2 * k' * (6 * Y + 1) =
+        j + 3 * (2 * M * j + 2 * k' * X + 2 * k' + 4 * k' * Y) := by grind
+    rw [e3, e1, e2]
+    omega
+  · obtain ⟨k', rfl⟩ : ∃ k', k = 2 * k' + 1 := ⟨k / 2, by omega⟩
+    have e2 : (2 * k' + 1) * (6 * Y + 1) = 2 * (6 * k' * Y + k' + 3 * Y) + 1 := by grind
+    rw [e2]
+    omega
 
 /-- **Primary elements.** With `m ≡ n' ≡ 1 (mod 4)` and `A₀` odd, `mj + 2k₁(A₀ + n'i)` is primary exactly at
 `j ≡ 1 (mod 4)`. -/

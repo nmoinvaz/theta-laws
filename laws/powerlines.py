@@ -1,5 +1,5 @@
-"""Law (180), the L lines of (19), (158), (177) and (178) at every conductor built from split primes, and each step
-of their proofs.
+"""Law (180), the L lines of (19), (158), (177), (178) and (181) at every conductor built from split primes, and each
+step of their proofs.
 
 Each line holds at every primitive character Φ of (Z/N)*, with N for n, at every N built from primes split in K,
 prime powers included. The proof of each is that of its squarefree case with the lines of (179): n' = gcd(u − 1, N),
@@ -13,15 +13,16 @@ mZ + γZ with γ = (A₀ + n'√−d)/2, A₀ + n'i, A₀ + n'√−2 or A₀ + 
     (158) L(E⁽⁻¹⁾ ⊗ Φ, 1) = π|θ_Φ(τ)|²/(2^(3/4) N), b odd; L(E ⊗ Φ, 1) = π|ϑ_Φ(τ/4)|²/(2^(3/4) N);
           τ = (b + √−2)/(2N²)
     (19)  the first line at Φ(w) = 1, ω, the third and the fourth, τ = (b + √−3)/(2N²)
+    (181) L(E⁽⁻¹⁾ ⊗ Φ, 1) = π|θ_Φ(τ/2)|²/(48^(1/4) N), τ as in (19), at both classes of b mod 4N²
 
-Checks: at every line of 24 pairs of field and N, each with a prime square or higher power: the line set against the
+Checks: at every line of 29 pairs of field and N, each with a prime square or higher power: the line set against the
 lattice over a period of N·O_K, and each expansion, Poisson sum and per-line identity of the squarefree proof; each
-line against PARI at every primitive Φ of 12 such pairs.
+line against PARI at every primitive Φ of 17 such pairs.
 
 Controls, counted where they predict a different value: those of the squarefree scripts (the wrong class of A₀ in the
-expansion, conj Θ for Θ or the other line's theta in the Poisson sum, the other weight or 1/u in the per-line
-identity, θ_Φ̄ for θ_Φ against PARI), and at the lines where an odd prime divides gcd(m, n'), the squarefree lattice
-mZ + n'(x + ·)Z, which needs n' | A₀.
+expansion, conj Θ for Θ or the other line's theta in the Poisson sum, Θ(4v) + A(v) for S(v) at (181), the other
+weight or 1/u in the per-line identity, θ_Φ̄ for θ_Φ against PARI), and at the lines where an odd prime divides
+gcd(m, n'), the squarefree lattice mZ + n'(x + ·)Z, which needs n' | A₀.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/powerlines.py
 """
@@ -38,6 +39,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import gaussianlines as G  # noqa: E402
+import hextwist4 as H  # noqa: E402
 import inert2lines as I2  # noqa: E402
 import ringcomposite as RC  # noqa: E402
 import sqrt2lines as Q  # noqa: E402
@@ -51,9 +53,10 @@ LINES = {"177": [(11, "3^2"), (11, "3^3"), (11, "5^2"), (11, "3^2 5"), (19, "5^2
                  (67, "17^2")],
          "178": ["5^2", "5^3", "13^2", "5^2 13", "17^2"],
          "158": ["3^2", "3^3", "3^4", "11^2", "3^2 11", "17^2"],
-         "19": ["7^2", "7^3", "13^2", "7^2 13", "19^2"]}
+         "19": ["7^2", "7^3", "13^2", "7^2 13", "19^2"],
+         "181": ["7^2", "7^3", "13^2", "7^2 13", "19^2"]}
 PARI = {"177": [(11, "3^2"), (11, "3^3"), (11, "5^2"), (19, "5^2")], "178": ["5^2", "5^3", "13^2"],
-        "158": ["3^2", "3^3", "11^2"], "19": ["7^2", "13^2"]}
+        "158": ["3^2", "3^3", "11^2"], "19": ["7^2", "13^2"], "181": ["7^2", "7^3", "13^2", "7^2 13", "19^2"]}
 
 
 def root(D, p, e):
@@ -312,6 +315,33 @@ def steps19(fac):
     return N, c, data
 
 
+def steps181(fac):
+    N, b = base(fac, 3, 1, 2)
+    w = (b - 1) // 2 % N
+    th = H.theta(N, b)
+    c = new_counts(("exp", "poi", "line"))
+    idx = np.arange(N)
+    E = {}
+    for u in (u for u in range(1, N + 1) if math.gcd(u, N) == 1):
+        n1, m, _ = cut(N, u)
+        a0 = first(N, u, u * w - w * w, 2, 3)
+        bad = members(N, u, b, a0, False, lambda S, T: (S * (1 - u) - T * ((u * w - w * w) % N)) % N)
+        common(c, N, u, m, n1, a0, bad)
+        z = (a0 + n1 * RC.W) / m
+        e = E[u % N] = eis19(m, n1, a0, -1)
+        T = np.sum(th[u * idx % N] * th.conjugate())
+        Ti = np.sum(th[pow(u, -1, N) * idx % N] * th.conjugate())
+        good = (theta_k(4 * z / 3) - odd_k(z / 3)).conjugate()
+        wrong = (theta_k(4 * z / 3) + odd_k(z / 3)).conjugate()
+        lhs = 2 * RC.S3 * m / math.pi * e
+        rhs = math.sqrt(2 * RC.S3) * m / (math.sqrt(2) * N) * T
+        for key, x, y, z_ in (("exp", lhs, good, wrong), ("poi", rhs, good, wrong),
+                              ("line", H.C * N / math.pi * e, T, Ti)):
+            c[key] += close(x, y)
+            control(c, key, x, y, z_)
+    return N, c, (b, w, th, E)
+
+
 def pari_new():
     pari = cypari2.Pari()
     pari.allocatemem(2 * 10 ** 9)
@@ -424,6 +454,29 @@ def pari19(fac):
     return "(19), lines 1, 3, 4", N, c
 
 
+def pari181(fac):
+    pari = pari_new()
+    N, _, (b, w, th, E) = steps181(fac)
+    th2 = H.theta(N, b + 2 * N * N)
+    top = int(20 * 12 * N)
+    lat = RC.lattice(N, w, top)
+    c = dict(n=0, ok=0, ok2=0, zero=0, hecke=0, ctl=0, cplx=0, feq=-999)
+    for ch in characters(fac):
+        lv, feq, _ = RC.lvalue(pari, ch, lat, -1, 144 * N * N, top)
+        c["n"] += 1
+        c["feq"] = max(c["feq"], feq)
+        val, val2 = (math.pi * abs(np.sum(ch * t)) ** 2 / (H.C * N) for t in (th, th2))
+        c["ok"] += close(lv, val)
+        c["ok2"] += close(lv, val2)
+        c["zero"] += abs(lv) < 1e-9 and abs(val) < 1e-9
+        c["hecke"] += close(sum(ch[u] * e for u, e in E.items()), lv)
+        bar = math.pi * abs(np.sum(ch.conjugate() * th)) ** 2 / (H.C * N)
+        if not close(bar, val):
+            c["cplx"] += 1
+            c["ctl"] += close(lv, bar)
+    return "(181)", N, c
+
+
 def run_lines(job):
     law, arg = job
     if law == "177":
@@ -439,6 +492,9 @@ def run_lines(job):
             N, b, c, _, _ = steps158(factor(arg), four, res, mod)
             out.append((four, res, mod, c))
         return "(158)", N, arg, out
+    if law == "181":
+        N, c, _ = steps181(factor(arg))
+        return "(181)", N, arg, c
     N, c, _ = steps19(factor(arg))
     return "(19)", N, arg, c
 
@@ -447,7 +503,7 @@ def run_pari(job):
     law, arg = job
     if law == "177":
         return pari177((arg[0], factor(arg[1])))
-    return {"178": pari178, "158": pari158, "19": pari19}[law](factor(arg))
+    return {"178": pari178, "158": pari158, "19": pari19, "181": pari181}[law](factor(arg))
 
 
 def fmt(c):
@@ -472,9 +528,10 @@ def main():
                 print(f"{law}, N = {N} = {s}: {fmt(c)}{extra}", flush=True)
         for name, N, c in pool.imap(run_pari, pjobs):
             w2 = (f"; at the {c['w2_n']} Φ with Φ(w) = ω², θ_Φ(τ) = 0 at {c['w2']}" if "w2" in c else "")
-            print(f"{name}, N = {N}: {c['n']} L-values at the primitive Φ; the line at {c['ok']} ({c['zero']} with "
-                  f"both sides 0), the Hecke step at {c['hecke']}; worst functional equation 2^{c['feq']:.0f}; θ_Φ̄ "
-                  f"(control) at {c['ctl']} of {c['cplx']}{w2}", flush=True)
+            b2 = f", at b + 2N² at {c['ok2']}" if "ok2" in c else ""
+            print(f"{name}, N = {N}: {c['n']} L-values at the primitive Φ; the line at {c['ok']}{b2} ({c['zero']} "
+                  f"with both sides 0), the Hecke step at {c['hecke']}; worst functional equation "
+                  f"2^{c['feq']:.0f}; θ_Φ̄ (control) at {c['ctl']} of {c['cplx']}{w2}", flush=True)
 
 
 if __name__ == "__main__":

@@ -22,13 +22,13 @@ $`\Phi`$ is a primitive ring class character of conductor $`N`$, built from prim
 | $`\mathbb Q(\sqrt{-3})`$ | (19), (180) | $`y^2 = x^3 + 1`$ | all | $`(b + \sqrt{-3})/(2N^2)`$ | $`c_\Phi`$, by $`\Phi(w)`$ |
 | | (19), (180) | $`y^2 = x^3 - 8`$ | all | $`\tau + \tfrac12`$ | $`12^{1/4}`$ |
 | | (19), (180) | $`y^2 = x^3 + 8`$ | weights $`(-4/k)`$ | $`\tau/4`$ | $`12^{1/4}`$ |
-| | (181) | $`y^2 = x^3 - 1`$ | all | $`\tau/2`$ | $`48^{1/4}`$ |
+| | (181), (180) | $`y^2 = x^3 - 1`$ | all | $`\tau/2`$ | $`48^{1/4}`$ |
 | | (20) | $`x^3 + y^3 = 1`$ | as in (20) | as in (20) | $`9 \cdot 3^{1/4}/2`$ |
 | $`\mathbb Q(\sqrt{-7})`$ | (176), (179) | 49a1 | all | $`(b + \sqrt{-7})/(8N^2)`$ | $`28^{1/4}`$ |
 | $`d = 11, \ldots, 163`$ | (177), (180) | conductor $`d^2`$ | weights $`(-4/k)`$ | $`(b + \sqrt{-d})/(16N^2)`$ | $`d^{1/4}`$ |
 
 
-The squarefree laws (19), (158), (176), (177), (178) and (181) take $`N = n`$. At every $`N`$, the line of $`\mathbb Q(\sqrt{-7})`$ is (179), with $`N`$ prime to 7 and even $`N`$ allowed, as 2 splits. Every other row except (20) and (181) is (180): for $`N`$ odd and prime to the discriminant, with $`b`$ as in each law with $`N`$ for $`n`$,
+The squarefree laws (19), (158), (176), (177), (178) and (181) take $`N = n`$. At every $`N`$, the line of $`\mathbb Q(\sqrt{-7})`$ is (179), with $`N`$ prime to 7 and even $`N`$ allowed, as 2 splits. Every other row except (20) is (180): for $`N`$ odd and prime to the discriminant, with $`b`$ as in each law with $`N`$ for $`n`$,
 
 ```math
 \text{(180)}\quad L(E \otimes \Phi, 1) = \frac{\pi\, \lvert \vartheta_\Phi(\tau) \rvert^2}{c\, N}
@@ -40,7 +40,7 @@ over $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-2})`$, $`\mathbb Q(\sqrt{-3})`$ and th
 - The $`\lvert \theta \rvert^2`$ of (3) is (178) at $`\varphi = (\cdot/n)`$. Its $`\theta(\tau_n + \tfrac12)`$ is the line of $`y^2 = x^3 + x`$, and its $`\theta(\tau_n)`$ is a second form of the line of $`y^2 = x^3 - x`$ at even $`\varphi`$, proved on [gaussian-lines.md](../proofs/gaussian-lines.md#the-θτ_n-form-at-even-φ).
 - The $`L`$-values of (24) and (25) are (178) at a quartic $`\varphi`$, and those of (22) and (23) are (20) at a sextic $`\varphi`$.
 - Rodriguez Villegas and Yang's Theorem 3.2 is (176) at $`\varphi = (\cdot/n)`$, and Guo, Ye and Yin's formulas are (178) there.
-- (179) contains (176), and (180) contains the $`L`$ lines of (19), (158), (177) and (178). (179) holds at 2-power conductors too: as 2 splits in $`\mathbb Q(\sqrt{-7})`$, the twists by characters of 2-power conductor need no new curve, and at $`\Phi = (D/\cdot)`$ it gives $`L(E^{(D)}, 1)`$ at every $`D > 0`$ built from split primes.
+- (179) contains (176), and (180) contains the $`L`$ lines of (19), (158), (177), (178) and (181). (179) holds at 2-power conductors too: as 2 splits in $`\mathbb Q(\sqrt{-7})`$, the twists by characters of 2-power conductor need no new curve, and at $`\Phi = (D/\cdot)`$ it gives $`L(E^{(D)}, 1)`$ at every $`D > 0`$ built from split primes.
 - At even $`\varphi`$ in (177), and at odd $`\varphi`$ in the line of $`y^2 = x^3 + x`$, both sides vanish. $`y^2 = x^3 - 2x`$, of rank 1, has every line 0.
 
 ## 2. θ itself, sign included

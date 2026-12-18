@@ -136,7 +136,7 @@ step, and its phase mod `2m`, with models at nine `N` and a counterexample to (1
 
 ## Law (180)
 
-`ThetaLaws/Powers.lean` proves the finite steps of the `L` lines of (19), (158), (177) and (178) at every
+`ThetaLaws/Powers.lean` proves the finite steps of the `L` lines of (19), (158), (177), (178) and (181) at every
 conductor built from split primes: the lines `mℤ + (A₀ + n'θ)ℤ` with `n' = gcd(u - 1, N)`, the congruence that
 replaces `1 - u` prime to `m` in each field, and the phases of the Poisson steps from those of the squarefree
 files at `n' = 1`, with models at 19 `(N, b)` and counterexamples to the squarefree lattice.

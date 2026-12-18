@@ -34,6 +34,11 @@
 (19), N = 169 = 13^2: 156 lines (12 mixed, 12 with an odd prime in gcd(m, n')); line = lattice at 156; the squarefree lattice at 0 of 12; expansions at 156, control at 0 of 153; Poisson sums at 156, control at 0 of 153; per-line identities at 156, control at 0 of 154
 (19), N = 637 = 7^2 13: 504 lines (118 mixed, 72 with an odd prime in gcd(m, n')); line = lattice at 504; the squarefree lattice at 0 of 72; expansions at 504, control at 0 of 501; Poisson sums at 504, control at 0 of 501; per-line identities at 504, control at 0 of 500
 (19), N = 361 = 19^2: 342 lines (18 mixed, 18 with an odd prime in gcd(m, n')); line = lattice at 342; the squarefree lattice at 0 of 18; expansions at 342, control at 0 of 337; Poisson sums at 342, control at 0 of 337; per-line identities at 342, control at 0 of 340
+(181), N = 49 = 7^2: 42 lines (6 mixed, 6 with an odd prime in gcd(m, n')); line = lattice at 42; the squarefree lattice at 0 of 6; expansions at 42, control at 0 of 41; Poisson sums at 42, control at 0 of 41; per-line identities at 42, control at 0 of 36
+(181), N = 343 = 7^3: 294 lines (48 mixed, 48 with an odd prime in gcd(m, n')); line = lattice at 294; the squarefree lattice at 0 of 48; expansions at 294, control at 0 of 287; Poisson sums at 294, control at 0 of 287; per-line identities at 294, control at 0 of 288
+(181), N = 169 = 13^2: 156 lines (12 mixed, 12 with an odd prime in gcd(m, n')); line = lattice at 156; the squarefree lattice at 0 of 12; expansions at 156, control at 0 of 153; Poisson sums at 156, control at 0 of 153; per-line identities at 156, control at 0 of 148
+(181), N = 637 = 7^2 13: 504 lines (118 mixed, 72 with an odd prime in gcd(m, n')); line = lattice at 504; the squarefree lattice at 0 of 72; expansions at 504, control at 0 of 489; Poisson sums at 504, control at 0 of 489; per-line identities at 504, control at 0 of 484
+(181), N = 361 = 19^2: 342 lines (18 mixed, 18 with an odd prime in gcd(m, n')); line = lattice at 342; the squarefree lattice at 0 of 18; expansions at 342, control at 0 of 335; Poisson sums at 342, control at 0 of 335; per-line identities at 342, control at 0 of 332
 (177) d = 11, N = 9: 4 L-values at the primitive Φ; the line at 4 (2 with both sides 0), the Hecke step at 4; worst functional equation 2^-49; θ_Φ̄ (control) at 0 of 2
 (177) d = 11, N = 27: 12 L-values at the primitive Φ; the line at 12 (6 with both sides 0), the Hecke step at 12; worst functional equation 2^-44; θ_Φ̄ (control) at 0 of 6
 (177) d = 11, N = 25: 16 L-values at the primitive Φ; the line at 16 (8 with both sides 0), the Hecke step at 16; worst functional equation 2^-44; θ_Φ̄ (control) at 0 of 8
@@ -46,6 +51,11 @@
 (158), both lines, N = 121: 200 L-values at the primitive Φ; the line at 200 (100 with both sides 0), the Hecke step at 200; worst functional equation 2^-36; θ_Φ̄ (control) at 0 of 100
 (19), lines 1, 3, 4, N = 49: 96 L-values at the primitive Φ; the line at 96 (48 with both sides 0), the Hecke step at 96; worst functional equation 2^-37; θ_Φ̄ (control) at 0 of 48; at the 12 Φ with Φ(w) = ω², θ_Φ(τ) = 0 at 12
 (19), lines 1, 3, 4, N = 169: 384 L-values at the primitive Φ; the line at 384 (192 with both sides 0), the Hecke step at 384; worst functional equation 2^-36; θ_Φ̄ (control) at 0 of 192; at the 48 Φ with Φ(w) = ω², θ_Φ(τ) = 0 at 48
-real 388.04
-user 661.99
-sys 6.38
+(181), N = 49: 36 L-values at the primitive Φ; the line at 36, at b + 2N² at 36 (18 with both sides 0), the Hecke step at 36; worst functional equation 2^-39; θ_Φ̄ (control) at 0 of 18
+(181), N = 343: 252 L-values at the primitive Φ; the line at 252, at b + 2N² at 252 (126 with both sides 0), the Hecke step at 252; worst functional equation 2^-37; θ_Φ̄ (control) at 0 of 126
+(181), N = 169: 144 L-values at the primitive Φ; the line at 144, at b + 2N² at 144 (72 with both sides 0), the Hecke step at 144; worst functional equation 2^-36; θ_Φ̄ (control) at 0 of 72
+(181), N = 637: 396 L-values at the primitive Φ; the line at 396, at b + 2N² at 396 (198 with both sides 0), the Hecke step at 396; worst functional equation 2^-38; θ_Φ̄ (control) at 0 of 198
+(181), N = 361: 324 L-values at the primitive Φ; the line at 324, at b + 2N² at 324 (162 with both sides 0), the Hecke step at 324; worst functional equation 2^-36; θ_Φ̄ (control) at 0 of 162
+real 802.20
+user 1125.63
+sys 37.46
