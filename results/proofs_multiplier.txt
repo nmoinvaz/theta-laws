@@ -11,6 +11,10 @@ sign       24200 of 24200     19533 of 24200
 Part 2. Law (2): Shimura's multiplier (c/d) e_d^{-1} root = x + yi, Law2.lean's statement
 primary x + yi with |x|, |y| <= 40: 662 of 662; control, c = 4xy without s: 316 of 662
 
+Part 2b. Law (3), even: at w = τ_n + 1/2, d' = d - c/2, Shimura's (c/d') = (c/d)(2/n) and
+j(γ') = (2/n) π_n, Law3.lean's statement
+primary x + yi with |x|, |y| <= 40: 662 of 662, d' < 0 at 194; control, j(γ') = π_n: 336 of 662
+
 Part 3. Law (8) at τ: (c/|d|) = sign s and Shimura's (c/d) sign(2s - t) q* = q*, Law8.lean's statement
 Part 4. Law (8) at τ + 1/2: Shimura's (c/d') sign(a) = (-2/p), d' = a² - 3t₁² ≡ 1 (mod 4)
 primary q* with |s|, |t| <= 40: 497, of which 270 have N(q*) prime

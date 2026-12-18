@@ -79,10 +79,10 @@ hypotheses hold there, with `h = 7`, `x = 2`.
 * The coefficient checks stop at `M ≤ 200`. The brackets are proved for every `e`, but the multiplicativity
   that joins them to `r(M)` at every `M` is not.
 
-## Laws (2) and (8)
+## Laws (2), (3) and (8)
 
-`ThetaLaws/Congruent.lean` proves Shimura's multipliers of laws (2) and (8): the matrices, the Jacobi symbols by
-reciprocity and the branch of the root, with the symbol's laws as hypotheses.
+`ThetaLaws/Congruent.lean` proves Shimura's multipliers of laws (2) and (8) and of the even line of (3): the
+matrices, the Jacobi symbols by reciprocity and the branch of the root, with the symbol's laws as hypotheses.
 
 ## Law (47)
 

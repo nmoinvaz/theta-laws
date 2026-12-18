@@ -94,6 +94,16 @@ theorem sq_two_pow_mod {e : Nat} {x' : Int} (hx : x' % 2 = 1) (he : 1 ≤ e) :
       rw [Int.pow_succ, Int.pow_succ]; grind]
     simp
 
+/-- `2^e y' mod 4` for odd `y'` and `e ≥ 1` -/
+theorem two_pow_mul_mod4 {e : Nat} {y' : Int} (hy' : y' % 2 = 1) (he : 1 ≤ e) :
+    (2 ^ e * y') % 4 = if e = 1 then 2 else 0 := by
+  rcases e with _ | _ | e
+  · omega
+  · simp only [↓reduceIte]; rw [show (2 : Int) ^ (0 + 1) * y' = 2 * y' by grind]; omega
+  · simp only [show e + 1 + 1 ≠ 1 by omega, ↓reduceIte]
+    rw [show (2 : Int) ^ (e + 1 + 1) * y' = 4 * (2 ^ e * y') by rw [Int.pow_succ, Int.pow_succ]; grind]
+    simp
+
 /-- `sign x` for `x ≠ 0` -/
 def sgn (x : Int) : Int := if 0 < x then 1 else -1
 
@@ -183,6 +193,29 @@ theorem three {m : Nat} (hm : m % 2 = 1) (hm3 : m % 3 ≠ 0) :
   by_cases A : m % 4 = 3 <;> by_cases B : m % 3 = 1 <;>
     simp only [A, B, ↓reduceIte] at hr ⊢ <;> rcases this with h | h <;> rw [h] at hr ⊢ <;> omega
 
+/-- `Coprime |u| |d|` from `d = k v² + K u` with `k = ±1` and `Coprime |u| |v|` -/
+theorem coprime_of_lin {u v d : Int} (k K : Int) (hk : k * k = 1) (h : d = k * (v * v) + K * u)
+    (huv : Nat.Coprime u.natAbs v.natAbs) : Nat.Coprime u.natAbs d.natAbs := by
+  apply coprime_of (c := v.natAbs * v.natAbs) (Nat.Coprime.mul_right huv huv)
+  intro g gu gd
+  have h1 : (g : Int) ∣ u := Int.ofNat_dvd_left.mpr gu
+  have h2 : (g : Int) ∣ d := Int.ofNat_dvd_left.mpr gd
+  have : (g : Int) ∣ v * v := by
+    have h3 : (g : Int) ∣ k * (d - K * u) := Int.dvd_mul_of_dvd_right (Int.dvd_sub h2 (Int.dvd_mul_of_dvd_right h1))
+    rwa [show k * (d - K * u) = v * v by rw [h]; grind] at h3
+  rw [← Int.natAbs_mul]; exact Int.ofNat_dvd_left.mp this
+
+/-- `of_residue_abs` with `d₀ ≡ k w² (mod u)` written as `d₀ = k w² + K u` -/
+theorem of_residue_int {u d₀ k w K : Int} (hu : u.natAbs % 2 = 1) (hd : d₀.natAbs % 2 = 1)
+    (hc : Nat.Coprime u.natAbs d₀.natAbs) (hd₀ : d₀ = k * (w * w) + K * u)
+    (hw : Nat.Coprime w.natAbs u.natAbs) (hd0 : d₀ ≠ 0) :
+    S.J u.natAbs d₀.natAbs =
+      (if u.natAbs % 4 = 3 ∧ d₀.natAbs % 4 = 3 then -1 else 1) * (S.J (sgn d₀) u.natAbs * S.J k u.natAbs) :=
+  S.of_residue_abs hu hd hc (K := K * sgn u) (by have := sgn_mul_natAbs u; rw [hd₀]; grind) hw hd0
+
 end Jacobi
+
+/-- Shimura's `(c/d)` for odd `d`: the Jacobi symbol at `|d|`, negated where `c < 0` and `d < 0` -/
+def shimura (S : Jacobi) (c d : Int) : Int := S.J c d.natAbs * (if c < 0 ∧ d < 0 then -1 else 1)
 
 end ThetaLaws.Congruent

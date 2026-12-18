@@ -17,17 +17,18 @@ Lean does not check that a theorem's hypotheses can be met together; if nothing 
 
 The other hypotheses are not shown consistent.
 
-## Laws (2) and (8)
+## Laws (2), (3) and (8)
 
-[Congruent.lean](../lean/ThetaLaws/Congruent.lean) maps each theorem to its step of [congruent-hexagonal.md](../proofs/congruent-hexagonal.md#law-2), and [lean_congruent.txt](../results/lean_congruent.txt) has the axioms and build times. $`\mathbb Z[i]`$ and $`\mathbb Z[\omega]`$ are integer pairs. [jacobi.py](../proofs/multiplier/jacobi.py) checks the four multiplier statements as Lean states them, at 662 primary $`x + yi`$ and 497 primary $`q^*`$, against controls that fail.
+[Congruent.lean](../lean/ThetaLaws/Congruent.lean) maps each theorem to its step of [congruent-hexagonal.md](../proofs/congruent-hexagonal.md#law-2), and [lean_congruent.txt](../results/lean_congruent.txt) has the axioms and build times. $`\mathbb Z[i]`$ and $`\mathbb Z[\omega]`$ are integer pairs. [jacobi.py](../proofs/multiplier/jacobi.py) checks the five multiplier statements as Lean states them, at 662 primary $`x + yi`$ and 497 primary $`q^*`$, against controls that fail.
 
 | Law | Step | Status | Hypotheses |
 |---|---|---|---|
 | (2) | $`\gamma \in \Gamma_0(4)`$ with $`\det\gamma = 1`$ and $`c\tau + d = s\pi_n^2`$; $`d \bmod 4`$ and $`(c/d)`$ by reciprocity; the root; $`j(\gamma) = \pi_n`$ | formalized with hypotheses, at every primary $`\pi_n`$ with $`y \ne 0`$ | the laws of the Jacobi symbol (Ireland–Rosen, Ch. 5) |
+| (3) | the even line, second bullet: $`\gamma' = T^{1/2}\gamma T^{-1/2} \in \Gamma_0(4)`$, $`d' = d - c/2 \equiv d \pmod 4`$, no Shimura sign, $`(c/d') = (c/d)\,(2/n)`$; $`j(\gamma') = (2/n)\, \pi_n`$ | formalized with hypotheses, at every primary $`\pi_n`$ with $`y \ne 0`$ | the laws of the Jacobi symbol |
 | (8) | at $`\tau`$: $`\gamma \in \Gamma_0(4)`$, $`(c/\lvert d\rvert) = \mathrm{sign}\, s`$, Shimura's sign, the root $`\mathrm{sign}(2s - t)\, q^*`$; $`j(\gamma) = q^*`$ | formalized with hypotheses, at every primary $`q^*`$ with $`t \ne 0`$ | the laws of the Jacobi symbol |
 | (8) | at $`\tau + \tfrac12`$: $`\gamma' = T^{1/2}\gamma T^{1/2} \in \Gamma_0(4)`$, $`d' \equiv 1 \pmod 4`$, $`(c/d')\, \mathrm{sign}(a) = (-2/p)`$; $`j(\gamma') = (-2/p)\, q^*`$ | formalized with hypotheses, at every primary $`q^*`$ with $`t \ne 0`$ | the laws of the Jacobi symbol |
 
-Shimura's transformation formula $`\theta_0(\gamma\tau) = j(\gamma, \tau)\, \theta_0(\tau)`$ (his Proposition 2.2), the theta values at $`i`$ and $`\sqrt{-3}`$, and the action of $`\gamma`$ on the upper half-plane are not formalized.
+Shimura's transformation formula $`\theta_0(\gamma\tau) = j(\gamma, \tau)\, \theta_0(\tau)`$ (his Proposition 2.2), the theta values at $`i`$ and $`\sqrt{-3}`$, and the action of $`\gamma`$ on the upper half-plane are not formalized, nor the rest of (3): Poisson summation, the Fricke relation, Guo–Ye–Yin's formula and Tunnell's theorem.
 
 ## Law (19)
 

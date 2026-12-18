@@ -96,6 +96,8 @@ So the even law of (3) holds up to sign. ∎
 
 [phase.py](../laws/phase.py) checks each step at all 77 pairs $`(n, b)`$ with $`n < 400`$.
 
+[Congruent/Law3.lean](../lean/ThetaLaws/Congruent/Law3.lean) proves the second bullet at every primary $`\pi_n`$ with $`y \ne 0`$: $`\gamma'`$, $`(c/d') = (c/d)\,(2/n)`$ and $`j(\gamma') = (2/n)\, \pi_n`$, with the laws of the Jacobi symbol as hypotheses.
+
 ## Laws (3) and (4) are equivalent at primes
 
 Matthews proved

@@ -2,18 +2,20 @@
 
 Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Each module elaborated on its own,
 `cd lean && lake env lean ThetaLaws/Congruent/<Module>.lean`, one at a time, on an M5 with 10 cores, at load
-average 4.86 4.42 3.49:
+average 7.61 4.77 3.97:
 
 | Module | Content | Wall | CPU |
 |---|---|---|---|
-| Jacobi | the laws of (a/n) as a hypothesis; reciprocity as residues | 0.7 s | 1.3 s |
-| Law2 | (2): matrix, (c/d), root, multiplier π_n | 27.0 s | 40.8 s |
-| Law8 | (8): matrix, (c/\|d\|), Shimura's sign, multiplier q*; at τ + ½, γ' and (-2/p) q* | 39.7 s | 90.0 s |
-| total | | 67 s | 132 s |
+| Jacobi | the laws of (a/n) as a hypothesis; reciprocity as residues; Shimura's (c/d) | 0.6 s | 1.4 s |
+| Law2 | (2): matrix, (c/d), root, multiplier π_n | 24.7 s | 37.3 s |
+| Law3 | (3), even: γ', (c/d') = (c/d)(2/n), multiplier (2/n) π_n | 11.6 s | 17.3 s |
+| Law8 | (8): matrix, (c/abs d), Shimura's sign, multiplier q*; at τ + ½, γ' and (-2/p) q* | 27.9 s | 68.0 s |
+| total | | 65 s | 124 s |
 
 No `decide +kernel` checks: the time is in case splits over signs and residues mod 8 and 12. Mutants that flip
-Shimura's sign, the branch of the root, or (-2/p) to (2/p) or (-1/p), and that change the sign of δ in γ', fail
-to compile. `lake build ThetaLaws.Congruent` builds all three modules and the aggregator.
+Shimura's sign, the branch of the root, or (-2/p) to (2/p) or (-1/p), that change the sign of δ in γ' of (8),
+that drop (2/n) from (3) or take d + c/2 for d - c/2, and that take T^{1/2} on both sides in γ' of (3), fail to
+compile. `lake build ThetaLaws.Congruent` builds all four modules and the aggregator.
 
 #print axioms (lake env lean ThetaLaws/Congruent.lean):
 
@@ -21,6 +23,9 @@ to compile. `lake build ThetaLaws.Congruent` builds all three modules and the ag
 'ThetaLaws.Congruent.law2_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruent.law2_root' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruent.law2_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruent.law3_even_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruent.law3_even_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruent.law3_even_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruent.law8_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruent.law8_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruent.law8_half_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]

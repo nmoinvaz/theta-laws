@@ -5,8 +5,9 @@ statement, every theorem resting on it would hold vacuously. This script defines
 Euler's criterion and the prime factors of n, with no reciprocity, tests each formal statement over a range with
 Lean's semantics (Int.emod, Nat.natAbs), and checks that a corrupted copy of each fails.
 
-It then checks Shimura's multipliers as Law2.lean and Law8.lean state them: law (2) at every primary x + yi with
-gcd(x, y) = 1 in a box, and both lines of law (8) at every primary q* = s + tω with gcd(s, t) = 1 in a box.
+It then checks Shimura's multipliers as Law2.lean, Law3.lean and Law8.lean state them: laws (2) and (3), even, at
+every primary x + yi with gcd(x, y) = 1 in a box, and both lines of law (8) at every primary q* = s + tω with
+gcd(s, t) = 1 in a box.
 """
 
 from math import gcd
@@ -156,6 +157,33 @@ def main():
             jb = mul(mul(eps, (J(4 * x * y, d), 0)), root)
             bad += jb == pi
     print(f"primary x + yi with |x|, |y| <= {R}: {ok} of {tot}; control, c = 4xy without s: {bad} of {tot}")
+    assert ok == tot and bad < tot
+
+    print()
+    print("Part 2b. Law (3), even: at w = τ_n + 1/2, d' = d - c/2, Shimura's (c/d') = (c/d)(2/n) and")
+    print("j(γ') = (2/n) π_n, Law3.lean's statement")
+    tot = ok = bad = neg = 0
+    for x in range(-R, R + 1):
+        for y in range(-R, R + 1):
+            if x % 2 != 1 or (x + y) % 4 != 1 or y == 0 or gcd(abs(x), abs(y)) != 1:
+                continue
+            s = 1 if abs(y) < abs(x) else -1
+            c, d, n = 4 * s * x * y, abs(x * x - y * y), x * x + y * y
+            d2 = s * (x * x - 2 * x * y - y * y)
+            sh = J(c, abs(d2)) * (-1 if c < 0 and d2 < 0 else 1)
+            pi = (x, y)
+            root = (sgn(x) * x, sgn(x) * y) if s == 1 else mul((0, -sgn(y)), pi)
+            eps = (1, 0) if d % 4 == 1 else (0, -1)
+            j = mul(mul(eps, (sh, 0)), root)
+            two = 1 if n % 8 in (1, 7) else -1
+            tot += 1
+            neg += d2 < 0
+            law2 = sgn(x) if s == 1 else -sgn(y)
+            ok += (d2 == d - c // 2 and d2 % 4 == d % 4 and d2 % 8 == (1 if s == 1 else 7)
+                   and not (c < 0 and d2 < 0) and sh == law2 * (-1 if y % 4 == 2 else 1)
+                   and J(2, n) == two == (-1 if y % 4 == 2 else 1) and j == (two * x, two * y))
+            bad += j == pi
+    print(f"primary x + yi with |x|, |y| <= {R}: {ok} of {tot}, d' < 0 at {neg}; control, j(γ') = π_n: {bad} of {tot}")
     assert ok == tot and bad < tot
 
     print()

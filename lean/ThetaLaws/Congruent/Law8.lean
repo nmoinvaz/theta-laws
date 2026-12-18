@@ -42,9 +42,6 @@ end GW
 
 open GW
 
-/-- Shimura's `(c/d)` for odd `d`: the Jacobi symbol at `|d|`, negated where `c < 0` and `d < 0` -/
-def shimura (S : Jacobi) (c d : Int) : Int := S.J c d.natAbs * (if c < 0 ∧ d < 0 then -1 else 1)
-
 /-- **Law (8), the matrix.** With `b + √-3 = 2ν q̄*²` (`√-3 = 1 + 2ω`) and `ν = ατ₀ + δ`, so `α = ν.b` and
 `δ = ν.a - ν.b`: `q*² = cτ₀ + d`, `αd - δc = 1`, `c ≡ 0` and `d ≡ 1 (mod 4)`. -/
 theorem law8_matrix {s t b : Int} {ν : GW} (hs : s % 2 = 1) (ht : t % 2 = 0)
