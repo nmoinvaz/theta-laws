@@ -6,6 +6,7 @@ import ThetaLaws.Sqrt2.Law160
 import ThetaLaws.Sqrt2.Law162
 import ThetaLaws.Sqrt2.Law163
 import ThetaLaws.Sqrt2.Law164
+import ThetaLaws.Sqrt2.Law168
 
 /-!
 # Law (157)'s multiplier, the phases of laws (158), (159), (163) and (164), the sign of (160), the square of (162)
@@ -70,9 +71,19 @@ proves the rest at every `λ = x + y√-2` with `x` odd, `y ≠ 0` and `gcd(x, y
 * `law164_j`: `j(τ)² = (ζ λ̄)² = n²e + 2f(b + √-2) = Cτ + A` at `ζ = ±1`, so `J² = (Cz + A)/n` exactly.
 * `law164_phase`, `law164_three_phase`: the units of (158), `law158_phase` and `law158_three_phase` restated.
 
+## Laws (168) and (169) (`ThetaLaws/Sqrt2/Law168.lean`)
+
+* `dd_eq`: `𝒟^[r] f = q_r(y) Gʳ f` at every `r`, for `f = θ₄` and `η³`, with the integer recursion of (168).
+* `Law168.at_root`: `∂ʳ f(√−2) = q_r(1) G(√−2)ʳ f(√−2)`, through Eta27's `zagier`, where `y = 1` and `φ* = 0`.
+* `table`: `q_r(1)` for `r ≤ 7` and `r ≤ 6`, as in `results/sqrt2_recursion.txt`.
+* `za_closed`, `za_factor`, `par_zero`: Zagier's coefficients in closed form; `Dⁿ f − 𝒟^[n] f` has the factor
+  `κ + 2n − 2`, which is `p` at `κ = 3`, `n = (p − 1)/2`.
+
 ## Not formalized
 
 Shimura's transformation formula, Poisson summation, the sign of the Gauss sum, the laws of the Jacobi symbol (the
-fields of `Jacobi`), for (160) the division polynomial, the formal group, Deuring's theorem and the
-Grössencharakter, for (162) Vélu's formula for `x ∘ [√-2]`, and for (164) the equivariance of the Maass derivative.
+fields of `Jacobi`), for (160) the division polynomial, the formal group, Deuring's theorem and the Grössencharakter,
+for (162) Vélu's formula for `x ∘ [√-2]`, for (164) the equivariance of the Maass derivative, and for (168) and (169)
+the identities of Jacobi and Ramanujan, the values at `√−2`, and the congruences of Fermat, Lucas and Jacobi's `θ₃² =
+₂F₁`.
 -/

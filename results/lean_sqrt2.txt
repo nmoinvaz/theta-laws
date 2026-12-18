@@ -14,7 +14,8 @@ average 1.62 2.49 5.06 from other work:
 | Law162 | (162): the root of unity that makes its square (-2)^m times (160) times (161) | 0.5 s | 0.5 s |
 | Law163 | the phase of (163): e ≡ 1 (mod 4), the congruence mod 16f, the unit (-1)^((n-1)/8) | 0.4 s | 0.6 s |
 | Law164 | the phase of (164): j(τ)² = Cτ + A, the units of (158) | 0.8 s | 0.5 s |
-| total | | 15 s | 32 s |
+| Law168 | (168) and (169): q_r(y) by Step 2, the value at √−2 through Eta27's zagier, the table, Zagier's coefficients in closed form and their factor p | 2.5 s | 3.4 s |
+| total | | 18 s | 35 s |
 
 No `decide +kernel` checks: the time is in case splits over signs and residues mod 8 and 16. Mutants that take
 +i for -i in ζ at b even, drop (-1)^(y/2) from ζ at b odd, take +i sign y for the root, take χ₋₄ for χ₋₈, take λ²
@@ -28,7 +29,11 @@ claim i^{xy} = 1 at y even, take -i for i or drop χ₈(x) at y odd, or allow x 
 claim e ≡ 3 or e ≡ 1 (mod 8), b ≡ 2 (mod 4), f odd, e ≡ 3 in the congruence, 32f for 16f, 4 | ē b' + 1, or the
 unit -(-1)^((n-1)/8), and of (164) that take λ for λ̄, -2fb or -2f√-2 in j(τ)², allow ζ = ±2, or take the
 units -σ at n ≡ 1 or +iχ₋₄(y) at n ≡ 3 (mod 8).
-`lake build ThetaLaws.Sqrt2` builds the eight modules and the aggregator.
+Mutants of Law168 that take 4n + 3 − 2δ for 4n + 1 − 2δ or 2n(2n + 1 + 2δ) for 2n(2n − 1 + 2δ) in the recursion,
+alone or with ev_step changed to match, Q = 4y²G², 𝒟f = (1 − 2δ)yGf or 𝒟G = −2yG² in dd_eq, q₅(1) = 217 in the
+table, the factor κ + 2n in za_factor, or n − r + 1 in bin_rel, fail to compile; with ev_step changed to match,
+the recursion mutants fail in dd_eq and the table.
+`lake build ThetaLaws.Sqrt2` builds the nine modules and the aggregator.
 
 ## Axioms
 
@@ -64,4 +69,11 @@ units -σ at n ≡ 1 or +iχ₋₄(y) at n ≡ 3 (mod 8).
 'ThetaLaws.Sqrt2.law164_j' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Sqrt2.law164_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Sqrt2.law164_three_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.Law168.dd_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.Law168.Law168.at_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.Law168.table' does not depend on any axioms
+'ThetaLaws.Sqrt2.Law168.za_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.Law168.za_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.Law168.par_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.Law168.law168_consistent' depends on axioms: [propext, Quot.sound]
 ```

@@ -281,6 +281,8 @@ the Hasse invariant of the Legendre family. So $`B^h p_h(a) \equiv 8^{-h}\theta_
 
 [recursion168.py](sqrt-2/recursion168.py) checks the steps: the equations of Jacobi and Ramanujan and $`2E_2(2\tau) - E_2(\tau) = \theta_2(2\tau)^4 + \theta_3(2\tau)^4`$ at two points, $`a`$ and $`E_2^*`$ at $`\sqrt{-2}`$, the lemma symbolically for $`n \le 8`$, $`\Omega`$ and the step of $`p_r`$ symbolically, $`p_r = 2^{-9r/2} q_r`$ for $`r \le 12`$, and for $`p = 5, \ldots, 31`$ the three congruences of (169) past the Sturm bound. Its controls: $`g = 0`$, whose values at $`\sqrt{-2}`$ are not integers, and $`8^{-h+1}`$, which fails wherever $`8 \not\equiv 1`$.
 
+[Law168.lean](../lean/ThetaLaws/Sqrt2/Law168.lean) proves in Lean, with the identities above as hypotheses, the step $`\mathcal D^{[r]} f = q_r(y)\, G^r f`$ with $`y = x/\sqrt2`$ and $`G = B/(16\sqrt2)`$, which makes every coefficient an integer, the value at $`\sqrt{-2}`$ through the lemma (proved for (47) in [Eta27.lean](../lean/ThetaLaws/Eta27.lean)), the table of $`q_r(1)`$, and the factor $`p`$ of the first step of (169).
+
 ## Law (160)
 
 Let $`f(X) = X^3 + 4X^2 + 2X`$, with roots $`0`$ and $`e_{1,2} = -2 \pm \sqrt2`$ and 2-torsion points $`T = (0, 0)`$, $`T_{1,2} = (e_{1,2}, 0)`$. Let $`\lambda`$ be primitive of odd norm $`n`$, $`m = (n-1)/2`$, $`H`$ a half of $`E[\lambda] \setminus 0`$ and $`B(X) = \prod_{P \in H} (X - x(P))`$, so $`R = \prod_P x(P) = (-1)^m B(0)`$.
