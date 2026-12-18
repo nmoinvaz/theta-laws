@@ -331,6 +331,22 @@ The proof of (172) applies with these changes.
 
 The rest is Steps 3 and 4 and Katz's theorem as for (172). [rvz_shift.py](../laws/rvz_shift.py) checks (174) in $`\mathbb F_p[x]`$ for $`p < 102`$, that $`b_h`$ is a multiple of the Hesse polynomial $`H_3`$, so that $`H_3`$ is the modulus up to a constant for those $`p`$, and the values at $`x = 0`$ for the inert $`p < 400`$.
 
+## Law (175)
+
+Stop Step 3 of (172) before the division: $`U \equiv V E_{p-1}`$ as modular forms mod $`p`$, both sides homogeneous of the same weight in $`\theta_2^4`$ and $`\theta_4^4`$. Divide by $`f G^{M+h}`$. With $`\hat H = E_{p-1}/G^h`$, $`\hat g = g/(24G)`$ and $`c`$ of Step 3, all polynomials in $`y`$,
+
+```math
+q_{M+h} \equiv \varepsilon \hat H\, q_M + (2M + \delta - 1)\bigl(c - \varepsilon \hat H \hat g\bigr)\, q_{M-1} \pmod p,
+```
+
+in $`\mathbb F_p(\sqrt2)[y]`$ and so in $`\mathbb F_p[y]`$, for $`M \ge 1 - \delta`$. $`\varepsilon`$ is the same for both $`\delta`$, as $`4^{-h} \equiv 1`$. At $`\delta = 1`$, $`M = 0`$, it gives $`\varepsilon \hat H \equiv q^{(1)}_h`$, and at $`\delta = 0`$, $`M = 1`$, $`c - \varepsilon \hat H \hat g \equiv q^{(0)}_{h+1} - q^{(1)}_h q^{(0)}_1`$. With $`r = M - 1`$ this is (175).
+
+At split $`p`$, the CM point is ordinary. [Katz](https://web.math.princeton.edu/~nmk/old/padicinterp.pdf) shows that the unit-root splitting there is the CM splitting, so the $`p`$-adic $`E_2`$ takes the value $`E_2^*`$ at it. As $`E_{p-1} \equiv 1`$ and $`E_{p+1} \equiv E_2`$, $`E_{p+1}/E_{p-1}`$ is the $`p`$-adic $`E_2`$ mod $`p`$. So $`E_{p+1} \equiv E_2^*\, E_{p-1}`$ at $`\sqrt{-2}`$, as algebraic values over the period, and $`E_2^*(\sqrt{-2}) = g(\sqrt{-2})`$ by (168). Hence $`c(1) \equiv \varepsilon \hat H(1) \hat g(1)`$, and at $`y = 1`$, $`m_{1,j+p-1} \equiv m_{1,p}\, m_{1,j}`$ for $`j \ge 1`$.
+
+For $`m_{1,p}`$: write $`t^2 + 4t + 2 = (t - \alpha)(t - \beta)`$ with $`-\alpha = \sqrt2(\sqrt2 - 1)`$ and $`-\beta = \sqrt2(\sqrt2 + 1)`$. Then $`[t^h](t^2 + 4t + 2)^h = \sum_i \binom hi^2 (-\alpha)^{h-i}(-\beta)^i`$, which is $`2^{h/2}`$ times the right side of (169) at $`x = \sqrt2`$. So $`m_{1,p} = q^{(1)}_h(1) \equiv [x^{p-1}](x^3 + 4x^2 + 2x)^h \equiv a_p`$, by $`\#E(\mathbb F_p) \equiv 1 - [x^{p-1}] f(x)^h`$ for $`E: y^2 = f(x)`$. This is (167) at $`n = 1`$ and $`p \ge 5`$. ∎
+
+[sqrt2_recursion.py](../laws/sqrt2_recursion.py) checks (175) in $`\mathbb F_p[y]`$ for $`p < 102`$, $`e(1) \equiv 0`$ at the 34 split $`p < 400`$, and the congruence at $`y = 1`$. Its controls: $`2r + \delta + 2`$, which holds nowhere, and $`e(1)`$ at the inert $`p`$, where it is $`m_{1,p+1} \not\equiv 0`$.
+
 ## Law (160)
 
 Let $`f(X) = X^3 + 4X^2 + 2X`$, with roots $`0`$ and $`e_{1,2} = -2 \pm \sqrt2`$ and 2-torsion points $`T = (0, 0)`$, $`T_{1,2} = (e_{1,2}, 0)`$. Let $`\lambda`$ be primitive of odd norm $`n`$, $`m = (n-1)/2`$, $`H`$ a half of $`E[\lambda] \setminus 0`$ and $`B(X) = \prod_{P \in H} (X - x(P))`$, so $`R = \prod_P x(P) = (-1)^m B(0)`$.
