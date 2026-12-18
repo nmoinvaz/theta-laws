@@ -75,6 +75,8 @@ with $`g`$ the Gauss sum mod $`p`$. So $`W = \kappa\, \varphi(-1)`$ for one $`\k
 
 At $`\varphi(w) \ne \omega^2`$, $`\mathfrak{f} = 2\sqrt{-3}\, p`$, and the same sum, with a factor 2 from $`\mathbb{F}_4`$ and $`a \equiv 2 \pmod 3`$, gives $`W = \varphi(-1)`$. With PARI's normalization, $`W = i\,\tau(\varepsilon)/\sqrt{N\mathfrak{f}}`$ at all 197 characters.
 
+(19) at composite $`n`$, with a fourth line, is proved in [composite-19.md](composite-19.md).
+
 ## Law (20)
 
 Take $`q = \bar\pi_1`$, so that $`\varphi(\beta/\bar\beta \bmod \pi_1) = \varphi(\bar\beta/\beta \bmod q)`$ and $`w = w_1^2`$. The Hecke step of (19), with $`\beta \equiv 1 \pmod 3`$ in place of $`\beta \equiv 1 \pmod{2\sqrt{-3}}`$, gives $`L(F \otimes \varphi, 1) = \sum_\lambda \varphi(u)\, F(\mathfrak{b}_\lambda)`$, with $`F(\mathfrak{b}) = \sum 1/\bar\beta`$ over $`\beta \in \mathfrak{b}`$, $`\beta \equiv 1 \pmod 3`$.

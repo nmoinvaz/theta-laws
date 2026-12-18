@@ -1,0 +1,36 @@
+n = 7: 5 characters nontrivial at each prime (3 odd), φ(w) = 1, ω, ω² at 1, 2, 2; θ_φ(τ) = 0 at 2 of the 2 φ with φ(w) = ω²; worst functional equation 2^-45; θ_φ̄ (control) at 0 of 5
+    E ⊗ φ at τ: law at 3 of 3 (2 with both sides 0), Hecke step at 3, root number φ(−1) at 3
+    E⁽⁻²⁾ ⊗ φ at τ + ½: law at 5 of 5 (3 with both sides 0), Hecke step at 5, root number φ(−1) at 5
+    E⁽²⁾ ⊗ φ at τ/4, the fourth line: law at 5 of 5 (2 with both sides 0), Hecke step at 5, root number φ(−1) at 0
+n = 13: 11 characters nontrivial at each prime (6 odd), φ(w) = 1, ω, ω² at 3, 4, 4; θ_φ(τ) = 0 at 4 of the 4 φ with φ(w) = ω²; worst functional equation 2^-42; θ_φ̄ (control) at 0 of 11
+    E ⊗ φ at τ: law at 7 of 7 (4 with both sides 0), Hecke step at 7, root number φ(−1) at 7
+    E⁽⁻²⁾ ⊗ φ at τ + ½: law at 11 of 11 (8 with both sides 0), Hecke step at 11, root number φ(−1) at 11
+    E⁽²⁾ ⊗ φ at τ/4, the fourth line: law at 11 of 11 (5 with both sides 0), Hecke step at 11, root number φ(−1) at 0
+n = 19: 17 characters nontrivial at each prime (9 odd), φ(w) = 1, ω, ω² at 5, 6, 6; θ_φ(τ) = 0 at 6 of the 6 φ with φ(w) = ω²; worst functional equation 2^-43; θ_φ̄ (control) at 0 of 19
+    E ⊗ φ at τ: law at 11 of 11 (6 with both sides 0), Hecke step at 11, root number φ(−1) at 11
+    E⁽⁻²⁾ ⊗ φ at τ + ½: law at 17 of 17 (10 with both sides 0), Hecke step at 17, root number φ(−1) at 17
+    E⁽²⁾ ⊗ φ at τ/4, the fourth line: law at 17 of 17 (10 with both sides 0), Hecke step at 17, root number φ(−1) at 0
+n = 31: 29 characters nontrivial at each prime (15 odd), φ(w) = 1, ω, ω² at 9, 10, 10; θ_φ(τ) = 0 at 10 of the 10 φ with φ(w) = ω²; worst functional equation 2^-37; θ_φ̄ (control) at 0 of 36
+    E ⊗ φ at τ: law at 19 of 19 (11 with both sides 0), Hecke step at 19, root number φ(−1) at 19
+    E⁽⁻²⁾ ⊗ φ at τ + ½: law at 29 of 29 (15 with both sides 0), Hecke step at 29, root number φ(−1) at 29
+    E⁽²⁾ ⊗ φ at τ/4, the fourth line: law at 29 of 29 (14 with both sides 0), Hecke step at 29, root number φ(−1) at 0
+n = 37: 35 characters nontrivial at each prime (18 odd), φ(w) = 1, ω, ω² at 11, 12, 12; θ_φ(τ) = 0 at 12 of the 12 φ with φ(w) = ω²; worst functional equation 2^-40; θ_φ̄ (control) at 0 of 41
+    E ⊗ φ at τ: law at 23 of 23 (14 with both sides 0), Hecke step at 23, root number φ(−1) at 23
+    E⁽⁻²⁾ ⊗ φ at τ + ½: law at 35 of 35 (18 with both sides 0), Hecke step at 35, root number φ(−1) at 35
+    E⁽²⁾ ⊗ φ at τ/4, the fourth line: law at 35 of 35 (19 with both sides 0), Hecke step at 35, root number φ(−1) at 0
+n = 91: 55 characters nontrivial at each prime (27 odd), φ(w) = 1, ω, ω² at 19, 18, 18; θ_φ(τ) = 0 at 18 of the 18 φ with φ(w) = ω²; worst functional equation 2^-40; θ_φ̄ (control) at 0 of 63
+    E ⊗ φ at τ: law at 37 of 37 (19 with both sides 0), Hecke step at 37, root number φ(−1) at 37
+    E⁽⁻²⁾ ⊗ φ at τ + ½: law at 55 of 55 (31 with both sides 0), Hecke step at 55, root number φ(−1) at 55
+    E⁽²⁾ ⊗ φ at τ/4, the fourth line: law at 55 of 55 (34 with both sides 0), Hecke step at 55, root number φ(−1) at 0
+n = 7: 6 lines (0 mixed); expansions at 6, with −η (control) at 0 and the sign of E' for E'' (control) at 0; Poisson sums at 6, with −η (control) at 0 and the sign of T' for T'' (control) at 0; per-line identities at 6, with 1/u (control) at 2; Z3 holds at L(1) = 2.5963367533, with L(E⁽²ⁿ⁾, 1) (control) failing
+n = 13: 12 lines (0 mixed); expansions at 12, with −η (control) at 0 and the sign of E' for E'' (control) at 0; Poisson sums at 12, with −η (control) at 0 and the sign of T' for T'' (control) at 0; per-line identities at 12, with 1/u (control) at 2; Z1 holds, Z2 holds at L(1) = 2.3333720669, 0.0000000000
+n = 19: 18 lines (0 mixed); expansions at 18, with −η (control) at 0 and the sign of E' for E'' (control) at 0; Poisson sums at 18, with −η (control) at 0 and the sign of T' for T'' (control) at 0; per-line identities at 18, with 1/u (control) at 2; Z3 holds at L(1) = 0.0000000000, with L(E⁽²ⁿ⁾, 1) (control) holding
+n = 31: 30 lines (0 mixed); expansions at 30, with −η (control) at 1 and the sign of E' for E'' (control) at 1; Poisson sums at 30, with −η (control) at 1 and the sign of T' for T'' (control) at 1; per-line identities at 30, with 1/u (control) at 2; Z3 holds at L(1) = 1.2337557629, with L(E⁽²ⁿ⁾, 1) (control) failing
+n = 91 = 7·13: 72 lines (16 mixed); expansions at 72, with −η (control) at 1 and the sign of E' for E'' (control) at 1; Poisson sums at 72, with −η (control) at 1 and the sign of T' for T'' (control) at 1; per-line identities at 72, with 1/u (control) at 4; Z3 holds at L(1) = 0.0000000000, with L(E⁽²ⁿ⁾, 1) (control) holding
+n = 133 = 7·19: 108 lines (22 mixed); expansions at 108, with −η (control) at 1 and the sign of E' for E'' (control) at 5; Poisson sums at 108, with −η (control) at 1 and the sign of T' for T'' (control) at 5; per-line identities at 108, with 1/u (control) at 4; Z1 holds, Z2 holds at L(1) = 2.9180305983, 2.3825620065
+n = 217 = 7·31: 180 lines (34 mixed); expansions at 180, with −η (control) at 1 and the sign of E' for E'' (control) at 5; Poisson sums at 180, with −η (control) at 1 and the sign of T' for T'' (control) at 5; per-line identities at 180, with 1/u (control) at 4; Z1 holds, Z2 holds at L(1) = 0.0000000000, 0.0000000000
+n = 247 = 13·19: 216 lines (28 mixed); expansions at 216, with −η (control) at 3 and the sign of E' for E'' (control) at 7; Poisson sums at 216, with −η (control) at 3 and the sign of T' for T'' (control) at 7; per-line identities at 216, with 1/u (control) at 4; Z3 holds at L(1) = 1.7483225368, with L(E⁽²ⁿ⁾, 1) (control) failing
+n = 403 = 13·31: 360 lines (40 mixed); expansions at 360, with −η (control) at 3 and the sign of E' for E'' (control) at 7; Poisson sums at 360, with −η (control) at 3 and the sign of T' for T'' (control) at 7; per-line identities at 360, with 1/u (control) at 4; Z3 holds at L(1) = 5.4749165101, with L(E⁽²ⁿ⁾, 1) (control) failing
+n = 481 = 13·37: 432 lines (46 mixed); expansions at 432, with −η (control) at 5 and the sign of E' for E'' (control) at 9; Poisson sums at 432, with −η (control) at 5 and the sign of T' for T'' (control) at 9; per-line identities at 432, with 1/u (control) at 4; Z1 holds, Z2 holds at L(1) = 4.6032480577, 1.2528454334
+n = 1729 = 7·13·19: 1296 lines (360 mixed); expansions at 1296, with −η (control) at 18 and the sign of E' for E'' (control) at 24; Poisson sums at 1296, with −η (control) at 20 and the sign of T' for T'' (control) at 24; per-line identities at 1296, with 1/u (control) at 16; Z1 holds, Z2 holds at L(1) = 0.0000000000, 2.6432152251
+n = 4123 = 7·19·31: 3240 lines (774 mixed); expansions at 3240, with −η (control) at 40 and the sign of E' for E'' (control) at 54; Poisson sums at 3240, with −η (control) at 40 and the sign of T' for T'' (control) at 52; per-line identities at 3240, with 1/u (control) at 16; Z3 holds at L(1) = 1.7116830751, with L(E⁽²ⁿ⁾, 1) (control) failing

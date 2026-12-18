@@ -13,8 +13,8 @@ The statements are on [hexagonal.md](../docs/hexagonal.md), and the notation is 
 | (26), second line | no route found | it is the sign of $`M_p`$ when $`M_p/\sqrt{c_2}`$ is odd, the same gap as $`\delta`$ |
 | (27), first line | proved, citing Burungale–Flach and Burungale–Tian | Step 5: 2-isogeny descent on $`E^{(-2p)}`$ |
 | (27), second line | no route found | it is the sign of $`M'_p`$, the same gap as $`\delta'`$ |
-| (30), both lines squared | reduced to $`Z_1`$ and $`Z_2`$, the first and third lines of (19) at composite $`n`$ | Step 4: (7), (29) and Step 1 |
-| (31), first line squared | reduced to $`Z_3`$, the same for the character of the first line | Step 4 |
+| (30), both lines squared | proved, citing Waldspurger | Step 4: (7), (29), Step 1, and the first and third lines of (19) at composite $`n`$ |
+| (31), first line squared | proved, citing Waldspurger | Step 4: (7), (29), and the fourth line of (19) at composite $`n`$ |
 | (30) and (31), the signs, $`\nu_p`$ included | no route found | signs of square roots, as for (28) |
 
 The third lines of (26) and (27) are left to the 2-adic work, as they need the Cassels–Tate pairing.
@@ -91,9 +91,9 @@ Let $`n`$ be squarefree with every prime factor $`\equiv 1 \pmod 3`$, and $`b`$,
 - **(30), second line**: $`\lvert \theta(\tau + \tfrac12) \rvert^2 = \tfrac1{16}\, \theta_3^2\, \bigl(J'(n) - 3K'(n)\bigr)^2 \sqrt n`$. By Step 1 at $`m = n`$, $`J'(n) - 3K'(n) = J(2n) - I(2n)`$. (29) at $`d = -2n`$ gives, as in Step 2, $`L(E^{(-2n)}, 1) = 3^{-1/4}\, \pi\, \theta_3^2\, (I(2n) - J(2n))^2/(16\sqrt2\, \sqrt n)`$. So the line squared is equivalent to $`Z_2(n)`$: $`L(E^{(-2n)}, 1) = \pi \lvert \theta(\tau + \tfrac12) \rvert^2/(12^{1/4}\, n)`$.
 - **(31), first line**, $`n \equiv 3 \pmod 4`$: with $`S`$ its left side, $`\lvert S \rvert^2 = \tfrac1{16}\, \theta_3^2\, \bigl(I(2n) - J(2n)\bigr)^2 \sqrt n`$. By the same value of (29), the line squared is equivalent to $`Z_3(n)`$: $`L(E^{(-2n)}, 1) = \pi \lvert S \rvert^2/(12^{1/4}\, n)`$.
 
-At a prime $`n = p`$, $`Z_1`$ and $`Z_2`$ are the first and third lines of (19), proved in [cubic.md](cubic.md). For $`n \equiv 1 \pmod 4`$, $`(\cdot/n)`$ is the character of $`\mathbb Q(\sqrt n)`$, so $`E \otimes (\cdot/n) = E^{(n)}`$ and $`E^{(-2)} \otimes (\cdot/n) = E^{(-2n)}`$, and $`Z_1`$, $`Z_2`$ are (19) with $`n`$ for $`p`$. The checks of (30) and (31) on status.md, at 1,267 and 1,336 composite and prime $`n`$, are checks of $`Z_1`$, $`Z_2`$ and $`Z_3`$ through these equivalences.
+For $`n \equiv 1 \pmod 4`$, $`(\cdot/n)`$ is the character of $`\mathbb Q(\sqrt n)`$, so $`E \otimes (\cdot/n) = E^{(n)}`$ and $`E^{(-2)} \otimes (\cdot/n) = E^{(-2n)}`$, and $`Z_1`$, $`Z_2`$ are the first and third lines of (19) with $`n`$ for $`p`$. For $`n \equiv 3 \pmod 4`$, $`(\cdot/n)`$ is the character of $`\mathbb Q(\sqrt{-n})`$, so $`E^{(2)} \otimes (\cdot/n) = E^{(-2n)}`$, and $`Z_3`$ is the fourth line. [composite-19.md](composite-19.md) proves all three at every such $`n`$. Its lines of $`\mathbb Z[\omega]/n`$ include mixed ones, of the form $`x + \omega`$ at some primes of $`n`$ and $`1`$ at others, and the Poisson step at each is that of a prime line with modulus $`m`$, the product of the primes where $`u \not\equiv 1`$. So (30) holds squared, and so does the first line of (31). ∎
 
-The proof of (19) in cubic.md sorts the $`\beta`$ by the lines of $`\mathbb Z[\omega]/p`$ and applies Poisson summation on each. At composite $`n`$ the lines of $`\mathbb Z[\omega]/n`$ include mixed ones, of the form $`x + \omega`$ at some primes of $`n`$ and $`1`$ at others. The terms with $`\beta`$ divisible by some but not all primes of $`n`$ still cancel, as $`(\cdot/n)`$ is primitive at each prime. But the Poisson step splits into cases by the primes where $`u \equiv 1`$, which was not carried out. Guo, Ye and Yin prove the analog for the congruent number curves at composite $`n`$ through Shimura reciprocity. No source found gives it for $`y^2 = x^3 + 1`$.
+Guo, Ye and Yin prove the analog for the congruent number curves at composite $`n`$ through Shimura reciprocity. The proof here needs none. The checks of (30) and (31) on status.md, at 1,267 and 1,336 composite and prime $`n`$, also check $`Z_1`$, $`Z_2`$ and $`Z_3`$ through these equivalences.
 
 ## Step 5: the first line of (27)
 

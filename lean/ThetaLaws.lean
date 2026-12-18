@@ -4,6 +4,7 @@ import ThetaLaws.Constants
 import ThetaLaws.Expansion
 import ThetaLaws.Twist
 import ThetaLaws.Poisson
+import ThetaLaws.Composite19
 import ThetaLaws.Congruences
 import ThetaLaws.Weights
 import ThetaLaws.TwoAdic
@@ -70,10 +71,26 @@ they rest on, where a sign or a constant could slip. `ℤ[ω]` is modeled as int
 `q̄² ∣ β₀`), `parity_odd13`, `parity_even13`, and `poisson_phase13`, `h_over_b13`: the phase step's
 hypotheses hold there, with `h = 7`, `x = 2`.
 
+**At composite `n`, and the fourth line** (`ThetaLaws/Composite19.lean`, `proofs/composite-19.md`). The
+line of `u` has `m = ∏_{p ∤ u - 1} p`, `n' = n/m` and `β = mj + kn'(x + ω)`:
+
+* `poisson_phase_comp`, `poisson_phase_comp_n1`: the phase with modulus `m` while `N(q) = n`, times `n'`.
+  `h_over_b` holds in any commutative ring, so in `ℤ/m`.
+* `betaComp_mod6`, `coefB_comp`: `β ≡ (nj + kx) + kω (mod 6)`, so the weights of `E_0, E_1, E_2` are those of
+  a prime line with `n` for `p`.
+* `betaComp_scale`, `cTwB_scale`, `cTw_comp`: `n'β ≡ (nj + kx) + kω (mod 24)` and `β ↦ n'β` keeps the weight
+  `(-2/Nβ)`, so `expansion_twist` covers `E'` on every line.
+* `chi8p_norm`, `cTw2B_eq`: `(2/Nβ) = (-2/Nβ)` for `4 ∣ k` and `-(-2/Nβ)` for `k ≡ 2 (mod 4)`, so
+  `(2√3ν/π) E'' = a' - (-1/n) ηα'`; `expansion_twist2` checks it coefficient by coefficient for `M ≤ 200`,
+  and `cTw2_periodic`, `cTw2_comp` carry it to every `n` and line.
+* `chi4_odd_pair`, `s0_shift`: `(-4/k)(-4/l) = (-1)^{(k-l)/2}`, and the class of the Poisson variable of
+  `T''_u` is shifted by `m` mod `2m`, which gives the factor `(-1)^t`.
+
 ## Not formalized
 
 * Hecke's limit at `s = 1`, and the reduction of `L(E ⊗ φ, 1)` to `Σ_λ φ(u) E(𝔟_λ)`: that each `β` prime to `p`
-  lies in one `𝔟_λ`, that `λ ↦ u` is onto, and the cancellation of `β ∈ pℤ[ω]`.
+  lies in one `𝔟_λ`, that `λ ↦ u` is onto, and the cancellation of `β ∈ pℤ[ω]`, or at composite `n` of the `β`
+  divisible by some primes of `n`.
 * Hecke's Fourier expansion of `Σ c(j, k)/(j + kz)`. Its coefficient formula is taken as given, with
   `cot(π/6) = √3` and `Σ_{a ≡ 1 (6)} cot(πa/24) = 4√3` for the constant terms.
 * Poisson summation, its Gaussian factor, and `|θ_φ|² = Σ_u φ(u) T_u`.

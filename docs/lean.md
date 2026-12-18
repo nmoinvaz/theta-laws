@@ -63,7 +63,7 @@ Shimura's transformation formula and its form for $`\theta_0(z) - \theta_0(4z)`$
 
 ## Law (19)
 
-[ThetaLaws.lean](../lean/ThetaLaws.lean) maps each theorem to its step of [cubic.md](../proofs/cubic.md): the norms and parities of the Poisson step, its phase, the $`(-2/N\beta)`$ weights, the constants $`c_\varphi`$, the orbit sums, and Hecke's Fourier coefficients term by term up to $`M = 200`$. Hecke's limit and expansion and Poisson summation are hypotheses.
+[ThetaLaws.lean](../lean/ThetaLaws.lean) maps each theorem to its step of [cubic.md](../proofs/cubic.md): the norms and parities of the Poisson step, its phase, the $`(-2/N\beta)`$ weights, the constants $`c_\varphi`$, the orbit sums, and Hecke's Fourier coefficients term by term up to $`M = 200`$. Hecke's limit and expansion and Poisson summation are hypotheses. [Composite19.lean](../lean/ThetaLaws/Composite19.lean) carries the phase, the class weights and the $`(-2/N\beta)`$ table to the lines of composite $`n`$ of [composite-19.md](../proofs/composite-19.md). It also proves the fourth line's weights $`(2/N\beta) = \pm(-2/N\beta)`$, its expansion up to $`M = 200`$, and the shift of its Poisson phase.
 
 ## Law (47)
 
