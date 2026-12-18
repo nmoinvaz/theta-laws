@@ -2,19 +2,22 @@
 
 Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Each module elaborated on its own,
 `cd lean && lake env lean ThetaLaws/Sqrt2/<Module>.lean`, one at a time, on an M5 with 10 cores, at load
-average 24.50 19.14 17.34 from other work:
+average 3.81 10.34 12.54 from other work:
 
 | Module | Content | Wall | CPU |
 |---|---|---|---|
-| Law157 | (157): ℤ[√-2], the matrices at b even and odd, (4sxy/d) by reciprocity, the root, multiplier ζλ; the θ₂ line on Γ₀(16) | 9.1 s | 29.9 s |
-| Law158 | (158) at n ≡ 1 (mod 8): the Poisson matrix M, (2f/n) = χ₈(x), the sign (-1)^((n-1)/8) | 2.0 s | 4.4 s |
-| total | | 11 s | 34 s |
+| Law157 | (157): ℤ[√-2], the matrices at b even and odd, (4sxy/d) by reciprocity, the root, multiplier ζλ; the θ₂ line on Γ₀(16) | 10.7 s | 30.8 s |
+| Law158 | (158) at n ≡ 1 (mod 8): the Poisson matrix M, (2f/n) = χ₈(x), the sign (-1)^((n-1)/8) | 2.5 s | 5.4 s |
+| Law160 | (160): (-xy/n) by reciprocity, the sign χ₋₄(n) ε(λ) (-xy/n) and its closed form | 5.3 s | 9.1 s |
+| total | | 19 s | 45 s |
 
 No `decide +kernel` checks: the time is in case splits over signs and residues mod 8 and 16. Mutants that take
 +i for -i in ζ at b even, drop (-1)^(y/2) from ζ at b odd, take +i sign y for the root, take χ₋₄ for χ₋₈, take λ²
 for λ̄² in either matrix, claim (2f/n) = 1, drop χ₈(x) from σ, or take f = xy, fail to compile. So do
-mutants of the θ₂ line that take -i for +i at y odd, drop the sign of θ_odd(z₁ + 1/2), or claim 8 | Re ν at y odd.
-`lake build ThetaLaws.Sqrt2` builds both modules and the aggregator.
+mutants of the θ₂ line that take -i for +i at y odd, drop the sign of θ_odd(z₁ + 1/2), or claim 8 | Re ν at y odd,
+and mutants of (160) that drop the sign of (-1/n), take χ₋₈ for χ₈ at y even, take +χ₋₄(y) or +χ₋₈(x) at y odd,
+or take χ₋₈(x) for χ₋₄(x) in the closed form.
+`lake build ThetaLaws.Sqrt2` builds the three modules and the aggregator.
 
 ## Axioms
 
@@ -32,4 +35,7 @@ mutants of the θ₂ line that take -i for +i at y odd, drop the sign of θ_odd(
 'ThetaLaws.Sqrt2.law158_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Sqrt2.law158_sigma' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.Sqrt2.law158_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.law160_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.law160_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.law160_closed' depends on axioms: [propext, Quot.sound]
 ```

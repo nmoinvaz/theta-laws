@@ -97,6 +97,7 @@ uv run -q --with numpy --with cypari2 --with mpmath python proofs/weights-2-adic
 uv run --with numpy --with cypari2 --with mpmath python laws/heegner53.py --load "$h49/n" 2>&1 | grep -v "PARI stack" > results/heegner53.txt
 uv run --with numpy --with cypari2 --with mpmath python laws/heegner53.py $deep --load "$h49/deep" 2>&1 | grep -v "PARI stack" > results/heegner53-deep.txt
 uv run --with numpy --with cypari2 python laws/sqrt2.py --max 1500 --max-l 1000 --max4 600 --jobs 4 2>&1 | grep -v "PARI stack" > results/sqrt2.txt
+uv run --with numpy --with cypari2 python laws/sqrt2_division.py --max 1500 2>&1 | grep -v "PARI stack" > results/sqrt2_division.txt
 uv run -q --with numpy --with cypari2 --with mpmath python proofs/weights-2-adic/law156.py --load "$h49/n" 2>&1 | grep -v "PARI stack" > results/proofs_weights-2-adic-law156.txt
 uv run -q --with numpy --with cypari2 --with mpmath python proofs/weights-2-adic/law156.py $deep --load "$h49/deep" 2>&1 | grep -v "PARI stack" > results/proofs_weights-2-adic-law156-deep.txt
 prod="--fields 7 --max 0 --max2 3000 --maxhi 0"
@@ -191,5 +192,6 @@ uv run -q python proofs/twists-28/reciprocity.py > results/proofs_twists-28-reci
 uv run -q --with cypari2 python proofs/twists-28/descent27.py 2>&1 | grep -v "PARI stack" > results/proofs_twists-28-descent27.txt
 uv run -q python proofs/multiplier/jacobi.py > results/proofs_multiplier.txt 2>&1
 uv run -q --with numpy --with cypari2 --with mpmath python proofs/sqrt-2/phase158.py --max 1000 2>&1 | grep -v "PARI stack" > results/proofs_sqrt-2-phase158.txt
+uv run -q --with numpy --with cypari2 python proofs/sqrt-2/division160.py 2>&1 | grep -v "PARI stack" > results/proofs_sqrt-2-division160.txt
 # slower, one at a time: qcheck_hex.py 13 37 61; DPS=420 qcheck_hex2.py 13 37;
 # propA_check.py 17 41; PROPA_DPS=700 propA_check.py 73; DPS=160 mod_p2_check.py 5; DPS=1000 mod_p2_check.py 13

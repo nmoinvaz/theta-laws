@@ -1,0 +1,7 @@
+# E = y² = x³ + 4x² + 2x; period lattice ω₂ Z[√−2] to 0e+00
+n ≡ 1 mod 8 below 1,500: 94 n (55 prime), 278 (n, b)
+  (160) R λ = σ 2^((n−1)/4) at 278 of 278; controls λ̄ 0, σ = 1 136
+  (161) R₁ λ = χ₈(x) ζ₈^(−xy) 2^m ε^(−⌈(n−1)/4⌉) at 278 of 278; controls λ̄ 0, no χ₈(x) 134, ζ₈^(xy) 132, ⌊(n−1)/4⌋ 278
+n ≡ 3 mod 8 below 1,500: 95 n (60 prime), 268 (n, b)
+  (160) R λ = σ 2^((n−1)/4) at 268 of 268; controls λ̄ 0, σ = 1 0
+  (161) R₁ λ = χ₈(x) ζ₈^(−xy) 2^m ε^(−⌈(n−1)/4⌉) at 268 of 268; controls λ̄ 0, no χ₈(x) 134, ζ₈^(xy) 0, ⌊(n−1)/4⌋ 0

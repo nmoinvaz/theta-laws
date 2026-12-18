@@ -14,7 +14,7 @@ Lean does not check that a theorem's hypotheses can be met together; if nothing 
 - Pairing: models of the numeric structures, with both answers of (67) and of the Ш step of (82). `criteria.py` finds the Hilbert-symbol criteria it cites equal to PARI's.
 - Cubic: the hypotheses of the Poisson phase step hold at $`p = 13`$; those of (47) hold in $`\mathbb{Z}`$ with the zero derivation.
 - Congruent: no model of `Jacobi`, which would be a proof of quadratic reciprocity. [jacobi.py](../proofs/multiplier/jacobi.py) tests its seven formal statements against the symbol built from Legendre symbols, each with a corrupted copy that fails, the four laws of `GSym` against $`(\mathrm{Re}\,\alpha + r\, \mathrm{Im}\,\alpha / n)`$ with $`r \equiv -x/y \pmod n`$, the three laws of `QSym` against Euler's criterion mod $`\pi`$, and the four laws of `WSym` against $`(\alpha_a + w\, \alpha_b / p)`$ with $`w \equiv -a/b \pmod p`$.
-- Sqrt2: the same `Jacobi`. Part 5 of [jacobi.py](../proofs/multiplier/jacobi.py) and [phase158.py](../proofs/sqrt-2/phase158.py) test the statements of (157) and (158) as Lean states them.
+- Sqrt2: the same `Jacobi`. Part 5 of [jacobi.py](../proofs/multiplier/jacobi.py), [phase158.py](../proofs/sqrt-2/phase158.py) and [division160.py](../proofs/sqrt-2/division160.py) test the statements of (157), (158) and (160) as Lean states them.
 
 The other hypotheses are not shown consistent.
 
@@ -40,16 +40,17 @@ The other hypotheses are not shown consistent.
 
 Shimura's transformation formula $`\theta_0(\gamma\tau) = j(\gamma, \tau)\, \theta_0(\tau)`$ (his Proposition 2.2), the theta values at $`i`$ and $`\sqrt{-3}`$, and the action of $`\gamma`$ on the upper half-plane are not formalized, nor the rest of (3): Poisson summation, the Fricke relation, the Gauss sum, Guo–Ye–Yin's formula and Tunnell's theorem. Of (3) $`\Leftrightarrow`$ (4), Matthews's formula, Gauss's lemma on his product and the step with $`\beta^2 = -1`$ are not formalized. Of (7), the elliptic-function identities, and of the sign of $`Q_n`$, the split, the reduction mod $`\mathfrak P`$, the count and the product over pairs of primes are not formalized. Of (9) and (10), the class-group step that gives $`e, f`$, the theta values at $`p^2 w`$ and Burungale–Flach's formula are not formalized. Of (16), Katz's comparison, the period step and the lemma on $`P_{np}`$ are not formalized.
 
-## Laws (157) and (158)
+## Laws (157), (158) and (160)
 
-[Sqrt2.lean](../lean/ThetaLaws/Sqrt2.lean) maps each theorem to its step of [sqrt-2.md](../proofs/sqrt-2.md#law-157), and [lean_sqrt2.txt](../results/lean_sqrt2.txt) has the axioms, build times and mutants. $`\mathbb Z[\sqrt{-2}]`$ is integer pairs. Parts 5 and 5b of [jacobi.py](../proofs/multiplier/jacobi.py) check the multiplier statements at 5,184 and 2,592 pairs $`(\lambda, b)`$, and [phase158.py](../proofs/sqrt-2/phase158.py) the phase steps at 186 pairs $`(n, b)`$, against controls that fail.
+[Sqrt2.lean](../lean/ThetaLaws/Sqrt2.lean) maps each theorem to its step of [sqrt-2.md](../proofs/sqrt-2.md#law-157), and [lean_sqrt2.txt](../results/lean_sqrt2.txt) has the axioms, build times and mutants. $`\mathbb Z[\sqrt{-2}]`$ is integer pairs. Parts 5 and 5b of [jacobi.py](../proofs/multiplier/jacobi.py) check the multiplier statements at 5,184 and 2,592 pairs $`(\lambda, b)`$, [phase158.py](../proofs/sqrt-2/phase158.py) the phase steps at 186 pairs $`(n, b)`$, and [division160.py](../proofs/sqrt-2/division160.py) the sign of (160) at 276, against controls that fail.
 
 | Law | Step | Status | Hypotheses |
 |---|---|---|---|
 | (157) | $`\gamma \in \Gamma_0(4)`$ at $`b`$ even and odd, and $`\gamma \in \Gamma_0(16)`$ for the $`\theta_2`$ line, with $`\det\gamma = 1`$, $`cz_0 + d = s\lambda^2`$ and $`\gamma z_0 = \tau`$ or $`w/8`$; $`d \bmod 4`$ and $`(4sxy/d)`$ by reciprocity; the root; $`j(\gamma) = \zeta\lambda`$ | formalized with hypotheses, at every $`x`$ odd, $`y \ne 0`$, $`\gcd(x, y) = 1`$ | the laws of the Jacobi symbol |
 | (158) | the phase at $`n \equiv 1 \pmod 8`$: $`\det M = n^2`$, $`n^2 e + 2f(b + \sqrt{-2}) = \bar\lambda^2`$, $`(2f/n) = \chi_8(x)`$, $`\chi_8(x)\, \zeta = (-1)^{(n-1)/8}`$ | formalized with hypotheses, at every $`x \equiv 1, 3 \pmod 8`$ and even $`y \ne 0`$ | the same |
+| (160) | $`(-xy/n)`$ in closed form; $`\sigma = \chi_{-4}(n)\, \varepsilon(\lambda)\, (-xy/n)`$ is $`\chi_{-4}(x)(-1)^{y/2}`$ or $`-\chi_{-4}(y)`$, and $`(-1)^{(n-1)/8}`$ at $`x \equiv 1, 3 \pmod 8`$ | formalized with hypotheses, at every $`x`$ odd and $`y \ne 0`$ with $`\gcd(x, y) = 1`$ | the same |
 
-Shimura's transformation formula and its form for $`\theta_0(z) - \theta_0(4z)`$ on $`\Gamma_0(16)`$, the Poisson step, the theta values at $`\sqrt{-2}`$, and the action of $`\gamma`$ and $`M`$ on the upper half-plane are not formalized.
+Shimura's transformation formula and its form for $`\theta_0(z) - \theta_0(4z)`$ on $`\Gamma_0(16)`$, the Poisson step, the theta values at $`\sqrt{-2}`$, and the action of $`\gamma`$ and $`M`$ on the upper half-plane are not formalized, nor the division polynomial, the formal group, Deuring's theorem and the Grössencharakter of (160).
 
 ## Law (19)
 

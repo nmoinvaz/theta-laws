@@ -1,8 +1,9 @@
 import ThetaLaws.Sqrt2.Law157
 import ThetaLaws.Sqrt2.Law158
+import ThetaLaws.Sqrt2.Law160
 
 /-!
-# Shimura's multiplier of law (157) and the phase of law (158) over `ℚ(√-2)`
+# Shimura's multiplier of law (157), the phase of law (158) and the sign of law (160) over `ℚ(√-2)`
 
 Core Lean only, no Mathlib. `proofs/sqrt-2.md`, "## Law (157)", moves `τ = (b + √-2)/(2n²)` to `√-2/2` at `b` even and
 to `(1 + √-2)/2` at `b` odd with a matrix `γ ∈ Γ₀(4)`, and reads `θ₀(τ)` from Shimura's multiplier
@@ -28,8 +29,16 @@ proves the rest at every `λ = x + y√-2` with `x` odd, `y ≠ 0` and `gcd(x, y
 * `law158_symbol`: `(2f/n) = (-2xy/n) = χ₈(x)`.
 * `law158_sigma`, `law158_phase`: `(2f/n) ζ = (-1)^{(n-1)/8}` at `x ≡ 1, 3 (mod 8)`.
 
+## The sign of (160) (`ThetaLaws/Sqrt2/Law160.lean`)
+
+* `law160_symbol`: `(-xy/n)` is `χ₈(x)` at `y` even and `-χ₋₈(x) χ₋₄(y)` at `y` odd.
+* `law160_sigma`: `χ₋₄(n) ε(λ) (-xy/n)` is `χ₋₄(x) (-1)^{y/2}` at `y` even and `-χ₋₄(y)` at `y` odd, with `ε`
+  of `eps160`.
+* `law160_closed`: `χ₋₄(x) (-1)^{y/2} = (-1)^{(n-1)/8}` at `x ≡ 1, 3 (mod 8)`.
+
 ## Not formalized
 
-Shimura's transformation formula, Poisson summation, the laws of the Jacobi symbol (the fields of `Jacobi`), and
-(158) at `n ≡ 3 (mod 8)`.
+Shimura's transformation formula, Poisson summation, the laws of the Jacobi symbol (the fields of `Jacobi`),
+(158) at `n ≡ 3 (mod 8)`, and for (160) the division polynomial, the formal group, Deuring's theorem and the
+Grössencharakter.
 -/

@@ -1,0 +1,7 @@
+(n, b) with n below 400, prime and composite: 138
+(a) x∘λ factors at T and T₁: 138 of 138 (control λ̄: 0); x(T_i + P) = e_i + f'(e_i)/(x(P) − e_i): 276 of 276 rows
+(b) (R λ)⁴ = 2^(2m): 138; (R₁ λ)⁴ = f'(e₁)^(2m) or f'(e₁)^(2m+1)/f'(e₂): 138
+(c) prime n, R λ ≡ (−1)^m ε(λ) mod λ: 70 of 70 (control, no (−1)^m: 30)
+(d) R λ = χ₋₄(n) ε(λ) (−xy/n) (√−2)^m, λ and −λ: 276 of 276 (control, no χ₋₄(n): 132)
+(e) a_p = 2 ε(λ) x at primes p ≡ 1, 3 mod 8 below 20,000: 1127 of 1127 (control 2x: 271)
+(f) the quartic character of 1 + √2 at primes p ≡ 1 mod 8 below 20,000, both residues of i: 1112 of 1112 (control ζ₈^(xy): 542)

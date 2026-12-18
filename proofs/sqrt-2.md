@@ -73,3 +73,59 @@ The magnitude, the $`L`$ line, and (158) at $`n \equiv 3 \pmod 8`$ are checked, 
 [phase158.py](sqrt-2/phase158.py) checks each step at all 186 pairs $`(n, b)`$ with $`n \equiv 1 \pmod 8`$ below 1,000, primes and composite: the Poisson identity at a point off the CM point, the matrix, $`\chi(2f) = \chi_8(x)`$, (157) and the phase. Each control fails.
 
 [Sqrt2/Law158.lean](../lean/ThetaLaws/Sqrt2/Law158.lean) proves $`\det M = n^2`$, $`n^2 e + 2f(b + \sqrt{-2}) = \bar\lambda^2`$, $`\chi(2f) = \chi_8(x)`$ and $`\chi_8(x)\, \zeta = (-1)^{(n-1)/8}`$ at every $`x \equiv 1, 3 \pmod 8`$ and even $`y \ne 0`$ with $`\gcd(x, y) = 1`$, with the laws of the Jacobi symbol as hypotheses.
+
+## Law (160)
+
+Let $`f(X) = X^3 + 4X^2 + 2X`$, with roots $`0`$ and $`e_{1,2} = -2 \pm \sqrt2`$ and 2-torsion points $`T = (0, 0)`$, $`T_{1,2} = (e_{1,2}, 0)`$. Let $`\lambda`$ be primitive of odd norm $`n`$, $`m = (n-1)/2`$, $`H`$ a half of $`E[\lambda] \setminus 0`$ and $`B(X) = \prod_{P \in H} (X - x(P))`$, so $`R = \prod_P x(P) = (-1)^m B(0)`$.
+
+**Step 1, the fourth power.** As a function of $`x(Q)`$, $`x(\lambda Q) = A/B^2`$ with $`\deg A = n`$, as the poles are at $`E[\lambda]`$, and $`A`$ has leading coefficient $`\lambda^{-2}`$, as $`x(\lambda Q) \sim x(Q)/\lambda^2`$ near $`O`$. Let $`e`$ be a root of $`f`$ and $`\lambda T_e = T_{e'}`$. Then $`x(\lambda Q) = e'`$ at $`Q \in T_e + E[\lambda]`$: simply at $`Q = T_e`$ and doubly at the $`m`$ pairs $`\pm(T_e + P)`$. So
+
+```math
+A - e' B^2 = \lambda^{-2}\, (X - e) \prod_{P \in H} \bigl(X - x(T_e + P)\bigr)^2.
+```
+
+Near $`T_e`$, $`x - e = f'(e)\, w^2 + O(w^4)`$ in the analytic parameter $`w`$, so $`x(\lambda Q) - e' = \lambda^2\, \frac{f'(e')}{f'(e)}\, (x(Q) - e)\,(1 + O(w^2))`$. Comparing the two at $`X = e`$, and with $`x(T_e + P) = e + f'(e)/(x(P) - e)`$, which gives $`\prod_H (e - x(T_e + P)) = f'(e)^m/B(e)`$:
+
+```math
+B(e)^4 = \frac{f'(e)^{2m+1}}{f'(e')\, \lambda^4}.
+```
+
+$`\sqrt{-2}`$ kills $`T`$, as $`x(\sqrt{-2}\,Q) = -(x^2 + 4x + 2)/(2x)`$, and $`\lambda \equiv 1 \pmod{\sqrt{-2}}`$, so $`\lambda T = T`$. With $`f'(0) = 2`$, $`(R\lambda)^4 = 4^m`$.
+
+**Step 2, the field.** $`\mathrm{Gal}(\bar K/K)`$ permutes $`(E[\lambda] \setminus 0)/\pm`$, so $`R \in K`$. The fourth roots of unity in $`K`$ are $`\pm1`$, so $`R\lambda = \sigma (\sqrt{-2})^m`$ with $`\sigma = \pm 1`$.
+
+**Step 3, a prime $`\lambda`$.** Let $`n = p`$ be prime. $`E`$ has good reduction at $`p`$, and by Deuring the Frobenius at $`(\lambda)`$ is $`\psi(\lambda) = \varepsilon(\lambda)\, \lambda`$, with $`\psi`$ the Grössencharakter of $`E`$. So in the parameter $`t = -x/y`$ over $`\mathbb Z_p`$, $`[\lambda](t) = \lambda t + \cdots \equiv \varepsilon(\lambda)\, t^p \pmod p`$, as $`[-1](t) = -t`$. The points of $`E[\lambda]`$ lie in the formal group, and its Newton polygon gives $`t(P_0)^{p-1} = -\varepsilon(\lambda)\, \lambda\, (1 + \delta)`$ with $`\delta`$ in the prime $`\mathfrak P`$ above $`\lambda`$. As $`t(kP_0) = k\, t(P_0)(1 + \delta_k)`$ and $`x = t^{-2}(1 + O(t^2))`$,
+
+```math
+R = \prod_{k=1}^m x(kP_0) \equiv \frac{1}{(m!)^2\, t(P_0)^{p-1}}, \qquad R\lambda \equiv -\frac{\varepsilon(\lambda)}{(m!)^2} \equiv (-1)^m\, \varepsilon(\lambda) \pmod{\lambda},
+```
+
+by Wilson's $`(m!)^2 \equiv (-1)^{m+1}`$, and both sides lie in $`\mathbb Z[\sqrt{-2}]`$. Let $`b \equiv \sqrt{-2} \pmod \lambda`$, so $`(\sqrt{-2})^m \equiv (b/p)`$ by Euler. Then $`\sigma = (-1)^m\, \varepsilon(\lambda)\, (b/p)`$.
+
+**Step 4, composite $`n`$.** Let $`\lambda = \lambda_1 \lambda'`$ with $`\lambda_1`$ prime of norm $`p_1`$ and the two coprime, so $`E[\lambda] = E[\lambda_1] \oplus E[\lambda']`$. Modulo $`\mathfrak P_1`$ the points of $`E[\lambda_1]`$ reduce to $`O`$, so $`x(P_1 + P') \equiv x(P')`$. The classes of $`H`$ are those of $`E[\lambda_1]`$, those of $`E[\lambda']`$, and $`\pm(P_1 + P')`$, where each class of $`E[\lambda']`$ occurs with all $`p_1 - 1`$ points $`P_1 \ne O`$. So $`R\lambda \equiv (R_1\lambda_1)(R'\lambda')\, R'^{\,p_1 - 1} \equiv (-1)^{m_1}\varepsilon(\lambda_1)\, \sigma'(\sqrt{-2})^{m'} \pmod{\lambda_1}`$, as $`R' \in K`$ is a unit at $`\lambda_1`$. With $`m - m' = n' m_1`$ and Euler, $`\sigma(\lambda) = \sigma(\lambda_1)\, \sigma(\lambda')`$. As $`\varepsilon`$ is multiplicative,
+
+```math
+R\lambda = \chi_{-4}(n)\, \varepsilon(\lambda)\, \Bigl(\frac bn\Bigr) (\sqrt{-2})^m.
+```
+
+**Step 5, the closed form.** $`b \equiv -x/y \pmod n`$, so $`(b/n) = (-xy/n)`$. This is $`\chi_8(x)`$ at $`y`$ even, from $`(-2xy/n) = \chi_8(x)`$ in (158), and $`-\chi_{-8}(x)\, \chi_{-4}(y)`$ at $`y`$ odd, from $`(-1/n) = -1`$, $`(x/n) = \chi_{-4}(x)\, (2y^2/|x|)`$ and $`(y/n) = \chi_{-4}(y)`$. [Hashimoto, Long and Yang](https://arxiv.org/abs/1110.5815), Lemma 3, give $`\varepsilon(\lambda) = \chi_{-8}(x)\, (-1)^{y/2}`$ at $`y`$ even and $`-\chi_{-8}(x)`$ at $`y`$ odd. So
+
+```math
+\sigma = \chi_{-4}(x)\, (-1)^{y/2} \ \ (y \text{ even}), \qquad \sigma = -\chi_{-4}(y) \ \ (y \text{ odd}).
+```
+
+At $`x \equiv 1, 3 \pmod 8`$, $`\chi_{-4}(x) = \chi_8(x)`$ and $`\chi_8(x)(-1)^{y/2} = (-1)^{(n-1)/8}`$ as in (158). As $`(\sqrt{-2})^m = 2^{m/2}`$ at $`n \equiv 1`$ and $`i\, 2^{m/2}`$ at $`n \equiv 3 \pmod 8`$, $`R\lambda = \sigma_n\, 2^{(n-1)/4}`$. ∎
+
+[division160.py](sqrt-2/division160.py) checks each step at all 138 pairs $`(n, b)`$ below 400, primes and composite: the factorization of $`x \circ \lambda`$ at $`T`$ and $`T_1`$ off the torsion, the fourth powers, the congruence at the 70 primes, the general form at $`\pm\lambda`$, and Hashimoto–Long–Yang's character against $`a_p`$ at the 1,127 primes $`p \equiv 1, 3 \pmod 8`$ below 20,000. Each control fails.
+
+[Sqrt2/Law160.lean](../lean/ThetaLaws/Sqrt2/Law160.lean) proves $`(-xy/n)`$ in closed form and Step 5 at every $`x`$ odd, $`y \ne 0`$ with $`\gcd(x, y) = 1`$, with the laws of the Jacobi symbol as hypotheses. The formal group, Deuring's theorem and the character are cited.
+
+## Law (161), up to a fourth root of unity
+
+Step 1 at $`e = e_1`$. $`\sqrt{-2}\, T_1 = T`$, as $`(\sqrt{-2})^2`$ kills $`E[2]`$ and $`T_1 \notin \ker \sqrt{-2}`$, so $`\lambda T_1 = T_1 + yT`$: $`T_1`$ at $`y`$ even and $`T_2`$ at $`y`$ odd. With $`f'(e_1) = -4/\varepsilon`$, $`f'(e_2) = 4\varepsilon`$ and $`R_1 = (-1)^m B(e_1)`$,
+
+```math
+(R_1\lambda)^4 = 16^m\, \varepsilon^{-2m} \ \ (y \text{ even}), \qquad (R_1\lambda)^4 = -16^m\, \varepsilon^{-2m-2} \ \ (y \text{ odd}).
+```
+
+This is (161) up to a fourth root of unity, as $`m/2 = (n-1)/4`$ and $`(m+1)/2 = (n+1)/4`$. The root $`\chi_8(x)\, \zeta_8^{-xy}`$ is checked, not proved. At a prime $`p \equiv 1 \pmod 8`$, $`R_1/R = \prod_P (1 - e_1/x(P)) \equiv 1`$ modulo every prime above $`\lambda`$, so (160) and (161) give the quartic character of $`\varepsilon`$ mod $`p`$: $`\chi_8(x)\, \zeta_8^{-xy}\, 2^m\, \varepsilon^{-(p-1)/4} \equiv \sigma_p\, b^m`$. [division160.py](sqrt-2/division160.py) checks this at both residues of $`i`$ at the 556 primes below 20,000.

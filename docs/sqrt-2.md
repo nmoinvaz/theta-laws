@@ -32,6 +32,22 @@ $`E`$ is $`y^2 = x^3 + 4x^2 + 2x`$, of conductor 256 with complex multiplication
 - (159) fails at composite $`n \equiv 3 \pmod 8`$, at all 8 below 400. At $`p \equiv 1 \pmod 8`$, $`T_p = 0`$ and $`L(\varphi_p, 2) = 0`$ by its sign.
 - (157)–(159) came from asking for (2) and (3) at $`D = -8`$, which no published square-root formula covers. Rodriguez Villegas treats odd discriminants $`-d`$ with $`d \equiv 3 \pmod 4`$, Rodriguez Villegas and Yang need 2 split, and Guo, Ye and Yin call $`D = -4`$ the last case. The point of (158) was found among $`(b + \sqrt{-2})/(Mn^2)`$, $`M = 1, 2, 4, 8`$, with the characters $`(\cdot/n)\chi`$, $`\chi = 1, \chi_{-4}, \chi_8, \chi_{-8}`$, and $`\sigma_n`$ from the classes of $`\lambda`$ mod 8 and of $`n`$ mod 16.
 
+## Division values
+
+Let $`m = (n-1)/2`$ and let $`P`$ run over the $`m`$ classes of $`(E[\lambda] \setminus 0)/\pm`$, with $`E[\lambda]`$ cyclic of order $`n`$. The 2-torsion of $`E`$ is $`(0, 0)`$ and $`(e_{1,2}, 0)`$ with $`e_{1,2} = -2 \pm \sqrt2`$. With $`\varepsilon = 1 + \sqrt2`$, $`\zeta_8 = e^{\pi i/4}`$ and $`\sigma_n`$ of (158),
+
+```math
+\begin{aligned}
+\text{(160)}\quad & \lambda \prod_P x(P) = \sigma_n\, 2^{(n-1)/4} \\
+\text{(161)}\quad & \lambda \prod_P \bigl(x(P) - e_1\bigr) = \chi_8(x)\, \zeta_8^{-xy}\, 2^m\, \varepsilon^{-\lceil (n-1)/4 \rceil}
+\end{aligned}
+```
+
+- (160) is $`\lambda \prod_P x(P) = \pm(\sqrt{-2})^m`$, with sign $`(-1)^{(n-1)/8}`$ at $`n \equiv 1`$ and $`(b/n) = -\chi_{-4}(y)`$ at $`n \equiv 3 \pmod 8`$. So the phase of the theta square root in (158) is the sign of the product of the $`\lambda`$-division values: $`\vartheta_n^2 = c_n\, Ш\, \theta_4(\sqrt{-2})^2\, 2^{-(n-1)/4}\, \lambda^2 \prod_P x(P)`$.
+- For either sign of $`\lambda`$, $`\lambda \prod_P x(P) = \chi_{-4}(n)\, \varepsilon(\lambda)\, (b/n)\, (\sqrt{-2})^m`$, where $`\psi(\lambda) = \varepsilon(\lambda)\lambda`$ is the Grössencharakter of $`E`$: $`\varepsilon(\lambda) = \chi_{-8}(x)\, (-1)^{y/2}`$ at $`y`$ even and $`-\chi_{-8}(x)`$ at $`y`$ odd.
+- In (161), $`\prod_P (x(P) - e_2)`$ is the conjugate under $`\sqrt2 \mapsto -\sqrt2`$, which fixes $`\sqrt{-2}`$. The magnitudes in (160) and (161) come from $`x \circ \lambda`$ at the 2-torsion points; the sign and the eighth root of unity carry the content. At primes $`p \equiv 1 \pmod 8`$ the two give the quartic character of $`\varepsilon`$ mod $`p`$.
+- (160) and (161) came from asking whether the phase of (158) has an algebraic source, as Cassels and Matthews found for the cubic and quartic Gauss sums.
+
 ## Sources
 
-[Guo, Ye and Yin](https://arxiv.org/abs/2505.13133) write $`L(E_n, 1)`$ of the congruent number curves as $`|\theta|^2`$ at one CM point of $`\mathbb Q(i)`$, and note that the earlier formulas assume discriminants below $`-4`$ with the Heegner hypothesis at 2. [Rodriguez Villegas](https://frvillegas.github.io/pdf/frv-duke-square-root-2.pdf) covers $`\mathbb Q(\sqrt{-d})`$ with $`d \equiv 3 \pmod 4`$, [Rodriguez Villegas and Yang](https://people.math.wisc.edu/~tonghaiyang/center.pdf) need every prime over $`2\mathfrak f`$ split, and [Pacetti](https://arxiv.org/abs/math/0309023) prime discriminants $`\equiv 1 \pmod 4`$. At $`D = -8`$, 2 ramifies. No source found gives (157)–(159).
+[Guo, Ye and Yin](https://arxiv.org/abs/2505.13133) write $`L(E_n, 1)`$ of the congruent number curves as $`|\theta|^2`$ at one CM point of $`\mathbb Q(i)`$, and note that the earlier formulas assume discriminants below $`-4`$ with the Heegner hypothesis at 2. [Rodriguez Villegas](https://frvillegas.github.io/pdf/frv-duke-square-root-2.pdf) covers $`\mathbb Q(\sqrt{-d})`$ with $`d \equiv 3 \pmod 4`$, [Rodriguez Villegas and Yang](https://people.math.wisc.edu/~tonghaiyang/center.pdf) need every prime over $`2\mathfrak f`$ split, and [Pacetti](https://arxiv.org/abs/math/0309023) prime discriminants $`\equiv 1 \pmod 4`$. At $`D = -8`$, 2 ramifies. No source found gives (157)–(159). [Matthews](https://geodesic.mathdoc.fr/item/IM_1979__52_142647) proved Cassels's product of division values for the cubic Gauss sum over $`\mathbb Q(\sqrt{-3})`$, and [Asai](https://arxiv.org/abs/0707.3711) restates it with the quartic case over $`\mathbb Q(i)`$; no source found gives (160) or (161) over $`\mathbb Q(\sqrt{-2})`$. [Hashimoto, Long and Yang](https://arxiv.org/abs/1110.5815) give the Grössencharakter of $`E`$.
