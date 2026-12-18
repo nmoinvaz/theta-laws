@@ -1,4 +1,4 @@
-# Proofs: (19) at composite n, and a fourth line
+# Proofs: (19) at composite n, a fourth line, and (181)
 
 The statement of (19) is on [hexagonal.md](../docs/hexagonal.md), its proof at primes is on [cubic.md](cubic.md#law-19), and the notation is on [notation.md](../docs/notation.md).
 
@@ -44,3 +44,55 @@ The second line of (19) needs every $`\varphi`$, including those trivial at some
 **$`\varphi = (\cdot/n)`$.** At each $`q_p`$, $`\bigl((\bar\beta/\beta)/p\bigr) = (N\beta/p)`$, so $`\varphi(\bar\beta/\beta \bmod q) = (N\beta/n)`$. At $`n \equiv 1 \pmod 4`$ this is the character of $`\mathbb{Q}(\sqrt n)`$, so $`E \otimes \varphi = E^{(n)}`$ and $`E^{(-2)} \otimes \varphi = E^{(-2n)}`$: the first and third lines are $`Z_1`$ and $`Z_2`$ of [twists-28.md](twists-28.md#step-4-30-and-the-first-line-of-31-squared). At $`n \equiv 3 \pmod 4`$ it is the character of $`\mathbb{Q}(\sqrt{-n})`$, so $`E^{(2)} \otimes \varphi = E^{(-2n)}`$, and the fourth line is $`Z_3`$. So (30) holds squared, and so does the first line of (31).
 
 [ringcomposite.py](../laws/ringcomposite.py) checks each step at every line of 12 values of $`n`$, among them $`n = 1729`$ and $`4123 = 7 \cdot 19 \cdot 31`$ with 774 mixed lines. It checks each line of the law at every $`\varphi`$ of the primes below 38 and of $`n = 91`$ against PARI, and $`Z_1`$, $`Z_2`$, $`Z_3`$ against $`L(1)`$ of the twisted curves. Its output is [ringcomposite.txt](../results/ringcomposite.txt). The finite steps are formalized in [Composite19.lean](../lean/ThetaLaws/Composite19.lean).
+
+## Law (181)
+
+The statement is on [hexagonal.md](../docs/hexagonal.md). Take $`n`$, $`b`$, $`\tau`$, $`\varphi`$ and the lines as above. $`E^{(-1)}`$ is $`y^2 = x^3 - 1`$, and $`E^{(-1)}(\mathfrak b)`$ is $`E(\mathfrak b)`$ with weights $`(-4/N\beta)`$. Let $`\Theta(v) = \sum_{\lambda \in O_K} e^{2\pi i N\lambda\, v}`$, $`A(v)`$ the same sum over $`\lambda \equiv 1 \pmod 2`$, and
+
+```math
+T_u = \sum_{k \equiv ul\ (n)} e^{\pi i (k^2 \tau - l^2 \bar\tau)}, \qquad S(v) = \sum_{a, c} (-1)^{a+c}\, e^{2\pi i (a^2 + 3c^2) v} = \Theta(4v) - A(v).
+```
+
+The last equality holds as $`\mathbb Z[\sqrt{-3}] = 2O_K \cup (1 + 2O_K)`$, with $`a + c`$ even on $`2O_K`$ and odd on $`1 + 2O_K`$. The terms that share a prime with $`n`$ cancel as above, so $`L(E^{(-1)} \otimes \varphi, 1) = \sum_u \varphi(u)\, E^{(-1)}(\mathfrak b_u)`$ and $`|\theta_\varphi(\tau/2)|^2 = \sum_u \varphi(u)\, T_u`$.
+
+**Expansion.** $`\beta = A + B\omega`$ with $`A = mj + kn'x`$ and $`B = kn'`$. As $`m \equiv n' \equiv 1 \pmod 6`$ and $`x \equiv 2 \pmod 3`$, $`\beta`$ is primary exactly when $`k`$ is even and $`j \equiv 1 \pmod 6`$. Then $`N\beta \equiv 1 - B \pmod 4`$, so the weight is $`(-1)^{k/2}`$. Put $`k = 2\kappa`$, so $`\beta = m(j + 2\kappa z)`$. Pairing $`\kappa`$ with $`-\kappa`$, Lipschitz's formula gives, for $`\kappa > 0`$,
+
+```math
+\sum_{j \equiv 1\ (6)} \Bigl(\frac{1}{j + 2\kappa z} + \frac{1}{j - 2\kappa z}\Bigr) = \frac{\pi}{\sqrt3} \sum_{r \ge 1} \psi(r)\, e^{2\pi i r\kappa z/3}, \qquad \psi(r) = \frac{2}{\sqrt3} \sin\frac{\pi r}{3} = (-1)^{r+1} \chi_{-3}(r).
+```
+
+The column $`\kappa = 0`$ gives $`(\pi/6) \cot(\pi/6) = \pi/(2\sqrt3)`$. Hecke's correction vanishes, as the column sums $`(-1)^\kappa`$ are even in $`\kappa`$. So
+
+```math
+\frac{2\sqrt3\, m}{\pi}\, E^{(-1)}(\mathfrak b) = \overline{\sum_{N \ge 0} c(N)\, e^{2\pi i N z/3}}, \qquad c(N) = 2 \sum_{r\kappa = N} (-1)^{r+\kappa+1} \chi_{-3}(r), \quad c(0) = 1.
+```
+
+Sorting the pairs by the parities of $`r`$ and $`\kappa`$, with $`\chi_{-3}(2) = -1`$, gives $`c(N) = (-1)^N \bigl(2 \sum_{d \mid N} \chi_{-3}(d) + 4 \sum_{d \mid N/4} \chi_{-3}(d)\bigr)`$. That is $`(-1)^N`$ times the number of representations of $`N`$ by $`a^2 + 3c^2`$, by the classical formula. As $`a + c \equiv N \pmod 2`$, it is the coefficient of $`S`$:
+
+```math
+\frac{2\sqrt3\, m}{\pi}\, E^{(-1)}(\mathfrak b) = \overline{S(z/3)}.
+```
+
+**Poisson.** As in the Poisson step of (19), put $`d = k - l = n't`$ and sum over $`l`$ in its class mod $`m`$, now at $`\tau/2 = (b + \sqrt{-3})/(4n^2)`$. The Gaussian factor gains $`\sqrt2`$:
+
+```math
+\sqrt{2\sqrt3}\; T_u = \sqrt2\, \frac{n}{m} \sum_{M, t} e^{\pi i M s/m}\, e^{-\pi N(\alpha)/(4\sqrt3\, m^2)}, \qquad \alpha = t(b + \sqrt{-3}) - 2nM.
+```
+
+Here $`s`$ is the class of $`k + l = 2l + n't`$ mod $`2m`$: $`s \equiv t \pmod 2`$, and $`s \equiv -hn't \pmod m`$ with $`h \equiv (1+u)/(1-u)`$ as before.
+
+- $`\alpha = 2\gamma'`$ with $`\gamma' = t(r + \omega) - nM`$ and $`r = (b + 1)/2`$. As $`r^2 - r + 1 = n^2 c`$ and $`r + \omega \equiv 0 \pmod{\bar q}`$, $`\gamma'`$ runs over $`\bar q O_K`$. So $`\gamma' = \bar q \gamma`$ with $`\gamma`$ over $`O_K`$ and $`N(\gamma) = nct^2 - bMt + nM^2`$. As $`\mathrm{Im}\, z = \sqrt3\, n'/(2m)`$, the Gaussian is $`\lvert e^{2\pi i N(\gamma) z/3} \rvert`$.
+- $`c`$ is odd, and $`3h \equiv (1 - 2x) b \pmod m`$ as before. Then $`6m`$ divides $`3Ms + (2x - 1) n' N(\gamma) - 3m(t + M)`$. As $`\mathrm{Re}\, z = (2x - 1) n'/(2m)`$, the term of $`(M, t)`$ is $`(-1)^{t+M}\, \overline{e^{2\pi i N(\gamma) z/3}}`$.
+- $`(t, M) \equiv (0, 0) \pmod 2`$ exactly when $`\gamma \in 2O_K`$. The other three classes go to the three odd classes mod 2, which the units permute, so each sums to $`A`$. The sign is $`+`$ at $`(0, 0)`$ and one odd class and $`-`$ at the other two, so the sum is $`\overline{\Theta(4z/3) + A - 2A} = \overline{S(z/3)}`$.
+
+So $`\sqrt{2\sqrt3}\, T_u = \sqrt2\, (n/m)\, \overline{S(z/3)}`$, and with the expansion, at every line,
+
+```math
+T_u = 48^{1/4}\, \frac{n}{\pi}\, E^{(-1)}(\mathfrak b_u).
+```
+
+Summing against $`\varphi`$ gives (181). As $`\theta_{-r} = \theta_r`$, $`T_{-u} = T_u`$, so both sides vanish at odd $`\varphi`$ and $`E^{(-1)}(\mathfrak b_{-u}) = E^{(-1)}(\mathfrak b_u)`$. The proof uses only $`b^2 \equiv -3 \pmod{4n^2}`$ and $`b \equiv 2w + 1 \pmod n`$, so it holds at both classes of $`b`$ mod $`4n^2`$. ∎
+
+**$`\varphi = (\cdot/n)`$.** As above, $`\varphi(\bar\beta/\beta \bmod q) = (N\beta/n)`$. At $`n \equiv 1 \pmod 4`$ this is the character of $`\mathbb Q(\sqrt n)`$, so $`E^{(-1)} \otimes \varphi = E^{(-n)}`$, which is $`y^2 = x^3 - n^3`$. At $`n \equiv 3 \pmod 4`$, $`\varphi`$ is odd, and both sides vanish at $`E^{(-1)} \otimes \varphi`$, which is $`y^2 = x^3 + n^3`$.
+
+[hextwist4.py](../laws/hextwist4.py) checks the line at every $`\varphi`$ of 12 values of $`n`$ against PARI, at both classes of $`b`$. It checks each step at every line of 12 values of $`n`$, among them $`n = 1729`$ and 4123 with 774 mixed lines, and $`\varphi = (\cdot/n)`$ against $`L(1)`$ of $`y^2 = x^3 \mp n^3`$ at the 155 squarefree $`n < 1500`$ with every prime $`\equiv 1 \pmod 3`$. Its output is [hextwist4.txt](../results/hextwist4.txt). The finite steps are formalized in [Hex181.lean](../lean/ThetaLaws/Hex181.lean).

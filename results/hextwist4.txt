@@ -1,0 +1,28 @@
+n = 7: 5 characters nontrivial at each prime (3 odd); the line at 5 at b and 5 at b + 2n² (3 with both sides 0); worst functional equation 2^-47; θ_φ̄ (control) at 0 of 2, θ_φ(τ) (control) at 0 of 2
+n = 13: 11 characters nontrivial at each prime (6 odd); the line at 11 at b and 11 at b + 2n² (7 with both sides 0); worst functional equation 2^-42; θ_φ̄ (control) at 0 of 4, θ_φ(τ) (control) at 0 of 5
+n = 19: 17 characters nontrivial at each prime (9 odd); the line at 17 at b and 17 at b + 2n² (9 with both sides 0); worst functional equation 2^-41; θ_φ̄ (control) at 0 of 8, θ_φ(τ) (control) at 0 of 8
+n = 31: 29 characters nontrivial at each prime (15 odd); the line at 29 at b and 29 at b + 2n² (15 with both sides 0); worst functional equation 2^-39; θ_φ̄ (control) at 0 of 14, θ_φ(τ) (control) at 0 of 14
+n = 37: 35 characters nontrivial at each prime (18 odd); the line at 35 at b and 35 at b + 2n² (19 with both sides 0); worst functional equation 2^-41; θ_φ̄ (control) at 0 of 16, θ_φ(τ) (control) at 0 of 17
+n = 43: 41 characters nontrivial at each prime (21 odd); the line at 41 at b and 41 at b + 2n² (21 with both sides 0); worst functional equation 2^-38; θ_φ̄ (control) at 0 of 20, θ_φ(τ) (control) at 0 of 20
+n = 61: 59 characters nontrivial at each prime (30 odd); the line at 59 at b and 59 at b + 2n² (32 with both sides 0); worst functional equation 2^-39; θ_φ̄ (control) at 0 of 28, θ_φ(τ) (control) at 0 of 29
+n = 67: 65 characters nontrivial at each prime (33 odd); the line at 65 at b and 65 at b + 2n² (33 with both sides 0); worst functional equation 2^-41; θ_φ̄ (control) at 0 of 32, θ_φ(τ) (control) at 0 of 32
+n = 73: 71 characters nontrivial at each prime (36 odd); the line at 71 at b and 71 at b + 2n² (37 with both sides 0); worst functional equation 2^-39; θ_φ̄ (control) at 0 of 34, θ_φ(τ) (control) at 0 of 35
+n = 79: 77 characters nontrivial at each prime (39 odd); the line at 77 at b and 77 at b + 2n² (39 with both sides 0); worst functional equation 2^-40; θ_φ̄ (control) at 0 of 38, θ_φ(τ) (control) at 0 of 38
+n = 91: 55 characters nontrivial at each prime (27 odd); the line at 55 at b and 55 at b + 2n² (30 with both sides 0); worst functional equation 2^-41; θ_φ̄ (control) at 0 of 28, θ_φ(τ) (control) at 0 of 28
+n = 133: 85 characters nontrivial at each prime (42 odd); the line at 85 at b and 85 at b + 2n² (42 with both sides 0); worst functional equation 2^-42; θ_φ̄ (control) at 0 of 42, θ_φ(τ) (control) at 0 of 43
+n = 7: 6 lines (0 mixed); expansions at 6 and Poisson sums at 6, with Θ(4v) + A(v) (control) at 0 and 0 of 6; per-line identity at 6, with T_(1/u) (control) at 0 of 4; E(𝔟_(−u)) = E(𝔟_u) at 6
+n = 13: 12 lines (0 mixed); expansions at 12 and Poisson sums at 12, with Θ(4v) + A(v) (control) at 0 and 0 of 11; per-line identity at 12, with T_(1/u) (control) at 0 of 8; E(𝔟_(−u)) = E(𝔟_u) at 12
+n = 19: 18 lines (0 mixed); expansions at 18 and Poisson sums at 18, with Θ(4v) + A(v) (control) at 0 and 0 of 17; per-line identity at 18, with T_(1/u) (control) at 0 of 16; E(𝔟_(−u)) = E(𝔟_u) at 18
+n = 31: 30 lines (0 mixed); expansions at 30 and Poisson sums at 30, with Θ(4v) + A(v) (control) at 0 and 0 of 29; per-line identity at 30, with T_(1/u) (control) at 0 of 28; E(𝔟_(−u)) = E(𝔟_u) at 30
+n = 91: 72 lines (16 mixed); expansions at 72 and Poisson sums at 72, with Θ(4v) + A(v) (control) at 0 and 0 of 71; per-line identity at 72, with T_(1/u) (control) at 0 of 64; E(𝔟_(−u)) = E(𝔟_u) at 72
+n = 133: 108 lines (22 mixed); expansions at 108 and Poisson sums at 108, with Θ(4v) + A(v) (control) at 0 and 0 of 107; per-line identity at 108, with T_(1/u) (control) at 0 of 100; E(𝔟_(−u)) = E(𝔟_u) at 108
+n = 217: 180 lines (34 mixed); expansions at 180 and Poisson sums at 180, with Θ(4v) + A(v) (control) at 0 and 0 of 175; per-line identity at 180, with T_(1/u) (control) at 0 of 172; E(𝔟_(−u)) = E(𝔟_u) at 180
+n = 247: 216 lines (28 mixed); expansions at 216 and Poisson sums at 216, with Θ(4v) + A(v) (control) at 0 and 0 of 213; per-line identity at 216, with T_(1/u) (control) at 0 of 208; E(𝔟_(−u)) = E(𝔟_u) at 216
+n = 403: 360 lines (40 mixed); expansions at 360 and Poisson sums at 360, with Θ(4v) + A(v) (control) at 0 and 0 of 355; per-line identity at 360, with T_(1/u) (control) at 0 of 344; E(𝔟_(−u)) = E(𝔟_u) at 360
+n = 481: 432 lines (46 mixed); expansions at 432 and Poisson sums at 432, with Θ(4v) + A(v) (control) at 0 and 0 of 423; per-line identity at 432, with T_(1/u) (control) at 0 of 412; E(𝔟_(−u)) = E(𝔟_u) at 432
+n = 1729: 1296 lines (360 mixed); expansions at 1296 and Poisson sums at 1296, with Θ(4v) + A(v) (control) at 0 and 0 of 1262; per-line identity at 1296, with T_(1/u) (control) at 0 of 1264; E(𝔟_(−u)) = E(𝔟_u) at 1296
+n = 4123: 3240 lines (774 mixed); expansions at 3240 and Poisson sums at 3240, with Θ(4v) + A(v) (control) at 0 and 0 of 3139; per-line identity at 3240, with T_(1/u) (control) at 0 of 3120; E(𝔟_(−u)) = E(𝔟_u) at 3240
+φ = (·/n) at squarefree n < 1500 with every prime ≡ 1 mod 3: L(y² = x³ − n³, 1) at 75 of the 75 n ≡ 1 mod 4 (11 with L = 0); L(y² = x³ + n³, 1) = θ = 0 at 80 of the 80 n ≡ 3 mod 4
+real 23.40
+user 34.95
+sys 0.80

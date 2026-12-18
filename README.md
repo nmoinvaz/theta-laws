@@ -8,7 +8,7 @@ Guo, Ye and Yin write the central L-value of the congruent number curves as $`|\
 - [Notation](docs/notation.md): the symbols of every page.
 - [Families](docs/families.md): the eleven families of laws, the most general laws of each, among them (180), the laws they contain, and the open cells.
 - [y² = x³ − x and its twists](docs/congruent.md): the congruent number curves, (1)–(6), (16), (33), (34) and (43), the quartic twists, (24) and (25), and (178), the $`L`$ line at every character.
-- [The twists of y² = x³ + 1](docs/hexagonal.md): (7)–(12), (19), (26)–(32), (35), (36), (39), (40), (42) and (46).
+- [The twists of y² = x³ + 1](docs/hexagonal.md): (7)–(12), (19), (26)–(32), (35), (36), (39), (40), (42), (46) and (181).
 - [x³ + y³ and its twists](docs/cubes.md): sums of two cubes, (13)–(15) and (21), ring class twists, (20), and sextic twists, (22), (23) and (47).
 - [Q(√−7)](docs/sqrt-7.md): (17), (37), (38), (41), (44), (45), (51), (52), (176) and (179).
 - [Q(√−d) where 2 is inert](docs/inert-2.md): (177), the $`L`$ line of (176) at $`d = 11`$, 19, 43, 67 and 163.
@@ -33,7 +33,7 @@ Guo, Ye and Yin write the central L-value of the congruent number curves as $`|\
 - [Twisted square roots](proofs/rvz-twists.md): laws (41)–(44), from the factorization formula of Rodriguez Villegas and Zagier and Hecke's Eisenstein series.
 - [Twists of 36a1](proofs/twists-29.md): law (29) at odd and even $`d`$, from Waldspurger's theorem in Purkait's form, with one $`d`$ per class checked exactly by modular symbols.
 - [Twists of 49a1](proofs/twists-45.md): the first line of law (45), from Waldspurger's theorem in Purkait's form on Dombrowsky's ternary forms, with one $`d`$ per class checked exactly; its second line at split $`p`$; and (51) and (38) squared reduced to the square-root identities of Rodriguez Villegas and Zagier.
-- [(19) at composite n](proofs/composite-19.md): the first and third lines of (19) at squarefree $`n`$, and a fourth line with weights $`(2/N\beta)`$, through the Poisson step of (19) on lines of modulus $`m \mid n`$.
+- [(19) at composite n](proofs/composite-19.md): the first and third lines of (19) at squarefree $`n`$, and a fourth line with weights $`(2/N\beta)`$, through the Poisson step of (19) on lines of modulus $`m \mid n`$; law (181), the same for $`y^2 = x^3 - 1`$ at $`\tau/2`$.
 - [Hexagonal squares](proofs/twists-28.md): (28) squared, the first line of (26) and the second of (31), from (29) and an identity of theta products; the first line of (27), by 2-descent; (30) and the first line of (31) squared, from (19) at composite $`n`$ and a fourth line of (19) with weights $`(2/N\beta)`$, proved in [composite-19.md](proofs/composite-19.md).
 - [Inert p](proofs/inert-p.md): the inert lines of (59)–(61) where $`p > 2n`$, from Rubin's congruences for CM $`L`$-values at supersingular $`p`$, carried one case past his Theorem 4.
 - [Hexagonal congruences](proofs/hexagonal-congruences.md): (39), the first line of (40) and the squares of (46) at split $`p`$, from (29), (42) and (48).
@@ -47,7 +47,7 @@ Guo, Ye and Yin write the central L-value of the congruent number curves as $`|\
 - [2 inert](proofs/inert-2-lines.md): law (177), the same at the five fields of class number 1 where 2 is inert, by the lines of (176) with the weights $`(-4/k)`$ of the fourth line of (19).
 - [Q(i)](proofs/gaussian-lines.md): law (178), the same for $`y^2 = x^3 - x`$, $`y^2 = x^3 + x`$ and $`y^2 = x^3 \pm 2x`$, by the lines of (177) with primary generators, and the $`\theta(\tau_n)`$ form of (3) at even characters.
 - [Congruences over Q(√−2)](proofs/sqrt-2-congruences.md): laws (168), (169) and (172)–(175), from Zagier's modified derivatives and the Hasse invariant, and (166), (167) and (170) mod $`p`$ at every $`n`$, from the $`q`$-expansion principle at the CM points.
-- [Lean](docs/lean.md): the steps of the proofs of (19), (26)–(31), (39)–(49), (51)–(64), (67)–(85), (88)–(109), (111)–(115), (118), (120), (121), (123)–(139), (142), (148), (152), (156)–(166), (168)–(170), (172), (173) and (176)–(180) that are ours, checked in core Lean with the cited theorems as hypotheses.
+- [Lean](docs/lean.md): the steps of the proofs of (19), (26)–(31), (39)–(49), (51)–(64), (67)–(85), (88)–(109), (111)–(115), (118), (120), (121), (123)–(139), (142), (148), (152), (156)–(166), (168)–(170), (172), (173) and (176)–(181) that are ours, checked in core Lean with the cited theorems as hypotheses.
 - [cm-twists-mod-8](https://github.com/nmoinvaz/cm-twists-mod-8), a separate repository: (54), (65) and the line of (64) at $`p \equiv 3 \pmod 4`$, and at $`d \ne 7`$ the integrality and BSD line of (53); (66) follows from its theorems. A 2-descent decides $`\mathrm{Sel}_2`$ of the twist, and the BSD formula of Burungale and Flach, with the 2-converse of Burungale and Tian, turns it into $`U(p)`$ mod 8.
 
 ### Not proved

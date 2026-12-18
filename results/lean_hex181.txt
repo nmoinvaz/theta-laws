@@ -1,0 +1,25 @@
+# lean/ThetaLaws/Hex181.lean: build timing and axioms
+
+Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Elaborated on its own,
+`cd lean && lake env lean ThetaLaws/Hex181.lean`, on an M5 with 10 cores, at load average 5.65 4.31 3.37
+from other work, with a peak resident size of 2.5 GB:
+
+| Module | Content | Wall | CPU |
+|---|---|---|---|
+| Hex181 | law (181) on the lines of (19) at composite n: the primary β and their weights (−4/Nβ) = (−1)^{k/2}, Lipschitz's sine, Hecke's constant, the coefficients of S(v) for N ≤ 300 by decide +kernel, the norm and phase of the Poisson step at τ/2 with the sign (−1)^{t+M}, the classes mod 2, and the phase's hypotheses at every line of n = 7, 13, 19 and 91 by decide +kernel | 13.0 s | 13.8 s |
+
+Axioms (`#print axioms`):
+
+| Theorem | Axioms |
+|---|---|
+| primary, norm_mod4, weight_k, norm_gamma, c_odd, k_even, six_dvd, phase, class_zero, class_inj, norm_odd | propext, Classical.choice, Quot.sound |
+| psi_table, hecke_column, coefficients, models | none |
+
+Mutants, each in a copy of the module: j ≡ 5 for 1 (mod 6) in primary, 3 − B for 1 − B in norm_mod4,
+k ≡ 2 for 0 (mod 4) in weight_k, a swapped sign in psi_table, 2 − a for 3 − a in hecke_column, (−1)^a for
+(−1)^{a+c} in coefficients, 2r + 1 for 2r − 1 in norm_gamma, r² − r + 2 for r² − r + 1 in c_odd, c even
+and 3mt for 3m(t + M) in phase, M odd in class_zero, n even in class_inj, ¬(A even) for ¬(A, B even) in
+norm_odd, m % 5 for m % 3 in six_dvd, h even in k_even, and 1 + 2x for 1 − 2x in models. All sixteen fail
+to compile: twelve at omega or a rewrite, four at a counterexample by decide.
+
+Full build, `cd lean && lake build`: 184 jobs.

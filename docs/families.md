@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md). What is proved and checked is on [status.md](status.md) and [status2.md](status2.md).
 
-The 180 laws fall into eleven families. In each family one shape recurs over fields, curves and characters, and most of its laws share one proof. This page gives each family's shape, its most general laws, and the laws they contain. A contained law is a case of a more general one, but it keeps its number, as later laws, scripts and proofs cite it.
+The 181 laws fall into eleven families. In each family one shape recurs over fields, curves and characters, and most of its laws share one proof. This page gives each family's shape, its most general laws, and the laws they contain. A contained law is a case of a more general one, but it keeps its number, as later laws, scripts and proofs cite it.
 
 ## 1. L(1) as one theta square
 
@@ -22,12 +22,13 @@ $`\Phi`$ is a primitive ring class character of conductor $`N`$, built from prim
 | $`\mathbb Q(\sqrt{-3})`$ | (19), (180) | $`y^2 = x^3 + 1`$ | all | $`(b + \sqrt{-3})/(2N^2)`$ | $`c_\Phi`$, by $`\Phi(w)`$ |
 | | (19), (180) | $`y^2 = x^3 - 8`$ | all | $`\tau + \tfrac12`$ | $`12^{1/4}`$ |
 | | (19), (180) | $`y^2 = x^3 + 8`$ | weights $`(-4/k)`$ | $`\tau/4`$ | $`12^{1/4}`$ |
+| | (181) | $`y^2 = x^3 - 1`$ | all | $`\tau/2`$ | $`48^{1/4}`$ |
 | | (20) | $`x^3 + y^3 = 1`$ | as in (20) | as in (20) | $`9 \cdot 3^{1/4}/2`$ |
 | $`\mathbb Q(\sqrt{-7})`$ | (176), (179) | 49a1 | all | $`(b + \sqrt{-7})/(8N^2)`$ | $`28^{1/4}`$ |
 | $`d = 11, \ldots, 163`$ | (177), (180) | conductor $`d^2`$ | weights $`(-4/k)`$ | $`(b + \sqrt{-d})/(16N^2)`$ | $`d^{1/4}`$ |
 
 
-The squarefree laws (19), (158), (176), (177) and (178) take $`N = n`$. At every $`N`$, the line of $`\mathbb Q(\sqrt{-7})`$ is (179), with $`N`$ prime to 7 and even $`N`$ allowed, as 2 splits. Every other row except (20) is (180): for $`N`$ odd and prime to the discriminant, with $`b`$ as in each law with $`N`$ for $`n`$,
+The squarefree laws (19), (158), (176), (177), (178) and (181) take $`N = n`$. At every $`N`$, the line of $`\mathbb Q(\sqrt{-7})`$ is (179), with $`N`$ prime to 7 and even $`N`$ allowed, as 2 splits. Every other row except (20) and (181) is (180): for $`N`$ odd and prime to the discriminant, with $`b`$ as in each law with $`N`$ for $`n`$,
 
 ```math
 \text{(180)}\quad L(E \otimes \Phi, 1) = \frac{\pi\, \lvert \vartheta_\Phi(\tau) \rvert^2}{c\, N}
@@ -115,6 +116,6 @@ Central values at different weights, linked mod powers of $`p`$: (48)–(50) for
 
 Where a family covers some fields and not others:
 
-- Family 1 has one curve at $`\mathbb Q(\sqrt{-2})`$, $`\mathbb Q(\sqrt{-7})`$ and the five inert fields, but three or four at $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-3})`$, the twists by characters of 2-power conductor. (179) closes this at $`\mathbb Q(\sqrt{-7})`$, where 2 splits. At the inert fields the twists by $`-4`$, 8 and $`-8`$ are $`E \otimes \Phi`$ with $`\Phi`$ a ring class character of conductor $`2^a n`$, as $`\chi_D \circ N`$ is trivial on $`\mathbb Z`$. [inerttwists.py](../laws/inerttwists.py) finds no line for them at $`d = 11`$ and 19: at no $`\tau = (b + jn^2 + \sqrt{-d})/(2^e n^2)`$ with $`e \le 8`$ do the theta sums over $`k \bmod 8`$ match their lines, while those of (177) match to $`10^{-15}`$.
+- Family 1 has one curve at $`\mathbb Q(\sqrt{-2})`$, $`\mathbb Q(\sqrt{-7})`$ and the five inert fields, but four at $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-3})`$, the twists by characters of 2-power conductor; (181) is the fourth at $`\mathbb Q(\sqrt{-3})`$. (179) closes this at $`\mathbb Q(\sqrt{-7})`$, where 2 splits. At the inert fields the twists by $`-4`$, 8 and $`-8`$ are $`E \otimes \Phi`$ with $`\Phi`$ a ring class character of conductor $`2^a n`$, as $`\chi_D \circ N`$ is trivial on $`\mathbb Z`$. [inerttwists.py](../laws/inerttwists.py) finds no line for them at $`d = 11`$ and 19: at no $`\tau = (b + jn^2 + \sqrt{-d})/(2^e n^2)`$ with $`e \le 8`$ do the theta sums over $`k \bmod 8`$ match their lines, while those of (177) match to $`10^{-15}`$.
 - Family 2 at every character: the signs are known at quadratic $`\varphi`$ and, at a prime, at quartic and sextic $`\varphi`$. Families 1 and 5 give only $`\lvert \theta \rvert^2`$ elsewhere.
 - Family 2's elliptic products exist over $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(\sqrt{-2})`$ only.

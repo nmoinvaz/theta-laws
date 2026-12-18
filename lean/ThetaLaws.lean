@@ -5,6 +5,7 @@ import ThetaLaws.Expansion
 import ThetaLaws.Twist
 import ThetaLaws.Poisson
 import ThetaLaws.Composite19
+import ThetaLaws.Hex181
 import ThetaLaws.Congruences
 import ThetaLaws.Weights
 import ThetaLaws.TwoAdic
@@ -91,6 +92,17 @@ line of `u` has `m = ∏_{p ∤ u - 1} p`, `n' = n/m` and `β = mj + kn'(x + ω)
   and `cTw2_periodic`, `cTw2_comp` carry it to every `n` and line.
 * `chi4_odd_pair`, `s0_shift`: `(-4/k)(-4/l) = (-1)^{(k-l)/2}`, and the class of the Poisson variable of
   `T''_u` is shifted by `m` mod `2m`, which gives the factor `(-1)^t`.
+
+**Law (181)** (`ThetaLaws/Hex181.lean`, `proofs/composite-19.md`). On the same lines, `y² = x³ - 1` weighs `β`
+by `(-4/Nβ)`, and `θ_φ` is taken at `τ/2`:
+
+* `primary`, `norm_mod4`, `weight_k`: the primary `β` are those with `k` even and `j ≡ 1 (mod 6)`, of weight
+  `(-1)^{k/2}`.
+* `psi_table`, `hecke_column`, `coefficients`: Lipschitz's sine, Hecke's constant, and the coefficients of
+  `S(v) = Σ (-1)^{a+c} e((a² + 3c²)v)` for `N ≤ 300`.
+* `norm_gamma`, `c_odd`, `phase`: the norm and phase of the Poisson step at `τ/2`, which carries `(-1)^{t+M}`.
+* `class_zero`, `class_inj`, `norm_odd`: the classes mod 2 that turn the signs into `Θ(4v) - A(v)`.
+* `models`: the hypotheses of `phase` at every line of `n = 7, 13, 19, 91`.
 
 ## Not formalized
 

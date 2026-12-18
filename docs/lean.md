@@ -19,6 +19,7 @@ Lean does not check that a theorem's hypotheses can be met together; if nothing 
 - Gaussian: the hypotheses of the phases hold at $`m = 5`$, the models of `phase_odd_x` and `phase_even_sign`, and those of both cancellations at `cancel_models`.
 - GaussianTau: the hypotheses of `odd_weight`, `tau_phase`, `tau_mod4` and `tau_parities` hold at every line of three $`(N, b)`$ with $`b`$ even, by `tau_models`.
 - Powers: the hypotheses of `cong177`, `cong178`, `cong158` and `cong19` hold at every line of 19 $`(N, b)`$, by `models`, and the congruences with them.
+- Hex181: the hypotheses of `phase` hold at every line of $`n = 7`$, 13, 19 and 91, by `models`.
 - Sqrt7N: the hypotheses of `line_member`, `phase_even`, `phase_odd` and `line_phase` hold at every line of nine $`N`$, by `models`, and those of `norm_two` at the nine $`(N, b)`$ of `table_roots`.
 
 The other hypotheses are not shown consistent.
@@ -71,6 +72,10 @@ Shimura's transformation formula and its form for $`\theta_0(z) - \theta_0(4z)`$
 ## Law (19)
 
 [ThetaLaws.lean](../lean/ThetaLaws.lean) maps each theorem to its step of [cubic.md](../proofs/cubic.md): the norms and parities of the Poisson step, its phase, the $`(-2/N\beta)`$ weights, the constants $`c_\varphi`$, the orbit sums, and Hecke's Fourier coefficients term by term up to $`M = 200`$. Hecke's limit and expansion and Poisson summation are hypotheses. [Composite19.lean](../lean/ThetaLaws/Composite19.lean) carries the phase, the class weights and the $`(-2/N\beta)`$ table to the lines of composite $`n`$ of [composite-19.md](../proofs/composite-19.md). It also proves the fourth line's weights $`(2/N\beta) = \pm(-2/N\beta)`$, its expansion up to $`M = 200`$, and the shift of its Poisson phase.
+
+## Law (181)
+
+[Hex181.lean](../lean/ThetaLaws/Hex181.lean) maps each theorem to its step of the (181) section of [composite-19.md](../proofs/composite-19.md#law-181): when $`\beta`$ is primary and its weight $`(-4/N\beta) = (-1)^{k/2}`$, Lipschitz's sine, Hecke's constant, the coefficients of $`S(v)`$ for $`N \le 300`$, the norm $`N(\gamma) = nct^2 - bMt + nM^2`$ and the phase of the Poisson step at $`\tau/2`$ with its sign $`(-1)^{t+M}`$, and the classes mod 2 that make the sum $`\Theta(4v) - A(v)`$. `models` checks the phase's hypotheses at every line of four $`n`$. [lean_hex181.txt](../results/lean_hex181.txt) has the axioms, the build time and sixteen mutants, each of which fails.
 
 ## Law (176)
 
