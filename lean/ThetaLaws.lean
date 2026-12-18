@@ -16,6 +16,7 @@ import ThetaLaws.Congruent
 import ThetaLaws.Sqrt2
 import ThetaLaws.Sqrt7
 import ThetaLaws.Inert2
+import ThetaLaws.Gaussian
 
 /-!
 # The finite arithmetic behind law (19)
@@ -117,6 +118,13 @@ the Poisson step, the weight, the Gauss sum of `χ₋₇` mod `X⁷ - 1`, and th
 `ThetaLaws/Inert2.lean` proves the finite steps of the `L` line over the five fields of class number 1 where 2 is
 inert: the ideal of the Poisson step, its norm and phase mod `2m`, the multiplicativity of `(·/d)` and the weight,
 the Gauss sum of `χ_{-d}` mod `X^d - 1`, and the expansion's coefficients for `N ≤ 300`, at `d = 11, 19, 43, 67, 163`.
+
+## Law (178)
+
+`ThetaLaws/Gaussian.lean` proves the finite steps of the `L` line over `ℚ(i)`: the lines and when their elements are
+primary, the ideal of the Poisson step and its norms, the cancellation of the odd frequencies, the phases at `b` odd,
+at `b` even with the sign `(-1)^t` and over all `k, l` with the orbit of `iα`, the expansion's coefficients for
+`N ≤ 300` at the four curves and Hecke's constants.
 
 ## Laws (157)–(160) and (162)
 

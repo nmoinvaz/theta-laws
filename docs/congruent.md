@@ -4,7 +4,7 @@ Notation is on [notation.md](notation.md). What is proved, what is checked, the 
 
 Mod $`p`$, the integer in each $`\theta`$, Tunnell's count or $`\sqrt{Ш}`$, is a Taylor coefficient of the same theta constant at the same CM point. For (5), (6), (11) and (12) this is proved on the theta side, through Katz's comparison at a canonical level structure of level $`p^2`$. At $`np`$ it is, mod $`p`$, a Taylor coefficient of the theta twisted by $`(\cdot/n)`$ at $`\tau_n`$. So Tunnell's counts at every $`n`$ follow by CRT. Mod $`p^2`$, it is the Taylor coefficient of index $`p(p-1)/4`$, scaled by a power of the unit root of Frobenius. That is proved on the theta side too. (43) and (42) hold at every weight, exactly. The Taylor coefficients at $`i`$ and $`\sqrt{-3}`$ are square roots of the central values of $`\psi^{2k-1}`$ and its twists, as Rodriguez Villegas and Zagier found over $`\mathbb{Q}(\sqrt{-7})`$.
 
-Over $`\mathbb{Q}(i)`$, (24) and (25) put a quartic character in the theta of (3), as (22) and (23) put a sextic one on [cubes.md](cubes.md). The sums give $`Ш`$ of $`y^2 = x^3 \mp px`$ and $`y^2 = x^3 \mp p^3x`$, and mod $`p`$ their square roots are Taylor coefficients of $`\theta_3`$ and $`\theta_4`$ at $`i`$ of index $`(p-1)/8`$ and $`3(p-1)/8`$.
+Over $`\mathbb{Q}(i)`$, (24) and (25) put a quartic character in the theta of (3), as (22) and (23) put a sextic one on [cubes.md](cubes.md). The sums give $`Ш`$ of $`y^2 = x^3 \mp px`$ and $`y^2 = x^3 \mp p^3x`$, and mod $`p`$ their square roots are Taylor coefficients of $`\theta_3`$ and $`\theta_4`$ at $`i`$ of index $`(p-1)/8`$ and $`3(p-1)/8`$. (178) gives $`L(1)`$ at every ring class character of odd conductor, and with it the $`L`$-values of (3), (24) and (25).
 
 ## The congruent number curves
 
@@ -64,3 +64,33 @@ Let $`p \equiv 1 \pmod 8`$ be prime, with $`b`$, $`\tau_p`$ and $`\pi = \pi_p`$ 
 - At $`p \equiv 9 \pmod{16}`$, every term of (24) is 0: $`m`$ is odd, and the Taylor coefficients of $`\theta_3`$ at $`i`$ of odd index vanish.
 - $`U`$ and $`W`$ need no choice of fourth root, so their congruences fix their signs.
 - Ônishi proves, under BSD, that the order of Ш of $`y^2 = x^3 + \lambda x`$ over $`\mathbb{Q}(i)`$, for a Gaussian prime $`\lambda`$ of norm $`\ell \equiv 13 \pmod{16}`$, is the square of a Hurwitz-type number mod $`\ell`$. (24) and (25) are over $`\mathbb{Q}`$, at $`p \equiv 1 \pmod 8`$, and give the square root with its sign through theta Taylor coefficients.
+
+## Every character
+
+(178) gives $`L(1)`$ of $`y^2 = x^3 - x`$, $`y^2 = x^3 + x`$ and $`y^2 = x^3 \pm 2x`$, twisted by any ring class character of conductor $`n`$ built from primes $`\equiv 1 \pmod 4`$, as $`|S|^2`$ or $`|\theta|^2`$ at one CM point. At $`\varphi = (\cdot/n)`$ it gives the $`L(E_n, 1)`$ and $`L(E_{2n}, 1)`$ of (3), and at a quartic $`\varphi`$ mod $`p`$ the curves of (24) and (25).
+
+Let $`n`$ be squarefree with every prime $`\equiv 1 \pmod 4`$, $`b^2 \equiv -1 \pmod{n^2}`$, $`w = (b + i)/(16n^2)`$ and $`q = \prod_{p \mid n} q_p`$ with $`i \equiv b \pmod{q_p}`$. At primary $`\beta = a + ci`$, with $`a`$ odd, $`c`$ even and $`a + c \equiv 1 \pmod 4`$, $`\psi_\kappa(\beta) = i^{\kappa c/2}\, \beta`$ is the Hecke character of $`E_\kappa`$:
+
+| $`\kappa`$ | $`E_\kappa`$ | conductor |
+|---|---|---|
+| 0 | $`y^2 = x^3 - x`$ | 32 |
+| 1 | $`y^2 = x^3 - 2x`$ | 256 |
+| 2 | $`y^2 = x^3 + x`$ | 64 |
+| 3 | $`y^2 = x^3 + 2x`$ | 256 |
+
+For a character $`\varphi`$ of $`(\mathbb Z/n)^\times`$ nontrivial at each prime of $`n`$, let $`L(E_\kappa \otimes \varphi, s) = \sum_\beta \varphi(\bar\beta/\beta \bmod q)\, \psi_\kappa(\beta)\, N\beta^{-s}`$ over primary $`\beta`$ prime to $`n`$. Then:
+
+```math
+\begin{aligned}
+\text{(178)}\quad & L(E_0 \otimes \varphi, 1) = \frac{\pi\, |S_\varphi(w)|^2}{2n} \ \ (b \text{ odd}), \qquad L(E_3 \otimes \varphi, 1) = \frac{\pi\, |S_\varphi(w)|^2}{n} \ \ (b \text{ even}), \qquad S_\varphi(w) = \sum_{k \equiv 1 \ (4)} \varphi(k)\, e^{2\pi i k^2 w} \\
+& L(E_2 \otimes \varphi, 1) = \frac{\pi\, |\theta_\varphi(8w)|^2}{2\sqrt2\, n} \ \ (b \text{ odd}), \qquad L(E_1 \otimes \varphi, 1) = 0, \qquad \theta_\varphi(\tau) = \sum_{k \in \mathbb Z} \varphi(k)\, e^{2\pi i k^2 \tau}
+\end{aligned}
+```
+
+- $`S_\varphi`$ serves both parities. It is $`\tfrac12 \sum_{k \text{ odd}} \varphi(k)\, e^{2\pi i k^2 w}`$ at even $`\varphi`$ and $`\tfrac12 \sum_k (-4/k)\, \varphi(k)\, e^{2\pi i k^2 w}`$ at odd $`\varphi`$. Moving $`b`$ by $`n^2`$ moves $`w`$ by $`1/16`$ and turns $`E_0`$ into $`E_3`$.
+- With $`b`$ odd, $`8w = (b + i)/(2n^2)`$ is the $`\tau_n + \tfrac12`$ of (3). At odd $`\varphi`$ both sides of the $`E_2`$ line are 0.
+- At $`\varphi = (\cdot/n)`$, $`E_0 \otimes \varphi = E_n`$, and $`E_2 \otimes \varphi`$ is $`y^2 = x^3 + n^2x`$, isogenous to $`E_{2n}`$. At even $`\varphi`$, $`L(E_0 \otimes \varphi, 1) = \pi\, |\theta_\varphi(\tau_n)|^2/(4\sqrt2\, n)`$ too, with the $`\theta(\tau_n)`$ of (3) at $`\varphi = (\cdot/n)`$. That form is checked at 66 characters, not proved.
+- At the two quartic $`\varphi`$ mod a prime $`p`$, (178) gives $`L(1)`$ of $`y^2 = x^3 - px`$ and $`y^2 = x^3 - p^3x`$ at $`\kappa = 0`$, and of $`y^2 = x^3 + px`$ and $`y^2 = x^3 + p^3x`$ at $`\kappa = 2`$. Those are the $`S`$, $`S'`$, $`S^+`$ and $`S'^+`$ of (24) and (25). (178) also covers $`p \equiv 5 \pmod 8`$, where the quartic $`\varphi`$ are odd.
+- $`y^2 = x^3 - 2x`$ has rank 1, and each of its lines vanishes.
+- The proof is that of (177), line by line ([gaussian-lines.md](../proofs/gaussian-lines.md)). Over $`k \equiv l \equiv 1 \pmod 4`$ the odd frequencies of the Poisson sum cancel in pairs, and the rest run over the ideal of norm $`n`$ over $`b + i`$. The parity of $`b`$ decides whether the phase carries $`(-1)^t`$. The line sums expand by Lipschitz as $`\Theta(z/2)`$, 0, $`\Theta(z/2 + \tfrac12)`$ and $`\Theta(z + \tfrac12)`$ at $`\kappa = 0, 1, 2, 3`$.
+- [Guo, Ye and Yin](https://arxiv.org/abs/2505.13133) give $`\varphi = (\cdot/n)`$ for $`E_n`$ and $`E_{2n}`$. No source found gives (178).

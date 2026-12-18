@@ -1,0 +1,26 @@
+# lean/ThetaLaws/Gaussian.lean: build timing and axioms
+
+Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Elaborated on its own,
+`cd lean && lake env lean ThetaLaws/Gaussian.lean`, on an M5 with 10 cores, at load average 2.56 3.73 3.21
+from other work:
+
+| Module | Content | Wall | CPU |
+|---|---|---|---|
+| Gaussian | (178) over Q(i): the lines and when their elements are primary, the ideal nZ + β₀Z and the norms, the cancellation of odd M by ±α and by iα, the phases at b odd, at b even and over all k, l, the need for x odd and for (-1)^t, the four expansions for N ≤ 300 with Θ'(v) = Θ(2v + 1/2) by decide +kernel, Hecke's constants, the constants | 14.8 s | 16.0 s |
+
+Axioms (`#print axioms`):
+
+| Theorem | Axioms |
+|---|---|
+| even_mul_succ, odd_coeff, line_member, primary_line, line_weight, ideal_mul, ideal_norm, norm_two, odd_cancel, phase_odd, phase_even, pm_phase, orbit_cancel, phase_plain | propext, Classical.choice, Quot.sound |
+| odd_of_mul, plain_even | propext, Quot.sound |
+| odd_mul, mul_one_mod4, odd_not_primary, im_parity | propext |
+| phase_odd_x, phase_even_sign, cancel_models, expansion_coeffs, hecke_constants, exponent_line | none |
+
+Mutants, each in a copy of the module: m ≡ 3 for m ≡ 1 (mod 4) and x even for x odd in primary_line,
+m ≡ 3 (mod 4) and M even in odd_cancel, c odd for c even in phase_odd, phase_even without mt, b even and c
+odd in orbit_cancel, +n'M₁tR for -n'M₁tR in phase_plain, M for 2M in the last term of norm_two, 4c₃ for 2c₃
+and c₂ for c₁ in the expansion, and (2, 0) for (0, 0) in hecke_constants. All twelve fail to compile:
+the two with m ≡ 3 at a type, x even, M even and c odd at omega, phase_even at a rewrite, orbit_cancel at an unsolved goal, phase_plain
+and norm_two at grind, and the expansion and Hecke's constant at a counterexample by decide.
+phase_odd_x and phase_even_sign prove that the claims without x odd and without (-1)^t are false.
