@@ -115,6 +115,6 @@ Central values at different weights, linked mod powers of $`p`$: (48)–(50) for
 
 Where a family covers some fields and not others:
 
-- Family 1 has one curve at $`\mathbb Q(\sqrt{-2})`$, $`\mathbb Q(\sqrt{-7})`$ and the five inert fields, but three or four at $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-3})`$, the twists by characters of 2-power conductor. (179) closes this at $`\mathbb Q(\sqrt{-7})`$, where 2 splits.
+- Family 1 has one curve at $`\mathbb Q(\sqrt{-2})`$, $`\mathbb Q(\sqrt{-7})`$ and the five inert fields, but three or four at $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-3})`$, the twists by characters of 2-power conductor. (179) closes this at $`\mathbb Q(\sqrt{-7})`$, where 2 splits. At the inert fields the twists by $`-4`$, 8 and $`-8`$ are $`E \otimes \Phi`$ with $`\Phi`$ a ring class character of conductor $`2^a n`$, as $`\chi_D \circ N`$ is trivial on $`\mathbb Z`$. [inerttwists.py](../laws/inerttwists.py) finds no line for them at $`d = 11`$ and 19: at no $`\tau = (b + jn^2 + \sqrt{-d})/(2^e n^2)`$ with $`e \le 8`$ do the theta sums over $`k \bmod 8`$ match their lines, while those of (177) match to $`10^{-15}`$.
 - Family 2 at every character: the signs are known at quadratic $`\varphi`$ and, at a prime, at quartic and sextic $`\varphi`$. Families 1 and 5 give only $`\lvert \theta \rvert^2`$ elsewhere.
 - Family 2's elliptic products exist over $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(\sqrt{-2})`$ only.

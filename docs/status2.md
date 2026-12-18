@@ -130,6 +130,7 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | [sqrt2.py](../laws/sqrt2.py) | (157)–(159), (163), (164) | [sqrt2.txt](../results/sqrt2.txt) |
 | [sqrt7lines.py](../laws/sqrt7lines.py) | (176) at every character, each step of its proof, and the reduction of the identity for $`B(1, p)`$ | [sqrt7lines.txt](../results/sqrt7lines.txt) |
 | [inert2lines.py](../laws/inert2lines.py) | (177) at every character and each step of its proof, at the five fields where 2 is inert | [inert2lines.txt](../results/inert2lines.txt) |
+| [inerttwists.py](../laws/inerttwists.py) | a search for lines of the twists of (177)'s curve by $`-4`$, 8 and $`-8`$, at $`d = 11`$ and 19; it finds none, and finds (177)'s | [inerttwists.txt](../results/inerttwists.txt) |
 | [gaussianlines.py](../laws/gaussianlines.py) | (178) at every character and each step of its proof, at $`y^2 = x^3 \mp x`$ and $`y^2 = x^3 \mp 2x`$ | [gaussianlines.txt](../results/gaussianlines.txt) |
 | [gaussiantau.py](../laws/gaussiantau.py) | the $`\theta(\tau_n)`$ form of (178) at even characters and each step of its proof, at every conductor of (180) | [gaussiantau.txt](../results/gaussiantau.txt) |
 | [sqrt7conductors.py](../laws/sqrt7conductors.py) | (179) at every primitive character, each step of its proof, and the even twists of 49a1 | [sqrt7conductors.txt](../results/sqrt7conductors.txt) |

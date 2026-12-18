@@ -1,0 +1,27 @@
+d = 11, E (control): the lines give L at (·/n) at 5 of 5 n
+d = 11, E (control), E_D(𝔟_u) + E_D(𝔟_(−u)): 142 lines; exact at 0 of 34 τ; best at e = 4, j = 0, residual 2.9e-01, σ₂/σ₁ = 5.3e-01
+d = 11, E (control), E_D(𝔟_u) − E_D(𝔟_(−u)): 142 lines; exact at 3 of 34 τ; best at e = 6, j = 2, residual 1.5e-15, σ₂/σ₁ = 1.3e-15
+d = 11, E⁽⁻¹⁾: the lines give L at (·/n) at 5 of 5 n
+d = 11, E⁽⁻¹⁾, E_D(𝔟_u) + E_D(𝔟_(−u)): 142 lines; exact at 0 of 34 τ; best at e = 4, j = 0, residual 2.0e-01, σ₂/σ₁ = 2.8e-01
+d = 11, E⁽⁻¹⁾, E_D(𝔟_u) − E_D(𝔟_(−u)): 142 lines; exact at 0 of 34 τ; best at e = 8, j = 10, residual 4.6e-01, σ₂/σ₁ = 4.5e-01
+d = 11, E⁽²⁾: the lines give L at (·/n) at 5 of 5 n
+d = 11, E⁽²⁾, E_D(𝔟_u) + E_D(𝔟_(−u)): 142 lines; exact at 0 of 34 τ; best at e = 1, j = 0, residual 3.7e-01, σ₂/σ₁ = 6.5e-01
+d = 11, E⁽²⁾, E_D(𝔟_u) − E_D(𝔟_(−u)): 142 lines; exact at 0 of 34 τ; best at e = 5, j = 0, residual 2.7e-01, σ₂/σ₁ = 4.2e-01
+d = 11, E⁽⁻²⁾: the lines give L at (·/n) at 5 of 5 n
+d = 11, E⁽⁻²⁾, E_D(𝔟_u) + E_D(𝔟_(−u)): 142 lines; exact at 0 of 34 τ; best at e = 5, j = 0, residual 2.7e-01, σ₂/σ₁ = 4.7e-01
+d = 11, E⁽⁻²⁾, E_D(𝔟_u) − E_D(𝔟_(−u)): 142 lines; exact at 0 of 34 τ; best at e = 8, j = 12, residual 4.9e-01, σ₂/σ₁ = 3.7e-01
+d = 19, E (control): the lines give L at (·/n) at 5 of 5 n
+d = 19, E (control), E_D(𝔟_u) + E_D(𝔟_(−u)): 114 lines; exact at 0 of 34 τ; best at e = 7, j = 6, residual 2.4e-01, σ₂/σ₁ = 8.5e-01
+d = 19, E (control), E_D(𝔟_u) − E_D(𝔟_(−u)): 114 lines; exact at 3 of 34 τ; best at e = 4, j = 0, residual 1.3e-15, σ₂/σ₁ = 1.0e-15
+d = 19, E⁽⁻¹⁾: the lines give L at (·/n) at 5 of 5 n
+d = 19, E⁽⁻¹⁾, E_D(𝔟_u) + E_D(𝔟_(−u)): 114 lines; exact at 0 of 34 τ; best at e = 4, j = 0, residual 1.7e-01, σ₂/σ₁ = 4.6e-01
+d = 19, E⁽⁻¹⁾, E_D(𝔟_u) − E_D(𝔟_(−u)): 114 lines; exact at 0 of 34 τ; best at e = 7, j = 0, residual 3.2e-01, σ₂/σ₁ = 5.2e-01
+d = 19, E⁽²⁾: the lines give L at (·/n) at 5 of 5 n
+d = 19, E⁽²⁾, E_D(𝔟_u) + E_D(𝔟_(−u)): 114 lines; exact at 0 of 34 τ; best at e = 7, j = 5, residual 2.6e-01, σ₂/σ₁ = 9.5e-01
+d = 19, E⁽²⁾, E_D(𝔟_u) − E_D(𝔟_(−u)): 114 lines; exact at 0 of 34 τ; best at e = 5, j = 0, residual 3.2e-01, σ₂/σ₁ = 1.7e-01
+d = 19, E⁽⁻²⁾: the lines give L at (·/n) at 5 of 5 n
+d = 19, E⁽⁻²⁾, E_D(𝔟_u) + E_D(𝔟_(−u)): 114 lines; exact at 0 of 34 τ; best at e = 7, j = 6, residual 2.5e-01, σ₂/σ₁ = 8.0e-01
+d = 19, E⁽⁻²⁾, E_D(𝔟_u) − E_D(𝔟_(−u)): 114 lines; exact at 0 of 34 τ; best at e = 7, j = 6, residual 3.0e-01, σ₂/σ₁ = 3.5e-01
+real 6.94
+user 39.23
+sys 0.33
