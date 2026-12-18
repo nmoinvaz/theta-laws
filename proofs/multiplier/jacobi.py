@@ -7,7 +7,7 @@ Lean's semantics (Int.emod, Nat.natAbs), and checks that a corrupted copy of eac
 
 It then checks Shimura's multipliers as Law2.lean, Law3.lean and Law8.lean state them: laws (2) and (3), even, at
 every primary x + yi with gcd(x, y) = 1 in a box, and both lines of law (8) at every primary q* = s + tω with
-gcd(s, t) = 1 in a box.
+gcd(s, t) = 1 in a box. Last, Law16.lean's matrix of Step 3 and constants of Step 6.
 """
 
 from math import gcd
@@ -184,6 +184,54 @@ def main():
                    and J(2, n) == two == (-1 if y % 4 == 2 else 1) and j == (two * x, two * y))
             bad += j == pi
     print(f"primary x + yi with |x|, |y| <= {R}: {ok} of {tot}, d' < 0 at {neg}; control, j(γ') = π_n: {bad} of {tot}")
+    assert ok == tot and bad < tot
+
+    print()
+    print("Part 2c. Law (16), Step 3: γ integral, det 1, cτ_n + d = e π_p², γτ_n = τ_n/p², (d/n) = 1, Law16.lean")
+    tot = ok = bad = 0
+    for n in (1, 5, 13, 17, 25, 29, 37, 65, 85):
+        for p in (5, 13, 17, 29, 37, 41):
+            if gcd(n, p) != 1:
+                continue
+            N2 = (n * p) ** 2
+            reps = [(x, y) for x in range(-7, 8) for y in range(-7, 8) if x * x + y * y == p and x % 2 == 1]
+            for b in range(0, 2 * N2, 2):
+                if (b * b + 1) % N2:
+                    continue
+                k = (b * b + 1) // N2
+                for x, y in reps:
+                    if (x + b * y) % p:
+                        continue
+                    u = (x + b * y) // p
+                    a0 = u * u - n * n * k * y * y
+                    for e in (1, -1):
+                        a, beta, c = e * a0, -(e * x * y * k), 4 * e * n * n * x * y
+                        d = e * (x * x - y * y - 2 * b * x * y)
+                        lhs = (p * p * (a * b + 2 * n * n * beta), p * p * a)
+                        rhs = mul((e * (x * x - y * y), e * 2 * x * y), (b, 1))
+                        tot += 1
+                        ok += (x * x - y * y + 2 * b * x * y == p * p * a0 and a * d - beta * c == 1
+                               and (2 * e * x * y * b + d, 2 * e * x * y) == (e * (x * x - y * y), e * 2 * x * y)
+                               and lhs == rhs and J(d, n) == 1)
+                        db = e * (x * x - y * y + 2 * b * x * y)
+                        bad += a * db - beta * c == 1
+    print(f"(n, p, b, π_p, e) with n <= 85, p <= 41: {ok} of {tot}; control, d with +2bxy: det 1 at {bad} of {tot}")
+    assert ok == tot and bad < tot
+
+    print("Part 2d. Law (16), Step 6: 2^m (-1)^m ((1 + r)/p) ≡ r^m (mod p) at r² ≡ -1, Law16.lean")
+    tot = ok = bad = 0
+    for p in range(5, 400, 4):
+        if len(factor(p)) != 1 or max(factor(p).values()) != 1:
+            continue
+        m = (p - 1) // 4
+        for r in range(p):
+            if (r * r + 1) % p:
+                continue
+            eps = J(1 + r, p)
+            tot += 1
+            ok += (pow(2, m, p) * (-1) ** m * eps - pow(r, m, p)) % p == 0
+            bad += (pow(2, m, p) * eps - pow(r, m, p)) % p == 0
+    print(f"(p, r), p ≡ 1 (mod 4) prime < 400: {ok} of {tot}; control, without (-1)^m: {bad} of {tot}")
     assert ok == tot and bad < tot
 
     print()

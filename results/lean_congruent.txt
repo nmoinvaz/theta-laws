@@ -2,7 +2,7 @@
 
 Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Each module elaborated on its own,
 `cd lean && lake env lean ThetaLaws/Congruent/<Module>.lean`, one at a time, on an M5 with 10 cores, at load
-average 7.61 4.77 3.97:
+average 7.61 4.77 3.97, and Law16 at 5.14 4.46 4.03:
 
 | Module | Content | Wall | CPU |
 |---|---|---|---|
@@ -10,12 +10,14 @@ average 7.61 4.77 3.97:
 | Law2 | (2): matrix, (c/d), root, multiplier π_n | 24.7 s | 37.3 s |
 | Law3 | (3), even: γ', (c/d') = (c/d)(2/n), multiplier (2/n) π_n | 11.6 s | 17.3 s |
 | Law8 | (8): matrix, (c/abs d), Shimura's sign, multiplier q*; at τ + ½, γ' and (-2/p) q* | 27.9 s | 68.0 s |
-| total | | 65 s | 124 s |
+| Law16 | (16): the matrix of Step 3 and (d/n) = 1; the constants of Step 6 | 1.0 s | 1.5 s |
+| total | | 66 s | 126 s |
 
 No `decide +kernel` checks: the time is in case splits over signs and residues mod 8 and 12. Mutants that flip
 Shimura's sign, the branch of the root, or (-2/p) to (2/p) or (-1/p), that change the sign of δ in γ' of (8),
-that drop (2/n) from (3) or take d + c/2 for d - c/2, and that take T^{1/2} on both sides in γ' of (3), fail to
-compile. `lake build ThetaLaws.Congruent` builds all four modules and the aggregator.
+that drop (2/n) from (3) or take d + c/2 for d - c/2, that take T^{1/2} on both sides in γ' of (3), and that flip
+the sign of β or of 2bxy in γ of (16), take n ≡ 3 (mod 4), or drop (-1)^m from Step 6, fail to compile.
+`lake build ThetaLaws.Congruent` builds all five modules and the aggregator.
 
 #print axioms (lake env lean ThetaLaws/Congruent.lean):
 
@@ -32,3 +34,7 @@ compile. `lake build ThetaLaws.Congruent` builds all four modules and the aggreg
 'ThetaLaws.Congruent.half_even' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruent.half_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruent.law8_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruent.law16_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruent.law16_dn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruent.law16_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruent.law16_quartic_i' depends on axioms: [propext, Classical.choice, Quot.sound]

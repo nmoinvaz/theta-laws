@@ -15,6 +15,11 @@ Part 2b. Law (3), even: at w = τ_n + 1/2, d' = d - c/2, Shimura's (c/d') = (c/d
 j(γ') = (2/n) π_n, Law3.lean's statement
 primary x + yi with |x|, |y| <= 40: 662 of 662, d' < 0 at 194; control, j(γ') = π_n: 336 of 662
 
+Part 2c. Law (16), Step 3: γ integral, det 1, cτ_n + d = e π_p², γτ_n = τ_n/p², (d/n) = 1, Law16.lean
+(n, p, b, π_p, e) with n <= 85, p <= 41: 784 of 784; control, d with +2bxy: det 1 at 0 of 784
+Part 2d. Law (16), Step 6: 2^m (-1)^m ((1 + r)/p) ≡ r^m (mod p) at r² ≡ -1, Law16.lean
+(p, r), p ≡ 1 (mod 4) prime < 400: 74 of 74; control, without (-1)^m: 30 of 74
+
 Part 3. Law (8) at τ: (c/|d|) = sign s and Shimura's (c/d) sign(2s - t) q* = q*, Law8.lean's statement
 Part 4. Law (8) at τ + 1/2: Shimura's (c/d') sign(a) = (-2/p), d' = a² - 3t₁² ≡ 1 (mod 4)
 primary q* with |s|, |t| <= 40: 497, of which 270 have N(q*) prime

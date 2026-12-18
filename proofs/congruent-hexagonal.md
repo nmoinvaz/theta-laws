@@ -289,6 +289,8 @@ The scripts in [proofs/np](np) check each step, output in [proofs_np.txt](../res
 
 $`a_N = +(A-2B)_N`$ and $`a'_N = +(C-2D)_N`$ at all 344 cases.
 
+[Congruent/Law16.lean](../lean/ThetaLaws/Congruent/Law16.lean) proves the matrix of Step 3, with $`(d/n) = 1`$, and the constants of Step 6, with the laws of the Jacobi symbol, Euler's criterion and the second supplement as hypotheses.
+
 ## The U and W congruences of (24) and (25)
 
 Let $`p \equiv 1 \pmod 8`$, $`m = (p-1)/8`$, $`\varphi = (\cdot/\pi_p)_4`$, and notation as in the proof of (5), with $`\mathfrak P`$ over $`\bar\pi_p`$. $`U`$ and $`W`$ are the theta quotients of (24) and (25).

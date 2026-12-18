@@ -2,9 +2,10 @@ import ThetaLaws.Congruent.Jacobi
 import ThetaLaws.Congruent.Law2
 import ThetaLaws.Congruent.Law3
 import ThetaLaws.Congruent.Law8
+import ThetaLaws.Congruent.Law16
 
 /-!
-# Shimura's multipliers of laws (2), (3) and (8)
+# Shimura's multipliers of laws (2), (3) and (8), and the matrix of (16)
 
 Core Lean only, no Mathlib. `proofs/congruent-hexagonal.md` proves laws (2) and (8), and the even line of (3), by moving `τ` to a point where
 `θ₀` is known, with a matrix `γ ∈ Γ₀(4)` and Shimura's multiplier `j(γ) = (c/d) ε_d⁻¹ √(cτ + d)`. Shimura's
@@ -31,6 +32,16 @@ symbols by reciprocity, the branch of the root, and that the multiplier comes ou
 * `law3_even_multiplier`: `d' = d - c/2 ≡ d (mod 4)`, `c(1 + i)/2 + d' = s π_n²`, `(2/n) = -1` exactly when
   `y ≡ 2 (mod 4)`, and `ε_d⁻¹ (c/d') √(s π_n²) = (2/n) π_n`, so `θ₀(w) = (2/n) π_n θ₄(i)`.
 
+**Law (16), theta side, Steps 3 and 6** (`ThetaLaws/Congruent/Law16.lean`), `N = np`, `N² ∣ b² + 1`,
+`π_p = x + yi`, `p ∣ x + by`, `e = ±1`:
+
+* `law16_matrix`: `γ = (e a₀, -e xy k; 4e n² xy, e(x² - y² - 2bxy))` with `x² - y² + 2bxy = p² a₀` and
+  `b² + 1 = n²p² k` is integral of determinant 1, `c ≡ 0 (mod 4n²)`, `cτ_n + d = e π_p²`, and `γτ_n = τ_n/p²`.
+* `law16_dn`: `(d/n) = 1` for `n ≡ 1 (mod 4)` prime to `p`, as `d ≡ e(x - by)² (mod n)`.
+* `law16_constants`: `2^m δ_p ≡ r^m (mod p)` from `r² ≡ -1`, Euler's criterion for `(1 + r)/p` and
+  `2^{2m} ≡ (-1)^m`, all as stated congruences.
+* `law16_quartic_i`: `(np - 1)/4 ≡ (n - 1)/4 + (p - 1)/4 (mod 4)`, so `(i/π_N)_4 = (i/π_n)_4 i^m`.
+
 **Law (8)** (`ThetaLaws/Congruent/Law8.lean`), `q* = s + tω`, `s` odd, `t` even, `s + t ≡ 1 (mod 3)`, `t ≠ 0`:
 
 * `law8_matrix`: from `2ν q̄*² = b + √-3`, `q*² = cτ₀ + d` with `c = t(2s - t) ≡ 0` and `d = s(s - 2t) ≡ 1 (mod 4)`,
@@ -52,7 +63,7 @@ as a residue), `of_residue_int`, `coprime_of_lin`, `three` (`(3/m)` from `m mod 
 supplements, reciprocity, and `±1` on `a` prime to `n` (Ireland and Rosen, Ch. 5, §2). No model is built: one
 would be a proof of quadratic reciprocity. `proofs/multiplier/jacobi.py` checks each law against `(a/n)` defined
 from Legendre symbols, with a corrupted copy of each that fails, and checks the five multiplier statements at
-every primary `x + yi` and `q*` in a box.
+every primary `x + yi` and `q*` in a box, and the matrix and constants of (16) at 784 and 74 cases.
 
 ## Not formalized
 
@@ -61,6 +72,7 @@ every primary `x + yi` and `q*` in a box.
 * That `γ` maps `i/2` to `τ_n` and `τ₀` to `τ`: Lean proves the integer identities the map rests on, not the
   Möbius action on `ℍ`.
 * The rest of law (3): Poisson summation, the Fricke relation, Guo–Ye–Yin's formula and Tunnell's theorem.
+* The rest of law (16): Katz's comparison, the period step, and the lemma `P_{np} = (π_n(r)/p) P_n P_p`.
 -/
 
 namespace ThetaLaws.Congruent
@@ -78,5 +90,9 @@ namespace ThetaLaws.Congruent
 #print axioms half_even
 #print axioms half_odd
 #print axioms law8_half
+#print axioms law16_matrix
+#print axioms law16_dn
+#print axioms law16_constants
+#print axioms law16_quartic_i
 
 end ThetaLaws.Congruent
