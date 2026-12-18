@@ -18,7 +18,8 @@ $`\Phi`$ is a primitive ring class character of conductor $`N`$, built from prim
 | | (178), (180) | $`y^2 = x^3 + 2x`$ | $`k \equiv 1 \pmod 4`$ | $`(b + i)/(16N^2)`$, $`b`$ even | 1 |
 | | (178), (180) | $`y^2 = x^3 + x`$ | all | $`(b + i)/(2N^2)`$, $`b`$ odd | $`2\sqrt2`$ |
 | | (178), (180) | $`y^2 = x^3 - x`$, $`\Phi`$ even | all | $`(b + i)/(2N^2)`$, $`b`$ even | $`4\sqrt2`$ |
-| $`\mathbb Q(\sqrt{-2})`$ | (158), (180) | the curve of (158), $`y^2 = x^3 + 4x^2 + 2x`$ | as in (158) | $`(b + \sqrt{-2})/(2N^2)`$ | $`2^{3/4}`$ |
+| $`\mathbb Q(\sqrt{-2})`$ | (158), (180) | $`y^2 = x^3 - 4x^2 + 2x`$ | all | $`(b + \sqrt{-2})/(2N^2)`$, $`b`$ odd | $`2^{3/4}`$ |
+| | (158), (180) | $`y^2 = x^3 + 4x^2 + 2x`$, the curve of (158) | weights $`(-4/k)`$ | $`\tau/4`$ | $`2^{3/4}`$ |
 | $`\mathbb Q(\sqrt{-3})`$ | (19), (180) | $`y^2 = x^3 + 1`$ | all | $`(b + \sqrt{-3})/(2N^2)`$ | $`c_\Phi`$, by $`\Phi(w)`$ |
 | | (19), (180) | $`y^2 = x^3 - 8`$ | all | $`\tau + \tfrac12`$ | $`12^{1/4}`$ |
 | | (19), (180) | $`y^2 = x^3 + 8`$ | weights $`(-4/k)`$ | $`\tau/4`$ | $`12^{1/4}`$ |
@@ -116,6 +117,6 @@ Central values at different weights, linked mod powers of $`p`$: (48)–(50) for
 
 Where a family covers some fields and not others:
 
-- Family 1 has one curve at $`\mathbb Q(\sqrt{-2})`$, $`\mathbb Q(\sqrt{-7})`$ and the five inert fields, but four at $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-3})`$, the twists by characters of 2-power conductor; (181) is the fourth at $`\mathbb Q(\sqrt{-3})`$. (179) closes this at $`\mathbb Q(\sqrt{-7})`$, where 2 splits. At the inert fields the twists by $`-4`$, 8 and $`-8`$ are $`E \otimes \Phi`$ with $`\Phi`$ a ring class character of conductor $`2^a n`$, as $`\chi_D \circ N`$ is trivial on $`\mathbb Z`$. [inerttwists.py](../laws/inerttwists.py) finds no line for them at $`d = 11`$ and 19: at no $`\tau = (b + jn^2 + \sqrt{-d})/(2^e n^2)`$ with $`e \le 8`$ do the theta sums over $`k \bmod 8`$ match their lines, while those of (177) match to $`10^{-15}`$.
+- Family 1 has every quadratic twist of 2-power conductor at $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-2})`$, $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(\sqrt{-7})`$. That is four curves at $`\mathbb Q(i)`$, with the quartic twists, two at $`\mathbb Q(\sqrt{-2})`$, where the twist by $`-8`$ is that of the field, four at $`\mathbb Q(\sqrt{-3})`$ with (181), and (179) at $`\mathbb Q(\sqrt{-7})`$, where 2 splits. Over $`\mathbb Q(\sqrt{-3})`$ the cubic twists by 2, such as $`y^2 = x^3 + 4`$, have no line, apart from $`x^3 + y^3 = 1`$, which is $`y^2 = x^3 + 16`$, in (20). At the five inert fields one curve has a line. There the twists by $`-4`$, 8 and $`-8`$ are $`E \otimes \Phi`$ with $`\Phi`$ a ring class character of conductor $`2^a n`$, as $`\chi_D \circ N`$ is trivial on $`\mathbb Z`$. [inerttwists.py](../laws/inerttwists.py) finds no line for them at $`d = 11`$ and 19: at no $`\tau = (b + jn^2 + \sqrt{-d})/(2^e n^2)`$ with $`e \le 8`$ do the theta sums over $`k \bmod 8`$ match their lines, while those of (177) match to $`10^{-15}`$.
 - Family 2 at every character: the signs are known at quadratic $`\varphi`$ and, at a prime, at quartic and sextic $`\varphi`$. Families 1 and 5 give only $`\lvert \theta \rvert^2`$ elsewhere.
 - Family 2's elliptic products exist over $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(\sqrt{-2})`$ only.
