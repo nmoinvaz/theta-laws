@@ -1,4 +1,4 @@
-"""Laws 165–167: the central values of every odd power of E's character over Q(√−2), from Maass derivatives.
+"""Laws 165–167 and 170: the central values of every odd power of E's character over Q(√−2), from Maass derivatives.
 
 Let n, b, λ = x + y√−2, τ, w, θ(τ), Θ_n(w), c = 4^k₁ 2^k₃ and σ be those of law (158), and T, T' those of (159) and
 (163). Let ∂_κ^r = ∂_(κ+2r−2) ⋯ ∂_κ with ∂_κ = (1/2πi) d/dw − κ/(4π Im w), so that on e(νw) it is
@@ -17,6 +17,8 @@ with θ(w/2) and T(w/2) read as functions of w. Let φ_j = ψ_E^(2j+1) ⊗ (χ_(
     (167) with the sign of m fixed by ϑ^(j) = m √(u c/2^((9j − 3δ)/2)) θ₄(√−2)^(2j+1) λ^j √λ, principal roots: at
           every prime p ≡ 1, 3 mod 8, split in Q(√−2), with p ∤ n, m(j + p − 1) ≡ a_p m(j) mod p for j ≥ 1, where
           a_p is the trace of Frobenius of E, ≡ its Hasse invariant
+    (170) at every inert p, with R(j) = m (p⌊j/(p+1)⌋)!/j!, p-integral by (166): R(j + p + 1) ≡ n m_1(p + 1) R(j) mod
+          p for j ≥ 0, with m_1 the m of n = 1, from (168)
 
 j = 0 is the L line of (158) with m² = Ш, j = 1 is (159) and (163), and j = 2 is (164).
 
@@ -25,7 +27,7 @@ j ≤ 50 and small n, where floating point cannot tell an integer, and checks (1
 
 Controls: in (165), σ = 1 and λ̄ for λ in the square line, the factor 1 + δ dropped in the L line, and the other
 seven characters ε_E^(0,1) ε(β) (Nβ/n) β^(2j+1) in the L line; in (166), the same bound at the split primes 3, 11,
-17, 19, 41, 43; in (167), −a_p for a_p, and j = 0.
+17, 19, 41, 43; in (167), −a_p for a_p, and j = 0; in (170), the factor n dropped.
 
 usage: uv run --with numpy --with cypari2 --with mpmath python laws/sqrt2_weights.py [--max 300] [--max-j 7]
        [--hp-j 50] [--jobs 4]
@@ -247,6 +249,32 @@ def main():
           f"{kum['zero']} with m(j) ≡ 0; "
           f"at j = 0 (control): {kum['j0']} of {kum['j0n']}; a_p mod p = "
           f"{', '.join(f'{frob(p)} at {p}' for p in SPLIT)}")
+    from inert_taylor import bound, unit
+    from sqrt2_recursion import mseq
+    from fractions import Fraction
+    m1 = mseq(args.hp_j + 2)
+    ss = dict(n=0, ok=0, ctl=0, ctl_n=0)
+    for p in INERT:
+        C = m1[p + 1] % p
+        for n, out in res:
+            R = []
+            for j in range(args.hp_j + 1):
+                m = out[j][1]
+                if m == 0 or vp(m, p) > bound(j, p):
+                    R.append(0)
+                    continue
+                t = j // (p + 1)
+                R.append(unit(Fraction(m), p) * unit(Fraction(math.factorial(p * t)), p)
+                         * pow(unit(Fraction(math.factorial(j)), p), p - 2, p) % p)
+            for j in range(args.hp_j - p):
+                ss["n"] += 1
+                ss["ok"] += (R[j + p + 1] - n * C * R[j]) % p == 0
+                if R[j] and n % p != 1:
+                    ss["ctl_n"] += 1
+                    ss["ctl"] += (R[j + p + 1] - C * R[j]) % p == 0
+    print(f"(170) p = {', '.join(map(str, INERT))}, j + p + 1 ≤ {args.hp_j}: R(j + p + 1) ≡ n m_1(p + 1) R(j) mod p at "
+          f"{ss['ok']} of {ss['n']} (j, p, n, b); the factor n dropped (control): {ss['ctl']} of {ss['ctl_n']} with "
+          f"n ≢ 1 mod p")
     first = sorted({n: out for n, out in res}.items())[:4]
     for j in (5, 7, 13, 23, 25, 29):
         if j <= args.hp_j:

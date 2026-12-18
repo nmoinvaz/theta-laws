@@ -1,0 +1,6 @@
+(168) m(j) = q_⌊j/2⌋(1) for j ≤ 60, against ϑ^(j) at n = 1 in mpmath at 220 digits: 61 of 61, within 2.2e-173; Ω term dropped (control): 0 of the 57 with j ≥ 4
+      m(j), j = 0..23: 1, 1, -1, 1, -1, -5, -19, 7, 17, -71, 215, -1535, 1007, -1469, -27307, -51065, 489185, 1293745, 2399471, 362689, 43141535, -161851445, 858649085, 1563834055
+(168) L line at n = 1, j ≤ 10: 11 of 11; other characters (control): 0
+(167) at n = 1 from (168), 54 split p < 600, 1 ≤ j ≤ 600 + 1 − p: 16820 of 16820; −a_p (control) 0 of the 16576 with m(j) ≢ 0; j = 0 (control): 0 of 54
+(166) at n = 1 from (168), 54 inert p < 600, j ≤ 600: v_p(m) equal to the bound at 32103, above at 351, below at 0
+(169) at the 77 odd p < 400: 77 of 77; δ = 0 (control) 0; h + 1 for h (control) 0; m(p) ≡ 0 at 42 of 42 inert p and ≡ a_p at 35 of 35 split p; at inert p, m(p + 1) ≡ 2 q_h'(1) at 42

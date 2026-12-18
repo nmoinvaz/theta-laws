@@ -1,0 +1,10 @@
+(171) D = −3, b_n(0), j ≤ 601, 23 inert p < 200: 2323 (j, p) with S ≠ 0; below the bound at 0, above at 35, the exactness rule at 2323; one ratio R(j + p + 1)/R(j) at 23 of 23 p, over 1924 pairs; the next period (control): 8 of 1901; S for R (control): 54 of 1957
+      C_p: 3 at 5, 2 at 11, 3 at 17, 18 at 23, 13 at 29, 34 at 41, 11 at 47, 51 at 53
+(171) D = −3, c_n(0), j ≤ 601, 23 inert p < 200: 2300 (j, p) with S ≠ 0; below the bound at 0, above at 31, the exactness rule at 2300; one ratio R(j + p + 1)/R(j) at 23 of 23 p, over 1909 pairs; the next period (control): 77 of 1886; S for R (control): 38 of 1934
+      C_p: 3 at 5, 2 at 11, 3 at 17, 18 at 23, 13 at 29, 34 at 41, 11 at 47, 51 at 53
+(171) D = −4, Romik's d(n), j ≤ 600, 24 inert p < 200: 3624 (j, p) with S ≠ 0; below the bound at 0, above at 47, the exactness rule at 3624; one ratio R(j + p + 1)/R(j) at 24 of 24 p, over 3027 pairs; the next period (control): 173 of 3003; S for R (control): 146 of 3068
+      C_p: 1 at 3, 6 at 7, 7 at 11, 2 at 19, 18 at 23, 10 at 31, 18 at 43, 31 at 47
+(171) D = −7, B(2n + 1), j ≤ 600, 23 inert p < 200: 6923 (j, p) with S ≠ 0; below the bound at 0, above at 23, the exactness rule at 6923; one ratio R(j + p + 1)/R(j) at 23 of 23 p, over 5899 pairs; the next period (control): 741 of 5876; S for R (control): 251 of 5917
+      C_p: 1 at 3, 4 at 5, 3 at 13, 13 at 17, 2 at 19, 2 at 31, 6 at 41, 13 at 47
+(171) D = −8, m(j) of (168), j ≤ 600, 25 inert p < 200: 15025 (j, p) with S ≠ 0; below the bound at 0, above at 236, the exactness rule at 15025; one ratio R(j + p + 1)/R(j) at 25 of 25 p, over 12334 pairs; the next period (control): 1140 of 12309; S for R (control): 343 of 12539
+      C_p: 1 at 5, 3 at 7, 6 at 13, 4 at 23, 16 at 29, 1 at 31, 26 at 37, 38 at 47
