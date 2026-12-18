@@ -327,7 +327,7 @@ def main():
             line = f"E ⊗ φ at τ, φ(w) = 1 at {c['kinds'][0]} and φ(w) = ω at {c['kinds'][1]}"
         print(f"(19) {line}, primes p ≡ 1 mod 3 below {top}: {c['ok']} of {c['n']} characters ({c['odd']} odd, both "
               f"sides 0), with θ_φ̄ (control) at {c['ctl']} of the {c['cplx']} even φ ≠ φ̄; worst functional "
-              f"equation 1e{c['feq']:.0f}; Hecke step at {c['hecke']}"
+              f"equation 2^{c['feq']:.0f}; Hecke step at {c['hecke']}"
               + ("" if twist else f"; at the {c['nz']} φ with φ(w) = ω²: θ_φ(τ) = 0 at {c['zero']}, Hecke step "
                  f"= 3/2·L(χ', 1) at {c['w2']}, with L = 0 at {c['ev'][1]} of the {c['ev'][0]} even φ and ≠ 0 at "
                  f"{c['od'][1]} of the {c['od'][0]} odd φ, and sign +φ(−1) (control) passing the functional "

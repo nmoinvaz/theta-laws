@@ -377,7 +377,7 @@ def main():
     pari.set_real_precision(30)
     c = law20(pari, args.lmax)
     print(f"(20) primes p ≡ 1 mod 3 below {args.lmax}, φ(w₁) = 1, ω, ω² at {c['kinds'][0]}, {c['kinds'][1]}, "
-          f"{c['kinds'][2]} characters: worst functional equation 1e{c['feq']:.0f}; Hecke step at "
+          f"{c['kinds'][2]} characters: worst functional equation 2^{c['feq']:.0f}; Hecke step at "
           f"{c['hecke']} of {sum(c['kinds'])}; Hecke's sign −i·(γ/|γ|)·τ(ε)/√N𝔣 = the sign at {c['sg']}, the "
           f"opposite sign (control) passing the functional equation at {c['wrong']}")
     print(f"(20) θ_φ at φ(w₁) = 1: {c['ok']} of {c['n']}, with θ_φ̄ (control) at {c['ctl']} of the {c['cplx']} "

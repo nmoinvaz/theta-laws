@@ -1,4 +1,4 @@
-(20) primes p ≡ 1 mod 3 below 62, φ(w₁) = 1, ω, ω² at 61, 68, 68 characters: worst functional equation 1e-39; Hecke step at 197 of 197; Hecke's sign −i·(γ/|γ|)·τ(ε)/√N𝔣 = the sign at 197, the opposite sign (control) passing the functional equation at 0
+(20) primes p ≡ 1 mod 3 below 62, φ(w₁) = 1, ω, ω² at 61, 68, 68 characters: worst functional equation 2^-39; Hecke step at 197 of 197; Hecke's sign −i·(γ/|γ|)·τ(ε)/√N𝔣 = the sign at 197, the opposite sign (control) passing the functional equation at 0
 (20) θ_φ at φ(w₁) = 1: 61 of 61, with θ_φ̄ (control) at 0 of the 54 non-real φ
 (20) ϑ_φ at odd φ: φ(w₁) = 1 at 34 of 34, φ(w₁) = ω at 34 of 34, with ϑ_φ̄ (control, where it differs) at 0 and 0; L = 0 at 102 of the 102 φ with φ(w₁) = ω², or φ(w₁) = ω and φ even
 (19) at odd φ with φ(w) = ω², by ϑ_φ with q = π̄₁: 34 of 34
