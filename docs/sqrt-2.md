@@ -34,19 +34,23 @@ $`E`$ is $`y^2 = x^3 + 4x^2 + 2x`$, of conductor 256 with complex multiplication
 
 ## Division values
 
-Let $`m = (n-1)/2`$ and let $`P`$ run over the $`m`$ classes of $`(E[\lambda] \setminus 0)/\pm`$, with $`E[\lambda]`$ cyclic of order $`n`$. The 2-torsion of $`E`$ is $`(0, 0)`$ and $`(e_{1,2}, 0)`$ with $`e_{1,2} = -2 \pm \sqrt2`$. With $`\varepsilon = 1 + \sqrt2`$, $`\zeta_8 = e^{\pi i/4}`$ and $`\sigma_n`$ of (158),
+Let $`m = (n-1)/2`$ and let $`P`$ run over the $`m`$ classes of $`(E[\lambda] \setminus 0)/\pm`$, with $`E[\lambda]`$ cyclic of order $`n`$. The 2-torsion of $`E`$ is $`(0, 0)`$ and $`(e_{1,2}, 0)`$ with $`e_{1,2} = -2 \pm \sqrt2`$. With $`\varepsilon = 1 + \sqrt2`$, $`\zeta_{2^k} = e^{2\pi i/2^k}`$, $`\sigma_n`$ of (158), and positive real roots of 2 and $`\varepsilon`$,
 
 ```math
 \begin{aligned}
 \text{(160)}\quad & \lambda \prod_P x(P) = \sigma_n\, 2^{(n-1)/4} \\
-\text{(161)}\quad & \lambda \prod_P \bigl(x(P) - e_1\bigr) = \chi_8(x)\, \zeta_8^{-xy}\, 2^m\, \varepsilon^{-\lceil (n-1)/4 \rceil}
+\text{(161)}\quad & \lambda \prod_P \bigl(x(P) - e_1\bigr) = \chi_8(x)\, \zeta_8^{-xy}\, 2^m\, \varepsilon^{-\lceil (n-1)/4 \rceil} \\
+\text{(162)}\quad & \lambda \prod_P \bigl(x(P) + \sqrt2\bigr) = s_n\, \zeta_{16}^{xy}\, 2^{5(n-1)/8}\, \varepsilon^{-\lceil (n-1)/4 \rceil/2}, \qquad s_n = (-1)^{(n-1)/8} \text{ at } n \equiv 1, \ s_n = 1 \text{ at } n \equiv 3 \pmod 8
 \end{aligned}
 ```
 
 - (160) is $`\lambda \prod_P x(P) = \pm(\sqrt{-2})^m`$, with sign $`(-1)^{(n-1)/8}`$ at $`n \equiv 1`$ and $`(b/n) = -\chi_{-4}(y)`$ at $`n \equiv 3 \pmod 8`$. So the phase of the theta square root in (158) is the sign of the product of the $`\lambda`$-division values: $`\vartheta_n^2 = c_n\, Ш\, \theta_4(\sqrt{-2})^2\, 2^{-(n-1)/4}\, \lambda^2 \prod_P x(P)`$.
 - For either sign of $`\lambda`$, $`\lambda \prod_P x(P) = \chi_{-4}(n)\, \varepsilon(\lambda)\, (b/n)\, (\sqrt{-2})^m`$, where $`\psi(\lambda) = \varepsilon(\lambda)\lambda`$ is the Grössencharakter of $`E`$: $`\varepsilon(\lambda) = \chi_{-8}(x)\, (-1)^{y/2}`$ at $`y`$ even and $`-\chi_{-8}(x)`$ at $`y`$ odd.
 - In (161), $`\prod_P (x(P) - e_2)`$ is the conjugate under $`\sqrt2 \mapsto -\sqrt2`$, which fixes $`\sqrt{-2}`$. The magnitudes in (160) and (161) come from $`x \circ \lambda`$ at the 2-torsion points; the sign and the eighth root of unity carry the content. At primes $`p \equiv 1 \pmod 8`$ the two give the quartic character of $`\varepsilon`$ mod $`p`$.
-- (160) and (161) came from asking whether the phase of (158) has an algebraic source, as Cassels and Matthews found for the cubic and quartic Gauss sums.
+- The points with $`x = -\sqrt2`$ are the $`Q`$ with $`\sqrt{-2}\, Q = (e_1, 0)`$, so $`2Q = (0, 0)`$, and $`\prod_P (x(P) - \sqrt2)`$ is the conjugate of (162). At $`n \equiv 3 \pmod 8`$ the right side of (162) is $`\zeta_{16}^{xy}\, 2^{(5n-7)/8}\, \varepsilon^{-(n-3)/8} \sqrt{2 - \sqrt2}`$, in $`\mathbb Q(\zeta_8)`$ as $`xy`$ is odd.
+- At primes $`p \equiv 1 \pmod 8`$, (160) and (162) give the octic character of $`8/\varepsilon`$: $`(8/\varepsilon)^{(p-1)/8} \equiv \zeta_8^{-xy/2}`$ modulo every prime $`\mathfrak P`$ of $`\mathbb Z[\zeta_8]`$ above $`\lambda`$, with $`\zeta_8 \equiv (\sqrt2 + \sqrt{-2})/2`$ and $`\sqrt{-2} \equiv -x/y`$. This needs no sign of $`\lambda`$, and its square is the quartic character of (161).
+- The next level, $`Q`$ with $`\sqrt{-2}\, Q`$ of (162), has $`x(Q)`$ a root of $`x^4 + 8x^3 + 12x^2 + 16x + 4`$. There the products lie in a field of degree 8 with units of rank 3, and their arguments at $`n \equiv 3 \pmod 8`$ are not rational multiples of $`\pi`$.
+- (160) and (161) came from asking whether the phase of (158) has an algebraic source, as Cassels and Matthews found for the cubic and quartic Gauss sums. (162) is the next step up the 2-power torsion.
 
 ## Sources
 

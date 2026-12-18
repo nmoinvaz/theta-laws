@@ -3,6 +3,7 @@ import ThetaLaws.Sqrt2.Law158
 import ThetaLaws.Sqrt2.Law158Three
 import ThetaLaws.Sqrt2.Law159
 import ThetaLaws.Sqrt2.Law160
+import ThetaLaws.Sqrt2.Law162
 
 /-!
 # Shimura's multiplier of law (157), the phases of laws (158) and (159), and the sign of law (160) over `ℚ(√-2)`
@@ -51,9 +52,14 @@ proves the rest at every `λ = x + y√-2` with `x` odd, `y ≠ 0` and `gcd(x, y
   of `eps160`.
 * `law160_closed`: `χ₋₄(x) (-1)^{y/2} = (-1)^{(n-1)/8}` at `x ≡ 1, 3 (mod 8)`.
 
+## The square of (162) (`ThetaLaws/Sqrt2/Law162.lean`)
+
+* `law162_root_even`, `law162_root_odd`: `i^{xy}` is `(-1)^{y/2}` at `y` even and `i χ₋₄(y) χ₈(x)` at `y` odd, so
+  `(-2)^m` times (160) times (161) is the square of (162).
+
 ## Not formalized
 
 Shimura's transformation formula, Poisson summation, the sign of the Gauss sum, the laws of the Jacobi symbol (the
-fields of `Jacobi`), and for (160) the division polynomial, the formal group, Deuring's theorem and the
-Grössencharakter.
+fields of `Jacobi`), for (160) the division polynomial, the formal group, Deuring's theorem and the
+Grössencharakter, and for (162) Vélu's formula for `x ∘ [√-2]`.
 -/

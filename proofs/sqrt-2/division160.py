@@ -1,4 +1,4 @@
-"""Checks of the steps in the proof of law (160) and of the fourth power in law (161), proofs/sqrt-2.md.
+"""Checks of the steps in the proofs of law (160), the fourth power in (161) and the square of (162), proofs/sqrt-2.md.
 
 E is y² = x³ + 4x² + 2x = f(x), with 2-torsion T = (0, 0), T₁ = (e₁, 0), T₂ = (e₂, 0), e₁ = −2 + √2. H is a half of
 E[λ] ∖ 0, B(X) = Π_H (X − x(P)), R = B(0) (−1)^m and R₁ = B(e₁) (−1)^m.
@@ -11,8 +11,11 @@ E[λ] ∖ 0, B(X) = Π_H (X − x(P)), R = B(0) (−1)^m and R₁ = B(e₁) (−
   (e) a_p = 2 ε(λ) x at primes p ≡ 1, 3 mod 8, the normalization of the character
   (f) at primes p ≡ 1 mod 8, R₁ ≡ R modulo every prime above λ, so (160) and (161) give
       χ₈(x) ζ₈^(−xy) 2^m ε^(−m/2) ≡ σ_p b^m mod p, ε = 1 + √2, for both residues of i, with √−2 ≡ b
+  (g) x(√−2 Q) − e₁ = −(x(Q) + √2)²/(2x(Q)) at a point Q off the torsion, and R₃² = (−2)^m R R₁ with
+      R₃ = Π_H (x(P) + √2) = (−1)^m B(−√2)
 
-Controls: λ̄ for λ in (a), no (−1)^m in (c), no χ₋₄(n) in (d), a_p = 2x in (e), ζ₈^(xy) in (f).
+Controls: λ̄ for λ in (a), no (−1)^m in (c), no χ₋₄(n) in (d), a_p = 2x in (e), ζ₈^(xy) in (f), 2^m for (−2)^m and
+R₂ for R₁ in (g).
 
 usage: uv run --with numpy --with cypari2 python proofs/sqrt-2/division160.py [--max 400] [--max-p 20000]
 """
@@ -58,7 +61,9 @@ def main():
     def ok(lhs, rhs, tol=1e-35):
         return bool(pari(f"r = {rhs}; abs({lhs} - r) < {tol} * max(1, abs(r))"))
 
-    c = dict(a=0, a_ctl=0, trans=0, b=0, b1=0, c=0, c_ctl=0, c_n=0, e=0, e_ctl=0, rows=0, e_n=0)
+    c = dict(a=0, a_ctl=0, trans=0, b=0, b1=0, c=0, c_ctl=0, c_n=0, e=0, e_ctl=0, rows=0, e_n=0, g=0, g_two=0, g_r2=0)
+    pari("zq = 0.1234 + 0.0567*I; xq = ellztopoint(E, zq)[1]")
+    iso = ok("ellztopoint(E, sqrt(-2)*zq)[1] - e1", "-(xq + sqrt(2))^2/(2*xq)")
     for composite in (False, True):
         for n, fs in moduli(args.max, composite):
             for b in roots(n):
@@ -97,6 +102,11 @@ def main():
                     sig = chi4(n) * eps(s * x, s * y) * jacobi(-(s * x) * (s * y), n)
                     c["e"] += ok(f"R*({s})*lc", f"{sig}*sqrt(-2)^{m}")
                     c["e_ctl"] += ok(f"R*({s})*lc", f"{sig * chi4(n)}*sqrt(-2)^{m}")
+                # (g) the square of (162)
+                pari(f"R3 = B(-sqrt(2)) * (-1)^{m}; R2 = B(e2) * (-1)^{m}")
+                c["g"] += ok("R3^2", f"(-2)^{m} * R * R1")
+                c["g_two"] += ok("R3^2", f"2^{m} * R * R1")
+                c["g_r2"] += ok("R3^2", f"(-2)^{m} * R * R2")
     print(f"(n, b) with n below {args.max:,}, prime and composite: {c['rows']}")
     print(f"(a) x∘λ factors at T and T₁: {c['a']} of {c['rows']} (control λ̄: {c['a_ctl']}); "
           f"x(T_i + P) = e_i + f'(e_i)/(x(P) − e_i): {c['trans']} of {2 * c['rows']} rows")
@@ -133,6 +143,8 @@ def main():
             ctl += chi8 * pow(z8, (x * y) % 8, p) * unit % p == rhs
     print(f"(f) the quartic character of 1 + √2 at primes p ≡ 1 mod 8 below {args.max_p:,}, both residues of i: "
           f"{good} of {tot} (control ζ₈^(xy): {ctl})")
+    print(f"(g) x(√−2 Q) − e₁ = −(x(Q) + √2)²/(2x(Q)): {iso}; R₃² = (−2)^m R R₁: {c['g']} of {c['rows']} "
+          f"(controls 2^m: {c['g_two']}, R₂: {c['g_r2']})")
 
 
 if __name__ == "__main__":

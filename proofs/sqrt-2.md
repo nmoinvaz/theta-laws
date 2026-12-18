@@ -195,3 +195,30 @@ Step 1 at $`e = e_1`$. $`\sqrt{-2}\, T_1 = T`$, as $`(\sqrt{-2})^2`$ kills $`E[2
 ```
 
 This is (161) up to a fourth root of unity, as $`m/2 = (n-1)/4`$ and $`(m+1)/2 = (n+1)/4`$. The root $`\chi_8(x)\, \zeta_8^{-xy}`$ is checked, not proved. At a prime $`p \equiv 1 \pmod 8`$, $`R_1/R = \prod_P (1 - e_1/x(P)) \equiv 1`$ modulo every prime above $`\lambda`$, so (160) and (161) give the quartic character of $`\varepsilon`$ mod $`p`$: $`\chi_8(x)\, \zeta_8^{-xy}\, 2^m\, \varepsilon^{-(p-1)/4} \equiv \sigma_p\, b^m`$. [division160.py](sqrt-2/division160.py) checks this at both residues of $`i`$ at the 556 primes below 20,000.
+
+## Law (162), up to an eighth root of unity
+
+Let $`R_3 = \prod_P (x(P) + \sqrt2)`$. The kernel of $`\sqrt{-2}`$ is $`\{O, T\}`$, and by Vélu's formula $`\varphi = x \circ [\sqrt{-2}]`$ is $`\varphi(X) = -(X^2 + 4X + 2)/(2X)`$, so
+
+```math
+\varphi(X) - e_1 = -\frac{(X + \sqrt2)^2}{2X}.
+```
+
+As $`\lambda`$ is prime to 2, $`\sqrt{-2}`$ is an automorphism of $`E[\lambda]`$ that commutes with $`-1`$, so it permutes the $`m`$ classes $`P`$. Then $`R_1 = \prod_P (\varphi(x(P)) - e_1) = (-\tfrac12)^m R_3^2/R`$, and
+
+```math
+(R_3\lambda)^2 = (-2)^m\, (R\lambda)(R_1\lambda).
+```
+
+With (160) and (161), the right side is $`(-2)^m \sigma_n\, \chi_8(x)\, \zeta_8^{-xy}\, 2^{(n-1)/4 + 2m}\, \varepsilon^{-\lceil (n-1)/4 \rceil}`$. The square of the right side of (162) is $`\zeta_8^{xy}\, 2^{5(n-1)/4}\, \varepsilon^{-\lceil (n-1)/4 \rceil}`$, so the two agree when $`i^{xy} = \pm\sigma_n \chi_8(x)`$, with the sign of $`(-2)^m`$.
+
+- At $`n \equiv 1 \pmod 8`$, $`y`$ is even, $`\sigma_n \chi_8(x) = (-1)^{y/2}`$, and $`i^{xy} = (-1)^{y/2}`$ as $`x`$ is odd.
+- At $`n \equiv 3 \pmod 8`$, $`y`$ is odd, $`m`$ is odd, $`-\sigma_n\chi_8(x) = i\chi_{-4}(y)\chi_8(x)`$, and $`i^{xy} = i\chi_{-4}(xy) = i\chi_{-4}(y)\chi_8(x)`$ as $`\chi_{-4}(x) = \chi_8(x)`$ at $`x \equiv 1, 3 \pmod 8`$.
+
+So (162) holds up to sign exactly where (161) holds, and as (161) is proved up to a fourth root of unity, (162) is proved up to an eighth. Its magnitude $`2^{5(n-1)/8}\, \varepsilon^{-\lceil (n-1)/4 \rceil/2}`$ is proved. Given (160), (162) implies (161), and its sign is the one bit it adds. The root $`s_n \zeta_{16}^{xy}`$ is checked, not proved.
+
+At a prime $`p \equiv 1 \pmod 8`$, $`R_3/R = \prod_P (1 + \sqrt2/x(P)) \equiv 1`$ modulo every prime above $`\lambda`$, so (160) and (162) give the octic character $`(8/\varepsilon)^{(p-1)/8} \equiv \zeta_8^{-xy/2}`$. [sqrt2_division.py](../laws/sqrt2_division.py) checks it at both primes over both $`\lambda`$ at the 556 primes below 20,000.
+
+Part (g) of [division160.py](sqrt-2/division160.py) checks Vélu's formula at a point off the torsion and $`R_3^2 = (-2)^m R R_1`$ at all 138 pairs $`(n, b)`$ below 400. Its controls, $`2^m`$ for $`(-2)^m`$ and $`R_2`$ for $`R_1`$, hold at 66 and 0.
+
+[Sqrt2/Law162.lean](../lean/ThetaLaws/Sqrt2/Law162.lean) proves the two congruences of $`xy \bmod 4`$, at every odd $`x`$ and even $`y`$, and at every $`x \equiv 1, 3 \pmod 8`$ and odd $`y`$.

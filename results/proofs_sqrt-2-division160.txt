@@ -5,3 +5,4 @@
 (d) R λ = χ₋₄(n) ε(λ) (−xy/n) (√−2)^m, λ and −λ: 276 of 276 (control, no χ₋₄(n): 132)
 (e) a_p = 2 ε(λ) x at primes p ≡ 1, 3 mod 8 below 20,000: 1127 of 1127 (control 2x: 271)
 (f) the quartic character of 1 + √2 at primes p ≡ 1 mod 8 below 20,000, both residues of i: 1112 of 1112 (control ζ₈^(xy): 542)
+(g) x(√−2 Q) − e₁ = −(x(Q) + √2)²/(2x(Q)): True; R₃² = (−2)^m R R₁: 138 of 138 (controls 2^m: 66, R₂: 0)
