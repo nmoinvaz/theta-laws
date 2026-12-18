@@ -269,7 +269,7 @@ At $`x \equiv 1, 3 \pmod 8`$, $`\chi_{-4}(x) = \chi_8(x)`$ and $`\chi_8(x)(-1)^{
 
 [Sqrt2/Law160.lean](../lean/ThetaLaws/Sqrt2/Law160.lean) proves $`(-xy/n)`$ in closed form and Step 5 at every $`x`$ odd, $`y \ne 0`$ with $`\gcd(x, y) = 1`$, with the laws of the Jacobi symbol as hypotheses. The formal group, Deuring's theorem and the character are cited.
 
-## Law (161), up to a fourth root of unity
+## Law (161): the fourth power
 
 Step 1 at $`e = e_1`$. $`\sqrt{-2}\, T_1 = T`$, as $`(\sqrt{-2})^2`$ kills $`E[2]`$ and $`T_1 \notin \ker \sqrt{-2}`$, so $`\lambda T_1 = T_1 + yT`$: $`T_1`$ at $`y`$ even and $`T_2`$ at $`y`$ odd. With $`f'(e_1) = -4/\varepsilon`$, $`f'(e_2) = 4\varepsilon`$ and $`R_1 = (-1)^m B(e_1)`$,
 
@@ -277,9 +277,9 @@ Step 1 at $`e = e_1`$. $`\sqrt{-2}\, T_1 = T`$, as $`(\sqrt{-2})^2`$ kills $`E[2
 (R_1\lambda)^4 = 16^m\, \varepsilon^{-2m} \ \ (y \text{ even}), \qquad (R_1\lambda)^4 = -16^m\, \varepsilon^{-2m-2} \ \ (y \text{ odd}).
 ```
 
-This is (161) up to a fourth root of unity, as $`m/2 = (n-1)/4`$ and $`(m+1)/2 = (n+1)/4`$. The root $`\chi_8(x)\, \zeta_8^{-xy}`$ is checked, not proved. At a prime $`p \equiv 1 \pmod 8`$, $`R_1/R = \prod_P (1 - e_1/x(P)) \equiv 1`$ modulo every prime above $`\lambda`$, so (160) and (161) give the quartic character of $`\varepsilon`$ mod $`p`$: $`\chi_8(x)\, \zeta_8^{-xy}\, 2^m\, \varepsilon^{-(p-1)/4} \equiv \sigma_p\, b^m`$. [division160.py](sqrt-2/division160.py) checks this at both residues of $`i`$ at the 556 primes below 20,000.
+This is (161) up to a fourth root of unity, as $`m/2 = (n-1)/4`$ and $`(m+1)/2 = (n+1)/4`$. The root $`\chi_8(x)\, \zeta_8^{-xy}`$ is proved [below](#the-roots-of-unity-in-laws-161-and-162). At a prime $`p \equiv 1 \pmod 8`$, $`R_1/R = \prod_P (1 - e_1/x(P)) \equiv 1`$ modulo every prime above $`\lambda`$, so (160) and (161) give the quartic character of $`\varepsilon`$ mod $`p`$: $`\chi_8(x)\, \zeta_8^{-xy}\, 2^m\, \varepsilon^{-(p-1)/4} \equiv \sigma_p\, b^m`$. [division160.py](sqrt-2/division160.py) checks this at both residues of $`i`$ at the 556 primes below 20,000.
 
-## Law (162), up to an eighth root of unity
+## Law (162): the square
 
 Let $`R_3 = \prod_P (x(P) + \sqrt2)`$. The kernel of $`\sqrt{-2}`$ is $`\{O, T\}`$, and by Vélu's formula $`\varphi = x \circ [\sqrt{-2}]`$ is $`\varphi(X) = -(X^2 + 4X + 2)/(2X)`$, so
 
@@ -298,10 +298,48 @@ With (160) and (161), the right side is $`(-2)^m \sigma_n\, \chi_8(x)\, \zeta_8^
 - At $`n \equiv 1 \pmod 8`$, $`y`$ is even, $`\sigma_n \chi_8(x) = (-1)^{y/2}`$, and $`i^{xy} = (-1)^{y/2}`$ as $`x`$ is odd.
 - At $`n \equiv 3 \pmod 8`$, $`y`$ is odd, $`m`$ is odd, $`-\sigma_n\chi_8(x) = i\chi_{-4}(y)\chi_8(x)`$, and $`i^{xy} = i\chi_{-4}(xy) = i\chi_{-4}(y)\chi_8(x)`$ as $`\chi_{-4}(x) = \chi_8(x)`$ at $`x \equiv 1, 3 \pmod 8`$.
 
-So (162) holds up to sign exactly where (161) holds, and as (161) is proved up to a fourth root of unity, (162) is proved up to an eighth. Its magnitude $`2^{5(n-1)/8}\, \varepsilon^{-\lceil (n-1)/4 \rceil/2}`$ is proved. Given (160), (162) implies (161), and its sign is the one bit it adds. The root $`s_n \zeta_{16}^{xy}`$ is checked, not proved.
+So (162) holds up to sign exactly where (161) holds, and as (161) is proved up to a fourth root of unity, (162) is proved up to an eighth. Its magnitude $`2^{5(n-1)/8}\, \varepsilon^{-\lceil (n-1)/4 \rceil/2}`$ is proved. Given (160), (162) implies (161), and its sign is the one bit it adds. The root $`s_n \zeta_{16}^{xy}`$ is proved [below](#the-roots-of-unity-in-laws-161-and-162).
 
 At a prime $`p \equiv 1 \pmod 8`$, $`R_3/R = \prod_P (1 + \sqrt2/x(P)) \equiv 1`$ modulo every prime above $`\lambda`$, so (160) and (162) give the octic character $`(8/\varepsilon)^{(p-1)/8} \equiv \zeta_8^{-xy/2}`$. [sqrt2_division.py](../laws/sqrt2_division.py) checks it at both primes over both $`\lambda`$ at the 556 primes below 20,000.
 
 Part (g) of [division160.py](sqrt-2/division160.py) checks Vélu's formula at a point off the torsion and $`R_3^2 = (-2)^m R R_1`$ at all 138 pairs $`(n, b)`$ below 400. Its controls, $`2^m`$ for $`(-2)^m`$ and $`R_2`$ for $`R_1`$, hold at 66 and 0.
 
 [Sqrt2/Law162.lean](../lean/ThetaLaws/Sqrt2/Law162.lean) proves the two congruences of $`xy \bmod 4`$, at every odd $`x`$ and even $`y`$, and at every $`x \equiv 1, 3 \pmod 8`$ and odd $`y`$.
+
+## The roots of unity in laws (161) and (162)
+
+Let $`M = \mathbb Q(\zeta_8) = K(\sqrt2)`$, and $`\tau`$ the generator of $`\mathrm{Gal}(M/K)`$, $`\zeta_8 \mapsto \zeta_8^3`$. Let $`\gamma = 2/\varepsilon`$, $`\delta = 8/\varepsilon`$ and $`\kappa = \sqrt2\,(1 - \zeta_8)`$, and take $`x \equiv 1, 3 \pmod 8`$ as the laws do. The quotients $`w = R_1/R`$ and $`w_3 = R_3/R`$ do not depend on the sign of $`\lambda`$. By (160), (161) and (162) say $`w = W`$ and $`w_3 = W_3`$, with
+
+```math
+W = c\, \Omega(n), \qquad W_3 = c_3\, \Omega_3(n), \qquad
+\Omega(n) = \begin{cases} \gamma^{(n-1)/4} \\ \gamma^{(n+1)/4}/\sqrt{-2} \end{cases} \qquad
+\Omega_3(n) = \begin{cases} \delta^{(n-1)/8} & n \equiv 1 \\ \kappa\, \delta^{(n-3)/8} & n \equiv 3 \pmod 8. \end{cases}
+```
+
+Here $`c = \chi_8(x)\, \sigma\, \zeta_8^{-xy}`$, and $`c_3`$ is $`s_n \sigma\, \zeta_8^{xy/2}`$ at $`n \equiv 1`$ and $`\sigma\, \zeta_8^{(xy-1)/2}`$ at $`n \equiv 3 \pmod 8`$, with $`\sigma`$ of Step 5 of (160). Both are eighth roots of unity read from $`\lambda \bmod 16`$. The fourth power in (161) makes $`w/W`$ a fourth root of unity, and given (161) the square in (162) makes $`w_3/W_3 = \pm1`$. An eighth root of unity is fixed by its residue at any prime of $`M`$ above an odd prime.
+
+**Two congruences.** At a prime $`\lambda`$, $`w = \prod_P (1 - e_1/x(P))`$ and $`w_3 = \prod_P (1 + \sqrt2/x(P))`$ are $`\equiv 1`$ modulo every prime of $`M`$ above $`\lambda`$, as $`E[\lambda]`$ lies in the formal group there (Step 3 of (160)). Let $`\lambda = \lambda_1 \lambda'`$ with $`\lambda_1`$ prime of norm $`p_1`$, $`\mathfrak P_1`$ a prime of $`M`$ above it, and $`F`$ its Frobenius on $`M`$: the identity at $`p_1 \equiv 1`$ and $`\tau`$ at $`p_1 \equiv 3 \pmod 8`$. As in Step 4 of (160), for each $`e \in \{0, e_1, -\sqrt2\}`$ the classes $`\pm(P_1 + P')`$ contribute $`\prod_{P'} (x(P') - e)^{p_1 - 1}`$ modulo $`\mathfrak P_1`$, a $`\mathfrak P_1`$-unit, and $`a^{p_1} \equiv F(a)`$ on $`M`$. With the prime case at $`\lambda_1`$,
+
+```math
+w(\lambda) \equiv F\bigl(w(\lambda')\bigr), \qquad w_3(\lambda) \equiv F\bigl(w_3(\lambda')\bigr) \pmod{\mathfrak P_1}.
+```
+
+**Primes.** Let $`L = M(\beta)`$ with $`\beta^4 = \gamma`$. As $`\tau(i) = i^3`$, Kummer theory makes $`L/K`$ abelian when $`\tau(\gamma)/\gamma^3`$ is a fourth power in $`M`$. It is $`((1 + i)/\gamma)^4`$, as $`\gamma\, \tau(\gamma) = -4 = (1 + i)^4`$. $`L/K`$ ramifies only above 2, and in $`\mathbb Q_2(\sqrt{-2})`$ squaring maps $`1 + (\sqrt{-2})^r \mathcal O`$ onto $`1 + (\sqrt{-2})^{r+2} \mathcal O`$ for $`r \ge 3`$. So $`1 + (\sqrt{-2})^7 \mathcal O`$ consists of fourth powers, and the conductor divides $`(\sqrt{-2})^7`$; PARI gives $`(8)`$. Let $`\mathfrak p = (\lambda)`$ be prime, with Frobenius $`\phi \in \mathrm{Gal}(L/K)`$. Modulo every prime above $`\mathfrak p`$, $`\phi(\beta) \equiv \beta^p`$, so
+
+```math
+\Omega(p) \equiv \phi(\beta)/\beta \ \ (p \equiv 1), \qquad \Omega(p) \equiv \beta\, \phi(\beta)/\sqrt{-2} \ \ (p \equiv 3 \pmod 8).
+```
+
+The first is a fourth root of unity, and the second an eighth, as $`(\beta\, \phi(\beta))^4 = \gamma\, \tau(\gamma) = -4`$. Neither changes under $`\beta \mapsto i\beta`$, as $`\phi`$ is the identity or $`\tau`$ on $`M`$ and $`i\, \tau(i) = 1`$. So $`W(\lambda)`$ is congruent to an eighth root of unity that depends only on $`\lambda \bmod 16`$ and $`\phi`$. By Artin reciprocity, and as $`K`$ has class number 1 and units $`\pm1`$, it depends only on the class of $`\lambda`$ in $`(\mathcal O_K/32)^\times/\pm1`$, and so does $`w/W`$. The same holds for $`W_3`$ with $`\beta^8 = \delta`$: $`\tau(\delta)/\delta^3 = ((1 + \zeta_8)/2)^8`$, $`1 + (\sqrt{-2})^9 \mathcal O`$ consists of eighth powers, PARI gives the conductor $`(16)`$, and $`\Omega_3(p)`$ is $`\phi(\beta)/\beta`$ at $`p \equiv 1`$ and $`\kappa\, \phi(\beta)/\beta^3`$ at $`p \equiv 3 \pmod 8`$, both unchanged under $`\beta \mapsto \zeta_8 \beta`$ as $`\tau(\zeta_8) = \zeta_8^3`$. Part (b) of [roots161.py](sqrt-2/roots161.py) finds $`W \equiv 1`$ and $`W_3 \equiv 1`$ at all 5104 prime $`\lambda`$ of norm below 50,000, which reach all 256 classes. So $`w = W`$ and $`w_3 = W_3`$ at every prime.
+
+**Composite $`n`$.** Induct on the number of primes of $`n = p_1 n'`$, with $`w(\lambda') = W(\lambda')`$. By the two congruences, $`w(\lambda) = W(\lambda)`$ follows from $`W(\lambda) \equiv W(\lambda_1)\, F(W(\lambda')) \pmod{\mathfrak P_1}`$. In the quotient of the two sides, $`\gamma`$ has the exponent $`(p_1 - 1)(n' - 1)/4`$ at $`p_1 \equiv 1`$, and $`(p_1 + 1)(n' - 1)/4`$ with $`\tau(\gamma) = -4/\gamma`$ at $`p_1 \equiv 3 \pmod 8`$. It reduces by $`\gamma^{(p_1 - 1)/4} \equiv c(\lambda_1)^{-1}`$ or $`\gamma^{(p_1 + 1)/4} \equiv \sqrt{-2}/c(\lambda_1)`$, from $`W(\lambda_1) \equiv 1`$, and by $`\gamma^{p_1 + 1} \equiv \gamma\, \tau(\gamma) = -4`$. For $`W_3`$, $`\delta^{p_1 + 1} \equiv -64`$, $`\delta^{(p_1 + 1)/4} \equiv \delta/(c_3(\lambda_1)\, \kappa)^2`$ and $`\delta = \zeta_8\, \kappa^3\, \tau(\kappa)`$. Modulo $`\mathfrak P_1`$:
+
+| $`p_1, n' \bmod 8`$ | $`\Omega(n)/(\Omega(p_1)\, F\Omega(n'))`$ | so $`c(\lambda)`$ is | $`\Omega_3(n)/(\Omega_3(p_1)\, F\Omega_3(n'))`$ | so $`c_3(\lambda)`$ is |
+|---|---|---|---|---|
+| 1, any | $`c(\lambda_1)^{1-n'}`$ | $`c(\lambda_1)^{n'}\, c(\lambda')`$ | $`c_3(\lambda_1)^{1-n'}`$ | $`c_3(\lambda_1)^{n'}\, c_3(\lambda')`$ |
+| 3, 1 | 1 | $`c(\lambda_1)\, \tau c(\lambda')`$ | 1 | $`c_3(\lambda_1)\, \tau c_3(\lambda')`$ |
+| 3, 3 | $`c(\lambda_1)^2`$ | $`c(\lambda_1)^{-1}\, \tau c(\lambda')`$ | $`\zeta_8\, c_3(\lambda_1)^{-2}`$ | $`c_3(\lambda_1)^3\, \tau c_3(\lambda')\, \zeta_8^{-1}`$ |
+
+These are identities of functions of $`\lambda_1`$ and $`\lambda'`$ mod 16. Part (c) checks them at all 4096 pairs of classes up to sign, and part (d) checks the congruence itself at all 912 pairs $`(\lambda_1, \lambda')`$ with $`n`$ below 2,000. So $`w = W`$ and $`w_3 = W_3`$ at every $`n`$, and with (160) these are (161) and (162). ∎
+
+[Sqrt2/Law161.lean](../lean/ThetaLaws/Sqrt2/Law161.lean) proves $`\gamma\, \tau(\gamma) = (1 + i)^4`$, $`\delta\, \tau(\delta) = -64`$, $`(1 + \zeta_8)^8 \delta^4 = -2^{14}`$ and $`\delta = \zeta_8\, \kappa^3\, \tau(\kappa)`$ in $`\mathbb Z[\zeta_8]`$, and the table at all 4096 pairs of classes. Kummer theory, Artin reciprocity, the conductor bound and the prime case at one prime per class are cited or checked. The table does not fix $`c`$: $`\zeta_8^{xy}`$ for $`\zeta_8^{-xy}`$ satisfies it too, and the prime case rules it out at 3852 of the 5104 primes.

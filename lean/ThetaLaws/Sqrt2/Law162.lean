@@ -3,7 +3,7 @@ import ThetaLaws.Sqrt2.Law160
 /-!
 # Law (162): the root of its square
 
-`proofs/sqrt-2.md`, "## Law (162), up to an eighth root of unity". With `φ = x ∘ [√-2]`,
+`proofs/sqrt-2.md`, "## Law (162): the square". With `φ = x ∘ [√-2]`,
 `φ(X) - e₁ = -(X + √2)²/(2X)`, so `R₃² = (-2)^m R R₁` and `(R₃λ)² = (-2)^m (Rλ)(R₁λ)`. The square of (162) has the
 root `ζ₁₆^{2xy} = i^{xy}`, and (160) and (161) give `(-2)^m σ_n χ₈(x) ζ₈^{-xy}`, so the two agree when
 `i^{xy} = ±σ_n χ₈(x)`, the sign that of `(-2)^m`. At `y` even, `σ_n χ₈(x) = (-1)^{y/2}` by `law158_sigma`; at `y` odd,

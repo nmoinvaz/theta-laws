@@ -201,6 +201,7 @@ uv run -q --with numpy --with cypari2 --with mpmath python proofs/sqrt-2/phase15
 uv run -q --with numpy --with cypari2 --with mpmath python proofs/sqrt-2/phase163.py 2>&1 | grep -v "PARI stack" > results/proofs_sqrt-2-phase163.txt
 uv run -q --with numpy --with cypari2 --with mpmath python proofs/sqrt-2/phase164.py 2>&1 | grep -v "PARI stack" > results/proofs_sqrt-2-phase164.txt
 uv run -q --with numpy --with cypari2 python proofs/sqrt-2/division160.py 2>&1 | grep -v "PARI stack" > results/proofs_sqrt-2-division160.txt
+uv run -q --with numpy --with cypari2 python proofs/sqrt-2/roots161.py 2>&1 | grep -v "PARI stack" > results/proofs_sqrt-2-roots161.txt
 uv run -q --with numpy --with cypari2 --with mpmath --with sympy python proofs/sqrt-2/recursion168.py 2>&1 | grep -v "PARI stack" > results/proofs_sqrt-2-recursion168.txt
 uv run -q --with numpy --with cypari2 --with mpmath --with sympy python proofs/sqrt-2/hasse172.py 2>&1 | grep -v "PARI stack" > results/proofs_sqrt-2-hasse172.txt
 uv run -q --with numpy --with cypari2 --with mpmath --with sympy python proofs/sqrt-2/twists166.py 2>&1 | grep -v "PARI stack" > results/proofs_sqrt-2-twists166.txt

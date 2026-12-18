@@ -2,7 +2,7 @@
 
 Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Each module elaborated on its own,
 `cd lean && lake env lean ThetaLaws/Sqrt2/<Module>.lean`, one at a time, on an M5 with 10 cores, at load
-average 1.62 2.49 5.06 from other work (Law172 at 4.09 4.14 4.40, Law166 at 2.13 3.40 3.45):
+average 1.62 2.49 5.06 from other work (Law172 at 4.09 4.14 4.40, Law166 at 2.13 3.40 3.45, Law161 at 2.73 2.59 2.85):
 
 | Module | Content | Wall | CPU |
 |---|---|---|---|
@@ -11,15 +11,17 @@ average 1.62 2.49 5.06 from other work (Law172 at 4.09 4.14 4.40, Law166 at 2.13
 | Law158Three | (158) at n ≡ 3 (mod 8): e ≡ 3, m ≡ 2 (mod 4), the congruence mod 16f, the unit -iχ₋₄(y) | 1.2 s | 2.1 s |
 | Law159 | the phase of (159): e ≡ 1 (mod 4), χ(2f) = χ₋₈(x) χ₋₄(y), the unit iχ₋₄(y) | 0.7 s | 0.8 s |
 | Law160 | (160): (-xy/n) by reciprocity, the sign χ₋₄(n) ε(λ) (-xy/n) and its closed form | 3.2 s | 5.8 s |
+| Law161 | the roots of (161) and (162): the Kummer identities in ℤ[ζ₈], δ = ζ₈ κ³ τ(κ), the composite step at 4096 pairs of classes mod 16 | 3.6 s | 3.8 s |
 | Law162 | (162): the root of unity that makes its square (-2)^m times (160) times (161) | 0.5 s | 0.5 s |
 | Law163 | the phase of (163): e ≡ 1 (mod 4), the congruence mod 16f, the unit (-1)^((n-1)/8) | 0.4 s | 0.6 s |
 | Law164 | the phase of (164): j(τ)² = Cτ + A, the units of (158) | 0.8 s | 0.5 s |
 | Law166 | (166) and (170) from the shift: the closed form, the zeros where the bound is positive, R where it is 0 | 0.3 s | 0.5 s |
 | Law168 | (168) and (169): q_r(y) by Step 2, the value at √−2 through Eta27's zagier, the table, Zagier's coefficients in closed form and their factor p | 2.5 s | 3.4 s |
 | Law172 | (172) and (173): the induction step at 2h + 1 = 0, the bases from Fermat through par_zero, the shift at every M | 0.8 s | 1.5 s |
-| total | | 19 s | 38 s |
+| total | | 23 s | 42 s |
 
-No `decide +kernel` checks: the time is in case splits over signs and residues mod 8 and 16. Mutants that take
+No `decide +kernel` checks: the time is in case splits over signs and residues mod 8 and 16, and in Law161's `decide`
+over the 4096 pairs. Mutants that take
 +i for -i in ζ at b even, drop (-1)^(y/2) from ζ at b odd, take +i sign y for the root, take χ₋₄ for χ₋₈, take λ²
 for λ̄² in either matrix, claim (2f/n) = 1, drop χ₈(x) from σ, or take f = xy, fail to compile. So do
 mutants of the θ₂ line that take -i for +i at y odd, drop the sign of θ_odd(z₁ + 1/2), or claim 8 | Re ν at y odd,
@@ -41,7 +43,11 @@ in base0 or D^h f = εDf in base1, swap 2m + 1 and 2m + 2 in shift0 or shift1, o
 Mutants of Law166 that take the factor J + 2 for J + 1 or p = 1 for p = 0 in closed, start rise at a + 2, allow
 j ≤ p + 1 or p ≤ j + t + 1 or take m(p) = m(0) in vanish, allow j + t ≤ p, units only below p − 1 or C^(t+1) in
 ratio, or p = 6 in law166_consistent, fail to compile.
-`lake build ThetaLaws.Sqrt2` builds the eleven modules and the aggregator.
+Mutants of Law161 that drop τ at p₁ ≡ 3 and n' ≡ 1, take c(λ₁) for c(λ₁)⁻¹ at p₁ ≡ n' ≡ 3 or for c(λ₁)^n' at
+p₁ ≡ 1, take ζ for ζ⁻¹ in c₃'s last case, drop s_n from c₃, take +2y₁y₂ in the product, take χ₈ = 1 at x ≡ 3,
+claim γ τ(γ) = 4, δ = κ³ τ(κ), or (1 + ζ)⁷ in del_kummer, fail to compile. The mutant that takes ζ^(xy) for
+ζ^(−xy) in c compiles: the composite identities hold for it too, and the prime case of roots161.py rules it out.
+`lake build ThetaLaws.Sqrt2` builds the twelve modules and the aggregator.
 
 ## Axioms
 
@@ -69,6 +75,12 @@ ratio, or p = 6 in law166_consistent, fail to compile.
 'ThetaLaws.Sqrt2.law158_three_m' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.Sqrt2.law158_three_twoadic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Sqrt2.law158_three_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.Roots161.gam_tau' does not depend on any axioms
+'ThetaLaws.Sqrt2.Roots161.gam_kummer' does not depend on any axioms
+'ThetaLaws.Sqrt2.Roots161.del_tau' does not depend on any axioms
+'ThetaLaws.Sqrt2.Roots161.del_kummer' does not depend on any axioms
+'ThetaLaws.Sqrt2.Roots161.del_kappa' does not depend on any axioms
+'ThetaLaws.Sqrt2.Roots161.law161_composite' does not depend on any axioms
 'ThetaLaws.Sqrt2.law162_root_even' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Sqrt2.law162_root_odd' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.Sqrt2.law163_e' depends on axioms: [propext, Classical.choice, Quot.sound]

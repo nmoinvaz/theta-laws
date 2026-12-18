@@ -1,0 +1,4 @@
+(a) τ(γ)/γ³ = ((1 + i)/γ)⁴: True; τ(δ)/δ³ = ((1 + ζ₈)/2)⁸: True (control ε for δ: False); PARI conductor of K(γ^(1/4)): 64 = N((√−2)^6), of K(δ^(1/8)): 256 = N((√−2)^8); K(ε^(1/8)) abelian (control): False
+(b) primes p ≡ 1, 3 mod 8 below 50,000, both λ: W ≡ 1 at 5104 of 5104, W₃ ≡ 1 at 5104 of 5104 (control ζ₈^(xy): 1252); classes of λ mod 32 up to sign reached: 256 of 256
+(c) ζ₀ = δ/(κ³ τκ) = ζ₈^1; the composite identities at all 4096 pairs of classes mod 16 up to sign: c at 4096, c₃ at 4096 (control, no τ: 2560)
+(d) composite n below 2,000, each prime p₁ | n: W(λ) ≡ W(λ₁) Frob W(λ') at 912 of 912, W₃ at 912 of 912 (control, no Frob: 398)

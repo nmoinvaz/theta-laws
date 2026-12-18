@@ -3,6 +3,7 @@ import ThetaLaws.Sqrt2.Law158
 import ThetaLaws.Sqrt2.Law158Three
 import ThetaLaws.Sqrt2.Law159
 import ThetaLaws.Sqrt2.Law160
+import ThetaLaws.Sqrt2.Law161
 import ThetaLaws.Sqrt2.Law162
 import ThetaLaws.Sqrt2.Law163
 import ThetaLaws.Sqrt2.Law164
@@ -11,7 +12,7 @@ import ThetaLaws.Sqrt2.Law168
 import ThetaLaws.Sqrt2.Law172
 
 /-!
-# Law (157)'s multiplier, the phases of laws (158), (159), (163) and (164), the sign of (160), the square of (162)
+# Law (157)'s multiplier, the phases of (158), (159), (163) and (164), the sign of (160), the roots of (161) and (162)
 
 Core Lean only, no Mathlib. `proofs/sqrt-2.md`, "## Law (157)", moves `τ = (b + √-2)/(2n²)` to `√-2/2` at `b` even and
 to `(1 + √-2)/2` at `b` odd with a matrix `γ ∈ Γ₀(4)`, and reads `θ₀(τ)` from Shimura's multiplier
@@ -62,6 +63,13 @@ proves the rest at every `λ = x + y√-2` with `x` odd, `y ≠ 0` and `gcd(x, y
 * `law162_root_even`, `law162_root_odd`: `i^{xy}` is `(-1)^{y/2}` at `y` even and `i χ₋₄(y) χ₈(x)` at `y` odd, so
   `(-2)^m` times (160) times (161) is the square of (162).
 
+## The roots of unity in (161) and (162) (`ThetaLaws/Sqrt2/Law161.lean`)
+
+* `gam_tau`, `gam_kummer`, `del_tau`, `del_kummer`: `τ(γ)/γ³ = ((1 + i)/γ)⁴` and `τ(δ)/δ³ = ((1 + ζ₈)/2)⁸` in
+  `ℤ[ζ₈]`, so `ℚ(ζ₈, γ^{1/4})` and `ℚ(ζ₈, δ^{1/8})` are abelian over `ℚ(√-2)`.
+* `del_kappa`: `δ = ζ₈ κ³ τ(κ)`.
+* `law161_composite`: the composite step's identities for `c` and `c₃` at all pairs of classes mod 16.
+
 ## The phase of (163) (`ThetaLaws/Sqrt2/Law163.lean`)
 
 * `law163_e`: `e ≡ 1 (mod 4)` at `y` even; `law158_three_m` gives `m ≡ 2 (mod 4)` at `b ≡ 0 (mod 4)`.
@@ -98,7 +106,8 @@ proves the rest at every `λ = x + y√-2` with `x` odd, `y ≠ 0` and `gcd(x, y
 
 Shimura's transformation formula, Poisson summation, the sign of the Gauss sum, the laws of the Jacobi symbol (the
 fields of `Jacobi`), for (160) the division polynomial, the formal group, Deuring's theorem and the Grössencharakter,
-for (162) Vélu's formula for `x ∘ [√-2]`, for (164) the equivariance of the Maass derivative, and for (168) and (169)
+for (162) Vélu's formula for `x ∘ [√-2]`, for the roots of (161) and (162) Kummer theory, Artin reciprocity and the
+prime case at one prime per class, for (164) the equivariance of the Maass derivative, and for (168) and (169)
 the identities of Jacobi and Ramanujan, the values at `√−2`, and the congruences of Fermat, Lucas and Jacobi's `θ₃² =
 ₂F₁`, and for (172) and (173) the congruences of `E_{p±1}`, the division by the Hasse polynomial and Deuring's theorem, and
 for (166) and (170) the shift itself, through the `q`-expansion principle at the CM points.
