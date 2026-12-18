@@ -1,6 +1,7 @@
 import ThetaLaws.Sqrt2.Law157
 import ThetaLaws.Sqrt2.Law158
 import ThetaLaws.Sqrt2.Law158Three
+import ThetaLaws.Sqrt2.Law158Line
 import ThetaLaws.Sqrt2.Law159
 import ThetaLaws.Sqrt2.Law160
 import ThetaLaws.Sqrt2.Law161
@@ -12,7 +13,7 @@ import ThetaLaws.Sqrt2.Law168
 import ThetaLaws.Sqrt2.Law172
 
 /-!
-# Law (157)'s multiplier, the phases of (158), (159), (163) and (164), the sign of (160), the roots of (161) and (162)
+# Law (157)'s multiplier, the phases of (158), (159), (163) and (164), the `L` line of (158), the sign of (160), the roots of (161) and (162)
 
 Core Lean only, no Mathlib. `proofs/sqrt-2.md`, "## Law (157)", moves `τ = (b + √-2)/(2n²)` to `√-2/2` at `b` even and
 to `(1 + √-2)/2` at `b` odd with a matrix `γ ∈ Γ₀(4)`, and reads `θ₀(τ)` from Shimura's multiplier
@@ -44,6 +45,17 @@ proves the rest at every `λ = x + y√-2` with `x` odd, `y ≠ 0` and `gcd(x, y
 * `law158_three_twoadic`: `16f ∣ e n² (ℓ²(e - ē b'²) - 4fℓ(ē b' + 1))`, so the sum mod `8f` of the Poisson step for
   `Σ χ(k) i^k e(k²z/4)` is `C₀ e(ℓ/4)`.
 * `law158_three_phase`: `-i χ(2f) ζ = -i χ₋₄(y)`, so `Θ_n(w)² = -i χ₋₄(y) λ |Θ_n(w)|²/√n`.
+
+## The `L` line of (158) (`ThetaLaws/Sqrt2/Law158Line.lean`), `proofs/sqrt-2-lines.md`
+
+* `line_norm`, `line_phase`: `N(Mq + tγ₀) = nM² + 2bMt + nct²`, and `8m ∣ 4hn'Mt + xn'N(γ) - 4mMt` at `8 ∣ x`,
+  so the phase of the Poisson step is `e(-xn'N(γ)/(8m)) (-1)^{Mt}`.
+* `gamma0_mod2`, `line_classes`: `γ₀ ≡ b + (1 + bq₂)√-2 (mod 2)`; `γ ≡ 0 (mod 2)` exactly at `M, t` even, and at
+  `b` odd `γ ≡ √-2` exactly at `M, t` odd.
+* `line_weight`: `χ₋₈(mj + kn'x) = χ₋₈(j)` at `m ≡ 1, 3 (mod 8)` and `8 ∣ x`.
+* `expansion_lines`, `weights_split`: both expansions `(√2m/π) E(𝔟) = conj G(z)` coefficient by coefficient for
+  `N ≤ 300`, against the points of `a² + 2c² = N`.
+* `tpp_sign`: `(-1)^{Mt + M + t} = 1` exactly at `M, t` even.
 
 ## The phase of (159) (`ThetaLaws/Sqrt2/Law159.lean`), `b` and `y` odd
 
@@ -105,7 +117,8 @@ proves the rest at every `λ = x + y√-2` with `x` odd, `y ≠ 0` and `gcd(x, y
 ## Not formalized
 
 Shimura's transformation formula, Poisson summation, the sign of the Gauss sum, the laws of the Jacobi symbol (the
-fields of `Jacobi`), for (160) the division polynomial, the formal group, Deuring's theorem and the Grössencharakter,
+fields of `Jacobi`), for the `L` line of (158) Hecke's limit and expansion, Dirichlet's `r(N)`, the period and the
+formula of Birch and Swinnerton-Dyer, for (160) the division polynomial, the formal group, Deuring's theorem and the Grössencharakter,
 for (162) Vélu's formula for `x ∘ [√-2]`, for the roots of (161) and (162) Kummer theory, Artin reciprocity and the
 prime case at one prime per class, for (164) the equivariance of the Maass derivative, and for (168) and (169)
 the identities of Jacobi and Ramanujan, the values at `√−2`, and the congruences of Fermat, Lucas and Jacobi's `θ₃² =

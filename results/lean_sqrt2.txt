@@ -9,6 +9,7 @@ average 1.62 2.49 5.06 from other work (Law172 at 4.09 4.14 4.40, Law166 at 2.13
 | Law157 | (157): ℤ[√-2], the matrices at b even and odd, (4sxy/d) by reciprocity, the root, multiplier ζλ; the θ₂ line on Γ₀(16) | 6.6 s | 18.4 s |
 | Law158 | (158) at n ≡ 1 (mod 8): the Poisson matrix M, (2f/n) = χ₈(x), the sign (-1)^((n-1)/8) | 1.4 s | 3.0 s |
 | Law158Three | (158) at n ≡ 3 (mod 8): e ≡ 3, m ≡ 2 (mod 4), the congruence mod 16f, the unit -iχ₋₄(y) | 1.2 s | 2.1 s |
+| Law158Line | the L line of (158): N(γ), the phase mod 8m, the classes mod 2, χ₋₈(mj) = χ₋₈(j), both expansions for N ≤ 300 by decide +kernel | 8.1 s | 8.4 s |
 | Law159 | the phase of (159): e ≡ 1 (mod 4), χ(2f) = χ₋₈(x) χ₋₄(y), the unit iχ₋₄(y) | 0.7 s | 0.8 s |
 | Law160 | (160): (-xy/n) by reciprocity, the sign χ₋₄(n) ε(λ) (-xy/n) and its closed form | 3.2 s | 5.8 s |
 | Law161 | the roots of (161) and (162): the Kummer identities in ℤ[ζ₈], δ = ζ₈ κ³ τ(κ), the composite step at 4096 pairs of classes mod 16 | 3.6 s | 3.8 s |
@@ -18,9 +19,10 @@ average 1.62 2.49 5.06 from other work (Law172 at 4.09 4.14 4.40, Law166 at 2.13
 | Law166 | (166) and (170) from the shift: the closed form, the zeros where the bound is positive, R where it is 0 | 0.3 s | 0.5 s |
 | Law168 | (168) and (169): q_r(y) by Step 2, the value at √−2 through Eta27's zagier, the table, Zagier's coefficients in closed form and their factor p | 2.5 s | 3.4 s |
 | Law172 | (172) and (173): the induction step at 2h + 1 = 0, the bases from Fermat through par_zero, the shift at every M | 0.8 s | 1.5 s |
-| total | | 23 s | 42 s |
+| total | | 31 s | 50 s |
 
-No `decide +kernel` checks: the time is in case splits over signs and residues mod 8 and 16, and in Law161's `decide`
+Law158Line was timed at load average 2.01 2.04 2.22, and its `decide +kernel` over the expansions takes most of its
+time. Elsewhere there are no `decide +kernel` checks: the time is in case splits over signs and residues mod 8 and 16, and in Law161's `decide`
 over the 4096 pairs. Mutants that take
 +i for -i in ζ at b even, drop (-1)^(y/2) from ζ at b odd, take +i sign y for the root, take χ₋₄ for χ₋₈, take λ²
 for λ̄² in either matrix, claim (2f/n) = 1, drop χ₈(x) from σ, or take f = xy, fail to compile. So do
@@ -47,7 +49,11 @@ Mutants of Law161 that drop τ at p₁ ≡ 3 and n' ≡ 1, take c(λ₁) for c(�
 p₁ ≡ 1, take ζ for ζ⁻¹ in c₃'s last case, drop s_n from c₃, take +2y₁y₂ in the product, take χ₈ = 1 at x ≡ 3,
 claim γ τ(γ) = 4, δ = κ³ τ(κ), or (1 + ζ)⁷ in del_kummer, fail to compile. The mutant that takes ζ^(xy) for
 ζ^(−xy) in c compiles: the composite identities hold for it too, and the prime case of roots161.py rules it out.
-`lake build ThetaLaws.Sqrt2` builds the twelve modules and the aggregator.
+Mutants of Law158Line that take x ≡ 4 (mod 8) or h even in line_phase, drop the term 4mMt, claim γ ≡ √-2 exactly
+at M, t odd at b even, allow m ≡ 5 (mod 8) in line_weight, drop the 1 from γ₀'s √-2 part, take 4 | k for k ≡ 2
+(mod 4) in s₁, 2 | k for 4 | k in s₂, or Θ(z/2) for 2Θ(z/2) in G₁, or claim (-1)^{Mt} for the sign of T''_u,
+fail to compile. Its axioms are at most propext, Classical.choice and Quot.sound, and expansion_lines uses none.
+`lake build ThetaLaws.Sqrt2` builds the thirteen modules and the aggregator.
 
 ## Axioms
 

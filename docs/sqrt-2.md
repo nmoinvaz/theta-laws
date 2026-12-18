@@ -8,7 +8,7 @@ Let $`n`$ be odd and squarefree with every prime $`p \mid n`$ split in $`\mathbb
 \theta(\tau) = \sum_k \Bigl(\frac kn\Bigr) e^{2\pi i k^2\tau}, \qquad \theta_2(w) = \sum_{k \text{ odd}} e^{\pi i k^2 w/4}, \qquad \Theta_n(w) = \sum_{k \text{ odd}} \Bigl(\frac{n}{|k|}\Bigr) e^{\pi i k^2 w/4}.
 ```
 
-$`E`$ is $`y^2 = x^3 + 4x^2 + 2x`$, of conductor 256 with complex multiplication by $`\mathbb Z[\sqrt{-2}]`$, and $`E^{(d)}`$ is $`y^2 = x^3 + 4dx^2 + 2d^2x`$. $`Ш`$ is the analytic order of Ш of $`E^{(-n)}`$, and $`c_n = 4^{k_1} 2^{k_3}`$.
+$`E`$ is $`y^2 = x^3 + 4x^2 + 2x`$, of conductor 256 with complex multiplication by $`\mathbb Z[\sqrt{-2}]`$, and $`E^{(d)}`$ is $`y^2 = x^3 + 4dx^2 + 2d^2x`$. $`Ш`$ is the analytic order of Ш of $`E^{(-n)}`$, which is its true order where $`L \ne 0`$ by Burungale and Flach, and $`c_n = 4^{k_1} 2^{k_3}`$.
 
 ```math
 \begin{aligned}
