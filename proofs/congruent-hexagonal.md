@@ -156,6 +156,8 @@ As $`\kappa' f = (\kappa'/\lambda)(-2X/Y)`$, the powers of $`\kappa'/\lambda`$ c
 
 Since $`f`$ is odd, $`\Pi_{\pi_n} = (-1)^{(n-1)/2}\, Q_n^2`$. At primes, (7) gives $`\Pi_{\pi_p} = (\sqrt{-3}/\pi_p)_2\, \pi_p`$, and $`N(\alpha)`$ is odd, so $`\Pi_{\pi_n} = (\sqrt{-3}/\pi_n)_2\, \pi_n`$. That is (7) at $`n`$. ∎
 
+[Congruent/Law7.lean](../lean/ThetaLaws/Congruent/Law7.lean) proves the product formula from $`c_{\alpha\beta} = c_\alpha c_\beta^{N(\alpha)}`$, that the signs multiply as $`N(\alpha)`$ is odd, and $`\Pi_{\pi_n} = (-1)^{(n-1)/2}\, Q_n^2`$ for an odd $`f`$, with the elliptic-function identities as hypotheses.
+
 ## The sign of Q_n
 
 Let $`g = -2X/Y`$ and $`c = \kappa'/\lambda`$, so $`\kappa' f = c\, g`$, and let $`s_m = (-\sqrt{-3}/\pi_m)_2`$. For $`e \mid n`$ with $`e > 1`$, let $`V_e = \prod c\, g(k/\pi_e)`$ over $`1 \le k \le (e-1)/2`$ prime to $`e`$. So $`V_p = Q_p`$.
@@ -174,6 +176,8 @@ Q_n = \prod_{p \mid n} Q_p \prod_{\{p, q\}} (\bar\pi_p/\pi_q)_2\, s_q^{(p-1)/2}.
 ```
 
 Reducing at $`\pi_q`$ instead swaps $`p`$ and $`q`$ in each factor, so either order holds. ∎
+
+[Congruent/Law7.lean](../lean/ThetaLaws/Congruent/Law7.lean) proves $`(\bar\pi_q/\pi_p)_2\, V_{pq} = s_q^{(p-1)/2}`$ from the formula for $`V_{pq}`$, with the laws of the Jacobi symbol as hypotheses.
 
 ## Law (8)
 

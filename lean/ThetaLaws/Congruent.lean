@@ -5,11 +5,12 @@ import ThetaLaws.Congruent.Symbols
 import ThetaLaws.Congruent.Law3Sym
 import ThetaLaws.Congruent.Law34
 import ThetaLaws.Congruent.Law910
+import ThetaLaws.Congruent.Law7
 import ThetaLaws.Congruent.Law8
 import ThetaLaws.Congruent.Law16
 
 /-!
-# Shimura's multipliers of laws (2), (3) and (8), the Fricke steps of (3), (9) and (10), and the matrix of (16)
+# Shimura's multipliers of laws (2), (3) and (8), the Fricke steps of (3), (9) and (10), the algebra of (7), and the matrix of (16)
 
 Core Lean only, no Mathlib. `proofs/congruent-hexagonal.md` proves laws (2) and (8), and the even line of (3), by moving `τ` to a point where
 `θ₀` is known, with a matrix `γ ∈ Γ₀(4)` and Shimura's multiplier `j(γ) = (c/d) ε_d⁻¹ √(cτ + d)`. Shimura's
@@ -18,7 +19,8 @@ symbols by reciprocity, the branch of the root, and that the multiplier comes ou
 `(-2/p) q*`. For law (3) it also proves the matrices of the Fricke step and the symbols `(d/n)` and `(f/n)`
 they need, read through the quadratic symbol mod `π_n` in `ℤ[i]`, and the quartic-symbol identities to which
 (3) ⇔ (4) reduces at primes. For (9) and (10) it proves the same Fricke step over `ℤ[ω]`, with the phase
-`(2f/p) ≡ (-12)^{(p-1)/4}`, and the root-of-unity identities of the third lines.
+`(2f/p) ≡ (-12)^{(p-1)/4}`, and the root-of-unity identities of the third lines. For (7) at composite `n` and the
+sign of `Q_n` it proves the algebra that follows from the cited elliptic-function identities.
 
 ## Formalized, by step of the proof
 
@@ -73,6 +75,15 @@ they need, read through the quadratic symbol mod `π_n` in `ℤ[i]`, and the qua
 * `sextic`: `e³ = (2/p)` and `e² = (2/q)₃`, as distinct sixth roots of unity differ by norm 3 or 4 `< p`.
 * `third_lines`: with them, `e q/q* = (2/p)`, `(2/q)₃² q/q* = 1`, `(-2/p)(2/p) = 1`, and
   `e (-√-3/q)₂ q/q* ≡ (-12)^{(p-1)/4} (mod p)`.
+
+**Law (7) at composite `n`, and the sign of `Q_n`** (`ThetaLaws/Congruent/Law7.lean`):
+
+* `law7_mul`: from `Π_α/α · c'_α = g^{N(α)-1} c_α` and `c_{αβ} = c_α c_β^{N(α)}`,
+  `Π_{αβ}/(αβ) = (Π_α/α)(Π_β/β)^{N(α)}`, in any field.
+* `law7_sign`: with `Π_α/α = s_α`, `Π_β/β = s_β = ±1` and `N(α)` odd, `Π_{αβ}/(αβ) = s_α s_β`.
+* `odd_prod`: an odd `f` of period `2m + 1` has `∏_{t=1}^{2m} f(t) = (-1)^m (∏_{k=1}^m f(k))²`, in any commutative
+  ring; this is `Π_{π_n} = (-1)^{(n-1)/2} Q_n²`.
+* `sign_two`: `(π̄_q/π_p)₂ V_{pq} = s_q^{(p-1)/2}`, by reciprocity and `π̄_q π_q = q`.
 
 **Law (16), theta side, Steps 3 and 6** (`ThetaLaws/Congruent/Law16.lean`), `N = np`, `N² ∣ b² + 1`,
 `π_p = x + yi`, `p ∣ x + by`, `e = ±1`:
@@ -131,6 +142,9 @@ matrices and symbols of (3) at 1,326 pairs `(π_n, b)`.
   `θ₄(√-3)`, `θ₃(√-3)` the laws are stated with.
 * That `γ` maps `i/2` to `τ_n` and `τ₀` to `τ`: Lean proves the integer identities the map rests on, not the
   Möbius action on `ℍ`.
+* Of (7) at composite `n`: `Y(αu) = c_α ∏_t Y(u + t/α)` and `c_{αβ} = c_α c_β^{N(α)}`. Of the sign of `Q_n`: the
+  split by `gcd(k, n)`, Möbius inversion, the reduction mod `𝔓`, the count by Gauss's lemma, and the product over
+  pairs of primes.
 * Of (9) and (10): that the form `p²e² + 4Bef + 4mf²` represents 1, which rests on the class group of
   discriminant `-48`; the theta values at `p²w`; and Burungale–Flach's Birch and Swinnerton-Dyer formula.
 * Of (3) ⇔ (4): Matthews's formula for `G₄(π)`, Gauss's lemma on his product, and the step with `β² = -1`.
@@ -164,6 +178,10 @@ namespace ThetaLaws.Congruent
 #print axioms cubic_two
 #print axioms sextic
 #print axioms third_lines
+#print axioms law7_mul
+#print axioms law7_sign
+#print axioms odd_prod
+#print axioms sign_two
 #print axioms law8_matrix
 #print axioms law8_multiplier
 #print axioms law8_half_matrix

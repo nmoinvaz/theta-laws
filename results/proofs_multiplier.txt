@@ -61,6 +61,10 @@ the cited facts of the third lines, u = q/q* and (2/q)₃ cube roots, (2/q)₃ �
 controls: χ(αβ) = χ(α); period mod q̄; χ(a) = (a/p)²; Euler with 3 for -3; z = q² u; (f/p) = 1;
 (2/q)₃ = q*/q
 
+Part 2h. The sign of Q_n, Law7.lean: (π̄_q/π_p)₂ (-1)^{(p-1)(q-1)/4} (p/q) (s π_q/π_p)₂ = s^{(p-1)/2},
+with (·/π_p)₂ = (α.a + w α.b / p), at primes π_p, π_q of norms p ≠ q ≡ 1 (mod 6) below 200, s = ±1
+(π_p, π_q, s): 9296 of 9296; control, without (-1)^{(p-1)(q-1)/4}: 6128 of 9296
+
 Part 3. Law (8) at τ: (c/|d|) = sign s and Shimura's (c/d) sign(2s - t) q* = q*, Law8.lean's statement
 Part 4. Law (8) at τ + 1/2: Shimura's (c/d') sign(a) = (-2/p), d' = a² - 3t₁² ≡ 1 (mod 4)
 primary q* with |s|, |t| <= 40: 497, of which 270 have N(q*) prime

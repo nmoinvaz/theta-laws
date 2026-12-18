@@ -495,6 +495,29 @@ def main():
     print("controls: χ(αβ) = χ(α); period mod q̄; χ(a) = (a/p)²; Euler with 3 for -3; z = q² u; (f/p) = 1;")
     print("(2/q)₃ = q*/q")
     print()
+    print("Part 2h. The sign of Q_n, Law7.lean: (π̄_q/π_p)₂ (-1)^{(p-1)(q-1)/4} (p/q) (s π_q/π_p)₂ = s^{(p-1)/2},")
+    print("with (·/π_p)₂ = (α.a + w α.b / p), at primes π_p, π_q of norms p ≠ q ≡ 1 (mod 6) below 200, s = ±1")
+    prs = []
+    for qa in range(-15, 16):
+        for qb in range(1, 16):
+            nq = wnorm((qa, qb))
+            if nq % 6 == 1 and nq < 200 and factor(nq) == {nq: 1}:
+                prs.append(((qa, qb), nq))
+    tot = ok = bad = 0
+    for pp, p in prs[:40]:
+        w = -pp[0] * pow(pp[1], -1, p) % p
+        for pq, q in prs:
+            if q == p:
+                continue
+            for sg in (1, -1):
+                rec = -1 if p % 4 == 3 and q % 4 == 3 else 1
+                lhs = J(wconj(pq)[0] + w * wconj(pq)[1], p) * rec * J(p, q) * J(sg * pq[0] + w * sg * pq[1], p)
+                tot += 1
+                ok += lhs == (1 if sg == 1 or p % 4 == 1 else -1)
+                bad += lhs * rec == (1 if sg == 1 or p % 4 == 1 else -1)
+    print(f"(π_p, π_q, s): {ok} of {tot}; control, without (-1)^{{(p-1)(q-1)/4}}: {bad} of {tot}")
+    assert ok == tot and bad < tot
+    print()
     print("Part 3. Law (8) at τ: (c/|d|) = sign s and Shimura's (c/d) sign(2s - t) q* = q*, Law8.lean's statement")
     print("Part 4. Law (8) at τ + 1/2: Shimura's (c/d') sign(a) = (-2/p), d' = a² - 3t₁² ≡ 1 (mod 4)")
 
