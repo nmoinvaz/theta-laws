@@ -4,11 +4,12 @@ import ThetaLaws.Congruent.Law3
 import ThetaLaws.Congruent.Symbols
 import ThetaLaws.Congruent.Law3Sym
 import ThetaLaws.Congruent.Law34
+import ThetaLaws.Congruent.Law910
 import ThetaLaws.Congruent.Law8
 import ThetaLaws.Congruent.Law16
 
 /-!
-# Shimura's multipliers of laws (2), (3) and (8), the Fricke matrices of (3), (3) ⇔ (4), and the matrix of (16)
+# Shimura's multipliers of laws (2), (3) and (8), the Fricke steps of (3), (9) and (10), and the matrix of (16)
 
 Core Lean only, no Mathlib. `proofs/congruent-hexagonal.md` proves laws (2) and (8), and the even line of (3), by moving `τ` to a point where
 `θ₀` is known, with a matrix `γ ∈ Γ₀(4)` and Shimura's multiplier `j(γ) = (c/d) ε_d⁻¹ √(cτ + d)`. Shimura's
@@ -16,7 +17,8 @@ transformation formula and the Jacobi symbol's laws are cited. This library prov
 symbols by reciprocity, the branch of the root, and that the multiplier comes out as `π_n`, `(2/n) π_n`, `q*` and
 `(-2/p) q*`. For law (3) it also proves the matrices of the Fricke step and the symbols `(d/n)` and `(f/n)`
 they need, read through the quadratic symbol mod `π_n` in `ℤ[i]`, and the quartic-symbol identities to which
-(3) ⇔ (4) reduces at primes.
+(3) ⇔ (4) reduces at primes. For (9) and (10) it proves the same Fricke step over `ℤ[ω]`, with the phase
+`(2f/p) ≡ (-12)^{(p-1)/4}`, and the root-of-unity identities of the third lines.
 
 ## Formalized, by step of the proof
 
@@ -58,6 +60,20 @@ they need, read through the quadratic symbol mod `π_n` in `ℤ[i]`, and the qua
 * `QSym.odd`: `(i/π)₄ = (2i/π)₄ i^{(p-1)/4} ((1-i)/π)₂ (2/p)`.
 * `QSym.even`: `(-2/π)₄ = (2i/π)₂ i^{(p-1)/4} ((1-i)/π)₂ (2/p)`.
 
+**Laws (9) and (10), the phases** (`ThetaLaws/Congruent/Law910.lean`), `q` of norm `p = 12k + 1`,
+`B + √-3 = λ q̄²`, `m p² = B² + 3`, `p²e² + 4Bef + 4mf² = 1`:
+
+* `conj_coprime_w`: `q̄` is prime to `q`, from `1 = q̄ q + 2k √-3 (W - W̄)`.
+* `phase_M`: `det M = p²`, `M w = -w̄` cleared of denominators, and `p²e + 2f(B + √-3) = q̄² u` with `N(u) = 1`.
+* `phase_f`: `(f/p) = (√-3/q)₂ ≡ (-3)^{(p-1)/4}` and `(2f/p) ≡ (-12)^{(p-1)/4} (mod p)`.
+
+**Laws (9) and (10), the third lines** (`ThetaLaws/Congruent/Law910.lean`):
+
+* `cubic_two`: `(2/q)₃ = q/q*`, as distinct cube roots of unity differ mod 2.
+* `sextic`: `e³ = (2/p)` and `e² = (2/q)₃`, as distinct sixth roots of unity differ by norm 3 or 4 `< p`.
+* `third_lines`: with them, `e q/q* = (2/p)`, `(2/q)₃² q/q* = 1`, `(-2/p)(2/p) = 1`, and
+  `e (-√-3/q)₂ q/q* ≡ (-12)^{(p-1)/4} (mod p)`.
+
 **Law (16), theta side, Steps 3 and 6** (`ThetaLaws/Congruent/Law16.lean`), `N = np`, `N² ∣ b² + 1`,
 `π_p = x + yi`, `p ∣ x + by`, `e = ±1`:
 
@@ -95,6 +111,13 @@ and `(i/π)₂ = (-1)^{(n-1)/4}` (Ireland and Rosen, Ch. 9). `jacobi.py` builds 
 Ch. 9, §8). `jacobi.py` builds it from Euler's criterion, `i^k ≡ (Re α + r Im α)^{(p-1)/4} (mod p)`, at the 160
 primary primes of norm below 1,000, and checks its laws and the two identities, each with a corrupted copy.
 
+`WSym S q` (`ThetaLaws/Congruent/Law910.lean`) is the quadratic symbol `(α/q)₂` of `ℤ[ω]` at a prime `q` of norm
+`p ≡ 1 (mod 4)`: multiplicative, periodic mod `q`, `(a/q)₂ = (a/p)` on rational `a`, and Euler's criterion where
+`α²` is rational. `jacobi.py` builds it as `(α.a + w α.b / p)` with `w ≡ -a/b (mod p)` and checks the four laws. The
+third lines also take cubic reciprocity for 2, `(2/q)₃ ≡ q (mod 2)`, and the Euler criteria `(2/q)₃ ≡ 2^{(p-1)/3}`
+and `(2/𝔓)₁₂² ≡ 2^{(p-1)/6} (mod q)`, as stated congruences; `jacobi.py` confirms them, with `q/q*` a cube root of
+unity, at the 60 primes `q ≡ 1 (mod 3)` of norm below 800.
+
 `Jacobi` collects the laws of `(a/n)` for odd `n > 0`: multiplicativity in `a` and in `n`, periodicity, the two
 supplements, reciprocity, and `±1` on `a` prime to `n` (Ireland and Rosen, Ch. 5, §2). No model is built: one
 would be a proof of quadratic reciprocity. `proofs/multiplier/jacobi.py` checks each law against `(a/n)` defined
@@ -108,6 +131,8 @@ matrices and symbols of (3) at 1,326 pairs `(π_n, b)`.
   `θ₄(√-3)`, `θ₃(√-3)` the laws are stated with.
 * That `γ` maps `i/2` to `τ_n` and `τ₀` to `τ`: Lean proves the integer identities the map rests on, not the
   Möbius action on `ℍ`.
+* Of (9) and (10): that the form `p²e² + 4Bef + 4mf²` represents 1, which rests on the class group of
+  discriminant `-48`; the theta values at `p²w`; and Burungale–Flach's Birch and Swinnerton-Dyer formula.
 * Of (3) ⇔ (4): Matthews's formula for `G₄(π)`, Gauss's lemma on his product, and the step with `β² = -1`.
 * The rest of law (3): Poisson summation, the Fricke relation, the Gauss sum `χ(2f)√n`, Guo–Ye–Yin's formula
   and Tunnell's theorem.
@@ -133,6 +158,12 @@ namespace ThetaLaws.Congruent
 #print axioms QSym.two_i
 #print axioms QSym.odd
 #print axioms QSym.even
+#print axioms conj_coprime_w
+#print axioms phase_M
+#print axioms phase_f
+#print axioms cubic_two
+#print axioms sextic
+#print axioms third_lines
 #print axioms law8_matrix
 #print axioms law8_multiplier
 #print axioms law8_half_matrix

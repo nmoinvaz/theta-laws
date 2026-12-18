@@ -46,6 +46,21 @@ Part 2f. Law (3), even, first bullet: M, z = π̄² v with v = ±1, (f/n) = (2/n
   odd:  1326 of 1326; control, (d/n) = 1: 1348 of 2652 pairs (π, u)
   even: 1326 of 1326; control, (f/n) = 1: 1348 of the (e, f)
 
+Part 2g. Laws (9) and (10), Law910.lean: the laws of `WSym` with χ(α) = (α.a + w α.b / p),
+w ≡ -a/b (mod p), at q ≡ ±1 (mod 3) of prime norm p ≡ 1 (mod 12) below 800; the phases, at
+W = B + √-3 = λ q̄², B = b and b + p²; and the third lines, at q ≡ 1 (mod 3)
+law                    holds    control holds
+mul           20280 of 20280     10816 of 20280  
+period        20280 of 20280     10038 of 20280  
+rat           20280 of 20280     14820 of 20280  
+euler_sq      20280 of 20280      9360 of 20280  
+phase_M         480 of 480           0 of 480    
+phase_f         480 of 480         232 of 480    
+third_lines      60 of 60           17 of 60     
+the cited facts of the third lines, u = q/q* and (2/q)₃ cube roots, (2/q)₃ ≡ q (mod 2): 60 of 60
+controls: χ(αβ) = χ(α); period mod q̄; χ(a) = (a/p)²; Euler with 3 for -3; z = q² u; (f/p) = 1;
+(2/q)₃ = q*/q
+
 Part 3. Law (8) at τ: (c/|d|) = sign s and Shimura's (c/d) sign(2s - t) q* = q*, Law8.lean's statement
 Part 4. Law (8) at τ + 1/2: Shimura's (c/d') sign(a) = (-2/p), d' = a² - 3t₁² ≡ 1 (mod 4)
 primary q* with |s|, |t| <= 40: 497, of which 270 have N(q*) prime

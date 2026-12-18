@@ -219,6 +219,8 @@ Hence
 
 These are the phases of the second lines of (9) and (10). Their moduli are the first lines, with Ш the analytic order and $`6\, \theta_4(\sqrt{-3})^2/\Omega = \sqrt{9 + 6\sqrt3}/\pi`$ for the real period $`\Omega`$ of $`y^2 = x^3 + 1`$. ∎
 
+[Congruent/Law910.lean](../lean/ThetaLaws/Congruent/Law910.lean) proves that $`\bar q`$ is prime to $`q`$, $`\det M = p^2`$, $`Mw = -\bar w`$, that $`4p^2fw + p^2e`$ is a unit times $`\bar q^2`$, and $`(2f/p) \equiv (-12)^{(p-1)/4} \pmod p`$, with the laws of the quadratic symbol mod $`q`$ as hypotheses and $`e, f`$ given.
+
 ## The third lines of (9) and (10)
 
 Two identities of roots of unity:
@@ -235,6 +237,8 @@ M_p^2 = \frac{|\theta(\tau)|^2}{12\sqrt p\, \theta_4(\sqrt{-3})^2}, \qquad (M'_p
 For $`M'_p`$ it uses $`(2/q)_3^2\, q/q^* = 1`$ and $`(-2/p)(2/p) = 1`$. So $`M_p`$ and $`M'_p`$ are real. With the first lines, $`M_p^2 = c_2 Ш`$ and $`(M'_p)^2 = Ш`$.
 
 Both curves have CM by $`\mathbb{Z}[\omega]`$. When $`L(1) \ne 0`$, Burungale and Flach (Corollary 2) prove the Birch and Swinnerton-Dyer formula for them, at every prime including 2 and 3. So Ш is the order of the Tate–Shafarevich group. The Cassels–Tate pairing makes that order a square. Hence $`M_p/\sqrt{c_2} = \pm\sqrt{Ш}`$ and $`M'_p = \pm\sqrt{Ш}`$ are integers. When $`L(1) = 0`$, both are 0. ∎
+
+[Congruent/Law910.lean](../lean/ThetaLaws/Congruent/Law910.lean) proves both identities and the two brackets from cubic reciprocity for 2 and the Euler criteria, taken as congruences.
 
 ## Laws (5), (6), (11) and (12) on the theta side
 

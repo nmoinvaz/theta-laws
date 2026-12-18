@@ -386,6 +386,115 @@ def main():
     assert ok5 == tot and ok6 == tot and 0 < bad5 < 2 * tot and bad6 > 0
 
     print()
+    print("Part 2g. Laws (9) and (10), Law910.lean: the laws of `WSym` with χ(α) = (α.a + w α.b / p),")
+    print("w ≡ -a/b (mod p), at q ≡ ±1 (mod 3) of prime norm p ≡ 1 (mod 12) below 800; the phases, at")
+    print("W = B + √-3 = λ q̄², B = b and b + p²; and the third lines, at q ≡ 1 (mod 3)")
+
+    def wmul(u, v):
+        return (u[0] * v[0] - u[1] * v[1], u[0] * v[1] + u[1] * v[0] - u[1] * v[1])
+
+    def wconj(u):
+        return (u[0] - u[1], -u[1])
+
+    def wnorm(u):
+        return u[0] * u[0] - u[0] * u[1] + u[1] * u[1]
+
+    wunits = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1)]
+    cubes = [(1, 0), (0, 1), (-1, -1)]
+    ws = {"mul": [0, 0, 0], "period": [0, 0, 0], "rat": [0, 0, 0], "euler_sq": [0, 0, 0]}
+    ph = {"phase_M": [0, 0, 0], "phase_f": [0, 0, 0], "third_lines": [0, 0, 0]}
+    hyp = 0
+    for qa in range(-30, 31):
+        for qb in range(-30, 31, 3):
+            p = wnorm((qa, qb))
+            if qb == 0 or p % 12 != 1 or p >= 800 or factor(p) != {p: 1}:
+                continue
+            q, k4 = (qa, qb), (p - 1) // 4
+            w = -qa * pow(qb, -1, p) % p
+
+            def chi(u, p=p, w=w):
+                return J(u[0] + w * u[1], p)
+
+            for i, al in enumerate(box):
+                be = box[(7 * i + 3) % len(box)]
+                qg = wmul(q, box[(11 * i + 5) % len(box)])
+                cg = wmul(wconj(q), box[(11 * i + 5) % len(box)])
+                t = al[0]
+                sq3 = wmul((t, 0), (1, 2))
+                for law, good, bad in (
+                    ("mul", chi(wmul(al, be)) == chi(al) * chi(be), chi(wmul(al, be)) == chi(al)),
+                    ("period", chi((al[0] + qg[0], al[1] + qg[1])) == chi(al),
+                     chi((al[0] + cg[0], al[1] + cg[1])) == chi(al)),
+                    ("rat", chi((t, 0)) == J(t, p), chi((t, 0)) == J(t, p) ** 2),
+                    ("euler_sq", (chi(sq3) - pow(-3 * t * t, k4, p)) % p == 0
+                     and (chi((t, 0)) - pow(t * t, k4, p)) % p == 0,
+                     (chi(sq3) - pow(3 * t * t, k4, p)) % p == 0),
+                ):
+                    ws[law][0] += good
+                    ws[law][1] += bad
+                    ws[law][2] += 1
+            # the phases
+            q2, cq2 = wmul(q, q), wmul(wconj(q), wconj(q))
+            A, Bq = q2
+            if A % p:
+                b0 = (2 * Bq * pow(A, -1, p * p) - 1) % (p * p)
+            else:
+                b0 = (-2 * (A - Bq) * pow(Bq, -1, p * p) - 1) % (p * p)
+            for B in (b0, b0 + p * p):
+                Wn = wmul((B + 1, 2), q2)
+                assert Wn[0] % (p * p) == 0 and Wn[1] % (p * p) == 0
+                lam = (Wn[0] // (p * p), Wn[1] // (p * p))
+                assert wmul(lam, cq2) == (B + 1, 2) and (B * B + 3) % (p * p) == 0
+                m = (B * B + 3) // (p * p)
+                for f in range(-(p // 3), p // 3 + 1):
+                    t = p * p - 12 * f * f
+                    sq = isqrt(t) if t >= 0 else -1
+                    if sq < 0 or sq * sq != t:
+                        continue
+                    for sg in {sq, -sq}:
+                        e, r = divmod(-2 * B * f + sg, p * p)
+                        if r or p * p * e * e + 4 * B * e * f + 4 * m * f * f != 1:
+                            continue
+                        u = (e * q2[0] + 2 * f * lam[0], e * q2[1] + 2 * f * lam[1])
+                        z = (p * p * e + 2 * f * (B + 1), 4 * f)
+                        Wc = wconj((B + 1, 2))
+                        rhs = wmul(Wc, (2 * f * (B + 1) + p * p * e, 4 * f))
+                        lhs = (p * p * e * (B + 1) - 2 * p * p * (m * f + B * e), 2 * p * p * e)
+                        ph["phase_M"][0] += ((p * p * e) ** 2 + (m * f + B * e) * 4 * p * p * f == p * p
+                                             and lhs == (-rhs[0], -rhs[1]) and wnorm(u) == 1 and z == wmul(cq2, u))
+                        ph["phase_M"][1] += z == wmul(q2, u)
+                        ph["phase_M"][2] += 1
+                        ph["phase_f"][0] += (J(f, p) == chi((1, 2)) and (J(f, p) - pow(-3, k4, p)) % p == 0
+                                             and (J(2 * f, p) - pow(-12, k4, p)) % p == 0)
+                        ph["phase_f"][1] += J(f, p) == 1
+                        ph["phase_f"][2] += 1
+            # the third lines
+            if qa % 3 != 1:
+                continue
+            qs = next(wmul(v, q) for v in wunits
+                      if wmul(v, q)[0] % 2 == 1 and wmul(v, q)[1] % 2 == 0 and sum(wmul(v, q)) % 3 == 1)
+            u = wmul(q, wconj(qs))
+            assert u[0] % p == 0 and u[1] % p == 0
+            u = (u[0] // p, u[1] // p)
+            img = {(x[0] + w * x[1]) % p: x for x in wunits}
+            c, e = img[pow(2, (p - 1) // 3, p)], img[pow(2, (p - 1) // 6, p)]
+            j2, chi3 = J(2, p), chi(wmul((-1, 0), (1, 2)))
+            hyp += u in cubes and c in cubes and (c[0] - qa) % 2 == 0 and (c[1] - qb) % 2 == 0
+            ph["third_lines"][0] += (c == u and wmul(wmul(e, e), e) == (j2, 0) and wmul(e, e) == c
+                                     and wmul(e, u) == (j2, 0) and wmul(wmul(c, c), u) == (1, 0)
+                                     and J(-2, p) * j2 == 1 and (j2 * chi3 - pow(-12, k4, p)) % p == 0)
+            ph["third_lines"][1] += c == wconj(u)
+            ph["third_lines"][2] += 1
+    print(f"{'law':11} {'holds':>16} {'control holds':>16}")
+    for name, (g, b, t) in list(ws.items()) + list(ph.items()):
+        print(f"{name:11} {g:>7} of {t:<7} {b:>7} of {t:<7}")
+        assert g == t and b < t
+    print(f"the cited facts of the third lines, u = q/q* and (2/q)₃ cube roots, (2/q)₃ ≡ q (mod 2): {hyp} of "
+          f"{ph['third_lines'][2]}")
+    assert hyp == ph["third_lines"][2]
+    print("controls: χ(αβ) = χ(α); period mod q̄; χ(a) = (a/p)²; Euler with 3 for -3; z = q² u; (f/p) = 1;")
+    print("(2/q)₃ = q*/q")
+    print()
     print("Part 3. Law (8) at τ: (c/|d|) = sign s and Shimura's (c/d) sign(2s - t) q* = q*, Law8.lean's statement")
     print("Part 4. Law (8) at τ + 1/2: Shimura's (c/d') sign(a) = (-2/p), d' = a² - 3t₁² ≡ 1 (mod 4)")
 

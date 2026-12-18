@@ -79,12 +79,13 @@ hypotheses hold there, with `h = 7`, `x = 2`.
 * The coefficient checks stop at `M ≤ 200`. The brackets are proved for every `e`, but the multiplicativity
   that joins them to `r(M)` at every `M` is not.
 
-## Laws (2), (3), (4), (8) and (16)
+## Laws (2), (3), (4), (8), (9), (10) and (16)
 
 `ThetaLaws/Congruent.lean` proves Shimura's multipliers of laws (2) and (8) and of the even line of (3): the
 matrices, the Jacobi symbols by reciprocity and the branch of the root, with the symbol's laws as hypotheses. It also
 proves the Fricke matrices of (3) with their symbols `(d/n)` and `(f/n)`, the quartic-symbol identities behind
-(3) ⇔ (4) at primes, and the matrix of Step 3 and the constants of Step 6 of (16) on the theta side.
+(3) ⇔ (4) at primes, the phases and third-line identities of (9) and (10), and the matrix of Step 3 and the
+constants of Step 6 of (16) on the theta side.
 
 ## Law (47)
 

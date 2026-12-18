@@ -14,8 +14,8 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | (6) | theta side proved | 340 primes 13–6,000; zero 42; via $`\theta`$ 183 | $`(2/p)`$ for $`2^{-(p-1)/4}`$: 69/340 |
 | (7) | proved | 384 primes < 6,000; 319 products | $`Q_n^2 = \pi_n`$: 186/384, 155/319; sign without $`(-\sqrt{-3}/\pi_q)_2`$: 224/319 |
 | (8) | proved; the multipliers formalized in [Lean](lean.md) with hypotheses | 198 $`(p, b)`$ < 3,000; the multiplier at 1,150 $`q^*`$ | $`\bar q^*`$ for $`q^*`$: 0 |
-| (9) | proved | $`L`$ at 198; square and root at 164 | no $`(-12/p)_4`$: 74/164; no $`(2/\mathfrak{P})_{12}`$: 22 |
-| (10) | proved | $`L`$ at 198; square and root at 172 | no $`(-12/p)_4`$: 66/172 |
+| (9) | proved; the phase and third-line identities formalized in [Lean](lean.md) with hypotheses | $`L`$ at 198; square and root at 164 | no $`(-12/p)_4`$: 74/164; no $`(2/\mathfrak{P})_{12}`$: 22 |
+| (10) | proved; the phase and third-line identities formalized in [Lean](lean.md) with hypotheses | $`L`$ at 198; square and root at 172 | no $`(-12/p)_4`$: 66/172 |
 | (11) | proved | 82 primes < 3,000; zero 17 | no power of $`-3`$: 7/82 |
 | (12) | proved | 172 $`(p, b)`$; zero 26 | $`\omega \bmod \bar q`$: 80/172 |
 | (26) | first line proved in [twists-28.md](../proofs/twists-28.md), citing Waldspurger and biquadratic reciprocity; the rest checked | 3,431 primes < 150,000; odd at 1,726; $`(2h/p) = 1`$ at 1,705; zero 333 | $`c_2`$ swapped: 0; $`(h/p)`$ for $`(2h/p)`$: 1,691/3,431; $`-i`$ for $`i`$: 869/1,726; $`-h`$ for $`h`$: 857/1,726; without $`(2/\lvert h - v\rvert)`$: 850/1,705 |
