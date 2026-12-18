@@ -7,10 +7,11 @@ Lean's semantics (Int.emod, Nat.natAbs), and checks that a corrupted copy of eac
 
 It then checks Shimura's multipliers as Law2.lean, Law3.lean and Law8.lean state them: laws (2) and (3), even, at
 every primary x + yi with gcd(x, y) = 1 in a box, and both lines of law (8) at every primary q* = s + tω with
-gcd(s, t) = 1 in a box. Last, Law16.lean's matrix of Step 3 and constants of Step 6.
+gcd(s, t) = 1 in a box. Then Law16.lean's matrix of Step 3 and constants of Step 6, and Law3Sym.lean's matrices
+of law (3), odd and even, with their symbols.
 """
 
-from math import gcd
+from math import gcd, isqrt
 
 A, N, R = 60, 400, 40
 
@@ -131,6 +132,44 @@ def main():
         assert g == t and b < t
 
     print()
+    print("Part 1b. The laws of `GSym` (Symbols.lean) with χ(α) = (Re α + r Im α / n), r ≡ -x/y (mod n), at")
+    print("primary π = x + yi, gcd(x, y) = 1, |x|, |y| <= 12; α, β, γ over Re, Im in [-6, 6]")
+    box = [(a, b) for a in range(-6, 7) for b in range(-6, 7)]
+    gs = {"mul": [0, 0, 0], "period": [0, 0, 0], "rat": [0, 0, 0], "unit_i": [0, 0, 0]}
+    for x in range(-12, 13):
+        for y in range(-12, 13):
+            if x % 2 != 1 or (x + y) % 4 != 1 or y == 0 or gcd(abs(x), abs(y)) != 1:
+                continue
+            n = x * x + y * y
+            r = -x * pow(y, -1, n) % n
+
+            def chi(u, n=n, r=r):
+                return J(u[0] + r * u[1], n)
+
+            def gmul(u, v):
+                return (u[0] * v[0] - u[1] * v[1], u[0] * v[1] + u[1] * v[0])
+
+            for k, al in enumerate(box):
+                be = box[(7 * k + 3) % len(box)]
+                ga = box[(11 * k + 5) % len(box)]
+                pg, cg = gmul((x, y), ga), gmul((x, -y), ga)
+                for law, good, bad in (
+                    ("mul", chi(gmul(al, be)) == chi(al) * chi(be), chi(gmul(al, be)) == chi(al)),
+                    ("period", chi((al[0] + pg[0], al[1] + pg[1])) == chi(al),
+                     chi((al[0] + cg[0], al[1] + cg[1])) == chi(al)),
+                    ("rat", chi((al[0], 0)) == J(al[0], n), chi((al[0], 0)) == J(al[0], n) ** 2),
+                ):
+                    gs[law][0] += good
+                    gs[law][1] += bad
+                    gs[law][2] += 1
+            gs["unit_i"][0] += chi((0, 1)) == (1 if n % 8 == 1 else -1)
+            gs["unit_i"][1] += chi((0, 1)) == 1
+            gs["unit_i"][2] += 1
+    print(f"{'law':8} {'holds':>16} {'control holds':>16}")
+    for name, (g, b, t) in gs.items():
+        print(f"{name:8} {g:>7} of {t:<7} {b:>7} of {t:<7}")
+        assert g == t and b < t
+    print()
     print("Part 2. Law (2): Shimura's multiplier (c/d) e_d^{-1} root = x + yi, Law2.lean's statement")
 
     def mul(u, v):
@@ -233,6 +272,62 @@ def main():
             bad += (pow(2, m, p) * eps - pow(r, m, p)) % p == 0
     print(f"(p, r), p ≡ 1 (mod 4) prime < 400: {ok} of {tot}; control, without (-1)^m: {bad} of {tot}")
     assert ok == tot and bad < tot
+
+    print()
+    print("Part 2e. Law (3), odd: X + iY = u ν̄ with Y even, γ = ((X + bY)/m, Y/2; -2n²Y, X - bY), Law3Sym.lean")
+    print("Part 2f. Law (3), even, first bullet: M, z = π̄² v with v = ±1, (f/n) = (2/n), (2f/n) = 1, Law3Sym.lean")
+    tot = ok5 = bad5 = ok6 = bad6 = 0
+    for x in range(-R, R + 1):
+        for y in range(-R, R + 1):
+            if x % 2 != 1 or (x + y) % 4 != 1 or gcd(abs(x), abs(y)) != 1:
+                continue
+            n = x * x + y * y
+            P, Q = x * x - y * y, 2 * x * y
+            b0 = Q * pow(P, -1, n * n) % (n * n)
+            for b in (b0 - 2 * n * n, b0 - n * n, b0, b0 + n * n):
+                if b % 2:
+                    continue
+                nu_re, r1 = divmod(b * P - Q, n * n)
+                nu_im, r2 = divmod(b * Q + P, n * n)
+                assert r1 == r2 == 0
+                m = nu_re * nu_re + nu_im * nu_im
+                two = 1 if n % 8 == 1 else -1
+                tot += 1
+                # odd: the units u with Y even
+                us = [u for u in ((1, 0), (-1, 0), (0, 1), (0, -1)) if mul(u, (nu_re, -nu_im))[1] % 2 == 0]
+                good = us == [(0, 1), (0, -1)] and m * n * n == b * b + 1
+                for u in us:
+                    X, Y = mul(u, (nu_re, -nu_im))
+                    a, r = divmod(X + b * Y, m)
+                    good = good and r == 0 and a * (X - b * Y) + n * n * Y * Y == 1 and J(X - b * Y, n) == two
+                    bad5 += J(X - b * Y, n) == 1
+                ok5 += good
+                # even, first bullet
+                b1, m1 = b + n * n, m + 2 * b + n * n
+                sols = []
+                for f in range(-(n // 2), n // 2 + 1):
+                    t = n * n - 4 * f * f
+                    sq = isqrt(t)
+                    if sq * sq != t:
+                        continue
+                    for sg in (sq, -sq):
+                        e, r = divmod(-2 * b1 * f + sg, n * n)
+                        if r == 0 and n * n * e * e + 4 * b1 * e * f + 4 * m1 * f * f == 1:
+                            sols.append((e, f))
+                good = m1 * n * n == b1 * b1 + 1 and len(sols) > 0
+                for e, f in sols:
+                    z = (n * n * e + 2 * f * b1, 2 * f)
+                    pb2 = (P, -Q)
+                    good = (good and (n * n * e) ** 2 + (m1 * f + b1 * e) * 4 * n * n * f == n * n
+                            and (n * n * e * b1 - 2 * n * n * (m1 * f + b1 * e), n * n * e)
+                            == tuple(-t for t in mul((b1, -1), (2 * f * b1 + n * n * e, 2 * f)))
+                            and z in (pb2, (-P, Q)) and J(f, n) == two and J(2 * f, n) == 1)
+                    bad6 += J(f, n) == 1
+                ok6 += good
+    print(f"(π, b), primary π with |x|, |y| <= {R} and b ≡ 0 (mod 2): {tot}")
+    print(f"  odd:  {ok5} of {tot}; control, (d/n) = 1: {bad5} of {2 * tot} pairs (π, u)")
+    print(f"  even: {ok6} of {tot}; control, (f/n) = 1: {bad6} of the (e, f)")
+    assert ok5 == tot and ok6 == tot and 0 < bad5 < 2 * tot and bad6 > 0
 
     print()
     print("Part 3. Law (8) at τ: (c/|d|) = sign s and Shimura's (c/d) sign(2s - t) q* = q*, Law8.lean's statement")

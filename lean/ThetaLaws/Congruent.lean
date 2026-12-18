@@ -1,17 +1,20 @@
 import ThetaLaws.Congruent.Jacobi
 import ThetaLaws.Congruent.Law2
 import ThetaLaws.Congruent.Law3
+import ThetaLaws.Congruent.Symbols
+import ThetaLaws.Congruent.Law3Sym
 import ThetaLaws.Congruent.Law8
 import ThetaLaws.Congruent.Law16
 
 /-!
-# Shimura's multipliers of laws (2), (3) and (8), and the matrix of (16)
+# Shimura's multipliers of laws (2), (3) and (8), the Fricke matrices of (3), and the matrix of (16)
 
 Core Lean only, no Mathlib. `proofs/congruent-hexagonal.md` proves laws (2) and (8), and the even line of (3), by moving `τ` to a point where
 `θ₀` is known, with a matrix `γ ∈ Γ₀(4)` and Shimura's multiplier `j(γ) = (c/d) ε_d⁻¹ √(cτ + d)`. Shimura's
 transformation formula and the Jacobi symbol's laws are cited. This library proves the rest: the matrices, the
 symbols by reciprocity, the branch of the root, and that the multiplier comes out as `π_n`, `(2/n) π_n`, `q*` and
-`(-2/p) q*`.
+`(-2/p) q*`. For law (3) it also proves the matrices of the Fricke step and the symbols `(d/n)` and `(f/n)`
+they need, read through the quadratic symbol mod `π_n` in `ℤ[i]`.
 
 ## Formalized, by step of the proof
 
@@ -31,6 +34,20 @@ symbols by reciprocity, the branch of the root, and that the multiplier comes ou
   and `(c/|d'|)` is law (2)'s `(c/d)` times `-1` exactly when `y ≡ 2 (mod 4)`.
 * `law3_even_multiplier`: `d' = d - c/2 ≡ d (mod 4)`, `c(1 + i)/2 + d' = s π_n²`, `(2/n) = -1` exactly when
   `y ≡ 2 (mod 4)`, and `ε_d⁻¹ (c/d') √(s π_n²) = (2/n) π_n`, so `θ₀(w) = (2/n) π_n θ₄(i)`.
+
+**Law (3), odd** (`ThetaLaws/Congruent/Law3Sym.lean`), `ν π̄_n² = b + i`, `b` even, `X + iY = u ν̄`, `Y` even:
+
+* `law3_odd_matrix`: `u = ±i`, `m n² = b² + 1` with `m = N(ν)`, `m ∣ X + bY`, and
+  `γ = ((X + bY)/m, Y/2; -2n²Y, X - bY)` has determinant 1, so `γ ∈ Γ₀(4n²)`.
+* `law3_odd_symbol`: `d = X - bY ≡ ū ν (mod π_n)` and `ν π̄_n² ≡ 2i`, so `(d/n) = (-1)^{(n-1)/4}`.
+* `conj_coprime`: `π̄_n` is prime to `π_n`, by a Bézout identity from law (2)'s `ν`.
+
+**Law (3), even, the first bullet** (`ThetaLaws/Congruent/Law3Sym.lean`), `b' = b + n²`, `m' = N(ν) + 2b + n²`,
+`n²e² + 4b'ef + 4m'f² = 1`:
+
+* `law3_even_M`: `m'n² = b'² + 1`, `det M = n²`, `M w = -w̄` cleared of denominators, and
+  `n²e + 2f(b' + i) = π̄_n² v` with `v = ±1`.
+* `law3_even_f`: `(f/n) = (i/π_n)₂ = (-1)^{(n-1)/4}` and `(2f/n) = 1`.
 
 **Law (16), theta side, Steps 3 and 6** (`ThetaLaws/Congruent/Law16.lean`), `N = np`, `N² ∣ b² + 1`,
 `π_p = x + yi`, `p ∣ x + by`, `e = ±1`:
@@ -59,11 +76,17 @@ as a residue), `of_residue_int`, `coprime_of_lin`, `three` (`(3/m)` from `m mod 
 
 ## Hypotheses
 
+`GSym S π` (`ThetaLaws/Congruent/Symbols.lean`) is the quadratic symbol `(α/π)₂` of `ℤ[i]` at a primary `π` of norm
+`n ≡ 1 (mod 4)` with no rational prime factor: multiplicative, periodic mod `π`, `(a/π)₂ = (a/n)` on rational `a`,
+and `(i/π)₂ = (-1)^{(n-1)/4}` (Ireland and Rosen, Ch. 9). `jacobi.py` builds it as `(Re α + r Im α / n)` with
+`r ≡ -x/y (mod n)` and checks the four laws, each with a corrupted copy that fails.
+
 `Jacobi` collects the laws of `(a/n)` for odd `n > 0`: multiplicativity in `a` and in `n`, periodicity, the two
 supplements, reciprocity, and `±1` on `a` prime to `n` (Ireland and Rosen, Ch. 5, §2). No model is built: one
 would be a proof of quadratic reciprocity. `proofs/multiplier/jacobi.py` checks each law against `(a/n)` defined
 from Legendre symbols, with a corrupted copy of each that fails, and checks the five multiplier statements at
-every primary `x + yi` and `q*` in a box, and the matrix and constants of (16) at 784 and 74 cases.
+every primary `x + yi` and `q*` in a box, the matrix and constants of (16) at 784 and 74 cases, and the Fricke
+matrices and symbols of (3) at 1,326 pairs `(π_n, b)`.
 
 ## Not formalized
 
@@ -71,7 +94,8 @@ every primary `x + yi` and `q*` in a box, and the matrix and constants of (16) a
   `θ₄(√-3)`, `θ₃(√-3)` the laws are stated with.
 * That `γ` maps `i/2` to `τ_n` and `τ₀` to `τ`: Lean proves the integer identities the map rests on, not the
   Möbius action on `ℍ`.
-* The rest of law (3): Poisson summation, the Fricke relation, Guo–Ye–Yin's formula and Tunnell's theorem.
+* The rest of law (3): Poisson summation, the Fricke relation, the Gauss sum `χ(2f)√n`, Guo–Ye–Yin's formula
+  and Tunnell's theorem.
 * The rest of law (16): Katz's comparison, the period step, and the lemma `P_{np} = (π_n(r)/p) P_n P_p`.
 -/
 
@@ -84,6 +108,11 @@ namespace ThetaLaws.Congruent
 #print axioms law3_even_matrix
 #print axioms law3_even_symbol
 #print axioms law3_even_multiplier
+#print axioms conj_coprime
+#print axioms law3_odd_matrix
+#print axioms law3_odd_symbol
+#print axioms law3_even_M
+#print axioms law3_even_f
 #print axioms law8_matrix
 #print axioms law8_multiplier
 #print axioms law8_half_matrix

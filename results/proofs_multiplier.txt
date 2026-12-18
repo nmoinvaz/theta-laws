@@ -8,6 +8,14 @@ two          200 of 200         100 of 200
 recip      40000 of 40000     23810 of 40000  
 sign       24200 of 24200     19533 of 24200  
 
+Part 1b. The laws of `GSym` (Symbols.lean) with χ(α) = (Re α + r Im α / n), r ≡ -x/y (mod n), at
+primary π = x + yi, gcd(x, y) = 1, |x|, |y| <= 12; α, β, γ over Re, Im in [-6, 6]
+law                 holds    control holds
+mul        10478 of 10478      5510 of 10478  
+period     10478 of 10478      4812 of 10478  
+rat        10478 of 10478      7566 of 10478  
+unit_i        62 of 62           32 of 62     
+
 Part 2. Law (2): Shimura's multiplier (c/d) e_d^{-1} root = x + yi, Law2.lean's statement
 primary x + yi with |x|, |y| <= 40: 662 of 662; control, c = 4xy without s: 316 of 662
 
@@ -19,6 +27,12 @@ Part 2c. Law (16), Step 3: γ integral, det 1, cτ_n + d = e π_p², γτ_n = τ
 (n, p, b, π_p, e) with n <= 85, p <= 41: 784 of 784; control, d with +2bxy: det 1 at 0 of 784
 Part 2d. Law (16), Step 6: 2^m (-1)^m ((1 + r)/p) ≡ r^m (mod p) at r² ≡ -1, Law16.lean
 (p, r), p ≡ 1 (mod 4) prime < 400: 74 of 74; control, without (-1)^m: 30 of 74
+
+Part 2e. Law (3), odd: X + iY = u ν̄ with Y even, γ = ((X + bY)/m, Y/2; -2n²Y, X - bY), Law3Sym.lean
+Part 2f. Law (3), even, first bullet: M, z = π̄² v with v = ±1, (f/n) = (2/n), (2f/n) = 1, Law3Sym.lean
+(π, b), primary π with |x|, |y| <= 40 and b ≡ 0 (mod 2): 1326
+  odd:  1326 of 1326; control, (d/n) = 1: 1348 of 2652 pairs (π, u)
+  even: 1326 of 1326; control, (f/n) = 1: 1348 of the (e, f)
 
 Part 3. Law (8) at τ: (c/|d|) = sign s and Shimura's (c/d) sign(2s - t) q* = q*, Law8.lean's statement
 Part 4. Law (8) at τ + 1/2: Shimura's (c/d') sign(a) = (-2/p), d' = a² - 3t₁² ≡ 1 (mod 4)

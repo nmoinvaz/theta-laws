@@ -83,7 +83,8 @@ hypotheses hold there, with `h = 7`, `x = 2`.
 
 `ThetaLaws/Congruent.lean` proves Shimura's multipliers of laws (2) and (8) and of the even line of (3): the
 matrices, the Jacobi symbols by reciprocity and the branch of the root, with the symbol's laws as hypotheses. It also
-proves the matrix of Step 3 and the constants of Step 6 of (16) on the theta side.
+proves the Fricke matrices of (3) with their symbols `(d/n)` and `(f/n)`, and the matrix of Step 3 and the constants of
+Step 6 of (16) on the theta side.
 
 ## Law (47)
 

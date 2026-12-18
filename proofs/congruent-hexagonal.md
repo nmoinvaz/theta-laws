@@ -61,6 +61,8 @@ Guo–Ye–Yin's $`L(E_n, 1) = \pi |\theta(\tau_n)|^2/(4\sqrt2\, n)`$ and Tunnel
 
 At $`n \equiv 5 \pmod 8`$ both sides of (3) vanish. ∎
 
+[Congruent/Law3Sym.lean](../lean/ThetaLaws/Congruent/Law3Sym.lean) proves $`u = \pm i`$, that $`\gamma`$ is integral of determinant 1, and $`(d/n) = (-1)^{(n-1)/4}`$ at every primary $`\pi_n`$, with the laws of the Jacobi symbol and of the quadratic symbol mod $`\pi_n`$ as hypotheses.
+
 ## Law (3) up to sign, even
 
 Let $`b' = b + n^2`$, which is odd, $`m' = (b'^2 + 1)/n^2`$, $`w = \tau_n + \tfrac12 = (b' + i)/(2n^2)`$ and $`\chi = (\cdot/n)`$. The form $`n^2e^2 + 4b'ef + 4m'f^2`$ is primitive of discriminant $`-16`$, so it represents 1. Then
@@ -96,7 +98,7 @@ So the even law of (3) holds up to sign. ∎
 
 [phase.py](../laws/phase.py) checks each step at all 77 pairs $`(n, b)`$ with $`n < 400`$.
 
-[Congruent/Law3.lean](../lean/ThetaLaws/Congruent/Law3.lean) proves the second bullet at every primary $`\pi_n`$ with $`y \ne 0`$: $`\gamma'`$, $`(c/d') = (c/d)\,(2/n)`$ and $`j(\gamma') = (2/n)\, \pi_n`$, with the laws of the Jacobi symbol as hypotheses.
+[Congruent/Law3Sym.lean](../lean/ThetaLaws/Congruent/Law3Sym.lean) proves the first bullet with $`\det M = n^2`$, $`Mw = -\bar w`$ and $`\chi(2f) = 1`$, and [Congruent/Law3.lean](../lean/ThetaLaws/Congruent/Law3.lean) proves the second bullet at every primary $`\pi_n`$ with $`y \ne 0`$: $`\gamma'`$, $`(c/d') = (c/d)\,(2/n)`$ and $`j(\gamma') = (2/n)\, \pi_n`$. Both take the laws of the Jacobi symbol, and Law3Sym those of the quadratic symbol mod $`\pi_n`$, as hypotheses.
 
 ## Laws (3) and (4) are equivalent at primes
 

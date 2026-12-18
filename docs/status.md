@@ -8,7 +8,7 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 |---|---|---|---|
 | (1) | proved | 211 primes < 3,000; 172 composite $`(n, b)`$ < 1,300 | $`\bar\pi_n`$ for $`\pi_n`$: 0 |
 | (2) | proved; the multiplier formalized in [Lean](lean.md) with hypotheses | same | $`\bar\pi_n`$ for $`\pi_n`$: 0 |
-| (3) | proved up to sign, odd and even; $`\theta = 0`$ at $`n \equiv 5 \pmod 8`$ proved; the multiplier of the even line formalized in [Lean](lean.md) with hypotheses | odd: 85 primes, 36 composite; $`\theta = 0`$ at 126, 136; even: 184, 160 | $`\sqrt{\pi_n}`$, no symbol: 44/85, 24/36; even: 39/184 |
+| (3) | proved up to sign, odd and even; $`\theta = 0`$ at $`n \equiv 5 \pmod 8`$ proved; the Fricke matrices and symbols, and the multiplier of the even line, formalized in [Lean](lean.md) with hypotheses | odd: 85 primes, 36 composite; $`\theta = 0`$ at 126, 136; even: 184, 160 | $`\sqrt{\pi_n}`$, no symbol: 44/85, 24/36; even: 39/184 |
 | (4) | $`\Leftrightarrow`$ (3) at primes | odd: 85, 36; even: 184, 160 | no $`\prod (p/q)`$: 16/36 |
 | (5) | theta side proved | 155 primes < 6,000; zero 31; via $`\theta`$ 85 | no $`(-2)^{(p-1)/8}`$: 35/155 |
 | (6) | theta side proved | 340 primes 13–6,000; zero 42; via $`\theta`$ 183 | $`(2/p)`$ for $`2^{-(p-1)/4}`$: 69/340 |
