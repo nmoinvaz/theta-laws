@@ -1,4 +1,4 @@
-# Proofs: (19) at composite n, a fourth line, and (181)
+# Proofs: (19) at composite n, a fourth line, (181) and (182)
 
 The statement of (19) is on [hexagonal.md](../docs/hexagonal.md), its proof at primes is on [cubic.md](cubic.md#law-19), and the notation is on [notation.md](../docs/notation.md).
 
@@ -98,3 +98,69 @@ With lines cut by $`\gcd(u - 1, N)`$, the same proof gives (181) at every odd co
 **$`\varphi = (\cdot/n)`$.** As above, $`\varphi(\bar\beta/\beta \bmod q) = (N\beta/n)`$. At $`n \equiv 1 \pmod 4`$ this is the character of $`\mathbb Q(\sqrt n)`$, so $`E^{(-1)} \otimes \varphi = E^{(-n)}`$, which is $`y^2 = x^3 - n^3`$. At $`n \equiv 3 \pmod 4`$, $`\varphi`$ is odd, and both sides vanish at $`E^{(-1)} \otimes \varphi`$, which is $`y^2 = x^3 + n^3`$.
 
 [hextwist4.py](../laws/hextwist4.py) checks the line at every $`\varphi`$ of 12 values of $`n`$ against PARI, at both classes of $`b`$. It checks each step at every line of 12 values of $`n`$, among them $`n = 1729`$ and 4123 with 774 mixed lines, and $`\varphi = (\cdot/n)`$ against $`L(1)`$ of $`y^2 = x^3 \mp n^3`$ at the 155 squarefree $`n < 1500`$ with every prime $`\equiv 1 \pmod 3`$. Its output is [hextwist4.txt](../results/hextwist4.txt). The finite steps are formalized in [Hex181.lean](../lean/ThetaLaws/Hex181.lean).
+
+## Law (182)
+
+The statement is on [hexagonal.md](../docs/hexagonal.md). Take $`n`$, $`b`$, $`w`$, $`\varphi`$ and the lines as above, and $`b_3`$, $`\tau'`$, $`\vartheta_\varphi`$ and $`j(\beta)`$ as there. Let $`\chi = (\cdot/3)`$, $`B`$ the Borweins' cubic theta of [cubic.md](cubic.md#law-20), $`B_1`$ the same sum over $`\gamma \equiv 1 \pmod 2`$, and
+
+```math
+T_u = \sum_{k \equiv ul\ (n)} \omega^{k-l}\, e^{2\pi i (k^2 \tau' - l^2 \bar\tau')}, \qquad X = \overline{B(2z/3)}, \qquad Y = \overline{B_1(z/6)},
+```
+
+with $`z`$, $`m`$ and $`\eta`$ of the line. The terms that share a prime with $`n`$ cancel as above, so $`L(E^{(4)} \otimes \varphi, 1) = \sum_u \varphi(u)\, E^{(4)}(\mathfrak b_u)`$ and $`|\vartheta_\varphi(\tau')|^2 = \sum_u \varphi(u)\, T_u`$.
+
+**Cube roots.** Each $`\beta \equiv 1 \pmod{\sqrt{-3}}`$ prime to 2 is $`\equiv \zeta \pmod{2\sqrt{-3}}`$ for one cube root of unity $`\zeta`$. Let $`E_c(\mathfrak b) = \sum \bar\zeta^c\, \omega^{j(\beta)}/\bar\beta`$ over these $`\beta \in \mathfrak b`$, and $`E^{16}_c`$ the same with $`\omega^{2j(\beta)}`$. Then $`E^{(4)} = (E_0 + E_1 + E_2)/3`$, and the same for $`E^{(16)}`$. As $`\omega\mathfrak b_u = \mathfrak b_{uw}`$, and $`\omega\beta`$ moves both $`\zeta`$ and $`j(\beta)`$ by one,
+
+```math
+E_c(\mathfrak b_{uw}) = \omega^{2-c}\, E_c(\mathfrak b_u), \qquad E^{16}_c(\mathfrak b_{uw}) = \omega^{-c}\, E^{16}_c(\mathfrak b_u).
+```
+
+So $`\sum_u \varphi(u)\, E_c(\mathfrak b_u)`$ vanishes unless $`\varphi(w) = \omega^{c-2}`$: $`E_2`$ serves $`\varphi(w) = 1`$, $`E_1`$ serves $`\omega^2`$ and $`E_0`$ serves $`\omega`$. For $`E^{16}_c`$, only $`E^{16}_0`$ serves $`\varphi(w) = 1`$.
+
+**Expansion.** $`\beta = A + A'\omega`$ with $`A = mj + kn'x`$ and $`A' = kn'`$. As $`m \equiv n' \equiv 1 \pmod 6`$ and $`x \equiv 2 \pmod 3`$, $`\beta \equiv 1 \pmod{\sqrt{-3}}`$ exactly when $`j \equiv 1 \pmod 3`$, and then $`A \equiv 1 + 2k`$ and $`A' \equiv k \pmod 3`$, so $`j(\beta) \equiv k`$. Mod 2, $`\beta \equiv (j + kx) + k\omega`$. So the weight of $`1/(j + kz)`$ depends on $`j \bmod 6`$. With the terms at $`\pm k`$ paired, Lipschitz's formula gives
+
+```math
+\frac{2\sqrt3\, m}{\pi}\, E_c(\mathfrak b) = \overline{\sum_{N \ge 0} c(N)\, e^{2\pi i N z/6}}, \qquad c(N) = 2 \sum_{rk = N} h(r, k), \qquad \psi(r) = \frac{2}{\sqrt3} \sin\frac{\pi r}{3} = (-1)^{r+1} \chi(r).
+```
+
+At $`c = 1, 2`$, $`h(r, k)`$ is $`\psi(r - 2k)`$ times $`1`$ at even $`k`$, $`-1`$ at even $`r`$ and odd $`k`$, and $`(-1)^{c+x} \sqrt{-3}`$ at odd $`r`$ and $`k`$. At $`c = 0`$ the last two are $`2`$ and $`0`$. For $`E^{16}_c`$ it is the same with $`\psi(r - 4k)`$. These come from a finite table over $`r`$, $`k`$ and $`x`$ mod 6 and 2.
+
+Let $`S(N) = \sum_{ab = N} \chi(a + b)`$, which is $`-r(N)`$ for $`3 \nmid N`$ and $`2r(N/3)`$ for $`3 \mid N`$, by the expansion of $`G_5`$ in the proof of (20). $`B`$ has coefficients $`3S(N)`$. The units permute the three odd classes mod 2 and fix $`\gamma \bmod \sqrt{-3}`$, so $`B_1`$ has coefficients $`S(N)`$ at odd $`N`$ and 0 at even $`N`$.
+
+- The sum of $`\chi(a + b)`$ over $`ab = N`$ with $`b`$ even is 0. The map $`(a, b) \mapsto (2a, b/2)`$ sends the pairs with $`b`$ even to those with $`a`$ even and flips $`\chi(a + b)`$, and $`a \leftrightarrow b`$ swaps them back.
+- At odd $`N`$, $`\psi(r - 2k) = \chi(r + k)`$, so $`c(N) = 2(-1)^{c+x} \sqrt{-3}\, S(N)`$.
+- At $`N \equiv 2 \pmod 4`$, $`h(r, k) = \chi(r + k)`$, and $`S(N) = 0`$ as $`r(2) = 0`$.
+- At $`N = 4M`$, the pairs with $`r`$, $`k`$ both even give $`S(M)`$, and those with $`r`$ odd and with $`k`$ odd give $`S(M)`$ each, by the first bullet. So $`c(N) = 6S(M)`$, twice the coefficient of $`B`$ at $`M`$.
+- At $`c = 0`$ the parts are $`S(M)`$, $`S(M)`$ and $`-2S(M)`$, and the odd and $`N \equiv 2`$ parts vanish. For $`E^{16}_1`$ and $`E^{16}_2`$ the terms are multiples of $`\chi(r - k)`$, and $`r \leftrightarrow k`$ cancels them.
+
+The column $`k = 0`$ has weight 1 at $`j \equiv 1 \pmod 6`$ and gives $`(\pi/6) \cot(\pi/6) = \pi/(2\sqrt3)`$, so 1. Hecke's correction comes from the column sums of the weights over $`j \bmod 6`$, odd in $`k`$, summed with Hurwitz's $`\zeta(0, a/6) = 1/2 - a/6`$. It is 1 for $`E_1`$ and $`E_2`$, and $`-1`$ for $`E_0`$, $`E^{16}_1`$ and $`E^{16}_2`$. So $`c(0) = 2`$ for $`E_1`$ and $`E_2`$, and 0 for the rest, and with $`\eta = (-1)^x i`$, $`\bar\eta = -\eta`$:
+
+```math
+\frac{2\sqrt3\, m}{\pi}\, E_1 = 2(X + \sqrt3\, \eta Y), \qquad \frac{2\sqrt3\, m}{\pi}\, E_2 = 2(X - \sqrt3\, \eta Y), \qquad E_0 = E^{16}_1 = E^{16}_2 = 0.
+```
+
+**Poisson.** Put $`d = k - l = n't`$ and $`b_3 = 3\ell`$, with $`\ell`$ odd and $`3\ell^2 + 1 = 4n^2 C`$. As $`n' \equiv 1 \pmod 3`$, $`\omega^{k - l} = \omega^t`$. Poisson summation over $`l`$ in its class mod $`m`$ gives
+
+```math
+T_u = \frac{3^{1/4}}{\sqrt2}\, \frac{n}{m} \sum_{M, t} \omega^t\, e^{\pi i M s/m}\, e^{-\pi N(\alpha)/(2\sqrt3\, m^2)}, \qquad \alpha = -t + (t\ell - nM)\sqrt{-3}.
+```
+
+Here $`s`$ is the class of $`k + l`$ mod $`2m`$: $`s \equiv t \pmod 2`$, and $`s \equiv -hn't \pmod m`$ with $`h \equiv (1 + u)/(1 - u)`$, which is $`\equiv (1 - 2x)\ell \pmod m`$ as $`b_3 \equiv b`$.
+
+- As $`b_3 \equiv \sqrt{-3} \pmod q`$, $`\ell\sqrt{-3} \equiv 1 \pmod{\bar q}`$, so $`\alpha = \bar q\gamma`$ with $`N(\gamma) = 4nCt^2 - 6\ell tM + 3nM^2`$. The $`\alpha`$ fill $`\bar q O_K \cap \mathbb Z[\sqrt{-3}]`$, so $`\gamma`$ runs over $`2O_K`$ and one odd class, and $`\gamma \in 2O_K`$ exactly at even $`M`$. The Gaussian is $`\lvert e^{2\pi i N(\gamma) z/6} \rvert`$.
+- $`\alpha \equiv -t \pmod{\sqrt{-3}}`$ and $`\bar q \equiv \pm 1`$, so $`\omega^t`$ is the weight of $`B`$ at $`\pm\gamma`$, and $`N(-\gamma) = N(\gamma)`$.
+- $`12m`$ divides $`6Ms + (2x - 1)n' N(\gamma) - 3m(2x - 1)M^2`$. As $`\mathrm{Re}\, z = (2x - 1)n'/(2m)`$, the phase is $`i^{(2x-1)M^2}`$ times that of $`\overline{e^{2\pi i N(\gamma) z/6}}`$: 1 at even $`M`$ and $`-\eta`$ at odd $`M`$.
+
+So $`T_u = 3^{1/4} (n/m)(X - \eta Y)/\sqrt2`$, and with the expansion, at every line,
+
+```math
+\frac{4}{\sqrt{2\sqrt3}}\, T_u = \frac{n}{\pi} \bigl[(\sqrt3 + 1)\, E_2(\mathfrak b_u) + (\sqrt3 - 1)\, E_1(\mathfrak b_u)\bigr].
+```
+
+**Summing against $`\varphi`$.** By the rotation, at $`\varphi(w) = 1`$ only $`E_2`$ survives, and $`\sum_u \varphi(u)\, E_2(\mathfrak b_u) = 3L(E^{(4)} \otimes \varphi, 1)`$. So $`|\vartheta_\varphi(\tau')|^2 = 3\sqrt{2\sqrt3}\, (\sqrt3 + 1)\, nL/(4\pi)`$, and $`3\sqrt{2\sqrt3}\, (\sqrt3 + 1)/4 = \sqrt{27 + 18\sqrt3}/2`$. At $`\varphi(w) = \omega^2`$ only $`E_1`$ survives, with $`\sqrt3 - 1`$. At $`\varphi(w) = \omega`$ neither does, so $`\vartheta_\varphi(\tau') = 0`$, and $`E_0 = 0`$ gives $`L(E^{(4)} \otimes \varphi, 1) = 0`$. $`E^{16}_1 = E^{16}_2 = 0`$ gives $`L(E^{(16)} \otimes \varphi, 1) = 0`$ at $`\varphi(w) \ne 1`$. ∎
+
+At a prime $`p`$, every $`\varphi`$ with $`\varphi(w) = \omega`$ is nontrivial, so $`\vartheta_\varphi(\tau') = 0`$ at all of them, which is the relation $`\vartheta_r + \omega\vartheta_{wr} + \omega^2\vartheta_{w^2 r} = 0`$.
+
+**$`\varphi = (\cdot/n)`$.** As above, $`\varphi(\bar\beta/\beta \bmod q) = (N\beta/n)`$, and $`\varphi(w) = 1`$. At $`n \equiv 1 \pmod 4`$, $`E^{(4)} \otimes \varphi`$ is $`y^2 = x^3 + 4n^3`$, and at $`n \equiv 3 \pmod 4`$ it is $`y^2 = x^3 - 4n^3`$.
+
+[hexcube4.py](../laws/hexcube4.py) checks the line at every $`\varphi`$ of 12 values of $`n`$ against PARI, $`\vartheta_\varphi(\tau') = 0`$ at $`\varphi(w) = \omega`$, $`L(E^{(16)} \otimes \varphi, 1) = 0`$ at $`\varphi(w) \ne 1`$, and the relation at six primes. It checks each step at every line of 12 values of $`n`$, among them $`n = 1729`$ and 4123 with 774 mixed lines, and $`\varphi = (\cdot/n)`$ against $`L(1)`$ of $`y^2 = x^3 \pm 4n^3`$ at the 155 squarefree $`n < 1500`$ with every prime $`\equiv 1 \pmod 3`$. Its output is [hexcube4.txt](../results/hexcube4.txt). The finite steps are formalized in [Hex182.lean](../lean/ThetaLaws/Hex182.lean).

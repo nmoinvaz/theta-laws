@@ -20,6 +20,7 @@ Lean does not check that a theorem's hypotheses can be met together; if nothing 
 - GaussianTau: the hypotheses of `odd_weight`, `tau_phase`, `tau_mod4` and `tau_parities` hold at every line of three $`(N, b)`$ with $`b`$ even, by `tau_models`.
 - Powers: the hypotheses of `cong177`, `cong178`, `cong158` and `cong19` hold at every line of 19 $`(N, b)`$, by `models`, and the congruences with them.
 - Hex181: the hypotheses of `phase` hold at every line of $`n = 7`$, 13, 19 and 91, by `models`.
+- Hex182: the hypotheses of `phase` and `norm_alpha` hold at every line of $`n = 7`$, 13, 19 and 91, by `models`.
 - Sqrt7N: the hypotheses of `line_member`, `phase_even`, `phase_odd` and `line_phase` hold at every line of nine $`N`$, by `models`, and those of `norm_two` at the nine $`(N, b)`$ of `table_roots`.
 
 The other hypotheses are not shown consistent.
@@ -76,6 +77,10 @@ Shimura's transformation formula and its form for $`\theta_0(z) - \theta_0(4z)`$
 ## Law (181)
 
 [Hex181.lean](../lean/ThetaLaws/Hex181.lean) maps each theorem to its step of the (181) section of [composite-19.md](../proofs/composite-19.md#law-181): when $`\beta`$ is primary and its weight $`(-4/N\beta) = (-1)^{k/2}`$, Lipschitz's sine, Hecke's constant, the coefficients of $`S(v)`$ for $`N \le 300`$, the norm $`N(\gamma) = nct^2 - bMt + nM^2`$ and the phase of the Poisson step at $`\tau/2`$ with its sign $`(-1)^{t+M}`$, and the classes mod 2 that make the sum $`\Theta(4v) - A(v)`$. `models` checks the phase's hypotheses at every line of four $`n`$. [lean_hex181.txt](../results/lean_hex181.txt) has the axioms, the build time and sixteen mutants, each of which fails.
+
+## Law (182)
+
+[Hex182.lean](../lean/ThetaLaws/Hex182.lean) maps each theorem to its step of the (182) section of [composite-19.md](../proofs/composite-19.md#law-182): the class $`j(\beta) \equiv k \pmod 3`$ on the line and the rotation by $`\omega`$, Lipschitz's coefficients and Hecke's constants exactly in $`\mathbb Z[\omega]`$, the coefficients of $`B`$ and $`B_1`$ for $`N \le 200`$ and the vanishing of $`E_0`$, $`E^{16}_1`$ and $`E^{16}_2`$ for $`N \le 300`$, and the norm, classes and phase $`i^{(2x-1)M^2}`$ of the Poisson step at $`\tau'`$. `models` checks the hypotheses of the phase at every line of four $`n`$. [lean_hex182.txt](../results/lean_hex182.txt) has the axioms, the build time and sixteen mutants, each of which fails.
 
 ## Law (176)
 

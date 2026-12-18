@@ -1,0 +1,26 @@
+# lean/ThetaLaws/Hex182.lean: build timing and axioms
+
+Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Elaborated on its own,
+`cd lean && lake env lean ThetaLaws/Hex182.lean`, on an M5 with 10 cores, at load average 8.03 14.54 13.48
+from other work, with a peak resident size of 6.7 GB:
+
+| Module | Content | Wall | CPU |
+|---|---|---|---|
+| Hex182 | law (182) on the lines of (19) at composite n: the class j(β) ≡ k (mod 3) and the rotation by ω, Lipschitz's coefficients and Hecke's constants exactly in ℤ[ω] by decide +kernel, the coefficients of B and B₁ for N ≤ 200 and the vanishing of E_0, E¹⁶_1, E¹⁶_2 for N ≤ 300 by decide +kernel, the norm, classes mod 2 and mod √−3, and phase i^{(2x−1)M²} of the Poisson step at τ', and the phase's hypotheses at every line of n = 7, 13, 19 and 91 by decide +kernel | 57.3 s | 55.7 s |
+
+Axioms (`#print axioms`):
+
+| Theorem | Axioms |
+|---|---|
+| cube_class, norm_alpha, class_even, phase | propext, Classical.choice, Quot.sound |
+| class_weight | propext, Quot.sound |
+| rotation, table, hecke_constant, expansion, vanishing, models | none |
+
+Mutants, each in a copy of the module that keeps only the theorem it changes: 1 + k for 1 + 2k in
+cube_class, j + 2 for j + 1 in rotation, the sign of (−1)^{c+x}, ψ(r + 2ek) for ψ(r − 2ek) and +1 for −1
+at even r in table, −9 for 9 and a = 4 for a = 1 in hecke_constant, the other sign at odd N and B₁ for B at
+4 ∣ N in expansion, c = 1 for c = 0 in vanishing, 4B for 6B in norm_alpha, M odd in class_even, 2x + 1 for
+2x − 1 and 24m for 12m in phase, and B ≡ 1 (mod 6) and 1 + 2x for 1 − 2x in models. All sixteen fail to
+compile: five at omega, eleven at a counterexample by decide. Each copy compiles unmutated.
+
+Full build, `cd lean && lake build`: 185 jobs.

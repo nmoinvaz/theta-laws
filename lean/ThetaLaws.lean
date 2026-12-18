@@ -6,6 +6,7 @@ import ThetaLaws.Twist
 import ThetaLaws.Poisson
 import ThetaLaws.Composite19
 import ThetaLaws.Hex181
+import ThetaLaws.Hex182
 import ThetaLaws.Congruences
 import ThetaLaws.Weights
 import ThetaLaws.TwoAdic
@@ -102,6 +103,17 @@ by `(-4/Nβ)`, and `θ_φ` is taken at `τ/2`:
   `S(v) = Σ (-1)^{a+c} e((a² + 3c²)v)` for `N ≤ 300`.
 * `norm_gamma`, `c_odd`, `phase`: the norm and phase of the Poisson step at `τ/2`, which carries `(-1)^{t+M}`.
 * `class_zero`, `class_inj`, `norm_odd`: the classes mod 2 that turn the signs into `Θ(4v) - A(v)`.
+* `models`: the hypotheses of `phase` at every line of `n = 7, 13, 19, 91`.
+
+**Law (182)** (`ThetaLaws/Hex182.lean`, `proofs/composite-19.md`). On the same lines, `y² = x³ + 4` weighs the
+primary `β` by `ω^{j(β)}` with `β ≡ ω^{j(β)} (mod 3)`, and `ϑ_φ = Σ φ(k) ω^k e(k²v)` is taken at
+`τ' = (B + √-3)/(6n²)`:
+
+* `cube_class`, `rotation`: `j(β) ≡ k (mod 3)` on the line, and multiplying by `ω` moves `ζ` and `j` by one.
+* `table`, `hecke_constant`: Lipschitz's coefficients and Hecke's constants, exactly in `ℤ[ω]`.
+* `expansion`, `vanishing`: the coefficients of the Borweins' `B` for `N ≤ 200`, and 0 for `E_0`, `E¹⁶_1`, `E¹⁶_2`
+  for `N ≤ 300`.
+* `norm_alpha`, `class_even`, `class_weight`, `phase`: the Poisson step at `τ'`, which carries `i^{(2x-1)M²}`.
 * `models`: the hypotheses of `phase` at every line of `n = 7, 13, 19, 91`.
 
 ## Not formalized
