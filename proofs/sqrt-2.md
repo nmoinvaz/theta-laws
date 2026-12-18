@@ -132,9 +132,9 @@ At $`z = \tau`$, $`T(-\bar\tau) = \overline{T(\tau)}`$, $`\theta_0(n^2\tau) = \t
 T(\tau)^2 = i\chi_{-4}(y)\, \frac{\lambda^3}{n^{3/2}}\, |T(\tau)|^2, \qquad n \equiv 3 \pmod 8.
 ```
 
-This is the phase of (159), whose first line is $`T_p^2 = i\chi_{-4}(y)\, m_p^2\, \theta_4(\sqrt{-2})^6\, \lambda^3/4`$ with $`m_p^2 > 0`$. It holds at composite $`n`$ too. ∎
+This is the phase of (159), whose first line is $`T_n^2 = i\chi_{-4}(y)\, m_n^2\, \theta_4(\sqrt{-2})^6\, \lambda^3/4`$ with $`m_n^2 > 0`$, at primes and composite $`n`$. ∎
 
-That $`m_p`$ is an odd integer, and the $`L`$ line, are checked, not proved.
+That $`m_n`$ is an integer, odd at primes, and the $`L`$ line are checked, not proved.
 
 [phase159.py](sqrt-2/phase159.py) checks each step at all 36 pairs $`(n, b)`$ with $`n \equiv 3 \pmod 8`$ below 200, 24 at primes: the identity at two points off $`\tau`$, $`e \equiv 1 \pmod 4`$ and $`M`$, $`\chi(2f)`$, (157) and the phase. Its controls, $`+i\chi(2f)`$, the first power of $`j`$, and no $`i`$, fail at all 36.
 

@@ -1,4 +1,4 @@
-"""Laws 157–159: theta values at the CM points of Q(√−2) as square roots of central values, with their phases.
+"""Laws 157–159 and 163: theta values at the CM points of Q(√−2) as square roots of central values, with their phases.
 
 Let n be odd and squarefree with every prime p | n split in K = Q(√−2), so p ≡ 1 or 3 mod 8, k₁ and k₃ of each. Let
 b² ≡ −2 mod n², λ = x + y√−2 the divisor of b − √−2 of norm n with x ≡ 1 or 3 mod 8, τ = (b + √−2)/(2n²) and
@@ -13,14 +13,18 @@ y² = x³ + 4dx² + 2d²x.
           θ₂(w) = λ θ₂(√−2) at n ≡ 1 and iχ₋₄(xy) λ θ₂(√−2) at n ≡ 3 mod 8, b ≡ 0 mod 8
     (158) L(E^(−n), 1) = π |ϑ|²/(2^(3/4) n),   ϑ² = σ c Ш θ₄(√−2)² λ,   c = 4^k₁ 2^k₃
           ϑ = θ(τ), b odd, σ = (−1)^((n−1)/8) at n ≡ 1 mod 8;  ϑ = Θ_n(w), b ≡ 0 mod 8, σ = −iχ₋₄(y) at n ≡ 3 mod 8
-    (159) p ≡ 3 mod 8 prime, b odd, T = Σ k (k/p) e^(2πik²τ):  T² = iχ₋₄(y) m² θ₄(√−2)⁶ λ³/4 with m an odd integer, and
-          |L(φ, 2)| = 32√2 π² |T|²/(2^(3f/4) p³) for φ((β)) = ε_E ε₋₁(β) (Nβ/p) β³ of conductor (√−2)^f (p)
+    (159) n ≡ 3 mod 8, b odd, T = Σ k (k/n) e^(2πik²τ):  T² = iχ₋₄(y) m² θ₄(√−2)⁶ λ³/4 with m an integer, odd at
+          primes, and |L(φ, 2)| = 32√2 π² |T|²/(2^(3f/4) n³) for φ((β)) = ε_E ε₋₁(β) (Nβ/n) β³ of conductor (√−2)^f (n)
+    (163) n ≡ 1 mod 8, b ≡ 0 mod 8, T' = Σ_(k odd) k χ₋₄(k) (n/|k|) e^(πik²w/4):  T'² = σ 2 m² θ₄(√−2)⁶ λ³ with m an
+          integer and σ = (−1)^((n−1)/8), and |L(φ', 2)| = π² |T'|²/(2^(1/4) n³) for φ'((β)) = ε_E ε₁(β) (Nβ/n) β³ of
+          conductor (√−2)⁵ (n)
 
 Ш is the analytic order of Ш(E^(−n)), and c is the product of its Tamagawa numbers at the p | n, which the script reads
 from PARI. ε_E and ε₋₁ are the characters of laws (77)–(80). θ₄(√−2)² = 2 |η(√−2)|².
 
 Controls: in (157), λ̄ for λ, and no unit; in (158), θ at b even for n ≡ 1 mod 8, Θ_n at n ≡ 1 mod 8, σ = 1, and λ̄ for
-λ; in (159), Ш(E^(−p)) for m², σ = 1, and composite n ≡ 3 mod 8.
+λ; in (159), Ш(E^(−p)) for m² at primes, and σ = 1; in (163), σ = 1, λ̄ for λ and odd b in the square line, and
+(159)'s φ, of root number −1, in the L line.
 
 usage: uv run --with numpy --with cypari2 python laws/sqrt2.py [--max 1500] [--max-l 1000] [--max4 600] [--jobs 4]
 """
@@ -169,29 +173,81 @@ def law158(task):
     return out
 
 
+def ideal_n(n, fs, b):
+    """the primes and roots of (n) = Π 𝔭 𝔭̄ for lval, each prime with its own root of −2"""
+    ps, rs = [], []
+    for q in fs:
+        ps += [q, q]
+        rs += [b % q, (-b) % q]
+    return ps, rs
+
+
 def law159(task):
-    """(159) at a prime p ≡ 3 mod 8, or the control at composite n"""
+    """(159) at squarefree n ≡ 3 mod 8, at every b"""
     n, fs = task
     H.init()
     t, f = H.series(True)["-1"]
-    b0 = roots(n)[0]
-    x, y = lam(n, b0)
-    T = tsum(n, lift(b0, n, 2, 1), lambda k: jacobi(k, n), wt=1)
-    m = abs(T) / (TH4 ** 3 * n ** 0.75 / 2)
-    rs = []
-    for q in fs:
-        rs += [b0 % q, (-b0) % q]
-    Lw4 = abs(H.lval(fs + fs, rs, t, f, j=1))
-    pred = 32 * S2 * math.pi ** 2 * abs(T) ** 2 / (2 ** (0.75 * f) * n ** 3)
-    L = complex(x, y * S2)
-    res = dict(n=n, m=m, m_err=abs(m - round(m)), odd=round(m) % 2 == 1, value=close(Lw4, pred),
-               phase=close(T * T, 1j * chi4(y) * round(m) ** 2 * TH4 ** 6 * L ** 3 / 4),
-               phase_bare=close(T * T, round(m) ** 2 * TH4 ** 6 * L ** 3 / 4), f=f)
+    bs = roots(n)
+    Lw4 = abs(H.lval(*ideal_n(n, fs, bs[0]), t, f, j=1))
+    res = dict(n=n, k=len(fs), f=f, rows=0, m_err=0.0, odd=0, value=0, phase=0, phase_bare=0, ms=[])
+    for b0 in bs:
+        x, y = lam(n, b0)
+        T = tsum(n, lift(b0, n, 2, 1), lambda k: jacobi(k, n), wt=1)
+        m = abs(T) / (TH4 ** 3 * n ** 0.75 / 2)
+        pred = 32 * S2 * math.pi ** 2 * abs(T) ** 2 / (2 ** (0.75 * f) * n ** 3)
+        L = complex(x, y * S2)
+        res["rows"] += 1
+        res["m_err"] = max(res["m_err"], abs(m - round(m)))
+        res["odd"] += round(m) % 2 == 1
+        res["ms"].append(round(m))
+        res["value"] += close(Lw4, pred)
+        res["phase"] += close(T * T, 1j * chi4(y) * round(m) ** 2 * TH4 ** 6 * L ** 3 / 4)
+        res["phase_bare"] += close(T * T, round(m) ** 2 * TH4 ** 6 * L ** 3 / 4)
     if len(fs) == 1:
         import cypari2
         pari = cypari2.Pari()
         pari(f"E = ellinit([0, -4*{n}, 0, 2*{n}^2, 0]); s = lfun(E, 1) / ellbsd(E)")
         res["sha"] = round(float(pari("s")))
+    return res
+
+
+def law163(task):
+    """(163) at squarefree n ≡ 1 mod 8, at every b"""
+    n, fs = task
+    H.init()
+    t, f = H.series(True)["1"]
+    t0, f0 = H.series(True)["-1"]
+    bs = roots(n)
+    Lw4 = abs(H.lval(*ideal_n(n, fs, bs[0]), t, f, j=1))
+    L159 = abs(H.lval(*ideal_n(n, fs, bs[0]), t0, f0, j=1))
+    sig = (-1) ** ((n - 1) // 8)
+
+    def tp(b):
+        return rsum(n, b, lambda k: k * chi4(k) * jacobi(n, k))
+
+    res = dict(n=n, k=len(fs), f=f, rows=0, m_err=0.0, value=0, phase=0, zero=0, odd=0, ctl_sig=0, ctl_conj=0,
+               ctl_odd=0, ctl_l159=0, ms=[])
+    for b0 in bs:
+        x, y = lam(n, b0)
+        T = tp(lift(b0, n, 8, 0))
+        To = tp(lift(b0, n, 2, 1))
+        m = abs(T) / (S2 * TH4 ** 3 * n ** 0.75)
+        L, Lb = complex(x, y * S2), complex(x, -y * S2)
+        sq = 2 * round(m) ** 2 * TH4 ** 6
+        pred = math.pi ** 2 * abs(T) ** 2 / (2 ** 0.25 * n ** 3)
+        res["rows"] += 1
+        res["m_err"] = max(res["m_err"], abs(m - round(m)))
+        res["ms"].append(round(m))
+        res["value"] += close(Lw4, pred)
+        res["phase"] += close(T * T, sig * sq * L ** 3)
+        res["odd"] += round(m) % 2 == 1
+        if round(m) == 0:
+            res["zero"] += 1
+            continue
+        res["ctl_sig"] += close(T * T, sq * L ** 3)
+        res["ctl_conj"] += close(T * T, sig * sq * Lb ** 3)
+        res["ctl_odd"] += close(To * To, sig * sq * L ** 3)
+        res["ctl_l159"] += close(L159, pred)
     return res
 
 
@@ -236,20 +292,33 @@ def main():
               + (f"; θ at b even and Θ_n in the L line (control): {g['ctl_line']} of {g['ctl_line_n']}" if cls == 1
                  else ""))
 
-    prs = [(p, [p]) for p in range(3, args.max4) if isprime(p) and p % 8 == 3]
-    comps = [(n, fs) for n, fs in moduli(min(args.max4, 400), True) if n % 8 == 3]
+    tasks = [t for comp in (False, True) for t in moduli(args.max4, comp)][::-1]
     with multiprocessing.Pool(args.jobs) as pool:
-        r4 = pool.map(law159, prs[::-1] + comps, chunksize=1)
-    pr4 = [r for r in r4 if r["n"] in dict(prs)]
-    cp4 = [r for r in r4 if r["n"] not in dict(prs)]
-    ms = sorted({round(r["m"]) for r in pr4})
-    print(f"(159) {len(pr4)} primes p ≡ 3 mod 8 below {args.max4:,}: m within {max(r['m_err'] for r in pr4):.1e} of an "
-          f"integer, odd at {sum(r['odd'] for r in pr4)}, values {ms[:12]}…; L(φ, 2) line at "
-          f"{sum(r['value'] for r in pr4)}; square line at {sum(r['phase'] for r in pr4)}; "
-          f"f = {sorted({r['f'] for r in pr4})}")
-    print(f"      m² = Ш(E^(−p)) (control): {sum(round(r['m']) ** 2 == r['sha'] for r in pr4)}; σ = 1 (control): "
-          f"{sum(r['phase_bare'] for r in pr4)}; the L(φ, 2) line at composite n ≡ 3 mod 8 below 400 (control): "
-          f"{sum(r['value'] for r in cp4)} of {len(cp4)}")
+        r4 = pool.map(law159, [t for t in tasks if t[0] % 8 == 3], chunksize=1)
+        r5 = pool.map(law163, [t for t in tasks if t[0] % 8 == 1], chunksize=1)
+    for name, rr in (("(159)", r4), ("(163)", r5)):
+        pr = [r for r in rr if r["k"] == 1]
+        rows = sum(r["rows"] for r in rr)
+        ms = sorted({m for r in pr for m in r["ms"]})
+        cls = 3 if name == "(159)" else 1
+        print(f"{name} n ≡ {cls} mod 8 below {args.max4:,}: {len(rr)} n ({len(pr)} prime), {rows} (n, b); m within "
+              f"{max(r['m_err'] for r in rr):.1e} of an integer, m at primes {ms[:12]}…; L(φ, 2) line at "
+              f"{sum(r['value'] for r in rr)} of {rows}; square line at {sum(r['phase'] for r in rr)}; "
+              f"f = {sorted({r['f'] for r in rr})}")
+        if name == "(159)":
+            print(f"      m odd at {sum(r['odd'] for r in pr)} of the {sum(r['rows'] for r in pr)} at primes and "
+                  f"{sum(r['odd'] for r in rr if r['k'] > 1)} of the {rows - sum(r['rows'] for r in pr)} at composite "
+                  f"n; m² = Ш(E^(−p)) at primes (control): "
+                  f"{sum(r['rows'] for r in pr if r['ms'][0] ** 2 == r['sha'])}; σ = 1 (control): "
+                  f"{sum(r['phase_bare'] for r in rr)}")
+        else:
+            zero = sum(r["zero"] for r in rr)
+            print(f"      T' = 0 = L at {zero} (n, b); m odd at {sum(r['odd'] for r in rr if r['k'] == 1)} of the "
+                  f"{sum(r['rows'] for r in pr)} at primes and {sum(r['odd'] for r in rr if r['k'] > 1)} of the "
+                  f"{rows - sum(r['rows'] for r in pr)} at composite n; of the {rows - zero} with T' ≠ 0: "
+                  f"σ = 1 (control): {sum(r['ctl_sig'] for r in rr)}; λ̄ (control): "
+                  f"{sum(r['ctl_conj'] for r in rr)}; b odd (control): {sum(r['ctl_odd'] for r in rr)}; "
+                  f"(159)'s φ in the L line (control): {sum(r['ctl_l159'] for r in rr)}")
 
 
 if __name__ == "__main__":
