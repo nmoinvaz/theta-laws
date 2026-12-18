@@ -119,10 +119,21 @@ def reduced(m, n1, x):
 
 
 def weight(N, sym):
-    """(sym/N) for sym = 1, −2, 2 at odd N"""
+    """(sym/N) for sym = 1, −2, 2, and (−4/N) for sym = −1, at odd N"""
     if sym == 1:
         return 1
+    if sym == -1:
+        return 1 if N % 4 == 1 else -1
     return 1 if N % 8 in ((1, 3) if sym == -2 else (1, 7)) else -1
+
+
+def weights(N, sym):
+    """weight(N, sym) over an array of odd N"""
+    if sym == 1:
+        return np.ones(len(N), dtype=np.int64)
+    if sym == -1:
+        return np.where(N % 4 == 1, 1, -1)
+    return np.where(np.isin(N % 8, (1, 3) if sym == -2 else (1, 7)), 1, -1)
 
 
 def eis(m, n1, x, sym):
@@ -224,7 +235,7 @@ def lvalue(pari, ch, lat, sym, level, top):
     """L(E^(sym) ⊗ φ, 1) by PARI, with the root number ±φ(−1) that passes the functional equation"""
     N, beta, u = lat
     a = np.zeros(top + 1)
-    wt = np.array([weight(v, sym) for v in N])
+    wt = weights(N, sym)
     np.add.at(a, N, (beta * ch[u]).real * wt)
     vec = pari("[" + ",".join(f"{v:.17g}" for v in a[1:]) + "]")
     par = 1 if ch[-1].real > 0 else -1

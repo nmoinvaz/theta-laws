@@ -46,34 +46,6 @@ C = 48 ** 0.25
 PARI_PS = ([7], [13], [19], [31], [37], [43], [61], [67], [73], [79], [7, 13], [7, 19])
 
 
-def eis(m, n1, x):
-    """Σ_{β ∈ 𝔟, β ≡ 1 mod 2√−3} (−4/Nβ)/β̄, Hecke-regularized, in a reduced basis of 𝔟"""
-    v1, v2 = R.reduced(m, n1, x)
-    c = np.zeros((24, 24))
-    for j in range(24):
-        for k in range(24):
-            re, im = j * v1[0] + k * v2[0], j * v1[1] + k * v2[1]
-            if re % 2 and im % 2 == 0 and (re + im) % 3 == 1:
-                c[j, k] = 1 if R.nrm((re, im)) % 4 == 1 else -1
-    return R.hecke(c, 24, R.cx(v2) / R.cx(v1)).conjugate() / R.cx(v1).conjugate()
-
-
-def lvalue(pari, ch, lat, top):
-    """L(E⁽⁻¹⁾ ⊗ φ, 1) by PARI at conductor 144n², with the root number that passes the functional equation"""
-    N, beta, u = lat
-    a = np.zeros(top + 1)
-    np.add.at(a, N, (beta * ch[u]).real * np.where(N % 4 == 1, 1, -1))
-    vec = pari("[" + ",".join(f"{v:.17g}" for v in a[1:]) + "]")
-    n = len(ch)
-    best = None
-    for root in (1, -1):
-        ld = pari.lfuncreate([vec, 0, [0, 1], 2, 144 * n * n, root])
-        feq = float(pari.lfuncheckfeq(ld))
-        if best is None or feq < best[0]:
-            best = (feq, ld)
-    return float(pari.real(pari.lfun(best[1], 1))), best[0]
-
-
 def theta(n, b, half=True):
     """θ_r(v) = Σ_{k ≡ r mod n} e(k²v) over r mod n, at v = τ/2 or τ"""
     md = (4 if half else 2) * n * n
@@ -97,7 +69,7 @@ def against_pari(ps):
     plain = theta(n, b, False)
     c = dict(n=0, odd=0, ok=0, ok2=0, zero=0, feq=-999, ctl=0, cplx=0, pctl=0, plines=0)
     for ch in R.characters(ps):
-        lv, feq = lvalue(pari, ch, lat, top)
+        lv, feq, _ = R.lvalue(pari, ch, lat, -1, 144 * n * n, top)
         c["n"] += 1
         c["odd"] += ch[-1].real < 0
         c["feq"] = max(c["feq"], feq)
@@ -120,7 +92,7 @@ def per_line(ps):
     n, b, w = R.base(ps)
     t = theta(n, b)
     idx = np.arange(n)
-    E = {u: eis(*R.line(ps, n, w, u)[:3]) for u in range(1, n) if math.gcd(u, n) == 1}
+    E = {u: R.eis(*R.line(ps, n, w, u)[:3], -1) for u in range(1, n) if math.gcd(u, n) == 1}
     c = dict(n=0, mixed=0, exp=0, poi=0, sc=0, exp_ctl=0, poi_ctl=0, line=0, sym=0, ctl=0, lines=0)
     k = C * n / math.pi
     for u, e in E.items():
