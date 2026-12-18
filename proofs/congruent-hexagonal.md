@@ -33,6 +33,8 @@ maps $`i/2`$ to $`\tau_n`$, with $`c\tau + d = s\pi_n^2`$. So $`\theta_0(\tau_n)
 
 Both give $`j(\gamma) = \pi_n`$. ∎
 
+[Congruent/Law2.lean](../lean/ThetaLaws/Congruent/Law2.lean) proves the matrix, the symbol, the root and $`j(\gamma) = \pi_n`$ at every primary $`\pi_n`$ with $`y \ne 0`$, with the laws of the Jacobi symbol as hypotheses.
+
 ## Law (3) vanishes at n ≡ 5 (mod 8)
 
 $`\theta(\tau_n) = \sum_r (r/n)\, x_r`$ with $`x_r = \sum_{k \equiv r \ (n)} e^{\pi i k^2 (b+i)/n^2}`$. Jacobi's transformation at $`i`$ gives $`x_{br} = x_r`$. As $`(b/p) = (-1)^{(p-1)/4}`$, $`(b/n) = -1`$ exactly when $`n \equiv 5 \pmod 8`$, and then $`\theta(\tau_n) = -\theta(\tau_n) = 0`$. ∎
@@ -183,6 +185,8 @@ For $`\tau + \tfrac12`$, let $`q^* = a + t_1\sqrt{-3}`$ and $`z_1 = \sqrt{-3}/2`
 ```
 
 maps $`z_1`$ to $`\tau + \tfrac12`$, with $`c = 4at_1`$ and $`d' = a^2 - 3t_1^2 \equiv 1 \pmod 4`$. Reciprocity gives $`(c/d') = \mathrm{sign}(a)\, (-2/p)`$, so the multiplier is $`(-2/p)\, q^*`$. ∎
+
+[Congruent/Law8.lean](../lean/ThetaLaws/Congruent/Law8.lean) proves both matrices, both symbols, the root and both multipliers at every primary $`q^*`$ with $`t \ne 0`$, with the laws of the Jacobi symbol as hypotheses.
 
 ## The phases in (9) and (10)
 

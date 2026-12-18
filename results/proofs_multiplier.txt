@@ -1,0 +1,18 @@
+Part 1. The laws of `Jacobi`, against (a/n) from Legendre symbols
+law                 holds    control holds
+mul       100860 of 100860    38333 of 100860 
+mul_mod    36900 of 36900     21588 of 36900  
+period     17220 of 17220      8462 of 17220  
+neg_one      200 of 200         150 of 200    
+two          200 of 200         100 of 200    
+recip      40000 of 40000     23810 of 40000  
+sign       24200 of 24200     19533 of 24200  
+
+Part 2. Law (2): Shimura's multiplier (c/d) e_d^{-1} root = x + yi, Law2.lean's statement
+primary x + yi with |x|, |y| <= 40: 662 of 662; control, c = 4xy without s: 316 of 662
+
+Part 3. Law (8) at τ: (c/|d|) = sign s and Shimura's (c/d) sign(2s - t) q* = q*, Law8.lean's statement
+Part 4. Law (8) at τ + 1/2: Shimura's (c/d') sign(a) = (-2/p), d' = a² - 3t₁² ≡ 1 (mod 4)
+primary q* with |s|, |t| <= 40: 497, of which 270 have N(q*) prime
+  at τ:       497 of 497; control, without Shimura's sign: 431 of 497
+  at τ + 1/2: 497 of 497; control, (2/p) for (-2/p): 253 of 497

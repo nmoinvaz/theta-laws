@@ -1,0 +1,67 @@
+import ThetaLaws.Congruent.Jacobi
+import ThetaLaws.Congruent.Law2
+import ThetaLaws.Congruent.Law8
+
+/-!
+# Shimura's multipliers of laws (2) and (8)
+
+Core Lean only, no Mathlib. `proofs/congruent-hexagonal.md` proves laws (2) and (8) by moving `τ` to a point where
+`θ₀` is known, with a matrix `γ ∈ Γ₀(4)` and Shimura's multiplier `j(γ) = (c/d) ε_d⁻¹ √(cτ + d)`. Shimura's
+transformation formula and the Jacobi symbol's laws are cited. This library proves the rest: the matrices, the
+symbols by reciprocity, the branch of the root, and that the multiplier comes out as `π_n`, `q*` and `(-2/p) q*`.
+
+## Formalized, by step of the proof
+
+**Law (2)** (`ThetaLaws/Congruent/Law2.lean`), `π_n = x + yi`, `x` odd, `x + y ≡ 1 (mod 4)`, `y ≠ 0`:
+
+* `law2_matrix`: from `ν π̄_n² = b + i`, `Re ν` is even and `Im ν` odd, `γ = s (Im ν, Re ν / 2; 4sxy, s(x² - y²))`
+  has determinant 1 and `c ≡ 0 (mod 4)`, and `cτ + d = s π_n²`.
+* `law2_symbol`: `d = |x² - y²|` is `1 (mod 4)` where `|x| > |y|` and `3` where `|x| < |y|`, and
+  `(4sxy/d) = sign x` or `-sign y`.
+* `law2_root`: the root `sign(x) π_n` or `-sign(y) iπ_n` squares to `s π_n²` and has positive real part.
+* `law2_multiplier`: `ε_d⁻¹ (c/d) √(s π_n²) = π_n`.
+
+**Law (8)** (`ThetaLaws/Congruent/Law8.lean`), `q* = s + tω`, `s` odd, `t` even, `s + t ≡ 1 (mod 3)`, `t ≠ 0`:
+
+* `law8_matrix`: from `2ν q̄*² = b + √-3`, `q*² = cτ₀ + d` with `c = t(2s - t) ≡ 0` and `d = s(s - 2t) ≡ 1 (mod 4)`,
+  and `αd - δc = 1`.
+* `law8_multiplier`: `(c/|d|) = sign s` by reciprocity at `|s|`, `|s - 2t|` and 3; the root `sign(2s - t) q*`
+  squares to `q*²` and has positive real part; Shimura's `(c/d)`, negative where `c, d < 0`, times the root is `q*`.
+* `law8_half_matrix`: `γ' = T^{1/2} γ T^{1/2}` is integral, of determinant 1, in `Γ₀(4)`.
+* `half_even`, `half_odd`, `law8_half`: at `τ + ½`, `c = 4at₁`, `d' = a² - 3t₁² ≡ 1 (mod 4)`, `cz₁ + d' = q*²`,
+  `N(q*) = a² + 3t₁²`, and Shimura's `(c/d') sign(a) = (-2/p)`, so the multiplier is `(-2/p) q*`. The two
+  theorems split on which of `a`, `t₁` is even, and on the power of 2 in it.
+
+**Jacobi-symbol lemmas** (`ThetaLaws/Congruent/Jacobi.lean`): `of_residue`, `of_residue_abs` (reciprocity read
+as a residue), `three` (`(3/m)` from `m mod 12`), `two_pow_mul`, `split_sgn`, `sgn_val`, `pow_two`, `sq`.
+
+## Hypotheses
+
+`Jacobi` collects the laws of `(a/n)` for odd `n > 0`: multiplicativity in `a` and in `n`, periodicity, the two
+supplements, reciprocity, and `±1` on `a` prime to `n` (Ireland and Rosen, Ch. 5, §2). No model is built: one
+would be a proof of quadratic reciprocity. `proofs/multiplier/jacobi.py` checks each law against `(a/n)` defined
+from Legendre symbols, with a corrupted copy of each that fails, and checks the four multiplier statements at
+every primary `x + yi` and `q*` in a box.
+
+## Not formalized
+
+* Shimura's formula `θ₀(γτ) = j(γ, τ) θ₀(τ)` (Shimura 1973, Proposition 2.2), and the values `θ₃(i)`,
+  `θ₄(√-3)`, `θ₃(√-3)` the laws are stated with.
+* That `γ` maps `i/2` to `τ_n` and `τ₀` to `τ`: Lean proves the integer identities the map rests on, not the
+  Möbius action on `ℍ`.
+-/
+
+namespace ThetaLaws.Congruent
+
+#print axioms law2_matrix
+#print axioms law2_symbol
+#print axioms law2_root
+#print axioms law2_multiplier
+#print axioms law8_matrix
+#print axioms law8_multiplier
+#print axioms law8_half_matrix
+#print axioms half_even
+#print axioms half_odd
+#print axioms law8_half
+
+end ThetaLaws.Congruent

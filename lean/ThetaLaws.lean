@@ -11,6 +11,7 @@ import ThetaLaws.Ternary
 import ThetaLaws.Pairing
 import ThetaLaws.Integrality
 import ThetaLaws.Eta27
+import ThetaLaws.Congruent
 
 /-!
 # The finite arithmetic behind law (19)
@@ -77,6 +78,11 @@ hypotheses hold there, with `h = 7`, `x = 2`.
 * Poisson summation, its Gaussian factor, and `|θ_φ|² = Σ_u φ(u) T_u`.
 * The coefficient checks stop at `M ≤ 200`. The brackets are proved for every `e`, but the multiplicativity
   that joins them to `r(M)` at every `M` is not.
+
+## Laws (2) and (8)
+
+`ThetaLaws/Congruent.lean` proves Shimura's multipliers of laws (2) and (8): the matrices, the Jacobi symbols by
+reciprocity and the branch of the root, with the symbol's laws as hypotheses.
 
 ## Law (47)
 

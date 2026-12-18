@@ -7,13 +7,13 @@ Each script checks its laws against a control, a nearby variant that must fail. 
 | Law | Status | Holds at, all of | Control holds at |
 |---|---|---|---|
 | (1) | proved | 211 primes < 3,000; 172 composite $`(n, b)`$ < 1,300 | $`\bar\pi_n`$ for $`\pi_n`$: 0 |
-| (2) | proved | same | $`\bar\pi_n`$ for $`\pi_n`$: 0 |
+| (2) | proved; the multiplier formalized in [Lean](lean.md) with hypotheses | same | $`\bar\pi_n`$ for $`\pi_n`$: 0 |
 | (3) | proved up to sign, odd and even; $`\theta = 0`$ at $`n \equiv 5 \pmod 8`$ proved | odd: 85 primes, 36 composite; $`\theta = 0`$ at 126, 136; even: 184, 160 | $`\sqrt{\pi_n}`$, no symbol: 44/85, 24/36; even: 39/184 |
 | (4) | $`\Leftrightarrow`$ (3) at primes | odd: 85, 36; even: 184, 160 | no $`\prod (p/q)`$: 16/36 |
 | (5) | theta side proved | 155 primes < 6,000; zero 31; via $`\theta`$ 85 | no $`(-2)^{(p-1)/8}`$: 35/155 |
 | (6) | theta side proved | 340 primes 13–6,000; zero 42; via $`\theta`$ 183 | $`(2/p)`$ for $`2^{-(p-1)/4}`$: 69/340 |
 | (7) | proved | 384 primes < 6,000; 319 products | $`Q_n^2 = \pi_n`$: 186/384, 155/319; sign without $`(-\sqrt{-3}/\pi_q)_2`$: 224/319 |
-| (8) | proved | 198 $`(p, b)`$ < 3,000; the multiplier at 1,150 $`q^*`$ | $`\bar q^*`$ for $`q^*`$: 0 |
+| (8) | proved; the multipliers formalized in [Lean](lean.md) with hypotheses | 198 $`(p, b)`$ < 3,000; the multiplier at 1,150 $`q^*`$ | $`\bar q^*`$ for $`q^*`$: 0 |
 | (9) | proved | $`L`$ at 198; square and root at 164 | no $`(-12/p)_4`$: 74/164; no $`(2/\mathfrak{P})_{12}`$: 22 |
 | (10) | proved | $`L`$ at 198; square and root at 172 | no $`(-12/p)_4`$: 66/172 |
 | (11) | proved | 82 primes < 3,000; zero 17 | no power of $`-3`$: 7/82 |

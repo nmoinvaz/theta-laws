@@ -1,0 +1,199 @@
+"""Checks of the Jacobi-symbol laws that lean/ThetaLaws/Congruent takes as hypotheses, as they are stated there.
+
+`Jacobi` in Congruent/Jacobi.lean collects seven laws of the symbol (a/n), n > 0 odd. If one were mistyped into a false
+statement, every theorem resting on it would hold vacuously. This script defines (a/n) from Legendre symbols by
+Euler's criterion and the prime factors of n, with no reciprocity, tests each formal statement over a range with
+Lean's semantics (Int.emod, Nat.natAbs), and checks that a corrupted copy of each fails.
+
+It then checks Shimura's multipliers as Law2.lean and Law8.lean state them: law (2) at every primary x + yi with
+gcd(x, y) = 1 in a box, and both lines of law (8) at every primary q* = s + tω with gcd(s, t) = 1 in a box.
+"""
+
+from math import gcd
+
+A, N, R = 60, 400, 40
+
+
+def factor(n):
+    f, p = {}, 2
+    while p * p <= n:
+        while n % p == 0:
+            f[p] = f.get(p, 0) + 1
+            n //= p
+        p += 1
+    if n > 1:
+        f[n] = f.get(n, 0) + 1
+    return f
+
+
+def legendre(a, p):
+    r = pow(a % p, (p - 1) // 2, p)
+    return -1 if r == p - 1 else r
+
+
+def J(a, n):
+    out = 1
+    for p, k in factor(n).items():
+        out *= legendre(a, p) ** k
+    return out
+
+
+ODD = range(1, N, 2)
+INTS = range(-A, A + 1)
+
+
+def law_mul(a, b, n):
+    return J(a * b, n) == J(a, n) * J(b, n)
+
+
+def law_mul_mod(a, m, n):
+    return J(a, m * n) == J(a, m) * J(a, n)
+
+
+def law_period(a, k, n):
+    return J(a + k * n, n) == J(a, n)
+
+
+def law_neg_one(n):
+    return J(-1, n) == (1 if n % 4 == 1 else -1)
+
+
+def law_two(n):
+    return J(2, n) == (1 if n % 8 in (1, 7) else -1)
+
+
+def law_recip(m, n):
+    if gcd(m, n) != 1:
+        return True
+    return J(m, n) * J(n, m) == (-1 if m % 4 == 3 and n % 4 == 3 else 1)
+
+
+def law_sign(a, n):
+    return gcd(abs(a), n) != 1 or J(a, n) in (1, -1)
+
+
+def bad_two(n):
+    return J(2, n) == (1 if n % 8 in (1, 3) else -1)
+
+
+def bad_recip(m, n):
+    if gcd(m, n) != 1:
+        return True
+    return J(m, n) * J(n, m) == (-1 if m % 4 == 3 or n % 4 == 3 else 1)
+
+
+def bad_neg_one(n):
+    return J(-1, n) == (1 if n % 8 == 1 else -1)
+
+
+def bad_period(a, k, n):
+    return J(a + k * (n + 2), n) == J(a, n)
+
+
+def bad_mul_mod(a, m, n):
+    return J(a, m * n) == J(a, m)
+
+
+def bad_mul(a, b, n):
+    return J(a + b, n) == J(a, n) * J(b, n)
+
+
+def bad_sign(a, n):
+    return J(a, n) in (1, -1)
+
+
+def count(pred, cases):
+    tot = ok = 0
+    for c in cases:
+        tot += 1
+        ok += bool(pred(*c))
+    return ok, tot
+
+
+def main():
+    small = range(1, 120, 2)
+    cases = {
+        "mul": (law_mul, bad_mul, [(a, b, n) for a in range(-20, 21) for b in range(-20, 21) for n in small]),
+        "mul_mod": (law_mul_mod, bad_mul_mod, [(a, m, n) for a in range(-20, 21) for m in ODD[:30] for n in ODD[:30]]),
+        "period": (law_period, bad_period, [(a, k, n) for a in range(-20, 21) for k in range(-3, 4) for n in small]),
+        "neg_one": (law_neg_one, bad_neg_one, [(n,) for n in ODD]),
+        "two": (law_two, bad_two, [(n,) for n in ODD]),
+        "recip": (law_recip, bad_recip, [(m, n) for m in ODD for n in ODD]),
+        "sign": (law_sign, bad_sign, [(a, n) for a in INTS for n in ODD]),
+    }
+    print("Part 1. The laws of `Jacobi`, against (a/n) from Legendre symbols")
+    print(f"{'law':8} {'holds':>16} {'control holds':>16}")
+    for name, (good, bad, cs) in cases.items():
+        g, t = count(good, cs)
+        b, _ = count(bad, cs)
+        print(f"{name:8} {g:>7} of {t:<7} {b:>7} of {t:<7}")
+        assert g == t and b < t
+
+    print()
+    print("Part 2. Law (2): Shimura's multiplier (c/d) e_d^{-1} root = x + yi, Law2.lean's statement")
+
+    def mul(u, v):
+        return (u[0] * v[0] - u[1] * v[1], u[0] * v[1] + u[1] * v[0])
+
+    def sgn(t):
+        return 1 if t > 0 else -1
+
+    tot = ok = bad = 0
+    for x in range(-R, R + 1):
+        for y in range(-R, R + 1):
+            if x % 2 != 1 or (x + y) % 4 != 1 or y == 0 or abs(x) == abs(y) or gcd(abs(x), abs(y)) != 1:
+                continue
+            s = 1 if abs(y) < abs(x) else -1
+            d = abs(x * x - y * y)
+            pi = (x, y)
+            root = (sgn(x) * x, sgn(x) * y) if s == 1 else mul((0, -sgn(y)), pi)
+            eps = (1, 0) if d % 4 == 1 else (0, -1)
+            sym = J(4 * s * x * y, d)
+            j = mul(mul(eps, (sym, 0)), root)
+            r2 = mul(root, root)
+            tot += 1
+            ok += j == pi and r2 == (s * mul(pi, pi)[0], s * mul(pi, pi)[1]) and root[0] > 0
+            jb = mul(mul(eps, (J(4 * x * y, d), 0)), root)
+            bad += jb == pi
+    print(f"primary x + yi with |x|, |y| <= {R}: {ok} of {tot}; control, c = 4xy without s: {bad} of {tot}")
+    assert ok == tot and bad < tot
+
+    print()
+    print("Part 3. Law (8) at τ: (c/|d|) = sign s and Shimura's (c/d) sign(2s - t) q* = q*, Law8.lean's statement")
+    print("Part 4. Law (8) at τ + 1/2: Shimura's (c/d') sign(a) = (-2/p), d' = a² - 3t₁² ≡ 1 (mod 4)")
+
+    def wmul(u, v):
+        return (u[0] * v[0] - u[1] * v[1], u[0] * v[1] + u[1] * v[0] - u[1] * v[1])
+
+    def shimura(c, d, signed=True):
+        return J(c, abs(d)) * (-1 if signed and c < 0 and d < 0 else 1)
+
+    t3 = ok3 = bad3 = ok4 = bad4 = prime = 0
+    for s in range(-R, R + 1):
+        for t in range(-R, R + 1):
+            if s % 2 != 1 or t % 2 != 0 or (s + t) % 3 != 1 or t == 0 or gcd(abs(s), abs(t)) != 1:
+                continue
+            q = (s, t)
+            c, d = t * (2 * s - t), s * (s - 2 * t)
+            u = sgn(2 * s - t)
+            root = (u * s, u * t)
+            t3 += 1
+            ok3 += (J(c, abs(d)) == sgn(s) and wmul(root, root) == wmul(q, q) and 2 * root[0] - root[1] > 0
+                    and (shimura(c, d) * root[0], shimura(c, d) * root[1]) == q and c % 4 == 0 and d % 4 == 1)
+            bad3 += (shimura(c, d, False) * root[0], shimura(c, d, False) * root[1]) == q
+            t1 = t // 2
+            a = s - t1
+            d2 = a * a - 3 * t1 * t1
+            p = s * s - s * t + t * t
+            prime += len(factor(p)) == 1 and max(factor(p).values()) == 1
+            ok4 += (c == 4 * a * t1 and d2 % 4 == 1 and (d2 + 2 * a * t1, c) == wmul(q, q)
+                    and p == a * a + 3 * t1 * t1 and shimura(c, d2) * sgn(a) == J(-2, p))
+            bad4 += shimura(c, d2) * sgn(a) == J(2, p)
+    print(f"primary q* with |s|, |t| <= {R}: {t3}, of which {prime} have N(q*) prime")
+    print(f"  at τ:       {ok3} of {t3}; control, without Shimura's sign: {bad3} of {t3}")
+    print(f"  at τ + 1/2: {ok4} of {t3}; control, (2/p) for (-2/p): {bad4} of {t3}")
+    assert ok3 == t3 and bad3 < t3 and ok4 == t3 and bad4 < t3
+
+
+if __name__ == "__main__":
+    main()
