@@ -183,7 +183,7 @@ That $`m_n`$ is an integer and the $`L`$ line are checked, not proved.
 
 [Sqrt2/Law163.lean](../lean/ThetaLaws/Sqrt2/Law163.lean) proves $`e \equiv 1 \pmod 4`$, both congruences, and the unit, at every $`x \equiv 1, 3 \pmod 8`$ and even $`y \ne 0`$ with $`\gcd(x, y) = 1`$, with the laws of the Jacobi symbol as hypotheses. law158_three_m gives $`m \equiv 2 \pmod 4`$, and the unit is law158_phase. Poisson summation and the Gauss sums are cited.
 
-## The phase of law (164)
+## The phases of laws (164) and (165)
 
 Let $`\vartheta`$ be $`\theta(z)`$ at $`n \equiv 1 \pmod 8`$, $`b`$ odd, or $`F(z)`$ of (158) at $`n \equiv 3 \pmod 8`$, $`b \equiv 0 \pmod 8`$, with $`F(z) = i\,\Theta_n(2z)`$. Let $`\partial_k = \frac{1}{2\pi i}\frac{d}{dz} - \frac{k}{4\pi\, \mathrm{Im}\, z}`$. As $`\partial`$ in $`w = 2z`$ is $`\partial_{1/2}/2`$, it suffices to work in $`z`$.
 
@@ -207,7 +207,15 @@ At $`z = \tau`$, $`(\partial\vartheta)(-\bar\tau)`$ is $`\overline{(\partial\var
 (\partial\vartheta_n)^2 = \sigma_n\, \frac{\lambda^5}{n^{5/2}}\, |\partial\vartheta_n|^2,
 ```
 
-with $`\sigma_n = (-1)^{(n-1)/8}`$ at $`n \equiv 1`$ and $`-i\chi_{-4}(y)`$ at $`n \equiv 3 \pmod 8`$. This is the phase of (164), whose first line is $`(\partial\vartheta_n)^2 = \sigma_n\, c_n\, m_n^2\, \theta_4(\sqrt{-2})^{10}\, \lambda^5/512`$ with $`c_n m_n^2 > 0`$. The proof works for every power $`\partial^r`$ of the raising operator, giving $`\lambda^{4r + 1}`$. ∎
+with $`\sigma_n = (-1)^{(n-1)/8}`$ at $`n \equiv 1`$ and $`-i\chi_{-4}(y)`$ at $`n \equiv 3 \pmod 8`$. This is the phase of (164), whose first line is $`(\partial\vartheta_n)^2 = \sigma_n\, c_n\, m_n^2\, \theta_4(\sqrt{-2})^{10}\, \lambda^5/512`$ with $`c_n m_n^2 > 0`$. ∎
+
+The same argument gives the phase of (165) at every $`j`$. The $`r`$-fold raising operator $`\partial^r = \partial_{\kappa + 2r - 2} \cdots \partial_\kappa`$ turns the factor $`J^{2\kappa}`$ into $`J^{2\kappa + 4r}`$. At even $`j = 2r`$ the base is $`\vartheta_n`$ with $`\kappa = 1/2`$ and the unit of (158). At odd $`j = 2r + 1`$ it is $`T_n`$ of (159) or $`T'_n`$ of (163), with $`\kappa = 3/2`$, $`T(Mz) = \kappa_T\, J^3\, T(z)`$ from their proofs, and their units. In both cases $`j(\tau) = \zeta\bar\lambda`$ with $`\zeta = \pm1`$, so $`j(\tau)^2 = C\tau + A`$ by law164_j at any $`y`$, and
+
+```math
+\bigl(\vartheta^{(j)}_n\bigr)^2 = u_{n,j}\, \frac{\lambda^{2j+1}}{n^{j + 1/2}}\, \bigl|\vartheta^{(j)}_n\bigr|^2,
+```
+
+with $`u_{n,j}`$ of (165). [sqrt2_weights.py](../laws/sqrt2_weights.py) checks this square line, with $`m_{n,j}`$ an integer, at every $`j \le 7`$. ∎
 
 That $`m_n`$ is an integer and the $`L`$ line are checked, not proved.
 

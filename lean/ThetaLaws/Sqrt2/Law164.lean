@@ -3,12 +3,12 @@ import ThetaLaws.Sqrt2.Law158Three
 /-!
 # Law (164): the phase
 
-`proofs/sqrt-2.md`, "## The phase of law (164)". The Poisson step of (158) gives `ϑ(Mz) = κ J(z) ϑ(z)` for all `z`,
-with `J = j/√n`, `j` the ratio of `θ₀` or `G` at `Mz` and `n²z`, and `κ` the unit of (158). As `j(τ) = ζ λ̄` with
-`ζ = ±1` and `Cτ + A = λ̄²`, the constant `j² / (Cz + A)` is 1, so `J² = (Cz + A)/n` is the automorphy factor of
-`M/n ∈ SL₂(ℝ)`. The Maass derivative is equivariant, `∂(f|_k g) = (∂f)|_{k+2} g`, so `(∂ϑ)(Mz) = κ J(z)⁵ (∂ϑ)(z)`,
-and at `τ` the unit of `(∂ϑ)²/λ⁵` is that of `ϑ²/λ`. Lean proves `j(τ)² = Cτ + A` and restates the units. Poisson
-summation and the equivariance of `∂` are cited.
+`proofs/sqrt-2.md`, "## The phases of laws (164) and (165)". The Poisson step of (158) gives
+`ϑ(Mz) = κ J(z) ϑ(z)` for all `z`, with `J = j/√n`, `j` the ratio of `θ₀` or `G` at `Mz` and `n²z`, and `κ` the unit
+of (158). As `j(τ) = ζ λ̄` with `ζ = ±1` and `Cτ + A = λ̄²`, the constant `j² / (Cz + A)` is 1, so `J² = (Cz + A)/n` is
+the automorphy factor of `M/n ∈ SL₂(ℝ)`. The Maass derivative is equivariant, `∂(f|_k g) = (∂f)|_{k+2} g`, so
+`(∂ϑ)(Mz) = κ J(z)⁵ (∂ϑ)(z)`, and at `τ` the unit of `(∂ϑ)²/λ⁵` is that of `ϑ²/λ`. Lean proves `j(τ)² = Cτ + A` and
+restates the units. Poisson summation and the equivariance of `∂` are cited.
 -/
 
 namespace ThetaLaws.Sqrt2

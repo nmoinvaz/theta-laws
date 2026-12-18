@@ -1,0 +1,17 @@
+(165) 41 n below 300 (28 prime), every b, j ≤ 7, floating point:
+  j = 0: 108 (n, b); root number +1 at 41 of 41 n; m within 1.8e-15 of an integer; square line 108; L line 108; m = 0 = L at 12; of the 96 with m ≠ 0: σ = 1 (control) 24, λ̄ (control) 0, 1 + δ dropped at odd j (control) 0, other characters (control) 0
+  j = 1: 108 (n, b); root number +1 at 41 of 41 n; m within 1.4e-14 of an integer; square line 108; L line 108; m = 0 = L at 0; of the 108 with m ≠ 0: σ = 1 (control) 28, λ̄ (control) 0, 1 + δ dropped at odd j (control) 0, other characters (control) 0
+  j = 2: 108 (n, b); root number +1 at 41 of 41 n; m within 3.1e-13 of an integer; square line 108; L line 108; m = 0 = L at 0; of the 108 with m ≠ 0: σ = 1 (control) 28, λ̄ (control) 0, 1 + δ dropped at odd j (control) 0, other characters (control) 0
+  j = 3: 108 (n, b); root number +1 at 41 of 41 n; m within 5.5e-12 of an integer; square line 108; L line 108; m = 0 = L at 0; of the 108 with m ≠ 0: σ = 1 (control) 28, λ̄ (control) 0, 1 + δ dropped at odd j (control) 0, other characters (control) 0
+  j = 4: 108 (n, b); root number +1 at 41 of 41 n; m within 2.6e-10 of an integer; square line 108; L line 108; m = 0 = L at 0; of the 108 with m ≠ 0: σ = 1 (control) 28, λ̄ (control) 0, 1 + δ dropped at odd j (control) 0, other characters (control) 0
+  j = 5: 108 (n, b); root number +1 at 41 of 41 n; m within 1.5e-08 of an integer; square line 108; L line 108; m = 0 = L at 0; of the 108 with m ≠ 0: σ = 1 (control) 28, λ̄ (control) 0, 1 + δ dropped at odd j (control) 0, other characters (control) 0
+  j = 6: 108 (n, b); root number +1 at 41 of 41 n; m within 7.2e-07 of an integer; square line 108; L line 108; m = 0 = L at 0; of the 108 with m ≠ 0: σ = 1 (control) 28, λ̄ (control) 0, 1 + δ dropped at odd j (control) 0, other characters (control) 0
+  j = 7: 108 (n, b); root number +1 at 41 of 41 n; m within 4.7e-05 of an integer; square line 108; L line 108; m = 0 = L at 0; of the 108 with m ≠ 0: σ = 1 (control) 28, λ̄ (control) 0, 1 + δ dropped at odd j (control) 0, other characters (control) 0
+(165) in mpmath at 220 digits, 26 (n, b) over 10 n below 60, j ≤ 40: m within 8.1e-157 of an integer
+(166) p = 5, 7, 13, 23, 29, 31, 37, 47, j ≤ 40: least v_p(m) over the 26 (n, b) equals v_p(j!/(p⌊j/(p+1)⌋)!) at 328 of 328 (j, p), exceeds it at 0; the bound at split p (control): holds at 0 of the (j, p) where it is positive
+      j = 5: m at n = 3, 11, 17, 19: 5, 1195, 710, 1865
+      j = 7: m at n = 3, 11, 17, 19: 721, 31703, 414442, 831397
+      j = 13: m at n = 3, 11, 17, 19: 1092221, 93415441171, 1390850650358, 1434683299361
+      j = 23: m at n = 3, 11, 17, 19: 147348533850385, 1802913163342209755305, 135913872985136672274730, 1491745166182341924934885
+      j = 25: m at n = 3, 11, 17, 19: 60920346210802775, 210332616691266120937225, 51302836258665893497214450, 153229410822420745132654525
+      j = 29: m at n = 3, 11, 17, 19: 4851661652375624275, 60983955240646841789763386275, 24562224455945747082206338740950, 43952969958698991667690660238575
