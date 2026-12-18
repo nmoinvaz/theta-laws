@@ -88,12 +88,13 @@ proves the Fricke matrices of (3) with their symbols `(d/n)` and `(f/n)`, the qu
 (3) ⇔ (4) at primes, the phases and third-line identities of (9) and (10), the algebra of (7) at composite `n` and
 of the sign of `Q_n`, and the matrix of Step 3 and the constants of Step 6 of (16) on the theta side.
 
-## Laws (157), (158) and (160)
+## Laws (157)–(160)
 
 `ThetaLaws/Sqrt2.lean` proves Shimura's multiplier of (157) over `ℚ(√-2)`: the matrices at `b` even and odd and of
 the `θ₂` line, the Jacobi symbols by reciprocity, the branch of the root, and that the multiplier is `ζ λ`. For the
 phase of (158) at `n ≡ 1 (mod 8)` it proves the matrix of the Poisson step, `(2f/n) = χ₈(x)` and the sign
-`(-1)^{(n-1)/8}`. For (160) it proves `(-xy/n)` and the sign `χ₋₄(n) ε(λ) (-xy/n)` of the `λ`-division values.
+`(-1)^{(n-1)/8}`. For the phase of (159) it proves `e ≡ 1 (mod 4)`, `χ(2f)` and the unit
+`i χ₋₄(y)`. For (160) it proves `(-xy/n)` and the sign `χ₋₄(n) ε(λ) (-xy/n)` of the `λ`-division values.
 
 ## Law (47)
 

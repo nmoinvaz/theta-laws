@@ -1,0 +1,6 @@
+squarefree n ≡ 3 mod 8 below 200, b odd: 36 (n, b), 24 at primes
+(a) T(Mz)/T(z) = −iχ(2f) n^(−3/2) (θ₀(Mz)/θ₀(n²z))³ at two points: 36 (controls +iχ(2f): 0; first power: 0)
+(b) e ≡ 1 mod 4, det M = n², Mτ = −τ̄: 36
+(c) χ(2f) = χ₋₈(x) χ₋₄(y): 36
+(d) θ₀(τ) = χ₋₈(x) λ θ₄(√−2): 36
+(e) T(τ)² = iχ₋₄(y) λ³ |T(τ)|²/n^(3/2): 36 (control, no i: 0)

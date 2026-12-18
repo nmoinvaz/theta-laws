@@ -1,9 +1,10 @@
 import ThetaLaws.Sqrt2.Law157
 import ThetaLaws.Sqrt2.Law158
+import ThetaLaws.Sqrt2.Law159
 import ThetaLaws.Sqrt2.Law160
 
 /-!
-# Shimura's multiplier of law (157), the phase of law (158) and the sign of law (160) over `ℚ(√-2)`
+# Shimura's multiplier of law (157), the phases of laws (158) and (159), and the sign of law (160) over `ℚ(√-2)`
 
 Core Lean only, no Mathlib. `proofs/sqrt-2.md`, "## Law (157)", moves `τ = (b + √-2)/(2n²)` to `√-2/2` at `b` even and
 to `(1 + √-2)/2` at `b` odd with a matrix `γ ∈ Γ₀(4)`, and reads `θ₀(τ)` from Shimura's multiplier
@@ -28,6 +29,12 @@ proves the rest at every `λ = x + y√-2` with `x` odd, `y ≠ 0` and `gcd(x, y
   `M = (n²e, -eb - fm; 4n²f, n²e)` has determinant `n²` and maps `τ` to `-τ̄`; and `n²e + 2f(b + √-2) = λ̄²`.
 * `law158_symbol`: `(2f/n) = (-2xy/n) = χ₈(x)`.
 * `law158_sigma`, `law158_phase`: `(2f/n) ζ = (-1)^{(n-1)/8}` at `x ≡ 1, 3 (mod 8)`.
+
+## The phase of (159) (`ThetaLaws/Sqrt2/Law159.lean`), `b` and `y` odd
+
+* `law159_e`: `e = Im ν ≡ 1 (mod 4)`, so the cube of `θ₀`'s multiplier matches `T`'s.
+* `law159_symbol`: `χ(2f) = (-2xy/n) = χ₋₈(x) χ₋₄(y)`.
+* `law159_phase`: `i χ₋₄(y) · (-i χ(2f)) · ζ³ = 1`, so `T² = i χ₋₄(y) λ³ |T|²/n^{3/2}`.
 
 ## The sign of (160) (`ThetaLaws/Sqrt2/Law160.lean`)
 

@@ -74,6 +74,30 @@ The magnitude, the $`L`$ line, and (158) at $`n \equiv 3 \pmod 8`$ are checked, 
 
 [Sqrt2/Law158.lean](../lean/ThetaLaws/Sqrt2/Law158.lean) proves $`\det M = n^2`$, $`n^2 e + 2f(b + \sqrt{-2}) = \bar\lambda^2`$, $`\chi(2f) = \chi_8(x)`$ and $`\chi_8(x)\, \zeta = (-1)^{(n-1)/8}`$ at every $`x \equiv 1, 3 \pmod 8`$ and even $`y \ne 0`$ with $`\gcd(x, y) = 1`$, with the laws of the Jacobi symbol as hypotheses.
 
+## The phase of law (159)
+
+Let $`n \equiv 3 \pmod 8`$ be squarefree and $`b`$ odd, so $`y`$ is odd. Let $`T(z) = \sum_k k\, \chi(k)\, e^{2\pi i k^2 z}`$ with $`\chi = (\cdot/n)`$, which is odd. With $`e = \mathrm{Im}\,\nu`$ and $`f = -xy`$, the matrix $`M = (A, B; C, A)`$ of (158), $`A = n^2 e`$ and $`C = 4n^2 f`$, has determinant $`n^2`$ and maps $`\tau`$ to $`-\bar\tau`$; neither needs $`y`$ even.
+
+The Poisson step of (158) runs the same way for $`T`$. The Gaussian $`t\, e^{2\pi i t^2 w}`$ has Fourier transform $`\tfrac{\xi}{2w}(-2iw)^{-1/2} e^{-\pi i \xi^2/(2w)}`$, which adds the factor $`(Cz + A)/n`$. The part mod $`n`$ is the Gauss sum of the odd $`\chi`$, $`\chi(-2f)\, i\sqrt n = -i\chi(2f)\sqrt n`$, where it was $`\chi(2f)\sqrt n`$. Let $`j = \theta_0(Mz)/\theta_0(n^2 z) = (c/d)\, \varepsilon_d^{-1} (Cz + A)^{1/2}`$ with $`c = 4f`$, $`d = n^2 e`$. From $`1 = e(x^2 - 2y^2) - 2xy\, \mathrm{Re}\,\nu`$, with $`x^2 - 2y^2 \equiv 3 \pmod 4`$ and $`\mathrm{Re}\,\nu`$ odd, $`e \equiv 1 \pmod 4`$. So $`\varepsilon_d = 1`$, $`j^3 = j\,(Cz + A)`$, and
+
+```math
+\frac{T(Mz)}{T(z)} = \frac{-i\chi(2f)}{n^{3/2}} \Bigl(\frac{\theta_0(Mz)}{\theta_0(n^2 z)}\Bigr)^3.
+```
+
+At $`z = \tau`$, $`T(-\bar\tau) = \overline{T(\tau)}`$, $`\theta_0(n^2\tau) = \theta_4(\sqrt{-2})`$, and $`\theta_0(\tau) = \chi_{-8}(x)\, \lambda\, \theta_4(\sqrt{-2})`$ by (157) at odd $`b`$ and odd $`y`$. As $`(2/n) = -1`$, law (160)'s $`(-xy/n) = -\chi_{-8}(x)\chi_{-4}(y)`$ gives $`\chi(2f) = \chi_{-8}(x)\chi_{-4}(y)`$. So $`\overline{T}/T = -i\chi_{-4}(y)\, \bar\lambda^3/n^{3/2}`$, and
+
+```math
+T(\tau)^2 = i\chi_{-4}(y)\, \frac{\lambda^3}{n^{3/2}}\, |T(\tau)|^2, \qquad n \equiv 3 \pmod 8.
+```
+
+This is the phase of (159), whose first line is $`T_p^2 = i\chi_{-4}(y)\, m_p^2\, \theta_4(\sqrt{-2})^6\, \lambda^3/4`$ with $`m_p^2 > 0`$. It holds at composite $`n`$ too. ∎
+
+That $`m_p`$ is an odd integer, and the $`L`$ line, are checked, not proved.
+
+[phase159.py](sqrt-2/phase159.py) checks each step at all 36 pairs $`(n, b)`$ with $`n \equiv 3 \pmod 8`$ below 200, 24 at primes: the identity at two points off $`\tau`$, $`e \equiv 1 \pmod 4`$ and $`M`$, $`\chi(2f)`$, (157) and the phase. Its controls, $`+i\chi(2f)`$, the first power of $`j`$, and no $`i`$, fail at all 36.
+
+[Sqrt2/Law159.lean](../lean/ThetaLaws/Sqrt2/Law159.lean) proves $`e \equiv 1 \pmod 4`$, $`\chi(2f) = \chi_{-8}(x)\chi_{-4}(y)`$ and that the unit is $`i\chi_{-4}(y)`$, at every $`x`$, $`y`$ odd with $`\gcd(x, y) = 1`$, with the laws of the Jacobi symbol as hypotheses. law158_matrix proves $`M`$ at any $`y`$.
+
 ## Law (160)
 
 Let $`f(X) = X^3 + 4X^2 + 2X`$, with roots $`0`$ and $`e_{1,2} = -2 \pm \sqrt2`$ and 2-torsion points $`T = (0, 0)`$, $`T_{1,2} = (e_{1,2}, 0)`$. Let $`\lambda`$ be primitive of odd norm $`n`$, $`m = (n-1)/2`$, $`H`$ a half of $`E[\lambda] \setminus 0`$ and $`B(X) = \prod_{P \in H} (X - x(P))`$, so $`R = \prod_P x(P) = (-1)^m B(0)`$.
