@@ -1,0 +1,6 @@
+(a) the induction step at 2h + 1 = 0, δ = 0, 1: [True, True]; 2M + δ for 2M + δ − 1 (control): [False, False]
+(b) F_(M+h) ≡ ε (F_M + (2M + δ − 1) P F_(M−1)) mod p, θ₄, η³ and θ₃, p = 5, …, 31, M ≤ h + 3: 309 of 309; 2M + δ for 2M + δ − 1 (control): 9, the 9 rows M = 0 of η³ where it changes nothing
+(c) E_(p+1) ≡ E₂ and E_(p−1) ≡ 1 as q-series mod p, p = 5, …, 31: 9 of 9
+(d) D = −4: F_r = θ₃ (θ₃⁴/48)^r P_r(u) for r < 9: 9 of 9
+(e) H_p((√2 − 1)²) ≡ 0 at 42 of the 42 inert p < 400 of Q(√−2), at 0 of 35 split p (control); H_p(1/2) ≡ 0 at 40 of the 40 p ≡ 3 mod 4, at 0 of 37 p ≡ 1 mod 4 (control)
+(f) J!/(pt)! ≡ (j + t)! ≢ 0 mod p, J = j + t(p + 1), j + t < p, p < 60: 8595 of 8595

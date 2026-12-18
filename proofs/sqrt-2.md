@@ -283,6 +283,42 @@ the Hasse invariant of the Legendre family. So $`B^h p_h(a) \equiv 8^{-h}\theta_
 
 [Law168.lean](../lean/ThetaLaws/Sqrt2/Law168.lean) proves in Lean, with the identities above as hypotheses, the step $`\mathcal D^{[r]} f = q_r(y)\, G^r f`$ with $`y = x/\sqrt2`$ and $`G = B/(16\sqrt2)`$, which makes every coefficient an integer, the value at $`\sqrt{-2}`$ through the lemma (proved for (47) in [Eta27.lean](../lean/ThetaLaws/Eta27.lean)), the table of $`q_r(1)`$, and the factor $`p`$ of the first step of (169).
 
+## Laws (172) and (173)
+
+Double the weights as in [Eta27.lean](../lean/ThetaLaws/Eta27.lean): on weight $`\kappa/2`$, $`\mathcal D = D - \kappa P`$ with $`P = \varphi/24`$, $`Q = 2P^2 - DP = \Omega/288`$, and
+
+```math
+f_{[0]} = f, \qquad f_{[n+1]} = D f_{[n]} - (\kappa + 4n)\, P f_{[n]} - n(\kappa + 2n - 2)\, Q f_{[n-1]},
+```
+
+the $`f_{[r]}`$ of the lemma of (168). Let $`p \ge 5`$, $`h = (p - 1)/2`$, and $`f`$ one of $`\theta_4`$ ($`\kappa = 1`$, $`\delta = 0`$) and $`\eta^3`$ ($`\kappa = 3`$, $`\delta = 1`$) with $`\varphi`$ of (168), or $`\theta_3`$ ($`\kappa = 1`$, $`\delta = 0`$) with $`\varphi = E_2`$. Every $`q`$-expansion below is a $`p`$-integral series in $`q^{1/8}`$, and $`\equiv`$ is mod $`p`$.
+
+*Step 1, the base.* At $`\delta = 1`$, $`f_{[h]} \equiv 8^{-h}\eta^3`$ is the first step of (169). At $`\delta = 0`$, every term with $`r \le h`$ of the lemma at $`n = h + 1`$, $`k = 1/2`$ has the factor $`k + h = p/2`$, so $`f_{[h+1]} \equiv D^{h+1} f`$. As $`k^{p+1} \equiv k^2`$ for every integer $`k`$, $`D^{h+1} f \equiv 2^{-h} D f = 2^{-h}(f_{[1]} + P f)`$ for $`f = \sum (\pm1)^k q^{k^2/2}`$.
+
+*Step 2, the induction.* With $`\varepsilon = 2^{-h}`$ for $`\theta_4`$ and $`\theta_3`$ and $`8^{-h}`$ for $`\eta^3`$,
+
+```math
+f_{[M+h]} \equiv \varepsilon\, \bigl(f_{[M]} + (2M + \delta - 1)\, P f_{[M-1]}\bigr), \qquad M \ge 1 - \delta.
+```
+
+Step 1 is the case $`M = 1 - \delta`$. Apply the recursion at $`n = M + h`$: as $`2h \equiv -1`$, its coefficients are $`\kappa + 4M - 2`$ and $`(M + h)(\kappa + 2M - 3)`$. Expand $`D`$ of the right side with $`D f_{[r]} = f_{[r+1]} + (\kappa + 4r) P f_{[r]} + r(\kappa + 2r - 2) Q f_{[r-1]}`$ and $`DP = 2P^2 - Q`$. The terms in $`P^2 f_{[M-1]}`$, $`Q f_{[M-1]}`$ and $`PQ f_{[M-2]}`$ cancel at $`\kappa = 1 + 2\delta`$, $`\delta = 0, 1`$, and $`P f_{[M]}`$ gets $`2M + \delta + 1`$. At $`M = 1 - \delta`$, $`\kappa + 2M - 3 = 0`$, so the first step needs no $`f_{[h - \delta]}`$.
+
+*Step 3, the Hasse invariant.* By Kummer's congruence and von Staudt–Clausen, $`E_{p+1} \equiv E_2`$ and $`E_{p-1} \equiv 1`$ as $`q`$-series. Write $`P = (E_2 - g)/24`$, with $`g = (\theta_2^4 + \theta_3^4)/4`$ or 0, and $`\alpha = 2M + \delta - 1`$. Then
+
+```math
+U = f_{[M+h]} - \varepsilon\alpha\, \frac{E_{p+1}}{24}\, f_{[M-1]}, \qquad V = \varepsilon\Bigl(f_{[M]} - \alpha\, \frac{g}{24}\, f_{[M-1]}\Bigr)
+```
+
+have the same $`q`$-expansion. $`U/f`$ and $`V/f`$ are homogeneous polynomials in $`\theta_2^4`$, $`\theta_3^4`$ with $`p`$-integral coefficients, of degrees $`M + h`$ and $`M`$: $`E_{p+1}`$ is a $`p`$-integral polynomial in $`E_4`$ and $`E_6`$, which are such polynomials. Write them as $`B^{M+h} A(x)`$ and $`B^M A'(x)`$ with $`B = \theta_4^4`$ and $`x = (\theta_2^4 + \theta_3^4)/\theta_4^4`$, or as $`\theta_3^{4(M+h)} A(u)`$ and $`\theta_3^{4M} A'(u)`$ with $`u = (\theta_2^4 - \theta_4^4)/\theta_3^4`$. From the proof of (169), $`\theta_3^{4h} H_p(\lambda) \equiv 1`$, which is $`2^{-h} B^h (x + 1)^h H_p\bigl(\tfrac{x - 1}{x + 1}\bigr) \equiv 1`$ and $`\theta_3^{4h} H_p\bigl(\tfrac{1 + u}{2}\bigr) \equiv 1`$. So $`B^{M+h}`$ times $`A(x) - 2^{-h}(x + 1)^h H_p\bigl(\tfrac{x - 1}{x + 1}\bigr) A'(x)`$ is $`\equiv 0`$. $`B`$ is a unit series and $`x = 1 + 32q^{1/2} + \cdots`$ is transcendental over $`\mathbb F_p`$, so the Hasse polynomial divides $`A`$ in $`\mathbb F_p[x]`$, and in the same way in $`\mathbb F_p[u]`$.
+
+Divide $`U`$ by $`f G^{M+h}`$ with $`G`$ of (168), or by $`\theta_3^{4(M+h)+1}/48^{M+h}`$. $`f_{[r]}/(f G^r) = q_r(y)`$, and $`P_r = 48^r f_{[r]}/\theta_3^{4r+1}`$ for $`f = \theta_3`$ by [hasse172.py](sqrt-2/hasse172.py) (d). So $`q_{M+h} \equiv \alpha\, c\, q_{M-1}`$ modulo $`p`$ and the Hasse polynomial, over $`\mathbb F_p(\sqrt2)`$ and hence over $`\mathbb F_p`$, with $`c = \varepsilon E_{p+1}/(24 G^{h+1})`$ one polynomial in $`y`$. Its case $`\delta = 0`$, $`M = 1`$ is $`q^{(0)}_{h+1} \equiv c`$, and $`\varepsilon`$ of $`\eta^3`$ is $`4^{-h} \equiv 1`$ times that of $`\theta_4`$. With $`r = M - 1`$, this is the first congruence of (172), and the same steps give that of (173). (169) says that $`q^{(1)}_h`$ is the Hasse polynomial in $`y`$.
+
+*Step 4, at the CM point.* The Legendre curve of $`\lambda(\sqrt{-2}) = (\sqrt2 - 1)^2`$ has $`j = 8000`$ and that of $`\lambda(i) = 1/2`$ has $`j = 1728`$. By Deuring they are supersingular at the primes inert in $`\mathbb Q(\sqrt{-2})`$ and $`\mathbb Q(i)`$, where $`H_p`$ vanishes on them. At $`y = 1`$ and $`u = 0`$ the first congruences become $`m_{1,j+p+1} \equiv (j + 1)\, m_{1,p+1}\, m_{1,j}`$ and $`P_{n+h+1}(0) \equiv (2n + 1) P_{h+1}(0) P_n(0)`$.
+
+*Consequences.* Write $`J = j + t(p + 1)`$ with $`0 \le j \le p`$. The factor at $`j + s(p + 1)`$ is $`\equiv j + s + 1`$, so $`m_{1,J} \equiv C^t (j + 1)(j + 2) \cdots (j + t)\, m_{1,j}`$ with $`C = m_{1,p+1}`$. It is $`\equiv 0`$ when $`j + t \ge p`$, and when $`j = p`$ by (169). For $`J < p^2`$ the bound of (166) is $`\lfloor (j + t)/p \rfloor`$, positive exactly then; every $`J \ge p^2`$ has $`j + t \ge p`$. So $`p`$ divides $`m_{1,J}`$ wherever the bound is positive. Where $`j + t < p`$, $`J!/(pt)! = (pt + 1) \cdots (pt + j + t) \equiv (j + t)!`$, and $`R_{1,J} \equiv C^t R_{1,j}`$, which is (170) at $`n = 1`$. At $`J = p^2 - 1`$, $`m_{1,J} \equiv C^{p-1} (p - 1)! \equiv -1`$ by Wilson's theorem if $`p \nmid C`$. For Romik's sequence, $`d(n) = P_{2n}(0)/18^n`$, $`J = 4n`$ is even so $`j \le p - 1`$, and $`18^{(p^2-1)/4} \equiv (2/p)^{(p+1)/2} = 1`$ as $`(p + 1)/2`$ is even, which gives the rest of (173) for $`p \ge 7`$. At $`p = 3`$, Krattenthaler and Müller's Theorem 1(1) with $`e = 2`$ gives $`9 \mid d(n)`$ for $`n \ge 5`$, and $`d(2) = -1`$, $`d(3) = 51`$, $`d(4) = 849`$. ∎
+
+[hasse172.py](sqrt-2/hasse172.py) checks the steps. It checks the induction step symbolically, and Steps 1 and 2 as $`q`$-series for $`\theta_4`$, $`\eta^3`$ and $`\theta_3`$ at $`p = 5, \ldots, 31`$. It also checks $`E_{p\pm1}`$ mod $`p`$, $`P_r = 48^r f_{[r]}/\theta_3^{4r+1}`$ against Krattenthaler and Müller's recursion, the zeros of $`H_p`$ at the CM points for $`p < 400`$, and the factorial step. Its controls: $`2M + \delta`$ for $`2M + \delta - 1`$, and the split primes, which give no zeros.
+
 ## Law (160)
 
 Let $`f(X) = X^3 + 4X^2 + 2X`$, with roots $`0`$ and $`e_{1,2} = -2 \pm \sqrt2`$ and 2-torsion points $`T = (0, 0)`$, $`T_{1,2} = (e_{1,2}, 0)`$. Let $`\lambda`$ be primitive of odd norm $`n`$, $`m = (n-1)/2`$, $`H`$ a half of $`E[\lambda] \setminus 0`$ and $`B(X) = \prod_{P \in H} (X - x(P))`$, so $`R = \prod_P x(P) = (-1)^m B(0)`$.
