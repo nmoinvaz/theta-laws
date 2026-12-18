@@ -67,6 +67,10 @@ Shimura's transformation formula and its form for $`\theta_0(z) - \theta_0(4z)`$
 
 [ThetaLaws.lean](../lean/ThetaLaws.lean) maps each theorem to its step of [cubic.md](../proofs/cubic.md): the norms and parities of the Poisson step, its phase, the $`(-2/N\beta)`$ weights, the constants $`c_\varphi`$, the orbit sums, and Hecke's Fourier coefficients term by term up to $`M = 200`$. Hecke's limit and expansion and Poisson summation are hypotheses. [Composite19.lean](../lean/ThetaLaws/Composite19.lean) carries the phase, the class weights and the $`(-2/N\beta)`$ table to the lines of composite $`n`$ of [composite-19.md](../proofs/composite-19.md). It also proves the fourth line's weights $`(2/N\beta) = \pm(-2/N\beta)`$, its expansion up to $`M = 200`$, and the shift of its Poisson phase.
 
+## Law (176)
+
+[Sqrt7.lean](../lean/ThetaLaws/Sqrt7.lean) maps each theorem to its step of [sqrt-7-lines.md](../proofs/sqrt-7-lines.md): the membership of the lines, the norm $`N(\alpha) = 8n\, N(\gamma)`$ and the phase mod $`2m`$ of the Poisson step, the weight $`(2mj + kn'x/7) = (j/7)`$, the Gauss sum of $`\chi_{-7}`$ as $`g^2 = -7 + \Phi_7`$ and $`g(X^\nu) = (\nu/7)\, g`$ in $`\mathbb Z[X]/(X^7 - 1)`$, the coefficients of the expansion for $`N \le 300`$, and the constants, with Rodriguez Villegas and Yang's $`\kappa`$. Hecke's limit, the sign of the Gauss sum, Lipschitz's formula and Poisson summation are hypotheses. [lean_sqrt7.txt](../results/lean_sqrt7.txt) has the axioms, the build time and the mutants.
+
 ## Law (47)
 
 [Eta27.lean](../lean/ThetaLaws/Eta27.lean) maps each theorem to its step of [cubic.md](../proofs/cubic.md#law-47), and [lean_eta27.txt](../results/lean_eta27.txt) has the axioms and build time. Modular forms are elements of a commutative ring with a derivation, and weights are doubled so that every coefficient is an integer.

@@ -14,6 +14,7 @@ import ThetaLaws.Integrality
 import ThetaLaws.Eta27
 import ThetaLaws.Congruent
 import ThetaLaws.Sqrt2
+import ThetaLaws.Sqrt7
 
 /-!
 # The finite arithmetic behind law (19)
@@ -104,6 +105,11 @@ matrices, the Jacobi symbols by reciprocity and the branch of the root, with the
 proves the Fricke matrices of (3) with their symbols `(d/n)` and `(f/n)`, the quartic-symbol identities behind
 (3) ⇔ (4) at primes, the phases and third-line identities of (9) and (10), the algebra of (7) at composite `n` and
 of the sign of `Q_n`, and the matrix of Step 3 and the constants of Step 6 of (16) on the theta side.
+
+## Law (176)
+
+`ThetaLaws/Sqrt7.lean` proves the finite steps of the `L` line over `ℚ(√-7)`: the lines, the norm and phase of
+the Poisson step, the weight, the Gauss sum of `χ₋₇` mod `X⁷ - 1`, and the expansion's coefficients for `N ≤ 300`.
 
 ## Laws (157)–(160) and (162)
 

@@ -30,7 +30,7 @@ Let $`p \equiv 1 \pmod 4`$ split in $`\mathbb Q(\sqrt{-7})`$, $`m = (p-1)/4`$ an
 B(2m+1)^2 \equiv 4^m\, 7^m\, B(1, p)^2 \pmod p.
 ```
 
-Rodriguez Villegas and Zagier prove $`L(\psi^{2k-1}, k) = 2 (2\pi/\sqrt7)^k \Omega_7^{2k-1} B(k)^2/(k-1)!`$, with $`B(1) = 1/2`$. At $`k = 1`$ this is $`L(E, 1) = \pi\Omega_7/\sqrt7`$ for $`E`$ = 49a1, and $`L(E, 1)/\Omega^+ = 1/2`$ from modular symbols (Cremona's tables), so $`\Omega^+ = 2\pi\Omega_7/\sqrt7`$. PARI's period agrees to 60 digits. The square-root identity of sqrt-7.md, checked there with PARI but not proved, is $`L(\psi \otimes (\cdot/p), 1) = 2 (2\pi/\sqrt7)(\Omega_7/\sqrt p) B(1, p)^2`$ at split $`p`$.
+Rodriguez Villegas and Zagier prove $`L(\psi^{2k-1}, k) = 2 (2\pi/\sqrt7)^k \Omega_7^{2k-1} B(k)^2/(k-1)!`$, with $`B(1) = 1/2`$. At $`k = 1`$ this is $`L(E, 1) = \pi\Omega_7/\sqrt7`$ for $`E`$ = 49a1, and $`L(E, 1)/\Omega^+ = 1/2`$ from modular symbols (Cremona's tables), so $`\Omega^+ = 2\pi\Omega_7/\sqrt7`$. PARI's period agrees to 60 digits. The square-root identity of sqrt-7.md, checked there with PARI but not proved, is $`L(\psi \otimes (\cdot/p), 1) = 2 (2\pi/\sqrt7)(\Omega_7/\sqrt p) B(1, p)^2`$ at split $`p`$. RVZ (§8) state the formula for $`B(1, p)`$ without proof. Law (176), proved in [sqrt-7-lines.md](sqrt-7-lines.md), makes the identity equivalent to $`|\theta_p(\tau)|^2 = (4 \cdot 28^{1/4}/\sqrt7)\, \Omega\, \sqrt p\, B(1, p)^2`$.
 
 With these, the two sides of (48) at $`p`$ are
 

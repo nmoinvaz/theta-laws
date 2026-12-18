@@ -20,7 +20,7 @@ Here $`\theta_{1/2}(z) = \sum_{n \ge 1 \text{ odd}} e^{\pi i n^2 z/4}`$, $`z_7 =
 \text{(17)}\quad (-2)^m\, S(\chi)(r)\, B(1, p) \equiv 2\, B(2m+1) \pmod p, \qquad m = \tfrac{p-1}{4}
 ```
 
-- $`B(1, p)`$ is the square root of the twist: $`L(\psi \otimes (\cdot/p), 1) = \tfrac{3 + (p/7)}{2} \cdot \tfrac{2\pi}{\sqrt7} \cdot \tfrac{\Omega}{\sqrt p} \cdot B(1, p)^2`$, checked with PARI.
+- $`B(1, p)`$ is the square root of the twist: $`L(\psi \otimes (\cdot/p), 1) = \tfrac{3 + (p/7)}{2} \cdot \tfrac{2\pi}{\sqrt7} \cdot \tfrac{\Omega}{\sqrt p} \cdot B(1, p)^2`$, checked with PARI. RVZ (§8) give the formula for $`B(1, p)`$ as found by Rodriguez Villegas and leave its discussion to a later publication; no source found proves it. At split $`p`$, (176) below makes it equivalent to $`|\theta_p(\tau)|^2 = (4 \cdot 28^{1/4}/\sqrt7)\, \Omega\, \sqrt p\, B(1, p)^2`$.
 - RVZ (§7) get $`B(2m+1)`$ from $`\partial^m \theta_{1/2}(z_7)`$: $`B(2m+1) = 2^{m-1}\, 7^m\, T^{(7)}_m`$, where $`T^{(7)}_m = \partial^m\theta_{1/2}(z_7) / \bigl(\theta_{1/2}(z_7)\, \Omega^{2m}\bigr)`$. So (17) reads $`S(\chi)(r)\, B(1, p) \equiv (-7)^m\, T^{(7)}_m`$, the analog of (5).
 - (17) holds at split and inert $`p`$ alike, for both $`\chi`$. $`|B(1, p)| \le 7`$ below 1,000, so (17) fixes $`B(1, p)`$.
 
@@ -101,3 +101,13 @@ At $`p \equiv 3 \pmod 4`$ with $`(p/7) = 1`$, let $`\mathfrak p`$ be a prime of 
 - The fourth power of (52), $`7H(p)^4 \equiv -e_{2m+2}^4 \pmod p`$, carries no sign. $`(\lambda/\mathfrak p)`$ is the quadratic symbol of the prime over 2, as $`\lambda^{(p-1)/2}`$ is in (51). The line holds at $`\mathfrak p`$ and $`\bar{\mathfrak p}`$: $`s^{-(m+1)}`$ and $`(\lambda/\mathfrak p)`$ change sign together.
 - Hopkins's own signs follow her normalization of $`\eta(\bar{\mathfrak p})\,\eta(\mathcal O_K)`$. Normalized by the principal class instead, the sum is $`\pm H^*`$. No product of a few Legendre symbols of small elements of $`\mathbb Z[\lambda]`$, with classes of $`p \bmod 16`$, gives that sign below 20,000. $`H^*`$ is the normalization the congruence picks.
 - (52) came from $`(H/e_{2m+2})^2 \equiv \pm 1/\sqrt{-7}`$ at the primes below 4,000, and its sign from a search over Legendre symbols below 6,000. It then held at all primes from 6,000 to 50,000, which the search never saw. Hopkins (Remark 3.7) asks for an arithmetic formula for $`h^\varepsilon`$. No source found gives (52).
+
+Let $`n`$ be odd and squarefree with every prime split in $`K`$, $`b^2 \equiv -7 \pmod{16n^2}`$, $`\tau = (b + \sqrt{-7})/(8n^2)`$ and $`q = \prod_{p \mid n} q_p`$ with $`\sqrt{-7} \equiv b \pmod{q_p}`$. For a character $`\varphi`$ of $`(\mathbb Z/n)^\times`$ nontrivial at each prime of $`n`$, let $`L(E \otimes \varphi, s) = \tfrac12 \sum_\beta \varepsilon(\beta)\, \varphi(\bar\beta/\beta \bmod q)\, \beta\, N\beta^{-s}`$ over $`\beta \in \mathcal O_K`$ prime to $`n`$, with $`\varepsilon((a + c\sqrt{-7})/2) = (a/7)`$ the character of $`E`$. Then:
+
+```math
+\text{(176)}\quad L(E \otimes \varphi, 1) = \frac{\pi\, |\theta_\varphi(\tau)|^2}{28^{1/4}\, n}, \qquad \theta_\varphi(\tau) = \sum_{k \in \mathbb Z} \varphi(k)\, e^{2\pi i k^2 \tau}
+```
+
+- At $`\varphi = (\cdot/n)`$ with $`n \equiv 1 \pmod 4`$, $`\varphi(\bar\beta/\beta) = (N\beta/n)`$, so $`L(E \otimes \varphi, 1) = L(E^{(n)}, 1)`$, and (176) is Theorem 3.2 of [Rodriguez Villegas and Yang](https://people.math.wisc.edu/~tonghaiyang/center.pdf) at $`k = 0`$, $`D = 7`$. The other characters, of order above 2, are not there. At odd $`\varphi`$ both sides vanish.
+- (176) is (19) and the $`L`$ line of (158) over $`\mathbb Q(\sqrt{-7})`$, with the same proof by lines ([sqrt-7-lines.md](../proofs/sqrt-7-lines.md)). There is no sign weight, as 2 splits.
+- With (176) at $`\varphi = (\cdot/p)`$, the square-root identity for $`B(1, p)`$ at split $`p \equiv 1 \pmod 4`$ reads $`|\theta_p(\tau)|^2 = (4 \cdot 28^{1/4}/\sqrt7)\, \Omega\, \sqrt p\, B(1, p)^2`$, with $`\Omega`$ as in RVZ: an identity between $`\theta_p`$ at one point of discriminant $`-7`$ and level $`16p^2`$ and Rodriguez Villegas's quartic sum over the points of discriminant $`-7p^2`$. It holds at the 16 such $`p`$ below 400. Each term of his sum is a twisted Kloosterman sum, and $`\theta_p(\tau)`$ has the phase of (158), not that of $`\theta_{1/2}(z_7)`$, which is $`\pi/8`$; so the two are not proportional as values, only in modulus.

@@ -150,7 +150,7 @@ once the square-root identity holds. Part 5 gives exactly this $`\kappa`$ on the
 | 17 | 1 | $`-1`$ | 2 | 1 | 1 |
 | 5 | 5 | $`-1`$ | 4 | $`1/4`$ | $`1/4`$ |
 
-So the L-value form of (51) squared is proved, citing Waldspurger and RVZ. (51) squared itself follows from it and the square-root identity, which sqrt-7.md checks with PARI and [p-adic-triage.md](p-adic-triage.md) also leaves open. Conversely, the square-root identity is now equivalent to (51) squared. The sign $`\varepsilon`$ of (51) is untouched.
+So the L-value form of (51) squared is proved, citing Waldspurger and RVZ. (51) squared itself follows from it and the square-root identity, which sqrt-7.md checks with PARI and [p-adic-triage.md](p-adic-triage.md) also leaves open. RVZ (§8) state the formula for $`B(1, p)`$ without proof; with (176) the identity at split $`p`$ is one between theta values, $`|\theta_p(\tau)|^2 = (4 \cdot 28^{1/4}/\sqrt7)\, \Omega\, \sqrt p\, B(1, p)^2`$. Conversely, the square-root identity is now equivalent to (51) squared. The sign $`\varepsilon`$ of (51) is untouched.
 
 ## Step 8: (38) squared
 

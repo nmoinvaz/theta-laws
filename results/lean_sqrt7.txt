@@ -1,0 +1,22 @@
+# lean/ThetaLaws/Sqrt7.lean: build timing and axioms
+
+Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Elaborated on its own,
+`cd lean && lake env lean ThetaLaws/Sqrt7.lean`, on an M5 with 10 cores, at load average 3.50 2.77 2.36
+from other work:
+
+| Module | Content | Wall | CPU |
+|---|---|---|---|
+| Sqrt7 | (176): the lines, N(α) = 8n N(γ), the phase mod 2m, (2mj + kn'x/7) = (j/7), the Gauss sum of χ₋₇ mod X⁷ - 1, the expansion for N ≤ 300 by decide +kernel, the constants | 12.2 s | 12.4 s |
+
+Axioms (`#print axioms`):
+
+| Theorem | Axioms |
+|---|---|
+| line_member, line_norm, line_phase, line_weight | propext, Classical.choice, Quot.sound |
+| gauss_sq, gauss_dilate | propext |
+| chi_sum, expansion_coeffs, exponent_line, exponent_rvy | none |
+
+Mutants, each in a copy of the module: (1 - u) for (1 + u) in line_member, 4n for 8n in line_norm,
+x'b - h for x'b + h in line_phase, m ≡ 3 for m ≡ 2 (mod 7) in line_weight, -7 for -7 + Φ₇ in gauss_sq,
+g for (ν/7) g in gauss_dilate, a² + 3c² for a² + 7c² in the expansion, and -3 for -2 in exponent_rvy. All
+eight fail to compile; those of line_member and line_phase at a rewrite, the rest at a counterexample.
