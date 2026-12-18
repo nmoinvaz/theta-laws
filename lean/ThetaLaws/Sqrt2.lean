@@ -14,9 +14,12 @@ proves the rest at every `λ = x + y√-2` with `x` odd, `y ≠ 0` and `gcd(x, y
 * `law157_matrix`: from `ν λ̄² = b + √-2`, `Re ν ≡ b` and `Im ν` is odd; both matrices are integral with determinant 1
   and `c ≡ 0 (mod 4)`, `cz₀ + d = s λ²`, and `γ z₀ = τ`.
 * `signed_residue`, `sym157`: `(4sxy/d)` by reciprocity, from `Q ≡ -2y² (mod x)` and `Q ≡ x² (mod y)`.
-* `law157_even_symbol`, `law157_odd_symbol`: `d mod 4` and `(4sxy/d)` in closed form from `x mod 8` and `y mod 4`.
+* `law157_q_symbol`, `law157_even_symbol`, `law157_odd_symbol`: `d mod 4` and `(4sxy/d)` in closed form from `x mod 8`
+  and `y mod 4`; `law157_q_symbol` takes any `Q ≡ 1, 7 (mod 8)` with the two residues, as the `θ₂` line needs.
 * `law157_root`: `√(s λ²) = u λ` with `u = sign x` or `-i sign y` has positive real part.
 * `law157_even_multiplier`, `law157_odd_multiplier`: `ε_d⁻¹ (c/d) u = ζ`, with `ζ` as in `zetaEven` and `zetaOdd`.
+* `law157_theta2_matrix`, `law157_theta2_multiplier`: the `θ₂` line at `b ≡ 0 (mod 8)`, with `θ₂(w) = θ_odd(w/8)`,
+  `γ ∈ Γ₀(16)` mapping `√-2/8` or `√-2/8 + 1/2` to `w/8`, and the unit `zetaTheta2`.
 
 ## The phase of (158) at `n ≡ 1 (mod 8)` (`ThetaLaws/Sqrt2/Law158.lean`), `y` even, `b` odd
 
@@ -27,6 +30,6 @@ proves the rest at every `λ = x + y√-2` with `x` odd, `y ≠ 0` and `gcd(x, y
 
 ## Not formalized
 
-Shimura's transformation formula, Poisson summation, the laws of the Jacobi symbol (the fields of `Jacobi`), the
-`θ₂` line of (157), and (158) at `n ≡ 3 (mod 8)`.
+Shimura's transformation formula, Poisson summation, the laws of the Jacobi symbol (the fields of `Jacobi`), and
+(158) at `n ≡ 3 (mod 8)`.
 -/

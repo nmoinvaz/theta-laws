@@ -42,14 +42,14 @@ Shimura's transformation formula $`\theta_0(\gamma\tau) = j(\gamma, \tau)\, \the
 
 ## Laws (157) and (158)
 
-[Sqrt2.lean](../lean/ThetaLaws/Sqrt2.lean) maps each theorem to its step of [sqrt-2.md](../proofs/sqrt-2.md#law-157), and [lean_sqrt2.txt](../results/lean_sqrt2.txt) has the axioms, build times and mutants. $`\mathbb Z[\sqrt{-2}]`$ is integer pairs. Part 5 of [jacobi.py](../proofs/multiplier/jacobi.py) checks the multiplier statements at 5,184 pairs $`(\lambda, b)`$, and [phase158.py](../proofs/sqrt-2/phase158.py) the phase steps at 186 pairs $`(n, b)`$, against controls that fail.
+[Sqrt2.lean](../lean/ThetaLaws/Sqrt2.lean) maps each theorem to its step of [sqrt-2.md](../proofs/sqrt-2.md#law-157), and [lean_sqrt2.txt](../results/lean_sqrt2.txt) has the axioms, build times and mutants. $`\mathbb Z[\sqrt{-2}]`$ is integer pairs. Parts 5 and 5b of [jacobi.py](../proofs/multiplier/jacobi.py) check the multiplier statements at 5,184 and 2,592 pairs $`(\lambda, b)`$, and [phase158.py](../proofs/sqrt-2/phase158.py) the phase steps at 186 pairs $`(n, b)`$, against controls that fail.
 
 | Law | Step | Status | Hypotheses |
 |---|---|---|---|
-| (157) | $`\gamma \in \Gamma_0(4)`$ at $`b`$ even and odd with $`\det\gamma = 1`$, $`cz_0 + d = s\lambda^2`$ and $`\gamma z_0 = \tau`$; $`d \bmod 4`$ and $`(4sxy/d)`$ by reciprocity; the root; $`j(\gamma) = \zeta\lambda`$ | formalized with hypotheses, at every $`x`$ odd, $`y \ne 0`$, $`\gcd(x, y) = 1`$ | the laws of the Jacobi symbol |
+| (157) | $`\gamma \in \Gamma_0(4)`$ at $`b`$ even and odd, and $`\gamma \in \Gamma_0(16)`$ for the $`\theta_2`$ line, with $`\det\gamma = 1`$, $`cz_0 + d = s\lambda^2`$ and $`\gamma z_0 = \tau`$ or $`w/8`$; $`d \bmod 4`$ and $`(4sxy/d)`$ by reciprocity; the root; $`j(\gamma) = \zeta\lambda`$ | formalized with hypotheses, at every $`x`$ odd, $`y \ne 0`$, $`\gcd(x, y) = 1`$ | the laws of the Jacobi symbol |
 | (158) | the phase at $`n \equiv 1 \pmod 8`$: $`\det M = n^2`$, $`n^2 e + 2f(b + \sqrt{-2}) = \bar\lambda^2`$, $`(2f/n) = \chi_8(x)`$, $`\chi_8(x)\, \zeta = (-1)^{(n-1)/8}`$ | formalized with hypotheses, at every $`x \equiv 1, 3 \pmod 8`$ and even $`y \ne 0`$ | the same |
 
-Shimura's transformation formula, the Poisson step, the theta values at $`\sqrt{-2}`$, and the action of $`\gamma`$ and $`M`$ on the upper half-plane are not formalized.
+Shimura's transformation formula and its form for $`\theta_0(z) - \theta_0(4z)`$ on $`\Gamma_0(16)`$, the Poisson step, the theta values at $`\sqrt{-2}`$, and the action of $`\gamma`$ and $`M`$ on the upper half-plane are not formalized.
 
 ## Law (19)
 

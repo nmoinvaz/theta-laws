@@ -90,9 +90,10 @@ of the sign of `Q_n`, and the matrix of Step 3 and the constants of Step 6 of (1
 
 ## Laws (157) and (158)
 
-`ThetaLaws/Sqrt2.lean` proves Shimura's multiplier of the `θ₀` lines of (157) over `ℚ(√-2)`: the matrices at `b` even
-and odd, the Jacobi symbols by reciprocity, the branch of the root, and that the multiplier is `ζ λ`. For the phase of
-(158) at `n ≡ 1 (mod 8)` it proves the matrix of the Poisson step, `(2f/n) = χ₈(x)` and the sign `(-1)^{(n-1)/8}`.
+`ThetaLaws/Sqrt2.lean` proves Shimura's multiplier of (157) over `ℚ(√-2)`: the matrices at `b` even and odd and of
+the `θ₂` line, the Jacobi symbols by reciprocity, the branch of the root, and that the multiplier is `ζ λ`. For the
+phase of (158) at `n ≡ 1 (mod 8)` it proves the matrix of the Poisson step, `(2f/n) = χ₈(x)` and the sign
+`(-1)^{(n-1)/8}`.
 
 ## Law (47)
 

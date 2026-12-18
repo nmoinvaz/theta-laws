@@ -76,3 +76,9 @@ Part 5. Law (157), Sqrt2/Law157.lean: at λ = x + y√-2 primitive with x odd, b
 γ = s (Im ν, (Re ν - Im ν)/2; 4xy, Q), Q = x² - 2xy - 2y² at b odd, s = sign Q: γ integral, det 1,
 γ z₀ = τ with z₀ = √-2/2 or (1 + √-2)/2, cz₀ + d = s λ², and ε_d⁻¹ (c/d) √(s λ²) = ζ λ
 (λ, b) with |x|, |y| <= 40: matrix 5184 of 5184; multiplier 5184 of 5184; control, c = 4xy without s: 2744 of 5184
+
+Part 5b. Law (157), the θ₂ line, Sqrt2/Law157.lean: at b ≡ 0 (mod 8), θ₂(w) = θ_odd(w/8) with
+θ_odd(z) = θ₀(z) - θ₀(4z). At y even, γ = s (Im ν, Re ν/8; 16xy, x² - 2y²) maps z₁ = √-2/8 to w/8;
+at y odd, γ = s (Im ν, (Re ν - 4 Im ν)/8; 16xy, x² - 8xy - 2y²) maps z₁ + 1/2 to w/8, s = sign of the
+corner: γ integral, det 1, cz + d = s λ², and ε_d⁻¹ (c/d) √(s λ²) = ζ₂ λ, with θ_odd(z₁ + 1/2) = -θ₂(√-2)
+(λ, b) with |x|, |y| <= 40: matrix 2592 of 2592; multiplier 2592 of 2592; control, without the sign of θ_odd(z₁ + 1/2): 1324 of 2592

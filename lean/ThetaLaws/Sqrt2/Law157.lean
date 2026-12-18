@@ -254,19 +254,16 @@ theorem odd_two_pow {y y' : Int} {e : Nat} (hye : y = 2 ^ e * y') (hy : y % 2 = 
   · rw [show (2 : Int) ^ (e + 1) * y' = 2 * (2 ^ e * y') by rw [Int.pow_succ]; grind] at hye; omega
 
 set_option maxHeartbeats 1000000 in
-/-- **Law (157), the symbol at `b` even.** `Q = x² - 2y² ≡ 1` or `7 (mod 8)` as `y` is even or odd, so `(2/d) = 1`;
-`(4sxy/d)` is `sign x` or `∓sign y` times `χ₋₈(x)` at `y` even and `χ₈(x) χ₋₄(y)` at `y` odd. -/
-theorem law157_even_symbol (S : Jacobi) {x y : Int} (hx : x % 2 = 1) (hg : Nat.Coprime x.natAbs y.natAbs)
-    (hy0 : y ≠ 0) {s : Int} {d : Nat} (hs : s = 1 ∨ s = -1) (hsd : (d : Int) = s * (x * x - 2 * (y * y))) :
+/-- **Law (157), the symbol at `Q ≡ 1, 7 (mod 8)`.** For `Q ≡ -2y² (mod x)` and `Q ≡ x² (mod y)` that is `1` or
+`7 (mod 8)` as `y` is even or odd, `(2/d) = 1`, and `(4sxy/d)` is `sign x` or `∓sign y` times `χ₋₈(x)` at `y` even
+and `χ₈(x) χ₋₄(y)` at `y` odd. -/
+theorem law157_q_symbol (S : Jacobi) {x y Q K₁ K₂ : Int} (hx : x % 2 = 1) (hg : Nat.Coprime x.natAbs y.natAbs)
+    (hy0 : y ≠ 0) (hQ1 : Q = -2 * (y * y) + K₁ * x) (hQ2 : Q = x * x + K₂ * y)
+    (hQ8 : Q % 8 = if y % 2 = 0 then 1 else 7) {s : Int} {d : Nat} (hs : s = 1 ∨ s = -1) (hsd : (d : Int) = s * Q) :
     (d % 4 = if s = 1 then (if y % 2 = 0 then 1 else 3) else (if y % 2 = 0 then 3 else 1)) ∧
       S.J (4 * s * x * y) d =
         (if s = 1 then sgn x else if y % 2 = 0 then -sgn y else sgn y) *
           (if y % 2 = 0 then chi8m x else chi8 x * chi4 y) := by
-  have hx8 := odd_sq_mod8 hx
-  have hQ8 : (x * x - 2 * (y * y)) % 8 = if y % 2 = 0 then 1 else 7 := by
-    split
-    · have := sq_even_mod4 (by assumption : y % 2 = 0); omega
-    · have := odd_sq_mod8 (by omega : y % 2 = 1); omega
   have hd8 : (d : Int) % 8 = if s = 1 then (if y % 2 = 0 then 1 else 7) else (if y % 2 = 0 then 7 else 1) := by
     rw [hsd]
     rcases hs with h | h <;> rw [h] <;> by_cases Y : y % 2 = 0 <;>
@@ -276,8 +273,7 @@ theorem law157_even_symbol (S : Jacobi) {x y : Int} (hx : x % 2 = 1) (hg : Nat.C
       simp only [Y, neg_one_ne, ↓reduceIte] at hd8 ⊢ <;> omega
   have hdodd : d % 2 = 1 := by split at hd4 <;> split at hd4 <;> omega
   obtain ⟨e, y', hye, hy'⟩ := two_pow_mul_odd y.natAbs y (Nat.le_refl _) hy0
-  have hsym := sym157 S hx hg (Q := x * x - 2 * (y * y)) (K₁ := x) (K₂ := -2 * y) (by omega) (by omega)
-    (by grind) hye hy' hs hsd
+  have hsym := sym157 S hx hg (by split at hQ8 <;> omega) hQ1 hQ2 hye hy' hs hsd
   have h2d : S.J 2 d = 1 := by
     rw [S.two d hdodd]
     rcases hs with h | h <;> rw [h] at hd8 <;> by_cases Y : y % 2 = 0 <;>
@@ -297,6 +293,19 @@ theorem law157_even_symbol (S : Jacobi) {x y : Int} (hx : x % 2 = 1) (hg : Nat.C
   · simp only [eq_true (show d % 4 = 3 by omega), eq_false (show ¬ d % 4 = 1 by omega), ↓reduceIte]; grind
   · obtain ⟨_, rfl⟩ := odd_two_pow hye (by omega)
     simp only [eq_false (show ¬ d % 4 = 3 by omega), eq_true (show d % 4 = 1 by omega), ↓reduceIte]; grind
+
+/-- **Law (157), the symbol at `b` even.** `Q = x² - 2y²` is `1` or `7 (mod 8)` as `y` is even or odd. -/
+theorem law157_even_symbol (S : Jacobi) {x y : Int} (hx : x % 2 = 1) (hg : Nat.Coprime x.natAbs y.natAbs)
+    (hy0 : y ≠ 0) {s : Int} {d : Nat} (hs : s = 1 ∨ s = -1) (hsd : (d : Int) = s * (x * x - 2 * (y * y))) :
+    (d % 4 = if s = 1 then (if y % 2 = 0 then 1 else 3) else (if y % 2 = 0 then 3 else 1)) ∧
+      S.J (4 * s * x * y) d =
+        (if s = 1 then sgn x else if y % 2 = 0 then -sgn y else sgn y) *
+          (if y % 2 = 0 then chi8m x else chi8 x * chi4 y) := by
+  have hx8 := odd_sq_mod8 hx
+  refine law157_q_symbol S hx hg hy0 (K₁ := x) (K₂ := -2 * y) (by omega) (by grind) ?_ hs hsd
+  split
+  · have := sq_even_mod4 (by assumption : y % 2 = 0); omega
+  · have := odd_sq_mod8 (by omega : y % 2 = 1); omega
 
 set_option maxHeartbeats 1000000 in
 /-- **Law (157), the symbol at `b` odd.** `Q = x² - 2xy - 2y² ≡ 1 (mod 4)`, so `d ≡ s (mod 4)`; `Q ≡ 5 (mod 8)` exactly
@@ -376,12 +385,12 @@ theorem law157_root {x y s : Int} (hx0 : x ≠ 0) (hy0 : y ≠ 0) (hs : s = 1 �
     simp only [ofInt, I, mul_re, mul_im, show ¬ ((1 : Int) = -1) by decide, true_implies, false_implies] <;>
     first | omega | (constructor <;> omega) | trivial
 
-/-- **Law (157), the multiplier at `b` even.** `ε_d⁻¹ (4sxy/d) u = ζ`, so with `law157_matrix` Shimura's formula at
-`z₀ = √-2/2` gives `θ₀(τ) = ζ λ θ₀(√-2/2) = ζ λ θ₃(√-2)`. -/
-theorem law157_even_multiplier (S : Jacobi) {x y : Int} (hx : x % 2 = 1) (hg : Nat.Coprime x.natAbs y.natAbs)
-    (hy0 : y ≠ 0) {s : Int} {d : Nat} (hs : s = 1 ∨ s = -1) (hsd : (d : Int) = s * (x * x - 2 * (y * y))) :
+/-- **Law (157), the multiplier at `Q ≡ 1, 7 (mod 8)`.** `ε_d⁻¹ (4sxy/d) u = ζ` of `zetaEven`. -/
+theorem law157_q_multiplier (S : Jacobi) {x y Q K₁ K₂ : Int} (hx : x % 2 = 1) (hg : Nat.Coprime x.natAbs y.natAbs)
+    (hy0 : y ≠ 0) (hQ1 : Q = -2 * (y * y) + K₁ * x) (hQ2 : Q = x * x + K₂ * y)
+    (hQ8 : Q % 8 = if y % 2 = 0 then 1 else 7) {s : Int} {d : Nat} (hs : s = 1 ∨ s = -1) (hsd : (d : Int) = s * Q) :
     epsInv d * ofInt (S.J (4 * s * x * y) d) * rootUnit s x y = zetaEven x y := by
-  have ⟨hd4, hJ⟩ := law157_even_symbol S hx hg hy0 hs hsd
+  have ⟨hd4, hJ⟩ := law157_q_symbol S hx hg hy0 hQ1 hQ2 hQ8 hs hsd
   have hsx := sgn_sq x
   have hsy := sgn_sq y
   rw [hJ]
@@ -389,6 +398,17 @@ theorem law157_even_multiplier (S : Jacobi) {x y : Int} (hx : x % 2 = 1) (hg : N
   rcases hs with rfl | rfl <;> by_cases Y : y % 2 = 0 <;> simp only [Y, neg_one_ne, ↓reduceIte] at hd4 ⊢ <;>
     simp only [hd4, show ¬ ((3 : Nat) = 1) by decide, ↓reduceIte] <;>
     apply ext' <;> simp only [ofInt, mul_re, mul_im] <;> grind
+
+/-- **Law (157), the multiplier at `b` even.** `ε_d⁻¹ (4sxy/d) u = ζ`, so with `law157_matrix` Shimura's formula at
+`z₀ = √-2/2` gives `θ₀(τ) = ζ λ θ₀(√-2/2) = ζ λ θ₃(√-2)`. -/
+theorem law157_even_multiplier (S : Jacobi) {x y : Int} (hx : x % 2 = 1) (hg : Nat.Coprime x.natAbs y.natAbs)
+    (hy0 : y ≠ 0) {s : Int} {d : Nat} (hs : s = 1 ∨ s = -1) (hsd : (d : Int) = s * (x * x - 2 * (y * y))) :
+    epsInv d * ofInt (S.J (4 * s * x * y) d) * rootUnit s x y = zetaEven x y := by
+  have hx8 := odd_sq_mod8 hx
+  refine law157_q_multiplier S hx hg hy0 (K₁ := x) (K₂ := -2 * y) (by omega) (by grind) ?_ hs hsd
+  split
+  · have := sq_even_mod4 (by assumption : y % 2 = 0); omega
+  · have := odd_sq_mod8 (by omega : y % 2 = 1); omega
 
 /-- **Law (157), the multiplier at `b` odd.** `ε_d⁻¹ (4sxy/d) u = ζ`, so Shimura's formula at `z₀ = (1 + √-2)/2` gives
 `θ₀(τ) = ζ λ θ₀((1 + √-2)/2) = ζ λ θ₄(√-2)`. -/
@@ -404,5 +424,110 @@ theorem law157_odd_multiplier (S : Jacobi) {x y : Int} (hx : x % 2 = 1) (hg : Na
   rcases hs with rfl | rfl <;> by_cases Y : y % 4 = 2 <;> simp only [Y, neg_one_ne, ↓reduceIte] at hd4 ⊢ <;>
     simp only [hd4, show ¬ ((3 : Nat) = 1) by decide, ↓reduceIte] <;>
     apply ext' <;> simp only [ofInt, mul_re, mul_im] <;> grind
+
+/-! ## The `θ₂` line -/
+
+/-- the unit of the `θ₂` line: `χ₋₈(x)` at `y` even, `i χ₈(x) χ₋₄(y)` at `y` odd -/
+def zetaTheta2 (x y : Int) : GI := if y % 2 = 0 then ofInt (chi8m x) else ⟨0, chi8 x * chi4 y⟩
+
+theorem j16 (S : Jacobi) {s x y : Int} {d : Nat} (hd : d % 2 = 1) : S.J (16 * s * x * y) d = S.J (4 * s * x * y) d := by
+  rw [show 16 * s * x * y = (2 * 2) * (4 * s * x * y) by grind, S.mul (2 * 2) _ d hd, S.mul 2 2 d hd, S.two_sq hd,
+    Int.one_mul]
+
+/-- **Law (157), the `θ₂` line, the matrix.** At `b ≡ 0 (mod 8)`, `Re ν ≡ 4xy (mod 8)`. At `y` even,
+`γ = s (Im ν, Re ν/8; 16xy, x² - 2y²)` maps `z₁ = √-2/8` to `w/8`; at `y` odd,
+`γ = s (Im ν, (Re ν - 4 Im ν)/8; 16xy, x² - 8xy - 2y²)` maps `z₁ + 1/2` to `w/8`. Both have determinant 1,
+`c ≡ 0 (mod 16)` and `cz + d = s λ²`, and `γ z = w/8` in the form `n² · 8(az + b') = (b + √-2)(cz + d)`. -/
+theorem law157_theta2_matrix {x y b : Int} {ν : Z2} (hx : x % 2 = 1) (hb : b % 8 = 0)
+    (hν : (⟨b, 1⟩ : Z2) = ν * (Z2.conj ⟨x, y⟩ * Z2.conj ⟨x, y⟩)) (s : Int) (hs : s * s = 1) :
+    let n := x * x + 2 * (y * y)
+    (s * (16 * x * y)) % 16 = 0 ∧
+    (y % 2 = 0 →
+      ν.re % 8 = 0 ∧
+      (s * ν.im) * (s * (x * x - 2 * (y * y))) - (s * (ν.re / 8)) * (s * (16 * x * y)) = 1 ∧
+      (⟨s * (x * x - 2 * (y * y)), s * (2 * x * y)⟩ : Z2) = Z2.ofInt s * (⟨x, y⟩ * ⟨x, y⟩) ∧
+      Z2.ofInt (n * n) * ⟨8 * (s * (ν.re / 8)), s * ν.im⟩ =
+        (⟨b, 1⟩ : Z2) * ⟨s * (x * x - 2 * (y * y)), s * (2 * x * y)⟩) ∧
+    (y % 2 = 1 →
+      (ν.re - 4 * ν.im) % 8 = 0 ∧
+      (s * ν.im) * (s * (x * x - 8 * (x * y) - 2 * (y * y))) -
+          (s * ((ν.re - 4 * ν.im) / 8)) * (s * (16 * x * y)) = 1 ∧
+      (⟨s * (8 * x * y) + s * (x * x - 8 * (x * y) - 2 * (y * y)), s * (2 * x * y)⟩ : Z2) =
+        Z2.ofInt s * (⟨x, y⟩ * ⟨x, y⟩) ∧
+      Z2.ofInt (n * n) * ⟨4 * (s * ν.im) + 8 * (s * ((ν.re - 4 * ν.im) / 8)), s * ν.im⟩ =
+        (⟨b, 1⟩ : Z2) * ⟨s * (8 * x * y) + s * (x * x - 8 * (x * y) - 2 * (y * y)), s * (2 * x * y)⟩) := by
+  intro n
+  have hre := congrArg Z2.re hν
+  have him := congrArg Z2.im hν
+  simp only [Z2.conj, Z2.mul_re, Z2.mul_im] at hre him
+  have e1 : ν.re * (x * x - 2 * -y * -y) - 2 * ν.im * (x * -y + -y * x) =
+      ν.re * (x * x - 2 * (y * y)) + 4 * (ν.im * (x * y)) := by grind
+  have e2 : ν.re * (x * -y + -y * x) + ν.im * (x * x - 2 * -y * -y) =
+      ν.im * (x * x - 2 * (y * y)) - 2 * (ν.re * (x * y)) := by grind
+  rw [e1] at hre; rw [e2] at him
+  have hx8 := odd_sq_mod8 hx
+  -- `Im ν` odd, and `Im ν · xy ≡ y (mod 2)`
+  have hA2 : (x * x - 2 * (y * y)) % 2 = 1 := by omega
+  have r2 : (ν.im * (x * x - 2 * (y * y))) % 2 = ν.im % 2 := by simp [Int.mul_emod, hA2]
+  have hνi : ν.im % 2 = 1 := by omega
+  have hxy2 : (x * y) % 2 = y % 2 := by
+    have h := Int.mul_emod x y 2; rw [hx] at h; omega
+  have hP2 : (ν.im * (x * y)) % 2 = y % 2 := by
+    have h := Int.mul_emod ν.im (x * y) 2; rw [hνi, hxy2] at h; omega
+  -- `Re ν (x² - 2y²) ≡ ±Re ν (mod 8)`
+  have hR := Int.mul_emod ν.re (x * x - 2 * (y * y)) 8
+  have hsq : (⟨b, 1⟩ : Z2) * (Z2.ofInt s * (⟨x, y⟩ * ⟨x, y⟩)) = Z2.ofInt (n * n) * ⟨s * ν.re, s * ν.im⟩ := by
+    rw [hν]; apply Z2.ext' <;> simp only [Z2.conj, Z2.ofInt, Z2.mul_re, Z2.mul_im, n] <;> grind
+  refine ⟨by rw [show s * (16 * x * y) = 16 * (s * x * y) by grind]; simp, ?_, ?_⟩
+  · intro hy
+    have hA : (x * x - 2 * (y * y)) % 8 = 1 := by have := sq_even_mod4 hy; omega
+    rw [hA] at hR
+    have hr8 : ν.re % 8 = 0 := by omega
+    have hν8 : ν.re = 8 * (ν.re / 8) := by omega
+    have hcz : (⟨s * (x * x - 2 * (y * y)), s * (2 * x * y)⟩ : Z2) = Z2.ofInt s * (⟨x, y⟩ * ⟨x, y⟩) := by
+      apply Z2.ext' <;> simp only [Z2.ofInt, Z2.mul_re, Z2.mul_im] <;> grind
+    refine ⟨hr8, ?_, hcz, ?_⟩
+    · have h2 : (s * ν.im) * (s * (x * x - 2 * (y * y))) - (s * (ν.re / 8)) * (s * (16 * x * y)) =
+          (s * s) * (ν.im * (x * x - 2 * (y * y)) - 2 * ((8 * (ν.re / 8)) * (x * y))) := by grind
+      rw [h2, hs, ← hν8, ← him]; decide
+    · rw [hcz, hsq, show 8 * (s * (ν.re / 8)) = s * ν.re by grind]
+  · intro hy
+    have hA : (x * x - 2 * (y * y)) % 8 = 7 := by have := odd_sq_mod8 hy; omega
+    rw [hA] at hR
+    have hr8 : (ν.re - 4 * ν.im) % 8 = 0 := by omega
+    have hν8 : ν.re - 4 * ν.im = 8 * ((ν.re - 4 * ν.im) / 8) := by omega
+    have hcz : (⟨s * (8 * x * y) + s * (x * x - 8 * (x * y) - 2 * (y * y)), s * (2 * x * y)⟩ : Z2) =
+        Z2.ofInt s * (⟨x, y⟩ * ⟨x, y⟩) := by
+      apply Z2.ext' <;> simp only [Z2.ofInt, Z2.mul_re, Z2.mul_im] <;> grind
+    refine ⟨hr8, ?_, hcz, ?_⟩
+    · have h2 : (s * ν.im) * (s * (x * x - 8 * (x * y) - 2 * (y * y))) -
+            (s * ((ν.re - 4 * ν.im) / 8)) * (s * (16 * x * y)) =
+          (s * s) * (ν.im * (x * x - 2 * (y * y)) -
+            2 * ((8 * ((ν.re - 4 * ν.im) / 8) + 4 * ν.im) * (x * y))) := by grind
+      rw [h2, hs, ← hν8, show ν.re - 4 * ν.im + 4 * ν.im = ν.re by omega, ← him]; decide
+    · rw [hcz, hsq, show 4 * (s * ν.im) + 8 * (s * ((ν.re - 4 * ν.im) / 8)) = s * ν.re by grind]
+
+/-- **Law (157), the `θ₂` line, the multiplier.** With `Q = x² - 2y²` at `y` even and `x² - 8xy - 2y²` at `y` odd,
+`ε_d⁻¹ (16sxy/d) u` is `ζ` of `zetaEven`, as `(16sxy/d) = (4sxy/d)` and `Q ≡ 1` or `7 (mod 8)`. With
+`θ_odd(z₁) = θ₂(√-2)` and `θ_odd(z₁ + 1/2) = -θ₂(√-2)`, Shimura's formula gives `θ₂(w) = θ_odd(w/8) = ζ₂ λ θ₂(√-2)`,
+with `ζ₂` of `zetaTheta2`. -/
+theorem law157_theta2_multiplier (S : Jacobi) {x y : Int} (hx : x % 2 = 1) (hg : Nat.Coprime x.natAbs y.natAbs)
+    (hy0 : y ≠ 0) {s : Int} {d : Nat} (hs : s = 1 ∨ s = -1)
+    (hsd : (d : Int) = s * (if y % 2 = 0 then x * x - 2 * (y * y) else x * x - 8 * (x * y) - 2 * (y * y))) :
+    ofInt (if y % 2 = 0 then 1 else -1) * (epsInv d * ofInt (S.J (16 * s * x * y) d) * rootUnit s x y) =
+      zetaTheta2 x y := by
+  have hx8 := odd_sq_mod8 hx
+  by_cases Y : y % 2 = 0 <;> simp only [Y, ↓reduceIte] at hsd ⊢
+  · have hd : d % 2 = 1 := by
+      have := sq_even_mod4 Y; rcases hs with h | h <;> rw [h] at hsd <;> omega
+    rw [j16 S hd, law157_even_multiplier S hx hg hy0 hs hsd]
+    simp only [zetaEven, zetaTheta2, Y, ↓reduceIte]
+    apply ext' <;> simp [ofInt, mul_re, mul_im]
+  · have hy8 := odd_sq_mod8 (show y % 2 = 1 by omega)
+    have hd : d % 2 = 1 := by rcases hs with h | h <;> rw [h] at hsd <;> omega
+    rw [j16 S hd, law157_q_multiplier S hx hg hy0 (K₁ := x - 8 * y) (K₂ := -8 * x - 2 * y) (by grind) (by grind)
+      (by simp only [Y, ↓reduceIte]; omega) hs hsd]
+    simp only [zetaEven, zetaTheta2, Y, ↓reduceIte]
+    apply ext' <;> simp [ofInt, mul_re, mul_im]
 
 end ThetaLaws.Sqrt2

@@ -28,11 +28,16 @@ The signs of $`x`$ and $`y`$ cancel against $`u`$, and $`j(\gamma) = \zeta\lambd
 \zeta = \begin{cases} \chi_{-8}(x) & b \text{ even}, \ y \text{ even} \\ -i\chi_8(x)\chi_{-4}(y) & b \text{ even}, \ y \text{ odd} \\ (-1)^{y/2} \chi_{-8}(x) & b \text{ odd}, \ y \text{ even} \\ \chi_{-8}(x) & b \text{ odd}, \ y \text{ odd}. \end{cases}
 ```
 
-At $`x \equiv 1, 3 \pmod 8`$, $`\chi_{-8}(x) = 1`$ and $`\chi_8(x) = \chi_{-4}(x)`$, and $`y`$ is even exactly when $`n \equiv 1 \pmod 8`$. These are the four $`\theta_0`$ lines of (157). ∎
+At $`x \equiv 1, 3 \pmod 8`$, $`\chi_{-8}(x) = 1`$ and $`\chi_8(x) = \chi_{-4}(x)`$, and $`y`$ is even exactly when $`n \equiv 1 \pmod 8`$. These are the four $`\theta_0`$ lines of (157).
 
-The $`\theta_2`$ line is checked, not proved.
+**The $`\theta_2`$ line.** Let $`b \equiv 0 \pmod 8`$ and $`\theta_{\mathrm{odd}}(z) = \theta_0(z) - \theta_0(4z) = \sum_{k \text{ odd}} e^{2\pi i k^2 z}`$, so $`\theta_2(w) = \theta_{\mathrm{odd}}(w/8)`$. For $`\gamma \in \Gamma_0(16)`$, $`\theta_0(4\gamma z) = \theta_0(\gamma'(4z))`$ with $`\gamma' = (a, 4b; c/4, d) \in \Gamma_0(4)`$, and $`(c/4 \mid d) = (c/d)`$. So $`\theta_{\mathrm{odd}}(\gamma z) = j(\gamma, z)\, \theta_{\mathrm{odd}}(z)`$ with the multiplier of $`\theta_0`$. From $`b \equiv 0 \pmod 8`$, $`\mathrm{Re}\,\nu \equiv 4xy \pmod 8`$. Let $`z_1 = \sqrt{-2}/8`$.
 
-[Sqrt2/Law157.lean](../lean/ThetaLaws/Sqrt2/Law157.lean) proves the matrices, the symbols, the root and $`j(\gamma) = \zeta\lambda`$ at every $`x`$ odd, $`y \ne 0`$ with $`\gcd(x, y) = 1`$, with the laws of the Jacobi symbol as hypotheses. Part 5 of [jacobi.py](multiplier/jacobi.py) checks the same statements at 5,184 pairs $`(\lambda, b)`$.
+- At $`y`$ even, $`\gamma = s\,(\mathrm{Im}\,\nu, \tfrac18 \mathrm{Re}\,\nu; 16xy, x^2 - 2y^2)`$ maps $`z_1`$ to $`w/8`$, and $`\theta_{\mathrm{odd}}(z_1) = \theta_2(\sqrt{-2})`$.
+- At $`y`$ odd, $`\gamma = s\,(\mathrm{Im}\,\nu, \tfrac18 (\mathrm{Re}\,\nu - 4\,\mathrm{Im}\,\nu); 16xy, x^2 - 8xy - 2y^2)`$ maps $`z_1 + \tfrac12`$ to $`w/8`$, and $`\theta_{\mathrm{odd}}(z_1 + \tfrac12) = -\theta_2(\sqrt{-2})`$, as $`k^2 \equiv 1 \pmod 8`$ for odd $`k`$.
+
+Both have $`\det\gamma = 1`$ and $`cz + d = s\lambda^2`$, with $`s`$ the sign of the corner. That corner is $`\equiv -2y^2 \pmod x`$, $`\equiv x^2 \pmod y`$, and $`\equiv 1`$ or $`7 \pmod 8`$ as $`y`$ is even or odd, as at even $`b`$, and $`(16sxy/d) = (4sxy/d)`$. So $`j(\gamma)`$ is $`\zeta\lambda`$ of the even case, and $`\theta_2(w) = \chi_{-8}(x)\, \lambda\, \theta_2(\sqrt{-2})`$ at $`y`$ even and $`i\chi_8(x)\chi_{-4}(y)\, \lambda\, \theta_2(\sqrt{-2})`$ at $`y`$ odd. At $`x \equiv 1, 3 \pmod 8`$ this is the $`\theta_2`$ line. ∎
+
+[Sqrt2/Law157.lean](../lean/ThetaLaws/Sqrt2/Law157.lean) proves the matrices, the symbols, the root and $`j(\gamma)`$ of all five lines at every $`x`$ odd, $`y \ne 0`$ with $`\gcd(x, y) = 1`$, with the laws of the Jacobi symbol as hypotheses. Parts 5 and 5b of [jacobi.py](multiplier/jacobi.py) check the same statements at 5,184 and 2,592 pairs $`(\lambda, b)`$.
 
 ## The phase of law (158) at n ≡ 1 (mod 8)
 

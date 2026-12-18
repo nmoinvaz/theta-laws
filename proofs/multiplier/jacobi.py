@@ -614,6 +614,53 @@ def main():
     print(f"(λ, b) with |x|, |y| <= {R}: matrix {mat5} of {tot5}; multiplier {ok5} of {tot5}; control, c = 4xy "
           f"without s: {bad5} of {tot5}")
     assert mat5 == tot5 and ok5 == tot5 and bad5 < tot5
+    print()
+    print("Part 5b. Law (157), the θ₂ line, Sqrt2/Law157.lean: at b ≡ 0 (mod 8), θ₂(w) = θ_odd(w/8) with")
+    print("θ_odd(z) = θ₀(z) - θ₀(4z). At y even, γ = s (Im ν, Re ν/8; 16xy, x² - 2y²) maps z₁ = √-2/8 to w/8;")
+    print("at y odd, γ = s (Im ν, (Re ν - 4 Im ν)/8; 16xy, x² - 8xy - 2y²) maps z₁ + 1/2 to w/8, s = sign of the")
+    print("corner: γ integral, det 1, cz + d = s λ², and ε_d⁻¹ (c/d) √(s λ²) = ζ₂ λ, with θ_odd(z₁ + 1/2) = -θ₂(√-2)")
+    tot6 = ok6 = mat6 = bad6 = 0
+    for x in range(-R, R + 1):
+        for y in range(-R, R + 1):
+            if x % 2 != 1 or y == 0 or gcd(abs(x), abs(y)) != 1:
+                continue
+            n = x * x + 2 * y * y
+            lam2 = smul((x, y), (x, y))
+            b = (-lam2[0] * pow(lam2[1], -1, n * n)) % (n * n)
+            while b % 8:
+                b += n * n
+            nu = smul((b, 1), lam2)
+            nu = (nu[0] // (n * n), nu[1] // (n * n))
+            if y % 2 == 0:
+                Q = x * x - 2 * y * y
+                top8 = nu[0]
+                shift = (0, 1)
+            else:
+                Q = x * x - 8 * x * y - 2 * y * y
+                top8 = nu[0] - 4 * nu[1]
+                shift = (4, 1)
+            s = 1 if Q > 0 else -1
+            a, c, dd = s * nu[1], 16 * s * x * y, s * Q
+            integral = top8 % 8 == 0
+            bb = s * top8 // 8
+            # z = (shift[0] + shift[1] √-2)/8; 8 (a z + bb) and 8 (c z + d) as Z[√-2] pairs
+            top = (a * shift[0] + 8 * bb, a * shift[1])
+            czd8 = (c * shift[0] + 8 * dd, c * shift[1])
+            ok_m = (integral and a * dd - bb * c == 1 and c % 16 == 0 and czd8 == (8 * s * lam2[0], 8 * s * lam2[1])
+                    and smul((n * n * top[0], n * n * top[1]), (1, 0)) == smul((b, 1), (czd8[0] // 8, czd8[1] // 8)))
+            mat6 += ok_m
+            d = abs(dd)
+            root = (sgn(x), 0) if s == 1 else (0, -sgn(y))
+            eps = (1, 0) if d % 4 == 1 else (0, -1)
+            j = mul(mul(eps, (J(c, d), 0)), root)
+            sign = 1 if y % 2 == 0 else -1
+            zeta2 = (c8m(x), 0) if y % 2 == 0 else (0, c8(x) * c4(y))
+            tot6 += 1
+            ok6 += (sign * j[0], sign * j[1]) == zeta2
+            bad6 += j == zeta2
+    print(f"(λ, b) with |x|, |y| <= {R}: matrix {mat6} of {tot6}; multiplier {ok6} of {tot6}; control, without the "
+          f"sign of θ_odd(z₁ + 1/2): {bad6} of {tot6}")
+    assert mat6 == tot6 and ok6 == tot6 and bad6 < tot6
 
 
 if __name__ == "__main__":
