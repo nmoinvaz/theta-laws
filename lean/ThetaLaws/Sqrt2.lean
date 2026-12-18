@@ -6,6 +6,7 @@ import ThetaLaws.Sqrt2.Law160
 import ThetaLaws.Sqrt2.Law162
 import ThetaLaws.Sqrt2.Law163
 import ThetaLaws.Sqrt2.Law164
+import ThetaLaws.Sqrt2.Law166
 import ThetaLaws.Sqrt2.Law168
 import ThetaLaws.Sqrt2.Law172
 
@@ -72,6 +73,12 @@ proves the rest at every `λ = x + y√-2` with `x` odd, `y ≠ 0` and `gcd(x, y
 * `law164_j`: `j(τ)² = (ζ λ̄)² = n²e + 2f(b + √-2) = Cτ + A` at `ζ = ±1`, so `J² = (Cz + A)/n` exactly.
 * `law164_phase`, `law164_three_phase`: the units of (158), `law158_phase` and `law158_three_phase` restated.
 
+## Laws (166) and (170) mod `p` (`ThetaLaws/Sqrt2/Law166.lean`)
+
+* `closed`: from `m(J + p + 1) = (J + 1) C m(J)` where `p = 0`, `m(j + t(p + 1)) = Cᵗ (j + 1) ⋯ (j + t) m(j)`.
+* `vanish`: with `m(p) = 0`, `m(j + t(p + 1)) = 0` when `j ≤ p ≤ j + t`, where the bound of (166) is positive.
+* `ratio`: `R(j + t(p + 1)) = Cᵗ R(j)` when `j + t < p`, which is (170) where its bound is 0.
+
 ## Laws (168) and (169) (`ThetaLaws/Sqrt2/Law168.lean`)
 
 * `dd_eq`: `𝒟^[r] f = q_r(y) Gʳ f` at every `r`, for `f = θ₄` and `η³`, with the integer recursion of (168).
@@ -93,5 +100,6 @@ Shimura's transformation formula, Poisson summation, the sign of the Gauss sum, 
 fields of `Jacobi`), for (160) the division polynomial, the formal group, Deuring's theorem and the Grössencharakter,
 for (162) Vélu's formula for `x ∘ [√-2]`, for (164) the equivariance of the Maass derivative, and for (168) and (169)
 the identities of Jacobi and Ramanujan, the values at `√−2`, and the congruences of Fermat, Lucas and Jacobi's `θ₃² =
-₂F₁`, and for (172) and (173) the congruences of `E_{p±1}`, the division by the Hasse polynomial and Deuring's theorem.
+₂F₁`, and for (172) and (173) the congruences of `E_{p±1}`, the division by the Hasse polynomial and Deuring's theorem, and
+for (166) and (170) the shift itself, through the `q`-expansion principle at the CM points.
 -/

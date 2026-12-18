@@ -2,7 +2,7 @@
 
 Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Each module elaborated on its own,
 `cd lean && lake env lean ThetaLaws/Sqrt2/<Module>.lean`, one at a time, on an M5 with 10 cores, at load
-average 1.62 2.49 5.06 from other work (Law172 at 4.09 4.14 4.40):
+average 1.62 2.49 5.06 from other work (Law172 at 4.09 4.14 4.40, Law166 at 2.13 3.40 3.45):
 
 | Module | Content | Wall | CPU |
 |---|---|---|---|
@@ -14,9 +14,10 @@ average 1.62 2.49 5.06 from other work (Law172 at 4.09 4.14 4.40):
 | Law162 | (162): the root of unity that makes its square (-2)^m times (160) times (161) | 0.5 s | 0.5 s |
 | Law163 | the phase of (163): e ≡ 1 (mod 4), the congruence mod 16f, the unit (-1)^((n-1)/8) | 0.4 s | 0.6 s |
 | Law164 | the phase of (164): j(τ)² = Cτ + A, the units of (158) | 0.8 s | 0.5 s |
+| Law166 | (166) and (170) from the shift: the closed form, the zeros where the bound is positive, R where it is 0 | 0.3 s | 0.5 s |
 | Law168 | (168) and (169): q_r(y) by Step 2, the value at √−2 through Eta27's zagier, the table, Zagier's coefficients in closed form and their factor p | 2.5 s | 3.4 s |
 | Law172 | (172) and (173): the induction step at 2h + 1 = 0, the bases from Fermat through par_zero, the shift at every M | 0.8 s | 1.5 s |
-| total | | 19 s | 37 s |
+| total | | 19 s | 38 s |
 
 No `decide +kernel` checks: the time is in case splits over signs and residues mod 8 and 16. Mutants that take
 +i for -i in ζ at b even, drop (-1)^(y/2) from ζ at b odd, take +i sign y for the root, take χ₋₄ for χ₋₈, take λ²
@@ -37,7 +38,10 @@ the recursion mutants fail in dd_eq and the table.
 Mutants of Law172 that take 2m + 2 + δ for 2m + 1 + δ in cc (alone, or with D_cc changed to match, when they fail
 in step and first), allow δ = 2, take 2h + 1 = 1, take the weight 4h for 4(h + 1) in first, take D^{h+1} f = εf
 in base0 or D^h f = εDf in base1, swap 2m + 1 and 2m + 2 in shift0 or shift1, or allow p even, fail to compile.
-`lake build ThetaLaws.Sqrt2` builds the ten modules and the aggregator.
+Mutants of Law166 that take the factor J + 2 for J + 1 or p = 1 for p = 0 in closed, start rise at a + 2, allow
+j ≤ p + 1 or p ≤ j + t + 1 or take m(p) = m(0) in vanish, allow j + t ≤ p, units only below p − 1 or C^(t+1) in
+ratio, or p = 6 in law166_consistent, fail to compile.
+`lake build ThetaLaws.Sqrt2` builds the eleven modules and the aggregator.
 
 ## Axioms
 
@@ -80,6 +84,10 @@ in base0 or D^h f = εDf in base1, swap 2m + 1 and 2m + 2 in shift0 or shift1, o
 'ThetaLaws.Sqrt2.Law168.za_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Sqrt2.Law168.par_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Sqrt2.Law168.law168_consistent' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Sqrt2.Law166.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.Law166.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.Law166.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.Law166.law166_consistent' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.Sqrt2.Law172.step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Sqrt2.Law172.first' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Sqrt2.Law172.shift0' depends on axioms: [propext, Classical.choice, Quot.sound]
