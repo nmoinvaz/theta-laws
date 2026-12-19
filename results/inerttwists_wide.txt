@@ -1,0 +1,24 @@
+d = 11: 57 n, 6283 pairs of lines
+c odd, e = 0 to 8, odd k mod 8 (1296 unknowns), E (control), E_D(𝔟_u) − E_D(𝔟_(−u)): residual 1.5e-15, σ₂/σ₁ = 9.4e-15
+c odd, e = 0 to 8, odd k mod 8 (1296 unknowns), E⁽⁻¹⁾, E_D(𝔟_u) + E_D(𝔟_(−u)): residual 4.0e-01, σ₂/σ₁ = 3.4e-01
+c odd, e = 0 to 8, odd k mod 8 (1296 unknowns), E⁽²⁾, E_D(𝔟_u) − E_D(𝔟_(−u)): residual 4.1e-01, σ₂/σ₁ = 6.6e-01
+c odd, e = 0 to 8, odd k mod 8 (1296 unknowns), E⁽⁻²⁾, E_D(𝔟_u) + E_D(𝔟_(−u)): residual 5.1e-01, σ₂/σ₁ = 8.6e-01
+c odd, e = 6, odd k mod 32 (256 unknowns), E (control), E_D(𝔟_u) − E_D(𝔟_(−u)): residual 5.8e-01, σ₂/σ₁ = 9.2e-01
+c odd, e = 6, odd k mod 32 (256 unknowns), E⁽⁻¹⁾, E_D(𝔟_u) + E_D(𝔟_(−u)): residual 5.8e-01, σ₂/σ₁ = 8.4e-01
+c odd, e = 6, odd k mod 32 (256 unknowns), E⁽²⁾, E_D(𝔟_u) − E_D(𝔟_(−u)): residual 5.9e-01, σ₂/σ₁ = 8.0e-01
+c odd, e = 6, odd k mod 32 (256 unknowns), E⁽⁻²⁾, E_D(𝔟_u) + E_D(𝔟_(−u)): residual 5.9e-01, σ₂/σ₁ = 9.8e-01
+c odd, e = 7, odd k mod 64 (1024 unknowns), E (control), E_D(𝔟_u) − E_D(𝔟_(−u)): residual 5.6e-01, σ₂/σ₁ = 8.1e-01
+c odd, e = 7, odd k mod 64 (1024 unknowns), E⁽⁻¹⁾, E_D(𝔟_u) + E_D(𝔟_(−u)): residual 5.6e-01, σ₂/σ₁ = 8.8e-01
+c odd, e = 7, odd k mod 64 (1024 unknowns), E⁽²⁾, E_D(𝔟_u) − E_D(𝔟_(−u)): residual 5.8e-01, σ₂/σ₁ = 8.3e-01
+c odd, e = 7, odd k mod 64 (1024 unknowns), E⁽⁻²⁾, E_D(𝔟_u) + E_D(𝔟_(−u)): residual 5.6e-01, σ₂/σ₁ = 9.6e-01
+c even, e = 0 to 6, k mod 8 (3136 unknowns), E (control), E_D(𝔟_u) − E_D(𝔟_(−u)): residual 3.4e-15, σ₂/σ₁ = 4.8e-15
+c even, e = 0 to 6, k mod 8 (3136 unknowns), E⁽⁻¹⁾, E_D(𝔟_u) + E_D(𝔟_(−u)): residual 9.3e-02, σ₂/σ₁ = 7.9e-01
+c even, e = 0 to 6, k mod 8 (3136 unknowns), E⁽²⁾, E_D(𝔟_u) − E_D(𝔟_(−u)): residual 3.5e-01, σ₂/σ₁ = 8.5e-01
+c even, e = 0 to 6, k mod 8 (3136 unknowns), E⁽⁻²⁾, E_D(𝔟_u) + E_D(𝔟_(−u)): residual 3.8e-01, σ₂/σ₁ = 8.2e-01
+c even, e = 4 to 6, k mod 16 (2304 unknowns), E (control), E_D(𝔟_u) − E_D(𝔟_(−u)): residual 3.3e-15, σ₂/σ₁ = 5.0e-01
+c even, e = 4 to 6, k mod 16 (2304 unknowns), E⁽⁻¹⁾, E_D(𝔟_u) + E_D(𝔟_(−u)): residual 1.0e-01, σ₂/σ₁ = 5.1e-01
+c even, e = 4 to 6, k mod 16 (2304 unknowns), E⁽²⁾, E_D(𝔟_u) − E_D(𝔟_(−u)): residual 5.4e-01, σ₂/σ₁ = 8.1e-01
+c even, e = 4 to 6, k mod 16 (2304 unknowns), E⁽⁻²⁾, E_D(𝔟_u) + E_D(𝔟_(−u)): residual 4.8e-01, σ₂/σ₁ = 8.0e-01
+real 309.11
+user 1789.16
+sys 8.24
