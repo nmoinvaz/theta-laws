@@ -45,6 +45,19 @@ Let $`p \equiv 1 \pmod 3`$ be prime, with $`\pi_1`$ as above and $`w_1 \equiv \o
 - $`\vartheta_{-r} = -\vartheta_r`$, so $`\vartheta_\varphi = 0`$ for even $`\varphi`$. For even $`\varphi`$ with $`\varphi(w_1) = \omega`$, $`L(F \otimes \varphi, 1) = 0`$ as well.
 - With $`q = \bar\pi_1`$ in (19), $`\varphi(w) = \varphi(w_1)^2`$ and $`L(E \otimes \varphi, s) = (1 + 2 \cdot 4^{-s})\, L(F \otimes \varphi, s)`$ at $`\varphi(w) = \omega^2`$. So the odd $`\varphi`$ there have $`L(E \otimes \varphi, 1) = 3^{1/4}\, \pi\, |\vartheta_\varphi|^2/(2p)`$.
 
+At squarefree $`n`$, (183) is (20) with $`n`$ for $`p`$:
+
+```math
+\begin{aligned}
+\text{(183)}\quad & L(F \otimes \varphi, 1) = \frac{2\pi\, |\theta_\varphi|^2}{9 \cdot 3^{1/4}\, n} \ \text{ if } \varphi(w_1) = 1, \qquad L(F \otimes \varphi, 1) = \frac{\pi\, |\vartheta_\varphi|^2}{c_\varphi\, n} \ \text{ for odd } \varphi \\
+& \vartheta_r + \omega^2\, \vartheta_{w_1 r} + \omega\, \vartheta_{w_1^2 r} = 0, \qquad L(F \otimes \varphi, 1) = 0 \ \text{ if } \varphi(w_1) = \omega^2
+\end{aligned}
+```
+
+- $`n`$ is squarefree with every prime $`\equiv 1 \pmod 3`$, $`\pi_1 = \prod \pi_p`$ with each $`\pi_p`$ primary of norm $`p`$, $`w_1 \equiv \omega \pmod{\pi_1}`$ and $`w_2 \equiv \omega \pmod{\pi_1^2}`$. $`b'`$, $`\tau_R`$, $`\theta_r`$, $`\vartheta_r`$, $`c_\varphi`$ and $`L(F \otimes \varphi, s)`$ are as in (20) with $`n`$ for $`p`$, and $`\varphi`$ is a character of $`(\mathbb{Z}/n)^\times`$ nontrivial at each prime of $`n`$.
+- At $`\varphi(w_1) = \omega^k`$, the coefficients of $`F \otimes \varphi`$ prime to $`6n`$ are those of $`y^2 = x^3 + 16`$, $`x^3 + 1`$, $`x^3 + 4`$ twisted by $`\varphi`$ as in (19), at $`k = 0, 1, 2`$. $`y^2 = x^3 + 16`$ is good at 2, so the first line is its $`L(1)`$ at $`\varphi(w) = 1`$. At $`\varphi(w) = \omega^2`$, odd $`\varphi`$ have $`L(E \otimes \varphi, 1) = 3^{1/4}\, \pi\, |\vartheta_\varphi|^2/(2n)`$, and even ones 0: the case of (19) at composite $`n`$ that its own line leaves out.
+- The cubic $`\varphi`$ have the coefficients prime to $`3n`$ of $`x^3 + y^3 = D`$ for one $`D = \prod p^{e_p}`$, $`e_p = 1`$ or 2. At those with $`\varphi(w_1) = 1`$ the first line is a case of Rosu's formulas for $`L(1)`$ of $`x^3 + y^3 = D`$.
+
 ## Sextic twists of x³ + y³ = 1
 
 Let $`p \equiv 1 \pmod{18}`$ be prime, with $`\pi_1`$, $`w_1`$, $`\theta_r`$, $`\vartheta_r`$ and $`r(k)`$ as in (20), and $`\theta_0`$ as in (13). Let $`\varphi = (\cdot/\pi_1)_6`$ be the sextic residue symbol, and

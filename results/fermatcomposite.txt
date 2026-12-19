@@ -1,0 +1,37 @@
+n = 91: 55 φ nontrivial at each prime, φ(w₁) = 1, ω, ω² at 19, 18, 18; worst functional equation 2^-39; root number as at primes at 55, the other passing (control) at 0; Hecke step at 55
+n = 91: first line at 19 of 19, θ_φ̄ (control) at 0 of 18; second line at φ(w₁) = 1 at 9 of 9 and at ω at 9 of 9, ϑ_φ̄ (control) at 0 of 8 and 0 of 9; ϑ_φ = 0 at 18 of the 18 with φ(w₁) = ω²; L = 0 at 27 of 27
+n = 91: the a_k prime to 6n of F ⊗ φ equal those of y² = x³ + 16, 1, 4 at φ(w₁) = 1, ω, ω² at 55 of 55, the other two curves (control) at 0; at φ(w) = ω², L(E ⊗ φ, 1) of y² = x³ + 1 by Hecke's step is 3^(1/4)π|ϑ_φ|²/(2n) at 9 of the 9 odd φ and 0 at 9 of the 9 even φ
+n = 133: 85 φ nontrivial at each prime, φ(w₁) = 1, ω, ω² at 29, 28, 28; worst functional equation 2^-43; root number as at primes at 85, the other passing (control) at 0; Hecke step at 85
+n = 133: first line at 29 of 29, θ_φ̄ (control) at 0 of 28; second line at φ(w₁) = 1 at 14 of 14 and at ω at 14 of 14, ϑ_φ̄ (control) at 0 of 14 and 0 of 13; ϑ_φ = 0 at 28 of the 28 with φ(w₁) = ω²; L = 0 at 42 of 42
+n = 133: the a_k prime to 6n of F ⊗ φ equal those of y² = x³ + 16, 1, 4 at φ(w₁) = 1, ω, ω² at 85 of 85, the other two curves (control) at 0; at φ(w) = ω², L(E ⊗ φ, 1) of y² = x³ + 1 by Hecke's step is 3^(1/4)π|ϑ_φ|²/(2n) at 14 of the 14 odd φ and 0 at 14 of the 14 even φ
+n = 217: 145 φ nontrivial at each prime, φ(w₁) = 1, ω, ω² at 49, 48, 48; worst functional equation 2^-38; root number as at primes at 145, the other passing (control) at 0; Hecke step at 145
+n = 217: first line at 49 of 49, θ_φ̄ (control) at 0 of 48; second line at φ(w₁) = 1 at 24 of 24 and at ω at 24 of 24, ϑ_φ̄ (control) at 0 of 24 and 0 of 24; ϑ_φ = 0 at 48 of the 48 with φ(w₁) = ω²; L = 0 at 72 of 72
+n = 217: the a_k prime to 6n of F ⊗ φ equal those of y² = x³ + 16, 1, 4 at φ(w₁) = 1, ω, ω² at 145 of 145, the other two curves (control) at 0; at φ(w) = ω², L(E ⊗ φ, 1) of y² = x³ + 1 by Hecke's step is 3^(1/4)π|ϑ_φ|²/(2n) at 24 of the 24 odd φ and 0 at 24 of the 24 even φ
+n = 247: 187 φ nontrivial at each prime, φ(w₁) = 1, ω, ω² at 63, 62, 62; worst functional equation 2^-38; root number as at primes at 187, the other passing (control) at 0; Hecke step at 187
+n = 247: first line at 63 of 63, θ_φ̄ (control) at 0 of 60; second line at φ(w₁) = 1 at 31 of 31 and at ω at 31 of 31, ϑ_φ̄ (control) at 0 of 28 and 0 of 29; ϑ_φ = 0 at 62 of the 62 with φ(w₁) = ω²; L = 0 at 93 of 93
+n = 247: the a_k prime to 6n of F ⊗ φ equal those of y² = x³ + 16, 1, 4 at φ(w₁) = 1, ω, ω² at 187 of 187, the other two curves (control) at 0; at φ(w) = ω², L(E ⊗ φ, 1) of y² = x³ + 1 by Hecke's step is 3^(1/4)π|ϑ_φ|²/(2n) at 31 of the 31 odd φ and 0 at 31 of the 31 even φ
+n = 259: 175 φ nontrivial at each prime, φ(w₁) = 1, ω, ω² at 59, 58, 58; worst functional equation 2^-41; root number as at primes at 175, the other passing (control) at 0; Hecke step at 175
+n = 259: first line at 59 of 59, θ_φ̄ (control) at 0 of 58; second line at φ(w₁) = 1 at 29 of 29 and at ω at 29 of 29, ϑ_φ̄ (control) at 0 of 28 and 0 of 26; ϑ_φ = 0 at 58 of the 58 with φ(w₁) = ω²; L = 0 at 87 of 87
+n = 259: the a_k prime to 6n of F ⊗ φ equal those of y² = x³ + 16, 1, 4 at φ(w₁) = 1, ω, ω² at 175 of 175, the other two curves (control) at 0; at φ(w) = ω², L(E ⊗ φ, 1) of y² = x³ + 1 by Hecke's step is 3^(1/4)π|ϑ_φ|²/(2n) at 29 of the 29 odd φ and 0 at 29 of the 29 even φ
+n = 91: the 4 cubic φ match exactly one x³ + y³ = D, D = ∏ p^e with e = 1, 2, in a_k prime to 3n, k ≤ 400, at 4
+n = 133: the 4 cubic φ match exactly one x³ + y³ = D, D = ∏ p^e with e = 1, 2, in a_k prime to 3n, k ≤ 400, at 4
+n = 247: the 4 cubic φ match exactly one x³ + y³ = D, D = ∏ p^e with e = 1, 2, in a_k prime to 3n, k ≤ 400, at 4
+n = 91: 72 lines, 16 with 1 < m < n. Poisson sums at the 71 lines u ≠ 1 with m ≤ 300: X_u at 71, control at 0 of 14 (phase without n′), Y_u at 71, control at 0 of 14
+n = 91: X_u = 3^(5/4)n/(4π)·G_5 at 72, control at 0 of 72 (−u); Y_u = n/(4π·3^(1/4))·[H(𝔟_u) − H(𝔟_−u)] at 72, control at 0 of 72 (−u); G_1 = 0 at 72
+n = 91: X_u = 3^(−1/4)(n/m)·conj B(z/3) at 72, control at 0 of 71 (z + 1); m·G_5 = 4π/(3√3)·conj B(z/3) at 72; Y_u = 3^(−3/4)(n/m)·conj Θ₃(z₉/9) at 72, control at 0 of 69 (x₉ ≡ 2 mod 9); m·[H(𝔟_u) − H(𝔟_−u)] = 4π/√3·conj Θ₃(z₉/9) at 72
+n = 133: 108 lines, 22 with 1 < m < n. Poisson sums at the 107 lines u ≠ 1 with m ≤ 300: X_u at 107, control at 0 of 20 (phase without n′), Y_u at 107, control at 0 of 20
+n = 133: X_u = 3^(5/4)n/(4π)·G_5 at 108, control at 0 of 108 (−u); Y_u = n/(4π·3^(1/4))·[H(𝔟_u) − H(𝔟_−u)] at 108, control at 0 of 108 (−u); G_1 = 0 at 108
+n = 133: X_u = 3^(−1/4)(n/m)·conj B(z/3) at 108, control at 0 of 107 (z + 1); m·G_5 = 4π/(3√3)·conj B(z/3) at 108; Y_u = 3^(−3/4)(n/m)·conj Θ₃(z₉/9) at 108, control at 0 of 105 (x₉ ≡ 2 mod 9); m·[H(𝔟_u) − H(𝔟_−u)] = 4π/√3·conj Θ₃(z₉/9) at 108
+n = 247: 216 lines, 28 with 1 < m < n. Poisson sums at the 215 lines u ≠ 1 with m ≤ 300: X_u at 215, control at 0 of 26 (phase without n′), Y_u at 215, control at 0 of 26
+n = 247: X_u = 3^(5/4)n/(4π)·G_5 at 216, control at 0 of 216 (−u); Y_u = n/(4π·3^(1/4))·[H(𝔟_u) − H(𝔟_−u)] at 216, control at 0 of 216 (−u); G_1 = 0 at 216
+n = 247: X_u = 3^(−1/4)(n/m)·conj B(z/3) at 216, control at 0 of 213 (z + 1); m·G_5 = 4π/(3√3)·conj B(z/3) at 216; Y_u = 3^(−3/4)(n/m)·conj Θ₃(z₉/9) at 216, control at 0 of 207 (x₉ ≡ 2 mod 9); m·[H(𝔟_u) − H(𝔟_−u)] = 4π/√3·conj Θ₃(z₉/9) at 216
+n = 217: 180 lines, 34 with 1 < m < n. Poisson sums at the 179 lines u ≠ 1 with m ≤ 300: X_u at 179, control at 0 of 32 (phase without n′), Y_u at 179, control at 0 of 32
+n = 217: X_u = 3^(5/4)n/(4π)·G_5 at 180, control at 0 of 180 (−u); Y_u = n/(4π·3^(1/4))·[H(𝔟_u) − H(𝔟_−u)] at 180, control at 0 of 180 (−u); G_1 = 0 at 180
+n = 217: X_u = 3^(−1/4)(n/m)·conj B(z/3) at 180, control at 0 of 175 (z + 1); m·G_5 = 4π/(3√3)·conj B(z/3) at 180; Y_u = 3^(−3/4)(n/m)·conj Θ₃(z₉/9) at 180, control at 0 of 177 (x₉ ≡ 2 mod 9); m·[H(𝔟_u) − H(𝔟_−u)] = 4π/√3·conj Θ₃(z₉/9) at 180
+n = 1729: 1296 lines, 360 with 1 < m < n. Poisson sums at the 360 lines u ≠ 1 with m ≤ 300: X_u at 360, control at 0 of 348 (phase without n′), Y_u at 360, control at 0 of 350
+n = 1729: X_u = 3^(5/4)n/(4π)·G_5 at 1296, control at 0 of 1296 (−u); Y_u = n/(4π·3^(1/4))·[H(𝔟_u) − H(𝔟_−u)] at 1296, control at 0 of 1296 (−u); G_1 = 0 at 1296
+n = 1729: X_u = 3^(−1/4)(n/m)·conj B(z/3) at 1296, control at 0 of 1264 (z + 1); m·G_5 = 4π/(3√3)·conj B(z/3) at 1296; Y_u = 3^(−3/4)(n/m)·conj Θ₃(z₉/9) at 1296, control at 0 of 1260 (x₉ ≡ 2 mod 9); m·[H(𝔟_u) − H(𝔟_−u)] = 4π/√3·conj Θ₃(z₉/9) at 1296
+the ϑ table of the expansion, all 81 entries over k, M mod 9, at 9 of the 9 classes of (m, n′) mod 9, with x₉ ≡ 2 mod 9 (control) at 0
+real 171.70
+user 196.51
+sys 1.25

@@ -7,6 +7,7 @@ import ThetaLaws.Poisson
 import ThetaLaws.Composite19
 import ThetaLaws.Hex181
 import ThetaLaws.Hex182
+import ThetaLaws.Fermat183
 import ThetaLaws.Congruences
 import ThetaLaws.Weights
 import ThetaLaws.TwoAdic
@@ -115,6 +116,18 @@ primary `β` by `ω^{j(β)}` with `β ≡ ω^{j(β)} (mod 3)`, and `ϑ_φ = Σ �
   for `N ≤ 300`.
 * `norm_alpha`, `class_even`, `class_weight`, `phase`: the Poisson step at `τ'`, which carries `i^{(2x-1)M²}`.
 * `models`: the hypotheses of `phase` at every line of `n = 7, 13, 19, 91`.
+
+**Law (183)** (`ThetaLaws/Fermat183.lean`, `proofs/composite-19.md`). Law (20) for `x³ + y³ = 1` on the same lines,
+with `G_a = Σ ζ_β^a/β̄` over `β` prime to 3 and `β ≡ ζ_β (mod 3)`; at `m = n`, `n' = 1` it is the proof of (20):
+
+* `zeta_class`, `zeta_neg`, `rotation`, `odd_powers`, `line_class`: the sixth roots mod 3, `G_a(ω𝔟) = ω^{a+1} G_a`,
+  `F = (G_1 + G_3 + G_5)/6`, and `β ≡ (j + 2k) + kω (mod 3)` on the line.
+* `table3`, `expansion3`: Hecke's table for `G_5`, and the coefficients of `B` for `N ≤ 200`.
+* `kappa_table`, `expansion9`: the table of `κ` at every `(m, n') mod 9`, and the coefficients of `Θ₃` for
+  `N ≤ 200`.
+* `h_class`, `norm_theta`, `norm_vartheta`, `class_theta`, `class_vartheta`, `phase_theta`, `phase_vartheta`: the
+  Poisson step at `τ_R`, with `n'` in the phase.
+* `models`: the hypotheses at every line of `n = 7, 13, 91, 133`.
 
 ## Not formalized
 

@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md). What is proved and checked is on [status.md](status.md) and [status2.md](status2.md).
 
-The 182 laws fall into eleven families. In each family one shape recurs over fields, curves and characters, and most of its laws share one proof. This page gives each family's shape, its most general laws, and the laws they contain. A contained law is a case of a more general one, but it keeps its number, as later laws, scripts and proofs cite it.
+The 183 laws fall into eleven families. In each family one shape recurs over fields, curves and characters, and most of its laws share one proof. This page gives each family's shape, its most general laws, and the laws they contain. A contained law is a case of a more general one, but it keeps its number, as later laws, scripts and proofs cite it.
 
 ## 1. L(1) as one theta square
 
@@ -25,12 +25,12 @@ $`\Phi`$ is a primitive ring class character of conductor $`N`$, built from prim
 | | (19), (180) | $`y^2 = x^3 + 8`$ | weights $`(-4/k)`$ | $`\tau/4`$ | $`12^{1/4}`$ |
 | | (181), (180) | $`y^2 = x^3 - 1`$ | all | $`\tau/2`$ | $`48^{1/4}`$ |
 | | (182), (180) | $`y^2 = x^3 + 4`$ | weights $`\omega^k`$ | $`(b_3 + \sqrt{-3})/(6N^2)`$, $`3 \mid b_3`$ | $`\tfrac{\sqrt3}{2}\, c_{\bar\Phi}`$, by $`\Phi(w)`$ |
-| | (20) | $`x^3 + y^3 = 1`$ | as in (20) | as in (20) | $`9 \cdot 3^{1/4}/2`$ |
+| | (20), (183) | $`x^3 + y^3 = 1`$ | as in (20) | as in (20) | $`9 \cdot 3^{1/4}/2`$ |
 | $`\mathbb Q(\sqrt{-7})`$ | (176), (179) | 49a1 | all | $`(b + \sqrt{-7})/(8N^2)`$ | $`28^{1/4}`$ |
 | $`d = 11, \ldots, 163`$ | (177), (180) | conductor $`d^2`$ | weights $`(-4/k)`$ | $`(b + \sqrt{-d})/(16N^2)`$ | $`d^{1/4}`$ |
 
 
-The squarefree laws (19), (158), (176), (177), (178), (181) and (182) take $`N = n`$. At every $`N`$, the line of $`\mathbb Q(\sqrt{-7})`$ is (179), with $`N`$ prime to 7 and even $`N`$ allowed, as 2 splits. Every other row except (20) is (180): for $`N`$ odd and prime to the discriminant, with $`b`$ as in each law with $`N`$ for $`n`$,
+The squarefree laws (19), (158), (176), (177), (178), (181), (182) and (183) take $`N = n`$. At every $`N`$, the line of $`\mathbb Q(\sqrt{-7})`$ is (179), with $`N`$ prime to 7 and even $`N`$ allowed, as 2 splits. Every other row except that of (20) and (183) is (180): for $`N`$ odd and prime to the discriminant, with $`b`$ as in each law with $`N`$ for $`n`$,
 
 ```math
 \text{(180)}\quad L(E \otimes \Phi, 1) = \frac{\pi\, \lvert \vartheta_\Phi(\tau) \rvert^2}{c\, N}
@@ -42,6 +42,7 @@ over $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-2})`$, $`\mathbb Q(\sqrt{-3})`$ and th
 - The $`\lvert \theta \rvert^2`$ of (3) is (178) at $`\varphi = (\cdot/n)`$. Its $`\theta(\tau_n + \tfrac12)`$ is the line of $`y^2 = x^3 + x`$, and its $`\theta(\tau_n)`$ is a second form of the line of $`y^2 = x^3 - x`$ at even $`\varphi`$, proved on [gaussian-lines.md](../proofs/gaussian-lines.md#the-θτ_n-form-at-even-φ).
 - The $`L`$-values of (24) and (25) are (178) at a quartic $`\varphi`$, and those of (22) and (23) are (20) at a sextic $`\varphi`$.
 - Rodriguez Villegas and Yang's Theorem 3.2 is (176) at $`\varphi = (\cdot/n)`$, and Guo, Ye and Yin's formulas are (178) there.
+- (183) contains (20). At $`\Phi(w_1) = \omega^k`$, $`F \otimes \Phi`$ is $`y^2 = x^3 + 16`$, $`x^3 + 1`$, $`x^3 + 4`$ away from 2, so its first line is that of $`y^2 = x^3 + 16`$ at $`\Phi(w) = 1`$, and its second gives (19) at $`\Phi(w) = \omega^2`$.
 - (179) contains (176), and (180) contains the $`L`$ lines of (19), (158), (177), (178), (181) and (182). (179) holds at 2-power conductors too: as 2 splits in $`\mathbb Q(\sqrt{-7})`$, the twists by characters of 2-power conductor need no new curve, and at $`\Phi = (D/\cdot)`$ it gives $`L(E^{(D)}, 1)`$ at every $`D > 0`$ built from split primes.
 - At even $`\varphi`$ in (177), and at odd $`\varphi`$ in the line of $`y^2 = x^3 + x`$, both sides vanish. $`y^2 = x^3 - 2x`$, of rank 1, has every line 0.
 
@@ -118,6 +119,6 @@ Central values at different weights, linked mod powers of $`p`$: (48)–(50) for
 
 Where a family covers some fields and not others:
 
-- Family 1 has every quadratic twist of 2-power conductor at $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-2})`$, $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(\sqrt{-7})`$. That is four curves at $`\mathbb Q(i)`$, with the quartic twists, two at $`\mathbb Q(\sqrt{-2})`$, where the twist by $`-8`$ is that of the field, four at $`\mathbb Q(\sqrt{-3})`$ with (181), and (179) at $`\mathbb Q(\sqrt{-7})`$, where 2 splits. Over $`\mathbb Q(\sqrt{-3})`$ the cubic twists by 2 are $`y^2 = x^3 + 4`$ and $`y^2 = x^3 + 16`$, which is $`x^3 + y^3 = 1`$. (182) gives the first at $`\Phi(w) = 1`$ and $`\omega^2`$, and $`L = 0`$ at $`\omega`$. The second has $`L = 0`$ at $`\Phi(w) \ne 1`$ by (182), and its line at $`\Phi(w) = 1`$ is (20), at primes only. At the five inert fields one curve has a line. There the twists by $`-4`$, 8 and $`-8`$ are $`E \otimes \Phi`$ with $`\Phi`$ a ring class character of conductor $`2^a n`$, as $`\chi_D \circ N`$ is trivial on $`\mathbb Z`$. [inerttwists.py](../laws/inerttwists.py) finds no line for them at $`d = 11`$ and 19: at no $`\tau = (b + jn^2 + \sqrt{-d})/(2^e n^2)`$ with $`e \le 8`$ do the theta sums over $`k \bmod 8`$ match their lines, while those of (177) match to $`10^{-15}`$.
+- Family 1 has every quadratic twist of 2-power conductor at $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-2})`$, $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(\sqrt{-7})`$. That is four curves at $`\mathbb Q(i)`$, with the quartic twists, two at $`\mathbb Q(\sqrt{-2})`$, where the twist by $`-8`$ is that of the field, four at $`\mathbb Q(\sqrt{-3})`$ with (181), and (179) at $`\mathbb Q(\sqrt{-7})`$, where 2 splits. Over $`\mathbb Q(\sqrt{-3})`$ the cubic twists by 2 are $`y^2 = x^3 + 4`$ and $`y^2 = x^3 + 16`$, which is $`x^3 + y^3 = 1`$. (182) gives the first at $`\Phi(w) = 1`$ and $`\omega^2`$, and $`L = 0`$ at $`\omega`$. The second has $`L = 0`$ at $`\Phi(w) \ne 1`$ by (182), and its line at $`\Phi(w) = 1`$ is (183), at squarefree $`n`$; at prime powers it is open. At the five inert fields one curve has a line. There the twists by $`-4`$, 8 and $`-8`$ are $`E \otimes \Phi`$ with $`\Phi`$ a ring class character of conductor $`2^a n`$, as $`\chi_D \circ N`$ is trivial on $`\mathbb Z`$. [inerttwists.py](../laws/inerttwists.py) finds no line for them at $`d = 11`$ and 19: at no $`\tau = (b + jn^2 + \sqrt{-d})/(2^e n^2)`$ with $`e \le 8`$ do the theta sums over $`k \bmod 8`$ match their lines, while those of (177) match to $`10^{-15}`$.
 - Family 2 at every character: the signs are known at quadratic $`\varphi`$ and, at a prime, at quartic and sextic $`\varphi`$. Families 1 and 5 give only $`\lvert \theta \rvert^2`$ elsewhere.
 - Family 2's elliptic products exist over $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(\sqrt{-2})`$ only.

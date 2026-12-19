@@ -21,6 +21,7 @@ Lean does not check that a theorem's hypotheses can be met together; if nothing 
 - Powers: the hypotheses of `cong177`, `cong178`, `cong158` and `cong19` hold at every line of 19 $`(N, b)`$, by `models`, and the congruences with them.
 - Hex181: the hypotheses of `phase` hold at every line of $`n = 7`$, 13, 19 and 91, by `models`.
 - Hex182: the hypotheses of `phase` and `norm_alpha` hold at every line of $`n = 7`$, 13, 19 and 91, by `models`.
+- Fermat183: the hypotheses of `h_class`, `phase_theta` and `phase_vartheta` hold at every line of $`n = 7`$, 13, 91 and 133, by `models`.
 - Sqrt7N: the hypotheses of `line_member`, `phase_even`, `phase_odd` and `line_phase` hold at every line of nine $`N`$, by `models`, and those of `norm_two` at the nine $`(N, b)`$ of `table_roots`.
 
 The other hypotheses are not shown consistent.
@@ -81,6 +82,10 @@ Shimura's transformation formula and its form for $`\theta_0(z) - \theta_0(4z)`$
 ## Law (182)
 
 [Hex182.lean](../lean/ThetaLaws/Hex182.lean) maps each theorem to its step of the (182) section of [composite-19.md](../proofs/composite-19.md#law-182): the class $`j(\beta) \equiv k \pmod 3`$ on the line and the rotation by $`\omega`$, Lipschitz's coefficients and Hecke's constants exactly in $`\mathbb Z[\omega]`$, the coefficients of $`B`$ and $`B_1`$ for $`N \le 200`$ and the vanishing of $`E_0`$, $`E^{16}_1`$ and $`E^{16}_2`$ for $`N \le 300`$, and the norm, classes and phase $`i^{(2x-1)M^2}`$ of the Poisson step at $`\tau'`$. `models` checks the hypotheses of the phase at every line of four $`n`$. [lean_hex182.txt](../results/lean_hex182.txt) has the axioms, the build time and sixteen mutants, each of which fails.
+
+## Law (183)
+
+[Fermat183.lean](../lean/ThetaLaws/Fermat183.lean) maps each theorem to its step of the (183) section of [composite-19.md](../proofs/composite-19.md#law-183), and at $`m = n`$, $`n' = 1`$ to the proof of (20) on [cubic.md](../proofs/cubic.md#law-20): the sixth roots mod 3, the rotation $`G_a(\omega\mathfrak b) = \omega^{a+1} G_a(\mathfrak b)`$ and $`F = (G_1 + G_3 + G_5)/6`$, the class of $`\beta`$ mod 3 on the line, Hecke's table for $`G_5`$ and the coefficients of $`B`$ for $`N \le 200`$, the table of $`\kappa`$ at every $`(m, n')`$ mod 9 and the coefficients of $`\Theta_3`$ for $`N \le 200`$, and the class of $`h`$, the norms, the classes mod $`\sqrt{-3}`$ and the phases mod $`6m`$ and $`2m`$ of the Poisson step. `models` checks the hypotheses at every line of four $`n`$. Hecke's limit and expansion, Poisson summation, the values of $`L(s, \chi_{-3})`$ and Hecke's root number are hypotheses. [lean_fermat183.txt](../results/lean_fermat183.txt) has the axioms, the build time and twenty-four mutants, each of which fails.
 
 ## Law (176)
 

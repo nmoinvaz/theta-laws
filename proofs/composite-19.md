@@ -1,4 +1,4 @@
-# Proofs: (19) at composite n, a fourth line, (181) and (182)
+# Proofs: (19) at composite n, a fourth line, (181), (182) and (183)
 
 The statement of (19) is on [hexagonal.md](../docs/hexagonal.md), its proof at primes is on [cubic.md](cubic.md#law-19), and the notation is on [notation.md](../docs/notation.md).
 
@@ -166,3 +166,35 @@ With lines cut by $`\gcd(u - 1, N)`$, the same proof gives (182) at every odd co
 **$`\varphi = (\cdot/n)`$.** As above, $`\varphi(\bar\beta/\beta \bmod q) = (N\beta/n)`$, and $`\varphi(w) = 1`$. At $`n \equiv 1 \pmod 4`$, $`E^{(4)} \otimes \varphi`$ is $`y^2 = x^3 + 4n^3`$, and at $`n \equiv 3 \pmod 4`$ it is $`y^2 = x^3 - 4n^3`$.
 
 [hexcube4.py](../laws/hexcube4.py) checks the line at every $`\varphi`$ of 12 values of $`n`$ against PARI, $`\vartheta_\varphi(\tau') = 0`$ at $`\varphi(w) = \omega`$, $`L(E^{(16)} \otimes \varphi, 1) = 0`$ at $`\varphi(w) \ne 1`$, and the relation at six primes. It checks each step at every line of 12 values of $`n`$, among them $`n = 1729`$ and 4123 with 774 mixed lines, and $`\varphi = (\cdot/n)`$ against $`L(1)`$ of $`y^2 = x^3 \pm 4n^3`$ at the 155 squarefree $`n < 1500`$ with every prime $`\equiv 1 \pmod 3`$. Its output is [hexcube4.txt](../results/hexcube4.txt). The finite steps are formalized in [Hex182.lean](../lean/ThetaLaws/Hex182.lean).
+
+## Law (183)
+
+The statement is on [cubes.md](../docs/cubes.md). Take $`n`$, $`\pi_1`$, $`w_1`$, $`b'`$, $`\tau_R`$, $`\theta_r`$, $`\vartheta_r`$ and $`\varphi`$ as there, and the lines above with $`q = \bar\pi_1`$, so $`w = w_1^2`$ and $`\bar\beta/\beta \bmod q`$ is $`\beta/\bar\beta \bmod \pi_1`$. $`G_a`$, $`H`$, $`\kappa`$, $`X_u`$ and $`Y_u`$ are as in the [proof of (20)](cubic.md#law-20), with $`k`$ in $`X_u`$ and $`Y_u`$ running mod $`n`$. The proof is that of (20) with $`n`$ for $`p`$ and these changes.
+
+**Lines.** On the line of $`u`$, $`\beta = m(j + kz)`$ with $`z = n'(x + \omega)/m`$. As $`m \equiv n' \equiv 1`$ and $`x \equiv 2 \pmod 3`$, $`\beta \equiv (j + 2k) + k\omega \pmod 3`$, the class of the prime case. So the rotation $`G_a(\mathfrak b_{uw}) = \omega^{a+1} G_a(\mathfrak b_u)`$, Hecke's table for $`G_5`$ and its constant terms are unchanged, with $`\nu = m`$: $`m\, G_5(\mathfrak b_u) = \frac{4\pi}{3\sqrt3}\, \overline{B(z/3)}`$.
+
+**Expansion of $`H(\mathfrak b_u) - H(\mathfrak b_{-u})`$.** $`\sqrt{-3}\,\mathfrak b_{-u} = \mathfrak b_u \cap \sqrt{-3}\,\mathbb Z[\omega]`$, so the difference is $`\sum \kappa(\beta)/\bar\beta`$. Put $`z_9 = n'(x_9 + \omega)/m`$ with $`x_9 \equiv x \pmod m`$ and $`x_9 \equiv 5 \pmod 9`$, and $`\beta = m(j + kz_9)`$. Now $`\beta \bmod 9`$ depends on $`m`$ and $`n'`$ mod 9. At each of the nine classes, $`\overline{\kappa(\beta)}`$ at $`j \bmod 9`$ is $`\sqrt{-3}\, \chi(k)\, (1 + 2[3 \mid j]\, \omega^{-kj/3})`$ for $`3 \nmid k`$ and $`\sqrt{-3}\, (\omega^{-j} - \omega^{-2j})`$ for $`3 \mid k`$. Its Fourier coefficients over $`j`$ are $`3\sqrt3\, i\, f(k, M)`$, the table of the prime case, so $`m\, [H(\mathfrak b_u) - H(\mathfrak b_{-u})] = \frac{4\pi}{\sqrt3}\, \overline{\Theta_3(z_9/9)}`$.
+
+**Poisson.** In the character sums of (20), with $`M`$ for the summation variable, $`M_1 \equiv u M_2 \pmod n`$ exactly when $`n' \mid M_1 - M_2`$ and $`M_2 \equiv (M_1 - M_2)/(u - 1) \pmod m`$. The weights force $`M_1 - M_2 = 6n'd`$ for $`\theta`$ and $`2n'd`$ for $`\vartheta`$, and an even dual variable $`2t`$. Take $`h`$ odd with $`h \equiv (u + 1)/(u - 1) \pmod m`$, and $`h = 1`$ at $`u = 1`$. Poisson summation over $`M_2`$ in its class mod $`12m`$, or $`4m`$, gives
+
+```math
+X_u = 3^{-1/4}\, \frac{n}{m} \sum_{d, t} (-1)^d\, e^{-\pi i t/3}\, e^{\pi i h n' t d/m}\, e^{-\pi |d\tau_R - nt|^2/\sqrt3\, m^2}, \qquad Y_u = 3^{-3/4}\, \frac{n}{m} \sum_{d, t} (-1)^{d + t}\, e^{\pi i h n' t d/m}\, e^{-\pi |3d\tau_R - nt|^2/3\sqrt3\, m^2}.
+```
+
+- $`\tau_R \equiv 0 \pmod{\pi_1}`$, as $`b' \equiv 2w_1 + 1 \pmod n`$, so $`\mathbb Z n + \mathbb Z \tau_R = \pi_1 \mathbb Z[\omega]`$. So $`d\tau_R - nt = \pi_1\gamma`$ with $`\gamma \in \mathbb Z[\omega]`$, and $`3d\tau_R - nt = \pi_1\gamma`$ with $`\gamma \in \mathbb Z[3\omega]`$. With $`C = (b'^2 + 3)/4n`$, an odd multiple of $`3n`$, $`N(\gamma) = Cd^2 + b'dt + nt^2`$ or $`9Cd^2 + 3b'dt + nt^2`$. As $`\mathrm{Im}\, z = n'\sqrt3/2m`$, the Gaussians are $`\lvert e^{2\pi i N(\gamma) z/3} \rvert`$ and $`\lvert e^{2\pi i N(\gamma) z_9/9} \rvert`$.
+- $`u \equiv (x + w_1)/(x + w_1^2)`$ and $`b' \equiv 2w_1 + 1 \pmod m`$, so $`hb' \equiv 2x - 1 \pmod m`$. Then $`6m`$ divides $`3md - 3mt + 3hn'td - n'(1 - 2x) N(\gamma)`$, and $`2m`$ divides $`m(d + t) + hn'td - n'(1 - 2x_9) N(\gamma)/9`$. As $`\mathrm{Re}\, z = n'(2x - 1)/2m`$, the phases are $`\omega^t`$ times that of $`\overline{e^{2\pi i N(\gamma) z/3}}`$, and exactly that of $`\overline{e^{2\pi i N(\gamma) z_9/9}}`$.
+- $`t \equiv -\gamma \pmod{\sqrt{-3}}`$ as in (20), so $`\omega^t`$ is the weight of $`B`$.
+
+So $`X_u = 3^{-1/4} (n/m)\, \overline{B(z/3)}`$ and $`Y_u = 3^{-3/4} (n/m)\, \overline{\Theta_3(z_9/9)}`$, and with the expansions, at every line,
+
+```math
+X_u = \frac{3^{5/4}\, n}{4\pi}\, G_5(\mathfrak b_u), \qquad Y_u = \frac{n}{4\pi \cdot 3^{1/4}} \bigl[H(\mathfrak b_u) - H(\mathfrak b_{-u})\bigr].
+```
+
+**Summing against $`\varphi`$.** In $`X_u`$ and $`Y_u`$, a $`k`$ with $`g = \gcd(k, n) > 1`$ gives a term that depends on $`u`$ only mod $`n/g`$, and $`\varphi`$ is nontrivial on the kernel. So $`|\theta_\varphi|^2 = \sum_u \varphi(u)\, X_u`$ and $`|\vartheta_\varphi|^2 = \sum_u \varphi(u)\, Y_u`$, and the three cases go as in (20). The sign is that of (20): writing $`x = ny + 3z`$, the sum over $`z \bmod n`$ is $`\varphi(-1)\, g(\varphi)\, g(\bar\varphi) = n`$ by CRT, so $`W = -1`$ at $`\varphi(w_1) = \omega^2`$ and $`W = -\varphi(-1)`$ at $`\varphi(w_1) = \omega`$. ∎
+
+**The relation.** It needs $`\vartheta_\varphi = 0`$ at every $`\varphi`$ with $`\varphi(w_1) = \omega^2`$, imprimitive ones included. $`\vartheta_{r(gk)}`$ at level $`n`$ is $`\vartheta_{r(k)}`$ at level $`n/g`$, at the same $`\tau_R`$, as $`b'`$ meets the conditions mod $`(n/g)^2`$. So by Möbius over $`g \mid n`$, $`\sum_{s \in (\mathbb Z/n)^\times} \vartheta_{us}\, \overline{\vartheta_s}`$ is $`\sum_g \mu(g)\, Y_u`$ at level $`n/g`$. Each level has its per-line identity, and its rotation kills the sum against $`\varphi`$ at $`\varphi(w_1) = \omega^2`$. So $`\sum_r \varphi(r)\, (\vartheta_r + \omega^2 \vartheta_{w_1 r} + \omega\, \vartheta_{w_1^2 r})`$, which is $`3\vartheta_\varphi`$ at $`\varphi(w_1) = \omega^2`$ and 0 otherwise, vanishes for every character, and the relation holds at every $`r`$ prime to $`n`$. ∎
+
+**The curves.** For $`\beta \equiv 1 \pmod{2\sqrt{-3}}`$ with $`\beta \equiv \omega^j \pmod 3`$, $`\beta' = \omega^{2j}\beta \equiv 1 \pmod 3`$ and $`\beta'/\bar\beta' \equiv w_1^j\, \beta/\bar\beta \pmod{\pi_1}`$. So at $`\varphi(w_1) = \omega^k`$ the terms of $`F \otimes \varphi`$ of odd norm are $`\beta\, \omega^{(k+2)j}\, \varphi(\beta/\bar\beta)`$: those of $`y^2 = x^3 + 4^{k+2}`$ twisted by $`\varphi`$, which is $`x^3 + 16`$, $`x^3 + 1`$, $`x^3 + 4`$ at $`k = 0, 1, 2`$. At $`k = 1`$ the series of (19) lacks the Euler factor $`1 + 2 \cdot 4^{-s}`$ at 2, so $`L(E \otimes \varphi, 1) = \frac32 L(F \otimes \varphi, 1)`$.
+
+[fermatcomposite.py](../laws/fermatcomposite.py) checks each line at every $`\varphi`$ of $`n = 91`$, 133, 217, 247 and 259 against PARI, with the root numbers and the Hecke step, the three curves at every $`\varphi`$, the case of (19) at $`\varphi(w) = \omega^2`$ by Hecke's step, and the cubic $`\varphi`$ at three $`n`$. It checks each step at every line of five $`n`$, among them $`n = 1729`$ with 360 mixed lines, and the table of $`\kappa`$ at the nine classes of $`(m, n')`$ mod 9. Its output is [fermatcomposite.txt](../results/fermatcomposite.txt). The finite steps are formalized in [Fermat183.lean](../lean/ThetaLaws/Fermat183.lean), which at $`m = n`$ and $`n' = 1`$ covers the proof of (20).
