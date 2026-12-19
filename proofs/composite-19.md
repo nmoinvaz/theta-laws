@@ -169,7 +169,7 @@ With lines cut by $`\gcd(u - 1, N)`$, the same proof gives (182) at every odd co
 
 ## Law (183)
 
-The statement is on [cubes.md](../docs/cubes.md). Take $`n`$, $`\pi_1`$, $`w_1`$, $`b'`$, $`\tau_R`$, $`\theta_r`$, $`\vartheta_r`$ and $`\varphi`$ as there, and the lines above with $`q = \bar\pi_1`$, so $`w = w_1^2`$ and $`\bar\beta/\beta \bmod q`$ is $`\beta/\bar\beta \bmod \pi_1`$. $`G_a`$, $`H`$, $`\kappa`$, $`X_u`$ and $`Y_u`$ are as in the [proof of (20)](cubic.md#law-20), with $`k`$ in $`X_u`$ and $`Y_u`$ running mod $`n`$. The proof is that of (20) with $`n`$ for $`p`$ and these changes.
+The statement is on [cubes.md](../docs/cubes.md). Take $`n`$, $`\pi_1`$, $`w_1`$, $`b'`$, $`\tau_R`$, $`\theta_r`$, $`\vartheta_r`$ and $`\varphi`$ as there, and the lines above with $`q = \bar\pi_1`$, so $`w = w_1^2`$ and $`\bar\beta/\beta \bmod q`$ is $`\beta/\bar\beta \bmod \pi_1`$. $`G_a`$, $`H`$, $`\kappa`$, $`X_u`$ and $`Y_u`$ are as in the [proof of (20)](cubic.md#law-20), with $`k`$ in $`X_u`$ and $`Y_u`$ running mod $`n`$. The proof is that of (20) with $`n`$ for $`p`$ and these changes. At prime powers the lines are cut by $`\gcd(u - 1, N)`$, with $`A_0`$ for $`n'x`$, on [power-lines.md](power-lines.md).
 
 **Lines.** On the line of $`u`$, $`\beta = m(j + kz)`$ with $`z = n'(x + \omega)/m`$. As $`m \equiv n' \equiv 1`$ and $`x \equiv 2 \pmod 3`$, $`\beta \equiv (j + 2k) + k\omega \pmod 3`$, the class of the prime case. So the rotation $`G_a(\mathfrak b_{uw}) = \omega^{a+1} G_a(\mathfrak b_u)`$, Hecke's table for $`G_5`$ and its constant terms are unchanged, with $`\nu = m`$: $`m\, G_5(\mathfrak b_u) = \frac{4\pi}{3\sqrt3}\, \overline{B(z/3)}`$.
 

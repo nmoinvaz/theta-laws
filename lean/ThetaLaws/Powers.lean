@@ -4,9 +4,10 @@ import ThetaLaws.Gaussian
 import ThetaLaws.Sqrt2
 import ThetaLaws.Composite19
 import ThetaLaws.Hex182
+import ThetaLaws.Fermat183
 
 /-!
-# Law (180): the `L` lines of (19), (158), (177), (178), (181) and (182) at every conductor built from split primes
+# Law (180): the `L` lines of (19), (158), (177), (178), (181), (182) and (183) at every conductor built from split primes
 
 Core Lean only, no Mathlib. `proofs/power-lines.md`. Let `N` be odd, prime to the discriminant, with every prime
 split in `K`, `b² ≡ -D (mod N²)` and `q` the kernel of `O_K → ℤ/N`. For `u ∈ (ℤ/N)*` the line has
@@ -36,6 +37,11 @@ of (177) it is `mℤ + (A₀ + n'√-d)/2 ℤ`, as in law (179). `A₀` takes th
   `h = -(2w + n')` and `b₃ = 3ℓ ≡ b (mod m)`, with the congruence of `cong19` divided by 3. The terms in `N` differ
   from those in `m` by `12m j((2A₀ - n')2Ct² + 3(A₀ - 3j - 1)M²)` with `n' = 6j + 1`. `roots182` gives `b₃` at
   the `N` of `t19`.
+* `class183`, `line183`, `class9_183`, `phase183`, `phase183v`, `models183`: the lines of (183) are those of (19) with
+  `y = W²`, `W ≡ w₁`. On them `(2w + n')b' ≡ 2A₀ - n' (mod m)`, `β ≡ (j + 2k) + kω (mod 3)`, and the phases of the
+  Poisson steps are `Fermat183.phase_theta` and `phase_vartheta` at `h = 2w + n'`, `K = 2A₀ - n'` and
+  `9K = 2A₉ - n'`, with `A₉ ≡ A₀ (mod m)` and `A₉ ≡ 5n' (mod 9)`. `class9_183` puts each line in a class of
+  `Fermat183.kappa_table`. `models183` checks the hypotheses at every line of `N = 49`, 169 and 343.
 * `shape_fails`: where a prime `p` divides `m` and `A₀`, it divides `B`. As `B ≢ 0 (mod p)` at `u ≡ 1 (mod p)`,
   the squarefree lattice `mℤ + n'(x + θ)ℤ` fails where `p ∣ gcd(m, n')`.
 * `models`, `members`, `old_shapes`: the recipe's hypotheses at every line of 19 `(N, b)`, the line set equal to the
@@ -343,6 +349,67 @@ theorem cube182 {m n' A₀ j k : Int} (hm : m % 6 = 1) (hn : n' % 6 = 1) (hA : A
   rw [e1, e2, e3]
   omega
 
+/-- **The class of `h` for (183).** On the line of `u` with `y = W²` and `w ≡ v⁻¹ (mod m)`: from `u - 1 = n'v`,
+`vw = 1 + mT`, `A₀v + uy - y² = mR`, `W² + W + 1 = mC` and `b' - 2W - 1 = mB`, `(2w + n')b' - (2A₀ - n')` is a
+multiple of `m`. -/
+theorem class183 {m n' u v w A₀ W b R T C B : Int} (hv : u - 1 = n' * v) (hw : v * w = 1 + m * T)
+    (hR : A₀ * v + (u * (W * W) - (W * W) * (W * W)) = m * R) (hW : W * W + W + 1 = m * C)
+    (hb : b - 2 * W - 1 = m * B) :
+    (2 * w + n') * b - (2 * A₀ - n') =
+      m * (n' * (2 * C + B) + 2 * T * (A₀ + n' * (W * W)) - 2 * w * (R + W * (W - 1) * C - C - B)) := by
+  have Ev : u - 1 - n' * v = 0 := by omega
+  have Ew : v * w - 1 - m * T = 0 := by omega
+  have ER : A₀ * v + (u * (W * W) - (W * W) * (W * W)) - m * R = 0 := by omega
+  have EW : W * W + W + 1 - m * C = 0 := by omega
+  have Eb : b - 2 * W - 1 - m * B = 0 := by omega
+  have key : (2 * w + n') * b - (2 * A₀ - n') -
+      m * (n' * (2 * C + B) + 2 * T * (A₀ + n' * (W * W)) - 2 * w * (R + W * (W - 1) * C - C - B)) =
+      2 * w * (W * W) * (u - 1 - n' * v) + 2 * (A₀ + n' * (W * W)) * (v * w - 1 - m * T) -
+      2 * w * (A₀ * v + (u * (W * W) - (W * W) * (W * W)) - m * R) -
+      2 * ((W * W) * w - W * w - n' - w) * (W * W + W + 1 - m * C) + (n' + 2 * w) * (b - 2 * W - 1 - m * B) := by
+    grind
+  rw [Ev, Ew, ER, EW, Eb] at key
+  simp only [Int.mul_zero, Int.add_zero, Int.sub_zero] at key
+  omega
+
+/-- **Classes mod 3 of (183).** With `m ≡ n' ≡ 1` and `A₀ ≡ 2 (mod 3)`, `(mj + kA₀) + kn'ω ≡ (j + 2k) + kω`. -/
+theorem line183 {m n' A₀ j k : Int} (hm : m % 3 = 1) (hn : n' % 3 = 1) (hA : A₀ % 3 = 2) :
+    (m * j + k * A₀) % 3 = (j + 2 * k) % 3 ∧ (k * n') % 3 = k % 3 := by
+  obtain ⟨M, rfl⟩ : ∃ M, m = 3 * M + 1 := ⟨m / 3, by omega⟩
+  obtain ⟨Y, rfl⟩ : ∃ Y, n' = 3 * Y + 1 := ⟨n' / 3, by omega⟩
+  obtain ⟨X, rfl⟩ : ∃ X, A₀ = 3 * X + 2 := ⟨A₀ / 3, by omega⟩
+  have e1 : (3 * M + 1) * j + k * (3 * X + 2) = j + 2 * k + 3 * (M * j + k * X) := by grind
+  have e2 : k * (3 * Y + 1) = k + 3 * (k * Y) := by grind
+  rw [e1, e2]
+  omega
+
+/-- **Classes mod 9 of (183).** At `A₉ ≡ 5n' (mod 9)`, `(mj + kA₉) + kn'ω ≡ (mj + 5kn') + kn'ω`, the class of the
+squarefree `mj + kn'(x₉ + ω)` at `x₉ ≡ 5`, so `Fermat183.kappa_table` covers every line. -/
+theorem class9_183 {m n' A₉ j k : Int} (hA : (A₉ - 5 * n') % 9 = 0) :
+    (m * j + k * A₉) % 9 = (m * j + k * n' * 5) % 9 := by
+  obtain ⟨X, rfl⟩ : ∃ X, A₉ = 5 * n' + 9 * X := ⟨(A₉ - 5 * n') / 9, by omega⟩
+  have e : m * j + k * (5 * n' + 9 * X) = m * j + k * n' * 5 + 9 * (k * X) := by grind
+  rw [e]
+  omega
+
+/-- **The phase of `θ` in (183).** `Fermat183.phase_theta` at `h = 2w + n'` and `K = 2A₀ - n'`. -/
+theorem phase183 {N m n' w A₀ b C D d t H : Int} (hN : N = m * n') (hC : b * b + 3 = 4 * N * C) (hD : C = m * D)
+    (hH : (2 * w + n') * b - (2 * A₀ - n') = m * H) (hA : A₀ % 3 = 2) (hn : n' % 6 = 1) (hm : m % 6 = 1)
+    (hb : b % 2 = 1) :
+    (3 * m * d - 3 * m * t + 3 * (2 * w + n') * t * d + (2 * A₀ - n') * (C * d * d + b * d * t + N * t * t)) %
+      (6 * m) = 0 := by
+  subst hN
+  exact Fermat183.phase_theta hC hD hH (by omega) hm (by omega) (by omega) hb (by omega)
+
+/-- **The phase of `ϑ` in (183).** `Fermat183.phase_vartheta` at `h = 2w + n'` and `9K = 2A₉ - n'`. -/
+theorem phase183v {N m n' w A₉ K b C D d t H : Int} (hN : N = m * n') (hC : b * b + 3 = 4 * N * C)
+    (hD : C = m * D) (hK : 2 * A₉ - n' = 9 * K) (hH : (2 * w + n') * b - (2 * A₉ - n') = m * H) (hn : n' % 6 = 1)
+    (hm : m % 6 = 1) (hb : b % 2 = 1) :
+    (m * (d + t) + (2 * w + n') * t * d + K * (9 * C * d * d + 3 * b * d * t + N * t * t)) % (2 * m) = 0 := by
+  subst hN
+  rw [hK] at hH
+  exact Fermat183.phase_vartheta hC hD hH hm (by omega) (by omega) hb (by omega)
+
 /-- **Primary elements.** With `m ≡ n' ≡ 1 (mod 4)` and `A₀` odd, `mj + 2k₁(A₀ + n'i)` is primary exactly at
 `j ≡ 1 (mod 4)`. -/
 theorem primary_gen {m n' A₀ j k₁ : Int} (hm : m % 4 = 1) (hn : n' % 4 = 1) (hx : A₀ % 2 = 1) :
@@ -404,6 +471,27 @@ theorem roots182 : t182.all (fun (N, b, b3) => b3 % 6 == 3 && (b3 - b) % (N * N)
     (3 * (b3 / 3) * (b3 / 3) + 1) % (4 * N * N) == 0) = true ∧
     t182.map (fun (N, b, _) => (N.toNat, b.toNat)) = t19.map (fun (N, b, _) => (N, b)) := by
   decide
+
+/-- the hypotheses of `class183`, `phase183` and `phase183v` at the line of `u`, with `A₉ ≡ A₀ (mod m)` and
+`A₉ ≡ 5n' (mod 9)` -/
+def line183Ok (N b y : Nat) (u : Nat) : Bool :=
+  let (n', m, v, a, w) := recipe N 3 2 (fun u => (u * y : Int) - y * y) u
+  let a9 := a + m * first 9 fun k => ((a + m * k : Int) - 5 * n') % 9 == 0
+  let h : Int := 2 * w + n'
+  n' * m == N && n' * v + 1 == u && a < 2 + 3 * m && Nat.gcd v m == 1 && (v * w) % m == 1 % m &&
+    m % 6 == 1 && n' % 6 == 1 && a % 3 == 2 && a9 < a + 9 * m &&
+    (h * b - (2 * a - n')) % m == 0 && ((2 * a9 : Int) - n') % 9 == 0 && (h * b - (2 * a9 - n')) % m == 0
+
+/-- at `N`, `b' ≡ 3 (mod 6)` with `b'² ≡ -3 (mod 4N²)`, `W = (b' - 1)/2 mod N`, `y = W² mod N`, and `line183Ok` at
+every line -/
+def ok183 (N b W y : Nat) : Bool :=
+  b % 6 == 3 && (b * b + 3) % (4 * N * N) == 0 && W == (b - 1) / 2 % N && (W * W + W + 1) % N == 0 &&
+    y == W * W % N && (List.range N).all fun u => Nat.gcd (u + 1) N != 1 || line183Ok N b y (u + 1)
+
+/-- **Models of (183).** At `N = 49`, 169 and 343, `b'` and `W` meet the conditions of (183), and the recipe meets the
+hypotheses of `class183`, `phase183` and `phase183v` at every line. -/
+theorem models183 : ok183 49 6897 18 30 = true ∧ ok183 169 15255 22 146 = true ∧ ok183 343 165363 18 324 = true :=
+  ⟨by decide +kernel, by decide +kernel, by decide +kernel⟩
 
 theorem roots : t177.all (fun (d, N, b) => b % 2 == 1 && (b * b + d) % (4 * N * N) == 0) = true ∧
     t178.all (fun (N, b) => (b * b + 1) % (N * N) == 0) = true ∧

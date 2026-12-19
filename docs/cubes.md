@@ -57,6 +57,7 @@ At squarefree $`n`$, (183) is (20) with $`n`$ for $`p`$:
 - $`n`$ is squarefree with every prime $`\equiv 1 \pmod 3`$, $`\pi_1 = \prod \pi_p`$ with each $`\pi_p`$ primary of norm $`p`$, $`w_1 \equiv \omega \pmod{\pi_1}`$ and $`w_2 \equiv \omega \pmod{\pi_1^2}`$. $`b'`$, $`\tau_R`$, $`\theta_r`$, $`\vartheta_r`$, $`c_\varphi`$ and $`L(F \otimes \varphi, s)`$ are as in (20) with $`n`$ for $`p`$, and $`\varphi`$ is a character of $`(\mathbb{Z}/n)^\times`$ nontrivial at each prime of $`n`$.
 - At $`\varphi(w_1) = \omega^k`$, the coefficients of $`F \otimes \varphi`$ prime to $`6n`$ are those of $`y^2 = x^3 + 16`$, $`x^3 + 1`$, $`x^3 + 4`$ twisted by $`\varphi`$ as in (19), at $`k = 0, 1, 2`$. $`y^2 = x^3 + 16`$ is good at 2, so the first line is its $`L(1)`$ at $`\varphi(w) = 1`$. At $`\varphi(w) = \omega^2`$, odd $`\varphi`$ have $`L(E \otimes \varphi, 1) = 3^{1/4}\, \pi\, |\vartheta_\varphi|^2/(2n)`$, and even ones 0: the case of (19) at composite $`n`$ that its own line leaves out.
 - The cubic $`\varphi`$ have the coefficients prime to $`3n`$ of $`x^3 + y^3 = D`$ for one $`D = \prod p^{e_p}`$, $`e_p = 1`$ or 2. At those with $`\varphi(w_1) = 1`$ the first line is a case of Rosu's formulas for $`L(1)`$ of $`x^3 + y^3 = D`$.
+- (183) holds at every $`N`$ built from primes $`\equiv 1 \pmod 3`$, prime powers included, at primitive $`\Phi`$, by (180) on [power-lines.md](../proofs/power-lines.md), with $`b'`$ odd, $`3 \mid b'`$, $`b'^2 \equiv -3 \pmod{4N^2}`$ and $`w_1 = (b' - 1)/2`$.
 
 ## Sextic twists of x³ + y³ = 1
 

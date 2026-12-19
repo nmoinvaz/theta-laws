@@ -1,19 +1,19 @@
 # lean/ThetaLaws/Powers.lean: build timing and axioms
 
 Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Elaborated on its own,
-`cd lean && lake env lean ThetaLaws/Powers.lean`, on an M5 with 10 cores, at load average 6.10 8.41 9.75
+`cd lean && lake env lean ThetaLaws/Powers.lean`, on an M5 with 10 cores, at load average 4.25 16.72 35.24
 from other work, with a peak resident size of 6.0 GB:
 
 | Module | Content | Wall | CPU |
 |---|---|---|---|
-| Powers | (180), the L lines of (19), (158), (177), (178), (181) and (182) at every conductor built from split primes: the lines mZ + (A₀ + n'θ)Z with n' = gcd(u - 1, N), the four congruences that replace 1 - u prime to m, the phases of the Poisson steps from those of Inert2, Gaussian, Sqrt2, Composite19, Hex181 and Hex182 at n' = 1, primary elements over Q(i) and of (181), the classes mod 3 of (182) and its shifts b₃, the squarefree lattice failing where p divides m and A₀, models of the recipe at every line of 19 (N, b) by decide +kernel, the line set against the lattice at four N and six lines of a fifth, and three counterexamples | 29.1 s | 29.6 s |
+| Powers | (180), the L lines of (19), (158), (177), (178), (181), (182) and (183) at every conductor built from split primes: the lines mZ + (A₀ + n'θ)Z with n' = gcd(u - 1, N), the four congruences that replace 1 - u prime to m, the phases of the Poisson steps from those of Inert2, Gaussian, Sqrt2, Composite19, Hex181 and Hex182 at n' = 1, primary elements over Q(i) and of (181), the classes mod 3 of (182) and its shifts b₃, the congruence (2v̄ + n′)b′ ≡ 2A₀ − n′ (mod m), the classes mod 3 and mod 9 and the phases from Fermat183 of (183), with its hypotheses at every line of N = 49, 169 and 343, the squarefree lattice failing where p divides m and A₀, models of the recipe at every line of 19 (N, b) by decide +kernel, the line set against the lattice at four N and six lines of a fifth, and three counterexamples | 52.7 s | 55.2 s |
 
 Axioms (`#print axioms`):
 
 | Theorem | Axioms |
 |---|---|
-| line_member, cancel, key177, key178, key158, key19, cong177, cong178, cong158, cong19, phase177, phase178_odd, phase178_even, phase178_plain, pm178, phase158, phase19, phase181, primary_gen, primary181, phase182, cube182, shape_fails | propext, Classical.choice, Quot.sound |
-| roots, roots182, models, members, old_shapes | none |
+| line_member, cancel, key177, key178, key158, key19, cong177, cong178, cong158, cong19, phase177, phase178_odd, phase178_even, phase178_plain, pm178, phase158, phase19, phase181, primary_gen, primary181, phase182, cube182, class183, line183, class9_183, phase183, phase183v, shape_fails | propext, Classical.choice, Quot.sound |
+| roots, roots182, models, models183, members, old_shapes | none |
 
 Mutants, each in a copy of the module: A₀v - B for A₀v + B in line_member, b² - d for b² + d in key177,
 b² + 2 for b² + 1 in key178, A₀v - b(1 + u) in key158, b = 2y - 1 for 2y + 1 in key19, dg = 2 + mG in
@@ -29,4 +29,10 @@ phase158 and the last two of phase181 where the cited theorem rejects the change
 phase181 and of phase182 at its rewrite, and the models, membersOk, old_shapes and roots182 mutants at a
 counterexample by decide.
 
-Full build, `cd lean && lake build`: 185 jobs.
+For (183), each mutant in a copy that keeps only the theorem it changes: W(W + 1) for W(W − 1) and 2A₀ + n′ for
+2A₀ − n′ in class183, j + k for j + 2k in line183, mod 3 for mod 9 in the hypothesis of class9_183, A₀ ≡ 1 for
+2 (mod 3) in phase183, 3K for 9K in phase183v, and y = 325 for 324 at N = 343 and A₉ ≡ 5 for 5n′ (mod 9) in
+models183. All eight fail to compile: five at omega, phase183v where the cited theorem rejects the changed
+hypothesis, and the two models183 mutants at a counterexample by decide. Each copy compiles unmutated.
+
+Full build, `cd lean && lake build`: 186 jobs.

@@ -230,9 +230,9 @@ theorem c_odd {b n C : Int} (hb : b % 2 = 1) (hC : b * b + 3 = 4 * n * C) : (n *
   omega
 
 /-- the parities on a line: `C = mD` and `D` are odd, and `H` is even -/
-theorem parities {m n1 h b x C D H : Int} (hC : b * b + 3 = 4 * (m * n1) * C) (hD : C = m * D)
-    (hH : h * b - (2 * x - 1) = m * H) (hm : m % 2 = 1) (hn : n1 % 2 = 1) (hh : h % 2 = 1) (hb : b % 2 = 1) :
-    D % 2 = 1 ∧ H % 2 = 0 := by
+theorem parities {m n1 h b K C D H : Int} (hC : b * b + 3 = 4 * (m * n1) * C) (hD : C = m * D)
+    (hH : h * b - K = m * H) (hm : m % 2 = 1) (hn : n1 % 2 = 1) (hh : h % 2 = 1) (hb : b % 2 = 1)
+    (hK : K % 2 = 1) : D % 2 = 1 ∧ H % 2 = 0 := by
   have h1 := c_odd hb hC
   have h2 : ((m * n1) * C) % 2 = C % 2 := odd_mul_mod2 (by have := odd_mul_mod2 (y := n1) hm; omega)
   have h3 : (m * D) % 2 = D % 2 := odd_mul_mod2 hm
@@ -241,107 +241,93 @@ theorem parities {m n1 h b x C D H : Int} (hC : b * b + 3 = 4 * (m * n1) * C) (h
   subst hD
   omega
 
-/-- **The phase of `θ`.** With `n = mn'`, `b'² + 3 = 4nC`, `C = mD`, `hb' - (2x - 1) = mH`, `x ≡ 2 (mod 3)`,
-`m ≡ 1 (mod 6)` and `n', h, b'` odd, `6m` divides `3md - 3mt + 3hn'td - n'(1 - 2x)N` for
-`N = Cd² + b'dt + nt²`. So `(-1)^d e^{-πit/3} e^{πi hn'td/m}` is `ω^t e^{πi n'(1 - 2x)N/3m}`. -/
-theorem phase_theta {m n1 h b x C D d t H : Int} (hC : b * b + 3 = 4 * (m * n1) * C) (hD : C = m * D)
-    (hH : h * b - (2 * x - 1) = m * H) (hx : x % 3 = 2) (hm : m % 6 = 1) (hn : n1 % 2 = 1) (hh : h % 2 = 1)
-    (hb : b % 2 = 1) :
-    (3 * m * d - 3 * m * t + 3 * h * n1 * t * d - n1 * (1 - 2 * x) * (C * d * d + b * d * t + m * n1 * t * t)) %
-      (6 * m) = 0 := by
-  obtain ⟨hDo, hHe⟩ := parities hC hD hH (by omega) hn hh hb
+/-- **The phase of `θ`.** With `n = mn'`, `b'² + 3 = 4nC`, `C = mD`, `hb' - K = mH`, `3 ∣ K`, `m ≡ 1 (mod 6)` and
+`n', h, b', K` odd, `6m` divides `3md - 3mt + 3htd + KN` for `N = Cd² + b'dt + nt²`. On the lines of (183),
+`h = h₀n'` with `h₀ ≡ (u + 1)/(u - 1) (mod m)` and `K = n'(2x - 1)`; on those of (180), `h ≡ (u + 1)/v` and
+`K = 2A₀ - n'`. So `(-1)^d e^{-πit/3} e^{πi htd/m}` is `ω^t e^{-πiKN/3m}`. -/
+theorem phase_theta {m n1 h b K C D d t H : Int} (hC : b * b + 3 = 4 * (m * n1) * C) (hD : C = m * D)
+    (hH : h * b - K = m * H) (hK3 : K % 3 = 0) (hm : m % 6 = 1) (hn : n1 % 2 = 1) (hh : h % 2 = 1)
+    (hb : b % 2 = 1) (hK : K % 2 = 1) :
+    (3 * m * d - 3 * m * t + 3 * h * t * d + K * (C * d * d + b * d * t + m * n1 * t * t)) % (6 * m) = 0 := by
+  obtain ⟨hDo, hHe⟩ := parities hC hD hH (by omega) hn hh hb hK
   obtain ⟨H2, rfl⟩ : ∃ H2, H = 2 * H2 := ⟨H / 2, by omega⟩
-  obtain ⟨X, rfl⟩ : ∃ X, x = 3 * X + 2 := ⟨x / 3, by omega⟩
+  obtain ⟨K3, rfl⟩ : ∃ K3, K = 3 * K3 := ⟨K / 3, by omega⟩
   subst hD
   have EC : b * b + 3 - 4 * (m * n1) * (m * D) = 0 := by omega
-  have EH : h * b - (2 * (3 * X + 2) - 1) - m * (2 * H2) = 0 := by omega
-  -- P = mR + n'hdt·EC - n'b'dt·EH, and P = 3S
-  have key : 3 * m * d - 3 * m * t + 3 * h * n1 * t * d -
-      n1 * (1 - 2 * (3 * X + 2)) * (m * D * d * d + b * d * t + m * n1 * t * t) =
-      m * (3 * d - 3 * t + 2 * (2 * m * n1 * n1 * h * D * (d * t) - n1 * H2 * b * (d * t)) +
-        n1 * (6 * X + 3) * (D * (d * d) + n1 * (t * t))) +
-      n1 * h * d * t * (b * b + 3 - 4 * (m * n1) * (m * D)) -
-      n1 * b * d * t * (h * b - (2 * (3 * X + 2) - 1) - m * (2 * H2)) := by grind
-  have key3 : 3 * m * d - 3 * m * t + 3 * h * n1 * t * d -
-      n1 * (1 - 2 * (3 * X + 2)) * (m * D * d * d + b * d * t + m * n1 * t * t) =
-      3 * (m * d - m * t + h * n1 * t * d + n1 * (2 * X + 1) * (m * D * d * d + b * d * t + m * n1 * t * t)) := by
-    grind
+  have EH : h * b - 3 * K3 - m * (2 * H2) = 0 := by omega
+  -- P = mR + hdt·EC - b'dt·EH, and P = 3S
+  have key : 3 * m * d - 3 * m * t + 3 * h * t * d + 3 * K3 * (m * D * d * d + b * d * t + m * n1 * t * t) =
+      m * (3 * d - 3 * t + 2 * (2 * m * n1 * h * D * (d * t) - H2 * b * (d * t)) +
+        (3 * K3) * (D * (d * d) + n1 * (t * t))) +
+      h * d * t * (b * b + 3 - 4 * (m * n1) * (m * D)) - b * d * t * (h * b - 3 * K3 - m * (2 * H2)) := by grind
+  have key3 : 3 * m * d - 3 * m * t + 3 * h * t * d + 3 * K3 * (m * D * d * d + b * d * t + m * n1 * t * t) =
+      3 * (m * d - m * t + h * t * d + K3 * (m * D * d * d + b * d * t + m * n1 * t * t)) := by grind
   rw [EC, EH, Int.mul_zero, Int.mul_zero, Int.add_zero, Int.sub_zero] at key
   rw [key]
-  generalize hR : 3 * d - 3 * t + 2 * (2 * m * n1 * n1 * h * D * (d * t) - n1 * H2 * b * (d * t)) +
-      n1 * (6 * X + 3) * (D * (d * d) + n1 * (t * t)) = R at key
-  generalize m * d - m * t + h * n1 * t * d + n1 * (2 * X + 1) * (m * D * d * d + b * d * t + m * n1 * t * t) = S
-    at key3
+  generalize hR : 3 * d - 3 * t + 2 * (2 * m * n1 * h * D * (d * t) - H2 * b * (d * t)) +
+      (3 * K3) * (D * (d * d) + n1 * (t * t)) = R at key
+  generalize m * d - m * t + h * t * d + K3 * (m * D * d * d + b * d * t + m * n1 * t * t) = S at key3
   have h3R : R % 3 = 0 := by
     obtain ⟨a, ha⟩ : ∃ a, m = 6 * a + 1 := ⟨m / 6, by omega⟩
     have e : m * R = 6 * (a * R) + R := by rw [ha]; grind
     omega
   have h2R : R % 2 = 0 := by
-    have k1 : ((n1 * (6 * X + 3)) * (D * (d * d) + n1 * (t * t))) % 2 = (D * (d * d) + n1 * (t * t)) % 2 :=
-      odd_mul_mod2 (by have := odd_mul_mod2 (y := 6 * X + 3) hn; omega)
+    have k1 : ((3 * K3) * (D * (d * d) + n1 * (t * t))) % 2 = (D * (d * d) + n1 * (t * t)) % 2 := odd_mul_mod2 hK
     have k2 : (D * (d * d)) % 2 = (d * d) % 2 := odd_mul_mod2 hDo
     have k3 : (n1 * (t * t)) % 2 = (t * t) % 2 := odd_mul_mod2 hn
     have k4 := sq_mod2 d
     have k5 := sq_mod2 t
-    have e : n1 * (6 * X + 3) * (D * (d * d) + n1 * (t * t)) =
-        (n1 * (6 * X + 3)) * (D * (d * d) + n1 * (t * t)) := rfl
     omega
   obtain ⟨R6, rfl⟩ : ∃ R6, R = 6 * R6 := ⟨R / 6, by omega⟩
   exact Int.emod_eq_zero_of_dvd ⟨R6, by grind⟩
 
-/-- **The phase of `ϑ`.** With the same line and `x₉ = 9X + 5 ≡ x (mod m)`, so `hb' - (2x₉ - 1) = mH`, `2m` divides
-`m(d + t) + hn'td + n'(2X + 1)N` for `N = 9Cd² + 3b'dt + nt²`. So `(-1)^{d+t} e^{πi hn'td/m}` is
-`e^{πi n'(1 - 2x₉)N/9m}`, the phase of `conj e(N z₉/9)`. -/
-theorem phase_vartheta {m n1 h b X C D d t H : Int} (hC : b * b + 3 = 4 * (m * n1) * C) (hD : C = m * D)
-    (hH : h * b - (2 * (9 * X + 5) - 1) = m * H) (hm : m % 6 = 1) (hn : n1 % 2 = 1) (hh : h % 2 = 1)
-    (hb : b % 2 = 1) :
-    (m * (d + t) + h * n1 * t * d + n1 * (2 * X + 1) * (9 * C * d * d + 3 * b * d * t + m * n1 * t * t)) %
-      (2 * m) = 0 := by
-  obtain ⟨hDo, hHe⟩ := parities hC hD hH (by omega) hn hh hb
+/-- **The phase of `ϑ`.** With the same line, `hb' - 9K = mH` and `K` odd, `2m` divides `m(d + t) + htd + KN` for
+`N = 9Cd² + 3b'dt + nt²`. On the lines of (183), `9K = n'(2x₉ - 1)` with `x₉ ≡ x (mod m)` and
+`x₉ ≡ 5 (mod 9)`; on those of (180), `9K = 2A₉ - n'` with `A₉ ≡ A₀ (mod m)` and `A₉ ≡ 5n' (mod 9)`. So
+`(-1)^{d+t} e^{πi htd/m}` is `e^{-πiKN/m}`, the phase of `conj e(N z₉/9)`. -/
+theorem phase_vartheta {m n1 h b K C D d t H : Int} (hC : b * b + 3 = 4 * (m * n1) * C) (hD : C = m * D)
+    (hH : h * b - 9 * K = m * H) (hm : m % 6 = 1) (hn : n1 % 2 = 1) (hh : h % 2 = 1) (hb : b % 2 = 1)
+    (hK : K % 2 = 1) :
+    (m * (d + t) + h * t * d + K * (9 * C * d * d + 3 * b * d * t + m * n1 * t * t)) % (2 * m) = 0 := by
+  obtain ⟨hDo, hHe⟩ := parities hC hD hH (by omega) hn hh hb (by omega)
   subst hD
   have EC : b * b + 3 - 4 * (m * n1) * (m * D) = 0 := by omega
-  have EH : h * b - (2 * (9 * X + 5) - 1) - m * H = 0 := by omega
-  -- 3Q = mR + n'hdt·EC - n'b'dt·EH
-  have key : 3 * (m * (d + t) + h * n1 * t * d +
-      n1 * (2 * X + 1) * (9 * (m * D) * d * d + 3 * b * d * t + m * n1 * t * t)) =
-      m * (3 * (d + t) + 4 * m * n1 * n1 * h * D * d * t - n1 * H * b * d * t +
-        3 * n1 * (2 * X + 1) * (9 * D * d * d + n1 * t * t)) +
-      n1 * h * d * t * (b * b + 3 - 4 * (m * n1) * (m * D)) -
-      n1 * b * d * t * (h * b - (2 * (9 * X + 5) - 1) - m * H) := by grind
+  have EH : h * b - 9 * K - m * H = 0 := by omega
+  -- 3Q = mR + hdt·EC - b'dt·EH
+  have key : 3 * (m * (d + t) + h * t * d + K * (9 * (m * D) * d * d + 3 * b * d * t + m * n1 * t * t)) =
+      m * (3 * (d + t) + 4 * m * n1 * h * D * d * t - H * b * d * t + 3 * K * (9 * D * d * d + n1 * t * t)) +
+      h * d * t * (b * b + 3 - 4 * (m * n1) * (m * D)) - b * d * t * (h * b - 9 * K - m * H) := by grind
   rw [EC, EH, Int.mul_zero, Int.mul_zero, Int.add_zero, Int.sub_zero] at key
-  have hQ2 : (m * (d + t) + h * n1 * t * d +
-      n1 * (2 * X + 1) * (9 * (m * D) * d * d + 3 * b * d * t + m * n1 * t * t)) % 2 = 0 := by
-    have e : m * (d + t) + h * n1 * t * d + n1 * (2 * X + 1) * (9 * (m * D) * d * d + 3 * b * d * t + m * n1 * t * t) =
-        m * (d + t) + (h * n1) * (d * t) +
-          (n1 * (2 * X + 1)) * ((9 * (m * D)) * (d * d) + (3 * b) * (d * t) + (m * n1) * (t * t)) := by grind
+  have hQ2 : (m * (d + t) + h * t * d + K * (9 * (m * D) * d * d + 3 * b * d * t + m * n1 * t * t)) % 2 = 0 := by
+    have e : m * (d + t) + h * t * d + K * (9 * (m * D) * d * d + 3 * b * d * t + m * n1 * t * t) =
+        m * (d + t) + h * (d * t) + K * ((9 * (m * D)) * (d * d) + (3 * b) * (d * t) + (m * n1) * (t * t)) := by
+      grind
     rw [e]
-    have o1 : (h * n1) % 2 = 1 := by have := odd_mul_mod2 (y := n1) hh; omega
-    have o2 : (n1 * (2 * X + 1)) % 2 = 1 := by have := odd_mul_mod2 (y := 2 * X + 1) hn; omega
     have o3 : (9 * (m * D)) % 2 = 1 := by have := odd_mul_mod2 (y := D) (show m % 2 = 1 by omega); omega
     have o4 : (3 * b) % 2 = 1 := by omega
     have o5 : (m * n1) % 2 = 1 := by have := odd_mul_mod2 (y := n1) (show m % 2 = 1 by omega); omega
     have k0 := odd_mul_mod2 (y := d + t) (show m % 2 = 1 by omega)
-    have k1 := odd_mul_mod2 (y := d * t) o1
-    have k2 := odd_mul_mod2 (y := (9 * (m * D)) * (d * d) + (3 * b) * (d * t) + (m * n1) * (t * t)) o2
+    have k1 := odd_mul_mod2 (y := d * t) hh
+    have k2 := odd_mul_mod2 (y := (9 * (m * D)) * (d * d) + (3 * b) * (d * t) + (m * n1) * (t * t)) hK
     have k3 := odd_mul_mod2 (y := d * d) o3
     have k4 := odd_mul_mod2 (y := d * t) o4
     have k5 := odd_mul_mod2 (y := t * t) o5
     have k6 := sq_mod2 d
     have k7 := sq_mod2 t
     omega
-  generalize m * (d + t) + h * n1 * t * d +
-      n1 * (2 * X + 1) * (9 * (m * D) * d * d + 3 * b * d * t + m * n1 * t * t) = Q at key hQ2 ⊢
-  generalize 3 * (d + t) + 4 * m * n1 * n1 * h * D * d * t - n1 * H * b * d * t +
-      3 * n1 * (2 * X + 1) * (9 * D * d * d + n1 * t * t) = R at key
+  generalize m * (d + t) + h * t * d + K * (9 * (m * D) * d * d + 3 * b * d * t + m * n1 * t * t) = Q
+    at key hQ2 ⊢
+  generalize 3 * (d + t) + 4 * m * n1 * h * D * d * t - H * b * d * t + 3 * K * (9 * D * d * d + n1 * t * t) = R
+    at key
   obtain ⟨a, ha⟩ : ∃ a, m = 6 * a + 1 := ⟨m / 6, by omega⟩
   have e : m * R = 6 * (a * R) + R := by rw [ha]; grind
   have hR : R = 3 * (Q - 2 * (a * R)) := by omega
   have hQ : Q = m * (Q - 2 * (a * R)) := by
     have : 3 * Q = 3 * (m * (Q - 2 * (a * R))) := by rw [key, hR]; grind
     omega
-  generalize hK : Q - 2 * (a * R) = K at hQ
-  have hm2 : (m * K) % 2 = K % 2 := odd_mul_mod2 (by omega)
-  obtain ⟨K2, rfl⟩ : ∃ K2, K = 2 * K2 := ⟨K / 2, by omega⟩
+  generalize hK' : Q - 2 * (a * R) = K' at hQ
+  have hm2 : (m * K') % 2 = K' % 2 := odd_mul_mod2 (by omega)
+  obtain ⟨K2, rfl⟩ : ∃ K2, K' = 2 * K2 := ⟨K' / 2, by omega⟩
   exact Int.emod_eq_zero_of_dvd ⟨K2, by rw [hQ]; grind⟩
 
 /-! ## Models -/
@@ -355,7 +341,8 @@ def lineOk (n : Nat) (ps : List Nat) (b W u : Nat) : Bool :=
   let h := Hex181.first (2 * m) fun h => h % 2 == 1 && (((h : Int) * ((u : Int) - 1) - (u + 1)) % m == 0)
   let x9 := Hex181.first (9 * m) fun y => y % 9 == 5 && (((y : Int) - x) % m == 0)
   m % 6 == 1 && n1 % 6 == 1 && m * n1 == n && x < 3 * m && h < 2 * m && x9 < 9 * m && x9 % 9 == 5 &&
-    ((h : Int) * b - (2 * x - 1)) % m == 0 && ((h : Int) * b - (2 * x9 - 1)) % m == 0
+    ((h : Int) * b - (2 * x - 1)) % m == 0 && ((h : Int) * b - (2 * x9 - 1)) % m == 0 &&
+    (2 * x - 1) % 3 == 0 && (2 * x9 - 1) % 9 == 0
 
 /-- **Models.** At `n = 7`, 13, 91 and 133, with `w₁ ≡ ω (mod π₁)` and `b' ≡ 3 (mod 6)`, `b' ≡ 2w₂ + 1 (mod n²)`:
 `n² ∣ (b'² + 3)/4`, `w₁² + w₁ + 1 ≡ 0` and `b' ≡ 2w₁ + 1 (mod n)`, and the hypotheses hold at every line. -/
