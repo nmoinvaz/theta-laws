@@ -1,0 +1,7 @@
+127 n: 124 with two primes below 30,000 and 3 with three, up to 110,449; 1040 values of ϑ_φ over both points
+S a square at 1040 of 1040; the analytic order of Ш by PARI at 272 of the 272 below 10,000, the other curve (control) at 0 of 130
+the fourth power at 587 of the 587 with S ≠ 0; π̄_p for π_p (control) at 0 of 587, the sign −1 of (24) and (25) (control) at 0 of 559
+U an integer with U² = S·S̄ at 1040 of 1040; with π̄_p (control) an integer at 0
+real 27.44
+user 79.89
+sys 9.88

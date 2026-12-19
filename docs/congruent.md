@@ -65,6 +65,19 @@ Let $`p \equiv 1 \pmod 8`$ be prime, with $`b`$, $`\tau_p`$ and $`\pi = \pi_p`$ 
 - $`U`$ and $`W`$ need no choice of fourth root, so their congruences fix their signs.
 - Ônishi proves, under BSD, that the order of Ш of $`y^2 = x^3 + \lambda x`$ over $`\mathbb{Q}(i)`$, for a Gaussian prime $`\lambda`$ of norm $`\ell \equiv 13 \pmod{16}`$, is the square of a Hurwitz-type number mod $`\ell`$. (24) and (25) are over $`\mathbb{Q}`$, at $`p \equiv 1 \pmod 8`$, and give the square root with its sign through theta Taylor coefficients.
 
+At squarefree $`n`$ with $`\omega`$ primes, all $`\equiv 1 \pmod 8`$, let $`b`$ be even with $`b^2 \equiv -1 \pmod{n^2}`$, $`\pi_p \mid b - i`$ primary, $`\tau_n = (b + i)/(2n^2)`$, $`\varphi = \prod_p (\cdot/\pi_p)_4^{a_p}`$ with $`a_p \in \{1, 3\}`$ and $`\bar\varphi = \prod_p (\cdot/\pi_p)_4^{4 - a_p}`$. Then
+
+```math
+\begin{aligned}
+\text{(185)}\quad & S = \frac{|\vartheta_\varphi(\tau_n)|^2}{2^{\omega+2}\, \theta_3(i)^2 \prod_p p^{(4 - a_p)/4}}, \qquad \vartheta_\varphi(\tau_n)^4 = (-1)^\omega\, 2^{2\omega+4}\, \theta_3(i)^4\, S^2 \prod_p \pi_p^{4 - a_p}, \qquad U = \frac{\vartheta_\varphi(\tau_n)\, \vartheta_{\bar\varphi}(\tau_n)}{2^{\omega+2}\, \theta_3(i)^2 \prod_p \pi_p} \in \mathbb{Z} \\
+& S^+ = \frac{|\vartheta_\varphi(\tau_n + \frac12)|^2}{2^{\omega}\, \theta_4(i)^2 \prod_p p^{(4 - a_p)/4}}, \qquad \vartheta_\varphi(\tau_n + \tfrac12)^4 = (-1)^\omega\, 2^{2\omega}\, \theta_4(i)^4\, S^{+2} \prod_p \pi_p^{4 - a_p}, \qquad W = \frac{\vartheta_\varphi(\tau_n + \frac12)\, \vartheta_{\bar\varphi}(\tau_n + \frac12)}{2^{\omega}\, \theta_4(i)^2 \prod_p \pi_p} \in \mathbb{Z}
+\end{aligned}
+```
+
+- $`S`$ and $`S^+`$ are squares and the analytic orders of Ш of $`y^2 = x^3 - \prod_p p^{a_p} x`$ and $`y^2 = x^3 + \prod_p p^{a_p} x`$, and $`U^2`$ and $`W^2`$ are the products of the values at $`\varphi`$ and $`\bar\varphi`$. At $`n = p`$ it is (24) and (25).
+- Each further prime doubles the constant of $`S`$ and multiplies the fourth power by $`-4`$. (178) gives the $`L`$-values.
+- [quarticcomposite.py](../laws/quarticcomposite.py) checks it at 1,040 values of 127 $`n`$ up to 110,449, with Ш by PARI at 272.
+
 ## Every character
 
 (178) gives $`L(1)`$ of $`y^2 = x^3 - x`$, $`y^2 = x^3 + x`$ and $`y^2 = x^3 \pm 2x`$, twisted by any ring class character of conductor $`n`$ built from primes $`\equiv 1 \pmod 4`$, as $`|S|^2`$ or $`|\theta|^2`$ at one CM point. At $`\varphi = (\cdot/n)`$ it gives the $`L(E_n, 1)`$ and $`L(E_{2n}, 1)`$ of (3), and at a quartic $`\varphi`$ mod $`p`$ the curves of (24) and (25).
