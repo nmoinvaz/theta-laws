@@ -9,7 +9,7 @@ Guo, Ye and Yin write the central L-value of the congruent number curves as $`|\
 - [Families](docs/families.md): the eleven families of laws, the most general laws of each, among them (180), the laws they contain, and the open cells.
 - [y² = x³ − x and its twists](docs/congruent.md): the congruent number curves, (1)–(6), (16), (33), (34) and (43), the quartic twists, (24) and (25), and (178), the $`L`$ line at every character.
 - [The twists of y² = x³ + 1](docs/hexagonal.md): (7)–(12), (19), (26)–(32), (35), (36), (39), (40), (42), (46), (181) and (182).
-- [x³ + y³ and its twists](docs/cubes.md): sums of two cubes, (13)–(15) and (21), ring class twists, (20) and (183), and sextic twists, (22), (23) and (47).
+- [x³ + y³ and its twists](docs/cubes.md): sums of two cubes, (13)–(15) and (21), ring class twists, (20) and (183), and sextic twists, (22), (23), (47) and (184).
 - [Q(√−7)](docs/sqrt-7.md): (17), (37), (38), (41), (44), (45), (51), (52), (176) and (179).
 - [Q(√−d) where 2 is inert](docs/inert-2.md): (177), the $`L`$ line of (176) at $`d = 11`$, 19, 43, 67 and 163.
 - [Q(√−2)](docs/sqrt-2.md): (157)–(175), theta square roots of the twists of $`y^2 = x^3 + 4x^2 + 2x`$, and products of its $`\lambda`$-division values.
@@ -54,7 +54,7 @@ Guo, Ye and Yin write the central L-value of the congruent number curves as $`|\
 
 - $`m_{n,j} \in \mathbb Z`$ in (159) and (163)–(165), (166) and (170) beyond mod $`p`$, and (171) beyond what (172)–(174) give are checked only.
 - (14) and the first line of (21) rest on Rosu's Lemma 6.4, Lemma 5.4 and Proposition 5.6.
-- (5), (6) and (16), and their lines in (18), need the sign in (3). (17), the second line of (21) where $`S_p = 0`$, the other lines of (18), and (22)–(25) apart from their $`T`$, $`U`$ and $`W`$ congruences are checked only.
+- (5), (6) and (16), and their lines in (18), need the sign in (3). (17), the second line of (21) where $`S_p = 0`$, the other lines of (18), (22)–(25) apart from their $`T`$, $`U`$ and $`W`$ congruences, and (184) beyond its $`L`$-values, are checked only.
 - (15) and the second line of (21) use Rodriguez Villegas and Zagier's (RVZ) $`\sqrt{S_p} \equiv \pm(\sqrt{-3})^{(p-10)/3}\, \bigl(\tfrac{p-1}{3}\bigr)!\, B_{(p-1)/9} \pmod p`$ and $`S_p < p/2`$. The theta side gives the cube, which fixes the sign. Where $`S_p = 0`$, the second line of (21) is known only up to a cube root of unity. The (15) line of (18) is open where $`t_p = t'_p = 0`$: at $`p = 271`$ below 1,600.
 
 ## 3. Open questions

@@ -96,3 +96,17 @@ The third branch is itself a Taylor expansion, of $`\eta^3`$ at $`\tau_1 = (-1 +
 - With (47), the [proof](../proofs/cubic.md#the-t-congruence-of-23) of the $`T`$ congruence of (23) follows that of (22). $`\eta^3`$ at $`z_V = 3\tau_R/p^2`$, of discriminant $`-27`$, takes the place of $`\eta`$ at a point of discriminant $`-3`$. $`\sigma`$ comes from the multiplier of $`\eta`$ and the Hasse invariant of 27a4.
 
 - Rosu treats $`y^2 = x^3 + 16D^2\alpha^3`$ over $`\mathbb{Q}(\omega)`$ with $`(D, 6\alpha) = 1`$. Over $`\mathbb{Q}(\omega)`$ these curves are $`y^2 = x^3 \pm 16p`$, which needs $`p \mid D`$ and $`p \mid \alpha`$.
+
+At squarefree $`n`$, (22) and (23) are one law. Let every prime of $`n`$ be $`\equiv 1 \pmod{18}`$, $`\pi_p`$ primary of norm $`p`$, $`\bar\pi_1 = \prod_p \bar\pi_p`$, and $`b'`$ as in (183) with $`b' \equiv 9 \pmod{36}`$. Let $`\varphi = \prod_p (\cdot/\pi_p)_6^{a_p}`$ with $`a_p \in \{1, 5\}`$ and $`\bar\varphi = \prod_p (\cdot/\pi_p)_6^{6 - a_p}`$. Let $`U_\varphi`$ be $`R_\varphi`$ with $`c = 9`$ at even $`\varphi`$ and $`V_\varphi`$ with $`c = 4`$ at odd $`\varphi`$, summed over $`k \bmod n`$. Then
+
+```math
+\begin{aligned}
+\text{(184)}\quad & S_\varphi = \frac{|U_\varphi|^2}{c \prod_p p^{a_p/6}}, \qquad U_\varphi^6 = \varepsilon\, c^3 S_\varphi^3 \prod_p \bar\pi_p^{a_p}, \qquad \varepsilon = \prod_{p \equiv 1 \bmod 36} \varepsilon_p \prod_{p \equiv 19 \bmod 36} \sigma_p \\
+& T_\varphi = \frac{U_\varphi U_{\bar\varphi}}{c\, \bar\pi_1} \in \mathbb{Z}, \qquad T_\varphi^2 = S_\varphi S_{\bar\varphi}
+\end{aligned}
+```
+
+- $`\varepsilon_p`$ and $`\sigma_p`$ are the $`\varepsilon`$ of (22) and the $`\sigma`$ of (23) at $`p`$. $`\varphi`$ is odd exactly when an odd number of primes of $`n`$ are $`\equiv 19 \pmod{36}`$.
+- $`S_\varphi`$ is a square and the analytic order of Ш of $`y^2 = x^3 - 432 \prod_p p^{6 - a_p}`$ at even $`\varphi`$, and of $`y^2 = x^3 + 432 \prod_p p^{6 - a_p}`$ at odd $`\varphi`$. As $`\varphi(w_1) = 1`$, (183) gives these $`L`$-values. Rosu's condition $`(D, 6\alpha) = 1`$ excludes these curves, as at a prime.
+- At $`a_p = 2`$, 3 or 4, where $`\varphi`$ is cubic or quadratic at $`p`$, the sixth power keeps its form up to a sign that is not a product of signs at each prime. With the Tamagawa numbers $`c_\ell`$, $`c_0 S_\varphi = Ш \prod c_\ell/\lvert E_{\mathrm{tors}} \rvert^2`$, where $`c_0 = 3`$ at even and 1 at odd $`\varphi`$, so $`S_\varphi`$ is Ш exactly where that ratio is $`c_0`$, as at every $`\varphi`$ of (184).
+- [sexticcomposite.py](../laws/sexticcomposite.py) checks it at 324 $`\varphi`$ of 78 $`n`$ up to 151,183, with Ш by PARI at 88, and the Tamagawa relation at 84 mixed $`\varphi`$ of four $`n`$.

@@ -1,0 +1,15 @@
+78 n: 75 with two primes below 30,000 and 3 with three, up to 151,183; 324 φ, 180 odd
+S_φ a square at 324 of 324; the analytic order of Ш by PARI at 88 of the 88 below 10,000, the other curve (control) at 0 of 70
+U_φ⁶ = ε·c³·S³·∏π̄_p^(a_p) at 282 of the 282 with S_φ ≠ 0; −ε (control) at 0, π_p for π̄_p (control) at 0 of 282, b′ moved by 6n² (control) at 0 of 159 odd φ
+T_φ an integer with T² = S_φ·S_φ̄ at 324 of 324; with π₁ (control) an integer at 0
+c₀·S_φ = Ш·∏c_ℓ/|E_tors|² at 88 of the 88 below 10,000
+beyond the law, a_p = 2, 3 or 4 at some prime of n = 703, 1387, 2413 and 2701, 84 φ: c₀·S_φ = Ш·∏c_ℓ/|E_tors|² at 84, S_φ = Ш at 47 and a square at 63; the sixth power ±c³·S³·∏π̄_p^(a_p) at 64 of the 64 with S_φ ≠ 0
+  n = 703 = [19, 37]: S_φ squares at 4 of 4, Ш at 4 of 4, sixth powers at 4 of 4, T at 4 of 4
+  n = 1387 = [19, 73]: S_φ squares at 4 of 4, Ш at 4 of 4, sixth powers at 4 of 4, T at 4 of 4
+  n = 2071 = [19, 109]: S_φ squares at 4 of 4, Ш at 4 of 4, sixth powers at 3 of 3, T at 4 of 4
+  n = 2413 = [19, 127]: S_φ squares at 4 of 4, Ш at 4 of 4, sixth powers at 2 of 2, T at 4 of 4
+  n = 3097 = [19, 163]: S_φ squares at 4 of 4, Ш at 4 of 4, sixth powers at 4 of 4, T at 4 of 4
+  n = 3439 = [19, 181]: S_φ squares at 4 of 4, Ш at 4 of 4, sixth powers at 3 of 3, T at 4 of 4
+real 63.19
+user 226.75
+sys 14.33
