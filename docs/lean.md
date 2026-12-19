@@ -15,6 +15,7 @@ Lean does not check that a theorem's hypotheses can be met together; if nothing 
 - Cubic: the hypotheses of the Poisson phase step hold at $`p = 13`$; those of (47) hold in $`\mathbb{Z}`$ with the zero derivation.
 - Congruent: no model of `Jacobi`, which would be a proof of quadratic reciprocity. [jacobi.py](../proofs/multiplier/jacobi.py) tests its seven formal statements against the symbol built from Legendre symbols, each with a corrupted copy that fails, the four laws of `GSym` against $`(\mathrm{Re}\,\alpha + r\, \mathrm{Im}\,\alpha / n)`$ with $`r \equiv -x/y \pmod n`$, the three laws of `QSym` against Euler's criterion mod $`\pi`$, and the four laws of `WSym` against $`(\alpha_a + w\, \alpha_b / p)`$ with $`w \equiv -a/b \pmod p`$.
 - Sqrt2: the same `Jacobi`. Part 5 of [jacobi.py](../proofs/multiplier/jacobi.py), [phase158.py](../proofs/sqrt-2/phase158.py), [phase158n3.py](../proofs/sqrt-2/phase158n3.py), [phase159.py](../proofs/sqrt-2/phase159.py), [phase163.py](../proofs/sqrt-2/phase163.py), [phase164.py](../proofs/sqrt-2/phase164.py) and [division160.py](../proofs/sqrt-2/division160.py) test the statements of (157)–(160) and (162)–(164) as Lean states them, and [roots161.py](../proofs/sqrt-2/roots161.py) the table of Law161 against the congruence it encodes, at 912 pairs.
+- Sqrt7/Law186: the same `Jacobi`. [sqrt7_division.py](../laws/sqrt7_division.py) tests the statement of `law186_symbol` as Lean states it, at 16,050 coprime $`(x, y)`$.
 - Inert2: the hypotheses of the phase step hold at $`m = 3`$, the model of `line_phase_sign`, and those of the weight at $`m = 1`$.
 - Gaussian: the hypotheses of the phases hold at $`m = 5`$, the models of `phase_odd_x` and `phase_even_sign`, and those of both cancellations at `cancel_models`.
 - GaussianTau: the hypotheses of `odd_weight`, `tau_phase`, `tau_mod4` and `tau_parities` hold at every line of three $`(N, b)`$ with $`b`$ even, by `tau_models`.
@@ -82,6 +83,10 @@ Shimura's transformation formula and its form for $`\theta_0(z) - \theta_0(4z)`$
 ## Law (182)
 
 [Hex182.lean](../lean/ThetaLaws/Hex182.lean) maps each theorem to its step of the (182) section of [composite-19.md](../proofs/composite-19.md#law-182): the class $`j(\beta) \equiv k \pmod 3`$ on the line and the rotation by $`\omega`$, Lipschitz's coefficients and Hecke's constants exactly in $`\mathbb Z[\omega]`$, the coefficients of $`B`$ and $`B_1`$ for $`N \le 200`$ and the vanishing of $`E_0`$, $`E^{16}_1`$ and $`E^{16}_2`$ for $`N \le 300`$, and the norm, classes and phase $`i^{(2x-1)M^2}`$ of the Poisson step at $`\tau'`$. `models` checks the hypotheses of the phase at every line of four $`n`$. [lean_hex182.txt](../results/lean_hex182.txt) has the axioms, the build time and sixteen mutants, each of which fails.
+
+## Law (186)
+
+[Sqrt7/Law186.lean](../lean/ThetaLaws/Sqrt7/Law186.lean) proves Step 5 of [sqrt-7-division.md](../proofs/sqrt-7-division.md): $`(a/7) = 1`$ at $`a \equiv 1, 2, 4 \pmod 7`$, $`(7/\lvert a \rvert) = \chi_{-4}(a)`$ for such odd $`a`$ by reciprocity, and $`(xy/n) = \chi_{-4}(x + y)`$ at $`n = x^2 + 7y^2`$ odd with $`\gcd(x, y) = 1`$, $`y \ne 0`$ and $`(x/7) = 1`$. The laws of the Jacobi symbol are the hypothesis `Jacobi` of Sqrt2; the formal group, Deuring's theorem and the Grössencharakter are cited. [lean_law186.txt](../results/lean_law186.txt) has the axioms, the build time and six mutants, each of which fails.
 
 ## Law (183)
 

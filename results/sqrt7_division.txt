@@ -1,0 +1,16 @@
+# E = y² = x³ − 35x − 98; period lattice Ω O_K, Ω = ω₂θ/2, to 3e-77
+326 prime n below 5,000, 652 (n, λ)
+  λ Π (x(P) − 7) = χ₋₄(x + y)(4√−7)^m at 652 of 652
+  λ Π (x(P) − e) = χ₋₄(x + y)(θ̄²√−7)^m at 652 of 652
+  λ Π (x(P) − ē) = χ₋₄(x + y)(θ²√−7)^m at 652 of 652
+  controls: λ̄ for λ 0, no χ₋₄(x + y) 0 of the 333 where it is −1, θ² for θ̄² 0
+93 composite n below 5,000, 372 (n, λ)
+  λ Π (x(P) − 7) = χ₋₄(x + y)(4√−7)^m at 372 of 372
+  λ Π (x(P) − e) = χ₋₄(x + y)(θ̄²√−7)^m at 372 of 372
+  λ Π (x(P) − ē) = χ₋₄(x + y)(θ²√−7)^m at 372 of 372
+  controls: λ̄ for λ 0, no χ₋₄(x + y) 0 of the 188 where it is −1, θ² for θ̄² 0
+ψ((λ)) = λ: a_p = 2x at 1126 of 1126 primes below 20,000; control −2x 0
+(xy/n) = χ₋₄(x + y) at 16050 of 16050 coprime (x, y), |x|, |y| ≤ 150; control (x/7) = −1 0 of 16050
+real 44.90
+user 44.02
+sys 0.22

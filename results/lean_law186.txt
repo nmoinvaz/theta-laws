@@ -1,0 +1,21 @@
+# lean/ThetaLaws/Sqrt7/Law186.lean: build timing and axioms
+
+Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Elaborated on its own,
+`cd lean && lake env lean ThetaLaws/Sqrt7/Law186.lean`, on an M5 with 10 cores, at load average 3.55 2.98 5.38
+from other work:
+
+| Module | Content | Wall | CPU | Peak memory |
+|---|---|---|---|---|
+| Sqrt7/Law186 | (186): (a/7) = 1 at a ≡ 1, 2, 4 (mod 7), (7/abs a) = χ₋₄(a) by reciprocity, and (xy/n) = χ₋₄(x + y) at n = x² + 7y² | 7.7 s | 10.2 s | 1.3 GB |
+
+Axioms (`#print axioms`):
+
+| Theorem | Axioms |
+|---|---|
+| qr7, coprime_seven, natAbs_mod7, seven_sym | propext, Quot.sound |
+| law186_symbol | propext, Classical.choice, Quot.sound |
+
+Mutants, each in a copy of the module: χ₋₄(x - y) and χ₋₄(x) for χ₋₄(x + y), x ≡ 3, 5, 6 for x ≡ 1, 2, 4 (mod 7),
+x² + 3y² for x² + 7y², 3 for 2 among the residues of qr7, and -χ₋₄(a) in seven_sym. All six fail to compile:
+χ₋₄(x - y) and seven_sym at omega, χ₋₄(x) at a split, the residues at qr7's type, x² + 3y² and qr7's residues at a
+rewrite.
