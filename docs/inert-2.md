@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md). What is proved, what is checked, the controls and the scripts are on [status2.md](status2.md).
 
-(177) carries (176) to the five fields of class number 1 where 2 is inert: $`L(1)`$ of the curve of conductor $`d^2`$, twisted by any ring class character of conductor $`n`$ with $`n`$ odd and built from split primes, is $`|\vartheta|^2`$ at one CM point, with the weights $`(-4/k)`$ of the fourth line of (19). (187) gives the products of the $`\lambda`$-division values of $`\wp'^2`$ on the curve of conductor $`d^2`$, with their sign, at these fields and at $`d = 7`$.
+(177) carries (176) to the five fields of class number 1 where 2 is inert: $`L(1)`$ of the curve of conductor $`d^2`$, twisted by any ring class character of conductor $`n`$ with $`n`$ odd and built from split primes, is $`|\vartheta|^2`$ at one CM point, with the weights $`(-4/k)`$ of the fourth line of (19). (187) gives the products of the $`\lambda`$-division values of $`\wp'^2`$ on the curve of conductor $`d^2`$, with their sign, at these fields and at $`d = 7`$. (189) gives the square of the theta value of (177) with the sign of (187).
 
 Let $`d = 11`$, 19, 43, 67 or 163 and $`K = \mathbb Q(\sqrt{-d})`$, so $`d \equiv 3 \pmod 8`$ and 2 is inert in $`K`$. $`E`$ is the curve of conductor $`d^2`$ with complex multiplication by $`\mathcal O_K`$:
 
@@ -40,3 +40,15 @@ Let $`A(d)`$ be [Gross's](https://link.springer.com/book/10.1007/BFb0096754) cur
 - At $`d = 7`$, 2 splits and (187) is the product of the three lines of (186).
 - Checked at all 4,832 pairs $`(n, \lambda)`$ below 3,000 over the six fields, 1,258 prime $`n`$ and 541 composite, to 40 digits. $`\bar\lambda`$ for $`\lambda`$ and $`s = 1`$ each hold nowhere.
 - [Matthews](https://geodesic.mathdoc.fr/item/IM_1979__52_142647) and [Asai](https://arxiv.org/abs/0707.3711) give such products over $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(i)`$. No source found gives (187).
+
+With the $`\tau`$ and $`\vartheta_\varphi`$ of (177) at $`\varphi = (\cdot/n)`$, $`n \equiv 3 \pmod 4`$, and $`\vartheta_n = \vartheta_\varphi`$, let $`\lambda = (a + c\sqrt{-d})/2`$ be the divisor of $`(b - \sqrt{-d})/2`$ of norm $`n`$ with $`(2a/d) = 1`$, $`\omega`$ the real period of $`A(d)`$, and $`B = Ш \prod c_\ell/\lvert E_{\mathrm{tors}} \rvert^2`$ for $`E^{(-n)}`$. Then, with $`s`$ of (187):
+
+```math
+\text{(189)}\quad \vartheta_n(\tau)^2 = s\, \zeta_8^{b+2}\, \frac{\omega}{\pi\, d^{1/4}}\, B\, \lambda, \qquad \vartheta_n(\tau)^6 \prod_P \wp'(P)^2 = \zeta_8^{3b+6} \Bigl(\frac{\omega}{\pi\, d^{1/4}}\Bigr)^3 B^3\, (d\sqrt{-d})^m
+```
+
+- The sign is $`s`$ of (187), so the product has none, as at $`d = 7`$ on [sqrt-7.md](sqrt-7.md#division-values).
+- No theta constant at $`n = 1`$ serves: there $`\vartheta = 0`$, and the sum over odd $`k`$ at $`(b + \sqrt{-d})/16`$ lies in the cubic extension that holds the 2-torsion. The lattice is $`\Omega\, \mathcal O_K`$ with $`\Omega = i\omega/\sqrt d`$.
+- At $`n \equiv 1 \pmod 4`$, $`\vartheta_n = 0`$.
+- [theta_square.py](../laws/theta_square.py) checks it at 1,279 $`n`$ below 12,000 over the five fields, every $`b`$: $`B`$ an integer at all 8,700 $`(n, b)`$, the law at all 7,980 nonzero, and $`B`$ by PARI at 2,860. $`\bar\lambda`$, $`-1`$, $`s = 1`$ and $`\zeta_8^b`$ hold nowhere.
+- $`\lvert \vartheta_n(\tau) \rvert^2`$ is (177); the phase is checked only. No source found gives it.

@@ -1,0 +1,27 @@
+d = 7 (n ≡ 1 mod 4, E^(n)): 102 primes below 3,000, 130 n with two primes, up to 11,993; 1448 (n, b)
+  B a nonnegative integer at 1448 of 1448, 0 at 252
+  by PARI below 2,500: B = Ш·∏c_ℓ/|E_tors|² at 408 of 408; the other twist (control) at 0 of 408
+  controls at the 1196 nonzero: −1 for the sign at 0, λ̄ for λ at 0 of 1196, the two other units at 0 of 2392
+d = 11 (n ≡ 3 mod 4, E^(−n)): 77 primes below 2,000, 227 n with two primes, up to 11,983; 2124 (n, b)
+  B a nonnegative integer at 2124 of 2124, 0 at 128
+  by PARI below 2,500: B = Ш·∏c_ℓ/|E_tors|² at 812 of 812; the other twist (control) at 0 of 812
+  controls at the 1996 nonzero: −1 for the sign at 0, λ̄ for λ at 0 of 1996, the two other units at 0 of 2994
+d = 19 (n ≡ 3 mod 4, E^(−n)): 80 primes below 2,000, 266 n with two primes, up to 11,911; 2448 (n, b)
+  B a nonnegative integer at 2448 of 2448, 0 at 156
+  by PARI below 2,500: B = Ш·∏c_ℓ/|E_tors|² at 732 of 732; the other twist (control) at 0 of 732
+  controls at the 2292 nonzero: −1 for the sign at 0, λ̄ for λ at 0 of 2292, the two other units at 0 of 3438
+d = 43 (n ≡ 3 mod 4, E^(−n)): 74 primes below 2,000, 207 n with two primes, up to 11,947; 1952 (n, b)
+  B a nonnegative integer at 1952 of 1952, 0 at 320
+  by PARI below 2,500: B = Ш·∏c_ℓ/|E_tors|² at 528 of 528; the other twist (control) at 0 of 528
+  controls at the 1632 nonzero: −1 for the sign at 0, λ̄ for λ at 0 of 1632, the two other units at 0 of 2448
+d = 67 (n ≡ 3 mod 4, E^(−n)): 78 primes below 2,000, 153 n with two primes, up to 11,899; 1536 (n, b)
+  B a nonnegative integer at 1536 of 1536, 0 at 52
+  by PARI below 2,500: B = Ш·∏c_ℓ/|E_tors|² at 492 of 492; the other twist (control) at 0 of 492
+  controls at the 1484 nonzero: −1 for the sign at 0, λ̄ for λ at 0 of 1484, the two other units at 0 of 2226
+d = 163 (n ≡ 3 mod 4, E^(−n)): 74 primes below 2,000, 43 n with two primes, up to 11,819; 640 (n, b)
+  B a nonnegative integer at 640 of 640, 0 at 64
+  by PARI below 2,500: B = Ш·∏c_ℓ/|E_tors|² at 296 of 296; the other twist (control) at 0 of 296
+  controls at the 576 nonzero: −1 for the sign at 0, λ̄ for λ at 0 of 576, the two other units at 0 of 864
+real 413.11
+user 1644.23
+sys 48.00
