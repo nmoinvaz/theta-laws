@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md). What is proved and checked is on [status.md](status.md) and [status2.md](status2.md).
 
-The 187 laws fall into eleven families. In each family one shape recurs over fields, curves and characters, and most of its laws share one proof. This page gives each family's shape, its most general laws, and the laws they contain. A contained law is a case of a more general one, but it keeps its number, as later laws, scripts and proofs cite it.
+The 188 laws fall into eleven families. In each family one shape recurs over fields, curves and characters, and most of its laws share one proof. This page gives each family's shape, its most general laws, and the laws they contain. A contained law is a case of a more general one, but it keeps its number, as later laws, scripts and proofs cite it.
 
 ## 1. L(1) as one theta square
 
@@ -52,7 +52,7 @@ The theta value is a root of unity or residue symbol, times a theta constant at 
 
 | Field | Trivial character | Square root, sign included | Elliptic product |
 |---|---|---|---|
-| $`\mathbb Q(i)`$ | (2) | (3), (4); (24), (25) at a quartic $`\varphi`$, (185) at every even $`\varphi`$ of squarefree $`n`$ | (1) |
+| $`\mathbb Q(i)`$ | (2) | (3), (4); (24), (25) at a quartic $`\varphi`$, (185) at every even $`\varphi`$ of squarefree $`n`$, (188) at every $`\varphi`$ | (1) |
 | $`\mathbb Q(\sqrt{-3})`$ | (8) | (28) at a prime, (30) at squarefree $`n`$, (31) | (7) |
 | $`x^3 + y^3`$ | | (13), (14), (21); (22), (23) at a sextic $`\varphi`$, (184) at every $`\varphi`$ of squarefree $`n`$ | |
 | $`\mathbb Q(\sqrt{-2})`$ | (157) | (158) | (160)–(162) |
@@ -61,6 +61,7 @@ The theta value is a root of unity or residue symbol, times a theta constant at 
 | Every CM curve, at a prime | | (52), (53), (55), (58): $`\lvert L(\varphi, 1) \rvert`$ as the integers $`H`$, $`U`$, $`n`$, $`W`$ | |
 
 - (184) contains (22) and (23). Its sign is the product of theirs at the primes where $`\varphi`$ is sextic or quadratic, $`-1`$ at each prime where it is cubic, and the Jacobi symbol between the two sets of primes. (185) contains (24) and (25). Each further prime where $`\varphi`$ is quartic multiplies the fourth power by $`-4`$, and each where it is quadratic by 4 and the same Jacobi symbol.
+- (188) is a second fourth power for the $`L`$-values of (185), at the point of (178), and the only one at odd $`\varphi`$, where $`\vartheta_\varphi = 0`$. Its sign is that of (185) times $`i^b`$, and it adds the twists $`y^2 = x^3 + 2Dx`$.
 - (161) follows from (160) and (162), and adds one sign.
 - (186) is (160) over $`\mathbb Q(\sqrt{-7})`$, at all three 2-torsion points. As no unit enters, its sign $`\chi_{-4}(x + y)`$ is the whole content.
 - (187) is the product of the three lines of (186) at $`d = 7`$, and the same product at the five fields where 2 is inert, where the single lines leave $`K`$. Its sign is $`(d \cdot ac/n)`$ at all six.
@@ -125,5 +126,5 @@ Central values at different weights, linked mod powers of $`p`$: (48)–(50) for
 Where a family covers some fields and not others:
 
 - Family 1 has every quadratic twist of 2-power conductor at $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-2})`$, $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(\sqrt{-7})`$. That is four curves at $`\mathbb Q(i)`$, with the quartic twists, two at $`\mathbb Q(\sqrt{-2})`$, where the twist by $`-8`$ is that of the field, four at $`\mathbb Q(\sqrt{-3})`$ with (181), and (179) at $`\mathbb Q(\sqrt{-7})`$, where 2 splits. Over $`\mathbb Q(\sqrt{-3})`$ the cubic twists by 2 are $`y^2 = x^3 + 4`$ and $`y^2 = x^3 + 16`$, which is $`x^3 + y^3 = 1`$. (182) gives the first at $`\Phi(w) = 1`$ and $`\omega^2`$, and $`L = 0`$ at $`\omega`$. The second has $`L = 0`$ at $`\Phi(w) \ne 1`$ by (182), and its line at $`\Phi(w) = 1`$ is (183), at every $`N`$ by (180). At the five inert fields one curve has a line. There the twists by $`-4`$, 8 and $`-8`$ are $`E \otimes \Phi`$ with $`\Phi`$ a ring class character of conductor $`2^a n`$, as $`\chi_D \circ N`$ is trivial on $`\mathbb Z`$. [inerttwists.py](../laws/inerttwists.py) finds no line for them at $`d = 11`$ and 19: at no $`\tau = (b + jn^2 + \sqrt{-d})/(2^e n^2)`$ with $`e \le 8`$ do the theta sums over $`k \bmod 8`$ match their lines, while those of (177) match to $`10^{-15}`$.
-- Family 2 at every character: the signs are known at quadratic $`\varphi`$, at every even $`\varphi`$ of order dividing 4 at each prime $`\equiv 1 \pmod 4`$ by (185), and at every $`\varphi`$ of order dividing 6 at each prime $`\equiv 1 \pmod 6`$ by (184). At odd $`\varphi`$ of order 4, from an odd number of quartic primes $`\equiv 5 \pmod 8`$, $`\vartheta_\varphi = 0`$ and the sign is open. Families 1 and 5 give only $`\lvert \theta \rvert^2`$ elsewhere.
+- Family 2 at every character: the signs are known at quadratic $`\varphi`$, at every $`\varphi`$ of order dividing 4 at each prime $`\equiv 1 \pmod 4`$ by (185) and (188), odd $`\varphi`$ included, and at every $`\varphi`$ of order dividing 6 at each prime $`\equiv 1 \pmod 6`$ by (184). Families 1 and 5 give only $`\lvert \theta \rvert^2`$ elsewhere.
 - Family 2's elliptic products exist at all nine fields of class number 1: (1), (7), (160)–(162), (186) and (187). At $`\mathbb Q(\sqrt{-7})`$ and the five fields where 2 is inert, (176) and (177) give only $`\lvert \theta_\varphi \rvert^2`$; at the $`\tau`$ of (176) the arguments of $`\theta_p(\tau)^2`$ and $`\theta_p(\tau)/\theta(\tau)`$ change with $`b`$ and are not multiples of $`\pi/8`$ at the split $`p < 200`$. Family 6 gives the sign over $`\mathbb Q(\sqrt{-7})`$ at the quadratic twists, by (51), from other theta sums.

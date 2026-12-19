@@ -1,0 +1,27 @@
+973 n: 147 primes below 2000, 820 n with two primes below 30,000 and 6 with three, up to 110,449
+
+b odd, even φ: 4197 values
+  B an integer at 4197 of 4197
+  by PARI below 10,000: B = Ш·∏c_ℓ/|E_tors|² of y² = x³ − Dx at 1885 of 1885; the curve of φ̄ (control) at 0 of 568
+  the fourth power at 1471 of the 1471 with B ≠ 0; −1 for the sign (control) at 0, π̄_p for π_p (control) at 0 of 1471, (−1)^ω for ε_φ (control) at 0 of 265
+
+b odd, odd φ: 3786 values
+  B an integer at 3786 of 3786
+  by PARI below 10,000: B = Ш·∏c_ℓ/|E_tors|² of y² = x³ − Dx at 1814 of 1814; the curve of φ̄ (control) at 0 of 1610
+  the fourth power at 1684 of the 1684 with B ≠ 0; −1 for the sign (control) at 0, π̄_p for π_p (control) at 0 of 1684, (−1)^ω for ε_φ (control) at 0 of 394
+  B = 0 at φ or at φ̄: 3786 of 3786
+
+b even, even φ: 4197 values
+  B an integer at 4197 of 4197
+  by PARI below 10,000: B = Ш·∏c_ℓ/|E_tors|² of y² = x³ + 2Dx at 1885 of 1885; the curve of φ̄ (control) at 0 of 1102
+  the fourth power at 3715 of the 3715 with B ≠ 0; −1 for the sign (control) at 0, π̄_p for π_p (control) at 0 of 3715, (−1)^ω for ε_φ (control) at 0 of 622
+  1 for (−1)^(b/2)·(2/n) (control) at 0 of 1905
+
+b even, odd φ: 3786 values
+  B an integer at 3786 of 3786
+  by PARI below 10,000: B = Ш·∏c_ℓ/|E_tors|² of y² = x³ + 2Dx at 1814 of 1814; the curve of φ̄ (control) at 0 of 1490
+  the fourth power at 3412 of the 3412 with B ≠ 0; −1 for the sign (control) at 0, π̄_p for π_p (control) at 0 of 3412, (−1)^ω for ε_φ (control) at 0 of 905
+  1 for (−1)^(b/2)·(2/n) (control) at 0 of 1794
+real 427.93
+user 2519.14
+sys 164.85

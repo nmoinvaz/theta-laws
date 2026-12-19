@@ -109,3 +109,21 @@ For a character $`\varphi`$ of $`(\mathbb Z/n)^\times`$ nontrivial at each prime
 - $`y^2 = x^3 - 2x`$ has rank 1, and each of its lines vanishes.
 - The proof is that of (177), line by line ([gaussian-lines.md](../proofs/gaussian-lines.md)). Over $`k \equiv l \equiv 1 \pmod 4`$ the odd frequencies of the Poisson sum cancel in pairs, and the rest run over the ideal of norm $`n`$ over $`b + i`$. The parity of $`b`$ decides whether the phase carries $`(-1)^t`$. The line sums expand by Lipschitz as $`\Theta(z/2)`$, 0, $`\Theta(z/2 + \tfrac12)`$ and $`\Theta(z + \tfrac12)`$ at $`\kappa = 0, 1, 2, 3`$.
 - [Guo, Ye and Yin](https://arxiv.org/abs/2505.13133) give $`\varphi = (\cdot/n)`$ for $`E_n`$ and $`E_{2n}`$. No source found gives (178).
+
+## Fourth powers at every character
+
+(185) gives the fourth power of $`\vartheta_\varphi`$ at even $`\varphi`$ only, as $`\vartheta_\varphi = 0`$ at odd $`\varphi`$. The $`S_\varphi(w)`$ of (178) has a fourth power at every $`\varphi`$, on both lines with a nonzero $`L`$-value. With $`n`$, $`b`$, $`\pi_p`$, $`\varphi`$ and $`\varepsilon_\varphi`$ as in (185), $`b`$ of either parity, $`w = (b + i)/(16n^2)`$ and $`D = \prod_p p^{a_p}`$:
+
+```math
+\begin{aligned}
+\text{(188)}\quad & B = \frac{|S_\varphi(w)|^2}{2\sqrt2\, \theta_3(i)^2 \prod_p p^{(4 - a_p)/4}} \in \mathbb Z, \qquad S_\varphi(w)^4 = 8\, i^b\, \varepsilon_\varphi\, \theta_3(i)^4\, B^2 \prod_p \pi_p^{4 - a_p} \qquad (b \text{ odd}) \\
+& B = \frac{2^{1/4}\, |S_\varphi(w)|^2}{\theta_3(i)^2 \prod_p p^{(4 - a_p)/4}} \in \mathbb Z, \qquad \sqrt2\, S_\varphi(w)^4 = (-1)^{b/2} \Bigl(\frac{2}{n}\Bigr) \varepsilon_\varphi\, \theta_3(i)^4\, B^2 \prod_p \pi_p^{4 - a_p} \qquad (b \text{ even})
+\end{aligned}
+```
+
+- $`B = Ш \prod c_\ell/\lvert E_{\mathrm{tors}} \rvert^2`$ for $`y^2 = x^3 - Dx`$ at $`b`$ odd and for $`y^2 = x^3 + 2Dx`$ at $`b`$ even. At even $`\varphi`$ and $`b`$ odd, $`B = 2^{\omega-1} S`$ with the $`S`$ of (185), but (188) is a second fourth power, at another point.
+- The sign is that of (185) times $`i^b`$, or times $`(-1)^{b/2}(2/n)`$. Moving $`b`$ by $`2n^2`$ multiplies $`S_\varphi(w)^4`$ by $`-1`$, and both factors flip with it.
+- At odd $`\varphi`$ and $`b`$ odd, at most one of $`\varphi`$ and $`\bar\varphi`$ has $`B \ne 0`$, so the $`U`$ of (185) is 0. At $`b`$ even both can be nonzero, and the phase of $`S_\varphi(w)\, S_{\bar\varphi}(w)`$ is not fixed by $`b \bmod 32`$, $`n \bmod 16`$ and the $`a_p`$.
+- Example: at $`n = 37`$ and $`a_p = 3`$, $`\varphi`$ is odd, $`B = Ш = 9`$ for $`y^2 = x^3 - 37^3x`$, and $`S_\varphi(w)^4 = -8\, i^b\, \theta_3(i)^4 \cdot 81\, \pi_{37}`$.
+- [quarticlines.py](../laws/quarticlines.py) checks it at the 973 $`n`$ of (185), at every $`\varphi`$ and both parities of $`b`$: 10,282 nonzero values, with Ш and the Tamagawa numbers by PARI at 7,398.
+- The $`L`$-values are those of (178). The signs are checked only. No source found gives them; [Rodriguez Villegas](https://frvillegas.github.io/pdf/frv-duke-square-root-2.pdf) gives square roots at characters $`\varepsilon(\alpha)\alpha^{2k-1}`$, not at quartic twists.
