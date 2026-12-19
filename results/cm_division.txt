@@ -1,0 +1,21 @@
+d = 7: A(d) = [1, -1, 0, -2, -1], conductor 49, Δ = -343; lattice Ω O_K to 9e-97
+  210 prime and 48 composite n below 3,000, 612 (n, λ): λ³ Π ℘'(P)² = (d·ac/n)(d√−d)^m at 612, the closed form at 612; controls λ̄ 0, s = 1 0 of the 312 where s = −1
+  a_p = a (2a/d) at 1126 of 1126 split primes below 20,000, control −a 0; closed form of (d·ac/n) at 1296 of 1296 coprime (a, c), control (2a/d) = −1 0 of 1296
+d = 11: A(d) = [0, -1, 1, -7, 10], conductor 121, Δ = -1331; lattice Ω O_K to 9e-97
+  209 prime and 177 composite n below 3,000, 1210 (n, λ): λ³ Π ℘'(P)² = (d·ac/n)(d√−d)^m at 1210, the closed form at 1210; controls λ̄ 0, s = 1 0 of the 610 where s = −1
+  a_p = a (2a/d) at 1126 of 1126 split primes below 20,000, control −a 0; closed form of (d·ac/n) at 4058 of 4058 coprime (a, c), control (2a/d) = −1 0 of 4058
+d = 19: A(d) = [0, 0, 1, -38, 90], conductor 361, Δ = -6859; lattice Ω O_K to 0e+00
+  211 prime and 149 composite n below 3,000, 1082 (n, λ): λ³ Π ℘'(P)² = (d·ac/n)(d√−d)^m at 1082, the closed form at 1082; controls λ̄ 0, s = 1 0 of the 540 where s = −1
+  a_p = a (2a/d) at 1117 of 1117 split primes below 20,000, control −a 0; closed form of (d·ac/n) at 4182 of 4182 coprime (a, c), control (2a/d) = −1 0 of 4182
+d = 43: A(d) = [0, 0, 1, -860, 9707], conductor 1849, Δ = -79507; lattice Ω O_K to 2e-96
+  207 prime and 97 composite n below 3,000, 806 (n, λ): λ³ Π ℘'(P)² = (d·ac/n)(d√−d)^m at 806, the closed form at 806; controls λ̄ 0, s = 1 0 of the 416 where s = −1
+  a_p = a (2a/d) at 1117 of 1117 split primes below 20,000, control −a 0; closed form of (d·ac/n) at 4310 of 4310 coprime (a, c), control (2a/d) = −1 0 of 4310
+d = 67: A(d) = [0, 0, 1, -7370, 243528], conductor 4489, Δ = -300763; lattice Ω O_K to 4e-96
+  221 prime and 60 composite n below 3,000, 682 (n, λ): λ³ Π ℘'(P)² = (d·ac/n)(d√−d)^m at 682, the closed form at 682; controls λ̄ 0, s = 1 0 of the 338 where s = −1
+  a_p = a (2a/d) at 1118 of 1118 split primes below 20,000, control −a 0; closed form of (d·ac/n) at 4338 of 4338 coprime (a, c), control (2a/d) = −1 0 of 4338
+d = 163: A(d) = [0, 0, 1, -2174420, 1234136692], conductor 26569, Δ = -4330747; lattice Ω O_K to 0e+00
+  200 prime and 10 composite n below 3,000, 440 (n, λ): λ³ Π ℘'(P)² = (d·ac/n)(d√−d)^m at 440, the closed form at 440; controls λ̄ 0, s = 1 0 of the 212 where s = −1
+  a_p = a (2a/d) at 1118 of 1118 split primes below 20,000, control −a 0; closed form of (d·ac/n) at 4398 of 4398 coprime (a, c), control (2a/d) = −1 0 of 4398
+real 117.52
+user 117.07
+sys 0.24

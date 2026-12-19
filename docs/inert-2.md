@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md). What is proved, what is checked, the controls and the scripts are on [status2.md](status2.md).
 
-(177) carries (176) to the five fields of class number 1 where 2 is inert: $`L(1)`$ of the curve of conductor $`d^2`$, twisted by any ring class character of conductor $`n`$ with $`n`$ odd and built from split primes, is $`|\vartheta|^2`$ at one CM point, with the weights $`(-4/k)`$ of the fourth line of (19).
+(177) carries (176) to the five fields of class number 1 where 2 is inert: $`L(1)`$ of the curve of conductor $`d^2`$, twisted by any ring class character of conductor $`n`$ with $`n`$ odd and built from split primes, is $`|\vartheta|^2`$ at one CM point, with the weights $`(-4/k)`$ of the fourth line of (19). (187) gives the products of the $`\lambda`$-division values of $`\wp'^2`$ on the curve of conductor $`d^2`$, with their sign, at these fields and at $`d = 7`$.
 
 Let $`d = 11`$, 19, 43, 67 or 163 and $`K = \mathbb Q(\sqrt{-d})`$, so $`d \equiv 3 \pmod 8`$ and 2 is inert in $`K`$. $`E`$ is the curve of conductor $`d^2`$ with complex multiplication by $`\mathcal O_K`$:
 
@@ -26,3 +26,17 @@ Its Hecke character is $`\varepsilon(\beta)\, \beta`$ with $`\varepsilon((a + c\
 - With weight 1, as in (176), $`\pi\, |\theta_\varphi(\tau)|^2/(d^{1/4} n)`$ matches $`L(E \otimes \varphi, 1)`$ at no character. At $`\tau = (b + \sqrt{-d})/(2n^2)`$ the Poisson sum of $`\theta_\varphi`$ runs over a lattice of discriminant $`-4d`$, of class number 3, whose theta series has a cusp form part.
 - The constant is $`d^{1/4}`$, as $`28^{1/4}`$ is in (176) and $`12^{1/4}`$ in the fourth line of (19).
 - [Rodriguez Villegas and Yang](https://people.math.wisc.edu/~tonghaiyang/center.pdf) need every prime over 2 split, so their Theorem 3.2 stops at $`d = 7`$. [Hopkins](https://arxiv.org/abs/1005.1240) writes $`L(E^{(-N)}, 1)`$ at a split prime $`N \equiv 3 \pmod 4`$, the case $`\varphi = (\cdot/N)`$, as a sum over split-CM points in genus 2. No source found gives (177).
+
+## Division values
+
+Let $`A(d)`$ be [Gross's](https://link.springer.com/book/10.1007/BFb0096754) curve over $`\mathbb Q`$ with CM by $`\mathcal O_K`$, of conductor $`d^2`$ and minimal discriminant $`\Delta = -d^3`$, at $`d = 7, 11, 19, 43, 67, 163`$, and $`\wp`$ the Weierstrass function of the period lattice $`\Omega\,\mathcal O_K`$ of its minimal model. Let $`\lambda = (a + c\sqrt{-d})/2`$ be primitive of odd squarefree norm $`n`$ prime to $`d`$, with $`(2a/d) = 1`$, $`m = (n - 1)/2`$, and let $`P`$ run over the $`m`$ classes of $`(E[\lambda] \setminus 0)/\pm`$. Then
+
+```math
+\text{(187)}\quad \lambda^3 \prod_P \wp'(P)^2 = s\, (d\sqrt{-d})^m, \qquad s = \Bigl(\frac{d\, ac}{n}\Bigr) = \begin{cases} \chi_{-4}(x - y) & a = 2x, \ c = 2y \\ -\chi_{-4}(a) & a, c \text{ odd}, \ n \equiv 1 \pmod 4 \\ \chi_{-4}(c) & a, c \text{ odd}, \ n \equiv 3 \pmod 4 \end{cases}
+```
+
+- Where 2 is inert, $`\lambda`$ permutes the three 2-torsion points, which lie in a cubic extension of $`K`$, so no single one gives a product in $`K`$ as in (160) or (186). Their product $`\prod_e (\wp(P) - e) = \wp'(P)^2/4`$ does: its fourth power is $`\Delta^{2m}`$ at every $`\lambda`$, and $`\sqrt\Delta = d\sqrt{-d}`$.
+- (187) is proved on [class-one-division.md](../proofs/class-one-division.md) by the steps of (160), and its closed form in Lean. For either sign of $`\lambda`$ the sign is $`(2a/d)\, s`$, as $`\psi((\lambda)) = (2a/d)\, \lambda`$.
+- At $`d = 7`$, 2 splits and (187) is the product of the three lines of (186).
+- Checked at all 4,832 pairs $`(n, \lambda)`$ below 3,000 over the six fields, 1,258 prime $`n`$ and 541 composite, to 40 digits. $`\bar\lambda`$ for $`\lambda`$ and $`s = 1`$ each hold nowhere.
+- [Matthews](https://geodesic.mathdoc.fr/item/IM_1979__52_142647) and [Asai](https://arxiv.org/abs/0707.3711) give such products over $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(i)`$. No source found gives (187).

@@ -1,0 +1,21 @@
+# lean/ThetaLaws/ClassOne/Law187.lean: build timing and axioms
+
+Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Elaborated on its own,
+`cd lean && lake env lean ThetaLaws/ClassOne/Law187.lean`, on an M5 with 10 cores, at load average 3.65 2.99 3.86
+from other work:
+
+| Module | Content | Wall | CPU | Peak memory |
+|---|---|---|---|---|
+| ClassOne/Law187 | (187): (d/abs a) = χ₋₄(a) (a/d) by reciprocity, (-d/N) = 1 at MN = u² + dv², (xy/n) = χ₋₄(x + y) at n = x² + dy², and (d·ac/n) in closed form at a, c even and at a, c odd | 7.1 s | 12.6 s | 1.0 GB |
+
+Axioms (`#print axioms`):
+
+| Theorem | Axioms |
+|---|---|
+| d_sym, neg_d, symbol_xy, law187_even, law187_odd | propext, Classical.choice, Quot.sound |
+| mul_mod8 | propext |
+
+Mutants, each in a copy of the module: χ₋₄(x + y) for χ₋₄(x - y) in law187_even; χ₋₄(a) for -χ₋₄(a), and
+n ≡ 3 for n ≡ 1 (mod 4), in law187_odd; d ≡ 7 for d ≡ 3 (mod 8) in law187_odd; (a/d) for χ₋₄(a) (a/d) in d_sym;
+d ≡ 1 for d ≡ 3 (mod 4) in symbol_xy; (d/N) for (-d/N) in neg_d. All seven fail to compile: five at omega, neg_d at
+a type mismatch, and d_sym where simp makes no progress.

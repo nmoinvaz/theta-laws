@@ -11,7 +11,7 @@ Guo, Ye and Yin write the central L-value of the congruent number curves as $`|\
 - [The twists of y² = x³ + 1](docs/hexagonal.md): (7)–(12), (19), (26)–(32), (35), (36), (39), (40), (42), (46), (181) and (182).
 - [x³ + y³ and its twists](docs/cubes.md): sums of two cubes, (13)–(15) and (21), ring class twists, (20) and (183), and sextic twists, (22), (23), (47) and (184).
 - [Q(√−7)](docs/sqrt-7.md): (17), (37), (38), (41), (44), (45), (51), (52), (176), (179) and (186).
-- [Q(√−d) where 2 is inert](docs/inert-2.md): (177), the $`L`$ line of (176) at $`d = 11`$, 19, 43, 67 and 163.
+- [Q(√−d) where 2 is inert](docs/inert-2.md): (177), the $`L`$ line of (176) at $`d = 11`$, 19, 43, 67 and 163, and (187), the division values there.
 - [Q(√−2)](docs/sqrt-2.md): (157)–(175), theta square roots of the twists of $`y^2 = x^3 + 4x^2 + 2x`$, and products of its $`\lambda`$-division values.
 - [Every CM curve over Q](docs/cm.md): (48)–(50) and (53)–(66).
 - [Every CM curve over Q, continued](docs/cm2.md): (67)–(76) and (88)–(92), the next power of 2 and twists by products of primes.
@@ -44,11 +44,12 @@ Guo, Ye and Yin write the central L-value of the congruent number curves as $`|\
 - [Q(√−7)](proofs/sqrt-7-lines.md): law (176), $`L(E \otimes \varphi, 1)`$ of 49a1 at every character as $`|\theta_\varphi|^2`$ at one CM point, by the lines of (19); Rodriguez Villegas and Yang's Theorem 3.2 at the quadratic one.
 - [Q(√−7) at every conductor](proofs/sqrt-7-conductors.md): law (179), (176) at every conductor prime to 7, with lines cut by $`\gcd(u - 1, N)`$; it gives the twists of 49a1 by $`-4`$, 8 and $`-8`$.
 - [Division values over Q(√−7)](proofs/sqrt-7-division.md): law (186), the products of the $`\lambda`$-division values of 49a1 at its three 2-torsion points, by the steps of (160).
+- [Division values at class number 1](proofs/class-one-division.md): law (187), $`\lambda^3 \prod \wp'(P)^2`$ on Gross's curves $`A(d)`$ at $`d = 7`$, 11, 19, 43, 67 and 163, by the steps of (160) at the product over the 2-torsion.
 - [Every conductor](proofs/power-lines.md): law (180), the $`L`$ lines of (19), (158), (177), (178), (181), (182) and (183) at every odd conductor built from split primes, prime powers included, by the same lines.
 - [2 inert](proofs/inert-2-lines.md): law (177), the same at the five fields of class number 1 where 2 is inert, by the lines of (176) with the weights $`(-4/k)`$ of the fourth line of (19).
 - [Q(i)](proofs/gaussian-lines.md): law (178), the same for $`y^2 = x^3 - x`$, $`y^2 = x^3 + x`$ and $`y^2 = x^3 \pm 2x`$, by the lines of (177) with primary generators, and the $`\theta(\tau_n)`$ form of (3) at even characters.
 - [Congruences over Q(√−2)](proofs/sqrt-2-congruences.md): laws (168), (169) and (172)–(175), from Zagier's modified derivatives and the Hasse invariant, and (166), (167) and (170) mod $`p`$ at every $`n`$, from the $`q`$-expansion principle at the CM points.
-- [Lean](docs/lean.md): the steps of the proofs of (19), (20), (26)–(31), (39)–(49), (51)–(64), (67)–(85), (88)–(109), (111)–(115), (118), (120), (121), (123)–(139), (142), (148), (152), (156)–(166), (168)–(170), (172), (173), (176)–(183) and (186) that are ours, checked in core Lean with the cited theorems as hypotheses.
+- [Lean](docs/lean.md): the steps of the proofs of (19), (20), (26)–(31), (39)–(49), (51)–(64), (67)–(85), (88)–(109), (111)–(115), (118), (120), (121), (123)–(139), (142), (148), (152), (156)–(166), (168)–(170), (172), (173), (176)–(183), (186) and (187) that are ours, checked in core Lean with the cited theorems as hypotheses.
 - [cm-twists-mod-8](https://github.com/nmoinvaz/cm-twists-mod-8), a separate repository: (54), (65) and the line of (64) at $`p \equiv 3 \pmod 4`$, and at $`d \ne 7`$ the integrality and BSD line of (53); (66) follows from its theorems. A 2-descent decides $`\mathrm{Sel}_2`$ of the twist, and the BSD formula of Burungale and Flach, with the 2-converse of Burungale and Tian, turns it into $`U(p)`$ mod 8.
 
 ### Not proved

@@ -20,6 +20,7 @@ import ThetaLaws.Sqrt2
 import ThetaLaws.Sqrt7
 import ThetaLaws.Sqrt7N
 import ThetaLaws.Sqrt7.Law186
+import ThetaLaws.ClassOne.Law187
 import ThetaLaws.Powers
 import ThetaLaws.GaussianTau
 import ThetaLaws.Inert2
@@ -164,6 +165,12 @@ step, and its phase mod `2m`, with models at nine `N` and a counterexample to (1
 
 `ThetaLaws/Sqrt7/Law186.lean` proves the closed form of the sign of the products of the `λ`-division values
 over `ℚ(√-7)`: `(xy/n) = χ₋₄(x + y)` at `n = x² + 7y²` and `(x/7) = 1`, with the laws of the Jacobi symbol as
+hypotheses.
+
+## Law (187)
+
+`ThetaLaws/ClassOne/Law187.lean` proves the closed form of the sign of `λ³ Π ℘'(P)²` on Gross's curves:
+`(d·ac/n)` at `4n = a² + dc²`, `(2a/d) = 1`, for every `d ≡ 3 (mod 4)`, with the laws of the Jacobi symbol as
 hypotheses.
 
 ## Law (180)
