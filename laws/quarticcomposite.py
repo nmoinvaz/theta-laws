@@ -1,8 +1,9 @@
-"""Law (185): laws (24) and (25) at squarefree n and every character of order dividing 4 at each prime, the twists
-y² = x³ ∓ Dx with D fourth-power free and built from primes ≡ 1 mod 8.
+"""Law (185): laws (24) and (25) at squarefree n and every even character of order dividing 4 at each prime, the
+twists y² = x³ ∓ Dx with D fourth-power free and built from primes ≡ 1 mod 4.
 
-Let n be squarefree with ω(n) primes, every one ≡ 1 mod 8, b even with b² ≡ −1 mod n², π_p = x + yi primary with
-π_p | b − i, τ_n = (b + i)/(2n²), and φ = ∏ φ_p^(a_p) with 1 ≤ a_p ≤ 3 and φ_p = (·/π_p)₄ as in quartic.py. Let
+Let n be squarefree with ω(n) primes, every one ≡ 1 mod 4, b even with b² ≡ −1 mod n², π_p = x + yi primary with
+π_p | b − i, τ_n = (b + i)/(2n²), and φ = ∏ φ_p^(a_p) with 1 ≤ a_p ≤ 3 and φ_p = (·/π_p)₄ as in quartic.py, even:
+the a_p at the primes ≡ 5 mod 8 have an even sum, as ϑ_φ = 0 at odd φ. Let
 ϑ_φ(τ) = Σ_(k ∈ Z) φ(k)·e^(2πik²τ), φ̄ = ∏ φ_p^(4 − a_p), n₁ the product of the primes with a_p odd, where φ is
 quartic, and n₂ = n/n₁, where φ is quadratic. Then
 
@@ -15,8 +16,8 @@ quartic, and n₂ = n/n₁, where φ is quadratic. Then
 
 with c_ℓ the Tamagawa numbers and (n₂/n₁) the Jacobi symbol. At n = p and a_p = 1 or 3 it is (24) and (25).
 
-Checks: every prime below 2000, every n < 30,000 with two primes and three n with three, at every φ and both points;
-Ш by PARI below 10,000.
+Checks: every prime below 2000, every n < 30,000 with two primes and six n with three, at every even φ and both
+points; Ш by PARI below 10,000.
 
 Controls, counted where they predict a different value: Ш and the Tamagawa numbers of the other curve,
 y² = x³ ∓ ∏ p^(4 − a_p)·x; π̄_p for π_p, −1 for the sign, and (−1)^ω, the sign at every a_p odd, in the fourth power;
@@ -41,9 +42,9 @@ from common import isprime  # noqa: E402
 from quartic import point  # noqa: E402
 from square import TH3, TH4  # noqa: E402
 
-PR = [p for p in range(17, 2000, 8) if isprime(p)]
+PR = [p for p in range(5, 2000, 4) if isprime(p)]
 TOP = 30000
-TRIPLES = ([17, 41, 73], [17, 41, 97], [17, 73, 89])
+TRIPLES = ([5, 13, 17], [5, 13, 29], [5, 17, 29], [17, 41, 73], [17, 41, 97], [17, 73, 89])
 PARI_TOP = 10000
 KINDS = ("quartic", "mixed")
 
@@ -102,6 +103,8 @@ def run(job):
         c0 = 2.0 ** (w - 2 if half else w - 1)
         vals, svals = {}, {}
         for ex in itertools.product((1, 2, 3), repeat=w):
+            if sum(e for p, e in zip(ps, ex) if p % 8 == 5) % 2:
+                continue
             d = c["quartic" if all(e % 2 for e in ex) else "mixed"]
             jj = sum(e * j[k % p] for e, j, p in zip(ex, js, ps)) % 4
             v = 2 * np.sum(np.where(unit, 1j ** jj, 0) * base)

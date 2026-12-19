@@ -65,7 +65,7 @@ Let $`p \equiv 1 \pmod 8`$ be prime, with $`b`$, $`\tau_p`$ and $`\pi = \pi_p`$ 
 - $`U`$ and $`W`$ need no choice of fourth root, so their congruences fix their signs.
 - Ônishi proves, under BSD, that the order of Ш of $`y^2 = x^3 + \lambda x`$ over $`\mathbb{Q}(i)`$, for a Gaussian prime $`\lambda`$ of norm $`\ell \equiv 13 \pmod{16}`$, is the square of a Hurwitz-type number mod $`\ell`$. (24) and (25) are over $`\mathbb{Q}`$, at $`p \equiv 1 \pmod 8`$, and give the square root with its sign through theta Taylor coefficients.
 
-At squarefree $`n`$ with $`\omega`$ primes, all $`\equiv 1 \pmod 8`$, let $`b`$ be even with $`b^2 \equiv -1 \pmod{n^2}`$, $`\pi_p \mid b - i`$ primary, $`\tau_n = (b + i)/(2n^2)`$, $`\varphi = \prod_p (\cdot/\pi_p)_4^{a_p}`$ with $`1 \le a_p \le 3`$ and $`\bar\varphi = \prod_p (\cdot/\pi_p)_4^{4 - a_p}`$. Let $`n_1`$ be the product of the primes with $`a_p`$ odd, where $`\varphi`$ is quartic, $`n_2 = n/n_1`$, where it is quadratic, and $`\varepsilon_\varphi = (-1)^{\omega(n_1)} (n_2/n_1)`$ with the Jacobi symbol. Then
+At squarefree $`n`$ with $`\omega`$ primes, all $`\equiv 1 \pmod 4`$, let $`b`$ be even with $`b^2 \equiv -1 \pmod{n^2}`$, $`\pi_p \mid b - i`$ primary, $`\tau_n = (b + i)/(2n^2)`$, $`\varphi = \prod_p (\cdot/\pi_p)_4^{a_p}`$ with $`1 \le a_p \le 3`$, even, and $`\bar\varphi = \prod_p (\cdot/\pi_p)_4^{4 - a_p}`$. $`\varphi`$ is even when the $`a_p`$ at the primes $`\equiv 5 \pmod 8`$ have an even sum; at odd $`\varphi`$, $`\vartheta_\varphi = 0`$. Let $`n_1`$ be the product of the primes with $`a_p`$ odd, where $`\varphi`$ is quartic, $`n_2 = n/n_1`$, where it is quadratic, and $`\varepsilon_\varphi = (-1)^{\omega(n_1)} (n_2/n_1)`$ with the Jacobi symbol. Then
 
 ```math
 \begin{aligned}
@@ -74,10 +74,10 @@ At squarefree $`n`$ with $`\omega`$ primes, all $`\equiv 1 \pmod 8`$, let $`b`$ 
 \end{aligned}
 ```
 
-- $`U^2`$ and $`W^2`$ are the products of the values at $`\varphi`$ and $`\bar\varphi`$. At $`n = p`$ and $`a_p`$ odd it is (24) and (25).
+- $`U^2`$ and $`W^2`$ are the products of the values at $`\varphi`$ and $`\bar\varphi`$. At $`n = p \equiv 1 \pmod 8`$ and $`a_p`$ odd it is (24) and (25).
 - With the Tamagawa numbers $`c_\ell`$, $`2^{\omega-1} S = Ш \prod c_\ell/\lvert E_{\mathrm{tors}} \rvert^2`$ for $`E: y^2 = x^3 - \prod_p p^{a_p} x`$, and $`2^{\omega-2} S^+`$ is the same for $`y^2 = x^3 + \prod_p p^{a_p} x`$. At every $`a_p`$ odd, $`S`$ and $`S^+`$ are squares and the analytic orders of Ш.
 - At every $`a_p`$ odd, $`\varepsilon_\varphi = (-1)^\omega`$: each further prime doubles the constant of $`S`$ and multiplies the fourth power by $`-4`$. A prime where $`\varphi`$ is quadratic gives no $`-1`$, but $`(p/q)`$ at each prime $`q`$ of $`n_1`$, as in (184). (178) gives the $`L`$-values.
-- [quarticcomposite.py](../laws/quarticcomposite.py) checks it at every $`\varphi`$ of 68 primes, 124 $`n`$ with two primes and three with three, up to 110,449: 2,802 values over both points, with Ш and the Tamagawa numbers by PARI at 1,020.
+- [quarticcomposite.py](../laws/quarticcomposite.py) checks it at every even $`\varphi`$ of 147 primes, 820 $`n`$ with two primes and six with three, up to 110,449: 8,394 values over both points, with Ш and the Tamagawa numbers by PARI at 3,770.
 
 ## Every character
 
