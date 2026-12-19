@@ -1,7 +1,16 @@
-127 n: 124 with two primes below 30,000 and 3 with three, up to 110,449; 1040 values of ϑ_φ over both points
-S a square at 1040 of 1040; the analytic order of Ш by PARI at 272 of the 272 below 10,000, the other curve (control) at 0 of 130
-the fourth power at 587 of the 587 with S ≠ 0; π̄_p for π_p (control) at 0 of 587, the sign −1 of (24) and (25) (control) at 0 of 559
-U an integer with U² = S·S̄ at 1040 of 1040; with π̄_p (control) an integer at 0
-real 27.44
-user 79.89
-sys 9.88
+195 n: 68 primes below 2000, 124 n with two primes below 30,000 and 3 with three, up to 110,449; both points
+
+quartic φ (every a_p = 1 or 3): 1312 values
+  S an integer at 1312 of 1312, a square at 1312
+  by PARI below 10,000: 2^(ω−1)·S at τ_n and 2^(ω−2)·S at τ_n + 1/2 = Ш·∏c_ℓ/|E_tors|² at 544 of 544, the other curve (control) at 0 of 288; S = Ш at 544
+  the fourth power at 731 of the 731 with S ≠ 0; −1 for the sign (control) at 0, (−1)^ω for the sign (control) at 0 of 0, π̄_p for π_p (control) at 0 of 731
+  U an integer with U² = S·S̄ at 1312 of 1312; with π̄_p (control) an integer at 0
+
+mixed φ (a_p = 2 at some prime): 1490 values
+  S an integer at 1490 of 1490, a square at 1120
+  by PARI below 10,000: 2^(ω−1)·S at τ_n and 2^(ω−2)·S at τ_n + 1/2 = Ш·∏c_ℓ/|E_tors|² at 476 of 476, the other curve (control) at 0 of 158; S = Ш at 283
+  the fourth power at 950 of the 950 with S ≠ 0; −1 for the sign (control) at 0, (−1)^ω for the sign (control) at 0 of 370, π̄_p for π_p (control) at 0 of 950
+  U an integer with U² = S·S̄ at 1490 of 1490; with π̄_p (control) an integer at 0
+real 19.86
+user 163.27
+sys 10.44
