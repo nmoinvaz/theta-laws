@@ -1,26 +1,29 @@
-125 n: 47 primes below 2000, 75 n with two primes below 30,000 and 3 with three, up to 151,183
+948 n: 148 primes below 2000, 794 n with two primes below 30,000 and 6 with three, up to 151,183
 
-sextic φ (every a_p = 1 or 5): 418, 230 odd
-  S_φ an integer at 418 of 418, a square at 418
-  by PARI below 10,000: c₀·S_φ = Ш·∏c_ℓ/|E_tors|² at 182 of 182, the other curve (control) at 0 of 146; S_φ = Ш at 182
-  U_φ⁶ = ε_φ·c³·S³·∏π̄_p^(a_p) at 359 of the 359 with S_φ ≠ 0; −ε_φ (control) at 0, (n₁/n₂) for (n₂/n₁) (control) at 0 of 0, π_p for π̄_p (control) at 0 of 359, b′ moved by 6n² (control) at 0 of 199 odd φ
-  T_φ an integer with T² = S_φ·S_φ̄ at 418 of 418; with π₁ (control) an integer at 0
+sextic φ (every a_p = 1 or 5): 1751, 1181 odd
+  U_φ = 0 at 1769 of the 1769 where (183) gives L(1) = 0; of the rest, S_φ an integer at 1751 of 1751, a square at 1751
+  by PARI below 10,000: S_φ = Ш·∏_(p | n) c_p at 762 of 762, the other curve (control) at 0 of 632; S_φ = Ш at 762
+  U_φ⁶ = ε_φ·c³·S³·∏π̄_p^(a_p) at 1511 of the 1511 with S_φ ≠ 0; −ε_φ (control) at 0, (n₁/n₂) for (n₂/n₁) (control) at 0 of 0, π_p for π̄_p (control) at 0 of 1511, b′ moved by 6n² (control) at 0 of 1021 odd φ
+  T_φ an integer with T² = S_φ·S_φ̄ at 3520 of 3520; with π₁ (control) an integer at 0
 
-mixed φ (a_p = 2, 3 or 4 at some prime): 2067, 931 odd
-  S_φ an integer at 2067 of 2067, a square at 1534
-  by PARI below 10,000: c₀·S_φ = Ш·∏c_ℓ/|E_tors|² at 603 of 603, the other curve (control) at 0 of 432; S_φ = Ш at 313
-  U_φ⁶ = ε_φ·c³·S³·∏π̄_p^(a_p) at 1744 of the 1744 with S_φ ≠ 0; −ε_φ (control) at 0, (n₁/n₂) for (n₂/n₁) (control) at 0 of 251, π_p for π̄_p (control) at 0 of 1744, b′ moved by 6n² (control) at 0 of 837 odd φ
-  T_φ an integer with T² = S_φ·S_φ̄ at 2067 of 2067; with π₁ (control) an integer at 0
+mixed φ (a_p = 2, 3 or 4 at some prime): 9062, 5435 odd
+  U_φ = 0 at 8758 of the 8758 where (183) gives L(1) = 0; of the rest, S_φ an integer at 9062 of 9062, a square at 6926
+  by PARI below 10,000: S_φ = Ш·∏_(p | n) c_p at 3579 of 3579, the other curve (control) at 0 of 2601; S_φ = Ш at 2073
+  U_φ⁶ = ε_φ·c³·S³·∏π̄_p^(a_p) at 7668 of the 7668 with S_φ ≠ 0; −ε_φ (control) at 0, (n₁/n₂) for (n₂/n₁) (control) at 0 of 1806, π_p for π̄_p (control) at 0 of 7668, b′ moved by 6n² (control) at 0 of 4711 odd φ
+  T_φ an integer with T² = S_φ·S_φ̄ at 17820 of 17820; with π₁ (control) an integer at 0
 
-  n = 703 = [19, 37]: S_φ squares at 4 of 4 sextic φ, sixth powers at 24 of 24, T at 25 of 25
-  n = 1387 = [19, 73]: S_φ squares at 4 of 4 sextic φ, sixth powers at 20 of 20, T at 25 of 25
-  n = 2071 = [19, 109]: S_φ squares at 4 of 4 sextic φ, sixth powers at 18 of 18, T at 25 of 25
-  n = 2413 = [19, 127]: S_φ squares at 4 of 4 sextic φ, sixth powers at 16 of 16, T at 25 of 25
-  n = 3097 = [19, 163]: S_φ squares at 4 of 4 sextic φ, sixth powers at 25 of 25, T at 25 of 25
-  n = 3439 = [19, 181]: S_φ squares at 4 of 4 sextic φ, sixth powers at 19 of 19, T at 25 of 25
+  n = 91 = [7, 13]: S_φ squares at 3 of 3 sextic φ, sixth powers at 13 of 13, T at 25 of 25
+  n = 133 = [7, 19]: S_φ squares at 0 of 0 sextic φ, sixth powers at 9 of 9, T at 25 of 25
+  n = 217 = [7, 31]: S_φ squares at 2 of 2 sextic φ, sixth powers at 12 of 12, T at 25 of 25
+  n = 259 = [7, 37]: S_φ squares at 2 of 2 sextic φ, sixth powers at 9 of 9, T at 25 of 25
+  n = 301 = [7, 43]: S_φ squares at 2 of 2 sextic φ, sixth powers at 11 of 11, T at 25 of 25
+  n = 427 = [7, 61]: S_φ squares at 3 of 3 sextic φ, sixth powers at 14 of 14, T at 25 of 25
+  n = 1729 = [7, 13, 19]: S_φ squares at 4 of 4 sextic φ, sixth powers at 51 of 51, T at 125 of 125
+  n = 2821 = [7, 13, 31]: S_φ squares at 2 of 2 sextic φ, sixth powers at 52 of 52, T at 125 of 125
+  n = 4921 = [7, 19, 37]: S_φ squares at 0 of 0 sextic φ, sixth powers at 46 of 46, T at 125 of 125
   n = 51319 = [19, 37, 73]: S_φ squares at 8 of 8 sextic φ, sixth powers at 109 of 109, T at 125 of 125
   n = 76627 = [19, 37, 109]: S_φ squares at 8 of 8 sextic φ, sixth powers at 115 of 115, T at 125 of 125
   n = 151183 = [19, 73, 109]: S_φ squares at 8 of 8 sextic φ, sixth powers at 104 of 104, T at 125 of 125
-real 32.33
-user 207.27
-sys 6.29
+real 257.52
+user 1990.43
+sys 47.81
