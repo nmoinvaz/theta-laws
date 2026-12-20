@@ -2,33 +2,39 @@
 primes below 2,000, every order:
   θ, b odd: 1019 orbits, 1003 nonzero; (200) at 1003; T below 10⁷ an integer at 501; T > 0 at 494; controls: λ̄ 0 of 1003, the other unit 0 of 319
     (201): β real at 1003 of 1003; in Z[ζ_m]⁺ at 597 of the 597 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 0 of 333
-    (202): e integral at 144 of 144 primes and b, every e_g even at 144; max |e_g|: 2 at 77, 4 at 67; |e_1| the max at 0; control |β| for β 0 of 144
+    (202): e integral at 144 of 144 n and b, every e_g even at 144; max |e_g|: 2 at 77, 4 at 67; |e_1| the max at 0; control |β| for β 0 of 144
   ϑ, b odd: 519 orbits, 505 nonzero; (200) at 505; T below 10⁷ an integer at 183; T > 0 at 266; controls: λ̄ 0 of 505, the other unit 0 of 108
     (201): β real at 505 of 505; in Z[ζ_m]⁺ at 229 of the 229 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 1 of 153
-    (202): e integral at 144 of 144 primes and b, every e_g even at 144; max |e_g|: 2 at 144; |e_1| the max at 76; control |β| for β 0 of 144
+    (202): e integral at 144 of 144 n and b, every e_g even at 144; max |e_g|: 2 at 144; |e_1| the max at 76; control |β| for β 0 of 144
   ϑ, b ≡ 0 mod 8: 519 orbits, 505 nonzero; (200) at 505; T below 10⁷ an integer at 183; T > 0 at 264; controls: λ̄ 0 of 505, the other unit 0 of 108
     (201): β real at 505 of 505; in Z[ζ_m]⁺ at 229 of the 229 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 1 of 153
-    (202): e integral at 144 of 144 primes and b, every e_g even at 144; max |e_g|: 2 at 144; |e_1| the max at 76; control |β| for β 0 of 144
+    (202): e integral at 144 of 144 n and b, every e_g even at 144; max |e_g|: 2 at 144; |e_1| the max at 76; control |β| for β 0 of 144
   ϑ, b ≡ 2 mod 8: 519 orbits, 505 nonzero; (200) at 505; T below 10⁷ an integer at 183; T > 0 at 278; controls: λ̄ 0 of 505, the other unit 0 of 108
     (201): β real at 505 of 505; in Z[ζ_m]⁺ at 229 of the 229 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 1 of 153
-    (202): e integral at 144 of 144 primes and b, every e_g even at 144; max |e_g|: 2 at 144; |e_1| the max at 76; control |β| for β 0 of 144
+    (202): e integral at 144 of 144 n and b, every e_g even at 144; max |e_g|: 2 at 144; |e_1| the max at 76; control |β| for β 0 of 144
   ϑ, b ≡ 4 mod 8: 519 orbits, 505 nonzero; (200) at 505; T below 10⁷ an integer at 183; T > 0 at 264; controls: λ̄ 0 of 505, the other unit 0 of 108
     (201): β real at 505 of 505; in Z[ζ_m]⁺ at 229 of the 229 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 1 of 153
-    (202): e integral at 144 of 144 primes and b, every e_g even at 144; max |e_g|: 2 at 144; |e_1| the max at 76; control |β| for β 0 of 144
+    (202): e integral at 144 of 144 n and b, every e_g even at 144; max |e_g|: 2 at 144; |e_1| the max at 76; control |β| for β 0 of 144
   ϑ, b ≡ 6 mod 8: 519 orbits, 505 nonzero; (200) at 505; T below 10⁷ an integer at 183; T > 0 at 278; controls: λ̄ 0 of 505, the other unit 0 of 108
     (201): β real at 505 of 505; in Z[ζ_m]⁺ at 229 of the 229 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 1 of 153
-    (202): e integral at 144 of 144 primes and b, every e_g even at 144; max |e_g|: 2 at 144; |e_1| the max at 76; control |β| for β 0 of 144
+    (202): e integral at 144 of 144 n and b, every e_g even at 144; max |e_g|: 2 at 144; |e_1| the max at 76; control |β| for β 0 of 144
 
 n < 12,000 with two primes, m ≤ 48:
   θ, b odd: 4322 orbits, 4214 nonzero; (200) at 4214; T below 10⁷ an integer at 3064; T > 0 at 2188; controls: λ̄ 0 of 4214, the other unit 0 of 1102
     (201): β real at 4214 of 4214; in Z[ζ_m]⁺ at 4214 of the 4214 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 2 of 2832
+    (202): D integral at 361 of 361 n and b, every D_g even at 361; max |D_g|: 2 at 3, 4 at 34, 6 at 141, 8 at 183; control |β| for β 0 of 361
   ϑ, b odd: 4131 orbits, 4032 nonzero; (200) at 4032; T below 10⁷ an integer at 3034; T > 0 at 2119; controls: λ̄ 0 of 4032, the other unit 0 of 1202
     (201): β real at 4032 of 4032; in Z[ζ_m]⁺ at 4032 of the 4032 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 4 of 2683
+    (202): D integral at 361 of 361 n and b, every D_g even at 361; max |D_g|: 2 at 3, 4 at 41, 6 at 152, 8 at 165; control |β| for β 1 of 361
   ϑ, b ≡ 0 mod 8: 4131 orbits, 4032 nonzero; (200) at 4032; T below 10⁷ an integer at 3034; T > 0 at 2072; controls: λ̄ 0 of 4032, the other unit 0 of 1202
     (201): β real at 4032 of 4032; in Z[ζ_m]⁺ at 4032 of the 4032 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 4 of 2683
+    (202): D integral at 361 of 361 n and b, every D_g even at 361; max |D_g|: 2 at 3, 4 at 41, 6 at 152, 8 at 165; control |β| for β 1 of 361
   ϑ, b ≡ 2 mod 8: 4131 orbits, 4032 nonzero; (200) at 4032; T below 10⁷ an integer at 3034; T > 0 at 2096; controls: λ̄ 0 of 4032, the other unit 0 of 1202
     (201): β real at 4032 of 4032; in Z[ζ_m]⁺ at 4032 of the 4032 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 4 of 2683
+    (202): D integral at 361 of 361 n and b, every D_g even at 361; max |D_g|: 2 at 3, 4 at 41, 6 at 152, 8 at 165; control |β| for β 1 of 361
   ϑ, b ≡ 4 mod 8: 4131 orbits, 4032 nonzero; (200) at 4032; T below 10⁷ an integer at 3034; T > 0 at 2072; controls: λ̄ 0 of 4032, the other unit 0 of 1202
     (201): β real at 4032 of 4032; in Z[ζ_m]⁺ at 4032 of the 4032 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 4 of 2683
+    (202): D integral at 361 of 361 n and b, every D_g even at 361; max |D_g|: 2 at 3, 4 at 41, 6 at 152, 8 at 165; control |β| for β 1 of 361
   ϑ, b ≡ 6 mod 8: 4131 orbits, 4032 nonzero; (200) at 4032; T below 10⁷ an integer at 3034; T > 0 at 2096; controls: λ̄ 0 of 4032, the other unit 0 of 1202
     (201): β real at 4032 of 4032; in Z[ζ_m]⁺ at 4032 of the 4032 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 4 of 2683
+    (202): D integral at 361 of 361 n and b, every D_g even at 361; max |D_g|: 2 at 3, 4 at 41, 6 at 152, 8 at 165; control |β| for β 1 of 361

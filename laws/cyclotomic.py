@@ -85,12 +85,37 @@ def ring(c, key, beta, p, par):
         c[key + ("202 at 1",)] += par == 1 and abs(r[0]) == top
 
 
-def ring_report(t):
-    """one line on (202) from the counts t"""
+def ring_composite(c, key, beta, ps, par):
+    """count (202) at squarefree n = Π ps from the grid beta over Π Z/(p − 1), indexed as in ring: D is the
+    transform of beta over the primitive ψ of parity par, minus its values with coordinates set to 1, by
+    inclusion and exclusion, which leaves the transform at primitive ψ unchanged"""
+    shape = beta.shape
+    grids = np.meshgrid(*[np.arange(s) for s in shape], indexing="ij")
+    mask = (sum(grids) % 2 == par) & np.all([g != 0 for g in grids], axis=0)
+    c[key + ("202 n",)] += 1
+    for tag, vals in (("", beta), ("|β| ", np.abs(beta))):
+        e = np.fft.fftn(np.where(mask, vals, 0)) / (beta.size / 2)
+        d = np.zeros(shape, dtype=complex)
+        for sub in range(1 << len(shape)):
+            idx = tuple(slice(0, 1) if sub >> i & 1 else slice(None) for i in range(len(shape)))
+            d += (-1) ** bin(sub).count("1") * np.broadcast_to(e[idx], shape)
+        if np.max(np.abs(d.imag)) > 1e-5 or np.max(np.abs(d.real - np.round(d.real))) > 1e-4:
+            continue
+        c[key + (tag + "202",)] += 1
+        if tag:
+            continue
+        r = np.round(d.real).astype(int)
+        c[key + (f"202 max {int(np.max(np.abs(r)))}",)] += 1
+        c[key + ("202 even",)] += bool(np.all(r % 2 == 0))
+
+
+def ring_report(t, name="e"):
+    """one line on (202) from the counts t, of e at a prime or D at composite n"""
     tops = sorted((int(k.split()[-1]), v) for k, v in t.items() if k.startswith("202 max"))
     tops = ", ".join(f"{k} at {v}" for k, v in tops)
-    return (f"(202): e integral at {t['202']} of {t['202 n']} primes and b, every e_g even at {t['202 even']}; "
-            f"max |e_g|: {tops}; |e_1| the max at {t['202 at 1']}; control |β| for β {t['|β| 202']} of {t['202 n']}")
+    at1 = f"; |e_1| the max at {t['202 at 1']}" if name == "e" else ""
+    return (f"(202): {name} integral at {t['202']} of {t['202 n']} n and b, every {name}_g even at {t['202 even']}; "
+            f"max |{name}_g|: {tops}{at1}; control |β| for β {t['|β| 202']} of {t['202 n']}")
 
 
 def report(t):

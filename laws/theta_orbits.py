@@ -113,6 +113,9 @@ def check(job):
         if len(ps) == 1:
             p = ps[0]
             cyclotomic.ring(c, (d, 1), [TH[(j,)] * TH[((-j) % (p - 1),)] / Q for j in range(p - 1)], p, want)
+        else:
+            neg = TH[tuple(np.ix_(*[(-np.arange(s)) % s for s in TH.shape]))]
+            cyclotomic.ring_composite(c, (d, len(ps)), TH * neg / Q, ps, want)
         for ds in itertools.product(*divs):
             m = math.lcm(*ds)
             if m == 2 or (top_m and m > top_m):
@@ -173,7 +176,7 @@ def main():
                   f"at {t['tested']}; T > 0 at {t['T>0']}; controls: {ctl}")
             print("  " + cyclotomic.report(t))
             if t["202 n"]:
-                print("  " + cyclotomic.ring_report(t))
+                print("  " + cyclotomic.ring_report(t, "e" if w == 1 else "D"))
 
 
 if __name__ == "__main__":

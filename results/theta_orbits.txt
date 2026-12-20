@@ -1,30 +1,39 @@
 d = 7, primes, every order: 3688 orbits, 3596 nonzero; (199) at 3596; T below 10⁷ an integer at 1732; T > 0 at 1840; controls: ζ₈^(−χ) 0 of 1296; λ̄ 0 of 3596; ϖ̄ 0 of 3596
   (201): β real at 3596 of 3596; in Z[ζ_m]⁺ at 2068 of the 2068 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 0 of 1312
-  (202): e integral at 568 of 568 primes and b, every e_g even at 568; max |e_g|: 2 at 568; |e_1| the max at 0; control |β| for β 0 of 568
+  (202): e integral at 568 of 568 n and b, every e_g even at 568; max |e_g|: 2 at 568; |e_1| the max at 0; control |β| for β 0 of 568
 d = 7, n < 12,000 with two primes, m ≤ 48: 26152 orbits, 25808 nonzero; (199) at 25808; T below 10⁷ an integer at 18768; T > 0 at 13112; controls: ζ₈^(−χ) 0 of 9056; λ̄ 0 of 25808; ϖ̄ 0 of 25808
   (201): β real at 25808 of 25808; in Z[ζ_m]⁺ at 25808 of the 25808 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 40 of 18816
+  (202): D integral at 1952 of 1952 n and b, every D_g even at 1952; max |D_g|: 4 at 1952; control |β| for β 0 of 1952
 d = 11, primes, every order: 1752 orbits, 1732 nonzero; (199) at 1732; T below 10⁷ an integer at 732; T > 0 at 860; controls: ζ₈^b 0 of 488; λ̄ 0 of 1732
   (201): β real at 1732 of 1732; in Z[ζ_m]⁺ at 908 of the 908 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 4 of 520
-  (202): e integral at 460 of 460 primes and b, every e_g even at 460; max |e_g|: 2 at 460; |e_1| the max at 316; control |β| for β 0 of 460
+  (202): e integral at 460 of 460 n and b, every e_g even at 460; max |e_g|: 2 at 460; |e_1| the max at 316; control |β| for β 0 of 460
 d = 11, n < 12,000 with two primes, m ≤ 48: 21688 orbits, 21432 nonzero; (199) at 21432; T below 10⁷ an integer at 16488; T > 0 at 11020; controls: ζ₈^b 0 of 8584; λ̄ 0 of 21432
   (201): β real at 21432 of 21432; in Z[ζ_m]⁺ at 21432 of the 21432 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 24 of 13544
+  (202): D integral at 2640 of 2640 n and b, every D_g even at 2640; max |D_g|: 2 at 16, 4 at 100, 6 at 1400, 8 at 1124; control |β| for β 8 of 2640
 d = 19, primes, every order: 1780 orbits, 1760 nonzero; (199) at 1760; T below 10⁷ an integer at 704; T > 0 at 854; controls: ζ₈^b 0 of 492; λ̄ 0 of 1760
   (201): β real at 1760 of 1760; in Z[ζ_m]⁺ at 916 of the 916 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 0 of 512
-  (202): e integral at 468 of 468 primes and b, every e_g even at 468; max |e_g|: 2 at 468; |e_1| the max at 320; control |β| for β 0 of 468
+  (202): e integral at 468 of 468 n and b, every e_g even at 468; max |e_g|: 2 at 468; |e_1| the max at 320; control |β| for β 0 of 468
 d = 19, n < 12,000 with two primes, m ≤ 48: 28368 orbits, 28064 nonzero; (199) at 28064; T below 10⁷ an integer at 21552; T > 0 at 13892; controls: ζ₈^b 0 of 10872; λ̄ 0 of 28064
   (201): β real at 28064 of 28064; in Z[ζ_m]⁺ at 28064 of the 28064 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 8 of 15552
+  (202): D integral at 3224 of 3224 n and b, every D_g even at 3224; max |D_g|: 4 at 12, 6 at 1280, 8 at 1932; control |β| for β 0 of 3224
 d = 43, primes, every order: 1616 orbits, 1592 nonzero; (199) at 1592; T below 10⁷ an integer at 612; T > 0 at 782; controls: ζ₈^b 0 of 476; λ̄ 0 of 1592
   (201): β real at 1592 of 1592; in Z[ζ_m]⁺ at 816 of the 816 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 0 of 448
-  (202): e integral at 448 of 448 primes and b, every e_g even at 448; max |e_g|: 4 at 448; |e_1| the max at 308; control |β| for β 0 of 448
+  (202): e integral at 448 of 448 n and b, every e_g even at 448; max |e_g|: 4 at 448; |e_1| the max at 308; control |β| for β 0 of 448
 d = 43, n < 12,000 with two primes, m ≤ 48: 34704 orbits, 34336 nonzero; (199) at 34336; T below 10⁷ an integer at 23232; T > 0 at 17360; controls: ζ₈^b 0 of 9872; λ̄ 0 of 34336
   (201): β real at 34336 of 34336; in Z[ζ_m]⁺ at 34336 of the 34336 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 24 of 19120
+  (202): D integral at 3296 of 3296 n and b, every D_g even at 3296; max |D_g|: 10 at 84, 12 at 1060, 14 at 476, 16 at 1676; control |β| for β 0 of 3296
 d = 67, primes, every order: 1776 orbits, 1756 nonzero; (199) at 1756; T below 10⁷ an integer at 636; T > 0 at 852; controls: ζ₈^b 0 of 480; λ̄ 0 of 1756
   (201): β real at 1756 of 1756; in Z[ζ_m]⁺ at 876 of the 876 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 0 of 452
-  (202): e integral at 500 of 500 primes and b, every e_g even at 500; max |e_g|: 6 at 500; |e_1| the max at 352; control |β| for β 0 of 500
+  (202): e integral at 500 of 500 n and b, every e_g even at 500; max |e_g|: 6 at 500; |e_1| the max at 352; control |β| for β 0 of 500
 d = 67, n < 12,000 with two primes, m ≤ 48: 27888 orbits, 27664 nonzero; (199) at 27664; T below 10⁷ an integer at 16840; T > 0 at 13900; controls: ζ₈^b 0 of 12280; λ̄ 0 of 27664
   (201): β real at 27664 of 27664; in Z[ζ_m]⁺ at 27664 of the 27664 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 0 of 18376
+  (202): D integral at 2448 of 2448 n and b, every D_g even at 2448; max |D_g|: 14 at 4, 16 at 168, 18 at 672, 20 at 32, 22 at 476, 24 at 1096; control |β| for β 0 of 2448
 d = 163, primes, every order: 1728 orbits, 1704 nonzero; (199) at 1704; T below 10⁷ an integer at 516; T > 0 at 858; controls: ζ₈^b 0 of 460; λ̄ 0 of 1704
   (201): β real at 1704 of 1704; in Z[ζ_m]⁺ at 852 of the 852 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 0 of 468
-  (202): e integral at 456 of 456 primes and b, every e_g even at 456; max |e_g|: 20 at 456; |e_1| the max at 316; control |β| for β 0 of 456
+  (202): e integral at 456 of 456 n and b, every e_g even at 456; max |e_g|: 20 at 456; |e_1| the max at 316; control |β| for β 0 of 456
 d = 163, n < 12,000 with two primes, m ≤ 48: 9120 orbits, 9104 nonzero; (199) at 9104; T below 10⁷ an integer at 3592; T > 0 at 4392; controls: ζ₈^b 0 of 2016; λ̄ 0 of 9104
   (201): β real at 9104 of 9104; in Z[ζ_m]⁺ at 9104 of the 9104 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 0 of 6160
+  (202): D integral at 688 of 688 n and b, every D_g even at 688; max |D_g|: 48 at 20, 50 at 12, 52 at 32, 54 at 128, 60 at 72, 68 at 44, 70 at 20, 72 at 64, 74 at 208, 80 at 88; control |β| for β 0 of 688
+real 71.31
+user 563.17
+sys 1.99

@@ -124,14 +124,18 @@ def run(ps):
             W = np.zeros(tuple(ps), dtype=complex)
             np.add.at(W, res, 0.5 * wt * base)
             S[parity] = math.prod(p - 1 for p in ps) * np.fft.ifftn(W[np.ix_(*powers)])
-        if w == 1 and b % 2 == 0:
-            p, y = ps[0], pts[0][1][1]
-            beta = []
-            for j in range(p - 1):
-                yq = y if (p - 1) // math.gcd(j, p - 1) % 4 else 0
+        if b % 2 == 0:
+            beta = np.zeros(tuple(p - 1 for p in ps), dtype=complex)
+            for js in itertools.product(*[range(p - 1) for p in ps]):
+                yq = sum(z[1] for (p, (_, z)), j in zip(zip(ps, pts), js) if (p - 1) // math.gcd(j, p - 1) % 4)
                 q = np.exp(lq + 1j * (math.pi * (b + yq) / 4 + np.angle(Pi)))
-                beta.append(S[j % 2][(j,)] * S[j % 2][((-j) % (p - 1),)] / (q * (1j if p % 8 == 1 and j % 2 else 1)))
-            cyclotomic.ring(c, (line, w), beta, p, 1)
+                odd8 = sum(j for p, j in zip(ps, js) if p % 8 == 1) % 2
+                neg = tuple((-j) % (p - 1) for p, j in zip(ps, js))
+                beta[js] = S[sum(js) % 2][js] * S[sum(js) % 2][neg] / (q * (1j if odd8 else 1))
+            if w == 1:
+                cyclotomic.ring(c, (line, w), list(beta), ps[0], 1)
+            else:
+                cyclotomic.ring_composite(c, (line, w), beta, ps, 1)
         for ds in itertools.product(*divs):
             m = math.lcm(*ds)
             if top_m and m > top_m:
@@ -269,7 +273,7 @@ def main():
                       f"the ζ₈ power of the other parity {t[tag + 'swap']} of {t[tag + 'swap n']}{extra}")
             print("    " + cyclotomic.report(t))
             if t["202 n"]:
-                print("    " + cyclotomic.ring_report(t))
+                print("    " + cyclotomic.ring_report(t, "e" if w == 1 else "D"))
 
 
 if __name__ == "__main__":

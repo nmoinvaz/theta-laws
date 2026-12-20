@@ -107,10 +107,13 @@ def run(ps):
         lam = complex(x, y * R2)
         unit = 1 if b % 2 else 1j
         line = ("ϑ" if four else "θ") + (", b odd" if b % 2 else f", b ≡ {b % 8} mod 8")
+        q = unit * lam * TH4 ** 2
         if w == 1:
             p = ps[0]
-            q = unit * lam * TH4 ** 2
             cyclotomic.ring(c, (w, line), [TH[(j,)] * TH[((-j) % (p - 1),)] / q for j in range(p - 1)], p, int(four))
+        else:
+            neg = TH[tuple(np.ix_(*[(-np.arange(s)) % s for s in TH.shape]))]
+            cyclotomic.ring_composite(c, (w, line), TH * neg / q, ps, int(four))
         for ds in itertools.product(*divs):
             m = math.lcm(*ds)
             if m == 2 or (top_m and m > top_m):
@@ -169,7 +172,7 @@ def main():
                   f"{t['unit']} of {t['unit n']}")
             print("    " + cyclotomic.report(t))
             if t["202 n"]:
-                print("    " + cyclotomic.ring_report(t))
+                print("    " + cyclotomic.ring_report(t, "e" if w == 1 else "D"))
 
 
 if __name__ == "__main__":
