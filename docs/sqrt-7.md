@@ -149,6 +149,7 @@ With the $`\tau`$ of (176) at $`\varphi = (\cdot/n)`$, $`n \equiv 1 \pmod 4`$, a
 
 - The sign is that of (186), so the product of the theta square and the division values of (186) has none. (189) is (158) over $`\mathbb Q(\sqrt{-7})`$, with $`\omega`$ for the theta constant.
 - $`\varpi = \theta`$ at $`b \equiv 3 \pmod 8`$ and $`\bar\theta`$ at $`b \equiv 5 \pmod 8`$. $`\theta_n(\tau)^2`$ alone has the irrational argument of $`\lambda`$; divided by $`\lambda`$ it is a root of unity times a real number.
+- At characters of higher order, (199) on [inert-2.md](inert-2.md#division-values) gives the product of the $`\theta_\varphi(\tau)`$ over each orbit as an integer times a power of the number that (189) multiplies by $`B`$.
 - At $`n \equiv 3 \pmod 4`$, $`\theta_n = 0`$. [inert-2.md](inert-2.md#division-values) gives (189) at the five fields where 2 is inert.
 - [theta_square.py](../laws/theta_square.py) checks it at 232 $`n`$ below 12,000, every $`b`$: $`B`$ an integer at all 1,448 $`(n, b)`$, the law at all 1,196 nonzero, and $`B`$ by PARI at 408. $`\bar\lambda`$, $`-1`$, $`\bar\varpi`$ and $`\zeta_8^{-\chi_{-4}(b)}`$ hold nowhere.
 - $`\lvert \theta_n(\tau) \rvert^2`$ is (176); the phase is checked only. No source found gives it.
