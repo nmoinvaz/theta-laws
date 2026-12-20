@@ -84,6 +84,7 @@ def ring(c, key, beta, p, par):
         c[key + ("202 even",)] += bool(np.all(r % 2 == 0))
         c[key + ("202 at 1",)] += par == 1 and abs(r[0]) == top
         c[key + (("203", p, int(np.sum(r * r))),)] += 1
+        c[key + (("204", p, tuple(int(x) for x in r)),)] += 1
 
 
 def ring_composite(c, key, beta, ps, par):

@@ -27,8 +27,8 @@ every m ≤ 54; S an integer wherever it is below 10⁹, and B = √S and T wher
 Controls, counted where they predict a different value: π_p for π̄_p; f_p of χ̄_p, Σ 6·(1 − ⟨a_p·h/m_p⟩); ε_ψ = 1 at
 odd |G|; the symbol turned, (n₁/n₂); n₁ the primes where ψ_p has order m. For (198): Π for Π̄.
 
-Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (198) lies in Z[ζ_m]⁺, is checked on the same range by
-cyclotomic.py.
+Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (198) lies in Z[ζ_m]⁺, and laws (202) and (203) on their character
+transform e are checked on the same range by cyclotomic.py.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/hexorbits.py
 """

@@ -20,8 +20,9 @@ primes at m ≤ 48; every b; T an integer wherever it is below 10⁷.
 Controls, counted where they predict a different value: λ̄ for λ; ϖ̄ for ϖ and ζ₈^(−χ₋₄(b)) at d = 7; ζ₈^b for
 ζ₈^(b + 2) at the inert d.
 
-Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (199) lies in Z[ζ_m]⁺, is checked on the same range by
-cyclotomic.py.
+Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (199) lies in Z[ζ_m]⁺, and laws (202) and (203) on their character
+transform e at a prime are checked on the same range by cyclotomic.py; law (204), |e| as a function on the
+supersingular j mod d, by supersingular.py at the primes below its TOP_P.
 
 usage: uv run --with numpy --with cypari2 python laws/theta_orbits.py
 """
@@ -41,6 +42,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from cm_division import setup  # noqa: E402
 import cyclotomic  # noqa: E402
+import supersingular  # noqa: E402
 from common import isprime, jacobi  # noqa: E402
 from theta_square import Z8, chi4, divisor, roots  # noqa: E402
 
@@ -167,6 +169,9 @@ def main():
     with mp_.get_context("spawn").Pool(min(8, os.cpu_count() or 1)) as pool:
         for c in pool.imap_unordered(run, jobs, chunksize=2):
             tot.update(c)
+        es = [k for k in tot if k[1] == 1 and isinstance(k[2], tuple) and k[2][0] == "204"]
+        brandt = [(d, {k[2][1]: k[2][2] for k in es if k[0] == d}) for d in DS if d != 7]
+        lines204 = {job[0]: lines for job, lines in zip(brandt, pool.map(supersingular.check, brandt, chunksize=1))}
     for d in DS:
         for w in (1, 2):
             t = Counter({key[2]: v for key, v in tot.items() if key[0] == d and key[1] == w})
@@ -181,6 +186,8 @@ def main():
                 print("  " + cyclotomic.ring_report(t, "e" if w == 1 else "D"))
             if w == 1:
                 print("  " + cyclotomic.moment(t, LEVEL[d]))
+                for line in lines204.get(d, []):
+                    print("  " + line.lstrip())
 
 
 if __name__ == "__main__":
