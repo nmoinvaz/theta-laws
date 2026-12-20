@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md). What is proved, what is checked, the controls and the scripts are on [status3.md](status3.md).
 
-(197)–(200) give the product of the theta values of $`\psi^h`$ over all $`h \in (\mathbb Z/m)^\times`$ as an integer $`T`$ times $`Q^{\varphi(m)/2}`$. The product splits into the pairs $`\psi^h, \psi^{-h}`$. (201) puts each pair, over $`Q`$, in the real cyclotomic field, with the Galois action on its characters. $`T`$ is then a norm from $`\mathbb Q(\zeta_m)^+`$.
+(197)–(200) give the product of the theta values of $`\psi^h`$ over all $`h \in (\mathbb Z/m)^\times`$ as an integer $`T`$ times $`Q^{\varphi(m)/2}`$. The product splits into the pairs $`\psi^h, \psi^{-h}`$. (201) puts each pair, over $`Q`$, in the real cyclotomic field, with the Galois action on its characters. $`T`$ is then a norm from $`\mathbb Q(\zeta_m)^+`$. At a prime $`n`$, (202) writes all the pairs of one parity as character sums of one small integer function on $`(\mathbb Z/n)^\times`$.
 
 ## The law
 
@@ -40,6 +40,34 @@ Over $`\mathbb Q(\sqrt{-2})`$ at $`n = 11`$, $`b = 223`$, $`\lambda = 3 - \sqrt{
 
 With $`\varepsilon`$ from the parity of $`\psi`$ instead, $`\beta_\psi`$ is real at none of the 9,112 where the two differ. At the imaginary $`\beta`$, the action $`\sigma_h(i) = \chi_{-4}(h)\, i`$ on $`\varepsilon`$ puts $`\beta/i`$ in $`\mathbb Z[\zeta_m]^+`$ at none of 4,047, so $`\varepsilon`$ is a constant, not an element of $`\mathbb Q(\zeta_m)`$.
 
+## One function at a prime
+
+Let $`n = p`$ be prime, and $`\beta_\psi`$ as in (201) for every $`\psi`$ mod $`p`$ of one parity, of any order, with $`\vartheta_1 = \sum_{p \nmid k} e(k^2\tau)`$ at the trivial character. Let
+
+```math
+e_g = \frac{2}{p - 1} \sum_\psi \bar\psi(g)\, \beta_\psi, \qquad g \in (\mathbb Z/p)^\times
+```
+
+so that $`\beta_\psi = \sum_{g \in (\mathbb Z/p)^\times/\pm 1} e_g\, \psi(g)`$ at every $`\psi \ne 1`$ of the parity. Then:
+
+```math
+\text{(202)}\quad e_g \in \mathbb Z \text{ at odd } \psi, \qquad e_g - e_1 \in \mathbb Z \text{ at even } \psi, \qquad \lvert e_g \rvert \le M
+```
+
+| Law | Parity | $`e_g`$ | $`M`$ |
+|---|---|---|---|
+| (197), $`\mathbb Q(i)`$ at even $`b`$ | odd | integers | 1 |
+| (200), $`\mathbb Q(\sqrt{-2})`$ | odd | even integers | 2 |
+| (200), $`\mathbb Q(\sqrt{-2})`$ at odd $`b`$ | even | $`e_1`$ plus even integers | 2 or 4, for $`e_g - e_1`$ |
+| (199), $`d = 7`$ | even | $`e_1`$ plus even integers | 2, for $`e_g - e_1`$ |
+| (199), $`d = 11`$, 19, 43, 67, 163 | odd | even integers | 2, 2, 4, 6, 20 |
+
+- $`M`$ is reached at every prime, and at $`d = 43`$, 67 and 163 by $`\lvert e_1 \rvert`$ at about two thirds of them.
+- At odd $`\psi`$, $`e_{-g} = -e_g`$, so $`\beta_\psi`$ is a sum of $`(p-1)/2`$ terms $`e_g \psi(g)`$. At even $`\psi \ne 1`$ the same holds with $`e_g - e_1`$. So two nontrivial characters of one parity whose quotient has order $`\ell^k`$ give $`\beta`$ congruent mod the primes over $`\ell`$.
+- The signs of $`\beta_\psi`$, which (197)–(200) leave open, carry the law. With $`\lvert \beta_\psi \rvert`$ for $`\beta_\psi`$, $`e`$ is integral at none of the 3,974 cases.
+- Over $`\mathbb Q(\sqrt{-3})`$, and at even $`\psi`$ over $`\mathbb Q(i)`$, $`e`$ is not integral. At composite $`n`$, the projection to the primitive characters brings denominators, so (202) is a law at primes.
+- [cyclotomic.py](../laws/cyclotomic.py), from [orbits.py](../laws/orbits.py), [theta_orbits.py](../laws/theta_orbits.py) and [sqrt2_orbits.py](../laws/sqrt2_orbits.py), checks it at every prime of those ranges and every $`b`$ there: 3,262 cases at odd $`\psi`$ and 712 at even $`\psi`$, all integral, every $`e_g`$ even outside $`\mathbb Q(i)`$.
+
 ## Sources
 
-(201) is checked only, and no source found gives it. The nearest published results are those of Cohen and Zagier on $`B_\chi = A_\chi A_{\bar\chi}`$, $`A_\chi = \theta_\chi/\eta^{1+2\epsilon}`$ at $`\tau = ip`$, and [Bengoechea](https://arxiv.org/abs/1409.7214), who proves by Shimura reciprocity that the $`B_\chi(ip)`$ of order $`m`$ form one Galois orbit over a ring class field. There $`\theta_\chi(i)\, \theta_{\bar\chi}(i) = \lvert \theta_\chi(i) \rvert^2`$. Here $`\tau`$ is not on the imaginary axis, $`\vartheta_{\bar\psi} \ne \bar\vartheta_\psi`$, and the quotient by $`Q`$ falls to $`\mathbb Q(\zeta_m)^+`$.
+(201) and (202) are checked only, and no source found gives them. The nearest published results are those of Cohen and Zagier on $`B_\chi = A_\chi A_{\bar\chi}`$, $`A_\chi = \theta_\chi/\eta^{1+2\epsilon}`$ at $`\tau = ip`$, and [Bengoechea](https://arxiv.org/abs/1409.7214), who proves by Shimura reciprocity that the $`B_\chi(ip)`$ of order $`m`$ form one Galois orbit over a ring class field. There $`\theta_\chi(i)\, \theta_{\bar\chi}(i) = \lvert \theta_\chi(i) \rvert^2`$. Here $`\tau`$ is not on the imaginary axis, $`\vartheta_{\bar\psi} \ne \bar\vartheta_\psi`$, and the quotient by $`Q`$ falls to $`\mathbb Q(\zeta_m)^+`$. The group-ring elements with integer coefficients that interpolate twisted $`L`$-values are [Mazur and Tate's](https://www.arxiv.org/pdf/2511.07203), built from modular symbols; $`e`$ is built from theta values at one CM point.

@@ -107,6 +107,10 @@ def run(ps):
         lam = complex(x, y * R2)
         unit = 1 if b % 2 else 1j
         line = ("ϑ" if four else "θ") + (", b odd" if b % 2 else f", b ≡ {b % 8} mod 8")
+        if w == 1:
+            p = ps[0]
+            q = unit * lam * TH4 ** 2
+            cyclotomic.ring(c, (w, line), [TH[(j,)] * TH[((-j) % (p - 1),)] / q for j in range(p - 1)], p, int(four))
         for ds in itertools.product(*divs):
             m = math.lcm(*ds)
             if m == 2 or (top_m and m > top_m):
@@ -164,6 +168,8 @@ def main():
                   f"{t['tested']}; T > 0 at {t['T>0']}; controls: λ̄ {t['λ̄']} of {t['λ̄ n']}, the other unit "
                   f"{t['unit']} of {t['unit n']}")
             print("    " + cyclotomic.report(t))
+            if t["202 n"]:
+                print("    " + cyclotomic.ring_report(t))
 
 
 if __name__ == "__main__":

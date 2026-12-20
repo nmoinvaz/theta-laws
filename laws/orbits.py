@@ -124,6 +124,14 @@ def run(ps):
             W = np.zeros(tuple(ps), dtype=complex)
             np.add.at(W, res, 0.5 * wt * base)
             S[parity] = math.prod(p - 1 for p in ps) * np.fft.ifftn(W[np.ix_(*powers)])
+        if w == 1 and b % 2 == 0:
+            p, y = ps[0], pts[0][1][1]
+            beta = []
+            for j in range(p - 1):
+                yq = y if (p - 1) // math.gcd(j, p - 1) % 4 else 0
+                q = np.exp(lq + 1j * (math.pi * (b + yq) / 4 + np.angle(Pi)))
+                beta.append(S[j % 2][(j,)] * S[j % 2][((-j) % (p - 1),)] / (q * (1j if p % 8 == 1 and j % 2 else 1)))
+            cyclotomic.ring(c, (line, w), beta, p, 1)
         for ds in itertools.product(*divs):
             m = math.lcm(*ds)
             if top_m and m > top_m:
@@ -260,6 +268,8 @@ def main():
                       f"{t[tag + 'T tested']}; T > 0 at {t[tag + 'T>0']}; controls: Π̄ for Π {t[tag + 'Pi bar']}; "
                       f"the ζ₈ power of the other parity {t[tag + 'swap']} of {t[tag + 'swap n']}{extra}")
             print("    " + cyclotomic.report(t))
+            if t["202 n"]:
+                print("    " + cyclotomic.ring_report(t))
 
 
 if __name__ == "__main__":

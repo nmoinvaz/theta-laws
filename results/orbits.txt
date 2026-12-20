@@ -6,6 +6,7 @@
     (197) at 4 ∤ m: 1326 of 1326; T below 10⁷ an integer at 680; T > 0 at 671; controls: Π̄ for Π 0; the ζ₈ power of the other parity 0 of 319
     (197) over all of (Z/m)^× at 4 | m: 1440 of 1440; T below 10⁷ an integer at 655; T > 0 at 759; controls: Π̄ for Π 0; the ζ₈ power of the other parity 0 of 0; Y over every p 0 of 109
     (201): β real at 2766 of 2766; in Z[ζ_m]⁺ at 1431 of the 1431 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 3 of 818; ε by the parity of ψ real at 0 of 487; σ_h(ε) = χ₋₄(h)·ε 0 of 149
+    (202): e integral at 210 of 210 primes and b, every e_g even at 0; max |e_g|: 1 at 210; |e_1| the max at 109; control |β| for β 0 of 210
   b odd: 3972 orbits, 2130 with every S ≠ 0; (195) at 2130; B tested an integer at 1080
     controls: s_ψ = 1 at 2-power m 0 of 189; no Jacobi symbol 0 of 0; n_o every prime of order ≥ 8 0 of 0; s_ψ = −1 at 8 | m 0 of 421; π̄_p for π_p real at 0; e_p of χ̄_p 0 of 798
     the odd part of B a square at 1080 of 1080; B a square at 899 of 899 with m not a power of 2

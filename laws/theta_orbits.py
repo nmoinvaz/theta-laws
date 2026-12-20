@@ -110,6 +110,9 @@ def check(job):
         unit, alts = units(d, b, w)
         alts = dict(alts, **{"λ̄": unit * lam.conjugate() / lam})
         Q = unit * lam
+        if len(ps) == 1:
+            p = ps[0]
+            cyclotomic.ring(c, (d, 1), [TH[(j,)] * TH[((-j) % (p - 1),)] / Q for j in range(p - 1)], p, want)
         for ds in itertools.product(*divs):
             m = math.lcm(*ds)
             if m == 2 or (top_m and m > top_m):
@@ -165,10 +168,12 @@ def main():
             t = Counter({key[2]: v for key, v in tot.items() if key[0] == d and key[1] == w})
             what = "primes, every order" if w == 1 else f"n < {TOP_PAIR:,} with two primes, m ≤ {TOP_M}"
             ctl = "; ".join(f"{key[:-2]} {t[key[:-2]]} of {t[key]}" for key in sorted(t)
-                            if key.endswith(" n") and key != "n" and not key.startswith("201"))
+                            if key.endswith(" n") and key != "n" and key[:3] not in ("201", "202"))
             print(f"d = {d}, {what}: {t['n']} orbits, {t['nz']} nonzero; (199) at {t['law']}; T below 10⁷ an integer "
                   f"at {t['tested']}; T > 0 at {t['T>0']}; controls: {ctl}")
             print("  " + cyclotomic.report(t))
+            if t["202 n"]:
+                print("  " + cyclotomic.ring_report(t))
 
 
 if __name__ == "__main__":
