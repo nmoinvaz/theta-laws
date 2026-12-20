@@ -219,22 +219,27 @@ def kohnen(pari, d, curve, top):
     return forms
 
 
+def combine(pari, d, data, qq, top, mu_of=None, v_of=None):
+    """g± from the forms and coefficients of EXPLICIT[d], with the auxiliary prime qq"""
+    out = {}
+    for cls, rows in data["forms"].items():
+        total = np.zeros(top + 1, dtype=object)
+        for G, mu, v, a in rows:
+            S = counts(points(pari, G, qq * top), G, d, mu_of(G) if mu_of else mu, qq,
+                       v_of(G, qq) if v_of else v, top)
+            total = total + np.array([a * int(s) for s in S], dtype=object)
+        out[cls] = total
+    return out
+
+
 def explicit(pari, d, data):
     top, q = data["top"], data["q"]
     E = pari.ellinit(CURVES[d])
 
-    def combine(qq, mu_of=None, v_of=None):
-        out = {}
-        for cls, rows in data["forms"].items():
-            total = np.zeros(top + 1, dtype=object)
-            for G, mu, v, a in rows:
-                S = counts(points(pari, G, qq * top), G, d, mu_of(G) if mu_of else mu, qq,
-                           v_of(G, qq) if v_of else v, top)
-                total = total + np.array([a * int(s) for s in S], dtype=object)
-            out[cls] = total
-        return out
+    def combine_(qq, mu_of=None, v_of=None):
+        return combine(pari, d, data, qq, top, mu_of, v_of)
 
-    g = combine(q)
+    g = combine_(q)
     assert all(x.denominator == 1 for c in (1, -1) for x in g[c])
     print(f"d = {d}, auxiliary prime {q}, the forms of EXPLICIT: " + "; ".join(
         f"{len(rows)} for (−m/{d}) = {c:+d}" for c, rows in data["forms"].items()), flush=True)
@@ -246,11 +251,11 @@ def explicit(pari, d, data):
     print(f"  g± are the plus-space forms of level {4 * d * d} up to sign, to m = {top}: "
           f"{all(any((g[c] == s * k[c]).all() for s in (1, -1)) for c in (1, -1))}")
     if d == 11:
-        g43 = combine(43, v_of=isotropic)
+        g43 = combine_(43, v_of=isotropic)
         same = all((np.abs(g43[c].astype(float)) == np.abs(g[c].astype(float))).all() for c in (1, -1))
         print(f"  auxiliary prime 43 for 7, v the first isotropic vector: |g±| the same to m = {top}: {same}")
     print(f"  control, the formula of the other class: {other} of the {nz} nonzero")
-    gx = combine(q, mu_of=lambda G: (1, 0, 0))
+    gx = combine_(q, mu_of=lambda G: (1, 0, 0))
     cmu = sum(abs(v - float({1: 4, -1: 2}[cls] * gx[cls][m] ** 2)) < 1e-9 * v
               for cls in (1, -1) for m, v in rows[cls] if v > 1e-9)
     print(f"  control, x for μ: {cmu} of the {nz} nonzero")
@@ -316,29 +321,37 @@ def genus(pari, d):
     return [G for bk in buckets.values() for G, _ in bk]
 
 
+def all_counts(pari, d, cl, qq, tt, mu_of=None):
+    """the nonzero counts S(qq n), n ≤ 25 tt, over the classes cl"""
+    P2 = max(HECKE) ** 2
+    vecs = []
+    for G in cl:
+        S = counts(points(pari, G, qq * P2 * tt), G, d, mu_of(G) if mu_of else unit_form(G, d), qq,
+                   isotropic(G, qq), P2 * tt)
+        if S.any():
+            vecs.append(S)
+    return vecs
+
+
+def genus_forms(pari, d, q, top):
+    """the classes, the nonzero counts, g± and the dimensions of the part they span, at d ≥ 43"""
+    E = pari.ellinit(CURVES[d])
+    cl = genus(pari, d)
+    vecs = all_counts(pari, d, cl, q, top)
+    g, dims = eigen_part(pari, E, d, vecs, top)
+    return cl, vecs, g, dims
+
+
 def by_genus(pari, d, cfg):
     q, top = cfg["q"], cfg["top"]
     E = pari.ellinit(CURVES[d])
-    cl = genus(pari, d)
-    P2 = max(HECKE) ** 2
-
-    def all_counts(qq, tt, mu_of=None):
-        vecs = []
-        for G in cl:
-            S = counts(points(pari, G, qq * P2 * tt), G, d, mu_of(G) if mu_of else unit_form(G, d), qq,
-                       isotropic(G, qq), P2 * tt)
-            if S.any():
-                vecs.append(S)
-        return vecs
-
-    vecs = all_counts(q, top)
-    g, dims = eigen_part(pari, E, d, vecs, top)
+    cl, vecs, g, dims = genus_forms(pari, d, q, top)
     print(f"d = {d}, auxiliary prime {q}: {len(cl)} classes, {len(vecs)} with nonzero counts; the part where T(9), "
           f"T(25) act as a₃, a₅ and supported on one class: dimension {dims[1]} and {dims[-1]}", flush=True)
     res, other, nz, rows = lcheck(pari, E, d, g, top)
     report(d, res, top)
     print(f"  control, the formula of the other class: {other} of the {nz} nonzero")
-    _, dx = eigen_part(pari, E, d, all_counts(q, top, mu_of=lambda G: (1, 0, 0)), top)
+    _, dx = eigen_part(pari, E, d, all_counts(pari, d, cl, q, top, mu_of=lambda G: (1, 0, 0)), top)
     print(f"  control, x for μ: that part has dimension {dx[1]} and {dx[-1]}")
     zq, T = cfg["zero_q"], max(600, 3 * len(cl) // 2)
     zvecs = []
