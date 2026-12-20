@@ -1,0 +1,10 @@
+(−m/11) = +1: 348/348 fundamental −m ≥ −2500 with 11 ∤ m, S = 0 at 46, where E^(−m) has analytic rank ≥ 2
+(−m/11) = -1: 353/353 fundamental −m ≥ −2500 with 11 ∤ m, S = 0 at 26, where E^(−m) has analytic rank ≥ 2
+S₊ and S₋ nonzero off their class, at 11 | m or at m ≡ 1, 2 mod 4: 0
+S₊(7m) = −4 g₊(m) and S₋(7m) = 2 g₋(m) at every m ≤ 2500: True
+auxiliary prime 43 for 7: |S| the same at every m ≤ 2500: True
+control, the formula of the other class: 0 of the 629 nonzero
+control, x for μ: 109 of the 629 nonzero; v = (1, 0, 0), not isotropic mod 7: 240
+control, auxiliary prime 19, L(E^(−19), 1) = 0: S nonzero at 0 m
+S₊(7m): [(7, 4), (8, -4), (24, 4), (28, -4), (35, -4), (40, -4), (43, -4), (51, -4), (52, 8), (68, -4), (72, 8), (79, 4), (83, 4), (84, 4), (87, 8)]
+S₋(7m): [(3, 2), (4, 2), (12, 2), (15, -2), (20, 2), (23, -2), (27, -2), (31, 2), (47, -4), (48, -4), (59, 2), (60, 2), (64, -4), (67, 2), (71, 2), (75, -4)]
