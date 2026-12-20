@@ -32,23 +32,30 @@ SEARCH = ((128, 32, 40), (5324, 121, 1100))
 PS = (3, 5)
 
 
-def waldspurger(pari):
+def kohnen_forms(pari, top):
+    """g₊ and g₋ to q^top, primitive integral, keyed by the class (−m/11) of their support"""
     E = pari(CURVES[121])
-    omega = E.omega()[0]
     mf = pari.mfinit([484, pari("3/2")], 1)
     K = pari.matid(pari.mfdim(mf))
     for p in (3, 5, 7, 13):
         K = K * pari.matker((pari.mfheckemat(mf, p * p) - pari.ellap(E, p)) * K)
-    V = pari.mfcoefs(mf, TOP) * K
+    V = pari.mfcoefs(mf, top) * K
     forms = {}
     for cls in (1, -1):
-        off = [m for m in range(1, TOP + 1)
+        off = [m for m in range(1, top + 1)
                if not (m % 4 in (0, 3) and (m % 11 == 0 or int(pari.kronecker(-m, 11)) == cls))]
         ker = pari.matker(pari.matrix(len(off), len(K), [V[m, j] for m in off for j in range(len(K))]))
         assert len(ker) == 1
-        g = [sum(int(V[m, j]) * ker[0][j] for j in range(len(K))) for m in range(TOP + 1)]
+        g = [sum(int(V[m, j]) * ker[0][j] for j in range(len(K))) for m in range(top + 1)]
         c = math.gcd(*[int(x) for x in g])
         forms[cls] = [int(x) // c for x in g]
+    return forms
+
+
+def waldspurger(pari):
+    E = pari(CURVES[121])
+    omega = E.omega()[0]
+    forms = kohnen_forms(pari, TOP)
     ok, ctl, n, nz = 0, 0, 0, 0
     for m in range(3, TOP + 1):
         if m % 11 == 0 or not pari.isfundamental(-m):
