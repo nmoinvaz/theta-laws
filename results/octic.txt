@@ -1,0 +1,14 @@
+826 n: 295 primes ≡ 1 mod 8 below 10,000, 527 n with two primes below 30,000 and 4 with three, up to 67,609
+
+b even: 5840 pairs ψ, ψ⁵, 5544 with both S ≠ 0
+  (193) at 5544 of 5544; B a square at 1552 of the 1552 with every a_p odd
+  controls: −1 for the sign at 0; (−1)^ω for ε_ψ at 0 of 3851; no Jacobi symbol at 0 of 2109; π̄_p for π_p real at 0; 8 − a_p for e_p real at 0
+
+b odd: 5840 pairs ψ, ψ⁵, 2722 with both S ≠ 0
+  (193) at 2722 of 2722; B a square at 762 of the 762 with every a_p odd
+  controls: −1 for the sign at 0; (−1)^ω for ε_ψ at 0 of 1894; no Jacobi symbol at 0 of 1020; π̄_p for π_p real at 0; 8 − a_p for e_p real at 0
+
+thetas at τ_p, every prime ≡ 1 mod 16 below 10,000: the fourth power at 136 of 136 nonzero; π̄ for π real at 0; zero by p mod 32: {1: 10, 17: 142}
+
+thetas at τ_p + 1/2, every prime ≡ 1 mod 16 below 10,000: the fourth power at 276 of 276 nonzero; π̄ for π real at 0; zero by p mod 32: {1: 4, 17: 8}
+  U = x + y√2 at ψ, x − y√2 at ψ³, x and y integers: 144 of 144 primes

@@ -127,3 +127,21 @@ For a character $`\varphi`$ of $`(\mathbb Z/n)^\times`$ nontrivial at each prime
 - Example: at $`n = 37`$ and $`a_p = 3`$, $`\varphi`$ is odd, $`B = Ш = 9`$ for $`y^2 = x^3 - 37^3x`$, and $`S_\varphi(w)^4 = -8\, i^b\, \theta_3(i)^4 \cdot 81\, \pi_{37}`$.
 - [quarticlines.py](../laws/quarticlines.py) checks it at the 973 $`n`$ of (185), at every $`\varphi`$ and both parities of $`b`$: 10,282 nonzero values, with Ш and the Tamagawa numbers by PARI at 7,398.
 - The $`L`$-values are those of (178). The signs are checked only. No source found gives them; [Rodriguez Villegas](https://frvillegas.github.io/pdf/frv-duke-square-root-2.pdf) gives square roots at characters $`\varepsilon(\alpha)\alpha^{2k-1}`$, not at quartic twists.
+
+## Characters of order 8
+
+At a prime $`p \equiv 1 \pmod 8`$ the quartic $`\varphi_p`$ of (185) has two square roots, characters of order 8 whose values lie in $`\mathbb Q(\zeta_8)`$. The product of their $`S_\psi(w)`$ has a fourth power in $`\mathbb Q(i)`$, with its sign.
+
+Let $`n`$, $`b`$, $`\pi_p`$, $`\varphi_p`$ and $`w`$ be as in (188). At $`p \equiv 1 \pmod 8`$ let $`\chi_p`$ have order 8 and $`\chi_p^2 = \varphi_p`$, and at $`p \equiv 5 \pmod 8`$ read $`\chi_p^a`$ as $`\varphi_p^{a/2}`$, $`a`$ even. Let $`\psi = \prod_p \chi_p^{a_p}`$ with some $`a_p`$ odd, $`\psi^5 = \prod_p \chi_p^{5a_p}`$, $`n_o`$ the product of the primes with $`a_p`$ odd and $`n_q = n/n_o`$. With $`S_\psi(w)`$ as in (188):
+
+```math
+\text{(193)}\quad \bigl(S_\psi(w)\, S_{\psi^5}(w)\bigr)^4 = \begin{cases} \varepsilon_\psi\, 2^{2\omega - 1}\, B^2\, \theta_3(i)^8 \prod_p \pi_p^{e_p} & b \text{ even} \\ -\varepsilon_\psi\, 2^{2\omega + 6}\, B^2\, \theta_3(i)^8 \prod_p \pi_p^{e_p} & b \text{ odd} \end{cases}, \qquad \varepsilon_\psi = (-1)^{\omega(n_o)} \Bigl(\frac{n_q}{n_o}\Bigr), \quad e_p = \frac{16 - a_p - (5a_p \bmod 8)}{2}
+```
+
+with $`B`$ an integer, a square when every $`a_p`$ is odd.
+
+- $`\psi^5 = \psi \cdot (\cdot/n_o)`$ is the conjugate of $`\psi`$ over $`\mathbb Q(i)`$, so the left side is a norm to $`\mathbb Q(i)`$. $`e_p`$ is 5 at $`a_p \equiv 1 \pmod 4`$, 3 at $`a_p \equiv 3 \pmod 4`$, and $`2(4 - a_p/2)`$ at $`a_p`$ even, twice the exponent of (185).
+- $`\varepsilon_\psi`$ is the sign of (185) with the primes where $`\psi`$ has order 8 in place of those where $`\varphi`$ is quartic. The odd line flips it.
+- At $`p \equiv 1 \pmod{16}`$ and even $`\psi`$, the $`\vartheta`$ of (185) give $`(\vartheta_\psi(\tau_p)\, \vartheta_{\psi^5}(\tau_p))^4 = -2^{14}\, T^4\, \theta_3(i)^8\, \pi^{e}`$. At $`\tau_p + \frac12`$ the same holds with $`-2^6`$ and $`\theta_4(i)`$. At $`\tau_p`$ both vanish at every $`p \equiv 17 \pmod{32}`$. $`\vartheta_\psi(\tau_p)\, \vartheta_{\bar\psi}(\tau_p)/(\theta_3(i)^2 \pi)`$ is $`x + y\sqrt2`$ with $`x`$ and $`y`$ integers, and $`x - y\sqrt2`$ at $`\psi^3`$.
+- [octic.py](../laws/octic.py) checks it at every prime $`\equiv 1 \pmod 8`$ below 10,000, 527 $`n`$ with two primes below 30,000 and four with three: 5,544 nonzero values at $`b`$ even and 2,722 at $`b`$ odd. With $`(-1)^\omega`$ for $`\varepsilon_\psi`$, without the Jacobi symbol, or with $`\bar\pi_p`$ for $`\pi_p`$ it holds at none.
+- The $`L`$-values are those of (178) at $`\psi`$ and $`\psi^5`$. The signs are checked only. No source found gives them; [Rosu](https://arxiv.org/abs/1711.03200) and [the sextic twists over $`\mathbb Q(\sqrt{-3})`$](https://arxiv.org/abs/2006.13097) give central values at cubic and sextic characters, not at order 8.
