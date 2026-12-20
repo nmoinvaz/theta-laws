@@ -145,3 +145,19 @@ with $`B`$ an integer, a square when every $`a_p`$ is odd.
 - At $`p \equiv 1 \pmod{16}`$ and even $`\psi`$, the $`\vartheta`$ of (185) give $`(\vartheta_\psi(\tau_p)\, \vartheta_{\psi^5}(\tau_p))^4 = -2^{14}\, T^4\, \theta_3(i)^8\, \pi^{e}`$. At $`\tau_p + \frac12`$ the same holds with $`-2^6`$ and $`\theta_4(i)`$. At $`\tau_p`$ both vanish at every $`p \equiv 17 \pmod{32}`$. $`\vartheta_\psi(\tau_p)\, \vartheta_{\bar\psi}(\tau_p)/(\theta_3(i)^2 \pi)`$ is $`x + y\sqrt2`$ with $`x`$ and $`y`$ integers, and $`x - y\sqrt2`$ at $`\psi^3`$.
 - [octic.py](../laws/octic.py) checks it at every prime $`\equiv 1 \pmod 8`$ below 10,000, 527 $`n`$ with two primes below 30,000 and four with three: 5,544 nonzero values at $`b`$ even and 2,722 at $`b`$ odd. With $`(-1)^\omega`$ for $`\varepsilon_\psi`$, without the Jacobi symbol, or with $`\bar\pi_p`$ for $`\pi_p`$ it holds at none.
 - The $`L`$-values are those of (178) at $`\psi`$ and $`\psi^5`$. The signs are checked only. No source found gives them; [Rosu](https://arxiv.org/abs/1711.03200) and [the sextic twists over $`\mathbb Q(\sqrt{-3})`$](https://arxiv.org/abs/2006.13097) give central values at cubic and sextic characters, not at order 8.
+
+## Every order at a prime
+
+At a prime, (193) is one case of a law at every order. Let $`p \equiv 1 \pmod 4`$, and $`b`$, $`\pi`$, $`w`$ and $`S_\psi(w)`$ be as in (188) at $`n = p`$. Let $`g`$ be a primitive root with $`g^{(p-1)/4} \equiv b \pmod p`$ and $`\chi(g) = e^{2\pi i/(p-1)}`$, so that $`\chi^{(p-1)/4}`$ is the $`\varphi_p`$ of (185). For $`\psi = \chi^{(p-1)a/m}`$ of order $`m \nmid 4`$, let $`G`$ be the $`c \bmod m`$ prime to $`m`$, with $`c \equiv 1 \pmod 4`$ when $`4 \mid m`$. The $`\psi^c`$, $`c \in G`$, are the conjugates of $`\psi`$ over $`\mathbb Q(i)`$, and:
+
+```math
+\text{(195)}\quad \prod_{c \in G} S_{\psi^c}(w)^4 = s_m\, (i^b)^{\lvert G \rvert}\, 2^k\, B^2\, \theta_3(i)^{4\lvert G \rvert}\, \pi^{e_\psi}, \qquad e_\psi = 4 \sum_{c \in G} \Bigl(1 - \Bigl\langle \frac{ac}{m} \Bigr\rangle\Bigr), \qquad s_m = \begin{cases} -1 & m = 2^j \\ 1 & \text{else} \end{cases}
+```
+
+with $`B`$ an integer, $`k = -\lvert G \rvert/2`$ at $`b`$ even and $`3\lvert G \rvert`$ at $`b`$ odd, and $`\langle \cdot \rangle`$ the fractional part.
+
+- At $`m = 8`$ it is (193) at a prime, with $`B = 2T^2`$. At $`m \mid 4`$ the orbit is one character, and (188) holds instead.
+- $`e_\psi`$ is a Stickelberger sum over the orbit. Where $`4 \nmid m`$ the orbit is all of $`(\mathbb Z/m)^\times`$, so $`e_\psi = 2\varphi(m)`$. $`\bar\pi`$ never enters.
+- $`2^k`$ and $`(i^b)^{\lvert G \rvert}`$ are the constant and the $`i^b`$ of (188) once per factor. $`s_m`$ is the one new sign: $`-1`$ at $`m = 8, 16, 32, \ldots`$, and 1 at every other order, $`24`$, $`40`$ and $`48`$ included.
+- [orbits.py](../laws/orbits.py) checks it at every prime $`\equiv 1 \pmod 4`$ below 3000 and all 747 orders $`m`$ that occur, up to 2968: 3,937 nonzero products at $`b`$ even and 2,130 at $`b`$ odd, $`B`$ an integer at the 2,799 below $`10^9`$. With $`s_m = 1`$ at 2-power orders, $`s_m = -1`$ at every $`8 \mid m`$, $`\bar\pi`$ for $`\pi`$, or the $`e_\psi`$ of $`\bar\chi`$, it holds at none.
+- The $`L`$-values are those of (178) at each $`\psi^c`$. (195) is checked only, at primes only. No source found gives it.

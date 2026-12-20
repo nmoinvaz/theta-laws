@@ -1,0 +1,9 @@
+210 primes ≡ 1 mod 4 below 3,000; 747 orders m from 3 to 2968
+
+b even: 3972 orbits, 3937 with every S ≠ 0
+  (195) at 3937 of 3937; B tested an integer at 1719, 2218 with B ≥ 10⁹
+  controls: s_m = 1 at the 381 orbits of 2-power order: 0; s_m = −1 at the 919 with 8 | m not a power of 2: 0; π̄ for π real at 0; e_ψ of χ̄ at the 1683 where it differs real at 0
+
+b odd: 3972 orbits, 2130 with every S ≠ 0
+  (195) at 2130 of 2130; B tested an integer at 1080, 1050 with B ≥ 10⁹
+  controls: s_m = 1 at the 189 orbits of 2-power order: 0; s_m = −1 at the 421 with 8 | m not a power of 2: 0; π̄ for π real at 0; e_ψ of χ̄ at the 798 where it differs real at 0
