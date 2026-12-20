@@ -175,4 +175,4 @@ with $`T`$ an integer.
 - $`Q`$ depends on $`\psi`$ only through $`Y`$ at even $`b`$, so every orbit gives an integer multiple of a power of one number. At $`4 \nmid m`$, every $`e_p = 2\lvert G \rvert`$ and $`T^2`$ is the $`B`$ of (195). At $`4 \mid m`$ the product over one orbit has other phases.
 - The sign of $`T`$ is $`+`$ at about half the values. It is not fixed by $`p \bmod 32`$, $`b \bmod 64`$, the coordinates of $`\pi_p`$ mod 16, or the quartic characters of small primes.
 - [orbits.py](../laws/orbits.py) checks it on the range of (195), at $`m = 4`$ too: 34,737 products, 23,125 of them at $`4 \mid m`$, with $`T`$ an integer at the 28,075 where $`\lvert T \rvert < 10^7`$. With $`\bar\Pi`$ for $`\Pi`$ the quotient is never real. With the $`\zeta_8`$ power of the other parity of $`b`$ it is real at none of the 3,635 where the two differ, and with $`Y`$ over every $`p`$ at none of the 1,334.
-- (197) is checked only, and no source found gives it.
+- (197) is checked only, and no source found gives it. (201) on [pairs.md](pairs.md) puts each pair $`S_\psi S_{\bar\psi}/Q`$ in $`\mathbb Z[\zeta_m]^+`$, with $`T`$ its norm.

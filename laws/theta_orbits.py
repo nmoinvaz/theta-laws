@@ -20,6 +20,9 @@ primes at m ≤ 48; every b; T an integer wherever it is below 10⁷.
 Controls, counted where they predict a different value: λ̄ for λ; ϖ̄ for ϖ and ζ₈^(−χ₋₄(b)) at d = 7; ζ₈^b for
 ζ₈^(b + 2) at the inert d.
 
+Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (199) lies in Z[ζ_m]⁺, is checked on the same range by
+cyclotomic.py.
+
 usage: uv run --with numpy --with cypari2 python laws/theta_orbits.py
 """
 
@@ -37,6 +40,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from cm_division import setup  # noqa: E402
+import cyclotomic  # noqa: E402
 from common import isprime, jacobi  # noqa: E402
 from theta_square import Z8, chi4, divisor, roots  # noqa: E402
 
@@ -132,6 +136,7 @@ def check(job):
                 c[(d, len(ps), "law")] += st != 0 and good
                 c[(d, len(ps), "tested")] += st != 0 and T is not None and good
                 c[(d, len(ps), "T>0")] += st > 0
+                cyclotomic.pairs(c, (d, len(ps)), dict(zip(G, vals)), m, Q)
                 for name, alt in alts.items():
                     if side(half * (cmath.phase(alt) - cmath.phase(unit))) == 0:
                         c[(d, len(ps), name + " n")] += 1
@@ -159,10 +164,11 @@ def main():
         for w in (1, 2):
             t = Counter({key[2]: v for key, v in tot.items() if key[0] == d and key[1] == w})
             what = "primes, every order" if w == 1 else f"n < {TOP_PAIR:,} with two primes, m ≤ {TOP_M}"
-            ctl = "; ".join(f"{key[:-2]} {t[key[:-2]]} of {t[key]}" for key in sorted(t) if key.endswith(" n")
-                            and key != "n")
+            ctl = "; ".join(f"{key[:-2]} {t[key[:-2]]} of {t[key]}" for key in sorted(t)
+                            if key.endswith(" n") and key != "n" and not key.startswith("201"))
             print(f"d = {d}, {what}: {t['n']} orbits, {t['nz']} nonzero; (199) at {t['law']}; T below 10⁷ an integer "
                   f"at {t['tested']}; T > 0 at {t['T>0']}; controls: {ctl}")
+            print("  " + cyclotomic.report(t))
 
 
 if __name__ == "__main__":

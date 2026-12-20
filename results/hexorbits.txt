@@ -4,6 +4,7 @@
     controls: π_p for π̄_p real at 0; f_p of χ̄_p 0 of 334
     (198) at 3 ∤ m: 516 of 516; T below 10⁷ an integer at 346; T > 0 at 267; control: Π for Π̄ real at 0
     (198) over all of (Z/m)^× at 3 | m: 212 of 212; T below 10⁷ an integer at 160; T > 0 at 124; control: Π for Π̄ real at 0
+    (201): β real at 728 of 728; in Z[ζ_m]⁺ at 474 of the 474 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 1 of 293
   |odd|: 224 orbits, 98 with every U ≠ 0; (196) at 98; S below 10⁹ an integer at 84
     controls: π_p for π̄_p real at 0; f_p of χ̄_p 0 of 98; ε_ψ = 1 0 of 60; (n₁/n₂) 0 of 0; n₁ the primes of order m 0 of 28
 
@@ -12,6 +13,7 @@
     controls: π_p for π̄_p real at 0; f_p of χ̄_p 0 of 8242
     (198) at 3 ∤ m: 2085 of 2085; T below 10⁷ an integer at 1826; T > 0 at 1034; control: Π for Π̄ real at 0
     (198) over all of (Z/m)^× at 3 | m: 4732 of 4732; T below 10⁷ an integer at 4360; T > 0 at 2415; control: Π for Π̄ real at 0
+    (201): β real at 6817 of 6817; in Z[ζ_m]⁺ at 6789 of the 6789 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 14 of 4215
   |odd|: 7048 orbits, 3228 with every U ≠ 0; (196) at 3228; S below 10⁹ an integer at 3043
     controls: π_p for π̄_p real at 0; f_p of χ̄_p 0 of 3228; ε_ψ = 1 0 of 1414; (n₁/n₂) 0 of 762; n₁ the primes of order m 0 of 1090
 
@@ -20,5 +22,6 @@
     controls: π_p for π̄_p real at 0; f_p of χ̄_p 0 of 821
     (198) at 3 ∤ m: 11 of 11; T below 10⁷ an integer at 11; T > 0 at 9; control: Π for Π̄ real at 0
     (198) over all of (Z/m)^× at 3 | m: 451 of 451; T below 10⁷ an integer at 439; T > 0 at 216; control: Π for Π̄ real at 0
+    (201): β real at 462 of 462; in Z[ζ_m]⁺ at 462 of the 462 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 5 of 312
   |odd|: 740 orbits, 370 with every U ≠ 0; (196) at 370; S below 10⁹ an integer at 370
     controls: π_p for π̄_p real at 0; f_p of χ̄_p 0 of 370; ε_ψ = 1 0 of 192; (n₁/n₂) 0 of 33; n₁ the primes of order m 0 of 123

@@ -21,6 +21,9 @@ thetas and b ≡ 0, 2, 4, 6 mod 8 at the odd one; T an integer wherever it is be
 
 Controls, counted where they predict a different value: λ̄ for λ; the i of b even at b odd, and none at b even.
 
+Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (200) lies in Z[ζ_m]⁺, is checked on the same range by
+cyclotomic.py.
+
 usage: uv run --with numpy --with mpmath python laws/sqrt2_orbits.py
 """
 
@@ -36,6 +39,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import cyclotomic  # noqa: E402
 from common import isprime  # noqa: E402
 from hexcomposite import crt  # noqa: E402
 
@@ -130,6 +134,7 @@ def run(ps):
                 c[(w, line, "law")] += st != 0 and good
                 c[(w, line, "tested")] += st != 0 and T is not None and good
                 c[(w, line, "T>0")] += st > 0
+                cyclotomic.pairs(c, (w, line), dict(zip(G, vals)), m, unit * lam * TH4 ** 2)
                 if side(half * 2 * cmath.phase(lam)) == 0:
                     c[(w, line, "λ̄ n")] += 1
                     c[(w, line, "λ̄")] += side(sv - half * cmath.phase(unit * lam.conjugate())) != 0
@@ -158,6 +163,7 @@ def main():
             print(f"  {line}: {t['n']} orbits, {t['nz']} nonzero; (200) at {t['law']}; T below 10⁷ an integer at "
                   f"{t['tested']}; T > 0 at {t['T>0']}; controls: λ̄ {t['λ̄']} of {t['λ̄ n']}, the other unit "
                   f"{t['unit']} of {t['unit n']}")
+            print("    " + cyclotomic.report(t))
 
 
 if __name__ == "__main__":

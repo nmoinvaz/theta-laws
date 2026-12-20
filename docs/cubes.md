@@ -158,5 +158,5 @@ The product over all of $`(\mathbb Z/m)^\times`$ is fixed itself, up to sign. At
 - At $`3 \nmid m`$, every $`f_p = 3\lvert G \rvert`$ and $`T^2`$ is the $`S`$ of (196). At $`m = 4`$, $`T`$ is the $`T_\psi`$ of (194). The sign of $`T`$ is $`+`$ at about half the values.
 - At $`3 \mid m`$ the product over one orbit is a real number times a cube root of unity. No cubic residue symbol of a small element, of $`w_1`$, or of the coordinates of $`\pi_p`$ fixes which root.
 - [hexorbits.py](../laws/hexorbits.py) checks it on the range of (196), at $`m = 3`$ and 6 too: 8,007 products, 5,395 of them at $`3 \mid m`$, with $`T`$ an integer at the 7,142 where $`\lvert T \rvert < 10^7`$. With $`\Pi`$ for $`\bar\Pi`$ the quotient is never real.
-- (198) is checked only, and no source found gives it. It is the analog of (197) over $`\mathbb Q(\sqrt{-3})`$, with no root of unity.
+- (198) is checked only, and no source found gives it. It is the analog of (197) over $`\mathbb Q(\sqrt{-3})`$, with no root of unity. (201) on [pairs.md](pairs.md) puts each pair $`U_\psi U_{\bar\psi}/(c \bar\Pi)`$ in $`\mathbb Z[\zeta_m]^+`$, with $`T`$ its norm.
 

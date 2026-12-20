@@ -15,6 +15,7 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | (198) | checked | [hexorbits.py](../laws/hexorbits.py): the range of (196) at every $`m > 2`$: 8,007 products, $`T`$ an integer at the 7,142 below $`10^7`$ | $`\Pi`$ for $`\bar\Pi`$: none |
 | (199) | checked; its $`L`$-values are those of (176) and (177) | [theta_orbits.py](../laws/theta_orbits.py): six fields, primes below 2000 or 1500 at every order and $`n < 12{,}000`$ with two primes at $`m \le 48`$: 158,548 nonzero products, $`T`$ an integer at the 105,404 below $`10^7`$ | $`\bar\lambda`$, $`\bar\varpi`$, $`\zeta_8^{-\chi_{-4}(b)}`$, $`\zeta_8^b`$: none |
 | (200) | checked; its $`L`$-values are those of (158) | [sqrt2_orbits.py](../laws/sqrt2_orbits.py): primes $`\equiv 1, 3 \pmod 8`$ below 2000 at every order and $`n < 12{,}000`$ with two primes at $`m \le 48`$, five classes of $`b`$: 27,902 nonzero products, $`T`$ an integer at the 19,650 below $`10^7`$ | $`\bar\lambda`$, the $`Q`$ of the other parity of $`b`$: none |
+| (201) | checked | [cyclotomic.py](../laws/cyclotomic.py), run by the scripts of (197)–(200) on their ranges at $`\varphi(m)/2 \le 12`$ and $`\lvert \beta \rvert < 10^7`$: $`\beta_\psi`$ real at 229,194 of 229,194, in $`\mathbb Z[\zeta_m]^+`$ at 219,589 of 219,589 | conjugates in an order no $`\sigma`$ gives, 188 of 137,377; $`\varepsilon`$ by the parity of $`\psi`$, 0 of 9,112; $`\sigma_h(\varepsilon) = \chi_{-4}(h)\, \varepsilon`$, 0 of 4,047 |
 
 | Script | Laws | Output |
 |---|---|---|
@@ -27,3 +28,4 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | [hexorbits.py](../laws/hexorbits.py) | (196) and (198): the norm to $`\mathbb Q(\sqrt{-3})`$ of $`U_\psi`$, its sixth power at every order, and the product over all of $`(\mathbb Z/m)^\times`$ | [hexorbits.txt](../results/hexorbits.txt) |
 | [theta_orbits.py](../laws/theta_orbits.py) | (199): the orbit products of the theta values of (176) and (177) over the six fields of (189) | [theta_orbits.txt](../results/theta_orbits.txt) |
 | [sqrt2_orbits.py](../laws/sqrt2_orbits.py) | (200): the orbit products of the theta values of (158) over $`\mathbb Q(\sqrt{-2})`$ | [sqrt2_orbits.txt](../results/sqrt2_orbits.txt) |
+| [cyclotomic.py](../laws/cyclotomic.py) | (201): the coordinates of $`\vartheta_\psi \vartheta_{\bar\psi}/(\varepsilon Q)`$ in $`\mathbb Z[\zeta_m]^+`$, for the four scripts above | their results |

@@ -27,6 +27,9 @@ every m ≤ 54; S an integer wherever it is below 10⁹, and B = √S and T wher
 Controls, counted where they predict a different value: π_p for π̄_p; f_p of χ̄_p, Σ 6·(1 − ⟨a_p·h/m_p⟩); ε_ψ = 1 at
 odd |G|; the symbol turned, (n₁/n₂); n₁ the primes where ψ_p has order m. For (198): Π for Π̄.
 
+Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (198) lies in Z[ζ_m]⁺, is checked on the same range by
+cyclotomic.py.
+
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/hexorbits.py
 """
 
@@ -43,6 +46,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import fermatcomposite as FC  # noqa: E402
 import sexticcomposite as SC  # noqa: E402
+import cyclotomic  # noqa: E402
 from common import isprime  # noqa: E402
 from hexagon import W, primary  # noqa: E402
 
@@ -121,6 +125,7 @@ def run(ps):
                 if all(abs(v) > 1e-9 for v in vals):
                     cc = 4 if sum(js[0]) % 2 else 9
                     root_law(c, (w, "G even"), vals, len(full) // 2, pib, ps, cc, "full ")
+                    cyclotomic.pairs(c, (w, "G even"), dict(zip(full, vals)), m, cc * math.prod(pib))
         if 6 % m == 0:
             continue
         G = [h for h in range(1, m) if math.gcd(h, m) == 1 and (m % 3 or h % 3 == 1)]
@@ -170,6 +175,7 @@ def run(ps):
                         c[(w, key, name)] += sign == alt
             if m % 3:
                 root_law(c, (w, key), vals, len(G) // 2, pib, ps, cc, "")
+                cyclotomic.pairs(c, (w, key), dict(zip(G, vals)), m, cc * math.prod(pib))
             c[(w, key, f"m {m}")] += 1
     return n, c
 
@@ -217,6 +223,8 @@ def main():
                     print(f"    (198) {what}: {t[tag + '198']} of {t[tag + '198 n']}; T below 10⁷ an integer at "
                           f"{t[tag + 'T tested']}; T > 0 at {t[tag + 'T>0']}; control: Π for Π̄ real at "
                           f"{t[tag + '198 pi']}")
+            if t["201 n"]:
+                print("    " + cyclotomic.report(t))
 
 
 if __name__ == "__main__":

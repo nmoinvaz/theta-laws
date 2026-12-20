@@ -64,7 +64,7 @@ with $`T`$ an integer, $`\varpi`$ as in (189), and $`\theta_\varphi`$ for $`\var
 - (189) is $`\vartheta_n(\tau)^2 = \pm B\, Q`$ at the quadratic $`\varphi = (\cdot/n)`$. So where $`\vartheta_n(\tau) \ne 0`$, the product over each orbit is a rational multiple of $`\vartheta_n(\tau)^{\varphi(m)}`$.
 - The sign of $`T`$ is $`+`$ at about half the values, and it is not the sign of (189) to the power $`\varphi(m)/2`$. At $`d \mid m`$ the product over one orbit has other phases.
 - [theta_orbits.py](../laws/theta_orbits.py) checks it over the six fields at every prime below 2000 at $`d = 7`$ and 1500 at the inert $`d`$ at every order, and at $`n < 12{,}000`$ with two primes at $`m \le 48`$, every $`b`$. That is 158,548 nonzero products, with $`T`$ an integer at the 105,404 where $`\lvert T \rvert < 10^7`$. With $`\bar\lambda`$ for $`\lambda`$, $`\bar\varpi`$ for $`\varpi`$, $`\zeta_8^{-\chi_{-4}(b)}`$ at $`d = 7`$, or $`\zeta_8^b`$ at the inert $`d`$, it holds at none.
-- The $`L`$-values are those of (176) and (177) at each $`\varphi^h`$. (199) is checked only, and no source found gives it.
+- The $`L`$-values are those of (176) and (177) at each $`\varphi^h`$. (199) is checked only, and no source found gives it. (201) on [pairs.md](pairs.md) puts each pair $`\vartheta_\psi \vartheta_{\bar\psi}/Q`$ in $`\mathbb Z[\zeta_m]^+`$, with $`T`$ its norm.
 
 ## Every imaginary twist
 

@@ -30,6 +30,9 @@ Controls, counted where they predict a different value: π̄_p for π_p; s_ψ = 
 n_o the primes where ψ_p has 2-power order at least 8; s_ψ = −1 at every m divisible by 8; e_p of χ̄_p for χ_p,
 Σ 4·⟨a_p·c/m_p⟩. For (197): Π̄ for Π; the ζ₈ power of the other parity of b; Y over every p at 4 | m.
 
+Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (197) lies in Z[ζ_m]⁺, is checked on the same range by
+cyclotomic.py.
+
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/orbits.py
 """
 
@@ -44,6 +47,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import cyclotomic  # noqa: E402
 from common import isprime, jacobi  # noqa: E402
 from hexcomposite import crt  # noqa: E402
 from quartic import point  # noqa: E402
@@ -136,6 +140,9 @@ def run(ps):
                         yq = sum(z[1] for (_, z), d in zip(pts, ds) if d % 4)
                         alts = {"swap": b + yq if b % 2 else b, "every y": b if b % 2 else b + Y}
                         root_law(c, (line, w), vals, len(full) // 2, b if b % 2 else b + yq, alts, Pi, lq, "full ")
+                        q = np.exp(lq + 1j * (math.pi * (b if b % 2 else b + yq) / 4 + np.angle(Pi)))
+                        cyclotomic.pairs(c, (line, w), dict(zip(full, vals)), m, q, unit(b, ps, ds, As),
+                                         unit(b, ps, ds, As, True))
             if 4 % m == 0:
                 continue
             G = [h for h in range(1, m) if math.gcd(h, m) == 1 and (m % 4 or h % 4 == 1)]
@@ -194,8 +201,17 @@ def run(ps):
                 if m % 4:
                     root_law(c, (line, w), vals, len(G) // 2, b if b % 2 else b + Y,
                              {"swap": b + Y if b % 2 else b}, Pi, lq, "")
+                    q = np.exp(lq + 1j * (math.pi * (b if b % 2 else b + Y) / 4 + np.angle(Pi)))
+                    cyclotomic.pairs(c, (line, w), dict(zip(G, vals)), m, q, unit(b, ps, ds, As),
+                                     unit(b, ps, ds, As, True))
                 c[(line, w, f"m {m}")] += 1
     return n, c
+
+
+def unit(b, ps, ds, As, every=False):
+    """ε of (201): i at b even when ψ is odd on the primes ≡ 1 mod 8 (on every prime with every)"""
+    odd = sum(a * (p - 1) // d for a, p, d in zip(As, ps, ds) if every or p % 8 == 1) % 2
+    return 1j if b % 2 == 0 and odd else 1
 
 
 def root_law(c, key, vals, half, law, alts, Pi, lq, tag):
@@ -243,6 +259,7 @@ def main():
                 print(f"    (197) {what}: {t[tag + '197']} of {t[tag + '197 n']}; T below 10⁷ an integer at "
                       f"{t[tag + 'T tested']}; T > 0 at {t[tag + 'T>0']}; controls: Π̄ for Π {t[tag + 'Pi bar']}; "
                       f"the ζ₈ power of the other parity {t[tag + 'swap']} of {t[tag + 'swap n']}{extra}")
+            print("    " + cyclotomic.report(t))
 
 
 if __name__ == "__main__":
