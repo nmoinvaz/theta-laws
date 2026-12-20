@@ -7,7 +7,7 @@ Guo, Ye and Yin write the central L-value of the congruent number curves as $`|\
 <!-- GitHub stops rendering math after about 1,100 expressions on one page, so the laws and proofs have their own pages. -->
 - [Notation](docs/notation.md): the symbols of every page.
 - [Families](docs/families.md): the eleven families of laws, the most general laws of each, among them (180), the laws they contain, and the open cells.
-- [y² = x³ − x and its twists](docs/congruent.md): the congruent number curves, (1)–(6), (16), (33), (34) and (43), the quartic twists, (24), (25) and (185), (178), the $`L`$ line at every character, (188), its fourth power with the sign, and (193), the same at characters of order 8, and (195), at every order at a prime.
+- [y² = x³ − x and its twists](docs/congruent.md): the congruent number curves, (1)–(6), (16), (33), (34) and (43), the quartic twists, (24), (25) and (185), (178), the $`L`$ line at every character, (188), its fourth power with the sign, and (193), the same at characters of order 8, and (195), at every order.
 - [The twists of y² = x³ + 1](docs/hexagonal.md): (7)–(12), (19), (26)–(32), (35), (36), (39), (40), (42), (46), (181) and (182).
 - [x³ + y³ and its twists](docs/cubes.md): sums of two cubes, (13)–(15) and (21), ring class twists, (20) and (183), sextic twists, (22), (23), (47) and (184), and (194), the products at characters of order 4 and 12.
 - [Q(√−7)](docs/sqrt-7.md): (17), (37), (38), (41), (44), (45), (51), (52), (176), (179), (186) and (189).

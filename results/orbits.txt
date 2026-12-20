@@ -1,9 +1,18 @@
-210 primes ≡ 1 mod 4 below 3,000; 747 orders m from 3 to 2968
 
-b even: 3972 orbits, 3937 with every S ≠ 0
-  (195) at 3937 of 3937; B tested an integer at 1719, 2218 with B ≥ 10⁹
-  controls: s_m = 1 at the 381 orbits of 2-power order: 0; s_m = −1 at the 919 with 8 | m not a power of 2: 0; π̄ for π real at 0; e_ψ of χ̄ at the 1683 where it differs real at 0
+210 primes ≡ 1 mod 4 below 3,000, every order: 747 orders m from 3 to 2968
+  b even: 3972 orbits, 3937 with every S ≠ 0; (195) at 3937; B tested an integer at 1719
+    controls: s_ψ = 1 at 2-power m 0 of 381; no Jacobi symbol 0 of 0; n_o every prime of order ≥ 8 0 of 0; s_ψ = −1 at 8 | m 0 of 919; π̄_p for π_p real at 0; e_p of χ̄_p 0 of 1683
+  b odd: 3972 orbits, 2130 with every S ≠ 0; (195) at 2130; B tested an integer at 1080
+    controls: s_ψ = 1 at 2-power m 0 of 189; no Jacobi symbol 0 of 0; n_o every prime of order ≥ 8 0 of 0; s_ψ = −1 at 8 | m 0 of 421; π̄_p for π_p real at 0; e_p of χ̄_p 0 of 798
 
-b odd: 3972 orbits, 2130 with every S ≠ 0
-  (195) at 2130 of 2130; B tested an integer at 1080, 1050 with B ≥ 10⁹
-  controls: s_m = 1 at the 189 orbits of 2-power order: 0; s_m = −1 at the 421 with 8 | m not a power of 2: 0; π̄ for π real at 0; e_ψ of χ̄ at the 798 where it differs real at 0
+656 n with two primes below 20,000, m ≤ 48: 35 orders m from 3 to 48
+  b even: 38020 orbits, 37520 with every S ≠ 0; (195) at 37520; B tested an integer at 31796
+    controls: s_ψ = 1 at 2-power m 0 of 2671; no Jacobi symbol 0 of 3268; n_o every prime of order ≥ 8 0 of 519; s_ψ = −1 at 8 | m 0 of 8059; π̄_p for π_p real at 0; e_p of χ̄_p 0 of 29531
+  b odd: 38020 orbits, 18568 with every S ≠ 0; (195) at 18568; B tested an integer at 16588
+    controls: s_ψ = 1 at 2-power m 0 of 1337; no Jacobi symbol 0 of 1606; n_o every prime of order ≥ 8 0 of 251; s_ψ = −1 at 8 | m 0 of 3980; π̄_p for π_p real at 0; e_p of χ̄_p 0 of 14590
+
+4 n with three primes, m ≤ 48: 12 orders m from 6 to 48
+  b even: 560 orbits, 551 with every S ≠ 0; (195) at 551; B tested an integer at 516
+    controls: s_ψ = 1 at 2-power m 0 of 83; no Jacobi symbol 0 of 106; n_o every prime of order ≥ 8 0 of 0; s_ψ = −1 at 8 | m 0 of 162; π̄_p for π_p real at 0; e_p of χ̄_p 0 of 527
+  b odd: 560 orbits, 272 with every S ≠ 0; (195) at 272; B tested an integer at 265
+    controls: s_ψ = 1 at 2-power m 0 of 38; no Jacobi symbol 0 of 51; n_o every prime of order ≥ 8 0 of 0; s_ψ = −1 at 8 | m 0 of 81; π̄_p for π_p real at 0; e_p of χ̄_p 0 of 260

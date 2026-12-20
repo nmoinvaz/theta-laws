@@ -1,25 +1,29 @@
-"""Law (195): at a prime p ≡ 1 mod 4 and a character ψ mod p of any order m ∤ 4, the product of the S_ψ(w) of law
-(178) over the conjugates of ψ over Q(i) has a fourth power with its sign.
+"""Law (195): at squarefree n built from primes ≡ 1 mod 4 and a character ψ mod n of any order m ∤ 4, the product of
+the S_ψ(w) of law (178) over the conjugates of ψ over Q(i) has a fourth power with its sign.
 
-Let p ≡ 1 mod 4, b with b² ≡ −1 mod p², π = x + yi primary with π | b − i, w = (b + i)/(16p²), and S_ψ(w) as in
-(188). Let g be a primitive root mod p with g^((p−1)/4) ≡ b, χ(g) = e^(2πi/(p−1)), so that χ^((p−1)/4) is the quartic
-φ_p of (185), and ψ = χ^((p−1)a/m) with a prime to m. Let G be the c mod m prime to m with c ≡ 1 mod 4 when 4 | m,
-so that the ψ^c, c ∈ G, are the conjugates of ψ over Q(i), and N_ψ = ∏_(c ∈ G) S_ψ^c(w). Then
+Let n be squarefree with every prime ≡ 1 mod 4, b with b² ≡ −1 mod n², π_p = x + yi primary with π_p | b − i,
+w = (b + i)/(16n²), and S_ψ(w) as in (188). At each p let g_p be a primitive root with g_p^((p−1)/4) ≡ b mod p and
+χ_p(g_p) = e^(2πi/(p−1)), so that χ_p^((p−1)/4) is the quartic φ_p of (185). Let ψ = ∏ χ_p^((p−1)a_p/m_p) with ψ_p of
+order m_p > 1 and a_p prime to m_p, m the lcm of the m_p, G the c mod m prime to m with c ≡ 1 mod 4 when 4 | m, so
+that the ψ^c, c ∈ G, are the conjugates of ψ over Q(i), and N_ψ = ∏_(c ∈ G) S_ψ^c(w). Then
 
-    (195) N_ψ⁴ = s_m·(i^b)^|G|·2^k·B²·θ₃(i)^(4|G|)·π^(e_ψ),   e_ψ = Σ_(c ∈ G) 4·(1 − ⟨ac/m⟩)
+    (195) N_ψ⁴ = s_ψ·(i^b)^|G|·2^k·B²·θ₃(i)^(4|G|)·∏ π_p^(e_p),   e_p = Σ_(c ∈ G) 4·(1 − ⟨a_p·c/m_p⟩)
 
-with B an integer, k = −|G|/2 at b even and 3|G| at b odd, ⟨·⟩ the fractional part, and s_m = −1 when m is a power
-of 2 and 1 otherwise. At m = 8 it is (193) at a prime, with B = 2T².
+with B an integer, k = −|G|/2 at b even and 3|G| at b odd, ⟨·⟩ the fractional part, and s_ψ = 1 unless m is a power
+of 2, where s_ψ = (−1)^ω(n_o)·(n_q/n_o) with n_o the product of the primes where ψ_p has order m and n_q = n/n_o.
+At m = 8 it contains (193).
 
-Checks: every prime ≡ 1 mod 4 below 3000, every order m ∤ 4 of a character mod p, both parities of b; B an integer
-wherever it is below 10⁹.
+Checks: every prime ≡ 1 mod 4 below 3000 at every order, every n < 20,000 with two primes and four n with three at
+every order m ≤ 48, both parities of b; B an integer wherever it is below 10⁹.
 
-Controls, counted where they predict a different value: π̄ for π; s_m = 1 at every m; s_m = −1 at every m divisible
-by 8; e_ψ of χ̄ for χ, Σ 4·⟨ac/m⟩, where it differs.
+Controls, counted where they predict a different value: π̄_p for π_p; s_ψ = 1 at 2-power m; no Jacobi symbol in s_ψ;
+n_o the primes where ψ_p has 2-power order at least 8; s_ψ = −1 at every m divisible by 8; e_p of χ̄_p for χ_p,
+Σ 4·⟨a_p·c/m_p⟩.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/orbits.py
 """
 
+import itertools
 import math
 import multiprocessing as mp_
 import os
@@ -30,15 +34,25 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from common import isprime  # noqa: E402
+from common import isprime, jacobi  # noqa: E402
+from hexcomposite import crt  # noqa: E402
 from quartic import point  # noqa: E402
 from square import TH3  # noqa: E402
 
-TOP = 3000
+TOP_PRIME = 3000
+TOP_PAIR = 20000
+TRIPLES = ([5, 13, 17], [5, 13, 29], [5, 17, 41], [13, 17, 29])
+TOP_M = 48
 
 
 def two_power(m):
     return m & (m - 1) == 0
+
+
+def side(ph):
+    """1 or −1 when e^(i·ph) is, else 0"""
+    t = math.remainder(ph, 2 * math.pi)
+    return 1 if abs(t) < 1e-6 else -1 if abs(abs(t) - math.pi) < 1e-6 else 0
 
 
 def integer_square(t, k):
@@ -50,91 +64,121 @@ def integer_square(t, k):
     return q if abs(u - q * q) < 0.05 * max(1, q) else None
 
 
-def side(ph):
-    """1 or −1 when e^(i·ph) is, else 0"""
-    t = math.remainder(ph, 2 * math.pi)
-    return 1 if abs(t) < 1e-6 else -1 if abs(abs(t) - math.pi) < 1e-6 else 0
-
-
-def run(p):
-    b0, (x, y) = point(p)
-    pi = complex(x, y)
-    r = b0 % p
+def root(p, r):
+    """a primitive root g mod p with g^((p−1)/4) ≡ r"""
     g = next(g for g in range(2, p) if all(pow(g, (p - 1) // q, p) != 1 for q in range(2, p)
                                            if (p - 1) % q == 0 and isprime(q)))
-    if pow(g, (p - 1) // 4, p) != r:
-        g = pow(g, -1, p)
-    powers = [pow(g, e, p) for e in range(p - 1)]
-    m2 = 16 * p * p
-    ks = list(range(-10 * p, 10 * p + 1))
+    return g if pow(g, (p - 1) // 4, p) == r else pow(g, -1, p)
+
+
+def exponents(orbit, ds, flip):
+    out = []
+    for i, d in enumerate(ds):
+        t = sum(4 * (o[i] if flip else d - o[i]) for o in orbit)
+        assert t % d == 0
+        out.append(t // d)
+    return out
+
+
+def run(ps):
+    n, w = math.prod(ps), len(ps)
+    pts = [point(p) for p in ps]
+    pis = [complex(*z) for _, z in pts]
+    b0 = crt([b for b, _ in pts], [p * p for p in ps]) if w > 1 else pts[0][0]
+    powers = [[pow(root(p, b0 % p), e, p) for e in range(p - 1)] for p in ps]
+    m2 = 16 * n * n
+    ks = list(range(-10 * n, 10 * n + 1))
     k = np.array(ks, dtype=np.int64)
     chi4 = np.where(k % 2 == 0, 0, np.where(k % 4 == 1, 1, -1))
     gauss = np.exp(-2 * np.pi * k.astype(float) ** 2 / m2)
-    res = k % p
+    res = tuple(k % p for p in ps)
+    top_m = None if w == 1 else TOP_M
+    divs = [[d for d in range(2, p) if (p - 1) % d == 0] for p in ps]
     c = Counter()
-    for b in (b0 if b0 % 2 else b0 + p * p, b0 if b0 % 2 == 0 else b0 + p * p):
+    for b in (b0 if b0 % 2 else b0 + n * n, b0 if b0 % 2 == 0 else b0 + n * n):
         line = "b odd" if b % 2 else "b even"
         base = np.exp(2j * np.pi * np.array([v * v * b % m2 for v in ks], dtype=float) / m2) * gauss
         S = {}
         for parity, wt in ((1, chi4), (0, np.abs(chi4))):
-            W = np.zeros(p, dtype=complex)
+            W = np.zeros(tuple(ps), dtype=complex)
             np.add.at(W, res, 0.5 * wt * base)
-            S[parity] = (p - 1) * np.fft.ifft(W[powers])
-        for m in [d for d in range(3, p) if (p - 1) % d == 0 and d != 4]:
+            S[parity] = math.prod(p - 1 for p in ps) * np.fft.ifftn(W[np.ix_(*powers)])
+        for ds in itertools.product(*divs):
+            m = math.lcm(*ds)
+            if 4 % m == 0 or (top_m and m > top_m):
+                continue
             G = [h for h in range(1, m) if math.gcd(h, m) == 1 and (m % 4 or h % 4 == 1)]
-            for a in [a for a in range(1, m) if math.gcd(a, m) == 1]:
-                orbit = [a * h % m for h in G]
-                if min(orbit) != a:
+            for As in itertools.product(*[[a for a in range(1, d) if math.gcd(a, d) == 1] for d in ds]):
+                orbit = [tuple(a * h % d for a, d in zip(As, ds)) for h in G]
+                if min(orbit) != As:
                     continue
-                js = [o * (p - 1) // m for o in orbit]
-                vals = [S[j % 2][j] for j in js]
-                c[(line, "n")] += 1
-                if any(abs(v) < 1e-9 * p for v in vals):
-                    c[(line, "zero")] += 1
+                vals = []
+                for o in orbit:
+                    js = tuple(x * (p - 1) // d for x, p, d in zip(o, ps, ds))
+                    vals.append(S[sum(js) % 2][js])
+                c[(line, w, "n")] += 1
+                if any(abs(v) < 1e-9 * n for v in vals):
                     continue
-                c[(line, "nz")] += 1
-                e = sum(4 * (m - o) for o in orbit) // m
+                c[(line, w, "nz")] += 1
+                es, ebs = exponents(orbit, ds, False), exponents(orbit, ds, True)
                 ph = 4 * sum(np.angle(v) for v in vals)
                 lg = 4 * sum(math.log(abs(v)) for v in vals) - 4 * len(G) * math.log(TH3)
                 kk = -len(G) / 2 if b % 2 == 0 else 3 * len(G)
                 ib = (-1) ** (len(G) // 2) if b % 2 else 1
-                sm = -1 if two_power(m) else 1
-                sign = side(ph - e * np.angle(pi))
-                lr = lg - e * math.log(p) / 2
+                no = math.prod(p for p, d in zip(ps, ds) if d == m)
+                big = math.prod(p for p, d in zip(ps, ds) if two_power(d) and d >= 8)
+                if two_power(m):
+                    s = (-1) ** sum(d == m for d in ds) * jacobi(n // no, no)
+                    s_nojac = (-1) ** sum(d == m for d in ds)
+                    s_big = (-1) ** sum(two_power(d) and d >= 8 for d in ds) * jacobi(n // big, big)
+                else:
+                    s = s_nojac = s_big = 1
+                sign = side(ph - sum(e * np.angle(q) for e, q in zip(es, pis)))
+                lr = lg - sum(e * math.log(p) for e, p in zip(es, ps)) / 2
                 B = (integer_square(math.exp(lr), kk) if lr < 200 else -1) if sign else None
-                c[(line, "law")] += sign == sm * ib and B is not None
-                c[(line, "B tested")] += B is not None and B >= 0
-                c[(line, "B large")] += B == -1
-                c[(line, "two power")] += two_power(m)
-                c[(line, "s=1")] += two_power(m) and sign == ib
+                c[(line, w, "law")] += sign == s * ib and B is not None
+                c[(line, w, "B tested")] += B is not None and B >= 0
+                if s != 1:
+                    c[(line, w, "s=1 n")] += 1
+                    c[(line, w, "s=1")] += sign == ib
+                if s_nojac != s:
+                    c[(line, w, "nojac n")] += 1
+                    c[(line, w, "nojac")] += sign == s_nojac * ib
+                if s_big != s:
+                    c[(line, w, "big n")] += 1
+                    c[(line, w, "big")] += sign == s_big * ib
                 if m % 8 == 0 and not two_power(m):
-                    c[(line, "8 | m n")] += 1
-                    c[(line, "8 | m")] += sign == -ib
-                c[(line, "conj")] += side(ph + e * np.angle(pi)) != 0
-                eb = sum(4 * o for o in orbit) // m
-                if m % 4 == 0 and eb != e:
-                    c[(line, "orient n")] += 1
-                    c[(line, "orient")] += side(ph - eb * np.angle(pi)) != 0
-                c[(line, f"m {m}")] += 1
-    return p, c
+                    c[(line, w, "8 | m n")] += 1
+                    c[(line, w, "8 | m")] += sign == -ib
+                c[(line, w, "conj")] += side(ph + sum(e * np.angle(q) for e, q in zip(es, pis))) != 0
+                if ebs != es:
+                    c[(line, w, "orient n")] += 1
+                    c[(line, w, "orient")] += side(ph - sum(e * np.angle(q) for e, q in zip(ebs, pis))) != 0
+                c[(line, w, f"m {m}")] += 1
+    return n, c
 
 
 def main():
-    ps = [p for p in range(13, TOP, 4) if isprime(p)]
+    PR = [p for p in range(5, TOP_PRIME, 4) if isprime(p)]
+    pairs = [list(q) for q in itertools.combinations(PR, 2) if math.prod(q) < TOP_PAIR]
+    jobs = [[p] for p in PR if p > 5] + pairs + [list(t) for t in TRIPLES]
     tot = Counter()
     with mp_.get_context("spawn").Pool(min(8, os.cpu_count() or 1)) as pool:
-        for p, c in pool.imap_unordered(run, ps):
+        for n, c in pool.imap_unordered(run, jobs, chunksize=4):
             tot.update(c)
-    orders = sorted({int(key[1][2:]) for key in tot if key[1].startswith("m ")})
-    print(f"{len(ps)} primes ≡ 1 mod 4 below {TOP:,}; {len(orders)} orders m from {orders[0]} to {orders[-1]}")
-    for line in ("b even", "b odd"):
-        t = {key[1]: v for key, v in tot.items() if key[0] == line}
-        print(f"\n{line}: {t['n']} orbits, {t['nz']} with every S ≠ 0")
-        print(f"  (195) at {t['law']} of {t['nz']}; B tested an integer at {t['B tested']}, "
-              f"{t['B large']} with B ≥ 10⁹")
-        print(f"  controls: s_m = 1 at the {t['two power']} orbits of 2-power order: {t['s=1']}; s_m = −1 at the "
-              f"{t['8 | m n']} with 8 | m not a power of 2: {t['8 | m']}; π̄ for π real at {t['conj']}; e_ψ of χ̄ at the "
-              f"{t['orient n']} where it differs real at {t['orient']}")
+    for w, what in ((1, f"{len(PR) - 1} primes ≡ 1 mod 4 below {TOP_PRIME:,}, every order"),
+                    (2, f"{len(pairs)} n with two primes below {TOP_PAIR:,}, m ≤ {TOP_M}"),
+                    (3, f"{len(TRIPLES)} n with three primes, m ≤ {TOP_M}")):
+        orders = sorted({int(key[2][2:]) for key in tot if key[1] == w and key[2].startswith("m ")})
+        print(f"\n{what}: {len(orders)} orders m from {orders[0]} to {orders[-1]}")
+        for line in ("b even", "b odd"):
+            t = Counter({key[2]: v for key, v in tot.items() if key[0] == line and key[1] == w})
+            print(f"  {line}: {t['n']} orbits, {t['nz']} with every S ≠ 0; (195) at {t['law']}; B tested an "
+                  f"integer at {t['B tested']}")
+            print(f"    controls: s_ψ = 1 at 2-power m {t['s=1']} of {t['s=1 n']}; no Jacobi symbol {t['nojac']} of "
+                  f"{t['nojac n']}; n_o every prime of order ≥ 8 {t['big']} of {t['big n']}; s_ψ = −1 at 8 | m "
+                  f"{t['8 | m']} of {t['8 | m n']}; π̄_p for π_p real at {t['conj']}; e_p of χ̄_p {t['orient']} of "
+                  f"{t['orient n']}")
 
 
 if __name__ == "__main__":
