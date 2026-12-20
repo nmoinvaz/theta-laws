@@ -130,3 +130,22 @@ and $`T_{\psi^5} = x - y\sqrt3`$.
 - Unlike the fourth powers of (193), the cube keeps the sign of $`B`$, and nothing found fixes it. It is $`+`$ at half the values, and not set by $`p \bmod 72`$, by $`\lambda_p`$ or by the quartic characters of $`-1`$, 2, 3 and 6.
 - [duodecic.py](../laws/duodecic.py) checks it at every prime $`\equiv 1 \pmod{12}`$ below 2000, 537 $`n`$ with two primes below 30,000 and four with three: 7,559 nonzero products and 3,747 values of $`T_\psi`$. With $`\pi_p`$ for $`\bar\pi_p`$ neither is real, and with $`\bar\psi`$ for $`\psi^7`$ no cube is that of an integer.
 - The $`L`$-values are those of (183). (194) is checked only, and no source found gives it.
+
+## Every order
+
+(184) and (194) are cases of one law at every order. Let $`n`$, $`\bar\pi_p`$, $`b'`$, $`U_\psi`$ and $`c`$ be as there. At each $`p \mid n`$ let $`g_p`$ be a primitive root with $`g_p^{(p-1)/6} \equiv -w_1^2 \pmod p`$ and $`\chi_p(g_p) = e^{2\pi i/(p-1)}`$, so that $`\chi_p^{(p-1)/6} = (\cdot/\pi_p)_6`$. Let $`\psi = \prod_p \psi_p`$ with $`\psi_p = \chi_p^{(p-1)a_p/m_p}`$ of order $`m_p > 1`$, and $`m = \mathrm{lcm}(m_p) \nmid 6`$. Let $`G`$ be the $`h \bmod m`$ prime to $`m`$, with $`h \equiv 1 \pmod 3`$ when $`3 \mid m`$. The $`\psi^h`$, $`h \in G`$, are the conjugates of $`\psi`$ over $`\mathbb Q(\omega)`$, and:
+
+```math
+\text{(196)}\quad \prod_{h \in G} U_{\psi^h}^6 = \varepsilon_\psi\, c^{3\lvert G \rvert} S^3 \prod_{p \mid n} \bar\pi_p^{f_p}, \qquad f_p = 6 \sum_{h \in G} \Bigl\langle \frac{a_p h}{m_p} \Bigr\rangle, \qquad S \in \mathbb Z_{>0}
+```
+
+with $`\langle \cdot \rangle`$ the fractional part.
+
+- When $`\lvert G \rvert`$ is even, $`\varepsilon_\psi = 1`$ and $`S = B^2`$, so the product of the $`U_{\psi^h}^3`$ is $`\pm c^{3\lvert G \rvert/2} B^3 \prod_p \bar\pi_p^{f_p/2}`$. As in (194), nothing found fixes the sign.
+- $`\lvert G \rvert`$ is odd exactly when $`m`$ is $`3^k`$ or $`2 \cdot 3^k`$. There $`\varepsilon_\psi`$ is that of (184), with $`n_1`$ the product of the $`p`$ where $`\psi_p`$ has even order, and $`n_2 = n/n_1`$. At a prime it is $`-1`$ at order $`9, 27, 81, \ldots`$, and $`\lambda_p`$ at order $`18, 54, 162, \ldots`$.
+- At $`m \mid 6`$, $`\lvert G \rvert = 1`$ and this is (184). At $`m = 4`$ and 12 it is (194).
+- $`f_p`$ is a Stickelberger sum, and $`\pi_p`$ never enters.
+- [hexorbits.py](../laws/hexorbits.py) checks it at every prime $`\equiv 1 \pmod 6`$ below 1500 at all 321 orders that occur, up to 1488, and at the 359 $`n < 12{,}000`$ with two primes and four with three at every $`m \le 54`$. That is 16,167 nonzero products, with $`S`$ an integer wherever it is below $`10^9`$ at odd $`\lvert G \rvert`$, and $`B`$ wherever it is below $`10^7`$ at even $`\lvert G \rvert`$: 15,380 in all.
+- It holds at none with $`\pi_p`$ for $`\bar\pi_p`$, or with the $`f_p`$ of $`\bar\chi_p`$. At odd $`\lvert G \rvert`$ it holds at none with $`\varepsilon_\psi = 1`$, with the symbol turned, or with $`n_1`$ the primes where $`\psi_p`$ has order $`m`$.
+- The $`L`$-values are those of (183) at each $`\psi^h`$. (196) is checked only, and no source found gives it.
+

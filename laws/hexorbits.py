@@ -1,0 +1,180 @@
+"""Law (196): at squarefree n built from primes ≡ 1 mod 6 and a character ψ mod n of any order m ∤ 6, the U_ψ of law
+(184) have a product over the conjugates of ψ over Q(√−3) whose sixth power has the form of (184).
+
+Let n, π̄_p, b′, U_ψ and c be as in (184): c = 9 at even ψ and 4 at odd ψ. At each p let g_p be a primitive root with
+g_p^((p−1)/6) ≡ −w₁² mod p and χ_p(g_p) = e^(2πi/(p−1)), so that χ_p^((p−1)/6) is (·/π_p)₆. Let ψ = ∏ χ_p^((p−1)a_p/m_p)
+with ψ_p of order m_p > 1, m the lcm of the m_p, G the c mod m prime to m with c ≡ 1 mod 3 when 3 | m, so that the
+ψ^c, c ∈ G, are the conjugates of ψ over Q(√−3), and N_ψ = ∏_(c ∈ G) U_ψ^c. Then
+
+    (196) N_ψ⁶ = ε_ψ·c^(3|G|)·S³·∏ π̄_p^(f_p),   f_p = Σ_(c ∈ G) 6·⟨a_p·c/m_p⟩,   S a positive integer
+
+with ⟨·⟩ the fractional part. When |G| is even, ε_ψ = 1 and S = B² is a square. |G| is odd exactly when m is 3^k or
+2·3^k, and there ε_ψ = (−1)^ω(n₂)·(n₂/n₁)·∏_(p | n₁) λ_p as in (184), with n₁ the product of the primes where ψ_p has
+even order and n₂ = n/n₁. At m | 6, |G| = 1 and it is (184); at m = 4 and 12 it is (194).
+
+Checks: every prime ≡ 1 mod 6 below 1500 at every order, every n < 12,000 with two primes and four n with three at
+every m ≤ 54; S an integer wherever it is below 10⁹, and B = √S wherever it is below 10⁷.
+
+Controls, counted where they predict a different value: π_p for π̄_p; f_p of χ̄_p, Σ 6·(1 − ⟨a_p·c/m_p⟩); ε_ψ = 1 at
+odd |G|; the symbol turned, (n₁/n₂); n₁ the primes where ψ_p has order m.
+
+usage: uv run --with numpy --with mpmath --with cypari2 python laws/hexorbits.py
+"""
+
+import itertools
+import math
+import multiprocessing as mp_
+import os
+import sys
+from collections import Counter
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import fermatcomposite as FC  # noqa: E402
+import sexticcomposite as SC  # noqa: E402
+from common import isprime  # noqa: E402
+from hexagon import W, primary  # noqa: E402
+
+TOP_PRIME = 1500
+TOP_PAIR = 12000
+TRIPLES = ([7, 13, 19], [7, 13, 37], [7, 19, 31], [13, 19, 37])
+TOP_M = 54
+
+
+def side(ph):
+    """1 or −1 when e^(i·ph) is, else 0"""
+    t = math.remainder(ph, 2 * math.pi)
+    return 1 if abs(t) < 1e-6 else -1 if abs(abs(t) - math.pi) < 1e-6 else 0
+
+
+def near(t, q, tol):
+    return abs(t - q) < tol
+
+
+def root(p, r6):
+    """a primitive root g mod p with g^((p−1)/6) ≡ r6"""
+    g = next(g for g in range(2, p) if all(pow(g, (p - 1) // q, p) != 1 for q in range(2, p)
+                                           if (p - 1) % q == 0 and isprime(q)))
+    return next(pow(g, j, p) for j in range(1, p - 1)
+                if math.gcd(j, p - 1) == 1 and pow(g, j * (p - 1) // 6, p) == r6)
+
+
+def exponents(orbit, ds, flip):
+    out = []
+    for i, d in enumerate(ds):
+        t = sum(6 * (d - o[i] if flip else o[i]) for o in orbit)
+        assert t % d == 0
+        out.append(t // d)
+    return out
+
+
+def epsilon(ps, ds, odd_order):
+    """(−1)^ω(n₂)·(n₂/n₁)·∏ λ_p over n₁, with n₁ the primes where odd_order(d) is False; and the turned symbol"""
+    n1 = [p for p, d in zip(ps, ds) if not odd_order(d)]
+    n2 = [p for p, d in zip(ps, ds) if odd_order(d)]
+    rest = (-1) ** len(n2) * math.prod(SC.local_sign(p) for p in n1)
+    return rest * SC.jacobi(math.prod(n2), n1), rest * SC.jacobi(math.prod(n1), n2)
+
+
+def run(ps):
+    n, b, w1 = FC.point(ps)
+    b = next(x for x in range(b, b + 36 * n * n, 6 * n * n) if x % 36 == 9)
+    th, va = SC.thetas(n, b)
+    pib = []
+    for p in ps:
+        x, y = primary(p)
+        pib.append(-(x + y * W.conjugate()))
+    powers = [[pow(root(p, (-w1 * w1) % p), e, p) for e in range(p - 1)] for p in ps]
+    U = {}
+    for parity, arr in ((0, th), (1, va)):
+        grid = np.zeros(tuple(ps), dtype=complex)
+        for k in range(n):
+            grid[tuple(k % p for p in ps)] = arr[k]
+        U[parity] = math.prod(p - 1 for p in ps) * np.fft.ifftn(grid[np.ix_(*powers)])
+    w = len(ps)
+    top_m = None if w == 1 else TOP_M
+    divs = [[d for d in range(2, p) if (p - 1) % d == 0] for p in ps]
+    c = Counter()
+    for ds in itertools.product(*divs):
+        m = math.lcm(*ds)
+        if 6 % m == 0 or (top_m and m > top_m):
+            continue
+        G = [h for h in range(1, m) if math.gcd(h, m) == 1 and (m % 3 or h % 3 == 1)]
+        even_g = len(G) % 2 == 0
+        if not even_g:
+            eps, eps_turned = epsilon(ps, ds, lambda d: d % 2 == 1)
+            eps_top = epsilon(ps, ds, lambda d: d != m)[0]
+        for As in itertools.product(*[[a for a in range(1, d) if math.gcd(a, d) == 1] for d in ds]):
+            orbit = [tuple(a * h % d for a, d in zip(As, ds)) for h in G]
+            if min(orbit) != As:
+                continue
+            vals = []
+            for o in orbit:
+                js = tuple(x * (p - 1) // d for x, p, d in zip(o, ps, ds))
+                vals.append(U[sum(js) % 2][js])
+            key = "G even" if even_g else "G odd"
+            c[(w, key, "n")] += 1
+            if any(abs(v) < 1e-9 for v in vals):
+                continue
+            c[(w, key, "nz")] += 1
+            odd = sum(o * (p - 1) // d for o, p, d in zip(orbit[0], ps, ds)) % 2
+            cc = 4 if odd else 9
+            fs, fbs = exponents(orbit, ds, False), exponents(orbit, ds, True)
+            ph = 6 * sum(np.angle(v) for v in vals)
+            lg = 6 * sum(math.log(abs(v)) for v in vals) - 3 * len(G) * math.log(cc)
+            sign = side(ph - sum(f * np.angle(q) for f, q in zip(fs, pib)))
+            ls = (lg - sum(f * math.log(p) for f, p in zip(fs, ps)) / 2) / 3
+            S = math.exp(ls)
+            if even_g:
+                B = math.sqrt(S)
+                tested = B < 1e7
+                good = near(B, round(B), 1e-3)
+            else:
+                tested = S < 1e9
+                good = near(S, round(S), 1e-3)
+            want = 1 if even_g else eps
+            c[(w, key, "law")] += sign == want and (good or not tested)
+            c[(w, key, "tested")] += tested and sign == want and good
+            c[(w, key, "pi")] += side(ph - sum(f * np.angle(q.conjugate()) for f, q in zip(fs, pib))) != 0
+            if fbs != fs:
+                c[(w, key, "flip n")] += 1
+                c[(w, key, "flip")] += side(ph - sum(f * np.angle(q) for f, q in zip(fbs, pib))) != 0
+            if not even_g:
+                for name, alt in (("eps 1", 1), ("turned", eps_turned), ("n1 top", eps_top)):
+                    if alt != eps:
+                        c[(w, key, name + " n")] += 1
+                        c[(w, key, name)] += sign == alt
+            c[(w, key, f"m {m}")] += 1
+    return n, c
+
+
+def main():
+    PR = [p for p in range(7, TOP_PRIME, 6) if isprime(p)]
+    pairs = [list(q) for q in itertools.combinations(PR, 2) if math.prod(q) < TOP_PAIR]
+    jobs = [[p] for p in PR] + pairs + [list(t) for t in TRIPLES]
+    tot = Counter()
+    with mp_.get_context("spawn").Pool(min(8, os.cpu_count() or 1)) as pool:
+        for n, c in pool.imap_unordered(run, jobs, chunksize=4):
+            tot.update(c)
+    for w, what in ((1, f"{len(PR)} primes ≡ 1 mod 6 below {TOP_PRIME:,}, every order"),
+                    (2, f"{len(pairs)} n with two primes below {TOP_PAIR:,}, m ≤ {TOP_M}"),
+                    (3, f"{len(TRIPLES)} n with three primes, m ≤ {TOP_M}")):
+        orders = sorted({int(key[2][2:]) for key in tot if key[0] == w and key[2].startswith("m ")})
+        print(f"\n{what}: {len(orders)} orders m from {orders[0]} to {orders[-1]}")
+        for key in ("G even", "G odd"):
+            t = Counter({k[2]: v for k, v in tot.items() if k[0] == w and k[1] == key})
+            if not t["n"]:
+                continue
+            what_int = "B = √S below 10⁷" if key == "G even" else "S below 10⁹"
+            print(f"  |{key[2:]}|: {t['n']} orbits, {t['nz']} with every U ≠ 0; (196) at {t['law']}; {what_int} an "
+                  f"integer at {t['tested']}")
+            extra = "" if key == "G even" else (
+                f"; ε_ψ = 1 {t['eps 1']} of {t['eps 1 n']}; (n₁/n₂) {t['turned']} of {t['turned n']}; n₁ the "
+                f"primes of order m {t['n1 top']} of {t['n1 top n']}")
+            print(f"    controls: π_p for π̄_p real at {t['pi']}; f_p of χ̄_p {t['flip']} of {t['flip n']}" + extra)
+
+
+if __name__ == "__main__":
+    main()
