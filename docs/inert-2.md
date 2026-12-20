@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md). What is proved, what is checked, the controls and the scripts are on [status2.md](status2.md).
 
-(177) carries (176) to the five fields of class number 1 where 2 is inert: $`L(1)`$ of the curve of conductor $`d^2`$, twisted by any ring class character of conductor $`n`$ with $`n`$ odd and built from split primes, is $`|\vartheta|^2`$ at one CM point, with the weights $`(-4/k)`$ of the fourth line of (19). (187) gives the products of the $`\lambda`$-division values of $`\wp'^2`$ on the curve of conductor $`d^2`$, with their sign, at these fields and at $`d = 7`$. (189) gives the square of the theta value of (177) with the sign of (187). (190) gives every imaginary twist, at all five fields, from ternary counts weighted by characters. (191) gives the Heegner points of the same curves from those counts, with their signs.
+(177) carries (176) to the five fields of class number 1 where 2 is inert: $`L(1)`$ of the curve of conductor $`d^2`$, twisted by any ring class character of conductor $`n`$ with $`n`$ odd and built from split primes, is $`|\vartheta|^2`$ at one CM point, with the weights $`(-4/k)`$ of the fourth line of (19). (187) gives the products of the $`\lambda`$-division values of $`\wp'^2`$ on the curve of conductor $`d^2`$, with their sign, at these fields and at $`d = 7`$. (189) gives the square of the theta value of (177) with the sign of (187). (190) gives every imaginary twist, at all five fields, from ternary counts weighted by characters. (191) gives the Heegner points of the same curves from those counts, with their signs. (192) gives, at $`d = 11`$, the CM points of the non-split Cartan curve where 11 is inert.
 
 Let $`d = 11`$, 19, 43, 67 or 163 and $`K = \mathbb Q(\sqrt{-d})`$, so $`d \equiv 3 \pmod 8`$ and 2 is inert in $`K`$. $`E`$ is the curve of conductor $`d^2`$ with complex multiplication by $`\mathcal O_K`$:
 
@@ -101,3 +101,18 @@ for one of the two generators $`P`$ of $`E(\mathbb Q)`$. At $`d = 11`$, $`y_{-m}
 - (191) holds at $`4 \mid m`$ as well, outside Theorem C, and at $`m`$ that are not fundamental, where the forms that are not primitive are needed. The point lies in $`\mathbb Z P`$, with no torsion, and $`-\beta`$ gives the same point.
 - At $`(-m/d) = -1`$ there is no Heegner point on $`X_0(d^2)`$. [Kohen and Sirolli](https://arxiv.org/abs/1905.05048) encode the points of non-split Cartan curves there in a Jacobi form of weight 6.
 - [inert_heegner.py](../laws/inert_heegner.py) checks (191) at 226, 141, 145, 148 and 150 values of $`m`$ at $`d = 11`$, 19, 43, 67 and 163, to $`m = 1000`$ at $`d = 11`$ and 600 elsewhere, 311 of them not fundamental. No source found gives the Heegner points of these curves as counts.
+
+## CM points of the non-split Cartan curve
+
+Where $`(-m/11) = -1`$, 11 is inert in $`\mathbb Q(\sqrt{-m})`$ and $`X_0(121)`$ has no Heegner point. The CM points live instead on $`X_{\mathrm{ns}}^+(11)`$, the modular curve of the normalizer of a non-split Cartan subgroup, which is $`E`$ itself: $`Y^2 + 11Y = X^3 + 11X^2 + 33X`$, with $`E(\mathbb Q) = \mathbb Z \cdot (0, 0)`$. Take Halberstadt's isomorphism, which puts the five cusps at the zeros of $`Y - 11/X`$, and its $`j`$-map $`h(X, Y)/(XY - 11)^{11}`$ as given by [Schoof and Tzanakis](https://arxiv.org/abs/1107.2776). For $`-n`$ with 11 inert, let $`T_{-n}`$ be the sum of the conjugates of the point above $`j(\mathcal O_{-n})`$ that is rational over $`\mathbb Q(j(\mathcal O_{-n}))`$. Then for every $`m \equiv 0, 3 \pmod 4`$ with $`(-m/11) = -1`$:
+
+```math
+\text{(192)}\quad \sum_{f^2 \mid m} \frac{T_{-m/f^2}}{u_{-m/f^2}} = g_-(m) \cdot (0, 0) = \frac{S_-(7m)}{2} \cdot (0, 0)
+```
+
+with $`u`$ as in (191).
+
+- At class number 1 these are the seven integral points of Schoof and Tzanakis: $`(-11/4, -33/8)`$, $`(-2, -5)`$, $`\infty`$, $`(0, -11)`$, $`(-2, -6)`$, $`(0, 0)`$ and $`(-6, -2)`$ at $`-3`$, $`-4`$, $`-12`$, $`-16`$, $`-27`$, $`-67`$ and $`-163`$. They are 3, 2, 0, $`-1`$, $`-2`$, 1 and 4 times $`(0, 0)`$, and (192) gives $`g_-(163) = 4`$.
+- [Kohen and Sirolli](https://arxiv.org/abs/1905.05048) prove a Gross–Kohnen–Zagier theorem for these points, with a Jacobi form of lattice index. (192) identifies it with the classical form $`g_-`$ of Kohnen's plus space. Their table for the curve of conductor $`17^2`$ gives $`m(D) = -g_-(\lvert D \rvert)`$ at all 48 $`D`$, with $`g_-`$ of level $`4 \cdot 17^2`$ supported on $`(D/17) = -1`$.
+- With (191), the two classes of (190) carry the Heegner points of $`X_0(121)`$ and the CM points of $`X_{\mathrm{ns}}^+(11)`$, each as one weighted count times a generator.
+- [inert_cartan.py](../laws/inert_cartan.py) checks (192) at all 92 $`m \le 400`$, 36 of them not fundamental, zero at 15. With $`x`$ for $`\mu`$ it holds at 15 of 92, and from the primitive orders alone at 5 of the 36 not fundamental. No source found gives (192). At $`d \ge 19`$, $`X_{\mathrm{ns}}^+(d)`$ has genus above 1, and the check would need its map to $`E`$.

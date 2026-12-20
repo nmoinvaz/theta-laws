@@ -1,0 +1,5 @@
+X_ns⁺(11): y_(−m) = g₋(m)·(0, 0) at 92 of the 92 m ≤ 400 with (−m/11) = −1, 36 of them not fundamental; zero at 15
+  T_(−n) for the 92 orders: -3: 3, -4: 2, -12: 0, -15: -1, -16: -1, -20: 1, -23: -1, -27: -2, -31: 1, -36: -1, -47: -2, -48: -3, -56: 0, -59: 1
+  control, x for μ: y_(−m) = g(m)·(0, 0) at 15 of 92
+  control, primitive orders only: y_(−m) = g₋(m)·(0, 0) at 5 of the 36 m not fundamental
+conductor 17², Kohen and Sirolli's table: m(D)/g₋(|D|) over its 48 D: ['-1', '0'], g₋ from the 4-dimensional part of level 1156 with the eigenvalues of E
