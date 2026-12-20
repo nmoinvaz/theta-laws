@@ -84,6 +84,37 @@ D_g \in \mathbb Z \text{ over } \mathbb Q(\sqrt{-3}), \qquad D_g \in 2\mathbb Z 
 - Over $`\mathbb Q(i)`$, $`D`$ is integral at 387 of 656 $`n`$ with two primes and none of 4 with three. There $`Q`$ depends on $`\psi`$ through $`Y`$, which it does not at a prime and odd $`\psi`$.
 - [cyclotomic.py](../laws/cyclotomic.py), from [orbits.py](../laws/orbits.py), [hexorbits.py](../laws/hexorbits.py), [theta_orbits.py](../laws/theta_orbits.py) and [sqrt2_orbits.py](../laws/sqrt2_orbits.py), checks it on their ranges, every $`b`$ there. At primes it finds 3,377 cases at odd $`\psi`$ and 827 at even $`\psi`$, all integral, every $`e_g`$ even outside $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-3})`$. At two and three primes, $`D`$ is integral at all 17,140 cases over $`\mathbb Q(\sqrt{-3})`$, $`\mathbb Q(\sqrt{-2})`$ and the six fields, and even outside $`\mathbb Q(\sqrt{-3})`$. With $`\lvert \beta \rvert`$ for $`\beta`$, $`e`$ is integral at 6 of the 4,204 cases at primes, all over $`\mathbb Q(\sqrt{-3})`$ where $`M = 1`$, and $`D`$ at 13 of the 17,140.
 
+## A weight-2 form
+
+Let $`e`$ be the function of (202) at a prime $`p`$ and odd $`\psi`$, and $`e_g - e_1`$ at even $`\psi`$ over $`\mathbb Q(\sqrt{-7})`$. Then:
+
+```math
+\text{(203)}\quad \sum_{g \in (\mathbb Z/p)^\times} e_g^2 = a_p(F), \qquad F = c\, E_N + \sum_{w_N f = -f} \mathrm{Tr}(\lambda_f f), \qquad a_1(F) = 0
+```
+
+$`E_N`$ is the weight-2 Eisenstein series of level $`N`$ with $`a_p = p + 1`$. $`f`$ runs over the Galois orbits of weight-2 newforms of level $`N`$ with Atkin–Lehner sign $`-1`$, and $`\lambda_f`$ lies in the Hecke field of $`f`$. The forms of sign $`+1`$ have $`\lambda_f = 0`$.
+
+| Law | $`N`$ | $`c`$ | Cusp part |
+|---|---|---|---|
+| (197), $`\mathbb Q(i)`$ at even $`b`$ | 64 | 1/2 | $`-c \cdot`$ 64a |
+| (198), $`\mathbb Q(\sqrt{-3})`$, with $`Q/3`$ | 27 | 2/3 | $`-c \cdot`$ 27a |
+| (200), $`\mathbb Q(\sqrt{-2})`$ at even $`b`$ | 64 | 2 | $`-c \cdot`$ 64a |
+| (199), $`d = 7`$ | 49 | 2 | $`-c \cdot`$ 49a |
+| (199), $`d = 11`$ | 11 | 8/5 | $`-c \cdot`$ 11a |
+| (199), $`d = 19`$ | 19 | 8/3 | $`-c \cdot`$ 19a |
+| (199), $`d = 43`$ | 43 | 48/7 | 43b, $`\lambda = (20\sqrt 2 - 24)/7`$ |
+| (199), $`d = 67`$ | 67 | 152/11 | 67a, $`\lambda = 56/5`$; 67b, $`\lambda = -\frac{128}{11} - \frac{96}{55}\cdot\frac{1 + \sqrt 5}{2}`$ |
+| (199), $`d = 163`$ | 163 | 2896/27 | the orbit of dimension 7 |
+
+- In the first six rows, $`\sum_g e_g^2 = c\,(p + 1 - a_p) = c\, \#E(\mathbb F_p)`$, with $`E`$ the curve 64a, 27a, 49a, 11a or 19a. At $`N = 11`$, 19, 27 and 49 that curve is $`X_0(N)`$.
+- Where $`e`$ takes only the values 0 and $`\pm M`$, (203) counts its support. It has $`\frac12 (p + 1 - a_p)`$ points over $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-2})`$ and $`\mathbb Q(\sqrt{-7})`$. It has $`\frac23 (p + 1 - a_p)`$ points over $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(\sqrt{-19})`$, and $`\frac25 (p + 1 - a_p)`$ over $`\mathbb Q(\sqrt{-11})`$.
+- At $`d = 11`$, 19, 43, 67 and 163, the denominator of $`c`$ is the numerator of $`(d - 1)/12`$. That is the order of the cuspidal subgroup of $`J_0(d)`$.
+- Only forms of sign $`-1`$, whose $`L(f, 1)`$ can be nonzero, appear. That is the shape of Gross's series $`\sum_m \langle e_D, T_m e_D \rangle q^m`$ for a CM point $`e_D`$ in the supersingular module of level $`N`$. So $`e`$ may be the image of such a point, which is not checked.
+- (203) fails at even $`\psi`$ over $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(\sqrt{-2})`$. At $`n = p_1 p_2`$, the analogous $`\frac{4}{\varphi(n)} \sum_\psi \lvert \beta_\psi \rvert^2`$ over the primitive $`\psi`$ is not an integer, so (203) is a law at primes.
+- [cyclotomic.py](../laws/cyclotomic.py) solves (203) exactly over $`\mathbb Q`$ at every prime of the ranges of the four scripts, every $`b`$ there: 210, 115 and $`4 \times 144`$ primes over $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(\sqrt{-2})`$, and 142, 115, 117, 112, 125 and 114 at the six fields. The coefficients of $`p`$ and 1 come out equal, and $`a_1(F) = 0`$ is not imposed. Without the forms of sign $`-1`$, or with each $`\sum e_g^2`$ moved to the next prime, no exact fit exists.
+
 ## Sources
 
-(201) and (202) are checked only, and no source found gives them. The nearest published results are those of Cohen and Zagier on $`B_\chi = A_\chi A_{\bar\chi}`$, $`A_\chi = \theta_\chi/\eta^{1+2\epsilon}`$ at $`\tau = ip`$, and [Bengoechea](https://arxiv.org/abs/1409.7214), who proves by Shimura reciprocity that the $`B_\chi(ip)`$ of order $`m`$ form one Galois orbit over a ring class field. There $`\theta_\chi(i)\, \theta_{\bar\chi}(i) = \lvert \theta_\chi(i) \rvert^2`$. Here $`\tau`$ is not on the imaginary axis, $`\vartheta_{\bar\psi} \ne \bar\vartheta_\psi`$, and the quotient by $`Q`$ falls to $`\mathbb Q(\zeta_m)^+`$. The group-ring elements with integer coefficients that interpolate twisted $`L`$-values are [Mazur and Tate's](https://www.arxiv.org/pdf/2511.07203), built from modular symbols; $`e`$ is built from theta values at one CM point.
+(201)–(203) are checked only, and no source found gives them. The nearest published results are those of Cohen and Zagier on $`B_\chi = A_\chi A_{\bar\chi}`$, $`A_\chi = \theta_\chi/\eta^{1+2\epsilon}`$ at $`\tau = ip`$, and [Bengoechea](https://arxiv.org/abs/1409.7214), who proves by Shimura reciprocity that the $`B_\chi(ip)`$ of order $`m`$ form one Galois orbit over a ring class field. There $`\theta_\chi(i)\, \theta_{\bar\chi}(i) = \lvert \theta_\chi(i) \rvert^2`$. Here $`\tau`$ is not on the imaginary axis, $`\vartheta_{\bar\psi} \ne \bar\vartheta_\psi`$, and the quotient by $`Q`$ falls to $`\mathbb Q(\zeta_m)^+`$. The group-ring elements with integer coefficients that interpolate twisted $`L`$-values are [Mazur and Tate's](https://www.arxiv.org/pdf/2511.07203), built from modular symbols; $`e`$ is built from theta values at one CM point.
+
+(203) has the shape of a reciprocity formula: a moment over the characters mod $`p`$ equals the Hecke eigenvalues at $`p`$ of a fixed level. The known exact formulas of that shape are for $`L`$-values: Conrey and Young's twisted second moment of Dirichlet $`L`$-functions, [Bui's](https://arxiv.org/abs/0903.4003) for weight-2 forms, and [Dasgupta, Khan and Tang's](https://arxiv.org/abs/2508.12401) first moment of $`GL(2)`$ $`L`$-functions twisted by Dirichlet characters. Gross (Heights and the special values of $`L`$-series, 1987) shows that $`\sum_m \langle e_D, T_m e_D \rangle q^m`$ is a weight-2 form of prime level whose cusp part is weighted by $`L(f, 1)\, L(f \otimes \varepsilon_D, 1)`$. None of them is about theta values or gives (203).

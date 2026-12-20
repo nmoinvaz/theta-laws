@@ -214,7 +214,7 @@ def main():
     for w, what in ((1, f"{len(PR)} primes ≡ 1 mod 6 below {TOP_PRIME:,}, every order"),
                     (2, f"{len(pairs)} n with two primes below {TOP_PAIR:,}, m ≤ {TOP_M}"),
                     (3, f"{len(TRIPLES)} n with three primes, m ≤ {TOP_M}")):
-        orders = sorted({int(key[2][2:]) for key in tot if key[0] == w and key[2].startswith("m ")})
+        orders = sorted({int(key[2][2:]) for key in tot if key[0] == w and str(key[2]).startswith("m ")})
         print(f"\n{what}: {len(orders)} orders m from {orders[0]} to {orders[-1]}")
         for key in ("G even", "G odd"):
             t = Counter({k[2]: v for k, v in tot.items() if k[0] == w and k[1] == key})
@@ -237,6 +237,8 @@ def main():
         for par, name in ((0, "even"), (1, "odd")):
             t = Counter({k[2]: v for k, v in tot.items() if k[0] == w and k[1] == f"ring {par}"})
             print(f"  {name} ψ, with Q/3: " + cyclotomic.ring_report(t, "e" if w == 1 else "D"))
+            if w == 1:
+                print("    " + cyclotomic.moment(t, 27))
 
 
 if __name__ == "__main__":

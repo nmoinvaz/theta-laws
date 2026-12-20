@@ -83,6 +83,7 @@ def ring(c, key, beta, p, par):
         c[key + (f"202 max {top}",)] += 1
         c[key + ("202 even",)] += bool(np.all(r % 2 == 0))
         c[key + ("202 at 1",)] += par == 1 and abs(r[0]) == top
+        c[key + (("203", p, int(np.sum(r * r))),)] += 1
 
 
 def ring_composite(c, key, beta, ps, par):
@@ -111,11 +112,68 @@ def ring_composite(c, key, beta, ps, par):
 
 def ring_report(t, name="e"):
     """one line on (202) from the counts t, of e at a prime or D at composite n"""
-    tops = sorted((int(k.split()[-1]), v) for k, v in t.items() if k.startswith("202 max"))
+    tops = sorted((int(k.split()[-1]), v) for k, v in t.items() if isinstance(k, str) and k.startswith("202 max"))
     tops = ", ".join(f"{k} at {v}" for k, v in tops)
     at1 = f"; |e_1| the max at {t['202 at 1']}" if name == "e" else ""
     return (f"(202): {name} integral at {t['202']} of {t['202 n']} n and b, every {name}_g even at {t['202 even']}; "
             f"max |{name}_g|: {tops}{at1}; control |β| for β {t['|β| 202']} of {t['202 n']}")
+
+
+GP_ORBITS = (
+    "orbits203(N, B) = my(mf = mfinit([N, 2], 0), L = mfeigenbasis(mf), F = mffields(mf), "
+    "w = mfatkineigenvalues(mf, N), out = vector(#L)); for(i = 1, #L, my(c = mfcoefs(L[i], B), P = F[i]); "
+    "out[i] = [poldegree(P), w[i][1], vector(poldegree(P), k, vector(B + 1, n, "
+    "if(type(c[n]) == \"t_POLMOD\", trace(c[n] * Mod(variable(P)^(k - 1), P)), c[n])))]); out"
+)
+
+
+def moment(t, level):
+    """(203) from the pairs (p, Σ_g e_g²) in t: solve Σ e² = c·(p + 1) + Σ_f Tr(λ_f·a_p(f)) exactly over Q, with f
+    over the Galois orbits of newforms of weight 2 and level `level` and λ_f in the Hecke field of f"""
+    import cypari2
+
+    pari = cypari2.Pari()
+    pari.allocatemem(4 * 10 ** 8)
+    pts = sorted({(k[1], k[2]) for k in t if isinstance(k, tuple) and k[0] == "203"})
+    if len({p for p, _ in pts}) != len(pts) or len(pts) < 30:
+        return f"(203): {len(pts)} primes, not tested"
+    pari(GP_ORBITS)
+    orbs = pari(f"orbits203({level}, {pts[-1][0]})")
+    cols, owner = [], []
+    for i, (dim, w, traces) in enumerate(orbs):
+        for tr in traces:
+            cols.append([tr[p] for p, _ in pts])
+            owner.append((i, int(dim), int(w)))
+
+    def solve(sel, ys):
+        rows = [[p, 1] + [cols[j][r] for j in sel] for r, (p, _) in enumerate(pts)]
+        a = pari.matrix(len(rows), len(rows[0]), [x for row in rows for x in row])
+        if int(pari.matrank(a)) < len(rows[0]):
+            return None
+        x = pari.matinverseimage(a, pari.Col(ys))
+        return None if len(x) == 0 else [pari(v) for v in x]
+
+    ys = [s for _, s in pts]
+    x = solve(range(len(cols)), ys)
+    if x is None:
+        return f"(203): no exact fit at level {level} over {len(pts)} primes"
+    lam = {}
+    for j, (i, dim, w) in enumerate(owner):
+        lam.setdefault((i, dim, w), []).append(x[2 + j])
+    a1 = x[0] + sum(x[2 + j] * orbs[i][2][j - owner.index((i, dim, w))][1] for j, (i, dim, w) in enumerate(owner))
+    used = [k for k, v in lam.items() if any(v)]
+    minus = [k for k in lam if k[2] == -1]
+    s = (f"(203): Σ e² = c·(p + 1) + cusp part exactly at {len(pts)} of {len(pts)} primes, level {level}, "
+         f"c = {x[0]}{'' if x[0] == x[1] else f' and {x[1]}'}; orbits (dim, w): "
+         + ", ".join(f"({d}, {w:+d}) {'λ ≠ 0' if (i, d, w) in used else 'λ = 0'}" for i, d, w in lam)
+         + f"; a_1 = c + Σ Tr λ_f = {a1}")
+    if len(lam) == 1 and lam[next(iter(lam))][0] == -x[0]:
+        s += f"; so Σ e² = {x[0]}·(p + 1 − a_p)"
+    sel = [j for j, k in enumerate(owner) if k[2] != -1]
+    s += f"; controls: without the w = −1 forms {'fits' if solve(sel, ys) else 'no fit'}"
+    shifted = ys[1:] + ys[:1]
+    s += f", Σ e² moved to the next prime {'fits' if solve(range(len(cols)), shifted) else 'no fit'}"
+    return s + ("" if minus else "; no w = −1 forms")
 
 
 def report(t):

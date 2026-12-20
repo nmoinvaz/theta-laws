@@ -8,7 +8,9 @@
   |odd|: 224 orbits, 98 with every U ≠ 0; (196) at 98; S below 10⁹ an integer at 84
     controls: π_p for π̄_p real at 0; f_p of χ̄_p 0 of 98; ε_ψ = 1 0 of 60; (n₁/n₂) 0 of 0; n₁ the primes of order m 0 of 28
   even ψ, with Q/3: (202): e integral at 115 of 115 n and b, every e_g even at 2; max |e_g|: 0 at 2, 1 at 113; |e_1| the max at 0; control |β| for β 4 of 115
+    (203): no exact fit at level 27 over 115 primes
   odd ψ, with Q/3: (202): e integral at 115 of 115 n and b, every e_g even at 0; max |e_g|: 1 at 115; |e_1| the max at 82; control |β| for β 2 of 115
+    (203): Σ e² = c·(p + 1) + cusp part exactly at 115 of 115 primes, level 27, c = 2/3; orbits (dim, w): (1, -1) λ ≠ 0; a_1 = c + Σ Tr λ_f = 0; so Σ e² = 2/3·(p + 1 − a_p); controls: without the w = −1 forms no fit, Σ e² moved to the next prime no fit
 
 359 n with two primes below 12,000, m ≤ 54: 37 orders m from 4 to 54
   |even|: 20648 orbits, 10641 with every U ≠ 0; (196) at 10641; B = √S below 10⁷ an integer at 10352

@@ -46,6 +46,7 @@ from theta_square import Z8, chi4, divisor, roots  # noqa: E402
 
 DS = (7, 11, 19, 43, 67, 163)
 TOP_P = {7: 2000, 11: 1500, 19: 1500, 43: 1500, 67: 1500, 163: 1500}
+LEVEL = {7: 49, 11: 11, 19: 19, 43: 43, 67: 67, 163: 163}
 TOP_PAIR = 12000
 TOP_PAIR_P = 1000
 TOP_M = 48
@@ -170,13 +171,16 @@ def main():
         for w in (1, 2):
             t = Counter({key[2]: v for key, v in tot.items() if key[0] == d and key[1] == w})
             what = "primes, every order" if w == 1 else f"n < {TOP_PAIR:,} with two primes, m ≤ {TOP_M}"
-            ctl = "; ".join(f"{key[:-2]} {t[key[:-2]]} of {t[key]}" for key in sorted(t)
+            names = sorted(k for k in t if isinstance(k, str))
+            ctl = "; ".join(f"{key[:-2]} {t[key[:-2]]} of {t[key]}" for key in names
                             if key.endswith(" n") and key != "n" and key[:3] not in ("201", "202"))
             print(f"d = {d}, {what}: {t['n']} orbits, {t['nz']} nonzero; (199) at {t['law']}; T below 10⁷ an integer "
                   f"at {t['tested']}; T > 0 at {t['T>0']}; controls: {ctl}")
             print("  " + cyclotomic.report(t))
             if t["202 n"]:
                 print("  " + cyclotomic.ring_report(t, "e" if w == 1 else "D"))
+            if w == 1:
+                print("  " + cyclotomic.moment(t, LEVEL[d]))
 
 
 if __name__ == "__main__":

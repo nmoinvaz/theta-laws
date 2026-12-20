@@ -254,7 +254,7 @@ def main():
     for w, what in ((1, f"{len(PR) - 1} primes ≡ 1 mod 4 below {TOP_PRIME:,}, every order"),
                     (2, f"{len(pairs)} n with two primes below {TOP_PAIR:,}, m ≤ {TOP_M}"),
                     (3, f"{len(TRIPLES)} n with three primes, m ≤ {TOP_M}")):
-        orders = sorted({int(key[2][2:]) for key in tot if key[1] == w and key[2].startswith("m ")})
+        orders = sorted({int(key[2][2:]) for key in tot if key[1] == w and str(key[2]).startswith("m ")})
         print(f"\n{what}: {len(orders)} orders m from {orders[0]} to {orders[-1]}")
         for line in ("b even", "b odd"):
             t = Counter({key[2]: v for key, v in tot.items() if key[0] == line and key[1] == w})
@@ -274,6 +274,8 @@ def main():
             print("    " + cyclotomic.report(t))
             if t["202 n"]:
                 print("    " + cyclotomic.ring_report(t, "e" if w == 1 else "D"))
+                if w == 1:
+                    print("    " + cyclotomic.moment(t, 64))
 
 
 if __name__ == "__main__":

@@ -24,7 +24,7 @@ Controls, counted where they predict a different value: λ̄ for λ; the i of b 
 Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (200) lies in Z[ζ_m]⁺, is checked on the same range by
 cyclotomic.py.
 
-usage: uv run --with numpy --with mpmath python laws/sqrt2_orbits.py
+usage: uv run --with numpy --with mpmath --with cypari2 python laws/sqrt2_orbits.py
 """
 
 import cmath
@@ -173,6 +173,8 @@ def main():
             print("    " + cyclotomic.report(t))
             if t["202 n"]:
                 print("    " + cyclotomic.ring_report(t, "e" if w == 1 else "D"))
+                if w == 1:
+                    print("    " + cyclotomic.moment(t, 64))
 
 
 if __name__ == "__main__":
