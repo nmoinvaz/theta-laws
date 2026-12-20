@@ -11,7 +11,7 @@ Guo, Ye and Yin write the central L-value of the congruent number curves as $`|\
 - [The twists of y² = x³ + 1](docs/hexagonal.md): (7)–(12), (19), (26)–(32), (35), (36), (39), (40), (42), (46), (181) and (182).
 - [x³ + y³ and its twists](docs/cubes.md): sums of two cubes, (13)–(15) and (21), ring class twists, (20) and (183), and sextic twists, (22), (23), (47) and (184).
 - [Q(√−7)](docs/sqrt-7.md): (17), (37), (38), (41), (44), (45), (51), (52), (176), (179), (186) and (189).
-- [Q(√−d) where 2 is inert](docs/inert-2.md): (177), the $`L`$ line of (176) at $`d = 11`$, 19, 43, 67 and 163, (187), the division values there, (189), the theta squares with their signs, and (190), every imaginary twist at $`d = 11`$ as a weighted ternary count.
+- [Q(√−d) where 2 is inert](docs/inert-2.md): (177), the $`L`$ line of (176) at $`d = 11`$, 19, 43, 67 and 163, (187), the division values there, (189), the theta squares with their signs, and (190), every imaginary twist there from weighted ternary counts.
 - [Q(√−2)](docs/sqrt-2.md): (157)–(175), theta square roots of the twists of $`y^2 = x^3 + 4x^2 + 2x`$, and products of its $`\lambda`$-division values.
 - [Every CM curve over Q](docs/cm.md): (48)–(50) and (53)–(66).
 - [Every CM curve over Q, continued](docs/cm2.md): (67)–(76) and (88)–(92), the next power of 2 and twists by products of primes.

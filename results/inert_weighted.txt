@@ -1,10 +1,45 @@
-(−m/11) = +1: 348/348 fundamental −m ≥ −2500 with 11 ∤ m, S = 0 at 46, where E^(−m) has analytic rank ≥ 2
-(−m/11) = -1: 353/353 fundamental −m ≥ −2500 with 11 ∤ m, S = 0 at 26, where E^(−m) has analytic rank ≥ 2
-S₊ and S₋ nonzero off their class, at 11 | m or at m ≡ 1, 2 mod 4: 0
-S₊(7m) = −4 g₊(m) and S₋(7m) = 2 g₋(m) at every m ≤ 2500: True
-auxiliary prime 43 for 7: |S| the same at every m ≤ 2500: True
-control, the formula of the other class: 0 of the 629 nonzero
-control, x for μ: 109 of the 629 nonzero; v = (1, 0, 0), not isotropic mod 7: 240
-control, auxiliary prime 19, L(E^(−19), 1) = 0: S nonzero at 0 m
-S₊(7m): [(7, 4), (8, -4), (24, 4), (28, -4), (35, -4), (40, -4), (43, -4), (51, -4), (52, 8), (68, -4), (72, 8), (79, 4), (83, 4), (84, 4), (87, 8)]
-S₋(7m): [(3, 2), (4, 2), (12, 2), (15, -2), (20, 2), (23, -2), (27, -2), (31, 2), (47, -4), (48, -4), (59, 2), (60, 2), (64, -4), (67, 2), (71, 2), (75, -4)]
+d = 11, auxiliary prime 7, the forms of EXPLICIT: 1 for (−m/11) = +1; 1 for (−m/11) = -1
+  (−m/11) = +1: √(dm) L/Ω = 4 g(m)² at 348/348 fundamental −m ≥ −2500 with 11 ∤ m, zero at 46, where E^(−m) has analytic rank at least 2
+  (−m/11) = -1: √(dm) L/Ω = 2 g(m)² at 353/353 fundamental −m ≥ −2500 with 11 ∤ m, zero at 26, where E^(−m) has analytic rank at least 2
+  g₊ and g₋ nonzero off their class: 0
+  g± are the plus-space forms of level 484 up to sign, to m = 2500: True
+  auxiliary prime 43 for 7, v the first isotropic vector: |g±| the same to m = 2500: True
+  control, the formula of the other class: 0 of the 629 nonzero
+  control, x for μ: 109 of the 629 nonzero
+  control, auxiliary prime 19, L(E^(−19), 1) = 0: g₊, g₋ in the span of the counts to m = 600: False, False; counts nonzero: 0 of 2
+  g₊: [(7, -1), (8, 1), (24, -1), (28, 1), (35, 1), (40, 1), (43, 1), (51, 1), (52, -2), (68, 1), (72, -2), (79, -1)]
+  g₋: [(3, 1), (4, 1), (12, 1), (15, -1), (20, 1), (23, -1), (27, -1), (31, 1), (47, -2), (48, -2), (59, 1), (60, 1), (64, -2), (67, 1), (71, 1), (75, -2)]
+d = 19, auxiliary prime 31, the forms of EXPLICIT: 3 for (−m/19) = +1; 5 for (−m/19) = -1
+  (−m/19) = +1: √(dm) L/Ω = 4 g(m)² at 218/218 fundamental −m ≥ −1500 with 19 ∤ m, zero at 34, where E^(−m) has analytic rank at least 2
+  (−m/19) = -1: √(dm) L/Ω = 2 g(m)² at 216/216 fundamental −m ≥ −1500 with 19 ∤ m, zero at 18, where E^(−m) has analytic rank at least 2
+  g₊ and g₋ nonzero off their class: 0
+  g± are the plus-space forms of level 1444 up to sign, to m = 1500: True
+  control, the formula of the other class: 0 of the 382 nonzero
+  control, x for μ: 37 of the 382 nonzero
+  control, auxiliary prime 67, L(E^(−67), 1) = 0: g₊, g₋ in the span of the counts to m = 600: False, False; counts nonzero: 8 of 8
+  g₊: [(3, -1), (12, -1), (15, -1), (31, 2), (40, -2), (48, 2), (51, -1), (52, 2), (56, -2), (59, 1), (60, 1), (71, -1)]
+  g₋: [(4, 1), (7, 1), (11, -1), (20, 3), (23, -2), (24, 2), (28, -1), (35, 1), (36, 1), (39, -2), (43, -1), (44, -1), (47, -3), (55, 1), (63, 1), (64, -2), (68, 1)]
+d = 43, auxiliary prime 7: 180 classes, 132 with nonzero counts; the part where T(9), T(25) act as a₃, a₅ and supported on one class: dimension 1 and 1
+  (−m/43) = +1: √(dm) L/Ω = 4 g(m)² at 151/151 fundamental −m ≥ −1000 with 43 ∤ m, zero at 11, where E^(−m) has analytic rank at least 2
+  (−m/43) = -1: √(dm) L/Ω = 8 g(m)² at 147/147 fundamental −m ≥ −1000 with 43 ∤ m, zero at 24, where E^(−m) has analytic rank at least 2
+  control, the formula of the other class: 0 of the 263 nonzero
+  control, x for μ: that part has dimension 0 and 0
+  control, auxiliary prime 11, L(E^(−11), 1) = 0: 177 classes with nonzero counts; g₊, g₋ in their span to m = 600: False, False
+  g₊: [(3, 1), (7, -1), (8, 1), (12, 1), (19, -2), (20, -1), (28, 1), (39, 1), (48, -2), (51, -1), (55, 1), (63, -1), (72, -1), (75, 1), (76, -2)]
+  g₋: [(4, 1), (15, -1), (23, 1), (31, -1), (35, -2), (36, 1), (40, 1), (47, -2), (56, -3), (59, -1), (60, 1), (64, -2), (67, -2), (68, -2), (79, -1)]
+d = 67, auxiliary prime 7: 412 classes, 340 with nonzero counts; the part where T(9), T(25) act as a₃, a₅ and supported on one class: dimension 1 and 1
+  (−m/67) = +1: √(dm) L/Ω = 4 g(m)² at 150/150 fundamental −m ≥ −1000 with 67 ∤ m, zero at 11, where E^(−m) has analytic rank at least 2
+  (−m/67) = -1: √(dm) L/Ω = 2 g(m)² at 150/150 fundamental −m ≥ −1000 with 67 ∤ m, zero at 12, where E^(−m) has analytic rank at least 2
+  control, the formula of the other class: 0 of the 277 nonzero
+  control, x for μ: that part has dimension 0 and 0
+  control, auxiliary prime 79, L(E^(−79), 1) = 0: 340 classes with nonzero counts; g₊, g₋ in their span to m = 618: False, False
+  g₊: [(3, 1), (7, 1), (8, -1), (11, -2), (12, 1), (20, -3), (28, -1), (31, -1), (43, -3), (44, -2), (48, -2), (51, 3), (52, -5), (63, 1), (72, 1), (75, 1)]
+  g₋: [(4, 1), (15, -4), (19, -3), (23, -3), (24, 2), (35, -2), (36, 1), (39, -4), (40, 4), (47, -1), (55, -2), (56, 4), (59, -5), (60, 4), (64, -2), (68, -1), (71, -4), (76, -3)]
+d = 163, auxiliary prime 7: 2300 classes, 2132 with nonzero counts; the part where T(9), T(25) act as a₃, a₅ and supported on one class: dimension 1 and 1
+  (−m/163) = +1: √(dm) L/Ω = 4 g(m)² at 175/175 fundamental −m ≥ −1200 with 163 ∤ m, zero at 9, where E^(−m) has analytic rank at least 2
+  (−m/163) = -1: √(dm) L/Ω = 8 g(m)² at 187/187 fundamental −m ≥ −1200 with 163 ∤ m, zero at 10, where E^(−m) has analytic rank at least 2
+  control, the formula of the other class: 0 of the 343 nonzero
+  control, x for μ: that part has dimension 0 and 0
+  control, auxiliary prime 43, L(E^(−43), 1) = 0: 2298 classes with nonzero counts; g₊, g₋ in their span to m = 3450: False, False
+  g₊: [(3, 1), (7, -3), (8, 3), (11, -4), (12, 1), (19, -3), (23, -2), (28, 3), (31, -5), (44, -4), (48, -2), (52, -3), (59, -5), (63, -3), (67, -6), (68, 3), (72, -3), (75, 1), (76, -3)]
+  g₋: [(4, 1), (15, 2), (24, 2), (35, 2), (36, 1), (39, 2), (40, -6), (47, 4), (51, -2), (56, 1), (60, -2), (64, -2), (71, 2)]

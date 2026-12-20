@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md). What is proved, what is checked, the controls and the scripts are on [status2.md](status2.md).
 
-(177) carries (176) to the five fields of class number 1 where 2 is inert: $`L(1)`$ of the curve of conductor $`d^2`$, twisted by any ring class character of conductor $`n`$ with $`n`$ odd and built from split primes, is $`|\vartheta|^2`$ at one CM point, with the weights $`(-4/k)`$ of the fourth line of (19). (187) gives the products of the $`\lambda`$-division values of $`\wp'^2`$ on the curve of conductor $`d^2`$, with their sign, at these fields and at $`d = 7`$. (189) gives the square of the theta value of (177) with the sign of (187). At $`d = 11`$, (190) gives every imaginary twist as the square of a weighted ternary count.
+(177) carries (176) to the five fields of class number 1 where 2 is inert: $`L(1)`$ of the curve of conductor $`d^2`$, twisted by any ring class character of conductor $`n`$ with $`n`$ odd and built from split primes, is $`|\vartheta|^2`$ at one CM point, with the weights $`(-4/k)`$ of the fourth line of (19). (187) gives the products of the $`\lambda`$-division values of $`\wp'^2`$ on the curve of conductor $`d^2`$, with their sign, at these fields and at $`d = 7`$. (189) gives the square of the theta value of (177) with the sign of (187). (190) gives every imaginary twist, at all five fields, from ternary counts weighted by characters.
 
 Let $`d = 11`$, 19, 43, 67 or 163 and $`K = \mathbb Q(\sqrt{-d})`$, so $`d \equiv 3 \pmod 8`$ and 2 is inert in $`K`$. $`E`$ is the curve of conductor $`d^2`$ with complex multiplication by $`\mathcal O_K`$:
 
@@ -53,17 +53,33 @@ With the $`\tau`$ and $`\vartheta_\varphi`$ of (177) at $`\varphi = (\cdot/n)`$,
 - [theta_square.py](../laws/theta_square.py) checks it at 1,279 $`n`$ below 12,000 over the five fields, every $`b`$: $`B`$ an integer at all 8,700 $`(n, b)`$, the law at all 7,980 nonzero, and $`B`$ by PARI at 2,860. $`\bar\lambda`$, $`-1`$, $`s = 1`$ and $`\zeta_8^b`$ hold nowhere.
 - $`\lvert \vartheta_n(\tau) \rvert^2`$ is (177); the phase is checked only. No source found gives it.
 
-## Every imaginary twist at d = 11
+## Every imaginary twist
 
-At $`d = 11`$, (177) gives $`L(E^{(-m)}, 1)`$ only at $`m \equiv 3 \pmod 4`$ with every prime of $`m`$ split. Let $`Q_+ = 4x^2 + 33y^2 + 45z^2 - 4xz - 22yz`$ and $`Q_- = 13x^2 + 21y^2 + 24z^2 - 6xy - 4xz - 16yz`$, of discriminant $`2^4 \cdot 11^3`$ and level 484. Mod 11 each is a unit times a square, $`Q_+ \equiv \mu_+^2`$ and $`Q_- \equiv 7\mu_-^2`$ with $`\mu_+ = 2x - z`$ and $`\mu_- = x + 4y - z`$. Mod 7, $`v_+ = (1, 3, 0)`$ and $`v_- = (0, 1, 0)`$ are isotropic, with $`\langle v_+, x \rangle \equiv x + 2y`$ and $`\langle v_-, x \rangle \equiv x + 5z`$. Where $`7 \mid Q_\pm(x)`$, let $`\omega_\pm(x) = (\langle v_\pm, x \rangle/7)`$ if $`7 \nmid \langle v_\pm, x \rangle`$, and $`(k/7)`$ if $`x \equiv k v_\pm \pmod 7`$. With $`\Omega`$ the real period of $`E`$, for every fundamental $`-m < 0`$ with $`11 \nmid m`$:
+(177) gives $`L(E^{(-m)}, 1)`$ only at $`m \equiv 3 \pmod 4`$ with every prime of $`m`$ split. (190) gives it at every fundamental $`-m < 0`$ with $`d \nmid m`$, from ternary counts weighted as in Mao, Rodriguez Villegas and Tornaría.
+
+At $`d = 11`$ one form serves each class. Let $`Q_+ = 4x^2 + 33y^2 + 45z^2 - 4xz - 22yz`$ and $`Q_- = 13x^2 + 21y^2 + 24z^2 - 6xy - 4xz - 16yz`$, of discriminant $`2^4 \cdot 11^3`$ and level 484. Mod 11 each is a unit times a square, $`Q_+ \equiv \mu_+^2`$ and $`Q_- \equiv 7\mu_-^2`$ with $`\mu_+ = 2x - z`$ and $`\mu_- = x + 4y - z`$. Mod 7, $`v_+ = (1, 3, 0)`$ and $`v_- = (0, 1, 0)`$ are isotropic, with $`\langle v_+, x \rangle \equiv x + 2y`$ and $`\langle v_-, x \rangle \equiv x + 5z`$. Where $`7 \mid Q_\pm(x)`$, let $`\omega_\pm(x) = (\langle v_\pm, x \rangle/7)`$ if $`7 \nmid \langle v_\pm, x \rangle`$, and $`(k/7)`$ if $`x \equiv k v_\pm \pmod 7`$. With $`\Omega`$ the real period of $`E`$, for every fundamental $`-m < 0`$ with $`11 \nmid m`$:
 
 ```math
-\text{(190)}\quad \frac{\sqrt{11m}\, L(E^{(-m)}, 1)}{\Omega} = \begin{cases} S_+(7m)^2/4 & (-m/11) = 1 \\ S_-(7m)^2/2 & (-m/11) = -1 \end{cases}, \qquad S_\pm(n) = \sum_{x \in \mathbb Z^3,\ Q_\pm(x) = n} \Bigl(\frac{\mu_\pm(x)}{11}\Bigr)\, \omega_\pm(x)
+\text{(190) at } d = 11\quad \frac{\sqrt{11m}\, L(E^{(-m)}, 1)}{\Omega} = \begin{cases} S_+(7m)^2/4 & (-m/11) = 1 \\ S_-(7m)^2/2 & (-m/11) = -1 \end{cases}, \qquad S_\pm(n) = \sum_{x \in \mathbb Z^3,\ Q_\pm(x) = n} \Bigl(\frac{\mu_\pm(x)}{11}\Bigr)\, \omega_\pm(x)
 ```
 
-- $`S_\pm`$ are generalized theta series of [Mao, Rodriguez Villegas and Tornaría](https://arxiv.org/abs/math/0606762), with $`\omega_\pm`$ their weight of the first kind at the auxiliary prime 7 (Definition 3.1) and $`(\mu_\pm/11)`$ that of the second kind (Definition 3.2). Their (3.1), stated at prime level, makes the square of such a coefficient a multiple of $`L(E^{(-7)}, 1)\, L(E^{(-m)}, 1)`$, and $`L(E^{(-7)}, 1) \ne 0`$.
-- $`S_+(7m) = -4g_+(m)`$ and $`S_-(7m) = 2g_-(m)`$, with $`g_\pm`$ the forms of level 484 on [families.md](families.md#open-cells). So (190) is their Waldspurger line, with the forms written as weighted counts.
-- Plain theta series give none: a coefficient of a sum with the eigenvalues of $`E`$ squares to a multiple of $`L(E, 1)\, L(E^{(d_K)}, 1) = 0`$, and [Pacetti and Tornaría](https://arxiv.org/abs/math/0412104) find their level-$`p^2`$ forms for 121B zero (§7.3). The weight at 7 twists the toric period by $`\chi_{-7}`$, which puts $`L(E^{(-7)}, 1)`$ where $`L(E, 1)`$ was.
-- The auxiliary prime 43 gives the same $`\lvert S_\pm \rvert`$. At 19, where $`L(E^{(-19)}, 1) = 0`$, the counts vanish.
+At every $`d`$, let $`Q`$ run over the classes of even ternary forms of level $`4d^2`$ and discriminant $`16d^3`$ or $`d^3`$ that are a unit times $`\mu_Q^2`$ mod $`d`$. Take a prime $`q \equiv 3 \pmod 4`$ with $`L(E^{(-q)}, 1) \ne 0`$, a vector $`v_Q`$ isotropic mod $`q`$, and $`S_Q`$ the count above with $`q`$ for 7 and $`d`$ for 11. Let $`g_\pm`$ be the primitive combination of the $`S_Q(qm)`$ that each $`T(p^2)`$ multiplies by $`a_p(E)`$ and that vanishes off the class $`(-m/d) = \pm 1`$. Then:
+
+```math
+\text{(190)}\quad \frac{\sqrt{dm}\, L(E^{(-m)}, 1)}{\Omega} = c_\pm\, g_\pm(m)^2 \quad \text{at } (-m/d) = \pm 1
+```
+
+| $`d`$ | $`q`$ | classes | with $`S_Q \ne 0`$ | $`c_+`$ | $`c_-`$ |
+|---|---|---|---|---|---|
+| 11 | 7 | 20 | 4 | 4 | 2 |
+| 19 | 31 | 44 | 20 | 4 | 2 |
+| 43 | 7 | 180 | 132 | 4 | 8 |
+| 67 | 7 | 412 | 340 | 4 | 2 |
+| 163 | 7 | 2300 | 2132 | 4 | 8 |
+
+- $`S_Q`$ are generalized theta series of [Mao, Rodriguez Villegas and Tornaría](https://arxiv.org/abs/math/0606762): $`\omega`$ is their weight of the first kind at the auxiliary prime $`q`$ (Definition 3.1), and $`(\mu_Q/d)`$ that of the second kind (Definition 3.2). Their (3.1), stated at prime level, makes the square of such a coefficient a multiple of $`L(E^{(-q)}, 1)\, L(E^{(-m)}, 1)`$.
+- Plain theta series give none: a coefficient of a sum with the eigenvalues of $`E`$ squares to a multiple of $`L(E, 1)\, L(E^{(d_K)}, 1) = 0`$, and [Pacetti and Tornaría](https://arxiv.org/abs/math/0412104) find their level-$`p^2`$ forms for 121B zero (§7.3). The weight at $`q`$ twists the toric period by $`\chi_{-q}`$, which puts $`L(E^{(-q)}, 1)`$ where $`L(E, 1)`$ was.
+- At $`d = 11`$ and 19, $`g_\pm`$ are the forms of Kohnen's plus space of weight 3/2 and level $`4d^2`$ with the eigenvalues of $`E`$, and fixed combinations give them: $`g_+ = -S_+/4`$ and $`g_- = S_-/2`$ at $`d = 11`$, three and five forms at $`d = 19`$. At $`d = 43`$ an $`L^1`$ search finds combinations of 17 and 33 forms; at $`d \ge 43`$ the script solves for $`g_\pm`$ with $`T(9)`$ and $`T(25)`$ over all the classes.
+- At an auxiliary prime with $`L(E^{(-q)}, 1) = 0`$, namely 19, 67, 11, 79 and 43 in the order of the table, the counts do not span $`g_\pm`$. With $`x`$ for $`\mu_Q`$ they give no such $`g_\pm`$ at $`d \ge 43`$. At $`d = 11`$, the auxiliary prime 43 gives the same $`\lvert g_\pm \rvert`$.
 - (190) holds at inert primes and at $`2 \mid m`$, so it gives the twists by $`-4n`$ and $`-8n`$ that (177) misses.
-- [inert_weighted.py](../laws/inert_weighted.py) checks it at all 701 fundamental $`-m \ge -2500`$ with $`11 \nmid m`$, 72 of them zero, where $`E^{(-m)}`$ has analytic rank at least 2. No source found gives (190): Mao, Rodriguez Villegas and Tornaría treat prime level, and Pacetti and Tornaría levels $`p^2`$, 27, 15 and 75.
+- [inert_weighted.py](../laws/inert_weighted.py) checks it at every fundamental $`-m`$ with $`d \nmid m`$, to $`-2500`$ at $`d = 11`$, $`-1500`$ at 19, $`-1000`$ at 43 and 67 and $`-1200`$ at 163, zero exactly where $`E^{(-m)}`$ has analytic rank at least 2. No source found gives (190): Mao, Rodriguez Villegas and Tornaría treat prime level, and Pacetti and Tornaría levels $`p^2`$, 27, 15 and 75.
