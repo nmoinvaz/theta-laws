@@ -1,0 +1,18 @@
+  m = 4: (−m/11) = -1, √(11m) L/(2Ω) = 1.000000000000, g₊ = 0, g₋ = 1
+  m = 8: (−m/11) = +1, √(11m) L/(2Ω) = 2.000000000000, g₊ = 1, g₋ = 0
+  m = 20: (−m/11) = -1, √(11m) L/(2Ω) = 1.000000000000, g₊ = 0, g₋ = 1
+  m = 24: (−m/11) = +1, √(11m) L/(2Ω) = 2.000000000000, g₊ = -1, g₋ = 0
+  m = 40: (−m/11) = +1, √(11m) L/(2Ω) = 2.000000000000, g₊ = 1, g₋ = 0
+  m = 52: (−m/11) = +1, √(11m) L/(2Ω) = 8.000000000000, g₊ = -2, g₋ = 0
+Waldspurger at level 484: 170/170 fundamental −m ≥ −600, 11 ∤ m; control, the other class: 0 of the 148 nonzero
+  g₊: [(7, -1), (8, 1), (24, -1), (28, 1), (35, 1), (40, 1), (43, 1), (51, 1), (52, -2)]
+  g₋: [(3, 1), (4, 1), (12, 1), (15, -1), (20, 1), (23, -1), (27, -1), (31, 1), (47, -2), (48, -2), (59, 1)]
+  level 128, discriminants of square class 1: 73 theta series, cusp forms with the eigenvalues of 32: 2
+  level 128, discriminants of square class 2: 73 theta series, cusp forms with the eigenvalues of 32: 2
+ternary forms of level dividing 128 (control, y² = x³ − x): 4 eigenforms
+  level 5324, discriminants of square class 1: 599 theta series, cusp forms with the eigenvalues of 121: 0
+  level 5324, discriminants of square class 11: 599 theta series, cusp forms with the eigenvalues of 121: 0
+ternary forms of level dividing 5324 (E): 0 eigenforms
+real 31.56
+user 185.53
+sys 1.18
