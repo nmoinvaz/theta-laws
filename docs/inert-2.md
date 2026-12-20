@@ -1,6 +1,6 @@
 # Q(√−d) where 2 is inert
 
-Notation is on [notation.md](notation.md). What is proved, what is checked, the controls and the scripts are on [status2.md](status2.md).
+Notation is on [notation.md](notation.md). What is proved, what is checked, the controls and the scripts are on [status2.md](status2.md), and from (190) on [status3.md](status3.md).
 
 (177) carries (176) to the five fields of class number 1 where 2 is inert: $`L(1)`$ of the curve of conductor $`d^2`$, twisted by any ring class character of conductor $`n`$ with $`n`$ odd and built from split primes, is $`|\vartheta|^2`$ at one CM point, with the weights $`(-4/k)`$ of the fourth line of (19). (187) gives the products of the $`\lambda`$-division values of $`\wp'^2`$ on the curve of conductor $`d^2`$, with their sign, at these fields and at $`d = 7`$. (189) gives the square of the theta value of (177) with the sign of (187). (190) gives every imaginary twist, at all five fields, from ternary counts weighted by characters. (191) gives the Heegner points of the same curves from those counts, with their signs. (192) gives, at $`d = 11`$, the CM points of the non-split Cartan curve where 11 is inert.
 

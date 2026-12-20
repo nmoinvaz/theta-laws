@@ -22,7 +22,7 @@ Guo, Ye and Yin write the central L-value of the congruent number curves as $`|\
 - [S-unit twists at weights 4 and 6](docs/cm7.md): (134)–(136), the 2-adic floors at $`d = 7`$ at weights 4 and 6, linked to each other and to the 2-Selmer group at weight 2, and the root numbers at these weights.
 - [Congruences between weights](docs/cm8.md): (137)–(156), the S-unit twists at weights 2 to 64 linked mod powers of $`p`$, with the Euler factors at $`p`$: at $`p = 2`$ at $`d = 7`$, to every order; at split odd $`p`$, to every order, with the Hasse invariant at each step; mod 9 at $`p = 3`$; at the inert primes 3 and 2, where weight 8 detects the 2-Selmer group; at every inert odd $`p`$, a floor and the digit above it, from $`E_{p+1}`$ at the CM point; and at the ramified prime $`p = d`$, where all weights meet with the constant $`c_4^2/2c_6`$ and extend to $`\mathbb Z_p`$ with a functional equation. Over $`\mathbb Q(i)`$, where 2 ramifies, the Rédei floors of (108) and (109) hold at every weight and are reached at all weights or none. Over $`\mathbb Q(\sqrt{-2})`$ the floors of (77)–(80) do the same on a set of weights fixed by each law.
 - [Lifts to p²](docs/lifts.md): (18).
-- [Status](docs/status.md): what is proved, what is checked and where, the controls, and the scripts; (93) on are on [status2.md](docs/status2.md).
+- [Status](docs/status.md): what is proved, what is checked and where, the controls, and the scripts; (93)–(189) are on [status2.md](docs/status2.md), and those from (190) on are on [status3.md](docs/status3.md).
 
 ## 2. Proofs
 

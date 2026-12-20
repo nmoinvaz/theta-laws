@@ -1,6 +1,6 @@
 # Families of laws
 
-Notation is on [notation.md](notation.md). What is proved and checked is on [status.md](status.md) and [status2.md](status2.md).
+Notation is on [notation.md](notation.md). What is proved and checked is on [status.md](status.md), [status2.md](status2.md) and [status3.md](status3.md).
 
 The 189 laws fall into eleven families. In each family one shape recurs over fields, curves and characters, and most of its laws share one proof. This page gives each family's shape, its most general laws, and the laws they contain. A contained law is a case of a more general one, but it keeps its number, as later laws, scripts and proofs cite it.
 

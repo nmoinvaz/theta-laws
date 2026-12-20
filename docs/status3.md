@@ -1,0 +1,15 @@
+# Status, (190) on
+
+The laws are listed in the [README](../README.md#1-laws), and their notation is on [notation.md](notation.md). (1)–(92) are on [status.md](status.md), which also says how the scripts and controls work, and (93)–(189) on [status2.md](status2.md).
+
+| Law | Status | Holds at, all of | Control holds at |
+|---|---|---|---|
+| (190) | checked; at $`d = 11`$ and 19, $`g_\pm`$ are the forms of [inert_waldspurger.py](../laws/inert_waldspurger.py), whose squares are the $`L`$-values by Waldspurger up to a constant on each class | [inert_weighted.py](../laws/inert_weighted.py): every fundamental $`-m`$ with $`d \nmid m`$, 701, 434, 298, 300 and 362 of them at $`d = 11`$, 19, 43, 67 and 163, to $`-2500`$, $`-1500`$, $`-1000`$, $`-1000`$ and $`-1200`$; zero at the 72, 52, 35, 23 and 19 of analytic rank at least 2; at $`d = 11`$ and 19, $`g_\pm`$ vanish off their class and are the plus-space forms of level $`4d^2`$; at $`d = 11`$ the auxiliary prime 43 gives the same $`\lvert g_\pm \rvert`$ | the other class: 0 of the nonzero values at every $`d`$; $`x`$ for $`\mu_Q`$: 109 of 629 and 37 of 382 at $`d = 11`$ and 19, no $`g_\pm`$ at $`d \ge 43`$; the auxiliary primes 19, 67, 11, 79 and 43, where $`L(E^{(-q)}, 1) = 0`$: the counts do not span $`g_\pm`$ |
+| (191) | checked; at odd $`m`$ prime to $`d`$ and fundamental, an instance of Theorem C of Gross, Kohnen and Zagier, with the Jacobi form unnamed there | [inert_heegner.py](../laws/inert_heegner.py): $`y_{-m} = \pm 2 g_+(m) P`$, one sign at each $`d`$, at all 226, 141, 145, 148 and 150 $`m`$ at $`d = 11`$, 19, 43, 67 and 163, 311 of them not fundamental, zero exactly where $`g_+(m) = 0`$; $`-\beta`$ gives the same point | $`x`$ for $`\mu`$: 9 of 226 and 2 of 141 at $`d = 11`$ and 19; primitive forms only: 18 of 84, 13 of 52, 5 of 55, 5 of 56 and 8 of 64 of the $`m`$ not fundamental |
+| (192) | checked; Kohen and Sirolli prove that a Jacobi form of lattice index gives these points, without naming it | [inert_cartan.py](../laws/inert_cartan.py): all 92 $`m \le 400`$ with $`(-m/11) = -1`$, 36 of them not fundamental, zero at 15; the table of Kohen and Sirolli at conductor $`17^2`$ is $`-g_-`$ at all 48 $`D`$ | $`x`$ for $`\mu`$: 15 of 92; primitive orders only: 5 of the 36 not fundamental |
+
+| Script | Laws | Output |
+|---|---|---|
+| [inert_weighted.py](../laws/inert_weighted.py) | (190) at all five fields: fixed forms at $`d = 11`$ and 19, and at $`d \ge 43`$ the classes of level $`4d^2`$ with $`g_\pm`$ solved from $`T(9)`$ and $`T(25)`$ | [inert_weighted.txt](../results/inert_weighted.txt) |
+| [inert_heegner.py](../laws/inert_heegner.py) | (191): the Heegner points of $`X_0(d^2)`$ against $`g_+`$ of [inert_weighted.py](../laws/inert_weighted.py) | [inert_heegner.txt](../results/inert_heegner.txt) |
+| [inert_cartan.py](../laws/inert_cartan.py) | (192): the CM points of $`X_{\mathrm{ns}}^+(11)`$ against $`g_-`$, and the table of Kohen and Sirolli | [inert_cartan.txt](../results/inert_cartan.txt) |
