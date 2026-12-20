@@ -1,0 +1,22 @@
+d = 11, P = [4, 5]: y_(−m)/g₊(m) = -2 at all 226 m ≤ 1000 (84 not fundamental); y = 0 exactly where g₊ = 0: True; zero at 58
+  the other root −β gives the same y_(−m) at all 67 m ≤ 300: True
+  control, x for μ: y_(−m) = -2·g(m) P at 9 of 226
+  control, primitive forms only: the same y_(−m) at 18 of the 84 m not fundamental
+  y_(−m)/P: [(7, '2'), (8, '-2'), (19, '0'), (24, '2'), (28, '-2'), (32, '0'), (35, '-2'), (39, '0'), (40, '-2'), (43, '-2'), (51, '-2'), (52, '4'), (63, '0'), (68, '-2'), (72, '4'), (76, '0')]
+d = 19, P = [0, 9]: y_(−m)/g₊(m) = -2 at all 141 m ≤ 600 (52 not fundamental); y = 0 exactly where g₊ = 0: True; zero at 42
+  the other root −β gives the same y_(−m) at all 41 m ≤ 180: True
+  control, x for μ: y_(−m) = -2·g(m) P at 2 of 141
+  control, primitive forms only: the same y_(−m) at 13 of the 52 m not fundamental
+  y_(−m)/P: [(3, '2'), (8, '0'), (12, '2'), (15, '2'), (27, '0'), (31, '-4'), (32, '0'), (40, '4'), (48, '-4'), (51, '2'), (52, '-4'), (56, '4'), (59, '-2'), (60, '-2'), (67, '0'), (71, '2')]
+d = 43, P = [17, 0]: y_(−m)/g₊(m) = 2 at all 145 m ≤ 600 (55 not fundamental); y = 0 exactly where g₊ = 0: True; zero at 26
+  the other root −β gives the same y_(−m) at all 45 m ≤ 180: True
+  control, primitive forms only: the same y_(−m) at 5 of the 55 m not fundamental
+  y_(−m)/P: [(3, '2'), (7, '-2'), (8, '2'), (12, '2'), (19, '-4'), (20, '-2'), (27, '0'), (28, '2'), (32, '0'), (39, '2'), (48, '-4'), (51, '-2'), (55, '2'), (63, '-2'), (71, '0'), (72, '-2')]
+d = 67, P = [201/4, 63/8]: y_(−m)/g₊(m) = -2 at all 148 m ≤ 600 (56 not fundamental); y = 0 exactly where g₊ = 0: True; zero at 21
+  the other root −β gives the same y_(−m) at all 42 m ≤ 180: True
+  control, primitive forms only: the same y_(−m) at 5 of the 56 m not fundamental
+  y_(−m)/P: [(3, '-2'), (7, '-2'), (8, '2'), (11, '4'), (12, '-2'), (20, '6'), (27, '0'), (28, '2'), (31, '2'), (32, '0'), (43, '6'), (44, '4'), (48, '4'), (51, '-6'), (52, '10'), (63, '-2')]
+d = 163, P = [850, 68]: y_(−m)/g₊(m) = 2 at all 150 m ≤ 600 (64 not fundamental); y = 0 exactly where g₊ = 0: True; zero at 20
+  the other root −β gives the same y_(−m) at all 45 m ≤ 180: True
+  control, primitive forms only: the same y_(−m) at 8 of the 64 m not fundamental
+  y_(−m)/P: [(3, '2'), (7, '-6'), (8, '6'), (11, '-8'), (12, '2'), (19, '-6'), (20, '0'), (23, '-4'), (27, '0'), (28, '6'), (31, '-10'), (32, '0'), (44, '-8'), (48, '-4'), (52, '-6'), (59, '-10')]

@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md). What is proved, what is checked, the controls and the scripts are on [status2.md](status2.md).
 
-(177) carries (176) to the five fields of class number 1 where 2 is inert: $`L(1)`$ of the curve of conductor $`d^2`$, twisted by any ring class character of conductor $`n`$ with $`n`$ odd and built from split primes, is $`|\vartheta|^2`$ at one CM point, with the weights $`(-4/k)`$ of the fourth line of (19). (187) gives the products of the $`\lambda`$-division values of $`\wp'^2`$ on the curve of conductor $`d^2`$, with their sign, at these fields and at $`d = 7`$. (189) gives the square of the theta value of (177) with the sign of (187). (190) gives every imaginary twist, at all five fields, from ternary counts weighted by characters.
+(177) carries (176) to the five fields of class number 1 where 2 is inert: $`L(1)`$ of the curve of conductor $`d^2`$, twisted by any ring class character of conductor $`n`$ with $`n`$ odd and built from split primes, is $`|\vartheta|^2`$ at one CM point, with the weights $`(-4/k)`$ of the fourth line of (19). (187) gives the products of the $`\lambda`$-division values of $`\wp'^2`$ on the curve of conductor $`d^2`$, with their sign, at these fields and at $`d = 7`$. (189) gives the square of the theta value of (177) with the sign of (187). (190) gives every imaginary twist, at all five fields, from ternary counts weighted by characters. (191) gives the Heegner points of the same curves from those counts, with their signs.
 
 Let $`d = 11`$, 19, 43, 67 or 163 and $`K = \mathbb Q(\sqrt{-d})`$, so $`d \equiv 3 \pmod 8`$ and 2 is inert in $`K`$. $`E`$ is the curve of conductor $`d^2`$ with complex multiplication by $`\mathcal O_K`$:
 
@@ -86,3 +86,18 @@ At every $`d`$, let $`Q`$ run over the classes of even ternary forms of level $`
 - $`c_-`$ is 8 at $`d = 43`$ and 163 and 2 at 11, 19 and 67, the split of $`v_2(c_4)`$ and of the parity of Ш in (53) on [cm.md](cm.md).
 - Where $`g_\pm(m) \ne 0`$, $`E^{(-m)}(\mathbb Q)`$ is finite by Coates and Wiles. Where $`g_\pm(m) = 0`$, it has rank at least 2 if an [unrefereed preprint](https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture) of 19 December 2026 holds. That preprint claims that every elliptic curve over $`\mathbb Q`$ has rank equal to its analytic rank.
 - [inert_weighted.py](../laws/inert_weighted.py) checks it at every fundamental $`-m`$ with $`d \nmid m`$, to $`-2500`$ at $`d = 11`$, $`-1500`$ at 19, $`-1000`$ at 43 and 67 and $`-1200`$ at 163, zero exactly where $`E^{(-m)}`$ has analytic rank at least 2. No source found gives (190): Mao, Rodriguez Villegas and Tornaría treat prime level, and Pacetti and Tornaría levels $`p^2`$, 27, 15 and 75.
+
+## Heegner points
+
+Where $`(-m/d) = 1`$, $`d`$ splits in $`\mathbb Q(\sqrt{-m})`$ and the Heegner points of discriminant $`-m`$ lie on $`X_0(d^2)`$. Let $`\varphi(\tau) = \sum a_n e^{2\pi i n\tau}/n`$ be the modular parametrization of $`E`$, and $`\beta^2 \equiv -m \pmod{4d^2}`$. Let $`y_{-m}`$ be the sum of $`\varphi(\tau_Q)/u_Q`$ over the $`\Gamma_0(d^2)`$-classes of forms $`Q = [A, B, C]`$ of discriminant $`-m`$, primitive or not, with $`d^2 \mid A`$ and $`B \equiv \beta \pmod{2d^2}`$. Here $`\tau_Q = (-B + \sqrt{-m})/(2A)`$, and $`u_Q`$ is 3 or 2 at a multiple of $`x^2 + xy + y^2`$ or $`x^2 + y^2`$, else 1. With $`g_+`$ of (190), for every $`m \equiv 0, 3 \pmod 4`$ with $`d \nmid m`$ and $`(-m/d) = 1`$:
+
+```math
+\text{(191)}\quad y_{-m} = 2\, g_+(m)\, P
+```
+
+for one of the two generators $`P`$ of $`E(\mathbb Q)`$. At $`d = 11`$, $`y_{-m} = (S_+(7m)/2) \cdot (4, 5)`$: the Heegner point is one weighted count times $`(4, 5)`$.
+
+- [Gross, Kohnen and Zagier](https://doi.org/10.1007/BF01458081) (Theorem C) show that, at $`(m, 2N) = 1`$, the $`y_{-m}`$ are the coefficients of a Jacobi form of index $`N`$ times one point. (191) gives those coefficients as the weighted counts, so the sign of $`S_+(7m)`$ is the side of $`y_{-m}`$. The squares are (190), by Gross and Zagier.
+- (191) holds at $`4 \mid m`$ as well, outside Theorem C, and at $`m`$ that are not fundamental, where the forms that are not primitive are needed. The point lies in $`\mathbb Z P`$, with no torsion, and $`-\beta`$ gives the same point.
+- At $`(-m/d) = -1`$ there is no Heegner point on $`X_0(d^2)`$. [Kohen and Sirolli](https://arxiv.org/abs/1905.05048) encode the points of non-split Cartan curves there in a Jacobi form of weight 6.
+- [inert_heegner.py](../laws/inert_heegner.py) checks (191) at 226, 141, 145, 148 and 150 values of $`m`$ at $`d = 11`$, 19, 43, 67 and 163, to $`m = 1000`$ at $`d = 11`$ and 600 elsewhere, 311 of them not fundamental. No source found gives the Heegner points of these curves as counts.
