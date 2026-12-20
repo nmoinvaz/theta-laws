@@ -1,22 +1,30 @@
-"""Law (196): at squarefree n built from primes ≡ 1 mod 6 and a character ψ mod n of any order m ∤ 6, the U_ψ of law
-(184) have a product over the conjugates of ψ over Q(√−3) whose sixth power has the form of (184).
+"""Laws (196) and (198): at squarefree n built from primes ≡ 1 mod 6 and a character ψ mod n of any order m ∤ 6, the
+U_ψ of law (184) have a product over the conjugates of ψ over Q(√−3) whose sixth power has the form of (184), and at
+3 ∤ m the product is an integer times a power of c·∏ π̄_p.
 
 Let n, π̄_p, b′, U_ψ and c be as in (184): c = 9 at even ψ and 4 at odd ψ. At each p let g_p be a primitive root with
 g_p^((p−1)/6) ≡ −w₁² mod p and χ_p(g_p) = e^(2πi/(p−1)), so that χ_p^((p−1)/6) is (·/π_p)₆. Let ψ = ∏ χ_p^((p−1)a_p/m_p)
-with ψ_p of order m_p > 1, m the lcm of the m_p, G the c mod m prime to m with c ≡ 1 mod 3 when 3 | m, so that the
-ψ^c, c ∈ G, are the conjugates of ψ over Q(√−3), and N_ψ = ∏_(c ∈ G) U_ψ^c. Then
+with ψ_p of order m_p > 1, m the lcm of the m_p, G the h mod m prime to m with h ≡ 1 mod 3 when 3 | m, so that the
+ψ^h, h ∈ G, are the conjugates of ψ over Q(√−3), and N_ψ = ∏_(h ∈ G) U_ψ^h. Then
 
-    (196) N_ψ⁶ = ε_ψ·c^(3|G|)·S³·∏ π̄_p^(f_p),   f_p = Σ_(c ∈ G) 6·⟨a_p·c/m_p⟩,   S a positive integer
+    (196) N_ψ⁶ = ε_ψ·c^(3|G|)·S³·∏ π̄_p^(f_p),   f_p = Σ_(h ∈ G) 6·⟨a_p·h/m_p⟩,   S a positive integer
 
 with ⟨·⟩ the fractional part. When |G| is even, ε_ψ = 1 and S = B² is a square. |G| is odd exactly when m is 3^k or
 2·3^k, and there ε_ψ = (−1)^ω(n₂)·(n₂/n₁)·∏_(p | n₁) λ_p as in (184), with n₁ the product of the primes where ψ_p has
 even order and n₂ = n/n₁. At m | 6, |G| = 1 and it is (184); at m = 4 and 12 it is (194).
 
-Checks: every prime ≡ 1 mod 6 below 1500 at every order, every n < 12,000 with two primes and four n with three at
-every m ≤ 54; S an integer wherever it is below 10⁹, and B = √S wherever it is below 10⁷.
+At 3 ∤ m every f_p is 3|G|, and with Π̄ = ∏ π̄_p:
 
-Controls, counted where they predict a different value: π_p for π̄_p; f_p of χ̄_p, Σ 6·(1 − ⟨a_p·c/m_p⟩); ε_ψ = 1 at
-odd |G|; the symbol turned, (n₁/n₂); n₁ the primes where ψ_p has order m.
+    (198) N_ψ = T·(c·Π̄)^(|G|/2),   T an integer
+
+so T² = S. At m = 4 it is the T_ψ of (194). At 3 | m the quotient is a cube root of unity times a real number, and no
+residue symbol found fixes which.
+
+Checks: every prime ≡ 1 mod 6 below 1500 at every order, every n < 12,000 with two primes and four n with three at
+every m ≤ 54; S an integer wherever it is below 10⁹, and B = √S and T wherever they are below 10⁷.
+
+Controls, counted where they predict a different value: π_p for π̄_p; f_p of χ̄_p, Σ 6·(1 − ⟨a_p·h/m_p⟩); ε_ψ = 1 at
+odd |G|; the symbol turned, (n₁/n₂); n₁ the primes where ψ_p has order m. For (198): Π for Π̄.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/hexorbits.py
 """
@@ -43,10 +51,10 @@ TRIPLES = ([7, 13, 19], [7, 13, 37], [7, 19, 31], [13, 19, 37])
 TOP_M = 54
 
 
-def side(ph):
+def side(ph, tol=1e-6):
     """1 or −1 when e^(i·ph) is, else 0"""
     t = math.remainder(ph, 2 * math.pi)
-    return 1 if abs(t) < 1e-6 else -1 if abs(abs(t) - math.pi) < 1e-6 else 0
+    return 1 if abs(t) < tol else -1 if abs(abs(t) - math.pi) < tol else 0
 
 
 def near(t, q, tol):
@@ -146,6 +154,18 @@ def run(ps):
                     if alt != eps:
                         c[(w, key, name + " n")] += 1
                         c[(w, key, name)] += sign == alt
+            if m % 3:
+                half = len(G) // 2
+                sv = sum(np.angle(v) for v in vals)
+                st = side(sv - half * sum(np.angle(q) for q in pib), 1e-5)
+                lt = sum(math.log(abs(v)) for v in vals) - half * (math.log(cc) + sum(math.log(p) for p in ps) / 2)
+                T = st * math.exp(lt) if lt < math.log(1e7) else None
+                good = T is None or near(T, round(T), 1e-3)
+                c[(w, key, "198 n")] += 1
+                c[(w, key, "198")] += st != 0 and good
+                c[(w, key, "T tested")] += st != 0 and T is not None and good
+                c[(w, key, "T>0")] += st > 0
+                c[(w, key, "198 pi")] += side(sv + half * sum(np.angle(q) for q in pib), 1e-5) != 0
             c[(w, key, f"m {m}")] += 1
     return n, c
 
@@ -174,6 +194,9 @@ def main():
                 f"; ε_ψ = 1 {t['eps 1']} of {t['eps 1 n']}; (n₁/n₂) {t['turned']} of {t['turned n']}; n₁ the "
                 f"primes of order m {t['n1 top']} of {t['n1 top n']}")
             print(f"    controls: π_p for π̄_p real at {t['pi']}; f_p of χ̄_p {t['flip']} of {t['flip n']}" + extra)
+            if t["198 n"]:
+                print(f"    (198) at 3 ∤ m: {t['198']} of {t['198 n']}; T below 10⁷ an integer at {t['T tested']}; "
+                      f"T > 0 at {t['T>0']}; control: Π for Π̄ real at {t['198 pi']}")
 
 
 if __name__ == "__main__":

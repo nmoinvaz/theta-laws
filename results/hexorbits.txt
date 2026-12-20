@@ -2,17 +2,20 @@
 115 primes ≡ 1 mod 6 below 1,500, every order: 321 orders m from 4 to 1488
   |even|: 1834 orbits, 998 with every U ≠ 0; (196) at 998; B = √S below 10⁷ an integer at 699
     controls: π_p for π̄_p real at 0; f_p of χ̄_p 0 of 334
+    (198) at 3 ∤ m: 516 of 516; T below 10⁷ an integer at 346; T > 0 at 267; control: Π for Π̄ real at 0
   |odd|: 224 orbits, 98 with every U ≠ 0; (196) at 98; S below 10⁹ an integer at 84
     controls: π_p for π̄_p real at 0; f_p of χ̄_p 0 of 98; ε_ψ = 1 0 of 60; (n₁/n₂) 0 of 0; n₁ the primes of order m 0 of 28
 
 359 n with two primes below 12,000, m ≤ 54: 37 orders m from 4 to 54
   |even|: 20648 orbits, 10641 with every U ≠ 0; (196) at 10641; B = √S below 10⁷ an integer at 10352
     controls: π_p for π̄_p real at 0; f_p of χ̄_p 0 of 8242
+    (198) at 3 ∤ m: 2085 of 2085; T below 10⁷ an integer at 1826; T > 0 at 1034; control: Π for Π̄ real at 0
   |odd|: 7048 orbits, 3228 with every U ≠ 0; (196) at 3228; S below 10⁹ an integer at 3043
     controls: π_p for π̄_p real at 0; f_p of χ̄_p 0 of 3228; ε_ψ = 1 0 of 1414; (n₁/n₂) 0 of 762; n₁ the primes of order m 0 of 1090
 
 4 n with three primes, m ≤ 54: 9 orders m from 4 to 45
   |even|: 1717 orbits, 832 with every U ≠ 0; (196) at 832; B = √S below 10⁷ an integer at 832
     controls: π_p for π̄_p real at 0; f_p of χ̄_p 0 of 821
+    (198) at 3 ∤ m: 11 of 11; T below 10⁷ an integer at 11; T > 0 at 9; control: Π for Π̄ real at 0
   |odd|: 740 orbits, 370 with every U ≠ 0; (196) at 370; S below 10⁹ an integer at 370
     controls: π_p for π̄_p real at 0; f_p of χ̄_p 0 of 370; ε_ψ = 1 0 of 192; (n₁/n₂) 0 of 33; n₁ the primes of order m 0 of 123

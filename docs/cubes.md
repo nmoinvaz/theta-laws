@@ -149,3 +149,14 @@ with $`\langle \cdot \rangle`$ the fractional part.
 - It holds at none with $`\pi_p`$ for $`\bar\pi_p`$, or with the $`f_p`$ of $`\bar\chi_p`$. At odd $`\lvert G \rvert`$ it holds at none with $`\varepsilon_\psi = 1`$, with the symbol turned, or with $`n_1`$ the primes where $`\psi_p`$ has order $`m`$.
 - The $`L`$-values are those of (183) at each $`\psi^h`$. (196) is checked only, and no source found gives it.
 
+At $`3 \nmid m`$ the product itself is fixed up to sign. There every $`f_p = 3\lvert G \rvert`$, and with $`\bar\Pi = \prod_p \bar\pi_p`$:
+
+```math
+\text{(198)}\quad \prod_{h \in G} U_{\psi^h} = T\, (c\, \bar\Pi)^{\lvert G \rvert/2}, \qquad T \in \mathbb Z
+```
+
+- $`T^2`$ is the $`S`$ of (196), and at $`m = 4`$, $`T`$ is the $`T_\psi`$ of (194). The sign of $`T`$ is $`+`$ at about half the values.
+- At $`3 \mid m`$ the quotient is a real number times a cube root of unity. No cubic residue symbol of a small element, of $`w_1`$, or of the coordinates of $`\pi_p`$ fixes which root.
+- [hexorbits.py](../laws/hexorbits.py) checks it on the range of (196): 2,612 products, with $`T`$ an integer at the 2,183 where $`\lvert T \rvert < 10^7`$. With $`\Pi`$ for $`\bar\Pi`$ the quotient is never real.
+- (198) is checked only, and no source found gives it. It is the analog of (197) over $`\mathbb Q(\sqrt{-3})`$, with no root of unity.
+

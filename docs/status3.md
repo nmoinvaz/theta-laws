@@ -12,6 +12,7 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | (195) | checked; its $`L`$-values are those of (178) | [orbits.py](../laws/orbits.py): primes below 3000 at every order, 656 $`n`$ with two primes and four with three at $`m \le 48`$, both parities of $`b`$: 62,978 nonzero products, $`B`$ an integer at the 51,964 below $`10^9`$ | $`s_\psi = 1`$ at 2-power $`m`$, no Jacobi symbol, $`n_o`$ every $`p`$ of order $`\ge 8`$, $`s_\psi = -1`$ at $`8 \mid m`$, $`\bar\pi_p`$ for $`\pi_p`$, $`e_p`$ of $`\bar\chi_p`$: none |
 | (196) | checked; its $`L`$-values are those of (183) | [hexorbits.py](../laws/hexorbits.py): primes $`\equiv 1 \pmod 6`$ below 1500 at every order, 359 $`n`$ with two primes and four with three at $`m \le 54`$: 16,167 nonzero products, $`S`$ or $`B`$ an integer at the 15,380 small enough to test | $`\pi_p`$ for $`\bar\pi_p`$, $`f_p`$ of $`\bar\chi_p`$, and at odd $`\lvert G \rvert`$ $`\varepsilon_\psi = 1`$, $`(n_1/n_2)`$, $`n_1`$ the primes of order $`m`$: none |
 | (197) | checked | [orbits.py](../laws/orbits.py): the range of (195) at $`4 \nmid m`$: 11,612 products, $`T`$ an integer at the 9,515 below $`10^7`$ | $`\bar\Pi`$ for $`\Pi`$; the $`\zeta_8`$ power of the other parity of $`b`$, 0 of 2,896 |
+| (198) | checked | [hexorbits.py](../laws/hexorbits.py): the range of (196) at $`3 \nmid m`$: 2,612 products, $`T`$ an integer at the 2,183 below $`10^7`$ | $`\Pi`$ for $`\bar\Pi`$: none |
 
 | Script | Laws | Output |
 |---|---|---|
@@ -21,4 +22,4 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | [octic.py](../laws/octic.py) | (193): the fourth power of $`S_\psi S_{\psi^5}`$ at characters of order 8, and the thetas at $`p \equiv 1 \pmod{16}`$ | [octic.txt](../results/octic.txt) |
 | [duodecic.py](../laws/duodecic.py) | (194): $`(U_\psi U_{\psi^7})^3`$ and $`T_\psi`$ at characters of order 4 and 12 over $`\mathbb Q(\sqrt{-3})`$ | [duodecic.txt](../results/duodecic.txt) |
 | [orbits.py](../laws/orbits.py) | (195) and (197): the norm to $`\mathbb Q(i)`$ of $`S_\psi(w)`$, its fourth power at every order and itself at $`4 \nmid m`$ | [orbits.txt](../results/orbits.txt) |
-| [hexorbits.py](../laws/hexorbits.py) | (196): the norm to $`\mathbb Q(\sqrt{-3})`$ of $`U_\psi^6`$ at every order | [hexorbits.txt](../results/hexorbits.txt) |
+| [hexorbits.py](../laws/hexorbits.py) | (196) and (198): the norm to $`\mathbb Q(\sqrt{-3})`$ of $`U_\psi`$, its sixth power at every order and itself at $`3 \nmid m`$ | [hexorbits.txt](../results/hexorbits.txt) |
