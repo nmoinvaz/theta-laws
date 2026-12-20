@@ -1,0 +1,8 @@
+611 n: 70 primes ≡ 1 mod 12 below 2000, 537 n with two primes below 30,000 and 4 with three, up to 35,113
+
+pairs ψ, ψ⁷: 14505, 7559 with both U ≠ 0
+  (U_ψ·U_ψ⁷)³ = c³·B³·∏ π̄_p^(f_p), B an integer, at 7559 of 7559; B > 0 at 3776
+  controls: π_p for π̄_p real at 0; ψ̄ for ψ⁷ an integer cube at 0 of 3980
+
+T_ψ at ψ and ψ⁵: 10294 pairs, 3747 with every U ≠ 0
+  T_ψ = x + y√3, x − y√3 at ψ⁵, x and y integers, at 3747 of 3747; π_p for π̄_p real at 0

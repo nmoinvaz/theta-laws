@@ -113,3 +113,20 @@ At squarefree $`n`$, (22) and (23) are one law, which holds at every prime $`\eq
 - At a quadratic $`\varphi`$, every $`a_p = 3`$, $`\bar\varphi = \varphi`$ and the second line gives the square itself: $`U_\varphi^2 = \varepsilon_\varphi\, c\, S_\varphi\, \bar\pi_1`$.
 - As $`\varphi(w_1) = 1`$ or $`\omega`$, (183) gives these $`L`$-values. Rosu's condition $`(D, 6\alpha) = 1`$ excludes these curves, as at a prime.
 - [sexticcomposite.py](../laws/sexticcomposite.py) checks it at every $`\varphi`$ of 148 primes, 794 $`n`$ with two primes and six with three, up to 151,183: 21,340 $`\varphi`$, with Ш and the Tamagawa numbers by PARI at 4,341.
+
+## Characters of order 4 and 12
+
+(184) covers the characters of order dividing 6. At $`p \equiv 1 \pmod{12}`$ the sextic $`\varphi_p = (\cdot/\pi_p)_6`$ has two square roots of order 12, and their cubes have order 4. Their values leave $`\mathbb Q(\omega)`$, and products of conjugates return to it.
+
+Let $`n`$, $`\bar\pi_p`$ and $`b'`$ be as in (184), with $`U_\psi`$ and $`c`$ as there: $`c = 9`$ at even $`\psi`$ and 4 at odd $`\psi`$. At $`p \equiv 1 \pmod{12}`$ let $`\chi_p`$ have order 12 and $`\chi_p^2 = (\cdot/\pi_p)_6`$, and at $`p \equiv 7 \pmod{12}`$ read $`\chi_p^a`$ as $`(\cdot/\pi_p)_6^{a/2}`$, $`a`$ even. Let $`\psi = \prod_p \chi_p^{a_p}`$ with some $`a_p`$ odd, and write $`\psi^k`$ for $`\prod_p \chi_p^{k a_p}`$. Then $`\psi^7`$ is the conjugate of $`\psi`$ over $`\mathbb Q(\omega)`$, and:
+
+```math
+\text{(194)}\quad (U_\psi U_{\psi^7})^3 = c^3 B^3 \prod_p \bar\pi_p^{f_p}, \quad f_p = \frac{a_p + (7a_p \bmod 12)}{4}, \quad B \in \mathbb Z, \qquad T_\psi = \frac{U_\psi U_{\bar\psi}}{c \prod_p \bar\pi_p} = x + y\sqrt3, \quad x, y \in \mathbb Z
+```
+
+and $`T_{\psi^5} = x - y\sqrt3`$.
+
+- $`f_p`$ is 2, 3 and 4 at $`a_p \in \{1, 7\}`$, $`\{3, 9\}`$ and $`\{5, 11\}`$, and $`a_p/2`$ at $`a_p`$ even, the exponent of (184). $`T_\psi`$ is the $`T_\varphi`$ of (184), which leaves $`\mathbb Z`$ for $`\mathbb Z[\sqrt3]`$ at order 12. At order 4, $`y = 0`$.
+- Unlike the fourth powers of (193), the cube keeps the sign of $`B`$, and nothing found fixes it. It is $`+`$ at half the values, and not set by $`p \bmod 72`$, by $`\lambda_p`$ or by the quartic characters of $`-1`$, 2, 3 and 6.
+- [duodecic.py](../laws/duodecic.py) checks it at every prime $`\equiv 1 \pmod{12}`$ below 2000, 537 $`n`$ with two primes below 30,000 and four with three: 7,559 nonzero products and 3,747 values of $`T_\psi`$. With $`\pi_p`$ for $`\bar\pi_p`$ neither is real, and with $`\bar\psi`$ for $`\psi^7`$ no cube is that of an integer.
+- The $`L`$-values are those of (183). (194) is checked only, and no source found gives it.
