@@ -1,15 +1,15 @@
-d = 7, primes, every order: 2788 orbits, 2744 nonzero; (199) at 2744; T below 10⁷ an integer at 1344; T > 0 at 1424; controls: ζ₈^(−χ) 0 of 1040; λ̄ 0 of 2744; ϖ̄ 0 of 2744
-d = 7, n < 12,000 with two primes, m ≤ 48: 16824 orbits, 16680 nonzero; (199) at 16680; T below 10⁷ an integer at 13288; T > 0 at 8516; controls: ζ₈^(−χ) 0 of 6120; λ̄ 0 of 16680; ϖ̄ 0 of 16680
-d = 11, primes, every order: 1496 orbits, 1484 nonzero; (199) at 1484; T below 10⁷ an integer at 684; T > 0 at 730; controls: ζ₈^b 0 of 444; λ̄ 0 of 1484
-d = 11, n < 12,000 with two primes, m ≤ 48: 18256 orbits, 18008 nonzero; (199) at 18008; T below 10⁷ an integer at 14768; T > 0 at 9304; controls: ζ₈^b 0 of 6160; λ̄ 0 of 18008
-d = 19, primes, every order: 1688 orbits, 1668 nonzero; (199) at 1668; T below 10⁷ an integer at 700; T > 0 at 794; controls: ζ₈^b 0 of 468; λ̄ 0 of 1668
-d = 19, n < 12,000 with two primes, m ≤ 48: 28040 orbits, 27736 nonzero; (199) at 27736; T below 10⁷ an integer at 21552; T > 0 at 13728; controls: ζ₈^b 0 of 10544; λ̄ 0 of 27736
-d = 43, primes, every order: 1572 orbits, 1548 nonzero; (199) at 1548; T below 10⁷ an integer at 612; T > 0 at 764; controls: ζ₈^b 0 of 464; λ̄ 0 of 1548
+d = 7, primes, every order: 3688 orbits, 3596 nonzero; (199) at 3596; T below 10⁷ an integer at 1732; T > 0 at 1840; controls: ζ₈^(−χ) 0 of 1296; λ̄ 0 of 3596; ϖ̄ 0 of 3596
+d = 7, n < 12,000 with two primes, m ≤ 48: 26152 orbits, 25808 nonzero; (199) at 25808; T below 10⁷ an integer at 18768; T > 0 at 13112; controls: ζ₈^(−χ) 0 of 9056; λ̄ 0 of 25808; ϖ̄ 0 of 25808
+d = 11, primes, every order: 1752 orbits, 1732 nonzero; (199) at 1732; T below 10⁷ an integer at 732; T > 0 at 860; controls: ζ₈^b 0 of 488; λ̄ 0 of 1732
+d = 11, n < 12,000 with two primes, m ≤ 48: 21688 orbits, 21432 nonzero; (199) at 21432; T below 10⁷ an integer at 16488; T > 0 at 11020; controls: ζ₈^b 0 of 8584; λ̄ 0 of 21432
+d = 19, primes, every order: 1780 orbits, 1760 nonzero; (199) at 1760; T below 10⁷ an integer at 704; T > 0 at 854; controls: ζ₈^b 0 of 492; λ̄ 0 of 1760
+d = 19, n < 12,000 with two primes, m ≤ 48: 28368 orbits, 28064 nonzero; (199) at 28064; T below 10⁷ an integer at 21552; T > 0 at 13892; controls: ζ₈^b 0 of 10872; λ̄ 0 of 28064
+d = 43, primes, every order: 1616 orbits, 1592 nonzero; (199) at 1592; T below 10⁷ an integer at 612; T > 0 at 782; controls: ζ₈^b 0 of 476; λ̄ 0 of 1592
 d = 43, n < 12,000 with two primes, m ≤ 48: 34704 orbits, 34336 nonzero; (199) at 34336; T below 10⁷ an integer at 23232; T > 0 at 17360; controls: ζ₈^b 0 of 9872; λ̄ 0 of 34336
-d = 67, primes, every order: 1772 orbits, 1752 nonzero; (199) at 1752; T below 10⁷ an integer at 636; T > 0 at 848; controls: ζ₈^b 0 of 480; λ̄ 0 of 1752
+d = 67, primes, every order: 1776 orbits, 1756 nonzero; (199) at 1756; T below 10⁷ an integer at 636; T > 0 at 852; controls: ζ₈^b 0 of 480; λ̄ 0 of 1756
 d = 67, n < 12,000 with two primes, m ≤ 48: 27888 orbits, 27664 nonzero; (199) at 27664; T below 10⁷ an integer at 16840; T > 0 at 13900; controls: ζ₈^b 0 of 12280; λ̄ 0 of 27664
-d = 163, primes, every order: 1724 orbits, 1700 nonzero; (199) at 1700; T below 10⁷ an integer at 516; T > 0 at 858; controls: ζ₈^b 0 of 460; λ̄ 0 of 1700
+d = 163, primes, every order: 1728 orbits, 1704 nonzero; (199) at 1704; T below 10⁷ an integer at 516; T > 0 at 858; controls: ζ₈^b 0 of 460; λ̄ 0 of 1704
 d = 163, n < 12,000 with two primes, m ≤ 48: 9120 orbits, 9104 nonzero; (199) at 9104; T below 10⁷ an integer at 3592; T > 0 at 4392; controls: ζ₈^b 0 of 2016; λ̄ 0 of 9104
-real 67.73
-user 522.81
-sys 2.59
+real 68.60
+user 540.50
+sys 2.08

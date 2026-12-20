@@ -1,18 +1,19 @@
-"""Law (200): over Q(√−2), the theta values of the L lines of law (158) at a character φ of any order m with 8 ∤ m have
-a product over the conjugates of φ over K that is an integer times a power of θ₄(√−2)²·λ.
+"""Law (200): over Q(√−2), the theta values of the L lines of law (158) at a character φ of any order m > 2 have a
+product over the conjugates of φ that is an integer times a power of θ₄(√−2)²·λ.
 
 Let n be odd and squarefree with every prime ≡ 1 or 3 mod 8, b² ≡ −2 mod n², λ = x + y√−2 the divisor of b − √−2 of
 norm n with x ≡ 1 or 3 mod 8, and τ = (b + √−2)/(2n²). Let φ be a character of (Z/n)^× nontrivial at each prime, of
-order m > 2 with 8 ∤ m, and
+order m > 2, and
 
     ϑ_φ = θ_φ(τ) = Σ_k φ(k)·e(k²τ) at even φ and odd b,   ϑ_φ = Σ_k (−4/k)·φ(k)·e(k²τ/4) at odd φ and any b,
 
-the theta values of the two L lines of law (158) at φ. The conjugates of φ over K are the φ^h, h ∈ (Z/m)^×, and
+the theta values of the two L lines of law (158) at φ. The φ^h, h ∈ (Z/m)^×, are the conjugates of φ over K at 8 ∤ m,
+and the two orbits over K together at 8 | m, and
 
     (200) ∏_h ϑ_(φ^h) = T·Q^(φ(m)/2),   Q = θ₄(√−2)²·λ at b odd,   i·θ₄(√−2)²·λ at b even,   T an integer.
 
 At φ = (·/n), (158) is ϑ² = σ·c·Ш·θ₄(√−2)²·λ with σ = ±1 at b odd and −iχ₋₄(y) at b ≡ 0 mod 8: the same Q up to
-sign. The sign of T is + at about half the values. At 8 | m the conjugates are the h ≡ 1, 3 mod 8, and the quotient
+sign. The sign of T is + at about half the values. The product over one orbit over K at 8 | m, the h ≡ 1, 3 mod 8,
 has other phases.
 
 Checks: every prime ≡ 1, 3 mod 8 below 2000 at every order, n < 12,000 with two primes at m ≤ 48, with b odd at both
@@ -104,7 +105,7 @@ def run(ps):
         line = ("ϑ" if four else "θ") + (", b odd" if b % 2 else f", b ≡ {b % 8} mod 8")
         for ds in itertools.product(*divs):
             m = math.lcm(*ds)
-            if m == 2 or m % 8 == 0 or (top_m and m > top_m):
+            if m == 2 or (top_m and m > top_m):
                 continue
             G = [h for h in range(1, m) if math.gcd(h, m) == 1]
             half = len(G) // 2

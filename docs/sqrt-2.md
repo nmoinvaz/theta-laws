@@ -81,15 +81,15 @@ Let $`S(k)`$ be a square root of $`L(\psi^{2k-1}, k)`$ given by nonholomorphic d
 
 ## Products over orbits
 
-The $`L`$ lines of (158) hold at every character, and at characters of higher order the product over each orbit returns the number of (158). Let $`n`$, $`b`$, $`\lambda`$ and $`\tau`$ be as in (158), $`\varphi`$ nontrivial at each prime of $`n`$, of order $`m > 2`$ with $`8 \nmid m`$, and $`\vartheta_\varphi`$ the theta of its $`L`$ line: $`\theta_\varphi(\tau) = \sum_k \varphi(k)\, e(k^2\tau)`$ at even $`\varphi`$ and odd $`b`$, and $`\sum_k (-4/k)\, \varphi(k)\, e(k^2\tau/4)`$ at odd $`\varphi`$ and every $`b`$. The conjugates of $`\varphi`$ over $`K`$ are the $`\varphi^h`$, $`h \in (\mathbb Z/m)^\times`$, and:
+The $`L`$ lines of (158) hold at every character, and at characters of higher order the product over each orbit returns the number of (158). Let $`n`$, $`b`$, $`\lambda`$ and $`\tau`$ be as in (158), $`\varphi`$ nontrivial at each prime of $`n`$, of order $`m > 2`$, and $`\vartheta_\varphi`$ the theta of its $`L`$ line: $`\theta_\varphi(\tau) = \sum_k \varphi(k)\, e(k^2\tau)`$ at even $`\varphi`$ and odd $`b`$, and $`\sum_k (-4/k)\, \varphi(k)\, e(k^2\tau/4)`$ at odd $`\varphi`$ and every $`b`$. The $`\varphi^h`$, $`h \in (\mathbb Z/m)^\times`$, are the conjugates of $`\varphi`$ over $`K`$ at $`8 \nmid m`$, and the two orbits over $`K`$ together at $`8 \mid m`$, and:
 
 ```math
 \text{(200)}\quad \prod_{h \in (\mathbb Z/m)^\times} \vartheta_{\varphi^h} = T\, Q^{\varphi(m)/2}, \qquad Q = \begin{cases} \theta_4(\sqrt{-2})^2\, \lambda & b \text{ odd} \\ i\, \theta_4(\sqrt{-2})^2\, \lambda & b \text{ even} \end{cases}, \qquad T \in \mathbb Z
 ```
 
 - At $`\varphi = (\cdot/n)`$, (158) is $`\vartheta_n^2 = \sigma_n\, c_n\, Ш\, \theta_4(\sqrt{-2})^2\, \lambda`$, with $`\sigma_n = \pm 1`$ at odd $`b`$ and $`-i\chi_{-4}(y)`$ at $`b \equiv 0 \pmod 8`$: the same $`Q`$ up to sign. (200) is (199) over $`\mathbb Q(\sqrt{-2})`$.
-- The sign of $`T`$ is $`+`$ at about half the values. At $`8 \mid m`$ the conjugates are the $`h \equiv 1, 3 \pmod 8`$, and the quotient has other phases.
-- [sqrt2_orbits.py](../laws/sqrt2_orbits.py) checks it at every prime $`\equiv 1, 3 \pmod 8`$ below 2000 at every order and at $`n < 12{,}000`$ with two primes at $`m \le 48`$, at odd $`b`$ for both thetas and at $`b \equiv 0, 2, 4, 6 \pmod 8`$ for the odd one. That is 18,063 nonzero products, with $`T`$ an integer at the 14,295 where $`\lvert T \rvert < 10^7`$. With $`\bar\lambda`$ for $`\lambda`$, or the $`Q`$ of the other parity of $`b`$, it holds at none.
+- The sign of $`T`$ is $`+`$ at about half the values. At $`8 \mid m`$ the product over one orbit over $`K`$, the $`h \equiv 1, 3 \pmod 8`$, has other phases.
+- [sqrt2_orbits.py](../laws/sqrt2_orbits.py) checks it at every prime $`\equiv 1, 3 \pmod 8`$ below 2000 at every order and at $`n < 12{,}000`$ with two primes at $`m \le 48`$, at odd $`b`$ for both thetas and at $`b \equiv 0, 2, 4, 6 \pmod 8`$ for the odd one. That is 27,902 nonzero products, with $`T`$ an integer at the 19,650 where $`\lvert T \rvert < 10^7`$. With $`\bar\lambda`$ for $`\lambda`$, or the $`Q`$ of the other parity of $`b`$, it holds at none.
 - The $`L`$-values are those of the lines of (158) at each $`\varphi^h`$. (200) is checked only, and no source found gives it.
 
 ## Division values

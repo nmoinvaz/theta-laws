@@ -1,6 +1,6 @@
 """Laws (195) and (197): at squarefree n built from primes ≡ 1 mod 4 and a character ψ mod n of any order m ∤ 4, the
-product of the S_ψ(w) of law (178) over the conjugates of ψ over Q(i) has a fourth power with its sign, and at 4 ∤ m
-it is an integer times a power of one number that does not depend on ψ.
+product of the S_ψ(w) of law (178) over the conjugates of ψ over Q(i) has a fourth power with its sign, and at every
+m > 2 the product over all of (Z/m)^× is an integer times a power of one number that hardly depends on ψ.
 
 Let n be squarefree with every prime ≡ 1 mod 4, b with b² ≡ −1 mod n², π_p = x + yi primary with π_p | b − i,
 w = (b + i)/(16n²), and S_ψ(w) as in (188). At each p let g_p be a primitive root with g_p^((p−1)/4) ≡ b mod p and
@@ -14,19 +14,21 @@ with B an integer, k = −|G|/2 at b even and 3|G| at b odd, ⟨·⟩ the fracti
 of 2, where s_ψ = (−1)^ω(n_o)·(n_q/n_o) with n_o the product of the primes where ψ_p has order m and n_q = n/n_o.
 At m = 8 it contains (193). The odd part of B is a square, and B is a square when m is not a power of 2.
 
-At 4 ∤ m every e_p is 2|G|, and with Π = ∏ π_p and Y = Σ y_p over π_p = x_p + y_p·i:
+The product over all of (Z/m)^×, the orbit G at 4 ∤ m and the two orbits over Q(i) together at 4 | m, is fixed
+itself. With Π = ∏ π_p and Y = Σ y_p over π_p = x_p + y_p·i at the p with 4 ∤ m_p:
 
-    (197) N_ψ = T·Q^(|G|/2),   Q = 2^(−1/4)·ζ₈^(b+Y)·θ₃(i)²·Π at b even,   2^(3/2)·ζ₈^b·θ₃(i)²·Π at b odd
+    (197) ∏_(c ∈ (Z/m)^×) S_ψ^c(w) = T·Q^(φ(m)/2),
+          Q = 2^(−1/4)·ζ₈^(b+Y)·θ₃(i)²·Π at b even,   2^(3/2)·ζ₈^b·θ₃(i)²·Π at b odd
 
-with T an integer and ζ₈ = e^(πi/4). T² is the B of (195), and the sign of T is not fixed by p mod 32, b mod 64 or
-the quartic characters of small primes.
+with T an integer, m > 2 and ζ₈ = e^(πi/4). At 4 ∤ m, T² is the B of (195). The sign of T is not fixed by p mod 32,
+b mod 64 or the quartic characters of small primes.
 
 Checks: every prime ≡ 1 mod 4 below 3000 at every order, every n < 20,000 with two primes and four n with three at
 every order m ≤ 48, both parities of b; B an integer wherever it is below 10⁹, and T wherever it is below 10⁷.
 
 Controls, counted where they predict a different value: π̄_p for π_p; s_ψ = 1 at 2-power m; no Jacobi symbol in s_ψ;
 n_o the primes where ψ_p has 2-power order at least 8; s_ψ = −1 at every m divisible by 8; e_p of χ̄_p for χ_p,
-Σ 4·⟨a_p·c/m_p⟩. For (197): Π̄ for Π; the ζ₈ power of the other parity of b.
+Σ 4·⟨a_p·c/m_p⟩. For (197): Π̄ for Π; the ζ₈ power of the other parity of b; Y over every p at 4 | m.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/orbits.py
 """
@@ -112,7 +114,6 @@ def run(ps):
     for b in (b0 if b0 % 2 else b0 + n * n, b0 if b0 % 2 == 0 else b0 + n * n):
         line = "b odd" if b % 2 else "b even"
         lq = math.log(TH3 ** 2 * abs(Pi)) + (1.5 if b % 2 else -0.25) * math.log(2)
-        aq = {"law": b if b % 2 else b + Y, "swap": b + Y if b % 2 else b}
         base = np.exp(2j * np.pi * np.array([v * v * b % m2 for v in ks], dtype=float) / m2) * gauss
         S = {}
         for parity, wt in ((1, chi4), (0, np.abs(chi4))):
@@ -121,7 +122,21 @@ def run(ps):
             S[parity] = math.prod(p - 1 for p in ps) * np.fft.ifftn(W[np.ix_(*powers)])
         for ds in itertools.product(*divs):
             m = math.lcm(*ds)
-            if 4 % m == 0 or (top_m and m > top_m):
+            if top_m and m > top_m:
+                continue
+            if m % 4 == 0:
+                full = [h for h in range(1, m) if math.gcd(h, m) == 1]
+                for As in itertools.product(*[[a for a in range(1, d) if math.gcd(a, d) == 1] for d in ds]):
+                    orbit = [tuple(a * h % d for a, d in zip(As, ds)) for h in full]
+                    if min(orbit) != As:
+                        continue
+                    vals = [S[sum(js) % 2][js] for js in
+                            (tuple(x * (p - 1) // d for x, p, d in zip(o, ps, ds)) for o in orbit)]
+                    if all(abs(v) > 1e-9 * n for v in vals):
+                        yq = sum(z[1] for (_, z), d in zip(pts, ds) if d % 4)
+                        alts = {"swap": b + yq if b % 2 else b, "every y": b if b % 2 else b + Y}
+                        root_law(c, (line, w), vals, len(full) // 2, b if b % 2 else b + yq, alts, Pi, lq, "full ")
+            if 4 % m == 0:
                 continue
             G = [h for h in range(1, m) if math.gcd(h, m) == 1 and (m % 4 or h % 4 == 1)]
             for As in itertools.product(*[[a for a in range(1, d) if math.gcd(a, d) == 1] for d in ds]):
@@ -177,21 +192,27 @@ def run(ps):
                         c[(line, w, "sq n")] += 1
                         c[(line, w, "sq")] += math.isqrt(B) ** 2 == B
                 if m % 4:
-                    half = len(G) // 2
-                    sv = sum(np.angle(v) for v in vals)
-                    st = side(sv - half * (math.pi * aq["law"] / 4 + np.angle(Pi)), 1e-5)
-                    lt = sum(math.log(abs(v)) for v in vals) - half * lq
-                    T = st * math.exp(lt) if lt < math.log(1e7) else None
-                    c[(line, w, "197 n")] += 1
-                    c[(line, w, "197")] += st != 0 and (T is None or near(T, round(T), 1e-3))
-                    c[(line, w, "T tested")] += st != 0 and T is not None and near(T, round(T), 1e-3)
-                    c[(line, w, "T>0")] += st > 0
-                    c[(line, w, "Pi bar")] += side(sv - half * (math.pi * aq["law"] / 4 - np.angle(Pi)), 1e-5) != 0
-                    if (aq["swap"] - aq["law"]) * half % 4:
-                        c[(line, w, "swap n")] += 1
-                        c[(line, w, "swap")] += side(sv - half * (math.pi * aq["swap"] / 4 + np.angle(Pi)), 1e-5) != 0
+                    root_law(c, (line, w), vals, len(G) // 2, b if b % 2 else b + Y,
+                             {"swap": b + Y if b % 2 else b}, Pi, lq, "")
                 c[(line, w, f"m {m}")] += 1
     return n, c
+
+
+def root_law(c, key, vals, half, law, alts, Pi, lq, tag):
+    """count (197) at one product of `2·half` values, Q with ζ₈^law, and the ζ₈ powers of `alts` as controls"""
+    sv = sum(np.angle(v) for v in vals)
+    st = side(sv - half * (math.pi * law / 4 + np.angle(Pi)), 1e-5)
+    lt = sum(math.log(abs(v)) for v in vals) - half * lq
+    T = st * math.exp(lt) if lt < math.log(1e7) else None
+    c[key + (tag + "197 n",)] += 1
+    c[key + (tag + "197",)] += st != 0 and (T is None or near(T, round(T), 1e-3))
+    c[key + (tag + "T tested",)] += st != 0 and T is not None and near(T, round(T), 1e-3)
+    c[key + (tag + "T>0",)] += st > 0
+    c[key + (tag + "Pi bar",)] += side(sv - half * (math.pi * law / 4 - np.angle(Pi)), 1e-5) != 0
+    for name, e in alts.items():
+        if (e - law) * half % 4:
+            c[key + (tag + name + " n",)] += 1
+            c[key + (tag + name,)] += side(sv - half * (math.pi * e / 4 + np.angle(Pi)), 1e-5) != 0
 
 
 def main():
@@ -217,9 +238,11 @@ def main():
                   f"{t['orient n']}")
             print(f"    the odd part of B a square at {t['odd sq']} of {t['B tested']}; B a square at {t['sq']} of "
                   f"{t['sq n']} with m not a power of 2")
-            print(f"    (197) at 4 ∤ m: {t['197']} of {t['197 n']}; T below 10⁷ an integer at {t['T tested']}; "
-                  f"T > 0 at {t['T>0']}; controls: Π̄ for Π {t['Pi bar']}; the ζ₈ power of the other parity "
-                  f"{t['swap']} of {t['swap n']}")
+            for tag, what in (("", "at 4 ∤ m"), ("full ", "over all of (Z/m)^× at 4 | m")):
+                extra = f"; Y over every p {t['full every y']} of {t['full every y n']}" if tag else ""
+                print(f"    (197) {what}: {t[tag + '197']} of {t[tag + '197 n']}; T below 10⁷ an integer at "
+                      f"{t[tag + 'T tested']}; T > 0 at {t[tag + 'T>0']}; controls: Π̄ for Π {t[tag + 'Pi bar']}; "
+                      f"the ζ₈ power of the other parity {t[tag + 'swap']} of {t[tag + 'swap n']}{extra}")
 
 
 if __name__ == "__main__":

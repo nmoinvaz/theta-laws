@@ -1,11 +1,12 @@
 """Law (199): over the six fields Q(√−d) of law (189), the theta values of laws (176) and (177) at a character φ of any
-order m prime to 2d have a product over the conjugates of φ over K that is an integer times a power of the number
-that law (189) gives θ_n(τ)² as a multiple of.
+order m > 2 have a product over the conjugates of φ that is an integer times a power of the number that law (189)
+gives θ_n(τ)² as a multiple of.
 
 Let d, n, b, τ, λ, ϖ and ω be as in (189), with n odd and squarefree, every prime split in K = Q(√−d), and either
 parity of n. θ_φ(τ) = Σ_k φ(k)·e^(2πik²τ) at d = 7 and ϑ_φ(τ) = Σ_k (−4/k)·φ(k)·e^(2πik²τ) at the inert d. Let
-φ = ∏ φ_p with every φ_p nontrivial, m the order of φ, d ∤ m, and φ even at d = 7, odd at the inert d, so that the
-sum does not vanish by symmetry. G = (Z/m)^× gives the conjugates φ^h over K, and N_φ = ∏_(h ∈ G) θ_(φ^h)(τ). Then
+φ = ∏ φ_p with every φ_p nontrivial, m > 2 the order of φ, and φ even at d = 7, odd at the inert d, so that the
+sum does not vanish by symmetry. G = (Z/m)^× gives the conjugates φ^h: over K at d ∤ m, and the two orbits over K
+together at d | m. N_φ = ∏_(h ∈ G) θ_(φ^h)(τ). Then
 
     (199) N_φ = T·Q^(|G|/2),   T an integer,
           Q = ζ₈^(χ₋₄(b))·ϖ·(7^(1/4)·ω/π)·λ at d = 7,   ζ₈^(b + 2)·(ω/(π·d^(1/4)))·λ at the inert d
@@ -107,7 +108,7 @@ def check(job):
         Q = unit * lam
         for ds in itertools.product(*divs):
             m = math.lcm(*ds)
-            if m == 2 or m % d == 0 or (top_m and m > top_m):
+            if m == 2 or (top_m and m > top_m):
                 continue
             G = [h for h in range(1, m) if math.gcd(h, m) == 1]
             half = len(G) // 2

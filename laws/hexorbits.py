@@ -1,6 +1,6 @@
 """Laws (196) and (198): at squarefree n built from primes ≡ 1 mod 6 and a character ψ mod n of any order m ∤ 6, the
 U_ψ of law (184) have a product over the conjugates of ψ over Q(√−3) whose sixth power has the form of (184), and at
-3 ∤ m the product is an integer times a power of c·∏ π̄_p.
+every m > 2 the product over all of (Z/m)^× is an integer times a power of c·∏ π̄_p.
 
 Let n, π̄_p, b′, U_ψ and c be as in (184): c = 9 at even ψ and 4 at odd ψ. At each p let g_p be a primitive root with
 g_p^((p−1)/6) ≡ −w₁² mod p and χ_p(g_p) = e^(2πi/(p−1)), so that χ_p^((p−1)/6) is (·/π_p)₆. Let ψ = ∏ χ_p^((p−1)a_p/m_p)
@@ -13,12 +13,13 @@ with ⟨·⟩ the fractional part. When |G| is even, ε_ψ = 1 and S = B² is a 
 2·3^k, and there ε_ψ = (−1)^ω(n₂)·(n₂/n₁)·∏_(p | n₁) λ_p as in (184), with n₁ the product of the primes where ψ_p has
 even order and n₂ = n/n₁. At m | 6, |G| = 1 and it is (184); at m = 4 and 12 it is (194).
 
-At 3 ∤ m every f_p is 3|G|, and with Π̄ = ∏ π̄_p:
+The product over all of (Z/m)^×, the orbit G at 3 ∤ m and the two orbits over Q(√−3) together at 3 | m, is fixed
+itself. With Π̄ = ∏ π̄_p:
 
-    (198) N_ψ = T·(c·Π̄)^(|G|/2),   T an integer
+    (198) ∏_(h ∈ (Z/m)^×) U_ψ^h = T·(c·Π̄)^(φ(m)/2),   T an integer, m > 2
 
-so T² = S. At m = 4 it is the T_ψ of (194). At 3 | m the quotient is a cube root of unity times a real number, and no
-residue symbol found fixes which.
+At 3 ∤ m, T² = S, and at m = 4 T is the T_ψ of (194). At 3 | m the product over one orbit is a cube root of unity
+times a real number, and no residue symbol found fixes which.
 
 Checks: every prime ≡ 1 mod 6 below 1500 at every order, every n < 12,000 with two primes and four n with three at
 every m ≤ 54; S an integer wherever it is below 10⁹, and B = √S and T wherever they are below 10⁷.
@@ -107,7 +108,20 @@ def run(ps):
     c = Counter()
     for ds in itertools.product(*divs):
         m = math.lcm(*ds)
-        if 6 % m == 0 or (top_m and m > top_m):
+        if top_m and m > top_m:
+            continue
+        if m % 3 == 0:
+            full = [h for h in range(1, m) if math.gcd(h, m) == 1]
+            for As in itertools.product(*[[a for a in range(1, d) if math.gcd(a, d) == 1] for d in ds]):
+                orbit = [tuple(a * h % d for a, d in zip(As, ds)) for h in full]
+                if min(orbit) != As:
+                    continue
+                js = [tuple(x * (p - 1) // d for x, p, d in zip(o, ps, ds)) for o in orbit]
+                vals = [U[sum(j) % 2][j] for j in js]
+                if all(abs(v) > 1e-9 for v in vals):
+                    cc = 4 if sum(js[0]) % 2 else 9
+                    root_law(c, (w, "G even"), vals, len(full) // 2, pib, ps, cc, "full ")
+        if 6 % m == 0:
             continue
         G = [h for h in range(1, m) if math.gcd(h, m) == 1 and (m % 3 or h % 3 == 1)]
         even_g = len(G) % 2 == 0
@@ -155,19 +169,23 @@ def run(ps):
                         c[(w, key, name + " n")] += 1
                         c[(w, key, name)] += sign == alt
             if m % 3:
-                half = len(G) // 2
-                sv = sum(np.angle(v) for v in vals)
-                st = side(sv - half * sum(np.angle(q) for q in pib), 1e-5)
-                lt = sum(math.log(abs(v)) for v in vals) - half * (math.log(cc) + sum(math.log(p) for p in ps) / 2)
-                T = st * math.exp(lt) if lt < math.log(1e7) else None
-                good = T is None or near(T, round(T), 1e-3)
-                c[(w, key, "198 n")] += 1
-                c[(w, key, "198")] += st != 0 and good
-                c[(w, key, "T tested")] += st != 0 and T is not None and good
-                c[(w, key, "T>0")] += st > 0
-                c[(w, key, "198 pi")] += side(sv + half * sum(np.angle(q) for q in pib), 1e-5) != 0
+                root_law(c, (w, key), vals, len(G) // 2, pib, ps, cc, "")
             c[(w, key, f"m {m}")] += 1
     return n, c
+
+
+def root_law(c, key, vals, half, pib, ps, cc, tag):
+    """count (198) at one product of `2·half` values, with its control"""
+    sv = sum(np.angle(v) for v in vals)
+    st = side(sv - half * sum(np.angle(q) for q in pib), 1e-5)
+    lt = sum(math.log(abs(v)) for v in vals) - half * (math.log(cc) + sum(math.log(p) for p in ps) / 2)
+    T = st * math.exp(lt) if lt < math.log(1e7) else None
+    good = T is None or near(T, round(T), 1e-3)
+    c[key + (tag + "198 n",)] += 1
+    c[key + (tag + "198",)] += st != 0 and good
+    c[key + (tag + "T tested",)] += st != 0 and T is not None and good
+    c[key + (tag + "T>0",)] += st > 0
+    c[key + (tag + "198 pi",)] += side(sv + half * sum(np.angle(q) for q in pib), 1e-5) != 0
 
 
 def main():
@@ -194,9 +212,11 @@ def main():
                 f"; ε_ψ = 1 {t['eps 1']} of {t['eps 1 n']}; (n₁/n₂) {t['turned']} of {t['turned n']}; n₁ the "
                 f"primes of order m {t['n1 top']} of {t['n1 top n']}")
             print(f"    controls: π_p for π̄_p real at {t['pi']}; f_p of χ̄_p {t['flip']} of {t['flip n']}" + extra)
-            if t["198 n"]:
-                print(f"    (198) at 3 ∤ m: {t['198']} of {t['198 n']}; T below 10⁷ an integer at {t['T tested']}; "
-                      f"T > 0 at {t['T>0']}; control: Π for Π̄ real at {t['198 pi']}")
+            for tag, what in (("", "at 3 ∤ m"), ("full ", "over all of (Z/m)^× at 3 | m")):
+                if t[tag + "198 n"]:
+                    print(f"    (198) {what}: {t[tag + '198']} of {t[tag + '198 n']}; T below 10⁷ an integer at "
+                          f"{t[tag + 'T tested']}; T > 0 at {t[tag + 'T>0']}; control: Π for Π̄ real at "
+                          f"{t[tag + '198 pi']}")
 
 
 if __name__ == "__main__":
