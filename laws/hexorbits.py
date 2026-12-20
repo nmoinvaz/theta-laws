@@ -110,6 +110,15 @@ def run(ps):
     top_m = None if w == 1 else TOP_M
     divs = [[d for d in range(2, p) if (p - 1) % d == 0] for p in ps]
     c = Counter()
+    for par in (0, 1):
+        q = (4 if par else 9) * math.prod(pib) / 3
+        if w == 1:
+            p = ps[0]
+            beta = [U[par][(j,)] * U[par][((-j) % (p - 1),)] / q for j in range(p - 1)]
+            cyclotomic.ring(c, (w, f"ring {par}"), beta, p, par)
+        else:
+            neg = U[par][tuple(np.ix_(*[(-np.arange(s)) % s for s in U[par].shape]))]
+            cyclotomic.ring_composite(c, (w, f"ring {par}"), U[par] * neg / q, ps, par)
     for ds in itertools.product(*divs):
         m = math.lcm(*ds)
         if top_m and m > top_m:
@@ -225,6 +234,9 @@ def main():
                           f"{t[tag + '198 pi']}")
             if t["201 n"]:
                 print("    " + cyclotomic.report(t))
+        for par, name in ((0, "even"), (1, "odd")):
+            t = Counter({k[2]: v for k, v in tot.items() if k[0] == w and k[1] == f"ring {par}"})
+            print(f"  {name} ψ, with Q/3: " + cyclotomic.ring_report(t, "e" if w == 1 else "D"))
 
 
 if __name__ == "__main__":

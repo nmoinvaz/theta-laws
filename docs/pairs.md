@@ -42,7 +42,7 @@ With $`\varepsilon`$ from the parity of $`\psi`$ instead, $`\beta_\psi`$ is real
 
 ## One integer function
 
-Let $`n = p`$ be prime, and $`\beta_\psi`$ as in (201) for every $`\psi`$ mod $`p`$ of one parity, of any order, with $`\vartheta_1 = \sum_{p \nmid k} e(k^2\tau)`$ at the trivial character. Let
+Let $`n = p`$ be prime, and $`\beta_\psi`$ as in (201) for every $`\psi`$ mod $`p`$ of one parity, of any order, with $`\vartheta_1 = \sum_{p \nmid k} e(k^2\tau)`$ at the trivial character, and with $`Q/3`$ for $`Q`$ over $`\mathbb Q(\sqrt{-3})`$. Let
 
 ```math
 e_g = \frac{2}{p - 1} \sum_\psi \bar\psi(g)\, \beta_\psi, \qquad g \in (\mathbb Z/p)^\times
@@ -54,18 +54,19 @@ so that $`\beta_\psi = \sum_{g \in (\mathbb Z/p)^\times/\pm 1} e_g\, \psi(g)`$ a
 \text{(202)}\quad e_g \in \mathbb Z \text{ at odd } \psi, \qquad e_g - e_1 \in \mathbb Z \text{ at even } \psi, \qquad \lvert e_g \rvert \le M
 ```
 
-| Law | Parity | $`e_g`$ | $`M`$ |
+| Law | Parity | $`e_g`$, or $`e_g - e_1`$ at even $`\psi`$ | $`M`$ |
 |---|---|---|---|
 | (197), $`\mathbb Q(i)`$ at even $`b`$ | odd | integers | 1 |
+| (198), $`\mathbb Q(\sqrt{-3})`$ | both | integers | 1 |
 | (200), $`\mathbb Q(\sqrt{-2})`$ | odd | even integers | 2 |
-| (200), $`\mathbb Q(\sqrt{-2})`$ at odd $`b`$ | even | $`e_1`$ plus even integers | 2 or 4, for $`e_g - e_1`$ |
-| (199), $`d = 7`$ | even | $`e_1`$ plus even integers | 2, for $`e_g - e_1`$ |
+| (200), $`\mathbb Q(\sqrt{-2})`$ at odd $`b`$ | even | even integers | 2 or 4 |
+| (199), $`d = 7`$ | even | even integers | 2 |
 | (199), $`d = 11`$, 19, 43, 67, 163 | odd | even integers | 2, 2, 4, 6, 20 |
 
-- $`M`$ is reached at every prime, and at $`d = 43`$, 67 and 163 by $`\lvert e_1 \rvert`$ at about two thirds of them.
+- $`M`$ is reached at almost every prime, and at $`d = 43`$, 67 and 163 by $`\lvert e_1 \rvert`$ at about two thirds of them.
 - At odd $`\psi`$, $`e_{-g} = -e_g`$, so $`\beta_\psi`$ is a sum of $`(p-1)/2`$ terms $`e_g \psi(g)`$. At even $`\psi \ne 1`$ the same holds with $`e_g - e_1`$. So two nontrivial characters of one parity whose quotient has order $`\ell^k`$ give $`\beta`$ congruent mod the primes over $`\ell`$.
 - The signs of $`\beta_\psi`$, which (197)–(200) leave open, carry the law: with $`\lvert \beta_\psi \rvert`$ it fails.
-- Over $`\mathbb Q(\sqrt{-3})`$, and at even $`\psi`$ over $`\mathbb Q(i)`$, $`e`$ is not integral.
+- At even $`\psi`$ over $`\mathbb Q(i)`$, $`e`$ is not integral.
 
 At squarefree $`n = p_1 \cdots p_r`$, let $`E_g`$ be the same transform over the primitive $`\psi`$ of the parity, normalized by $`\varphi(n)/2`$, and $`D`$ its alternating sum over the coordinates set to 1:
 
@@ -76,12 +77,12 @@ D_g = \sum_{S \subseteq \{1, \ldots, r\}} (-1)^{\lvert S \rvert}\, E_{g_S}, \qqu
 $`D`$ differs from $`E`$ by functions of fewer coordinates, so $`\beta_\psi = \frac12 \sum_{g \in (\mathbb Z/n)^\times} D_g\, \psi(g)`$ at every primitive $`\psi`$ of the parity. At a prime, $`D_g = e_g - e_1`$. (202) extends to:
 
 ```math
-D_g \in 2\mathbb Z \text{ over } \mathbb Q(\sqrt{-2}) \text{ and the six fields of (199)}
+D_g \in \mathbb Z \text{ over } \mathbb Q(\sqrt{-3}), \qquad D_g \in 2\mathbb Z \text{ over } \mathbb Q(\sqrt{-2}) \text{ and the six fields of (199)}
 ```
 
-- At two primes, $`\lvert D_g \rvert`$ reaches 8 over $`\mathbb Q(\sqrt{-2})`$, 4 at $`d = 7`$, and $`4M`$ at the inert $`d`$: 8, 8, 16, 24 and 80.
+- At two primes, $`\lvert D_g \rvert`$ reaches 8 over $`\mathbb Q(\sqrt{-2})`$, 4 at $`d = 7`$, and $`4M`$ at the odd $`\psi`$ elsewhere: 4 over $`\mathbb Q(\sqrt{-3})`$, and 8, 8, 16, 24 and 80 at the inert $`d`$.
 - Over $`\mathbb Q(i)`$, $`D`$ is integral at 387 of 656 $`n`$ with two primes and none of 4 with three. There $`Q`$ depends on $`\psi`$ through $`Y`$, which it does not at a prime and odd $`\psi`$.
-- [cyclotomic.py](../laws/cyclotomic.py), from [orbits.py](../laws/orbits.py), [theta_orbits.py](../laws/theta_orbits.py) and [sqrt2_orbits.py](../laws/sqrt2_orbits.py), checks it on their ranges, every $`b`$ there. At primes it finds 3,262 cases at odd $`\psi`$ and 712 at even $`\psi`$, all integral, every $`e_g`$ even outside $`\mathbb Q(i)`$. At two primes, $`D`$ is even at all 16,414 cases over $`\mathbb Q(\sqrt{-2})`$ and the six fields. With $`\lvert \beta \rvert`$ for $`\beta`$, $`e`$ is integral at none of the 3,974 cases at primes, and $`D`$ at 13 of the 16,414.
+- [cyclotomic.py](../laws/cyclotomic.py), from [orbits.py](../laws/orbits.py), [hexorbits.py](../laws/hexorbits.py), [theta_orbits.py](../laws/theta_orbits.py) and [sqrt2_orbits.py](../laws/sqrt2_orbits.py), checks it on their ranges, every $`b`$ there. At primes it finds 3,377 cases at odd $`\psi`$ and 827 at even $`\psi`$, all integral, every $`e_g`$ even outside $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-3})`$. At two and three primes, $`D`$ is integral at all 17,140 cases over $`\mathbb Q(\sqrt{-3})`$, $`\mathbb Q(\sqrt{-2})`$ and the six fields, and even outside $`\mathbb Q(\sqrt{-3})`$. With $`\lvert \beta \rvert`$ for $`\beta`$, $`e`$ is integral at 6 of the 4,204 cases at primes, all over $`\mathbb Q(\sqrt{-3})`$ where $`M = 1`$, and $`D`$ at 13 of the 17,140.
 
 ## Sources
 
