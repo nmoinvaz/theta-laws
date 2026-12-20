@@ -1,5 +1,6 @@
-"""Law (195): at squarefree n built from primes ≡ 1 mod 4 and a character ψ mod n of any order m ∤ 4, the product of
-the S_ψ(w) of law (178) over the conjugates of ψ over Q(i) has a fourth power with its sign.
+"""Laws (195) and (197): at squarefree n built from primes ≡ 1 mod 4 and a character ψ mod n of any order m ∤ 4, the
+product of the S_ψ(w) of law (178) over the conjugates of ψ over Q(i) has a fourth power with its sign, and at 4 ∤ m
+it is an integer times a power of one number that does not depend on ψ.
 
 Let n be squarefree with every prime ≡ 1 mod 4, b with b² ≡ −1 mod n², π_p = x + yi primary with π_p | b − i,
 w = (b + i)/(16n²), and S_ψ(w) as in (188). At each p let g_p be a primitive root with g_p^((p−1)/4) ≡ b mod p and
@@ -11,14 +12,21 @@ that the ψ^c, c ∈ G, are the conjugates of ψ over Q(i), and N_ψ = ∏_(c �
 
 with B an integer, k = −|G|/2 at b even and 3|G| at b odd, ⟨·⟩ the fractional part, and s_ψ = 1 unless m is a power
 of 2, where s_ψ = (−1)^ω(n_o)·(n_q/n_o) with n_o the product of the primes where ψ_p has order m and n_q = n/n_o.
-At m = 8 it contains (193).
+At m = 8 it contains (193). The odd part of B is a square, and B is a square when m is not a power of 2.
+
+At 4 ∤ m every e_p is 2|G|, and with Π = ∏ π_p and Y = Σ y_p over π_p = x_p + y_p·i:
+
+    (197) N_ψ = T·Q^(|G|/2),   Q = 2^(−1/4)·ζ₈^(b+Y)·θ₃(i)²·Π at b even,   2^(3/2)·ζ₈^b·θ₃(i)²·Π at b odd
+
+with T an integer and ζ₈ = e^(πi/4). T² is the B of (195), and the sign of T is not fixed by p mod 32, b mod 64 or
+the quartic characters of small primes.
 
 Checks: every prime ≡ 1 mod 4 below 3000 at every order, every n < 20,000 with two primes and four n with three at
-every order m ≤ 48, both parities of b; B an integer wherever it is below 10⁹.
+every order m ≤ 48, both parities of b; B an integer wherever it is below 10⁹, and T wherever it is below 10⁷.
 
 Controls, counted where they predict a different value: π̄_p for π_p; s_ψ = 1 at 2-power m; no Jacobi symbol in s_ψ;
 n_o the primes where ψ_p has 2-power order at least 8; s_ψ = −1 at every m divisible by 8; e_p of χ̄_p for χ_p,
-Σ 4·⟨a_p·c/m_p⟩.
+Σ 4·⟨a_p·c/m_p⟩. For (197): Π̄ for Π; the ζ₈ power of the other parity of b.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/orbits.py
 """
@@ -49,10 +57,14 @@ def two_power(m):
     return m & (m - 1) == 0
 
 
-def side(ph):
+def side(ph, tol=1e-6):
     """1 or −1 when e^(i·ph) is, else 0"""
     t = math.remainder(ph, 2 * math.pi)
-    return 1 if abs(t) < 1e-6 else -1 if abs(abs(t) - math.pi) < 1e-6 else 0
+    return 1 if abs(t) < tol else -1 if abs(abs(t) - math.pi) < tol else 0
+
+
+def near(t, q, tol):
+    return abs(t - q) < tol
 
 
 def integer_square(t, k):
@@ -84,6 +96,8 @@ def run(ps):
     n, w = math.prod(ps), len(ps)
     pts = [point(p) for p in ps]
     pis = [complex(*z) for _, z in pts]
+    Y = sum(z[1] for _, z in pts)
+    Pi = math.prod(pis)
     b0 = crt([b for b, _ in pts], [p * p for p in ps]) if w > 1 else pts[0][0]
     powers = [[pow(root(p, b0 % p), e, p) for e in range(p - 1)] for p in ps]
     m2 = 16 * n * n
@@ -97,6 +111,8 @@ def run(ps):
     c = Counter()
     for b in (b0 if b0 % 2 else b0 + n * n, b0 if b0 % 2 == 0 else b0 + n * n):
         line = "b odd" if b % 2 else "b even"
+        lq = math.log(TH3 ** 2 * abs(Pi)) + (1.5 if b % 2 else -0.25) * math.log(2)
+        aq = {"law": b if b % 2 else b + Y, "swap": b + Y if b % 2 else b}
         base = np.exp(2j * np.pi * np.array([v * v * b % m2 for v in ks], dtype=float) / m2) * gauss
         S = {}
         for parity, wt in ((1, chi4), (0, np.abs(chi4))):
@@ -154,6 +170,26 @@ def run(ps):
                 if ebs != es:
                     c[(line, w, "orient n")] += 1
                     c[(line, w, "orient")] += side(ph - sum(e * np.angle(q) for e, q in zip(ebs, pis))) != 0
+                if B is not None and B >= 0 and sign == s * ib:
+                    odd = B >> ((B & -B).bit_length() - 1) if B else 0
+                    c[(line, w, "odd sq")] += math.isqrt(odd) ** 2 == odd
+                    if not two_power(m):
+                        c[(line, w, "sq n")] += 1
+                        c[(line, w, "sq")] += math.isqrt(B) ** 2 == B
+                if m % 4:
+                    half = len(G) // 2
+                    sv = sum(np.angle(v) for v in vals)
+                    st = side(sv - half * (math.pi * aq["law"] / 4 + np.angle(Pi)), 1e-5)
+                    lt = sum(math.log(abs(v)) for v in vals) - half * lq
+                    T = st * math.exp(lt) if lt < math.log(1e7) else None
+                    c[(line, w, "197 n")] += 1
+                    c[(line, w, "197")] += st != 0 and (T is None or near(T, round(T), 1e-3))
+                    c[(line, w, "T tested")] += st != 0 and T is not None and near(T, round(T), 1e-3)
+                    c[(line, w, "T>0")] += st > 0
+                    c[(line, w, "Pi bar")] += side(sv - half * (math.pi * aq["law"] / 4 - np.angle(Pi)), 1e-5) != 0
+                    if (aq["swap"] - aq["law"]) * half % 4:
+                        c[(line, w, "swap n")] += 1
+                        c[(line, w, "swap")] += side(sv - half * (math.pi * aq["swap"] / 4 + np.angle(Pi)), 1e-5) != 0
                 c[(line, w, f"m {m}")] += 1
     return n, c
 
@@ -179,6 +215,11 @@ def main():
                   f"{t['nojac n']}; n_o every prime of order ≥ 8 {t['big']} of {t['big n']}; s_ψ = −1 at 8 | m "
                   f"{t['8 | m']} of {t['8 | m n']}; π̄_p for π_p real at {t['conj']}; e_p of χ̄_p {t['orient']} of "
                   f"{t['orient n']}")
+            print(f"    the odd part of B a square at {t['odd sq']} of {t['B tested']}; B a square at {t['sq']} of "
+                  f"{t['sq n']} with m not a power of 2")
+            print(f"    (197) at 4 ∤ m: {t['197']} of {t['197 n']}; T below 10⁷ an integer at {t['T tested']}; "
+                  f"T > 0 at {t['T>0']}; controls: Π̄ for Π {t['Pi bar']}; the ζ₈ power of the other parity "
+                  f"{t['swap']} of {t['swap n']}")
 
 
 if __name__ == "__main__":

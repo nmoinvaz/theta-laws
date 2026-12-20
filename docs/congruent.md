@@ -157,8 +157,22 @@ with $`B`$ an integer, a square when every $`a_p`$ is odd.
 with $`B`$ an integer, $`k = -\lvert G \rvert/2`$ at $`b`$ even and $`3\lvert G \rvert`$ at $`b`$ odd, and $`\langle \cdot \rangle`$ the fractional part. The sign is $`s_\psi = 1`$ unless $`m`$ is a power of 2. There $`s_\psi = (-1)^{\omega(n_o)} (n_q/n_o)`$, with $`n_o`$ the product of the $`p`$ where $`\psi_p`$ has order $`m`$ and $`n_q = n/n_o`$, as in (193).
 
 - At $`m = 8`$ it contains (193). At $`m \mid 4`$ the orbit is one character, and (188) holds instead.
+- The odd part of $`B`$ is a square, and $`B`$ is a square when $`m`$ is not a power of 2.
 - $`e_p`$ is a Stickelberger sum over the orbit, and $`\bar\pi_p`$ never enters.
 - $`2^k`$ and $`(i^b)^{\lvert G \rvert}`$ are the constant and the $`i^b`$ of (188) once per factor. $`s_\psi`$ is the one new sign. At a prime it is $`-1`$ at $`m = 8, 16, 32, \ldots`$, and 1 at every other order, $`24`$, $`40`$ and $`48`$ included.
 - [orbits.py](../laws/orbits.py) checks it at every prime $`\equiv 1 \pmod 4`$ below 3000 at all 747 orders that occur, up to 2968; at the 656 $`n < 20{,}000`$ with two primes and four with three, at every $`m \le 48`$; and at both parities of $`b`$. That is 62,978 nonzero products, with $`B`$ an integer at the 51,964 where $`B < 10^9`$.
 - It holds at none with $`s_\psi = 1`$ at 2-power $`m`$, with no Jacobi symbol, with $`n_o`$ every $`p`$ where $`\psi_p`$ has 2-power order at least 8, with $`s_\psi = -1`$ at $`8 \mid m`$, with $`\bar\pi_p`$ for $`\pi_p`$, or with the $`e_p`$ of $`\bar\chi_p`$.
 - The $`L`$-values are those of (178) at each $`\psi^c`$. (195) is checked only. No source found gives it.
+
+At $`4 \nmid m`$ the product itself is fixed, not only its fourth power. There every $`e_p = 2\lvert G \rvert`$. Let $`\Pi = \prod_p \pi_p`$, $`Y = \sum_p y_p`$ over $`\pi_p = x_p + y_p i`$, and $`\zeta_8 = e^{\pi i/4}`$. Then:
+
+```math
+\text{(197)}\quad \prod_{c \in G} S_{\psi^c}(w) = T\, Q^{\lvert G \rvert/2}, \qquad Q = \begin{cases} 2^{-1/4}\, \zeta_8^{\,b+Y}\, \theta_3(i)^2\, \Pi & b \text{ even} \\ 2^{3/2}\, \zeta_8^{\,b}\, \theta_3(i)^2\, \Pi & b \text{ odd} \end{cases}
+```
+
+with $`T`$ an integer.
+
+- $`Q`$ does not depend on $`\psi`$, so every orbit of order $`m \nmid 4`$ gives an integer multiple of a power of one number. $`T^2`$ is the $`B`$ of (195).
+- The sign of $`T`$ is $`+`$ at about half the values. It is not fixed by $`p \bmod 32`$, $`b \bmod 64`$, the coordinates of $`\pi_p`$ mod 16, or the quartic characters of small primes.
+- [orbits.py](../laws/orbits.py) checks it on the same range as (195): 11,612 products, with $`T`$ an integer at the 9,515 where $`\lvert T \rvert < 10^7`$. With $`\bar\Pi`$ for $`\Pi`$ the quotient is never real, and with the $`\zeta_8`$ power of the other parity of $`b`$ it is real at none of the 2,896 where the two differ.
+- (197) is checked only, and no source found gives it.
