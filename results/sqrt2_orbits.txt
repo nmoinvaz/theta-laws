@@ -1,0 +1,16 @@
+
+primes below 2,000, every order:
+  θ, b odd: 841 orbits, 831 nonzero; (200) at 831; T below 10⁷ an integer at 424; T > 0 at 407; controls: λ̄ 0 of 831, the other unit 0 of 319
+  ϑ, b odd: 290 orbits, 288 nonzero; (200) at 288; T below 10⁷ an integer at 116; T > 0 at 147; controls: λ̄ 0 of 288, the other unit 0 of 108
+  ϑ, b ≡ 0 mod 8: 290 orbits, 288 nonzero; (200) at 288; T below 10⁷ an integer at 116; T > 0 at 145; controls: λ̄ 0 of 288, the other unit 0 of 108
+  ϑ, b ≡ 2 mod 8: 290 orbits, 288 nonzero; (200) at 288; T below 10⁷ an integer at 116; T > 0 at 159; controls: λ̄ 0 of 288, the other unit 0 of 108
+  ϑ, b ≡ 4 mod 8: 290 orbits, 288 nonzero; (200) at 288; T below 10⁷ an integer at 116; T > 0 at 145; controls: λ̄ 0 of 288, the other unit 0 of 108
+  ϑ, b ≡ 6 mod 8: 290 orbits, 288 nonzero; (200) at 288; T below 10⁷ an integer at 116; T > 0 at 159; controls: λ̄ 0 of 288, the other unit 0 of 108
+
+n < 12,000 with two primes, m ≤ 48:
+  θ, b odd: 2934 orbits, 2887 nonzero; (200) at 2887; T below 10⁷ an integer at 2251; T > 0 at 1504; controls: λ̄ 0 of 2887, the other unit 0 of 1102
+  ϑ, b odd: 2612 orbits, 2581 nonzero; (200) at 2581; T below 10⁷ an integer at 2208; T > 0 at 1373; controls: λ̄ 0 of 2581, the other unit 0 of 1202
+  ϑ, b ≡ 0 mod 8: 2612 orbits, 2581 nonzero; (200) at 2581; T below 10⁷ an integer at 2208; T > 0 at 1326; controls: λ̄ 0 of 2581, the other unit 0 of 1202
+  ϑ, b ≡ 2 mod 8: 2612 orbits, 2581 nonzero; (200) at 2581; T below 10⁷ an integer at 2208; T > 0 at 1350; controls: λ̄ 0 of 2581, the other unit 0 of 1202
+  ϑ, b ≡ 4 mod 8: 2612 orbits, 2581 nonzero; (200) at 2581; T below 10⁷ an integer at 2208; T > 0 at 1326; controls: λ̄ 0 of 2581, the other unit 0 of 1202
+  ϑ, b ≡ 6 mod 8: 2612 orbits, 2581 nonzero; (200) at 2581; T below 10⁷ an integer at 2208; T > 0 at 1350; controls: λ̄ 0 of 2581, the other unit 0 of 1202

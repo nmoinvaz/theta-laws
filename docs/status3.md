@@ -14,6 +14,7 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | (197) | checked | [orbits.py](../laws/orbits.py): the range of (195) at $`4 \nmid m`$: 11,612 products, $`T`$ an integer at the 9,515 below $`10^7`$ | $`\bar\Pi`$ for $`\Pi`$; the $`\zeta_8`$ power of the other parity of $`b`$, 0 of 2,896 |
 | (198) | checked | [hexorbits.py](../laws/hexorbits.py): the range of (196) at $`3 \nmid m`$: 2,612 products, $`T`$ an integer at the 2,183 below $`10^7`$ | $`\Pi`$ for $`\bar\Pi`$: none |
 | (199) | checked; its $`L`$-values are those of (176) and (177) | [theta_orbits.py](../laws/theta_orbits.py): six fields, primes below 2000 or 1500 at every order and $`n < 12{,}000`$ with two primes at $`m \le 48`$: 144,424 nonzero products, $`T`$ an integer at the 97,764 below $`10^7`$ | $`\bar\lambda`$, $`\bar\varpi`$, $`\zeta_8^{-\chi_{-4}(b)}`$, $`\zeta_8^b`$: none |
+| (200) | checked; its $`L`$-values are those of (158) | [sqrt2_orbits.py](../laws/sqrt2_orbits.py): primes $`\equiv 1, 3 \pmod 8`$ below 2000 at every order and $`n < 12{,}000`$ with two primes at $`m \le 48`$, five classes of $`b`$: 18,063 nonzero products, $`T`$ an integer at the 14,295 below $`10^7`$ | $`\bar\lambda`$, the $`Q`$ of the other parity of $`b`$: none |
 
 | Script | Laws | Output |
 |---|---|---|
@@ -25,3 +26,4 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | [orbits.py](../laws/orbits.py) | (195) and (197): the norm to $`\mathbb Q(i)`$ of $`S_\psi(w)`$, its fourth power at every order and itself at $`4 \nmid m`$ | [orbits.txt](../results/orbits.txt) |
 | [hexorbits.py](../laws/hexorbits.py) | (196) and (198): the norm to $`\mathbb Q(\sqrt{-3})`$ of $`U_\psi`$, its sixth power at every order and itself at $`3 \nmid m`$ | [hexorbits.txt](../results/hexorbits.txt) |
 | [theta_orbits.py](../laws/theta_orbits.py) | (199): the orbit products of the theta values of (176) and (177) over the six fields of (189) | [theta_orbits.txt](../results/theta_orbits.txt) |
+| [sqrt2_orbits.py](../laws/sqrt2_orbits.py) | (200): the orbit products of the theta values of (158) over $`\mathbb Q(\sqrt{-2})`$ | [sqrt2_orbits.txt](../results/sqrt2_orbits.txt) |
