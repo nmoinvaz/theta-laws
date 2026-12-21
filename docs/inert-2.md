@@ -224,4 +224,17 @@ At $`d = 7`$ every $`c`$ is 1. With $`\lambda = (1 + s)/2`$, the prime over 2, a
 - Without the factorial of (58) the square root of $`-1`$ drops out. No product of quartic symbols of $`s`$, $`\lambda`$ and small primes gives it, nor the unit of $`\mathbb Q(\sqrt p)`$.
 - The rule came from a search over products of up to three bits at the 50 primes below 1,500. It then held at all 130 primes from 1,500 to 6,000, which the search never saw.
 - At $`d = 11`$ and 19 the same ratio is $`\pm 1`$ at every prime below 2,500. No product of up to three bits from $`h`$, $`W`$, $`c(\Lambda_{Q_0})`$, $`p`$, $`(2/p)`$, $`(3/p)`$, $`(-d/p)_4`$ and the symbols of $`1 \pm s`$, $`2 + s`$, $`r`$ and $`r - 1`$ gives its sign above 70%, as for (53).
-- [hopkins_dp.py](../laws/hopkins_dp.py) checks (219) and (220) at every class at the primes below 3,000, and below 6,000 at $`d = 7`$: 184, 99, 103, 99, 109 and 98 primes, 83,012 classes, of which 10,672 vanish, all at $`\mathcal O_K^2`$. At the Heegner point of level $`p`$, the control, the sum matches $`L(\varphi, 1)`$ at none. Without $`\chi`$, (220) holds at about half the classes. (221) holds at all 184 primes, and with $`+(\lambda/\mathfrak p)`$ at the 10 where $`W = 0`$. No source found gives (221).
+
+Where $`8 \mid h(-7p)`$, let $`B`$ be a class with $`B^2 = A`$, one of the two classes of order 4, which share their term. Then
+
+```math
+\text{(222)}\quad \theta_B(\tau) = (-1)^{h/8} \Bigl(\frac{\lambda}{\mathfrak p}\Bigr) \Bigl(\frac{s}{\mathfrak p}\Bigr)_4\, \theta_{Q_0}(\tau), \qquad h = h(-7p)
+```
+
+- The $`\varepsilon`$ of (220) is $`(s/\mathfrak p)`$ at $`d = 7`$, as $`8 \mid h(-7p)`$ exactly where $`(-7/p)_4 = 1`$, a case of the quartic criteria for the 8-rank of [Lu](https://arxiv.org/abs/1312.1237).
+- Where $`8 \mid h`$, the sum lives on the principal genus mod $`A`$, where the classes fixed by inversion are those of $`Q_0`$ and $`B`$. So $`W^\varepsilon/2`$ is $`1 + \theta_B/\theta_{Q_0}`$ plus twice a sum over $`h/8 - 1`$ pairs, and $`v_2(W) = 2`$ exactly where $`(\lambda/\mathfrak p)(s/\mathfrak p)_4 = -1`$.
+- So at $`d = 7`$: $`v_2(W) = 1`$ where $`(s/\mathfrak p) = -1`$, $`v_2(W) = 2`$ where $`(s/\mathfrak p) = 1`$ and $`(\lambda/\mathfrak p)(s/\mathfrak p)_4 = -1`$, and $`v_2(W) \ge 3`$ otherwise. No class of $`\pi_{\mathfrak p}`$ mod 32 decides the second level under (58).
+- The same pairing at $`d = 11`$, 19 and 67 gives $`v_2(W) = 2`$ exactly where $`8 \nmid h(-dp)`$ and $`p \ne x^2 + dy^2`$. There the sum lives on the principal genus, its only fixed class is $`Q_0`$, and $`c(\Lambda_{Q_0}) = c_2 \equiv 2 \pmod 4`$ unless $`p = x^2 + dy^2`$, as in (216). Where $`8 \mid h`$ the other genus carries the sum, with no fixed class. This is the rule under (58) through $`\pi_{\mathfrak p}`$, proved given (220).
+- The class of order 8 does not continue (222): no product of up to four of these symbols gives its sign above 63% at the 92 primes below 12,000 with $`16 \mid h`$.
+- (222) came from a search over products of up to three bits at the 49 primes below 3,000 with $`8 \mid h`$. It then held at all 85 from 3,000 to 9,000. No source found gives it.
+- [hopkins_dp.py](../laws/hopkins_dp.py) checks (219) and (220) at every class at the primes below 3,000, and below 9,000 at $`d = 7`$: 270, 99, 103, 99, 109 and 98 primes, 93,608 classes, of which 10,672 vanish, all at $`\mathcal O_K^2`$. At the Heegner point of level $`p`$, the control, the sum matches $`L(\varphi, 1)`$ at none. Without $`\chi`$, (220) holds at about half the classes. (221) holds at all 270 primes, and with $`+(\lambda/\mathfrak p)`$ at the 13 where $`W = 0`$. (222) holds at all 134 with $`8 \mid h`$, and without $`(-1)^{h/8}`$ at 72. No source found gives (221).

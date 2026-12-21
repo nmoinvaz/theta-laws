@@ -15,10 +15,17 @@ At d = 7 every c is 1, and with W^ε = Σ_Q θ_Q(τ)/θ_Q0(τ), λ = (1 + s)/2 a
 
     (221) W^ε ≡ −(λ/𝔭) s^((p−5)/4) · 2 Σ_a ℘^((p−3)/2)(P_a)   (mod 𝔭)
 
-Controls: for (219), the same classes at the Heegner point (−t + √−d)/(2p) of level p; for (220), χ dropped; for
-(221), +(λ/𝔭).
+and where 8 | h(−7p), with B a class with B² = A,
 
-usage: uv run --with numpy --with sympy --with cypari2 python laws/hopkins_dp.py [--max 3000] [--max7 6000]
+    (222) θ_B(τ) = (−1)^(h/8) (λ/𝔭) (s/𝔭)₄ θ_Q0(τ)
+
+so that v₂(W) = 1 where (s/𝔭) = −1, and v₂(W) = 2 where (s/𝔭) = 1 and (λ/𝔭)(s/𝔭)₄ = −1. At d = 11, 19 and 67,
+v₂(W) = 2 exactly where 8 ∤ h(−dp) and p ≠ x² + dy².
+
+Controls: for (219), the same classes at the Heegner point (−t + √−d)/(2p) of level p; for (220), χ dropped; for
+(221), +(λ/𝔭); for (222), (−1)^(h/8) dropped.
+
+usage: uv run --with numpy --with sympy --with cypari2 python laws/hopkins_dp.py [--max 3000] [--max7 9000]
 """
 
 import argparse
@@ -128,6 +135,8 @@ def job(args):
         o["W even"] += W % 2 == 0
         o["4 | W"] += W % 4 == 0
         o["v2(W) = 1 iff 8 ∤ h"] += (W % 4 == 2) == (h % 8 != 0)
+        rep = any(math.isqrt(p - d * y * y) ** 2 == p - d * y * y for y in range(1, math.isqrt(p // d) + 1))
+        o["v2(W) = 2 rule"] += (W % 8 == 4) == (h % 8 != 0 and not rep)
         if d == 7:
             if 7 not in heegner5.TORS:
                 heegner5.TORS[7] = heegner5.torsion(7)
@@ -139,6 +148,16 @@ def job(args):
             base = pow(s, (p - 5) // 4, p) * tr % p
             o["(221)"] += round(we.real) % p == -lam * base % p
             o["(221) control"] += round(we.real) % p == lam * base % p
+            o["ε = (s/𝔭)"] += ref == fs[0] and abs(th[(d, d, (d + p) // 4)] / th[fs[0]] - leg(s, p)) < 1e-6
+            if h % 8 == 0:
+                s4 = 1 if pow(s, (p - 1) // 4, p) == 1 else -1
+                sq = pari.qfbred(pari.Qfb(d, d, (d + p) // 4))
+                fb = next(f for f in fs if pari.qfbred(pari.qfbpow(pari.Qfb(*f), 2)) == sq)
+                eb = th[fb] / th[fs[0]]
+                o["8 | h"] += 1
+                o["(222)"] += abs(eb - (-1) ** (h // 8) * lam * s4) < 1e-6
+                o["(222) control"] += abs(eb - lam * s4) < 1e-6
+                o["v2(W) = 2 at 8 | h"] += (W % 8 == 4) == (lam * s4 == -1)
         return d, o, labels
     except Exception as ex:
         raise RuntimeError(repr(ex)) from None
@@ -153,7 +172,7 @@ def reference(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=3000)
-    ap.add_argument("--max7", type=int, default=6000)
+    ap.add_argument("--max7", type=int, default=9000)
     ap.add_argument("--jobs", type=int, default=8)
     args = ap.parse_args()
     ref = {d: {} for d in FIELDS}
@@ -185,12 +204,17 @@ def main():
               f"{c['(220) nonzero']} nonzero")
         two = (f"W even at {c['W even']}, v₂(W) = 1 iff 8 ∤ h at {c['v2(W) = 1 iff 8 ∤ h']}" if d == 7
                else f"4 | W at {c['4 | W']}")
+        if d in (11, 19, 67):
+            two += f"; v₂(W) = 2 iff 8 ∤ h and p ≠ x² + dy² at {c['v2(W) = 2 rule']}"
         print(f"(220) d = {d}: θ_QA = ε χ(Q) θ_Q at {c['(220)']} of {c['(220) nonzero']} nonzero classes, without χ "
               f"(control) at {c['(220) control']}; ε from 8 | h(−dp) at {c['ε']} of {c['ε primes']} primes; "
               f"4 | h at {c['4 | h']}; {two}")
     c = tot[7]
     print(f"(221) d = 7: W^ε an integer at {c['integer']} of {c['primes']} primes; the congruence at {c['(221)']}, "
-          f"with +(λ/𝔭) (control) at {c['(221) control']}")
+          f"with +(λ/𝔭) (control) at {c['(221) control']}; ε = (s/𝔭) at {c['ε = (s/𝔭)']}")
+    print(f"(222) d = 7: θ_B/θ_Q0 = (−1)^(h/8) (λ/𝔭)(s/𝔭)₄ at {c['(222)']} of the {c['8 | h']} primes with 8 | h, "
+          f"without (−1)^(h/8) (control) at {c['(222) control']}; v₂(W) = 2 iff (λ/𝔭)(s/𝔭)₄ = −1 at "
+          f"{c['v2(W) = 2 at 8 | h']}")
 
 
 if __name__ == "__main__":
