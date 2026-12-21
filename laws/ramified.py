@@ -331,7 +331,7 @@ def sq2_job(fac):
     bs = {ln: sqrt2_orbits.point(ps, res, mod, es)[0] % 4 for ln, (_, res, mod) in zip(LINES, sqrt2_orbits.SETTINGS)}
     info, table = classes(SQ2, fac, (2 * x, 0, 2 * y, 0), 2, 5)
     res = [(c, {ln: int(out[ln][0][idx]) for ln in LINES}) for idx, c in cyclic(fac, info, table, [1] * len(fac))]
-    return fac, x % 4, bs, res
+    return fac, x % 4, bs, res, (SQ2.cls((2 * x, 0, 2 * y, 0), SQ2.ideal((0, 0, 2, 0), 5)), y % 4)
 
 
 def qi_job(fac):
@@ -371,7 +371,7 @@ def sq2(pool):
     rest = [f for f in brandt.factored([p for p in ps if p < TOP], TOP) if sum(e for _, e in f) > 1]
     test = list(pool.imap_unordered(sq2_job, rest, chunksize=2))
     G = defaultdict(set)
-    for _, x4, bs, res in learn:
+    for _, x4, bs, res, _ in learn:
         for c, vals in res:
             for ln, v in vals.items():
                 G[("θ" if ln == "θ, b odd" else "ϑ", c)].add(sq2_sign(ln, x4, bs[ln]) * v)
@@ -387,7 +387,7 @@ def sq2(pool):
             return None
         return sq2_sign(ln, x4, b4, plain) * F[c] if (c in theta) == (ln == "θ, b odd") else 0
     hit = Counter()
-    for _, x4, bs, res in test:
+    for _, x4, bs, res, _ in test:
         for c, vals in res:
             for ln, v in vals.items():
                 hit["n"] += 1
@@ -407,6 +407,10 @@ def sq2(pool):
           f"{sum(abs(v) == 2 for v in F.values())} of {len(F)}")
     print(f"  the formula at every cyclic lattice of the {len(rest)} other n < {TOP:,}, every line: {hit['ok']} of "
           f"{hit['n']}; control, without (−1)^((x−1)/2), {hit['ctl']} of {hit['ctl n']}")
+    l0 = sum(res[0][0] == lc for _, _, _, res, (lc, _) in learn + test)
+    rule = sum(res[0][1]["θ, b odd"] == (-2 if y4 == 2 else 2) for _, _, _, res, (_, y4) in learn)
+    print(f"  at L_0, α = λ at {l0} of {len(learn) + len(test)} n; on the θ line e(L_0) = −2 exactly at y ≡ 2 mod 4 at "
+          f"{rule} of {len(learn)} primes")
     print("  F at a representative α = (A + Bi + Cj + Dk)/2 of each class, with the line on which e ≠ 0:")
     for c in sorted(cl, key=lambda c: reps[c]):
         p, x = reps[c]

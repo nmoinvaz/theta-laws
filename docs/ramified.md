@@ -20,6 +20,7 @@ with $`x`$ and $`y`$ in $`\frac12\mathbb Z`$. At $`L = p^j L'`$, $`\alpha_L = p^
 
 - $`e`$ factors through the class of $`\alpha_L`$ in $`\mathcal O^\times \backslash (\mathcal O/3\mathcal O)^\times`$. At norm $`\equiv 1 \bmod 3`$ there are three classes, with $`y \equiv 0`$, 1 and $`-1`$. These are the three vertices of (211) over $`\mathbb Q(\sqrt{-3})`$. The $`p + 1`$ neighbours of $`L`$ have the endomorphisms $`\beta\alpha_L`$ with $`\beta`$ of norm $`p`$, and $`B(p)`$ counts them by class, as a Brandt matrix counts ideals. So (211) holds there with no sign at any depth.
 - At a prime, with (202), it gives $`\beta_\psi = \sum e_g \psi(g)`$ of (201) over $`g \in (\mathbb Z/p)^\times/\pm 1`$, and so $`T`$ of (198) with its sign, from $`\mathcal O/3\mathcal O`$ alone, as (207) does for (199) from $`\mathbb F_{d^2}`$.
+- At $`L_0 = \{(k, l) : n \mid k\}`$, $`\ell_{L_0} = \ker\lambda`$, so $`\alpha_{L_0} = \lambda \in \mathcal O_K`$ and $`v = y = 0`$: $`e(L_0) = \frac23`$ at even $`\psi`$ and $`e(L_0) \equiv 0 \bmod 3`$ at odd $`\psi`$, the values of (211) on [brandt.md](brandt.md).
 - (207) reads $`e`$ through $`E_k(E_L, \omega_L)`$, which depends on $`\alpha_L`$ through $`j(E_L)`$ and $`\alpha_L \bmod \sqrt{-d}`$. At $`d = 3`$ there is one supersingular $`j`$, and $`\alpha_L \bmod \sqrt{-3}`$ lies in $`\mu_4`$, the image of the units, so it carries nothing. (212) reads the next digit, $`\alpha_L \bmod 3`$.
 
 ## At the prime 2
@@ -65,6 +66,7 @@ with values 0 and $`\pm 1`$. [ramified.py](../laws/ramified.py) reads them off t
 
 - $`e`$ at every lattice is fixed by 2-adic data. Over $`\mathbb Q(\sqrt{-2})`$ that is the class of $`\alpha_L`$, $`x \bmod 4`$ and $`b \bmod 4`$; over $`\mathbb Q(i)`$, the class and $`y \bmod 8`$ of each $`\pi_p^e`$. So (212) fixes the sign that (211) leaves at each depth over these fields.
 - At a prime, $`s_p`$ is the quartic character of 2: $`s_p = -(2/\pi_p)_4`$ at $`p \equiv 1 \bmod 8`$ and $`i\,(2/\pi_p)_4`$ at $`p \equiv 5 \bmod 8`$, at all 1,125 primes $`\equiv 1 \bmod 4`$ below 20,000.
+- At $`L_0`$, again $`\alpha_{L_0} = \lambda`$, and $`t_q`$ leaves $`L_0`$ fixed. So $`e(L_0)`$ is $`F`$, $`F_0`$ or $`F_1`$ at $`\lambda`$. On the $`\theta`$ line over $`\mathbb Q(\sqrt{-2})`$ it is $`-2`$ exactly when $`y \equiv 2 \bmod 4`$, the rule of [brandt.md](brandt.md) that no character gives, at all 95 primes of the checks.
 - $`k \mapsto -k`$ multiplies $`e`$ by $`\psi(-1)`$. So at a prime over $`\mathbb Q(i)`$, with $`t_p = 1`$, $`e(L) = F_0(\alpha_L)`$ at even $`\psi`$ and $`s_p F_1(\alpha_L)`$ at odd $`\psi`$. With two or more primes the $`t_q`$ are needed: with $`t_q = 1`$, $`e`$ is not a function of the class, at $`n = 185`$ not even among the lattices of that one $`n`$.
 - At a prime, through (202), it gives $`\beta_\psi`$ of (201), and so $`T`$ of (197) and (200) with its sign, from $`\mathcal O/\mathfrak P^7`$ and $`\mathcal O/\mathfrak P^5`$. On the $`\theta`$ line at $`n = 11`$ and 17 it returns the values $`-1 - \sqrt5`$ and $`-2\sqrt2`$ of [pairs.md](pairs.md#the-law).
 - $`(2/q)`$ at even $`\psi`$ separates $`q \equiv 1`$ and $`5 \bmod 8`$, as $`\varepsilon`$ of (201) does.

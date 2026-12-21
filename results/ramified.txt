@@ -4,6 +4,7 @@ Q(√−3): (212) at every lattice of index n < 1,000 built from primes ≡ 1 mo
   the classes of α in O^×\(O/3O)^× at the norms 7–43: 3, with y [0], [-1], [1]
 Q(√−2), O maximal in (−1, −2), 𝔓 = √−2·O: at the 95 split primes below 1,200, sign·e one function of the class of α_L in O^×\(O/𝔓^5)^× on the θ line and one on the five ϑ lines, 16 classes, the θ line on 8 and the ϑ lines on the other 8; F = ±2 at 16 of 16
   the formula at every cyclic lattice of the 73 other n < 1,000, every line: 285180 of 285180; control, without (−1)^((x−1)/2), 0 of 69852
+  at L_0, α = λ at 168 of 168 n; on the θ line e(L_0) = −2 exactly at y ≡ 2 mod 4 at 95 of 95 primes
   F at a representative α = (A + Bi + Cj + Dk)/2 of each class, with the line on which e ≠ 0:
     N(α) =  3, (A, B, C, D) = (-3, -1, -1, 0)   F = -2  ϑ
     N(α) =  3, (A, B, C, D) = (-3, -1, 0, -1)   F =  2  θ
