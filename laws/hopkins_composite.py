@@ -1,4 +1,4 @@
-"""Laws 226 and 227: Hopkins's sum at a conductor of two primes.
+"""Laws 226 to 228: Hopkins's sum at a conductor of two primes.
 
 K = Q(√−d), d = 7, 11, 19, 43, 67, 163, z = (1 + √−d)/2. Let p ≡ 3 and q ≡ 1 mod 4 be primes split in K, N = pq,
 𝔭 = (p, z − r_p) and 𝔮 = (q, z − r_q), s_p = 2r_p − 1 ≡ √−d mod 𝔭 and s_q likewise. φ((β)) = (β/𝔭)(β/𝔮) β is a Hecke
@@ -19,10 +19,20 @@ are c₂ otherwise, and where both are nonzero θ_A(τ) = (π̄_𝔭/𝔮) θ_Q�
 So U(N) = N^¼ |L(φ, 1)|/(π |η(z)|²) is even, 4 | U(N) exactly where (π_𝔭/𝔮) = 1 at d = 7, and U(N) ≡ c(Λ_Q₀) + c(Λ_A)
 mod 4 where 2 is inert: at d = 11, 19, 67, U(N) ≡ 2 mod 4 exactly where neither p nor q is x² + dy².
 
-Controls: L against the theta sum without the conjugate; the zeros with ½ for ¼; (π_𝔭/𝔮) for (π̄_𝔭/𝔮); at the inert d,
-the sign without its factor at p = x² + dy². The counts for (227) are split at N = 8,000, below which it was fit.
+With k = (p + 1)/2, E and its period lattice Λ = Ω O_K as in (53), and e_k(𝔮) = Σ'_{λ ∈ Λ} (λ/Ω / 𝔮) λ^(−k),
 
-usage: uv run --with numpy --with sympy --with cypari2 python laws/hopkins_composite.py [--max 60000] [--jobs 8]
+    (228) U(N)² ≡ (π_𝔭/𝔮) (−d)^(−k/2) π_𝔮^k e_k(𝔮)² mod 𝔭,
+
+the twin of (53). Mod p, π_𝔮^k e_k(𝔮) = 2T/(k − 1)!, T = Σ_{a ≤ (q−1)/2} (a/q) ℘^(k−2)(aP), for P of order q on the
+line where Frobenius acts as π_𝔭 mod 𝔮. The check skips the cases where π_𝔭 ≡ ±π̄_𝔭 mod 𝔮, where Frobenius does not
+tell the two lines apart, and those with q above --qmax.
+
+Controls: L against the theta sum without the conjugate; the zeros with ½ for ¼; (π_𝔭/𝔮) for (π̄_𝔭/𝔮); at the inert d,
+the sign without its factor at p = x² + dy²; π̄_𝔮 for π_𝔮 in (228). The counts for (227) are split at N = 8,000, below
+which it was fit, and those for (228) at p < 400 and q ≤ 53.
+
+usage: uv run --with numpy --with sympy --with cypari2 python laws/hopkins_composite.py [--max 60000] [--qmax 400]
+       [--jobs 8]
 """
 
 import argparse
@@ -34,6 +44,7 @@ import numpy as np
 
 import hopkins_gross
 from common import isprime
+from heegner import CURVES
 from heegner3 import eta2, field, gen, roots
 from hopkins_dp import char0, theta
 from hopkins_signs import forms
@@ -46,6 +57,44 @@ C2 = {11: 2, 19: 2, 43: 4, 67: 6, 163: 20}
 def leg(a, p):
     a %= p
     return 0 if a == 0 else (1 if pow(a, (p - 1) // 2, p) == 1 else -1)
+
+
+def pderiv(p, g2, g3, m):
+    """A with ℘^(2m) = A(℘) mod p, low to high"""
+    F = np.array([-g3 % p, -g2 % p, 0, 4], dtype=np.int64)                # ℘'² = F(℘)
+    F1 = np.array([-g2 * pow(2, -1, p) % p, 0, 6], dtype=np.int64)       # ℘'' = F'(℘)/2
+    A = np.array([0, 1], dtype=np.int64)
+    for _ in range(m):
+        A1 = np.arange(1, len(A)) * A[1:] % p
+        A2 = np.arange(1, len(A1)) * A1[1:] % p if len(A1) > 1 else np.zeros(1, dtype=np.int64)
+        t, u = np.convolve(A2, F) % p, np.convolve(A1, F1) % p
+        n = max(len(t), len(u))
+        A = (np.pad(t, (0, n - len(t))) + np.pad(u, (0, n - len(u)))) % p
+    return [int(x) for x in A]
+
+
+def esq(pari, d, p, q, rq, up, vp):
+    """(2T/(k − 1)!)² mod p, or None where π_𝔭 ≡ ±π̄_𝔭 mod 𝔮"""
+    _, c4, c6 = CURVES[d]
+    g2, g3 = c4 * pow(12, -1, p) % p, c6 * pow(216, -1, p) % p
+    E = pari.ellinit([0, 0, 0, -g2 * pow(4, -1, p) % p, -g3 * pow(4, -1, p) % p], p)
+    al, alb = (up + vp * rq) % q, (up + vp * (1 - rq)) % q
+    if al in (alb, (-alb) % q):
+        return None
+    psi = pari.elldivpol(E, q)
+    nx = pari.ellxn(E, al)
+    G = pari.gcd(psi, pari.lift(pari.Mod(pari("'x"), psi) ** p * nx[1] - nx[0]))
+    assert int(pari.poldegree(G)) == (q - 1) // 2
+    w = pari.ffgen(pari.factor(G)[0][0], "w")                          # x(P)
+    k = (p + 1) // 2
+    A = pari.Pol([pari.Mod(c, p) for c in reversed(pderiv(p, g2, g3, (k - 2) // 2))], "x")
+    T = 0
+    for a in range(1, (q - 1) // 2 + 1):
+        na = pari.ellxn(E, a)
+        T += leg(a, q) * pari.subst(A, "x", pari.subst(na[0], "x", w) / pari.subst(na[1], "x", w))
+    T2 = pari("e -> e.pol")(T * T)
+    assert T2 == 0 or int(pari.poldegree(T2)) == 0
+    return 4 * int(pari.lift(pari.polcoef(T2, 0))) * pow(math.factorial(k - 1) % p, -2, p) % p
 
 
 def lval(d, p, q, rp, rq):
@@ -80,7 +129,7 @@ def lval(d, p, q, rp, rq):
 
 
 def job(args):
-    d, p, q = args
+    d, p, q, qmax = args
     try:
         import cypari2
         pari = cypari2.Pari()
@@ -122,6 +171,18 @@ def job(args):
         bar = leg(up + vp * (1 - rq), q)
         res = leg(up + vp * rq, q)
         part = "fit" if N < FIT else "held out"
+        if q <= qmax:
+            e2 = esq(pari, d, p, q, rq, up, vp)
+            if e2 is None:
+                o["(228) skipped"] += 1
+            else:
+                k = (p + 1) // 2
+                part8 = "fit" if p < 400 and q <= 53 else "held out"
+                base = res * pow(-d % p, -(k // 2), p) * e2 % p
+                o[f"{part8} (228) n"] += 1
+                o[f"{part8} (228)"] += U * U % p == base * pow(uq + vq * rp, -k, p) % p
+                o["(228) control"] += U != 0 and U * U % p == base * pow(uq + vq * (1 - rp), -k, p) % p
+                o["(228) zeros"] += U == 0
         if d == 7:
             o[f"{part} (227)"] += abs(th[A] - bar * th[Q0]) < 1e-6 * abs(th[Q0])
             o[f"{part} (227) control"] += abs(th[A] - res * th[Q0]) < 1e-6 * abs(th[Q0])
@@ -157,12 +218,14 @@ def reference(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=60000)
+    ap.add_argument("--qmax", type=int, default=400)
     ap.add_argument("--jobs", type=int, default=8)
     args = ap.parse_args()
 
     def split(p, d):
         return isprime(p) and p != d and p > 3 and pow(-d % p, (p - 1) // 2, p) == 1
-    tasks = sorted(((d, p, q) for d in FIELDS for p in range(7, args.max // 5 + 1) if p % 4 == 3 and split(p, d)
+    tasks = sorted(((d, p, q, args.qmax) for d in FIELDS for p in range(7, args.max // 5 + 1)
+                    if p % 4 == 3 and split(p, d)
                     for q in range(5, args.max // p + 1) if q % 4 == 1 and split(q, d) and p * q < args.max),
                    key=lambda x: -x[1] * x[2])
     rtasks = [(d, p, False) for d in FIELDS for p in range(5, 800) if p % 4 == 3 and split(p, d)]
@@ -202,6 +265,11 @@ def main():
                   f"π_𝔭π̄_𝔮 ≡ ±1 at {c['c(A) = 0 iff π_𝔭π̄_𝔮 ≡ ±1']}, both in {{0, c₂}} at "
                   f"{c['c(Q0), c(A) in {0, c₂}']}; the sign at {fit}, without the factor at p = x² + dy² (control) "
                   f"at {ctl}; U ≡ c(Q0) + c(A) mod 4 at {c['U ≡ c(Q0) + c(A) mod 4']}{extra}")
+        n8 = c["fit (228) n"] + c["held out (228) n"]
+        print(f"(228) d = {d}: {n8} cases with q ≤ {args.qmax}, {c['(228) zeros']} with U = 0, {c['(228) skipped']} "
+              f"skipped; U² ≡ (π_𝔭/𝔮) (−d)^(−k/2) π_𝔮^k e_k(𝔮)² at {c['fit (228)']} of {c['fit (228) n']} with "
+              f"p < 400 and q ≤ 53, {c['held out (228)']} of {c['held out (228) n']} beyond; π̄_𝔮 for π_𝔮 (control) at "
+              f"{c['(228) control']} of the {n8 - c['(228) zeros']} with U ≠ 0")
 
 
 if __name__ == "__main__":
