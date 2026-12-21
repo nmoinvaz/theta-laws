@@ -21,7 +21,8 @@ with σ(b) = 1 at b ≡ 1, 2 mod 4 and −1 at b ≡ 3, 0 mod 4, the θ line 0 o
 eight. Over Q(i), with the Hurwitz order, K = Q(j), 𝔓 = (1 + i)·O and λ = ∏ π_p^e, π_p primary with π_p | b − i,
 e(L) = F_0(α_L) at even ψ and F_1(α_L) at odd ψ, with F_0 and F_1 functions on the classes in O^×\\(O/𝔓^7)^×, once
 the subgroup at each q = p^e ∥ n is ℓ_L = (l + t_q·k·i)·P: t_q = s_q at odd ψ and s_q·(2/q) at even ψ, with s_q = 1
-when π_p^e = x + yi has y ≡ 2, 4 mod 8 and −1 when y ≡ 6, 0 mod 8.
+when π_p^e = x + yi has y ≡ 2, 4 mod 8 and −1 when y ≡ 6, 0 mod 8. At a prime, s_p = −(2/π_p)_4 at p ≡ 1 mod 8
+and i·(2/π_p)_4 at p ≡ 5 mod 8.
 
 Checks: (212) at every lattice of every n < TOP built from primes ≡ 1 mod 3, both parities. Over Q(√−2) and Q(i),
 F is read off at the split primes below TOP_P2 and TOP and checked at every cyclic lattice of the other n < TOP, and
@@ -49,6 +50,7 @@ from common import isprime  # noqa: E402
 
 TOP = 1000
 TOP_P2 = 1200
+TOP_Q4 = 20000
 EXTRA = [[(5, 1), (13, 1), (17, 1)], [(5, 1), (13, 1), (29, 1)], [(5, 1), (13, 1), (37, 1)],
          [(5, 2), (13, 1), (17, 1)]]
 
@@ -437,6 +439,17 @@ def qi(pool):
     for ln, name in (("0", "even ψ, t = s_q·(2/q)"), ("1", "odd ψ, t = s_q")):
         print(f"    {name}: {hit[(ln, 'ok')]} of {hit[(ln, 'n')]}; control, t = 1, {hit[(ln, 'ctl')]} of "
               f"{hit[(ln, 'ctl n')]}")
+    from quartic import point
+    q4 = Counter()
+    for p in range(5, TOP_Q4):
+        if isprime(p) and p % 4 == 1:
+            b, (_, y) = point(p)
+            sym = [1, 1j, -1, -1j][next(k for k in range(4) if pow(b, k, p) == pow(2, (p - 1) // 4, p))]
+            want = -sym if p % 8 == 1 else 1j * sym
+            q4[(p % 8, "n")] += 1
+            q4[(p % 8, "ok")] += quarter(y % 8 // 2) == want
+    print(f"  s_p = −(2/π_p)_4 at p ≡ 1 mod 8: {q4[(1, 'ok')]} of {q4[(1, 'n')]}; s_p = i·(2/π_p)_4 at p ≡ 5 mod 8: "
+          f"{q4[(5, 'ok')]} of {q4[(5, 'n')]}, at the primes below {TOP_Q4:,}")
 
 
 def main():

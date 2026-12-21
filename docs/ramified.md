@@ -64,6 +64,7 @@ with values 0 and $`\pm 1`$. [ramified.py](../laws/ramified.py) reads them off t
 ## What it gives at 2
 
 - $`e`$ at every lattice is fixed by 2-adic data. Over $`\mathbb Q(\sqrt{-2})`$ that is the class of $`\alpha_L`$, $`x \bmod 4`$ and $`b \bmod 4`$; over $`\mathbb Q(i)`$, the class and $`y \bmod 8`$ of each $`\pi_p^e`$. So (212) fixes the sign that (211) leaves at each depth over these fields.
+- At a prime, $`s_p`$ is the quartic character of 2: $`s_p = -(2/\pi_p)_4`$ at $`p \equiv 1 \bmod 8`$ and $`i\,(2/\pi_p)_4`$ at $`p \equiv 5 \bmod 8`$, at all 1,125 primes $`\equiv 1 \bmod 4`$ below 20,000.
 - $`k \mapsto -k`$ multiplies $`e`$ by $`\psi(-1)`$. So at a prime over $`\mathbb Q(i)`$, with $`t_p = 1`$, $`e(L) = F_0(\alpha_L)`$ at even $`\psi`$ and $`s_p F_1(\alpha_L)`$ at odd $`\psi`$. With two or more primes the $`t_q`$ are needed: with $`t_q = 1`$, $`e`$ is not a function of the class, at $`n = 185`$ not even among the lattices of that one $`n`$.
 - At a prime, through (202), it gives $`\beta_\psi`$ of (201), and so $`T`$ of (197) and (200) with its sign, from $`\mathcal O/\mathfrak P^7`$ and $`\mathcal O/\mathfrak P^5`$. On the $`\theta`$ line at $`n = 11`$ and 17 it returns the values $`-1 - \sqrt5`$ and $`-2\sqrt2`$ of [pairs.md](pairs.md#the-law).
 - $`(2/q)`$ at even $`\psi`$ separates $`q \equiv 1`$ and $`5 \bmod 8`$, as $`\varepsilon`$ of (201) does.
