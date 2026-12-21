@@ -1,6 +1,6 @@
 # Hopkins's sum at several primes
 
-Notation is on [notation.md](notation.md), and what is proved, what is checked, the controls and the scripts are on [status3.md](status3.md). The setting is that of Hopkins's sum: (53) on [cm.md](cm.md), and (215)–(225) on [inert-2.md](inert-2.md#hopkinss-sum), at the six fields $`d = 7`$, 11, 19, 43, 67 and 163. (233) and (234) carry the classes of discriminant $`-dp`$ of (219) to several primes. (235) puts the congruences of (53) and (58) at every conductor in one form. (236) gives the Atkin–Lehner involutions, which move the Heegner point between the conductors above $`N`$.
+Notation is on [notation.md](notation.md), and what is proved, what is checked, the controls and the scripts are on [status3.md](status3.md). The setting is that of Hopkins's sum: (53) on [cm.md](cm.md), and (215)–(225) on [inert-2.md](inert-2.md#hopkinss-sum), at the six fields $`d = 7`$, 11, 19, 43, 67 and 163. (233) and (234) carry the classes of discriminant $`-dp`$ of (219) to several primes. (235) puts the congruences of (53) and (58) at every conductor in one form. (236) gives the Atkin–Lehner involutions, which move the Heegner point between the conductors above $`N`$. (237) takes the sum to the conductors at 2 over $`\mathbb Q(\sqrt{-7})`$.
 
 ## Two primes
 
@@ -143,3 +143,28 @@ The classes of order 2 move the Heegner point to the other conductors above $`N`
 - The constant came from two primes below 4,000, as the ratio of the two sides, one value at every class of each of 2,477 pairs $`(N, m)`$. Its modulus is 1 and its argument that of $`\psi(\mathfrak m)/\sqrt{m^*}`$, never of $`\psi(\bar{\mathfrak m})/\sqrt{m^*}`$. A search over products of up to four residue symbols and residue classes gave the sign, and (232) puts it in the one form above.
 - [hopkins_atkin_lehner.py](../laws/hopkins_atkin_lehner.py) checks (236) at every class and every $`m \mid N`$, at two primes below 20,000, three below 60,000 and four below 300,000, at the six fields. That is 6,225 cases, 34,203 pairs $`(N, m)`$ and 9,525,830 classes. It holds at all 34,203, 32,079 of them held out, and $`A_d`$ as in (233) at all 3,125 cases with $`N \equiv 1 \pmod 4`$.
 - With $`\psi(\bar{\mathfrak m})`$ in the constant, the control, (236) holds at 0. With $`\psi(\bar{\mathfrak m})`$ in the symbol it holds at 19,887, and without the factor at $`m \equiv 3 \pmod 4`$ at 24,011, as these change $`\varepsilon_m`$ only at some $`m`$. No source found gives (236). [Eum](https://doi.org/10.1515/math-2023-0126) applies the involutions to the average of $`\theta_Q`$ over a genus.
+
+## Conductors at 2
+
+At $`d = 7`$ the prime 2 splits, and the conductor may hold a power of one prime over it. Let $`\mathfrak p_2 = (z)`$, of norm 2, and $`r_2 \in \mathbb Z_2`$ the even root of $`x^2 - x + 2`$, so that $`a + bz \mapsto a + br_2`$ identifies $`(\mathcal O_K/\mathfrak p_2^k)^\times`$ with $`(\mathbb Z/2^k)^\times`$. Let $`\chi_2`$ be $`\chi_{-4}`$, $`\chi_8`$ or $`\chi_{-8}`$ there, of conductor $`\mathfrak p_2^k`$ with $`k = 2`$ or 3, $`e \in \{0, 1\}`$, and $`N = p_1 \cdots p_n`$ a product of distinct odd primes split in $`K`$, or 1, with $`\mathfrak N`$ and $`s_i`$ as in (233). Let
+
+```math
+\varphi((\beta)) = \chi_2(\beta) \Bigl(\frac{\beta}{\sqrt{-7}}\Bigr)^e \Bigl(\frac{\beta}{\mathfrak N}\Bigr) \beta, \qquad \chi_2(-1) \Bigl(\frac{-1}{N}\Bigr) = (-1)^{e+1},
+```
+
+$`n = 2^k 7^e N`$, and $`\tau = (-b + \sqrt{-7})/(2n)`$ with $`b \equiv 2r_2 - 1 \pmod{2^{k+1}}`$, $`b \equiv s_i \pmod{p_i}`$ and $`7^e \mid b`$. Then, over the classes of discriminant $`-n`$,
+
+```math
+\text{(237)}\quad L(\varphi, 1) = \frac{\pi}{\sqrt n}\; \overline{\sum_Q \theta_Q(\tau)}, \qquad |\theta_Q(\tau)| = n^{1/4}\, |\eta(z_7)|^2,
+```
+
+with $`[1, 0, 1]`$ counted $`\tfrac12`$ at $`n = 4`$.
+
+- The condition on $`\chi_2(-1)`$ makes $`\varphi`$ well defined. It leaves six families: $`N \equiv 1 \pmod 4`$ for $`(\chi_{-4}, 0)`$, $`(\chi_{-8}, 0)`$ and $`(\chi_8, 1)`$, and $`N \equiv 3 \pmod 4`$ for the other three.
+- The first equation is Hecke's, as in (219). The choice of $`b`$ puts $`\omega_b = (-b + \sqrt{-7})/2`$ in the conductor $`\mathfrak p_2^k (\sqrt{-7})^e \mathfrak N`$, so on $`\beta = a + c\,\omega_b`$ the character of $`\varphi`$ is $`\chi_{-n}(a)`$. It is odd by the condition on $`\chi_2(-1)`$, and $`-n`$ is fundamental. The ratios are real by [theta-ratios.md](../proofs/theta-ratios.md).
+- Every class has modulus one unit, with no zeros, as in (219) at $`d = 7`$. So $`W = \lvert \sum_Q \theta_Q(\tau) \rvert/(n^{1/4} |\eta(z_7)|^2)`$, the sum taken without the weight, is a sum of $`h(-n)`$ signs.
+- $`2^\omega \mid W`$, with $`\omega`$ the number of odd primes dividing $`n`$. At $`e = 0`$ and one prime, $`4 \mid W`$ exactly where $`\chi_8(\psi(\mathfrak p)) = 1`$, with $`\psi(\mathfrak p)`$ as in (232) and $`\chi_8`$ taken through $`r_2`$. Equivalently, $`4 \mid W`$ exactly where $`(z/\mathfrak p) = (-1/p)`$, as $`(z/\mathfrak p) = (-1/p)\, \chi_8(\psi(\mathfrak p))`$. That supplement to (232) at $`\mathfrak p_2`$ is of the kind Hilbert reciprocity gives. It holds at all 4,777 split primes below 100,000, and without $`(-1/p)`$ at 2,366.
+- Elsewhere $`2^{\omega+1} \mid W`$ is no symbol. At $`e = 1`$ and one prime, no product of up to three of 17 residue symbols, quartic symbols, classes and bits of $`h(-n)`$ gives it at more than 77% of each family's 184 to 197 cases below 6,000. At two primes, no product of up to three of 14 gives it at more than 79% of 121 to 130 below 12,000.
+- The sum came from the first ten cases of each family, at every Heegner point of level $`n`$. It held at those over $`\mathfrak p_2`$ and failed at those over $`\bar{\mathfrak p}_2`$. Hopkins and Pacetti take $`N`$ a prime of norm $`\equiv 3 \pmod 4`$, so neither reaches a conductor at 2. No source found gives (237).
+- [hopkins_at_2.py](../laws/hopkins_at_2.py) checks (237) at $`N = 1`$ and at every $`N`$ with one prime below 10,000, two below 30,000 and three below 100,000, in the six families: 4,365 cases and 821,646 classes. The sum, the moduli and the reality hold at all, $`W`$ is an integer and $`2^\omega \mid W`$ at all 4,365. At the Heegner point over $`\bar{\mathfrak p}_2`$, the control, the sum holds at 48.
+- The rule for $`4 \mid W`$ holds at all 907 cases with one prime, 342 of them above 6,000, beyond the fit. With $`(\sqrt{-7}/\mathfrak p)`$ for $`\chi_8(\psi(\mathfrak p))`$, the control, it holds at 455.

@@ -1,0 +1,10 @@
+# d = 7, N = 1 and N with one prime below 10,000, two below 30,000, three below 100,000
+χ_−4, N ≡ 1 mod 4: 724 cases, 52,811 classes; L at 𝔭₂ at 724, W an integer at 724 (568 with W ≡ 0, 155 with W ≡ 2); |θ_Q| = n^(1/4) |η|² at 52,811 classes, ratios real at 724; at 𝔭̄₂ (control) at 9; 2^ω(n/2^k) | W at 724
+  one prime: 4 | W iff χ_8(ψ(𝔭)) = 1 at 300 of 300, 116 of 116 above 6,000, beyond the fit; with (√−7/𝔭) (control) at 147
+χ_−4 (β/√−7), N ≡ 3 mod 4: 731 cases, 164,504 classes; L at 𝔭₂ at 731, W an integer at 731 (731 with W ≡ 0); |θ_Q| = n^(1/4) |η|² at 164,504 classes, ratios real at 731; at 𝔭̄₂ (control) at 5; 2^ω(n/2^k) | W at 731
+χ_8, N ≡ 3 mod 4: 731 cases, 75,472 classes; L at 𝔭₂ at 731, W an integer at 731 (573 with W ≡ 0, 158 with W ≡ 2); |θ_Q| = n^(1/4) |η|² at 75,472 classes, ratios real at 731; at 𝔭̄₂ (control) at 9; 2^ω(n/2^k) | W at 731
+  one prime: 4 | W iff χ_8(ψ(𝔭)) = 1 at 307 of 307, 110 of 110 above 6,000, beyond the fit; with (√−7/𝔭) (control) at 161
+χ_−8, N ≡ 1 mod 4: 724 cases, 75,303 classes; L at 𝔭₂ at 724, W an integer at 724 (568 with W ≡ 0, 155 with W ≡ 2); |θ_Q| = n^(1/4) |η|² at 75,303 classes, ratios real at 724; at 𝔭̄₂ (control) at 7; 2^ω(n/2^k) | W at 724
+  one prime: 4 | W iff χ_8(ψ(𝔭)) = 1 at 300 of 300, 116 of 116 above 6,000, beyond the fit; with (√−7/𝔭) (control) at 147
+χ_8 (β/√−7), N ≡ 1 mod 4: 724 cases, 231,172 classes; L at 𝔭₂ at 724, W an integer at 724 (723 with W ≡ 0, 1 with W ≡ 2); |θ_Q| = n^(1/4) |η|² at 231,172 classes, ratios real at 724; at 𝔭̄₂ (control) at 10; 2^ω(n/2^k) | W at 724
+χ_−8 (β/√−7), N ≡ 3 mod 4: 731 cases, 222,384 classes; L at 𝔭₂ at 731, W an integer at 731 (731 with W ≡ 0); |θ_Q| = n^(1/4) |η|² at 222,384 classes, ratios real at 731; at 𝔭̄₂ (control) at 8; 2^ω(n/2^k) | W at 731
