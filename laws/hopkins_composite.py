@@ -1,4 +1,4 @@
-"""Laws 226 to 228: Hopkins's sum at a conductor of two primes.
+"""Laws 226 to 228 and 230: Hopkins's sum at a conductor of two primes.
 
 K = Q(√−d), d = 7, 11, 19, 43, 67, 163, z = (1 + √−d)/2. Let p ≡ 3 and q ≡ 1 mod 4 be primes split in K, N = pq,
 𝔭 = (p, z − r_p) and 𝔮 = (q, z − r_q), s_p = 2r_p − 1 ≡ √−d mod 𝔭 and s_q likewise. φ((β)) = (β/𝔭)(β/𝔮) β is a Hecke
@@ -27,12 +27,21 @@ the twin of (53). Mod p, π_𝔮^k e_k(𝔮) = 2T/(k − 1)!, T = Σ_{a ≤ (q�
 line where Frobenius acts as π_𝔭 mod 𝔮. The check skips the cases where π_𝔭 ≡ ±π̄_𝔭 mod 𝔮, where Frobenius does not
 tell the two lines apart, and those with q above --qmax.
 
+Mod 𝔮 the weight k′ = (q + 1)/2 is odd. Let π*_𝔭 = u + vz be the generator of 𝔭 with u ≡ 1 mod 4 at d = 7, and
+where 2 is inert with v ≡ 1 mod 4, or u ≡ 1 mod 4 where v is even, and e_k′(𝔭) = Σ'_{λ ∈ Λ} (λ/Ω / 𝔭) λ^(−k′). Then
+
+    (230) U(N)² ≡ (−d)^((q−1)/4) π*_𝔭/√−d · e_k′(𝔭)² mod 𝔮,
+
+computed in the same way on E mod q at the 𝔭-torsion, for p up to --pmax. With it holds (ψ(𝔮)/𝔭) = (ψ(𝔭)/𝔮)(√−d/𝔮)
+for ψ(𝔭) and ψ(𝔮), the generators of trace a_p and a_q.
+
 Controls: L against the theta sum without the conjugate; the zeros with ½ for ¼; (π_𝔭/𝔮) for (π̄_𝔭/𝔮); at the inert d,
-the sign without its factor at p = x² + dy²; π̄_𝔮 for π_𝔮 in (228). The counts for (227) are split at N = 8,000, below
-which it was fit, and those for (228) at p < 400 and q ≤ 53.
+the sign without its factor at p = x² + dy²; π̄_𝔮 for π_𝔮 in (228); π̄*_𝔭 for π*_𝔭, and ψ(𝔭), in (230). The counts for
+(227) are split at N = 8,000, below which it was fit, those for (228) at p < 400 and q ≤ 53, and those for (230) at
+p < 1,000 and q < 600.
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/hopkins_composite.py [--max 60000] [--qmax 400]
-       [--jobs 8]
+       [--pmax 400] [--jobs 8]
 """
 
 import argparse
@@ -45,7 +54,7 @@ import numpy as np
 import hopkins_gross
 from common import isprime
 from heegner import CURVES
-from heegner3 import eta2, field, gen, roots
+from heegner3 import ap, eta2, field, gen, roots
 from hopkins_dp import char0, theta
 from hopkins_signs import forms
 
@@ -97,6 +106,46 @@ def esq(pari, d, p, q, rq, up, vp):
     return 4 * int(pari.lift(pari.polcoef(T2, 0))) * pow(math.factorial(k - 1) % p, -2, p) % p
 
 
+def esq_odd(pari, d, p, q, rp, uq, vq):
+    """(π_𝔭^k′ e_k′(𝔭))² mod q, k′ = (q + 1)/2, from the 𝔭-torsion of E mod q; None where π_𝔮 ≡ ±π̄_𝔮 mod 𝔭"""
+    _, c4, c6 = CURVES[d]
+    g2, g3 = c4 * pow(12, -1, q) % q, c6 * pow(216, -1, q) % q
+    a4, a6 = -g2 * pow(4, -1, q) % q, -g3 * pow(4, -1, q) % q
+    E = pari.ellinit([0, 0, 0, a4, a6], q)
+    al, alb = (uq + vq * rp) % p, (uq + vq * (1 - rp)) % p
+    if al in (alb, (-alb) % p):
+        return None
+    psi = pari.elldivpol(E, p)
+    nx = pari.ellxn(E, min(al, p - al))
+    G = pari.gcd(psi, pari.lift(pari.Mod(pari("'x"), psi) ** q * nx[1] - nx[0]))
+    assert int(pari.poldegree(G)) == (p - 1) // 2
+    k = (q + 1) // 2
+    A = pderiv(q, g2, g3, (k - 3) // 2)
+    R = pari.Pol([pari.Mod(i * c, q) for i, c in reversed(list(enumerate(A)))][:-1], "x") % G   # ℘^(k′−2) = ℘′ R(℘)
+    w = pari.ffgen(pari.factor(G)[0][0], "w")
+    fw = w ** 3 + a4 * w + a6
+    if pari.issquare(fw):
+        x, y = w, pari.sqrt(fw)
+    else:
+        y, m = pari.ffextend(w, pari("'Y^2") - fw, "v")
+        x = pari.ffmap(m, w)
+    Ex = pari.ellinit([0, 0, 0, a4, a6], x)
+    P = Q = [x, y]
+    T = 0
+    for a in range(1, (p - 1) // 2 + 1):
+        T += leg(a, p) * 4 * Q[1] * pari.subst(R, "x", Q[0])                # ℘′ = 2Y, and a, −a both count
+        Q = pari.elladd(Ex, Q, P)
+    T2 = pari("e -> e.pol")(T * T)
+    assert T2 == 0 or int(pari.poldegree(T2)) == 0
+    return int(pari.lift(pari.polcoef(T2, 0))) * pow(math.factorial(k - 1) % q, -2, q) % q if T2 != 0 else 0
+
+
+def star(d, u, v):
+    """±(u, v) with u ≡ 1 mod 4 at d = 7; where 2 is inert, v ≡ 1 mod 4, or u ≡ 1 mod 4 where v is even"""
+    w = u if d == 7 or v % 2 == 0 else v
+    return (u, v) if w % 4 == 1 else (-u, -v)
+
+
 def lval(d, p, q, rp, rq):
     """L(φ, 1) for φ((β)) = (β/𝔭)(β/𝔮) β, from two cuts of the functional equation"""
     z, b1, c, D = field(d)
@@ -129,7 +178,7 @@ def lval(d, p, q, rp, rq):
 
 
 def job(args):
-    d, p, q, qmax = args
+    d, p, q, qmax, pmax = args
     try:
         import cypari2
         pari = cypari2.Pari()
@@ -183,6 +232,27 @@ def job(args):
                 o[f"{part8} (228)"] += U * U % p == base * pow(uq + vq * rp, -k, p) % p
                 o["(228) control"] += U != 0 and U * U % p == base * pow(uq + vq * (1 - rp), -k, p) % p
                 o["(228) zeros"] += U == 0
+        if 2 * up + vp != ap(d, p):
+            up, vp = -up, -vp
+        if 2 * uq + vq != ap(d, q):
+            uq, vq = -uq, -vq
+        sq = (2 * rq - 1) % q
+        o["reciprocity"] += leg(uq + vq * rp, p) == leg(up + vp * rq, q) * leg(sq, q)
+        if p <= pmax:
+            e2 = esq_odd(pari, d, p, q, rp, uq, vq)
+            if e2 is None:
+                o["(230) skipped"] += 1
+            else:
+                k = (q + 1) // 2
+                us, vs = star(d, up, vp)
+                part0 = "fit" if p < 1000 and q < 600 else "held out"
+                base = leg(sq, q) * pow(sq, -1, q) * e2 % q
+                o[f"{part0} (230) n"] += 1
+                o[f"{part0} (230)"] += U * U % q == base * pow(us + vs * rq, 1 - 2 * k, q) % q
+                o["(230) control"] += U != 0 and U * U % q == base * pow(us + vs * (1 - rq), 1 - 2 * k, q) % q
+                o["(230) control ψ"] += U % q != 0 and U * U % q == base * pow(up + vp * rq, 1 - 2 * k, q) % q
+                o["(230) U ≢ 0"] += U % q != 0
+                o["(230) zeros"] += U == 0
         if d == 7:
             o[f"{part} (227)"] += abs(th[A] - bar * th[Q0]) < 1e-6 * abs(th[Q0])
             o[f"{part} (227) control"] += abs(th[A] - res * th[Q0]) < 1e-6 * abs(th[Q0])
@@ -216,15 +286,16 @@ def reference(args):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--max", type=int, default=60000)
-    ap.add_argument("--qmax", type=int, default=400)
-    ap.add_argument("--jobs", type=int, default=8)
-    args = ap.parse_args()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--max", type=int, default=60000)
+    parser.add_argument("--qmax", type=int, default=400)
+    parser.add_argument("--pmax", type=int, default=400)
+    parser.add_argument("--jobs", type=int, default=8)
+    args = parser.parse_args()
 
     def split(p, d):
         return isprime(p) and p != d and p > 3 and pow(-d % p, (p - 1) // 2, p) == 1
-    tasks = sorted(((d, p, q, args.qmax) for d in FIELDS for p in range(7, args.max // 5 + 1)
+    tasks = sorted(((d, p, q, args.qmax, args.pmax) for d in FIELDS for p in range(7, args.max // 5 + 1)
                     if p % 4 == 3 and split(p, d)
                     for q in range(5, args.max // p + 1) if q % 4 == 1 and split(q, d) and p * q < args.max),
                    key=lambda x: -x[1] * x[2])
@@ -270,6 +341,13 @@ def main():
               f"skipped; U² ≡ (π_𝔭/𝔮) (−d)^(−k/2) π_𝔮^k e_k(𝔮)² at {c['fit (228)']} of {c['fit (228) n']} with "
               f"p < 400 and q ≤ 53, {c['held out (228)']} of {c['held out (228) n']} beyond; π̄_𝔮 for π_𝔮 (control) at "
               f"{c['(228) control']} of the {n8 - c['(228) zeros']} with U ≠ 0")
+        n0 = c["fit (230) n"] + c["held out (230) n"]
+        print(f"(230) d = {d}: {n0} cases with p ≤ {args.pmax}, {c['(230) zeros']} with U = 0, "
+              f"{c['(230) skipped']} skipped; U² ≡ (−d)^((q−1)/4) π*_𝔭/√−d e_k′(𝔭)² at {c['fit (230)']} of "
+              f"{c['fit (230) n']} with p < 1,000 and q < 600, {c['held out (230)']} of {c['held out (230) n']} "
+              f"beyond; π̄*_𝔭 for π*_𝔭 (control) at {c['(230) control']} of the {n0 - c['(230) zeros']} with U ≠ 0, "
+              f"ψ(𝔭) for π*_𝔭 (control) at {c['(230) control ψ']} of the {c['(230) U ≢ 0']} with q ∤ U; "
+              f"(ψ(𝔮)/𝔭) = (ψ(𝔭)/𝔮)(√−d/𝔮) at {c['reciprocity']} of {c['cases']}")
 
 
 if __name__ == "__main__":
