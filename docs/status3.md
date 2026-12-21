@@ -38,7 +38,7 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | (221) | checked; fit below 1,500 | the same, 270 primes at $`d = 7`$ | $`+(\lambda/\mathfrak p)`$: only the 13 zeros |
 | (222) | checked; fit below 3,000; with (220) it gives $`v_2(W) = 2`$ at $`d = 7`$ | the same, 134 primes with $`8 \mid h(-7p)`$ | $`(-1)^{h/8}`$ dropped: 72 |
 | (223) | checked; fit below 3,000; with (217) it gives the sign of (53) where $`U(p) \equiv 2 \pmod 4`$ | [hopkins_inert_sign.py](../laws/hopkins_inert_sign.py): every prime below 40,000 with $`\theta_{Q_0} \ne 0`$ at the five inert fields, 3,518 primes, 3,153 held out | $`(2/p)^{[u \text{ even}]}`$ dropped: 2,377 of 3,153; $`(-1)^{(h-1)/2}`$ dropped: 1,625 |
-| (224) | checked; fit below 4,000 at $`d = 11`$, 19 and 2,500 at the others | the same, below 12,000 and 8,000, 968 primes, 608 held out | $`(2/v)`$ for $`(-2/v)`$: 339 of 608; $`(2/p)^{[u \text{ even}]}`$ dropped: 457 |
+| (224) | checked; fit below 4,000 at $`d = 11`$, 19 and 2,500 at the others; with (220), $`W^\varepsilon`$ mod 16 fixes the sign of $`W(p)`$ where $`v_2(W) = 2`$, proved given (219) and (220) | the same, below 12,000 and 8,000, 968 primes, 608 held out | $`(2/v)`$ for $`(-2/v)`$: 339 of 608; $`(2/p)^{[u \text{ even}]}`$ dropped: 457 |
 
 | Script | Laws | Output |
 |---|---|---|

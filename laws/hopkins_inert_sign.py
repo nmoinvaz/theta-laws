@@ -14,9 +14,11 @@ k = (p + 1)/2 and P_a = aω/√−d over the squares a mod d. Then W^ε = c(Λ_Q
 
     (224) W^ε ≡ (−2/v) (2/p)^[u even] s^(−(p+3)/4) · 2 Σ_a ℘^((p−3)/2)(P_a)   (mod 𝔭)
 
-with the Kronecker symbols (2/v) and (−2/v) of v mod 8, and [u even] = 1 or 0.
+with the Kronecker symbols (2/v) and (−2/v) of v mod 8, and [u even] = 1 or 0. With (220), W^ε ≡ Σ c(Λ_Q) mod 16
+over the classes with χ(Q) = ε, which fixes the sign of W^ε where v₂(W) = 2.
 
-Controls: (2/p)^[u even] dropped in both; (−1)^((h−1)/2) dropped in (223); (2/v) for (−2/v) in (224).
+Controls: (2/p)^[u even] dropped in both; (−1)^((h−1)/2) dropped in (223); (2/v) for (−2/v) in (224);
+−W^ε in the line mod 16.
 Each count is split at the bound below which the sign was fit: 3,000 for (223), 4,000 at d = 11, 19 and 2,500 at
 d = 43, 67, 163 for (224).
 
@@ -51,6 +53,11 @@ def km2(b):
 def leg(a, p):
     a %= p
     return 0 if a == 0 else (1 if pow(a, (p - 1) // 2, p) == 1 else -1)
+
+
+def genus(f, d):
+    a, b, c = f
+    return leg(next(x for x in (a, c, a + b + c) if x % d), d)
 
 
 def generator(d, p, s):
@@ -127,6 +134,12 @@ def job1(args):
         if W is None:
             o[f"{part} x²+dy²"] += 1
             return d, o
+        unit = n ** 0.25 * eta2(d)
+        eps = 1 if len(fs) % 8 else -1
+        cq = sum(round(abs(th[f]) / unit) for f in fs if genus(f, d) == eps)
+        o[f"{part} mod 16"] += (W - cq) % 16 == 0
+        o[f"{part} mod 16 control"] += (W + cq) % 16 == 0
+        o[f"{part} v2 = 2"] += W % 8 == 4
         k = (p + 1) // 2
         X = heegner5.esum(d, p, s, k) * math.factorial(k - 1) % p
         base = pow(s, -(p + 3) // 4, p) * X % p
@@ -148,6 +161,9 @@ def show(name, d, c):
                         if key.startswith(f"{part} control"))
         print(f"{name} d = {d}, {part}: {c[f'{part} {name}']} of {n} primes, {c[f'{part} zeros']} of them zeros "
               f"(v even, p = x² + dy², θ_Q₀ = 0, at {c[f'{part} x²+dy²']} more); controls: {ctl}")
+        if c[f"{part} mod 16"] or c[f"{part} mod 16 control"]:
+            print(f"      W^ε ≡ Σ c(Λ_Q) over χ(Q) = ε mod 16 at {c[f'{part} mod 16']}, with −W^ε (control) at "
+                  f"{c[f'{part} mod 16 control']}; v₂(W) = 2, where this fixes the sign, at {c[f'{part} v2 = 2']}")
 
 
 def main():
