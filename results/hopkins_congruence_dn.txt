@@ -1,17 +1,29 @@
-# N = ℓq ≡ 1 mod 4 below 40,000, ℓ ≤ 1,000, q ≤ 300, dq ≤ 3,000; the second line of (235)
-d = 7: 464 pairs, W an integer at 464; held out (N ≥ 12,000 or ℓ > 400) at 277 of 277
-  ℓ ≡ 1 mod 4: 179 congruences, 1 skipped, 14 with ℓ | W, zero rule at 179; (235) at 165 of 165; with +(√−d/𝔑) (control) at 0, with ψ(𝔮̄) (control) at 0
-  ℓ ≡ 3 mod 4: 303 congruences, 9 skipped, 42 with ℓ | W, zero rule at 303; (235) at 261 of 261; with +(√−d/𝔑) (control) at 0, with ψ(𝔮̄) (control) at 0
-d = 11: 991 pairs, W an integer at 991; held out (N ≥ 12,000 or ℓ > 400) at 259 of 259
-  ℓ ≡ 1 mod 4: 183 congruences, 16 skipped, 18 with ℓ | W, zero rule at 183; (235) at 165 of 165; with +(√−d/𝔑) (control) at 0, with ψ(𝔮̄) (control) at 1
-  ℓ ≡ 3 mod 4: 274 congruences, 49 skipped, 38 with ℓ | W, zero rule at 274; (235) at 236 of 236; with +(√−d/𝔑) (control) at 0, with ψ(𝔮̄) (control) at 0
-d = 19: 876 pairs, W an integer at 876; held out (N ≥ 12,000 or ℓ > 400) at 228 of 228
-  ℓ ≡ 1 mod 4: 147 congruences, 19 skipped, 9 with ℓ | W, zero rule at 147; (235) at 138 of 138; with +(√−d/𝔑) (control) at 0, with ψ(𝔮̄) (control) at 1
-  ℓ ≡ 3 mod 4: 241 congruences, 21 skipped, 15 with ℓ | W, zero rule at 241; (235) at 226 of 226; with +(√−d/𝔑) (control) at 0, with ψ(𝔮̄) (control) at 0
-d = 43: 681 pairs, W an integer at 681; held out (N ≥ 12,000 or ℓ > 400) at 197 of 197
-  ℓ ≡ 1 mod 4: 139 congruences, 6 skipped, 3 with ℓ | W, zero rule at 139; (235) at 136 of 136; with +(√−d/𝔑) (control) at 0, with ψ(𝔮̄) (control) at 0
-  ℓ ≡ 3 mod 4: 221 congruences, 5 skipped, 6 with ℓ | W, zero rule at 221; (235) at 215 of 215; with +(√−d/𝔑) (control) at 0, with ψ(𝔮̄) (control) at 0
-d = 67: 560 pairs, W an integer at 560; held out (N ≥ 12,000 or ℓ > 400) at 116 of 116
-  ℓ ≡ 1 mod 4: 117 congruences, 3 skipped, 2 with ℓ | W, zero rule at 117; (235) at 115 of 115; with +(√−d/𝔑) (control) at 0, with ψ(𝔮̄) (control) at 0
-  ℓ ≡ 3 mod 4: 91 congruences, 3 skipped, 4 with ℓ | W, zero rule at 91; (235) at 87 of 87; with +(√−d/𝔑) (control) at 0, with ψ(𝔮̄) (control) at 0
-d = 163: 212 pairs, W an integer at 212
+# the second line of (235): N = ℓq ≡ 1 mod 4 below 40,000 with q ≤ 300 and dq ≤ 3,000, and N = ℓq₁q₂ below 300,000 with q₁q₂ ≤ 1,500 and dq₁q₂ ≤ 12,000; ℓ ≤ 1,000, the points in degree at most 700 over F_ℓ
+d = 7, 2 primes: 464 cases, W an integer at 464; held out (N ≥ 12,000 or ℓ > 400) at 277 of 277
+  ℓ ≡ 1 mod 4: 179 congruences, 1 skipped, 14 with ℓ | W, zero rule at 179; (235) at 165 of 165; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 0
+  ℓ ≡ 3 mod 4: 303 congruences, 9 skipped, 42 with ℓ | W, zero rule at 303; (235) at 261 of 261; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 0
+d = 7, 3 primes: 286 cases, W an integer at 286; held out (all) at 261 of 261
+  ℓ ≡ 1 mod 4: 120 congruences, 21 skipped, 6 over the degree, 8 with ℓ | W, zero rule at 120; (235) at 112 of 112; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 0
+  ℓ ≡ 3 mod 4: 162 congruences, 11 skipped, 9 over the degree, 13 with ℓ | W, zero rule at 162; (235) at 149 of 149; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 2
+d = 11, 2 primes: 991 cases, W an integer at 991; held out (N ≥ 12,000 or ℓ > 400) at 259 of 259
+  ℓ ≡ 1 mod 4: 183 congruences, 16 skipped, 18 with ℓ | W, zero rule at 183; (235) at 165 of 165; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 1
+  ℓ ≡ 3 mod 4: 274 congruences, 49 skipped, 38 with ℓ | W, zero rule at 274; (235) at 236 of 236; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 0
+d = 11, 3 primes: 1104 cases, W an integer at 1104; held out (all) at 280 of 280
+  ℓ ≡ 1 mod 4: 125 congruences, 483 skipped, 8 over the degree, 5 with ℓ | W, zero rule at 125; (235) at 120 of 120; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 0
+  ℓ ≡ 3 mod 4: 173 congruences, 600 skipped, 23 over the degree, 13 with ℓ | W, zero rule at 173; (235) at 160 of 160; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 0
+d = 19, 2 primes: 876 cases, W an integer at 876; held out (N ≥ 12,000 or ℓ > 400) at 228 of 228
+  ℓ ≡ 1 mod 4: 147 congruences, 19 skipped, 9 with ℓ | W, zero rule at 147; (235) at 138 of 138; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 1
+  ℓ ≡ 3 mod 4: 241 congruences, 21 skipped, 15 with ℓ | W, zero rule at 241; (235) at 226 of 226; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 0
+d = 19, 3 primes: 769 cases, W an integer at 769; held out (all) at 453 of 453
+  ℓ ≡ 1 mod 4: 237 congruences, 137 skipped, 9 over the degree, 6 with ℓ | W, zero rule at 237; (235) at 231 of 231; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 2
+  ℓ ≡ 3 mod 4: 237 congruences, 175 skipped, 24 over the degree, 15 with ℓ | W, zero rule at 237; (235) at 222 of 222; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 0
+d = 43, 2 primes: 681 cases, W an integer at 681; held out (N ≥ 12,000 or ℓ > 400) at 197 of 197
+  ℓ ≡ 1 mod 4: 139 congruences, 6 skipped, 3 with ℓ | W, zero rule at 139; (235) at 136 of 136; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 0
+  ℓ ≡ 3 mod 4: 221 congruences, 5 skipped, 6 with ℓ | W, zero rule at 221; (235) at 215 of 215; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 0
+d = 43, 3 primes: 162 cases, W an integer at 162; held out (all) at 111 of 111
+  ℓ ≡ 1 mod 4: 50 congruences, 14 skipped, 14 over the degree, 1 with ℓ | W, zero rule at 50; (235) at 49 of 49; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 0
+  ℓ ≡ 3 mod 4: 65 congruences, 9 skipped, 12 over the degree, 3 with ℓ | W, zero rule at 65; (235) at 62 of 62; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 0
+d = 67, 2 primes: 560 cases, W an integer at 560; held out (N ≥ 12,000 or ℓ > 400) at 116 of 116
+  ℓ ≡ 1 mod 4: 117 congruences, 3 skipped, 2 with ℓ | W, zero rule at 117; (235) at 115 of 115; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 0
+  ℓ ≡ 3 mod 4: 91 congruences, 3 skipped, 4 with ℓ | W, zero rule at 91; (235) at 87 of 87; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 0
+d = 163, 2 primes: 212 cases, W an integer at 212
