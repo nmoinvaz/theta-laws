@@ -172,6 +172,7 @@ def models(job):
     pari.allocatemem(2 * 10 ** 9, silent=True)
     for f in GP207:
         pari(f)
+    pari.setrand(1)
     k = (d + 1) // 2
     lams = [[2 * u, 2 * t] if d == 7 else [u, t] for u, t, _ in cases]
     try:
