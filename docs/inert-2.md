@@ -215,6 +215,7 @@ with $`c`$ of (215) on the class of $`\Lambda_Q = \mathbb Z^2 + \tau M_Q \mathbb
 
 - The first equation is Hecke's. As $`d \mid b`$, $`\omega_b = (-b + \sqrt{-d})/2`$ lies in $`\sqrt{-d}\, \mathfrak p`$, so on $`\beta = n + m\omega_b`$ the character of $`\varphi`$ mod $`\sqrt{-d}\, \mathfrak p`$ is $`\chi_{-dp}(n)`$. Then $`2\bar L(\varphi, 1) = \sum' \chi_{-dp}(n)/(n + m\omega_b)`$ is Hecke's weight 1 Eisenstein series of $`\chi_{-dp}`$ at $`\tau`$, which is $`(2\pi/\sqrt{dp}) \sum_Q \theta_Q`$. This proves it, phase included, by the route of Pacetti and Hopkins at a prime of norm $`\equiv 3 \pmod 4`$.
 - $`\Lambda_Q`$ is again a unimodular hermitian $`\mathcal O_K`$-lattice, and mod 2 its trace form is $`x' \cdot x''`$ at every class checked. So the proofs of (214) and of the modulus in (215) apply: $`c`$ is a constant of the class of $`\Lambda_Q`$, and it vanishes exactly at $`\mathcal O_K^2`$. The classes are those of (215), with its values, and so (218) holds here too.
+- The ratios are real by the Fricke involution and $`h(-d) = 1`$ ([theta-ratios.md](../proofs/theta-ratios.md)).
 - Hopkins and Pacetti both need the prime to have norm $`\equiv 3 \pmod 4`$. No source found gives (219).
 
 At the inert $`d`$ the zeros are counted by the ternary form of (215), now at $`dp`$ and with $`\tfrac12`$ for $`\tfrac14`$:

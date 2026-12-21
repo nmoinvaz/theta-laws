@@ -12,7 +12,7 @@ Hopkins's sum also runs over a conductor of two primes. In the setting of (53), 
 
 with $`c`$ of (215) on the class of $`\Lambda_Q`$, the ratios real, and $`\theta_Q(\tau) = 0`$ exactly where $`\Lambda_Q \cong \mathcal O_K^2`$. Where 2 is inert the zeros are counted by (215) at $`N`$, with its $`\tfrac14`$. So $`U(N) = N^{1/4} |L(\varphi, 1)|/(\pi |\eta(z_d)|^2) = |\sum_Q \pm c(\Lambda_Q)|`$.
 
-- The first equation is Hecke's, as in (219): $`\omega_t = (-t + \sqrt{-d})/2`$ lies in $`\mathfrak p \mathfrak q`$, so on $`n + m\omega_t`$ the character is $`(n/N) = \chi_{-N}(n)`$. The rest is checked, by the route of (219).
+- The first equation is Hecke's, as in (219): $`\omega_t = (-t + \sqrt{-d})/2`$ lies in $`\mathfrak p \mathfrak q`$, so on $`n + m\omega_t`$ the character is $`(n/N) = \chi_{-N}(n)`$. The ratios are real as in (219) ([theta-ratios.md](../proofs/theta-ratios.md)). The rest is checked, by the route of (219).
 - $`d`$ is inert in $`\mathbb Q(\sqrt{-N})`$, as in $`\mathbb Q(\sqrt{-p})`$, so the $`\tfrac14`$ of (215) returns, against the $`\tfrac12`$ of (225).
 
 Let $`A = [p, p, (p+q)/4]`$, the class of order 2, and $`\pi_{\mathfrak p} = u + v\omega`$ a generator of $`\mathfrak p`$, with conjugate $`\bar\pi_{\mathfrak p}`$. Where $`\theta_{Q_0}(\tau) \ne 0`$:
@@ -94,7 +94,7 @@ The relation in (230) is one case of a reciprocity law for the generators that $
 \text{(233)}\quad L(\varphi, 1) = \frac{\pi}{\sqrt{dN}}\; \overline{\sum_Q \theta_Q(\tau)}, \qquad |\theta_Q(\tau)| = c_Q\, (dN)^{1/4}\, |\eta(z_d)|^2, \qquad \theta_{QA}(\tau) = \kappa \Bigl(\frac{\sqrt{-d}}{\mathfrak N}\Bigr) \chi(Q)\, \theta_Q(\tau)
 ```
 
-- The first equation is Hecke's, proved as in (219): on $`\beta = n + m\omega_b`$ the character of $`\varphi`$ mod $`\sqrt{-d}\, \mathfrak N`$ is $`\chi_{-dN}(n)`$. The rest is checked only: the ratios are real, and the $`c_Q`$ are integers with the values of (215).
+- The first equation is Hecke's, proved as in (219): on $`\beta = n + m\omega_b`$ the character of $`\varphi`$ mod $`\sqrt{-d}\, \mathfrak N`$ is $`\chi_{-dN}(n)`$. The ratios are real as in (219) ([theta-ratios.md](../proofs/theta-ratios.md)). The rest is checked only: the $`c_Q`$ are integers with the values of (215).
 - At $`n = 1`$ it is (219) and (220). There $`8 \mid h(-dp)`$ exactly where $`(-d/p)_4 = 1`$ ([arXiv 2106.04309](https://arxiv.org/abs/2106.04309)), and $`(-d/p)_4 = (\sqrt{-d}/\mathfrak p)`$, so the $`\varepsilon`$ of (220) is $`\kappa (\sqrt{-d}/\mathfrak p)`$. This is the form that continues: the rule of (220) through $`h(-dN)`$, the control, holds at 18,928 of the 37,897 cases with two to four primes.
 - At $`p \equiv q \equiv 3 \pmod 4`$ the fit gave $`-\kappa\, (\psi(\mathfrak p)/\mathfrak q)(\psi(\mathfrak q)/\mathfrak p)`$, which (232) turns into $`\kappa (\sqrt{-d}/\mathfrak N)`$.
 
