@@ -1,0 +1,65 @@
+# Hopkins's sum at several primes
+
+Notation is on [notation.md](notation.md), and what is proved, what is checked, the controls and the scripts are on [status3.md](status3.md). The setting is that of Hopkins's sum: (53) on [cm.md](cm.md), and (215)–(225) on [inert-2.md](inert-2.md#hopkinss-sum), at the six fields $`d = 7`$, 11, 19, 43, 67 and 163.
+
+## Two primes
+
+Hopkins's sum also runs over a conductor of two primes. In the setting of (53), let $`p \equiv 3`$ and $`q \equiv 1 \pmod 4`$ be primes split in $`K`$, $`N = pq`$, $`\mathfrak p`$ and $`\mathfrak q`$ primes over them, and $`\varphi((\beta)) = (\beta/\mathfrak p)(\beta/\mathfrak q)\, \beta`$, of conductor $`\mathfrak p \mathfrak q`$, as $`(-1/\mathfrak p \mathfrak q) = -1`$. Let $`t`$ be odd with $`t \equiv \sqrt{-d}`$ mod $`\mathfrak p`$ and mod $`\mathfrak q`$, $`\tau = (-t + \sqrt{-d})/(2N)`$, and $`\theta_Q(\tau)`$ over the classes $`Q`$ of discriminant $`-N`$. Then
+
+```math
+\text{(226)}\quad L(\varphi, 1) = \frac{\pi}{\sqrt N}\; \overline{\sum_Q \theta_Q(\tau)}, \qquad |\theta_Q(\tau)| = c(\Lambda_Q)\, N^{1/4}\, |\eta(z_d)|^2
+```
+
+with $`c`$ of (215) on the class of $`\Lambda_Q`$, the ratios real, and $`\theta_Q(\tau) = 0`$ exactly where $`\Lambda_Q \cong \mathcal O_K^2`$. Where 2 is inert the zeros are counted by (215) at $`N`$, with its $`\tfrac14`$. So $`U(N) = N^{1/4} |L(\varphi, 1)|/(\pi |\eta(z_d)|^2) = |\sum_Q \pm c(\Lambda_Q)|`$.
+
+- The first equation is Hecke's, as in (219): $`\omega_t = (-t + \sqrt{-d})/2`$ lies in $`\mathfrak p \mathfrak q`$, so on $`n + m\omega_t`$ the character is $`(n/N) = \chi_{-N}(n)`$. The rest is checked, by the route of (219).
+- $`d`$ is inert in $`\mathbb Q(\sqrt{-N})`$, as in $`\mathbb Q(\sqrt{-p})`$, so the $`\tfrac14`$ of (215) returns, against the $`\tfrac12`$ of (225).
+
+Let $`A = [p, p, (p+q)/4]`$, the class of order 2, and $`\pi_{\mathfrak p} = u + v\omega`$ a generator of $`\mathfrak p`$, with conjugate $`\bar\pi_{\mathfrak p}`$. Where $`\theta_{Q_0}(\tau) \ne 0`$:
+
+```math
+\text{(227)}\quad \theta_A(\tau) = \kappa \Bigl(\frac{\bar\pi_{\mathfrak p}}{\mathfrak q}\Bigr) \frac{c(\Lambda_A)}{c(\Lambda_{Q_0})}\, \theta_{Q_0}(\tau), \qquad \kappa = \begin{cases} -1 & 2 \text{ inert and } p = x^2 + dy^2 \\ 1 & \text{otherwise} \end{cases}
+```
+
+- The symbol does not depend on the generator, as $`(-1/\mathfrak q) = 1`$. At $`d = 7`$ every $`c`$ is 1.
+- Where 2 is inert, $`c(\Lambda_{Q_0}) = 0`$ exactly where $`\pi_{\mathfrak p}\pi_{\mathfrak q} \equiv \pm 1 \pmod 2`$, $`c(\Lambda_A) = 0`$ exactly where $`\pi_{\mathfrak p}\bar\pi_{\mathfrak q} \equiv \pm 1 \pmod 2`$, and each is $`c_2`$ otherwise. This is the criterion of (216) for the two ideals $`\mathfrak p \mathfrak q`$ and $`\mathfrak p \bar{\mathfrak q}`$ of norm $`N`$: each vanishes where its ideal has a generator $`x + y\sqrt{-d}`$.
+- Inversion fixes only $`Q_0`$ and $`A`$. Where 2 is inert every $`c`$ is even, so $`U(N) \equiv c(\Lambda_{Q_0}) + c(\Lambda_A) \pmod 4`$. At $`d = 11`$, 19 and 67, $`U(N) \equiv 2 \pmod 4`$ exactly where neither $`p`$ nor $`q`$ is $`x^2 + dy^2`$: the condition of (216) at each prime. At $`d = 43`$ and 163, $`4 \mid U(N)`$.
+- At $`d = 7`$, $`U^\varepsilon \equiv h(-N) - 1 + (\bar\pi_{\mathfrak p}/\mathfrak q) \pmod 4`$. By Rédei, $`4 \mid h(-N)`$ exactly where $`(p/q) = 1`$, and $`(p/q) = (\pi_{\mathfrak p}/\mathfrak q)(\bar\pi_{\mathfrak p}/\mathfrak q)`$. So $`U(N)`$ is even, and $`4 \mid U(N)`$ exactly where $`(\pi_{\mathfrak p}/\mathfrak q) = 1`$, against $`H(p)`$ odd in (52).
+- (227) came from a search over the residue symbols of each prime at the other at the 81 cases below 8,000 at $`d = 7`$, and over the 2-adic bits of the generators where 2 is inert. It then held at all 2,058 cases from 8,000 to 60,000. No source found gives (226) or (227); Hopkins and Pacetti take a prime conductor.
+- [hopkins_composite.py](../laws/hopkins_composite.py) checks (226) and (227) at every $`N`$ below 60,000: 715, 897, 1,296, 1,011, 850 and 360 cases at $`d = 7`$, 11, 19, 43, 67 and 163, and 411,432 classes, with $`L(\varphi, 1)`$ from its Dirichlet series. Without the conjugate, the control, the sum matches $`L`$ at 189 of the 5,129 cases. The zeros with $`\tfrac12`$ for $`\tfrac14`$ match at 113 of 4,414. With $`(\pi_{\mathfrak p}/\mathfrak q)`$ for $`(\bar\pi_{\mathfrak p}/\mathfrak q)`$, (227) holds at 326 of 715 at $`d = 7`$, and with $`\kappa = 1`$ at 621 of 1,610 where 2 is inert.
+
+The sum also satisfies a congruence of the shape of (53). Let $`E`$, $`\Lambda = \Omega\, \mathcal O_K`$ and $`k = (p+1)/2`$ be as in (53), $`\pi_{\mathfrak q}`$ a generator of $`\mathfrak q`$, and $`e_k(\mathfrak q) = \sum'_{\beta \in \mathcal O_K} (\beta/\mathfrak q)\, (\Omega \beta)^{-k}`$ the Eisenstein sum $`e_k`$ twisted at $`\mathfrak q`$. Then
+
+```math
+\text{(228)}\quad U(N)^2 \equiv \Bigl(\frac{\pi_{\mathfrak p}}{\mathfrak q}\Bigr) (-d)^{-k/2}\, \pi_{\mathfrak q}^{k}\, e_k(\mathfrak q)^2 \pmod{\mathfrak p}
+```
+
+- Without $`\mathfrak q`$ it is (53). Mod $`\mathfrak p`$, $`\varphi`$ agrees with $`\beta \mapsto (\beta/\mathfrak q)\, \beta^k`$, whose Eisenstein sum over $`\Lambda`$ is $`e_k(\mathfrak q)`$.
+- At $`P = \Omega/\pi_{\mathfrak q}`$, $`\pi_{\mathfrak q}^k e_k(\mathfrak q) = \sum_{a \bmod q} (a/q)\, \wp^{(k-2)}(aP)/(k-1)!`$. Galois acts on it through the residue symbol at $`\mathfrak q`$, so its square lies in $`K`$. Frobenius at $`\mathfrak p`$ acts on $`E[\mathfrak q]`$ as $`\pi_{\mathfrak p}`$, so mod $`\mathfrak p`$ the sum lies in $`\mathbb F_p`$ exactly where $`(\pi_{\mathfrak p}/\mathfrak q) = 1`$. The symbol in (228) is forced, and the content is the constant, that of (53) times $`\pi_{\mathfrak q}^k`$.
+- [hopkins_composite.py](../laws/hopkins_composite.py) reduces $`E`$ mod $`p`$ and takes $`P`$ of order $`q`$ on the line where Frobenius acts as $`\pi_{\mathfrak p} \bmod \mathfrak q`$. It skips the 436 cases where $`\pi_{\mathfrak p} \equiv \pm \bar\pi_{\mathfrak p} \pmod{\mathfrak q}`$, where Frobenius does not tell $`E[\mathfrak q]`$ from $`E[\bar{\mathfrak q}]`$. (228) holds at the other 2,870 cases with $`q \le 400`$ below 60,000, 113 of them with $`U(N) = 0`$, where the sum vanishes too. The constant came from 28 cases at $`d = 11`$ and the symbol from 171 at five fields, all with $`p < 400`$ and $`q \le 53`$. It then held at all 2,558 cases beyond those bounds, 208 at $`d = 163`$. With $`\bar\pi_{\mathfrak q}`$ for $`\pi_{\mathfrak q}`$, the control, it holds at 24 of the 2,757 cases with $`U(N) \ne 0`$.
+- No source found gives (228). Pacetti's formula and Hopkins's take a prime conductor.
+
+Mod $`\mathfrak q`$ the weight is odd, as in (58). Let $`k' = (q+1)/2`$ and $`e_{k'}(\mathfrak p) = \sum'_{\beta \in \mathcal O_K} (\beta/\mathfrak p)\, (\Omega\beta)^{-k'}`$. Let $`\pi^*_{\mathfrak p} = u + v z_d`$ be the generator of $`\mathfrak p`$ with $`u \equiv 1 \pmod 4`$ at $`d = 7`$. Where 2 is inert, take $`v \equiv 1 \pmod 4`$, or $`u \equiv 1`$ where $`v`$ is even. Then
+
+```math
+\text{(230)}\quad U(N)^2 \equiv (-d)^{(q-1)/4}\, \frac{\pi^*_{\mathfrak p}}{\sqrt{-d}}\, e_{k'}(\mathfrak p)^2 \pmod{\mathfrak q}
+```
+
+- (58) reads $`W^2 \equiv -(-d)^{(k-1)/2} S_k^2`$, with the twist at $`\sqrt{-d}`$. Here the twist is at $`\mathfrak p`$, and the constant carries $`\pi^*_{\mathfrak p}/\sqrt{-d}`$. As $`k'`$ is odd, the sign of the generator matters, and $`-1`$ is a square mod $`q`$, so the sign is not forced.
+- For the Frobenius generators $`\psi(\mathfrak p)`$ and $`\psi(\mathfrak q)`$, of trace $`a_p`$ and $`a_q`$, $`(\psi(\mathfrak q)/\mathfrak p) = (\psi(\mathfrak p)/\mathfrak q)(\sqrt{-d}/\mathfrak q)`$ at all 5,129 cases of (226). Frobenius at $`\mathfrak q`$ acts on $`E[\mathfrak p]`$ as $`\psi(\mathfrak q)`$, so $`e_{k'}(\mathfrak p)`$ lies in $`\mathbb F_q`$ exactly where $`(\psi(\mathfrak q)/\mathfrak p) = 1`$. This relation makes that consistent with (230).
+- The monomial came from 301 cases with $`p < 120`$. Then $`\pi^*_{\mathfrak p}`$ came from the sign at 263 primes below 1,000, with two $`q`$ each, by a search over the 2-adic digits of $`u`$ and $`v`$, $`h(-p) \bmod 4`$ and their products. It then held at all 98 cases at the 53 primes from 1,000 to 1,300.
+- [hopkins_composite.py](../laws/hopkins_composite.py) checks (230) at every $`N`$ below 60,000 with $`p \le 400`$, on the $`\mathfrak p`$-torsion of $`E`$ mod $`q`$. It holds at all 3,173 cases, 1,366 of them with $`q \ge 600`$, beyond the fit, and 114 with $`U(N) = 0`$. It skips 202 where $`\pi_{\mathfrak q} \equiv \pm \bar\pi_{\mathfrak q} \pmod{\mathfrak p}`$. With $`\bar\pi^*_{\mathfrak p}`$ for $`\pi^*_{\mathfrak p}`$, the control, it holds at 12 of 3,059, and with $`\psi(\mathfrak p)`$ at 1,628 of 3,053. No source found gives (230).
+
+## Several primes
+
+(227) is the first case of a rule at every product of split primes. Let $`p_1, \dots, p_n`$ be distinct primes split in $`K`$ with $`N = p_1 \cdots p_n \equiv 3 \pmod 4`$, $`\mathfrak p_i`$ a prime over $`p_i`$, $`\mathfrak N = \mathfrak p_1 \cdots \mathfrak p_n`$ and $`\varphi((\beta)) = (\beta/\mathfrak N)\, \beta`$, with $`t`$, $`\tau`$ and $`\theta_Q`$ as in (226) at $`N`$. Each factorization $`N = mn`$ with $`m \equiv 3 \pmod 4`$ gives the class $`A_m = [m, m, (m+n)/4]`$. Let $`\mathfrak m`$ and $`\mathfrak n`$ be the parts of $`\mathfrak N`$ over $`m`$ and $`n`$, and $`\pi_{\mathfrak m}`$ a generator of $`\mathfrak m`$. Where $`\theta_{Q_0}(\tau) \ne 0`$:
+
+```math
+\text{(229)}\quad \theta_{A_m}(\tau) = \kappa_m \Bigl(\frac{\bar\pi_{\mathfrak m}}{\mathfrak n}\Bigr) \frac{c(\Lambda_{A_m})}{c(\Lambda_{Q_0})}\, \theta_{Q_0}(\tau), \qquad \kappa_m = \begin{cases} -1 & 2 \text{ inert and } \pi_{\mathfrak m} \equiv 1 \pmod 2 \\ 1 & \text{otherwise} \end{cases}
+```
+
+- As $`N \equiv 3 \pmod 4`$, exactly one factor of each factorization is $`3 \bmod 4`$, so each class of order 2 is one $`A_m`$. The symbol does not depend on the generator, as $`(-1/\mathfrak n) = (-1/n) = 1`$.
+- At $`n = 2`$, $`m = p`$ and (229) is (227); there $`\pi_{\mathfrak p} \equiv 1 \pmod 2`$ exactly where $`p = x^2 + dy^2`$. At $`d = 7`$ the signs multiply with the classes, at all 497 cases with three primes below 400,000.
+- Where 2 is inert, $`c(\Lambda_{A_m}) = 0`$ exactly where $`\bar\pi_{\mathfrak m} \pi_{\mathfrak n} \equiv 1 \pmod 2`$, the criterion of (216) for $`\bar{\mathfrak m} \mathfrak n`$, and it is $`c_2`$ otherwise. Likewise $`c(\Lambda_{Q_0}) = 0`$ exactly where $`\pi_{\mathfrak N} \equiv 1 \pmod 2`$.
+- (229) came from three primes below 400,000. The symbol came from $`d = 7`$, by a fit over GF(2) to the residue symbols of each generator and its conjugate at the other primes. Then $`\kappa`$ came from the five other fields, as a function of $`\pi_{\mathfrak m}`$ and $`\pi_{\mathfrak n}`$ mod 2. It then held at all 70,337 classes at three primes from 400,000 to 3,000,000, at all 11,968 at four primes, and at all 485 at five.
+- [hopkins_genus.py](../laws/hopkins_genus.py) computes $`\theta_{Q_0}`$ and the classes of order 2 alone. It covers every $`N`$ below 3,000,000 that is a product of at least three split primes with $`N \equiv 3 \pmod 4`$: 59,913 cases with 196,215 classes, 3,906 of them with four primes and 71 with five. With $`(\pi_{\mathfrak m}/\mathfrak n)`$ for $`(\bar\pi_{\mathfrak m}/\mathfrak n)`$, the control, (229) holds at 44,822 of the 90,678 classes with both terms nonzero. With $`\kappa_m = 1`$ it holds at 32,988 of the 72,582 where 2 is inert, and the zero rule with $`\pi_{\mathfrak m} \pi_{\mathfrak n}`$ at 85,741 of 178,119. No source found gives (229).
