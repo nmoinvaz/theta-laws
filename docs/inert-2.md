@@ -142,3 +142,24 @@ In the setting of [(53)](cm.md), let $`t`$ be odd with $`t^2 \equiv -d \pmod{4p}
 - For $`\Rightarrow`$: $`\theta_Q(\tau)`$ is the genus 2 theta constant at $`\Omega_Q = \tau M_Q`$. If it vanishes, so does Igusa's $`\chi_{10}`$, the product of the squares of the ten even theta constants. By [Malmendier and Shaska, Prop. 2.2](https://arxiv.org/abs/1607.08294), after Gritsenko and Nikulin, the surface is then a product of elliptic curves: $`\Lambda_Q = L_1 \perp L_2`$, each $`L_i`$ in a complex line of $`\mathbb C^2`$. $`\mathcal O_K`$ acts by scalars, so it keeps each line and each $`L_i = \Lambda_Q \cap (L_i \otimes \mathbb R)`$. So $`L_i = \mathcal O_K u_i`$, as $`K`$ has class number 1, and $`h(u_i, u_i) = 1`$, as the polarization is unimodular on $`L_i`$. So $`\Lambda_Q \cong \mathcal O_K^2`$, and (214) is proved.
 - These are the zeros of Hopkins's Table 2 at $`d = 11`$, which she lists without a reason. With the even values, which are checked only, they give the evenness of $`U(p)`$ at $`d \ne 7`$ noted under (53).
 - [hopkins_zero.py](../laws/hopkins_zero.py) checks the equivalence at every class at the primes below 3,000: 1,695, 1,872, 1,802, 1,888 and 1,810 classes at $`d = 11`$, 19, 43, 67 and 163, of which 1,023, 627, 251, 178 and 56 vanish. The even values and the sum hold at every class and prime. Without the factor 2, the pairs find 216, 92, 16, 16 and 6 of the zeros.
+
+Let $`Z(p)`$ be the number of classes $`Q`$ with such $`u, v`$: the terms that vanish where 2 is inert, and every class at $`d = 7`$. Then
+
+```math
+\text{(215)}\quad Z(p) = \tfrac14\, \#\{(y, w, z) \in \mathbb Z^3 : 4y^2 + 4yw + (d+1)w^2 + dz^2 = p\}
+```
+
+- The form is Gross's ternary lattice of the maximal order $`\mathbb Z\langle 1, i, (1+j)/2, (i+k)/2\rangle`$ of the quaternion algebra $`(-1, -d)`$, ramified at $`d`$ and $`\infty`$. Its norm form, $`x^2 + xz + c_0 z^2 + y^2 + yw + c_0 w^2`$ with $`c_0 = (d+1)/4`$, is the hermitian form of $`\mathcal O_K^2`$. So (215) says the classes of (214) are the Gross points of discriminant $`-p`$ at this order, four vectors to a class. This is checked, not proved.
+- Each modulus depends only on the class of $`\Lambda_Q`$. $`|\theta(\Omega)| (\det \mathrm{Im}\, \Omega)^{1/4}`$ is invariant under the matrices of $`\mathrm{Sp}_4(\mathbb Z)`$ that fix the characteristic, and the isometries of $`\Lambda_Q`$ fix $`q`$. As $`\det \mathrm{Im}(\tau M_Q) = d/(4p)`$, $`c = |\theta_Q(\tau)|/(p^{1/4} |\eta(z_d)|^2)`$ is a constant of the class of $`\Lambda_Q`$. This is proved, and at $`d = 7`$ it gives the modulus in (213) at every class with $`u, v`$.
+- The classes of $`\Lambda_Q`$ are as many as the types of maximal orders of $`(-1, -d)`$, and their shares fit the masses: $`1/2`$ at the order above, 1 at the other $`j`$ in $`\mathbb F_d`$ ($`1/3`$ at $`j = 0`$ for $`d = 11`$), and 2 at a pair of conjugate $`j`$. The values of $`c`$, checked, are below. What $`c`$ is at each type is open.
+
+| $`d`$ | The order above | The other $`j`$ in $`\mathbb F_d`$ | The pairs of conjugate $`j`$ |
+|---|---|---|---|
+| 11 | 0 | 2 | |
+| 19 | 0 | 2 | |
+| 43 | 0 | 4 | 2 |
+| 67 | 0 | 6 | 2, 4 |
+| 163 | 0 | 20 | 2, 4, 8, 10, 12, 14 |
+
+- [hopkins_gross.py](../laws/hopkins_gross.py) checks (215) at every prime below 3,000 at the six fields: 108, 109, 108, 108, 112 and 102 primes at $`d = 7`$, 11, 19, 43, 67 and 163. Without the parity, $`2y`$ in place of $`2y + w`$, it holds at 0, 5, 17, 31, 39 and 61 of them. It labels each $`\Lambda_Q`$ by its number of vectors of each norm up to 16. Then $`c`$ is one value at each of the 20 labels, and the theta constant at the characteristic $`(1, 0, 0, 0)`$, the control, at 1.
+- Gross (Heights and the special values of $`L`$-series, 1987) counts optimal embeddings by these ternary lattices. No source found ties them to Hopkins's sum.

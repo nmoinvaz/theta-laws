@@ -1,0 +1,27 @@
+# primes p ≡ 3 mod 4 below 3,000 split in Q(√−d), every class of discriminant −p
+(215) d = 7: 108 p, 1,688 classes, Z = 1,688; Z(p) = r/4 at 108 of 108 p, without the parity (control) at 0; 1 labels of Λ_Q, 1 types; c one value at 1 of 1 labels, the theta constant at (1, 0, 0, 0) (control, p < 1,500) at 0 of 1
+    c = 1: 1,688 classes, share 1.000, norms 1–16: 4 12 16 28 24 48 4 60 52 72 48 112 56 12 96 124
+(215) d = 11: 109 p, 1,695 classes, Z = 1,023; Z(p) = r/4 at 109 of 109 p, without the parity (control) at 5; 2 labels of Λ_Q, 2 types; c one value at 2 of 2 labels, the theta constant at (1, 0, 0, 0) (control, p < 1,500) at 0 of 2
+    c = 0: 1,023 classes, share 0.604, norms 1–16: 4 4 8 20 16 32 16 36 28 40 4 64 40 64 56 68
+    c = 2: 672 classes, share 0.396, norms 1–16: 0 12 12 12 12 24 24 36 36 48 0 72 24 48 60 84
+(215) d = 19: 108 p, 1,872 classes, Z = 627; Z(p) = r/4 at 108 of 108 p, without the parity (control) at 17; 2 labels of Λ_Q, 2 types; c one value at 2 of 2 labels, the theta constant at (1, 0, 0, 0) (control, p < 1,500) at 0 of 2
+    c = 0: 627 classes, share 0.335, norms 1–16: 4 4 0 4 16 16 8 20 20 24 24 48 8 32 16 52
+    c = 2: 1,245 classes, share 0.665, norms 1–16: 0 4 8 12 4 16 12 20 16 24 12 32 24 32 40 36
+(215) d = 43: 108 p, 1,802 classes, Z = 251; Z(p) = r/4 at 108 of 108 p, without the parity (control) at 31; 3 labels of Λ_Q, 3 types; c one value at 3 of 3 labels, the theta constant at (1, 0, 0, 0) (control, p < 1,500) at 0 of 3
+    c = 0: 251 classes, share 0.139, norms 1–16: 4 4 0 4 8 0 0 4 4 8 8 16 16 16 16 4
+    c = 2: 1,028 classes, share 0.570, norms 1–16: 0 0 4 4 4 8 4 12 8 8 4 16 4 16 16 20
+    c = 4: 523 classes, share 0.290, norms 1–16: 0 4 0 4 0 8 8 4 8 16 12 16 12 8 8 20
+(215) d = 67: 112 p, 1,888 classes, Z = 178; Z(p) = r/4 at 112 of 112 p, without the parity (control) at 39; 4 labels of Λ_Q, 4 types; c one value at 4 of 4 labels, the theta constant at (1, 0, 0, 0) (control, p < 1,500) at 0 of 4
+    c = 0: 178 classes, share 0.094, norms 1–16: 4 4 0 4 8 0 0 4 4 8 0 0 8 0 0 4
+    c = 2: 708 classes, share 0.375, norms 1–16: 0 0 4 0 0 8 4 4 4 4 8 12 4 12 12 16
+    c = 4: 668 classes, share 0.354, norms 1–16: 0 0 0 4 4 4 4 8 4 4 4 12 4 8 8 8
+    c = 6: 334 classes, share 0.177, norms 1–16: 0 4 0 4 0 0 0 4 8 16 0 8 8 8 8 12
+(215) d = 163: 102 p, 1,810 classes, Z = 56; Z(p) = r/4 at 102 of 102 p, without the parity (control) at 61; 8 labels of Λ_Q, 8 types; c one value at 8 of 8 labels, the theta constant at (1, 0, 0, 0) (control, p < 1,500) at 1 of 8
+    c = 0: 56 classes, share 0.031, norms 1–16: 4 4 0 4 8 0 0 4 4 8 0 0 8 0 0 4
+    c = 2: 256 classes, share 0.141, norms 1–16: 0 0 4 0 0 4 0 0 0 0 0 4 0 4 12 4
+    c = 4: 266 classes, share 0.147, norms 1–16: 0 0 0 0 4 0 0 0 4 8 0 0 4 4 4 4
+    c = 8: 258 classes, share 0.143, norms 1–16: 0 0 0 0 0 0 4 4 4 4 4 4 0 4 0 4
+    c = 10: 258 classes, share 0.143, norms 1–16: 0 0 0 0 0 4 4 0 0 0 4 8 0 8 4 4
+    c = 12: 272 classes, share 0.150, norms 1–16: 0 0 0 0 0 4 0 4 4 0 0 8 4 0 4 8
+    c = 14: 278 classes, share 0.154, norms 1–16: 0 0 0 4 0 0 0 4 0 0 4 4 4 4 0 4
+    c = 20: 166 classes, share 0.092, norms 1–16: 0 4 0 4 0 0 0 4 0 8 0 0 0 0 0 4
