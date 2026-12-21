@@ -10,6 +10,10 @@ V = (O_K ⊗ Z_2)^×/squares, of order 8 where 2 is inert and 16 at d = 7 (proof
 every pair once it holds at one pair of distinct primes for each pair of classes. The script finds the class of each
 ψ(𝔭) from ψ(𝔭) mod 8, checks that every class has two primes, and checks (232) at every ordered pair below --max.
 
+Lemma: where N𝔫 ≡ 3 mod 4, the generator π*_𝔫 of (230), normalized at 2, is (√−d/𝔫) ψ(𝔫). Hilbert reciprocity gives
+(π*/√−d) = (√−d/𝔫) S(π*) with S(x) = ∏_(v | 2) (√−d, x)_v, which depends on x mod 8 only. The script finds a prime
+p ≡ 3 mod 4 in every class mod 8 of normalized elements of norm ≡ 3 mod 4, and checks the lemma there.
+
 usage: uv run --with numpy python laws/psi_reciprocity.py [--max 1000]
 """
 
@@ -19,6 +23,7 @@ from collections import Counter
 
 from common import isprime
 from heegner3 import ap, gen, roots
+from hopkins_composite import star
 
 FIELDS = (7, 11, 19, 43, 67, 163)
 
@@ -73,6 +78,28 @@ def main():
         print(f"(232) d = {d}: {len(data)} primes, ψ(𝔭) of trace a_p at {o['trace a_p']}; {len(classes)} of {size} "
               f"classes of V, each at {min(classes.values())} primes or more; (232) at {o['(232)']} of {o['pairs']} "
               f"ordered pairs; without the √−d factors (control) at {o['control']}")
+
+        c0 = (d + 1) // 4
+        want = set()
+        for u, v in itertools.product(range(8), repeat=2):
+            nn = u * u + u * v + c0 * v * v
+            if nn % 4 == 3:
+                x = star(d, u, v)
+                if (x[0] % 8, x[1] % 8) == (u, v):
+                    want.add((u, v))
+        seen, held, cnt = set(), 0, 0
+        for p, (r, u, v) in data.items():
+            x = star(d, u, v)
+            if p % 4 == 1:
+                o["p ≡ 1"] += 1
+                o["p ≡ 1 agree"] += leg(x[0] + x[1] * ((d + 1) // 2), d) == leg(2 * r - 1, p)
+                continue
+            seen.add((x[0] % 8, x[1] % 8))
+            cnt += 1
+            held += leg(x[0] + x[1] * ((d + 1) // 2), d) == leg(2 * r - 1, p)
+        print(f"     lemma: {len(seen & want)} of the {len(want)} normalized classes mod 8 of norm ≡ 3 mod 4 met, "
+              f"{len(seen - want)} others; (π*/√−d) = (√−d/𝔭) at {held} of {cnt} primes p ≡ 3 mod 4, and at "
+              f"{o['p ≡ 1 agree']} of the {o['p ≡ 1']} primes p ≡ 1 mod 4")
 
 
 if __name__ == "__main__":
