@@ -21,7 +21,7 @@ thetas and b ≡ 0, 2, 4, 6 mod 8 at the odd one; T an integer wherever it is be
 
 Controls, counted where they predict a different value: λ̄ for λ; the i of b even at b odd, and none at b even.
 
-Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (200) lies in Z[ζ_m]⁺, and laws (202), (203), (205) and (206) on their
+Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (200) lies in Z[ζ_m]⁺, and laws (202), (203), (205), (206) and (208) on their
 character transform e are checked on the same range by cyclotomic.py.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/sqrt2_orbits.py
@@ -82,7 +82,7 @@ def point(ps, res, mod):
 
 
 def thetas(ps, b, four):
-    """θ_φ(τ), or Σ (−4/k)·φ(k)·e(k²τ/4), at every φ = ∏ χ_p^(j_p), as an array over (j_p)"""
+    """θ_φ(τ), or Σ (−4/k)·φ(k)·e(k²τ/4), at every φ = ∏ χ_p^(j_p), as an array over (j_p), and the sum over n | k"""
     n = math.prod(ps)
     k = np.arange(-12 * n - 1, 12 * n + 2, 2) if four else np.arange(-6 * n, 6 * n + 1)
     m = (8 if four else 2) * n * n
@@ -93,7 +93,7 @@ def thetas(ps, b, four):
     grid = np.zeros(tuple(ps), dtype=complex)
     np.add.at(grid, tuple(k % p for p in ps), t)
     powers = [[pow(prim_root(p), e, p) for e in range(p - 1)] for p in ps]
-    return math.prod(p - 1 for p in ps) * np.fft.ifftn(grid[np.ix_(*powers)])
+    return math.prod(p - 1 for p in ps) * np.fft.ifftn(grid[np.ix_(*powers)]), grid[(0,) * len(ps)]
 
 
 def run(ps):
@@ -103,7 +103,7 @@ def run(ps):
     w = len(ps)
     for four, res, mod in SETTINGS:
         b, (x, y) = point(ps, res, mod)
-        TH = thetas(ps, b, four)
+        TH, A0 = thetas(ps, b, four)
         lam = complex(x, y * R2)
         unit = 1 if b % 2 else 1j
         line = ("ϑ" if four else "θ") + (", b odd" if b % 2 else f", b ≡ {b % 8} mod 8")
@@ -111,7 +111,10 @@ def run(ps):
         if w == 1:
             p = ps[0]
             beta = [TH[(j,)] * TH[((-j) % (p - 1),)] / q for j in range(p - 1)]
-            cyclotomic.ring(c, (w, line), beta, p, int(four))
+            rule = tuple(2 if p % 8 == 3 else 0 if any(math.isqrt(p - k * z * z) ** 2 == p - k * z * z
+                                                       for z in range(1, math.isqrt(p // k) + 1)) else -4
+                         for k in (32, 64))
+            cyclotomic.ring(c, (w, line), beta, p, int(four), None if four else 2 * A0 * TH[(0,)] / q, rule)
             eta = 1 if b % 4 in (1, 2) else -1
             cyclotomic.conductor(c, (w, line), [z * eta for z in beta], p, prim_root(p), x * x + 2 * y * y, x, y,
                                  int(four), 4)
@@ -181,7 +184,10 @@ def main():
             if t["202 n"]:
                 print("    " + cyclotomic.ring_report(t, "e" if w == 1 else "D"))
                 if w == 1:
-                    print("    " + cyclotomic.moment(t, 64))
+                    if t["208 n"]:
+                        print("    " + cyclotomic.p1_report(t, "2 at p ≡ 3 mod 8; 0 at p = x² + 32y², else −4, at "
+                                                              "p ≡ 1 mod 8", "x² + 64y² for x² + 32y²"))
+                    print("    " + (cyclotomic.moment(t, 64) if "ϑ" in line else cyclotomic.moment(t, 256, old=True)))
                     if t["205 n"]:
                         print("    " + cyclotomic.first_report(t, "0 at even y, else ±2·χ₋₄(xy)", "λ̄ for λ"))
                     print("    " + cyclotomic.conductor_report(t, "η(b)·e" if "ϑ" in line else "|e − e_1|",

@@ -1,6 +1,7 @@
 """Laws (201) and (202): the products ϑ_ψ·ϑ_ψ̄ of laws (197)–(200), over ε·Q, lie in Z[ζ_m + ζ_m⁻¹], and at a prime n
 they are the character sums of one integer function e on (Z/n)^×. Laws (203), (205) and (206) on e: its sum of
-squares as a weight-2 modular form, its value at 1, and its value at a/c as a function of λ mod a² + c².
+squares as a weight-2 modular form, its value at 1, and its value at a/c as a function of λ mod a² + c². Law (208):
+at even ψ, e at g = 0, the lattice p | k, differs from e at 1 by an integer, and (203) holds for e − e_0.
 
 At values v_h, h ∈ (Z/m)^×, of the characters ψ^h, β_h = v_h·v_(−h)/(ε·Q) is in Z[ζ_m]⁺ with σ_h(β_1) = β_h when
 β_h = P(ζ_m^h) for one P = c_0 + Σ_k c_k·(x^k + x^(−k)) with integer c_k, k below φ(m)/2: the c_k are solved from
@@ -65,17 +66,19 @@ def pairs(c, key, hv, m, q, eps=1, alt_eps=None):
         c[key + ("201 scrambled",)] += integral(coordinates(re, perm, m))
 
 
-def ring(c, key, beta, p, par):
+def ring(c, key, beta, p, par, e0=None, rule=None):
     """count (202) at a prime p from beta[j], the β of χ^j with χ(g) = e(1/(p − 1)) at the root g of the grid:
     e at g^i is (2/(p − 1))·Σ_j e(−ij/(p − 1))·beta[j] over the j of parity par; at par = 0 only e − e(1) is tested.
+    At par = 0, e0 is e at g = 0, 2·A_0·ϑ_1/Q with A_0 the theta sum over p | k: (208) tests e0 − e(1), and (203)
+    takes e − e0 for e − e(1). rule is the pair of e0 − e(1) as predicted and by the control.
     Returns the integers e over the g^i, or e − e(1) at par = 0, or None where they are not integers"""
     c[key + ("202 n",)] += 1
     out = None
     for tag, vals in (("", beta), ("|β| ", [abs(v) for v in beta])):
         v = np.array([vals[j] if j % 2 == par else 0 for j in range(p - 1)], dtype=complex)
-        e = np.fft.fft(v) / ((p - 1) / 2)
+        e = raw = np.fft.fft(v) / ((p - 1) / 2)
         if par == 0:
-            e = e - e[0]
+            e = raw - raw[0]
         if np.max(np.abs(e.imag)) > 1e-5 or np.max(np.abs(e.real - np.round(e.real))) > 1e-4:
             continue
         c[key + (tag + "202",)] += 1
@@ -86,7 +89,21 @@ def ring(c, key, beta, p, par):
         c[key + (f"202 max {top}",)] += 1
         c[key + ("202 even",)] += bool(np.all(r % 2 == 0))
         c[key + ("202 at 1",)] += par == 1 and abs(r[0]) == top
-        c[key + (("203", p, int(np.sum(r * r))),)] += 1
+        s2 = int(np.sum(r * r))
+        if par == 0 and e0 is not None:
+            c[key + ("208 n",)] += 1
+            d0 = e0 - raw[0]
+            for name, z in (("208", d0), ("208 half", e0 / 2 - raw[0])):
+                c[key + (name,)] += bool(abs(z.imag) < 1e-5 and abs(z.real - round(z.real)) < 1e-4)
+            if abs(d0.imag) < 1e-5 and abs(d0.real - round(d0.real)) < 1e-4:
+                k0 = round(d0.real)
+                c[key + (f"208 at {k0}",)] += 1
+                if rule:
+                    c[key + ("208 rule",)] += k0 == rule[0]
+                    c[key + ("208 rule ctl",)] += k0 == rule[1]
+                c[key + (("208 moved", p, s2),)] += 1
+                s2 = int(np.sum((r - k0) ** 2))
+        c[key + (("203", p, s2),)] += 1
         c[key + (("204", p, tuple(int(x) for x in r)),)] += 1
         out = [int(x) for x in r]
     return out
@@ -178,6 +195,16 @@ def first_report(t, rule, control):
             f"{t['205 alt']} of {t['205 alt n']} nonzero")
 
 
+def p1_report(t, rule="", control=""):
+    """one line on (208) from the counts t, with the rule for e_0 − e_1 and its control"""
+    ks = sorted((k for k in t if isinstance(k, str) and k.startswith("208 at ")), key=lambda k: int(k[7:]))
+    vals = ", ".join(f"{k[7:]}: {t[k]}" for k in ks)
+    return (f"(208): e_0 − e_1 an integer at {t['208']} of {t['208 n']}, e_0 = 2·A_0·ϑ_1/Q the lattice p | k; "
+            f"values {vals}" + (f"; as {rule} at {t['208 rule']}" if rule else "")
+            + f"; controls: A_0·ϑ_1/Q − e_1 an integer at {t['208 half']}"
+            + (f", {control} at {t['208 rule ctl']}" if control else ""))
+
+
 def ring_report(t, name="e"):
     """one line on (202) from the counts t, of e at a prime or D at composite n"""
     tops = sorted((int(k.split()[-1]), v) for k, v in t.items() if isinstance(k, str) and k.startswith("202 max"))
@@ -195,9 +222,12 @@ GP_ORBITS = (
 )
 
 
-def moment(t, level):
+def moment(t, level, old=False):
     """(203) from the pairs (p, Σ_g e_g²) in t: solve Σ e² = c·(p + 1) + Σ_f Tr(λ_f·a_p(f)) exactly over Q, with f
-    over the Galois orbits of newforms of weight 2 and level `level` and λ_f in the Hecke field of f"""
+    over the Galois orbits of newforms of weight 2 and level `level`, or of every level dividing it when old, and
+    λ_f in the Hecke field of f. A form whose a_p on these primes are a combination of earlier ones is left out;
+    N.i is the i-th orbit of mfeigenbasis at level N.
+    Pairs ("208 moved", p, s) in t are fit as a control"""
     import cypari2
 
     pari = cypari2.Pari()
@@ -206,12 +236,24 @@ def moment(t, level):
     if len({p for p, _ in pts}) != len(pts) or len(pts) < 30:
         return f"(203): {len(pts)} primes, not tested"
     pari(GP_ORBITS)
-    orbs = pari(f"orbits203({level}, {pts[-1][0]})")
-    cols, owner = [], []
-    for i, (dim, w, traces) in enumerate(orbs):
-        for tr in traces:
-            cols.append([tr[p] for p, _ in pts])
-            owner.append((i, int(dim), int(w)))
+    orbs, cols, owner = [], [], []
+    for m in [m for m in range(11, level + 1) if level % m == 0] if old else [level]:
+        for at, (dim, w, traces) in enumerate(pari(f"orbits203({m}, {pts[-1][0]})")):
+            for k, tr in enumerate(traces):
+                cols.append([tr[p] for p, _ in pts])
+                owner.append((len(orbs), k))
+            orbs.append((f"{m}.{at + 1}", int(dim), int(w), traces))
+
+    def rank(sel):
+        rows = [[p, 1] + [cols[j][r] for j in sel] for r, (p, _) in enumerate(pts)]
+        return int(pari.matrank(pari.matrix(len(rows), len(rows[0]), [x for row in rows for x in row])))
+
+    def independent(sel):
+        keep = []
+        for j in sel:
+            if rank(keep + [j]) == len(keep) + 3:
+                keep.append(j)
+        return keep
 
     def solve(sel, ys):
         rows = [[p, 1] + [cols[j][r] for j in sel] for r, (p, _) in enumerate(pts)]
@@ -222,25 +264,37 @@ def moment(t, level):
         return None if len(x) == 0 else [pari(v) for v in x]
 
     ys = [s for _, s in pts]
-    x = solve(range(len(cols)), ys)
+    every = independent(range(len(cols)))
+    x = solve(every, ys)
+    where = f"level {level}" + (" and the levels dividing it" if old else "")
     if x is None:
-        return f"(203): no exact fit at level {level} over {len(pts)} primes"
-    lam = {}
-    for j, (i, dim, w) in enumerate(owner):
-        lam.setdefault((i, dim, w), []).append(x[2 + j])
-    a1 = x[0] + sum(x[2 + j] * orbs[i][2][j - owner.index((i, dim, w))][1] for j, (i, dim, w) in enumerate(owner))
-    used = [k for k, v in lam.items() if any(v)]
-    minus = [k for k in lam if k[2] == -1]
-    s = (f"(203): Σ e² = c·(p + 1) + cusp part exactly at {len(pts)} of {len(pts)} primes, level {level}, "
-         f"c = {x[0]}{'' if x[0] == x[1] else f' and {x[1]}'}; orbits (dim, w): "
-         + ", ".join(f"({d}, {w:+d}) {'λ ≠ 0' if (i, d, w) in used else 'λ = 0'}" for i, d, w in lam)
+        return f"(203): no exact fit at {where} over {len(pts)} primes"
+    lam = {i: [0] * len(orbs[i][3]) for i in {owner[j][0] for j in every}}
+    a1 = x[0]
+    for n, j in enumerate(every):
+        i, k = owner[j]
+        lam[i][k] = x[2 + n]
+        a1 += x[2 + n] * orbs[i][3][k][1]
+    used = [i for i, v in lam.items() if any(v)]
+    minus = [i for i in lam if orbs[i][2] == -1]
+    name = (lambda i: f"{orbs[i][0]}: ({orbs[i][1]}, {orbs[i][2]:+d})") if old else \
+        (lambda i: f"({orbs[i][1]}, {orbs[i][2]:+d})")
+    s = (f"(203): Σ e² = c·(p + 1) + cusp part exactly at {len(pts)} of {len(pts)} primes, {where}, "
+         f"c = {x[0]}{'' if x[0] == x[1] else f' and {x[1]}'}; orbits ({'level: ' if old else ''}dim, w): "
+         + ", ".join(f"{name(i)} {'λ ≠ 0' if i in used else 'λ = 0'}" for i in sorted(lam))
+         + (f", {len(cols) - len(every)} left out as combinations" if len(every) < len(cols) else "")
          + f"; a_1 = c + Σ Tr λ_f = {a1}")
-    if len(lam) == 1 and lam[next(iter(lam))][0] == -x[0]:
+    if len(used) == 1 and orbs[used[0]][1] == 1 and lam[used[0]][0] == -x[0]:
         s += f"; so Σ e² = {x[0]}·(p + 1 − a_p)"
-    sel = [j for j, k in enumerate(owner) if k[2] != -1]
+    elif old:
+        s += "; λ: " + ", ".join(f"{orbs[i][0]}: {lam[i][0] if len(lam[i]) == 1 else lam[i]}" for i in used)
+    sel = independent([j for j in range(len(cols)) if orbs[owner[j][0]][2] != -1])
     s += f"; controls: without the w = −1 forms {'fits' if solve(sel, ys) else 'no fit'}"
     shifted = ys[1:] + ys[:1]
-    s += f", Σ e² moved to the next prime {'fits' if solve(range(len(cols)), shifted) else 'no fit'}"
+    s += f", Σ e² moved to the next prime {'fits' if solve(every, shifted) else 'no fit'}"
+    moved = sorted({(k[1], k[2]) for k in t if isinstance(k, tuple) and k[0] == "208 moved"})
+    if [p for p, _ in moved] == [p for p, _ in pts]:
+        s += f", e − e_1 for e − e_0 {'fits' if solve(every, [v for _, v in moved]) else 'no fit'}"
     return s + ("" if minus else "; no w = −1 forms")
 
 

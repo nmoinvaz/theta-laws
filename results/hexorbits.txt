@@ -8,7 +8,8 @@
   |odd|: 224 orbits, 98 with every U ≠ 0; (196) at 98; S below 10⁹ an integer at 84
     controls: π_p for π̄_p real at 0; f_p of χ̄_p 0 of 98; ε_ψ = 1 0 of 60; (n₁/n₂) 0 of 0; n₁ the primes of order m 0 of 28
   even ψ, with Q/3: (202): e integral at 115 of 115 n and b, every e_g even at 2; max |e_g|: 0 at 2, 1 at 113; |e_1| the max at 0; control |β| for β 4 of 115
-    (203): no exact fit at level 27 over 115 primes
+    (208): e_0 − e_1 an integer at 115 of 115, e_0 = 2·A_0·ϑ_1/Q the lattice p | k; values 0: 33, 1: 82; as 0 where 2 is a cube mod p, else 1 at 115; controls: A_0·ϑ_1/Q − e_1 an integer at 0, 3 for 2 at 68
+    (203): Σ e² = c·(p + 1) + cusp part exactly at 115 of 115 primes, level 27, c = 2/3; orbits (dim, w): (1, -1) λ ≠ 0; a_1 = c + Σ Tr λ_f = 0; so Σ e² = 2/3·(p + 1 − a_p); controls: without the w = −1 forms no fit, Σ e² moved to the next prime no fit, e − e_1 for e − e_0 no fit
   odd ψ, with Q/3: (202): e integral at 115 of 115 n and b, every e_g even at 0; max |e_g|: 1 at 115; |e_1| the max at 82; control |β| for β 2 of 115
     (203): Σ e² = c·(p + 1) + cusp part exactly at 115 of 115 primes, level 27, c = 2/3; orbits (dim, w): (1, -1) λ ≠ 0; a_1 = c + Σ Tr λ_f = 0; so Σ e² = 2/3·(p + 1 − a_p); controls: without the w = −1 forms no fit, Σ e² moved to the next prime no fit
     (205): e_1 = κ(λ), λ = −(x + y·ζ₃⁻¹) of q at 115 of 115, zero at 33; control, λ̄ for λ: 0 of 82 nonzero

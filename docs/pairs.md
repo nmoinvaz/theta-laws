@@ -87,7 +87,7 @@ D_g \in \mathbb Z \text{ over } \mathbb Q(i) \text{ and } \mathbb Q(\sqrt{-3}), 
 
 ## A weight-2 form
 
-Let $`e`$ be the function of (202) at a prime $`p`$ and odd $`\psi`$, and $`e_g - e_1`$ at even $`\psi`$ over $`\mathbb Q(\sqrt{-7})`$. Then:
+Let $`e`$ be the function of (202) at a prime $`p`$ and odd $`\psi`$, and $`e_g - e_0`$ of (208) at even $`\psi`$. Then:
 
 ```math
 \text{(203)}\quad \sum_{g \in (\mathbb Z/p)^\times} e_g^2 = a_p(F), \qquad F = c\, E_N + \sum_{w_N f = -f} \mathrm{Tr}(\lambda_f f), \qquad a_1(F) = 0
@@ -101,18 +101,22 @@ $`E_N`$ is the weight-2 Eisenstein series of level $`N`$ with $`a_p = p + 1`$. $
 | (198), $`\mathbb Q(\sqrt{-3})`$, with $`Q/3`$ | 27 | 2/3 | $`-c \cdot`$ 27a |
 | (200), $`\mathbb Q(\sqrt{-2})`$ at even $`b`$ | 64 | 2 | $`-c \cdot`$ 64a |
 | (199), $`d = 7`$ | 49 | 2 | $`-c \cdot`$ 49a |
+| (197), $`\mathbb Q(i)`$, even $`\psi`$, by (208) | 256 | 3/2 | $`\frac12 f_{x^3 + x} - 2 f_{x^3 + 2x}`$ |
+| (198), $`\mathbb Q(\sqrt{-3})`$, even $`\psi`$, by (208) | 27 | 2/3 | $`-c \cdot`$ 27a |
+| (200), $`\mathbb Q(\sqrt{-2})`$ at odd $`b`$, by (208) | 256 | 6 | $`2 f_{x^3 - x} - 8 f_{x^3 - 4x^2 + 2x}`$ |
 | (199), $`d = 11`$ | 11 | 8/5 | $`-c \cdot`$ 11a |
 | (199), $`d = 19`$ | 19 | 8/3 | $`-c \cdot`$ 19a |
 | (199), $`d = 43`$ | 43 | 48/7 | 43b, $`\lambda = (20\sqrt 2 - 24)/7`$ |
 | (199), $`d = 67`$ | 67 | 152/11 | 67a, $`\lambda = 56/5`$; 67b, $`\lambda = -\frac{128}{11} - \frac{96}{55}\cdot\frac{1 + \sqrt 5}{2}`$ |
 | (199), $`d = 163`$ | 163 | 2896/27 | the orbit of dimension 7 |
 
+- $`f_{x^3 + ax^2 + bx}`$ is the newform of $`y^2 = x^3 + ax^2 + bx`$, of level 32, 64 or 256. At these levels the forms of every level dividing $`N`$ enter.
 - In the first six rows, $`\sum_g e_g^2 = c\,(p + 1 - a_p) = c\, \#E(\mathbb F_p)`$, with $`E`$ the curve 64a, 27a, 49a, 11a or 19a. At $`N = 11`$, 19, 27 and 49 that curve is $`X_0(N)`$.
 - Where $`e`$ takes only the values 0 and $`\pm M`$, (203) counts its support. It has $`\frac12 (p + 1 - a_p)`$ points over $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-2})`$ and $`\mathbb Q(\sqrt{-7})`$. It has $`\frac23 (p + 1 - a_p)`$ points over $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(\sqrt{-19})`$, and $`\frac25 (p + 1 - a_p)`$ over $`\mathbb Q(\sqrt{-11})`$.
 - At $`d = 11`$, 19, 43, 67 and 163, the denominator of $`c`$ is the numerator of $`(d - 1)/12`$. That is the order of the cuspidal subgroup of $`J_0(d)`$.
 - Only forms of sign $`-1`$, whose $`L(f, 1)`$ can be nonzero, appear. That is the shape of Gross's series $`\sum_m \langle e_D, T_m e_D \rangle q^m`$ for a CM point $`e_D`$ in the supersingular module of level $`N`$. (204) makes that precise at the five inert $`d`$.
-- (203) fails at even $`\psi`$ over $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(\sqrt{-2})`$. At $`n = p_1 p_2`$, the analogous $`\frac{4}{\varphi(n)} \sum_\psi \lvert \beta_\psi \rvert^2`$ over the primitive $`\psi`$ is not an integer, so (203) is a law at primes.
-- [cyclotomic.py](../laws/cyclotomic.py) solves (203) exactly over $`\mathbb Q`$ at every prime of the ranges of the four scripts, every $`b`$ there: 210, 115 and $`4 \times 144`$ primes over $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(\sqrt{-2})`$, and 142, 115, 117, 112, 125 and 114 at the six fields. The coefficients of $`p`$ and 1 come out equal, and $`a_1(F) = 0`$ is not imposed. Without the forms of sign $`-1`$, or with each $`\sum e_g^2`$ moved to the next prime, no exact fit exists.
+- (208) gives the rows of even $`\psi`$ over $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-2})`$ and $`\mathbb Q(\sqrt{-3})`$. With $`e_g - e_1`$ for $`e_g - e_0`$ there, (203) has no fit. At $`n = p_1 p_2`$, the analogous $`\frac{4}{\varphi(n)} \sum_\psi \lvert \beta_\psi \rvert^2`$ over the primitive $`\psi`$ is not an integer, so (203) is a law at primes.
+- [cyclotomic.py](../laws/cyclotomic.py) solves (203) exactly over $`\mathbb Q`$ at every prime of the ranges of the four scripts, every $`b`$ there: $`2 \times 210`$, $`2 \times 115`$ and $`5 \times 144`$ primes over $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(\sqrt{-2})`$, both parities, and 142, 115, 117, 112, 125 and 114 at the six fields. The coefficients of $`p`$ and 1 come out equal, and $`a_1(F) = 0`$ is not imposed. Without the forms of sign $`-1`$, or with each $`\sum e_g^2`$ moved to the next prime, no exact fit exists.
 
 ## Supersingular curves
 
@@ -200,14 +204,44 @@ Let $`E`$ be $`y^2 = x^3 - x`$ over $`\mathbb F_{d^2}`$, with $`\omega = dx/2y`$
 
 - $`\lambda \bmod \sqrt{-d}`$ is $`u/2`$, and $`u`$ at $`d = 7`$. At a prime, with $`(2u/d) = 1`$, it is $`p^{(d+1)/4} \bmod d`$. Without $`\lambda`$ the constant changes from prime to prime.
 - Mod $`d`$, $`E_k`$ is the theta series $`\theta_K = \sum_{\alpha \in \mathcal O_K} q^{N\alpha}`$. $`h(-d) = 1`$ makes $`\theta_K = 1 + 2 \sum_n \sum_{m \mid n} \chi_{-d}(m)\, q^n`$, and $`\chi_{-d}(m) \equiv m^{(d-1)/2}`$. $`e_g`$ is the theta series of the lattice $`\{(k, l) : k \equiv g l \bmod n\}`$ of $`\mathbb Z[i]`$ at a CM point of $`K`$. (207) reduces it to the theta series of $`\mathcal O_K`$ at the curve $`E_g`$, $`n`$-isogenous to $`\mathbb C/\mathbb Z[i]`$: the two fields trade places.
-- At the inert $`d`$, $`k \equiv 2 \bmod 4`$. So $`E_k`$ vanishes at $`j = 1728`$, and $`\omega \mapsto \iota\omega`$ changes its sign, as $`g \mapsto -1/g`$ changes the sign of $`e`$. At $`d = 7`$, $`k = 4`$ and $`\psi`$ is even, and at a prime $`E_4(E_1, \omega_1) = E_4(E, \lambda^{-1}\omega)`$, the value at $`\ell_0 = \ker\lambda`$.
+- At the inert $`d`$, $`k \equiv 2 \bmod 4`$. So $`E_k`$ vanishes at $`j = 1728`$, and $`\omega \mapsto \iota\omega`$ changes its sign, as $`g \mapsto -1/g`$ changes the sign of $`e`$. At $`d = 7`$, $`k = 4`$ and $`\psi`$ is even, and at a prime $`E_4(E_1, \omega_1) = E_4(E, \lambda^{-1}\omega)`$, the value at $`\ell_0 = \ker\lambda`$. That is (208): $`e_1 = e_0`$ at $`d = 7`$.
 - $`2\lvert e_g \rvert \le 2M < d`$, so (207) fixes $`e_g`$. It gives (204) at each $`g`$: $`\lvert e_g \rvert`$ depends only on $`j(E_g)`$, and $`\varphi_d(j)^2 \equiv C_d^2\, E_k(E_g, \omega_g)^2/p`$.
+- It gives the sign of $`T`$ in (199) at a prime $`n`$ from $`\mathbb F_{d^2}`$ alone: $`e_g`$ is the least residue of $`C_d \lambda^{-1} E_k(E_g, \omega_g)`$, $`\beta_\psi = \sum e_g \psi(g)`$ over $`(\mathbb Z/p)^\times/\pm 1`$, and $`T`$ is its norm.
 - It gives (206) at these fields. $`\lambda(c - ai)`$ kills $`\ell_{a/c}`$, so it factors through $`E_{a/c}`$ by an $`N`$-isogeny to $`E`$, $`N = a^2 + c^2`$, whose dual has kernel $`\lambda \ker(c + ai) \subset E[N]`$. So $`E_{a/c}`$, and $`\omega_{a/c}`$ up to the factor $`\lambda (c - a\iota)/N`$, depend only on $`\lambda \bmod N`$, and $`\lambda^{k-1} \equiv (2u/d) = 1`$. At $`d = 7`$ the factor $`\lambda^3 \equiv (u/7)`$ is left, so the class fixes $`(u/7)\, D_{a/c}`$.
 - [supersingular.py](../laws/supersingular.py), run by [theta_orbits.py](../laws/theta_orbits.py), finds $`\ker\lambda`$, $`\ell_g`$ and Vélu's model of $`E_g`$ over $`\mathbb F_{d^{2m}}`$, $`m`$ the order of $`-d`$ mod $`n`$, at every $`n < 300`$ and $`b`$. (207) holds at all 330 cases at primes, every $`g`$, and all 136 at two primes, with one constant at each $`d`$, and $`\lvert e_g \rvert`$ takes one value at each of the 28 supersingular $`j`$. Without $`\lambda`$, 5 to 26 constants at each $`d`$. With $`e_{2g}`$ for $`e_g`$ it holds at none of the 466, and from a base line other than $`\ker\lambda`$ at 8.
 
+## The line at zero
+
+At a prime $`p`$ the function $`e`$ of (202) is a theta series of lattices: with $`A_x`$ the theta sum over $`k \equiv x \bmod p`$,
+
+```math
+e_g = \frac{1}{Q} \sum_{y \not\equiv 0} \left(A_{gy} + A_{-gy}\right) A_y, \qquad e_0 = \frac{2 A_0 \vartheta_1}{Q}
+```
+
+with $`\vartheta_1 = \sum_{y \not\equiv 0} A_y`$. $`Q e_g`$ is the sum over the lattices $`k \equiv g l`$ and $`k \equiv -g l`$, less their points with $`p \mid k, l`$, and $`Q e_0`$, also $`Q e_\infty`$, the same over $`p \mid k`$ and $`p \mid l`$. At odd $`\psi`$, $`A_{-x} = -A_x`$ and $`e_0 = 0`$. At even $`\psi`$:
+
+```math
+\text{(208)}\quad e_0 - e_1 \in \mathbb Z, \qquad \sum_{g \in (\mathbb Z/p)^\times} (e_g - e_0)^2 = a_p(F)
+```
+
+with $`F`$ in the table of (203), so the integer function of (202) lives on the $`p + 1`$ points of $`\mathbb P^1(\mathbb F_p)`$, and (203) holds at every field and parity with one base point.
+
+| Law | $`e_0 - e_1`$ | $`F`$ |
+|---|---|---|
+| (197), $`\mathbb Q(i)`$ at even $`b`$ | $`-1`$ at $`p \equiv 5 \bmod 8`$; at $`p \equiv 1 \bmod 8`$, 0 where 2 is a fourth power mod $`p`$, else 2 | $`\frac32 E + \frac12 f_{x^3 + x} - 2 f_{x^3 + 2x}`$ |
+| (198), $`\mathbb Q(\sqrt{-3})`$ | 0 where 2 is a cube mod $`p`$, else 1 | $`\frac23 (E - f_{27a})`$ |
+| (200), $`\mathbb Q(\sqrt{-2})`$ at odd $`b`$ | 2 at $`p \equiv 3 \bmod 8`$; at $`p \equiv 1 \bmod 8`$, 0 at $`p = x^2 + 32y^2`$, else $`-4`$ | $`6E + 2 f_{x^3 - x} - 8 f_{x^3 - 4x^2 + 2x}`$ |
+| (199), $`d = 7`$ | 0 | $`2(E - f_{49a})`$ |
+
+- $`e_0 - e_1`$ is fixed by the Frobenius of $`p`$ in the ring class field of discriminant $`-256`$, $`-108`$ and $`-128`$: $`p = x^2 + 64y^2`$, $`x^2 + 27y^2`$ and $`x^2 + 32y^2`$.
+- At $`d = 7`$, $`e_0 = e_1`$: the theta series of $`k \equiv l`$ and $`p \mid k`$, the forms $`2x^2 + 2pxy + p^2y^2`$ and $`x^2 + p^2y^2`$, differ but agree at the CM point. So (203) at $`d = 7`$, and (207) there, already used $`e_0`$.
+- Over $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-3})`$ both parities come from one $`b`$. Their sums add up to one curve: $`2\,\#E(\mathbb F_p)`$ with $`E: y^2 = x^3 + 2x`$ over $`\mathbb Q(i)`$, and $`\frac43\, \#E(\mathbb F_p)`$ with $`E`$ = 27a over $`\mathbb Q(\sqrt{-3})`$.
+- $`F`$ has $`a_1 = 0`$ and only forms of Atkin–Lehner sign $`-1`$, as in (203), but at $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-2})`$ it takes forms of level 32 and 64 into level 256.
+- [cyclotomic.py](../laws/cyclotomic.py), run by the four scripts of (197)–(200), tests $`e_0 - e_1`$ and the rule at every prime: $`e_0 - e_1`$ is an integer, with the value of the table, at all 210, 115 and 144 primes over $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(\sqrt{-2})`$, and is 0 at all 568 cases at $`d = 7`$. With 3 for 2 the rule holds at 158 of 210 and 68 of 115, and with $`x^2 + 64y^2`$ for $`x^2 + 32y^2`$ at 110 of 144. With $`A_0 \vartheta_1/Q`$ for $`e_0`$, $`e_0 - e_1`$ is an integer at none. (203) on $`e - e_0`$ fits exactly at 210, 115 and 144 primes; with $`e - e_1`$, without the forms of sign $`-1`$, or moved to the next prime, it has no fit.
+
 ## Sources
 
-(201)–(207) are checked only, and no source found gives them. The nearest published results are those of Cohen and Zagier on $`B_\chi = A_\chi A_{\bar\chi}`$, $`A_\chi = \theta_\chi/\eta^{1+2\epsilon}`$ at $`\tau = ip`$, and [Bengoechea](https://arxiv.org/abs/1409.7214), who proves by Shimura reciprocity that the $`B_\chi(ip)`$ of order $`m`$ form one Galois orbit over a ring class field. There $`\theta_\chi(i)\, \theta_{\bar\chi}(i) = \lvert \theta_\chi(i) \rvert^2`$. Here $`\tau`$ is not on the imaginary axis, $`\vartheta_{\bar\psi} \ne \bar\vartheta_\psi`$, and the quotient by $`Q`$ falls to $`\mathbb Q(\zeta_m)^+`$. The group-ring elements with integer coefficients that interpolate twisted $`L`$-values are [Mazur and Tate's](https://www.arxiv.org/pdf/2511.07203), built from modular symbols; $`e`$ is built from theta values at one CM point.
+(201)–(208) are checked only, and no source found gives them. The nearest published results are those of Cohen and Zagier on $`B_\chi = A_\chi A_{\bar\chi}`$, $`A_\chi = \theta_\chi/\eta^{1+2\epsilon}`$ at $`\tau = ip`$, and [Bengoechea](https://arxiv.org/abs/1409.7214), who proves by Shimura reciprocity that the $`B_\chi(ip)`$ of order $`m`$ form one Galois orbit over a ring class field. There $`\theta_\chi(i)\, \theta_{\bar\chi}(i) = \lvert \theta_\chi(i) \rvert^2`$. Here $`\tau`$ is not on the imaginary axis, $`\vartheta_{\bar\psi} \ne \bar\vartheta_\psi`$, and the quotient by $`Q`$ falls to $`\mathbb Q(\zeta_m)^+`$. The group-ring elements with integer coefficients that interpolate twisted $`L`$-values are [Mazur and Tate's](https://www.arxiv.org/pdf/2511.07203), built from modular symbols; $`e`$ is built from theta values at one CM point.
 
 (203) has the shape of a reciprocity formula: a moment over the characters mod $`p`$ equals the Hecke eigenvalues at $`p`$ of a fixed level. The known exact formulas of that shape are for $`L`$-values: Conrey and Young's twisted second moment of Dirichlet $`L`$-functions, [Bui's](https://arxiv.org/abs/0903.4003) for weight-2 forms, and [Dasgupta, Khan and Tang's](https://arxiv.org/abs/2508.12401) first moment of $`GL(2)`$ $`L`$-functions twisted by Dirichlet characters. Gross (Heights and the special values of $`L`$-series, 1987) shows that $`\sum_m \langle e_D, T_m e_D \rangle q^m`$ is a weight-2 form of prime level whose cusp part is weighted by $`L(f, 1)\, L(f \otimes \varepsilon_D, 1)`$. None of them is about theta values or gives (203).
 

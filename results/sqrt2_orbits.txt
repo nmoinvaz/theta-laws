@@ -3,7 +3,8 @@ primes below 2,000, every order:
   θ, b odd: 1019 orbits, 1003 nonzero; (200) at 1003; T below 10⁷ an integer at 501; T > 0 at 494; controls: λ̄ 0 of 1003, the other unit 0 of 319
     (201): β real at 1003 of 1003; in Z[ζ_m]⁺ at 597 of the 597 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 0 of 333
     (202): e integral at 144 of 144 n and b, every e_g even at 144; max |e_g|: 2 at 77, 4 at 67; |e_1| the max at 0; control |β| for β 0 of 144
-    (203): no exact fit at level 64 over 144 primes
+    (208): e_0 − e_1 an integer at 144 of 144, e_0 = 2·A_0·ϑ_1/Q the lattice p | k; values -4: 38, 0: 30, 2: 76; as 2 at p ≡ 3 mod 8; 0 at p = x² + 32y², else −4, at p ≡ 1 mod 8 at 144; controls: A_0·ϑ_1/Q − e_1 an integer at 0, x² + 64y² for x² + 32y² at 110
+    (203): Σ e² = c·(p + 1) + cusp part exactly at 144 of 144 primes, level 256 and the levels dividing it, c = 6; orbits (level: dim, w): 32.1: (1, -1) λ ≠ 0, 128.1: (1, -1) λ = 0, 128.3: (1, -1) λ = 0, 256.1: (1, -1) λ ≠ 0, 256.2: (1, +1) λ = 0, 256.3: (1, -1) λ = 0, 256.5: (2, -1) λ = 0, 4 left out as combinations; a_1 = c + Σ Tr λ_f = 0; λ: 32.1: 2, 256.1: -8; controls: without the w = −1 forms no fit, Σ e² moved to the next prime no fit, e − e_1 for e − e_0 no fit
     (206): |e − e_1| at g = a/c, a/c in 1/1, 2/1, 3/1, 4/1, 2/3, 3/4, 2/5, over 966 cases: one value per class of λ mod 4(a² + c²) at 233 of the 233 classes met at two primes or more; control with a² + c² + 1: one value at 70 of 218
   ϑ, b odd: 519 orbits, 505 nonzero; (200) at 505; T below 10⁷ an integer at 183; T > 0 at 266; controls: λ̄ 0 of 505, the other unit 0 of 108
     (201): β real at 505 of 505; in Z[ζ_m]⁺ at 229 of the 229 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 1 of 153

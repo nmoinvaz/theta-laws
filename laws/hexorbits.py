@@ -27,7 +27,7 @@ every m ≤ 54; S an integer wherever it is below 10⁹, and B = √S and T wher
 Controls, counted where they predict a different value: π_p for π̄_p; f_p of χ̄_p, Σ 6·(1 − ⟨a_p·h/m_p⟩); ε_ψ = 1 at
 odd |G|; the symbol turned, (n₁/n₂); n₁ the primes where ψ_p has order m. For (198): Π for Π̄.
 
-Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (198) lies in Z[ζ_m]⁺, and laws (202), (203), (205) and (206) on their
+Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (198) lies in Z[ζ_m]⁺, and laws (202), (203), (205), (206) and (208) on their
 character transform e are checked on the same range by cyclotomic.py.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/hexorbits.py
@@ -100,12 +100,13 @@ def run(ps):
         x, y = primary(p)
         pib.append(-(x + y * W.conjugate()))
     powers = [[pow(root(p, (-w1 * w1) % p), e, p) for e in range(p - 1)] for p in ps]
-    U = {}
+    U, A0 = {}, {}
     for parity, arr in ((0, th), (1, va)):
         grid = np.zeros(tuple(ps), dtype=complex)
         for k in range(n):
             grid[tuple(k % p for p in ps)] = arr[k]
         U[parity] = math.prod(p - 1 for p in ps) * np.fft.ifftn(grid[np.ix_(*powers)])
+        A0[parity] = grid[(0,) * len(ps)]
     w = len(ps)
     top_m = None if w == 1 else TOP_M
     divs = [[d for d in range(2, p) if (p - 1) % d == 0] for p in ps]
@@ -115,7 +116,8 @@ def run(ps):
         if w == 1:
             p = ps[0]
             beta = [U[par][(j,)] * U[par][((-j) % (p - 1),)] / q for j in range(p - 1)]
-            cyclotomic.ring(c, (w, f"ring {par}"), beta, p, par)
+            rule = (0 if pow(2, (p - 1) // 3, p) == 1 else 1, 0 if pow(3, (p - 1) // 3, p) == 1 else 1)
+            cyclotomic.ring(c, (w, f"ring {par}"), beta, p, par, None if par else 2 * A0[0] * U[0][(0,)] / q, rule)
             if par:
                 x, y = primary(p)
                 cyclotomic.first(c, (w, f"ring {par}"), beta, p, cyclotomic.kappa(y - 2 * x, y),
@@ -244,6 +246,8 @@ def main():
             t = Counter({k[2]: v for k, v in tot.items() if k[0] == w and k[1] == f"ring {par}"})
             print(f"  {name} ψ, with Q/3: " + cyclotomic.ring_report(t, "e" if w == 1 else "D"))
             if w == 1:
+                if not par:
+                    print("    " + cyclotomic.p1_report(t, "0 where 2 is a cube mod p, else 1", "3 for 2"))
                 print("    " + cyclotomic.moment(t, 27))
                 if par:
                     print("    " + cyclotomic.first_report(t, "κ(λ), λ = −(x + y·ζ₃⁻¹) of q", "λ̄ for λ"))

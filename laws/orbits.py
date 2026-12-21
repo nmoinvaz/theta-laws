@@ -30,7 +30,7 @@ Controls, counted where they predict a different value: π̄_p for π_p; s_ψ = 
 n_o the primes where ψ_p has 2-power order at least 8; s_ψ = −1 at every m divisible by 8; e_p of χ̄_p for χ_p,
 Σ 4·⟨a_p·c/m_p⟩. For (197): Π̄ for Π; the ζ₈ power of the other parity of b; Y over every p at 4 | m.
 
-Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (197) lies in Z[ζ_m]⁺, and laws (202), (203), (205) and (206) on their
+Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (197) lies in Z[ζ_m]⁺, and laws (202), (203), (205), (206) and (208) on their
 character transform e are checked on the same range by cyclotomic.py. For (202), Q takes Y over the p
 where ψ_p is even, and the sign (−1)^((p−1)(q−1)/16) for each pair p, q with ψ_p and ψ_q odd; the Y of (197),
 without the sign, is the control.
@@ -126,6 +126,7 @@ def run(ps):
             W = np.zeros(tuple(ps), dtype=complex)
             np.add.at(W, res, 0.5 * wt * base)
             S[parity] = math.prod(p - 1 for p in ps) * np.fft.ifftn(W[np.ix_(*powers)])
+        A0 = W[(0,) * w]
         if b % 2 == 0:
             beta = np.zeros(tuple(p - 1 for p in ps), dtype=complex)
             old = np.zeros(tuple(p - 1 for p in ps), dtype=complex)
@@ -142,7 +143,10 @@ def run(ps):
             for par in (1, 0):
                 tag = "" if par else ", even ψ"
                 if w == 1:
-                    cyclotomic.ring(c, (line + tag, w), list(beta), ps[0], par)
+                    e0 = None if par else 2 * A0 * beta[(0,)] / S[0][(0,)]
+                    p = ps[0]
+                    rule = tuple(-1 if p % 8 == 5 else 0 if pow(a, (p - 1) // 4, p) == 1 else 2 for a in (2, 3))
+                    cyclotomic.ring(c, (line + tag, w), list(beta), p, par, e0, rule)
                     cyclotomic.ring(c, (line + tag + ", Y of (197)", w), list(old), ps[0], par)
                 else:
                     cyclotomic.ring_composite(c, (line + tag, w), beta, ps, par)
@@ -298,7 +302,9 @@ def main():
                     t = Counter({key[2]: v for key, v in tot.items() if key[0] == line + tag and key[1] == w})
                     print(f"    b even{tag}: " + cyclotomic.ring_report(t, "e" if w == 1 else "D"))
                     if w == 1 and tag == ", even ψ":
-                        print("    " + cyclotomic.moment(t, 64))
+                        print("    " + cyclotomic.p1_report(t, "−1 at p ≡ 5 mod 8; 0 where 2 is a fourth power mod p, "
+                                                              "else 2, at p ≡ 1 mod 8", "3 for 2"))
+                        print("    " + cyclotomic.moment(t, 256, old=True))
 
 
 if __name__ == "__main__":

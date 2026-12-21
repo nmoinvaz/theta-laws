@@ -20,7 +20,7 @@ primes at m ≤ 48; every b; T an integer wherever it is below 10⁷.
 Controls, counted where they predict a different value: λ̄ for λ; ϖ̄ for ϖ and ζ₈^(−χ₋₄(b)) at d = 7; ζ₈^b for
 ζ₈^(b + 2) at the inert d.
 
-Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (199) lies in Z[ζ_m]⁺, and laws (202), (203), (205) and (206) on their
+Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (199) lies in Z[ζ_m]⁺, and laws (202), (203), (205), (206) and (208) on their
 character transform e at a prime are checked on the same range by cyclotomic.py; law (204), |e| as a function on the
 supersingular j mod d, and law (207), e mod √−d as the Eisenstein series of weight (d + 1)/2 at the curves isogenous
 to j = 1728, by supersingular.py at the n below its TOP_P.
@@ -118,7 +118,7 @@ def check(job):
         if len(ps) == 1:
             p = ps[0]
             beta = [TH[(j,)] * TH[((-j) % (p - 1),)] / Q for j in range(p - 1)]
-            r = cyclotomic.ring(c, (d, 1), beta, p, want)
+            r = cyclotomic.ring(c, (d, 1), beta, p, want, 2 * grid[(0,)] * TH[(0,)] / Q if d == 7 else None)
             if r is not None and p < supersingular.TOP_P:
                 at = {x: r[i] for i, x in enumerate(powers[0])}
                 c[(d, 1, ("207", (p,), u, t, tuple(at[g] for g in range(1, p))))] += 1
@@ -204,7 +204,7 @@ def main():
             what = "primes, every order" if w == 1 else f"n < {TOP_PAIR:,} with two primes, m ≤ {TOP_M}"
             names = sorted(k for k in t if isinstance(k, str))
             ctl = "; ".join(f"{key[:-2]} {t[key[:-2]]} of {t[key]}" for key in names
-                            if key.endswith(" n") and key != "n" and key[:3] not in ("201", "202", "205"))
+                            if key.endswith(" n") and key != "n" and key[:3] not in ("201", "202", "205", "208"))
             print(f"d = {d}, {what}: {t['n']} orbits, {t['nz']} nonzero; (199) at {t['law']}; T below 10⁷ an integer "
                   f"at {t['tested']}; T > 0 at {t['T>0']}; controls: {ctl}")
             print("  " + cyclotomic.report(t))
@@ -214,6 +214,7 @@ def main():
                 print("  " + cyclotomic.moment(t, LEVEL[d]))
                 if d == 7:
                     print("  " + cyclotomic.conductor_report(t, "(u/7)·(e − e_1)"))
+                    print("  " + cyclotomic.p1_report(t))
                 else:
                     print("  " + cyclotomic.first_report(t, f"s·{M[d]}·κ(λ), s = {1 if (d + 1) // 4 % 4 == 1 else -1}",
                                                          "λ̄ for λ"))
