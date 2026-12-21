@@ -1,6 +1,6 @@
 # Hopkins's sum at several primes
 
-Notation is on [notation.md](notation.md), and what is proved, what is checked, the controls and the scripts are on [status3.md](status3.md). The setting is that of Hopkins's sum: (53) on [cm.md](cm.md), and (215)–(225) on [inert-2.md](inert-2.md#hopkinss-sum), at the six fields $`d = 7`$, 11, 19, 43, 67 and 163.
+Notation is on [notation.md](notation.md), and what is proved, what is checked, the controls and the scripts are on [status3.md](status3.md). The setting is that of Hopkins's sum: (53) on [cm.md](cm.md), and (215)–(225) on [inert-2.md](inert-2.md#hopkinss-sum), at the six fields $`d = 7`$, 11, 19, 43, 67 and 163. (233) and (234) carry the classes of discriminant $`-dp`$ of (219) to several primes.
 
 ## Two primes
 
@@ -84,3 +84,28 @@ The relation in (230) is one case of a reciprocity law for the generators that $
 - $`\pi^*_{\mathfrak n}`$ is the generator of $`\mathfrak n`$ normalized as in (230). The product of the normalized generators of the two primes, the control, holds at 1,025 of the 1,683 cases with $`\ell \nmid U(N)`$, so the normalization is of the generator of $`\mathfrak n`$ itself, not multiplicative.
 - Where all three primes are $`3 \bmod 4`$, each gives a congruence of the first kind. Otherwise the prime $`3 \bmod 4`$ gives one of the first kind and the other two give the second.
 - [hopkins_congruence3.py](../laws/hopkins_congruence3.py) sums over the points of order $`n = N/\ell`$ on $`E[\mathfrak n]`$ mod $`\ell`$, at every $`N`$ below 400,000 with $`\ell \le 1{,}200`$ and $`N/\ell \le 1{,}500`$. That is 3,886 cases at $`d = 7`$, 11, 19, 43 and 67. (231) holds at all 1,723 congruences of the first kind and all 1,738 of the second, 124 of them with $`\ell \mid U(N)`$. With $`\bar\pi_{\mathfrak n}`$ for $`\pi_{\mathfrak n}`$, the control, the first kind holds at 15 of 1,654. It skips 1,123 where Frobenius does not separate a pair of lines. The forms came from (228) and (230), with the two normalizations of the second kind tried on 405 cases. No source found gives (231).
+
+## Discriminant −dN
+
+(219) and (220) carry to a conductor of several primes with $`N \equiv 1 \pmod 4`$, over the classes of discriminant $`-dN`$. In the setting of (219), let $`p_1, \ldots, p_n`$ be distinct primes split in $`K`$ with $`N = p_1 \cdots p_n \equiv 1 \pmod 4`$, $`\mathfrak N = \mathfrak p_1 \cdots \mathfrak p_n`$ and $`\varphi = \psi\, (\cdot/\mathfrak N)`$. Let $`b`$ be odd with $`b \equiv s_i \pmod{p_i}`$, $`d \mid b`$ and $`b^2 \equiv -d \pmod{4dN}`$, $`\tau = (-b + \sqrt{-d})/(2dN)`$, and $`\theta_Q(\tau)`$ over the classes of discriminant $`-dN`$. With $`A = [d, d, (d + N)/4]`$ and $`\chi`$ as in (220), $`\kappa = 1`$ at $`d = 7`$ and $`-1`$ where 2 is inert, and $`(\sqrt{-d}/\mathfrak N) = \prod_i (\sqrt{-d}/\mathfrak p_i)`$:
+
+```math
+\text{(233)}\quad L(\varphi, 1) = \frac{\pi}{\sqrt{dN}}\; \overline{\sum_Q \theta_Q(\tau)}, \qquad |\theta_Q(\tau)| = c_Q\, (dN)^{1/4}\, |\eta(z_d)|^2, \qquad \theta_{QA}(\tau) = \kappa \Bigl(\frac{\sqrt{-d}}{\mathfrak N}\Bigr) \chi(Q)\, \theta_Q(\tau)
+```
+
+- The first equation is Hecke's, proved as in (219): on $`\beta = n + m\omega_b`$ the character of $`\varphi`$ mod $`\sqrt{-d}\, \mathfrak N`$ is $`\chi_{-dN}(n)`$. The rest is checked only: the ratios are real, and the $`c_Q`$ are integers with the values of (215).
+- At $`n = 1`$ it is (219) and (220). There $`8 \mid h(-dp)`$ exactly where $`(-d/p)_4 = 1`$ ([arXiv 2106.04309](https://arxiv.org/abs/2106.04309)), and $`(-d/p)_4 = (\sqrt{-d}/\mathfrak p)`$, so the $`\varepsilon`$ of (220) is $`\kappa (\sqrt{-d}/\mathfrak p)`$. This is the form that continues: the rule of (220) through $`h(-dN)`$, the control, holds at 18,928 of the 37,897 cases with two to four primes.
+- At $`p \equiv q \equiv 3 \pmod 4`$ the fit gave $`-\kappa\, (\psi(\mathfrak p)/\mathfrak q)(\psi(\mathfrak q)/\mathfrak p)`$, which (232) turns into $`\kappa (\sqrt{-d}/\mathfrak N)`$.
+
+For $`m \mid N`$ let $`A_m = [m, m, (m + dN/m)/4]`$, $`\mathfrak m`$ and $`\mathfrak n`$ the parts of $`\mathfrak N`$ over $`m`$ and $`N/m`$, and $`\psi(\bar{\mathfrak m}) = \prod \psi(\bar{\mathfrak p}_i)`$ over $`p_i \mid m`$, with $`\psi(\mathfrak p)`$ as in (232). Where $`\theta_{Q_0}(\tau) \ne 0`$,
+
+```math
+\text{(234)}\quad \theta_{A_m}(\tau) = \kappa_m \Bigl(\frac{\psi(\bar{\mathfrak m})}{\mathfrak n}\Bigr) \Bigl(\kappa \Bigl(\frac{\sqrt{-d}}{\mathfrak m}\Bigr)\Bigr)^{[m \equiv 1 \ (4)]} \frac{c(\Lambda_{A_m})}{c(\Lambda_{Q_0})}\, \theta_{Q_0}(\tau), \qquad \kappa_m = \begin{cases} -1 & 2 \text{ inert},\ \psi(\mathfrak m) \equiv 1 \pmod 2 \\ 1 & \text{otherwise} \end{cases}
+```
+
+- The $`2^n`$ classes $`A_m`$ are those of order dividing 2, with $`A_1 = Q_0`$, $`A_N = A`$ and $`A_{N/m} = A A_m`$. At $`m = N`$, (234) is the pairing of (233) at $`Q_0`$.
+- Where 2 is inert, $`c(\Lambda_{A_m}) = 0`$ exactly where $`\bar\pi_{\mathfrak m} \pi_{\mathfrak n} \equiv 1 \pmod 2`$, and it is $`c_2`$ otherwise, as in (229). So $`c(\Lambda_{Q_0}) = c(\Lambda_A) = 0`$ exactly where $`\pi_{\mathfrak N} \equiv 1 \pmod 2`$.
+- (229) is the same formula at $`N \equiv 3 \pmod 4`$, over the classes of discriminant $`-N`$, with $`m \equiv 3 \pmod 4`$. By (232) the formula at $`N/m \equiv 1 \pmod 4`$ agrees with it at two primes.
+- (233) and (234) came from two primes below 60,000. A search over products of up to four symbols gave $`\varepsilon`$ and the signs of $`A_p`$ and $`A_q`$ at every case, in each residue class mod 4 and field. In the form of (234) they then held at every class at three and four primes.
+- [hopkins_dn.py](../laws/hopkins_dn.py) covers every such $`N`$ with two primes below 200,000, three below 1,000,000 and four below 6,000,000: 54,718 cases, 18,353, 21,053 and 15,312 of them. At the 4,366 below 40,000 it computes all 1,584,472 classes, and (233) holds at every case and class. With $`\kappa`$ alone, the control, the pairing holds at 618,006 of the 1,229,244 nonzero classes.
+- Every $`c(\Lambda_{A_m})`$ is 0 or $`c_2`$, at 486,828 classes. The zero rule holds at all 408,130 where 2 is inert, and with $`\pi_{\mathfrak m} \pi_{\mathfrak n}`$, the control, at 222,876. (234) holds at the 9,058 signs of the fit and at all 194,387 held out: 20,887 at two primes, 70,419 at three and 103,081 at four. Without the factor of $`\sqrt{-d}`$, the control, it holds at 150,554 of 203,445. No source found gives (233) or (234).

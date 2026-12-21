@@ -1,0 +1,92 @@
+# N = p_1 ⋯ p_n ≡ 1 mod 4: n = 2 below 200,000, 3 below 1,000,000, 4 below 6,000,000; all classes below 40,000; fit at n = 2 below 60,000
+d = 7, n = 2: 2483 cases, 7449 ambiguous classes besides Q₀
+  (233) at 464 cases with every class: L at 464; 86208 classes, c an integer at 86208, real ratios at 86208; pairing at 86208 of 86208, with κ alone (control) at 44632
+  c in {0, c₂} at 9932 of 9932; zero rule for Q₀ at 2483 of 2483
+  (234) fit: 2109 of 2109
+  (234) held out: 5340 of 5340
+  (234) without the √−d factor (control): 5212; at A, the ε of (220) through h(−dN) (control) at 1228 of 2483
+d = 7, n = 3: 1573 cases, 11011 ambiguous classes besides Q₀
+  (233) at 20 cases with every class: L at 20; 4416 classes, c an integer at 4416, real ratios at 4416; pairing at 4416 of 4416, with κ alone (control) at 1856
+  c in {0, c₂} at 12584 of 12584; zero rule for Q₀ at 1573 of 1573
+  (234) held out: 11011 of 11011
+  (234) without the √−d factor (control): 8135; at A, the ε of (220) through h(−dN) (control) at 796 of 1573
+d = 7, n = 4: 368 cases, 5520 ambiguous classes besides Q₀
+  c in {0, c₂} at 5888 of 5888; zero rule for Q₀ at 368 of 368
+  (234) held out: 5520 of 5520
+  (234) without the √−d factor (control): 4064; at A, the ε of (220) through h(−dN) (control) at 183 of 368
+d = 11, n = 2: 4047 cases, 12141 ambiguous classes besides Q₀
+  (233) at 991 cases with every class: L at 991; 213984 classes, c an integer at 213984, real ratios at 85654; pairing at 85654 of 85654, with κ alone (control) at 42732
+  c in {0, c₂} at 16188 of 16188; zero rule for Q₀ at 4047 of 4047; for A_m at 12141, with π_𝔪 π_𝔫 (control) at 7341
+  (234) fit: 2021 of 2021
+  (234) held out: 3654 of 3654
+  (234) without the √−d factor (control): 3851; at A, the ε of (220) through h(−dN) (control) at 1327 of 2683
+d = 11, n = 3: 7125 cases, 49875 ambiguous classes besides Q₀
+  (233) at 241 cases with every class: L at 241; 50560 classes, c an integer at 50560, real ratios at 20306; pairing at 20306 of 20306, with κ alone (control) at 11034
+  c in {0, c₂} at 57000 of 57000; zero rule for Q₀ at 7125 of 7125; for A_m at 49875, with π_𝔪 π_𝔫 (control) at 27071
+  (234) held out: 21878 of 21878
+  (234) without the √−d factor (control): 16601; at A, the ε of (220) through h(−dN) (control) at 2393 of 4762
+d = 11, n = 4: 6908 cases, 103620 ambiguous classes besides Q₀
+  (233) at 12 cases with every class: L at 12; 3232 classes, c an integer at 3232, real ratios at 1316; pairing at 1316 of 1316, with κ alone (control) at 840
+  c in {0, c₂} at 110528 of 110528; zero rule for Q₀ at 6908 of 6908; for A_m at 103620, with π_𝔪 π_𝔫 (control) at 55060
+  (234) held out: 44893 of 44893
+  (234) without the √−d factor (control): 34722; at A, the ε of (220) through h(−dN) (control) at 2326 of 4621
+d = 19, n = 2: 4225 cases, 12675 ambiguous classes besides Q₀
+  (233) at 876 cases with every class: L at 876; 254352 classes, c an integer at 254352, real ratios at 169456; pairing at 169456 of 169456, with κ alone (control) at 84690
+  c in {0, c₂} at 16900 of 16900; zero rule for Q₀ at 4225 of 4225; for A_m at 12675, with π_𝔪 π_𝔫 (control) at 7747
+  (234) fit: 1813 of 1813
+  (234) held out: 4164 of 4164
+  (234) without the √−d factor (control): 3866; at A, the ε of (220) through h(−dN) (control) at 1390 of 2817
+d = 19, n = 3: 6379 cases, 44653 ambiguous classes besides Q₀
+  (233) at 198 cases with every class: L at 198; 60640 classes, c an integer at 60640, real ratios at 40488; pairing at 40488 of 40488, with κ alone (control) at 21318
+  c in {0, c₂} at 51032 of 51032; zero rule for Q₀ at 6379 of 6379; for A_m at 44653, with π_𝔪 π_𝔫 (control) at 23915
+  (234) held out: 19247 of 19247
+  (234) without the √−d factor (control): 13994; at A, the ε of (220) through h(−dN) (control) at 2109 of 4205
+d = 19, n = 4: 5546 cases, 83190 ambiguous classes besides Q₀
+  (233) at 8 cases with every class: L at 8; 2944 classes, c an integer at 2944, real ratios at 1974; pairing at 1974 of 1974, with κ alone (control) at 792
+  c in {0, c₂} at 88736 of 88736; zero rule for Q₀ at 5546 of 5546; for A_m at 83190, with π_𝔪 π_𝔫 (control) at 44330
+  (234) held out: 36111 of 36111
+  (234) without the √−d factor (control): 27672; at A, the ε of (220) through h(−dN) (control) at 1849 of 3707
+d = 43, n = 2: 3340 cases, 10020 ambiguous classes besides Q₀
+  (233) at 681 cases with every class: L at 681; 317208 classes, c an integer at 317208, real ratios at 272066; pairing at 272066 of 272066, with κ alone (control) at 134958
+  c in {0, c₂} at 13360 of 13360; zero rule for Q₀ at 3340 of 3340; for A_m at 10020, with π_𝔪 π_𝔫 (control) at 6276
+  (234) fit: 1444 of 1444
+  (234) held out: 3340 of 3340
+  (234) without the √−d factor (control): 3131; at A, the ε of (220) through h(−dN) (control) at 1107 of 2210
+d = 43, n = 3: 3635 cases, 25445 ambiguous classes besides Q₀
+  (233) at 79 cases with every class: L at 79; 36656 classes, c an integer at 36656, real ratios at 31394; pairing at 31394 of 31394, with κ alone (control) at 15058
+  c in {0, c₂} at 29080 of 29080; zero rule for Q₀ at 3635 of 3635; for A_m at 25445, with π_𝔪 π_𝔫 (control) at 13983
+  (234) held out: 11100 of 11100
+  (234) without the √−d factor (control): 8106; at A, the ε of (220) through h(−dN) (control) at 1213 of 2390
+d = 43, n = 4: 1956 cases, 29340 ambiguous classes besides Q₀
+  c in {0, c₂} at 31296 of 31296; zero rule for Q₀ at 1956 of 1956; for A_m at 29340, with π_𝔪 π_𝔫 (control) at 15984
+  (234) held out: 12993 of 12993
+  (234) without the √−d factor (control): 9862; at A, the ε of (220) through h(−dN) (control) at 671 of 1317
+d = 67, n = 2: 2843 cases, 8529 ambiguous classes besides Q₀
+  (233) at 560 cases with every class: L at 560; 323520 classes, c an integer at 323520, real ratios at 294232; pairing at 294232 of 294232, with κ alone (control) at 152270
+  c in {0, c₂} at 11372 of 11372; zero rule for Q₀ at 2843 of 2843; for A_m at 8529, with π_𝔪 π_𝔫 (control) at 5331
+  (234) fit: 1215 of 1215
+  (234) held out: 2888 of 2888
+  (234) without the √−d factor (control): 2666; at A, the ε of (220) through h(−dN) (control) at 949 of 1905
+d = 67, n = 3: 2086 cases, 14602 ambiguous classes besides Q₀
+  (233) at 24 cases with every class: L at 24; 14832 classes, c an integer at 14832, real ratios at 13592; pairing at 13592 of 13592, with κ alone (control) at 10730
+  c in {0, c₂} at 16688 of 16688; zero rule for Q₀ at 2086 of 2086; for A_m at 14602, with π_𝔪 π_𝔫 (control) at 7970
+  (234) held out: 6403 of 6403
+  (234) without the √−d factor (control): 4413; at A, the ε of (220) through h(−dN) (control) at 682 of 1389
+d = 67, n = 4: 532 cases, 7980 ambiguous classes besides Q₀
+  c in {0, c₂} at 8512 of 8512; zero rule for Q₀ at 532 of 532; for A_m at 7980, with π_𝔪 π_𝔫 (control) at 4346
+  (234) held out: 3555 of 3555
+  (234) without the √−d factor (control): 2483; at A, the ε of (220) through h(−dN) (control) at 152 of 359
+d = 163, n = 2: 1415 cases, 4245 ambiguous classes besides Q₀
+  (233) at 212 cases with every class: L at 212; 215920 classes, c an integer at 215920, real ratios at 208142; pairing at 208142 of 208142, with κ alone (control) at 97096
+  c in {0, c₂} at 5660 of 5660; zero rule for Q₀ at 1415 of 1415; for A_m at 4245, with π_𝔪 π_𝔫 (control) at 2563
+  (234) fit: 456 of 456
+  (234) held out: 1501 of 1501
+  (234) without the √−d factor (control): 1286; at A, the ε of (220) through h(−dN) (control) at 451 of 933
+d = 163, n = 3: 255 cases, 1785 ambiguous classes besides Q₀
+  c in {0, c₂} at 2040 of 2040; zero rule for Q₀ at 255 of 255; for A_m at 1785, with π_𝔪 π_𝔫 (control) at 945
+  (234) held out: 780 of 780
+  (234) without the √−d factor (control): 484; at A, the ε of (220) through h(−dN) (control) at 101 of 174
+d = 163, n = 4: 2 cases, 30 ambiguous classes besides Q₀
+  c in {0, c₂} at 32 of 32; zero rule for Q₀ at 2 of 2; for A_m at 30, with π_𝔪 π_𝔫 (control) at 14
+  (234) held out: 9 of 9
+  (234) without the √−d factor (control): 6; at A, the ε of (220) through h(−dN) (control) at 1 of 1
