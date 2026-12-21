@@ -1,4 +1,4 @@
-"""Laws 219–221: Hopkins's sum at p ≡ 1 mod 4, over the classes of discriminant −dp.
+"""Laws 219–222 and 225: Hopkins's sum at p ≡ 1 mod 4, over the classes of discriminant −dp.
 
 In the setting of (58): d = 7, 11, 19, 43, 67, 163, p ≡ 1 mod 4 split in K = Q(√−d), 𝔭 = (p, z_d − r), s ≡ √−d mod 𝔭,
 and φ = ψ·(·/𝔭) of conductor √−d 𝔭. Let b be odd with b ≡ s mod p and b² ≡ −d mod 4dp, τ = (−b + √−d)/(2dp), and
@@ -20,10 +20,13 @@ and where 8 | h(−7p), with B a class with B² = A,
     (222) θ_B(τ) = (−1)^(h/8) (λ/𝔭) (s/𝔭)₄ θ_Q0(τ)
 
 so that v₂(W) = 1 where (s/𝔭) = −1, and v₂(W) = 2 where (s/𝔭) = 1 and (λ/𝔭)(s/𝔭)₄ = −1. At d = 11, 19 and 67,
-v₂(W) = 2 exactly where 8 ∤ h(−dp) and p ≠ x² + dy².
+v₂(W) = 2 exactly where 8 ∤ h(−dp) and p ≠ x² + dy². At the inert d the zeros are counted by the ternary of (215):
+
+    (225) #{Q : θ_Q(τ) = 0} = ½ #{(y, w, z) : (2y + w)² + d w² + d z² = dp}
+                           = ½ #{(x, w, z) : w² + z² + d x² = p, w ≡ x mod 2}
 
 Controls: for (219), the same classes at the Heegner point (−t + √−d)/(2p) of level p; for (220), χ dropped; for
-(221), +(λ/𝔭); for (222), (−1)^(h/8) dropped.
+(221), +(λ/𝔭); for (222), (−1)^(h/8) dropped; for (225), the factor ¼ of (215).
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/hopkins_dp.py [--max 3000] [--max7 9000]
 """
@@ -137,6 +140,11 @@ def job(args):
         o["v2(W) = 1 iff 8 ∤ h"] += (W % 4 == 2) == (h % 8 != 0)
         rep = any(math.isqrt(p - d * y * y) ** 2 == p - d * y * y for y in range(1, math.isqrt(p // d) + 1))
         o["v2(W) = 2 rule"] += (W % 8 == 4) == (h % 8 != 0 and not rep)
+        if d != 7:
+            z = sum(cs[f] < 1e-6 for f in fs)
+            r3 = hopkins_gross.ternary(d, n)
+            o["(225)"] += 2 * z == r3
+            o["(225) control"] += 4 * z == r3
         if d == 7:
             if 7 not in heegner5.TORS:
                 heegner5.TORS[7] = heegner5.torsion(7)
@@ -209,6 +217,9 @@ def main():
         print(f"(220) d = {d}: θ_QA = ε χ(Q) θ_Q at {c['(220)']} of {c['(220) nonzero']} nonzero classes, without χ "
               f"(control) at {c['(220) control']}; ε from 8 | h(−dp) at {c['ε']} of {c['ε primes']} primes; "
               f"4 | h at {c['4 | h']}; {two}")
+        if d != 7:
+            print(f"(225) d = {d}: 2 × zeros = r(dp) at {c['(225)']} of {c['primes']} primes, 4 × zeros (control, the "
+                  f"factor of (215)) at {c['(225) control']}")
     c = tot[7]
     print(f"(221) d = 7: W^ε an integer at {c['integer']} of {c['primes']} primes; the congruence at {c['(221)']}, "
           f"with +(λ/𝔭) (control) at {c['(221) control']}; ε = (s/𝔭) at {c['ε = (s/𝔭)']}")

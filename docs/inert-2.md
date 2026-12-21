@@ -216,6 +216,17 @@ with $`c`$ of (215) on the class of $`\Lambda_Q = \mathbb Z^2 + \tau M_Q \mathbb
 - $`\Lambda_Q`$ is again a unimodular hermitian $`\mathcal O_K`$-lattice, and mod 2 its trace form is $`x' \cdot x''`$ at every class checked. So the proofs of (214) and of the modulus in (215) apply: $`c`$ is a constant of the class of $`\Lambda_Q`$, and it vanishes exactly at $`\mathcal O_K^2`$. The classes are those of (215), with its values, and so (218) holds here too.
 - Hopkins and Pacetti both need the prime to have norm $`\equiv 3 \pmod 4`$. No source found gives (219).
 
+At the inert $`d`$ the zeros are counted by the ternary form of (215), now at $`dp`$ and with $`\tfrac12`$ for $`\tfrac14`$:
+
+```math
+\text{(225)}\quad \#\{Q : \theta_Q(\tau) = 0\} = \tfrac12\, \#\{(y, w, z) \in \mathbb Z^3 : 4y^2 + 4yw + (d+1)w^2 + dz^2 = dp\} = \tfrac12\, \#\{(x, w, z) \in \mathbb Z^3 : w^2 + z^2 + dx^2 = p,\ w \equiv x \ (\mathrm{mod}\ 2)\}
+```
+
+- For the second form, $`d \mid 2y + w`$; put $`2y + w = dx`$.
+- The factor fits Gross's count with one orientation at $`d`$, which ramifies in $`\mathbb Q(\sqrt{-dp})`$, in place of the two at $`-p`$, where $`d`$ is inert and Hopkins puts $`h_R(-p)/2`$ classes over each order $`R`$. Her theorems are at $`-p`$ only, so (225) is checked, not proved.
+- (225) came from (215): the count with $`\tfrac14`$ failed, and with $`\tfrac12`$ it held at all 228 primes below 1,200. No source found gives it.
+- [hopkins_dp.py](../laws/hopkins_dp.py) checks (225) at every prime below 3,000: 99, 103, 99, 109 and 98 primes at $`d = 11`$, 19, 43, 67 and 163. With the $`\tfrac14`$ of (215), the control, it holds at none.
+
 Let $`A = [d, d, (d+p)/4]`$, the class of order 2 over $`d`$, and $`\chi(Q) = (n/d)`$ for $`n`$ prime to $`d`$ represented by $`Q`$, the genus character. Then
 
 ```math

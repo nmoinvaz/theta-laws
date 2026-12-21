@@ -3,13 +3,18 @@
 (220) d = 7: θ_QA = ε χ(Q) θ_Q at 22984 of 22984 nonzero classes, without χ (control) at 11492; ε from 8 | h(−dp) at 270 of 270 primes; 4 | h at 270; W even at 270, v₂(W) = 1 iff 8 ∤ h at 270
 (219) d = 11: 99 primes, 6032 classes; L(φ, 1) = π conj(Σ θ_Q)/√(dp) at 99, at the level-p point (control) |L| at 0; characteristic 0 at 6032; labels known from p ≡ 3 mod 4 at 6032, |θ_Q| = c of the label at 6032; 3606 zeros, θ_Q = 0 iff Λ_Q ≅ O_K² at 6032; ratios real at 2426 of 2426 nonzero
 (220) d = 11: θ_QA = ε χ(Q) θ_Q at 2426 of 2426 nonzero classes, without χ (control) at 1174; ε from 8 | h(−dp) at 97 of 97 primes; 4 | h at 99; 4 | W at 99; v₂(W) = 2 iff 8 ∤ h and p ≠ x² + dy² at 99
+(225) d = 11: 2 × zeros = r(dp) at 99 of 99 primes, 4 × zeros (control, the factor of (215)) at 0
 (219) d = 19: 103 primes, 8612 classes; L(φ, 1) = π conj(Σ θ_Q)/√(dp) at 103, at the level-p point (control) |L| at 0; characteristic 0 at 8612; labels known from p ≡ 3 mod 4 at 8612, |θ_Q| = c of the label at 8612; 2832 zeros, θ_Q = 0 iff Λ_Q ≅ O_K² at 8612; ratios real at 5780 of 5780 nonzero
 (220) d = 19: θ_QA = ε χ(Q) θ_Q at 5780 of 5780 nonzero classes, without χ (control) at 2864; ε from 8 | h(−dp) at 103 of 103 primes; 4 | h at 103; 4 | W at 103; v₂(W) = 2 iff 8 ∤ h and p ≠ x² + dy² at 103
+(225) d = 19: 2 × zeros = r(dp) at 103 of 103 primes, 4 × zeros (control, the factor of (215)) at 0
 (219) d = 43: 99 primes, 11968 classes; L(φ, 1) = π conj(Σ θ_Q)/√(dp) at 99, at the level-p point (control) |L| at 0; characteristic 0 at 11968; labels known from p ≡ 3 mod 4 at 11968, |θ_Q| = c of the label at 11968; 1694 zeros, θ_Q = 0 iff Λ_Q ≅ O_K² at 11968; ratios real at 10274 of 10274 nonzero
 (220) d = 43: θ_QA = ε χ(Q) θ_Q at 10274 of 10274 nonzero classes, without χ (control) at 5146; ε from 8 | h(−dp) at 99 of 99 primes; 4 | h at 99; 4 | W at 99
+(225) d = 43: 2 × zeros = r(dp) at 99 of 99 primes, 4 × zeros (control, the factor of (215)) at 0
 (219) d = 67: 109 primes, 17544 classes; L(φ, 1) = π conj(Σ θ_Q)/√(dp) at 109, at the level-p point (control) |L| at 0; characteristic 0 at 17544; labels known from p ≡ 3 mod 4 at 17544, |θ_Q| = c of the label at 17544; 1578 zeros, θ_Q = 0 iff Λ_Q ≅ O_K² at 17544; ratios real at 15966 of 15966 nonzero
 (220) d = 67: θ_QA = ε χ(Q) θ_Q at 15966 of 15966 nonzero classes, without χ (control) at 7962; ε from 8 | h(−dp) at 109 of 109 primes; 4 | h at 109; 4 | W at 109; v₂(W) = 2 iff 8 ∤ h and p ≠ x² + dy² at 109
+(225) d = 67: 2 × zeros = r(dp) at 109 of 109 primes, 4 × zeros (control, the factor of (215)) at 0
 (219) d = 163: 98 primes, 26468 classes; L(φ, 1) = π conj(Σ θ_Q)/√(dp) at 98, at the level-p point (control) |L| at 0; characteristic 0 at 26468; labels known from p ≡ 3 mod 4 at 26468, |θ_Q| = c of the label at 26468; 962 zeros, θ_Q = 0 iff Λ_Q ≅ O_K² at 26468; ratios real at 25506 of 25506 nonzero
 (220) d = 163: θ_QA = ε χ(Q) θ_Q at 25506 of 25506 nonzero classes, without χ (control) at 12734; ε from 8 | h(−dp) at 98 of 98 primes; 4 | h at 98; 4 | W at 98
+(225) d = 163: 2 × zeros = r(dp) at 98 of 98 primes, 4 × zeros (control, the factor of (215)) at 0
 (221) d = 7: W^ε an integer at 270 of 270 primes; the congruence at 270, with +(λ/𝔭) (control) at 13; ε = (s/𝔭) at 270
 (222) d = 7: θ_B/θ_Q0 = (−1)^(h/8) (λ/𝔭)(s/𝔭)₄ at 134 of the 134 primes with 8 | h, without (−1)^(h/8) (control) at 72; v₂(W) = 2 iff (λ/𝔭)(s/𝔭)₄ = −1 at 134
