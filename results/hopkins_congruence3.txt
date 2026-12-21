@@ -1,0 +1,7 @@
+# N = ℓ₁ℓ₂ℓ₃ below 400,000, split primes, N ≡ 3 mod 4; the congruence at each ℓ ≤ 1,200 with N/ℓ ≤ 1,500
+(231) d = 7: 365 cases; at ℓ ≡ 3 mod 4, 193 of 193 (22 with ℓ | U), π̄_𝔫 for π_𝔫 (control) at 0, 18 skipped; at ℓ ≡ 1 mod 4, 169 of 169 (12 with ℓ | U), the product of the normalized generators (control) at 157, 23 skipped
+(231) d = 11: 663 cases; at ℓ ≡ 3 mod 4, 211 of 211 (9 with ℓ | U), π̄_𝔫 for π_𝔫 (control) at 3, 166 skipped; at ℓ ≡ 1 mod 4, 258 of 258 (16 with ℓ | U), the product of the normalized generators (control) at 214, 179 skipped
+(231) d = 19: 1362 cases; at ℓ ≡ 3 mod 4, 576 of 576 (24 with ℓ | U), π̄_𝔫 for π_𝔫 (control) at 9, 303 skipped; at ℓ ≡ 1 mod 4, 506 of 506 (15 with ℓ | U), the product of the normalized generators (control) at 268, 282 skipped
+(231) d = 43: 1005 cases; at ℓ ≡ 3 mod 4, 515 of 515 (11 with ℓ | U), π̄_𝔫 for π_𝔫 (control) at 3, 45 skipped; at ℓ ≡ 1 mod 4, 541 of 541 (11 with ℓ | U), the product of the normalized generators (control) at 310, 68 skipped
+(231) d = 67: 491 cases; at ℓ ≡ 3 mod 4, 228 of 228 (3 with ℓ | U), π̄_𝔫 for π_𝔫 (control) at 0, 17 skipped; at ℓ ≡ 1 mod 4, 264 of 264 (1 with ℓ | U), the product of the normalized generators (control) at 76, 22 skipped
+(231) d = 163: 0 cases; at ℓ ≡ 3 mod 4, 0 of 0 (0 with ℓ | U), π̄_𝔫 for π_𝔫 (control) at 0, 0 skipped; at ℓ ≡ 1 mod 4, 0 of 0 (0 with ℓ | U), the product of the normalized generators (control) at 0, 0 skipped
