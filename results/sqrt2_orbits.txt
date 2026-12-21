@@ -10,26 +10,31 @@ PARI stack size set to 400000000 bytes, maximum size set to 400015360
     (202): e integral at 144 of 144 n and b, every e_g even at 144; max |e_g|: 2 at 144; |e_1| the max at 76; control |β| for β 0 of 144
 PARI stack size set to 400000000 bytes, maximum size set to 400015360
     (203): Σ e² = c·(p + 1) + cusp part exactly at 144 of 144 primes, level 64, c = 2; orbits (dim, w): (1, -1) λ ≠ 0; a_1 = c + Σ Tr λ_f = 0; so Σ e² = 2·(p + 1 − a_p); controls: without the w = −1 forms no fit, Σ e² moved to the next prime no fit
+    (205): e_1 = 0 at even y, else ±2·χ₋₄(xy) at 144 of 144, zero at 68; control, λ̄ for λ: 0 of 76 nonzero
   ϑ, b ≡ 0 mod 8: 519 orbits, 505 nonzero; (200) at 505; T below 10⁷ an integer at 183; T > 0 at 264; controls: λ̄ 0 of 505, the other unit 0 of 108
     (201): β real at 505 of 505; in Z[ζ_m]⁺ at 229 of the 229 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 1 of 153
     (202): e integral at 144 of 144 n and b, every e_g even at 144; max |e_g|: 2 at 144; |e_1| the max at 76; control |β| for β 0 of 144
 PARI stack size set to 400000000 bytes, maximum size set to 400015360
     (203): Σ e² = c·(p + 1) + cusp part exactly at 144 of 144 primes, level 64, c = 2; orbits (dim, w): (1, -1) λ ≠ 0; a_1 = c + Σ Tr λ_f = 0; so Σ e² = 2·(p + 1 − a_p); controls: without the w = −1 forms no fit, Σ e² moved to the next prime no fit
+    (205): e_1 = 0 at even y, else ±2·χ₋₄(xy) at 144 of 144, zero at 68; control, λ̄ for λ: 0 of 76 nonzero
   ϑ, b ≡ 2 mod 8: 519 orbits, 505 nonzero; (200) at 505; T below 10⁷ an integer at 183; T > 0 at 278; controls: λ̄ 0 of 505, the other unit 0 of 108
     (201): β real at 505 of 505; in Z[ζ_m]⁺ at 229 of the 229 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 1 of 153
     (202): e integral at 144 of 144 n and b, every e_g even at 144; max |e_g|: 2 at 144; |e_1| the max at 76; control |β| for β 0 of 144
 PARI stack size set to 400000000 bytes, maximum size set to 400015360
     (203): Σ e² = c·(p + 1) + cusp part exactly at 144 of 144 primes, level 64, c = 2; orbits (dim, w): (1, -1) λ ≠ 0; a_1 = c + Σ Tr λ_f = 0; so Σ e² = 2·(p + 1 − a_p); controls: without the w = −1 forms no fit, Σ e² moved to the next prime no fit
+    (205): e_1 = 0 at even y, else ±2·χ₋₄(xy) at 144 of 144, zero at 68; control, λ̄ for λ: 0 of 76 nonzero
   ϑ, b ≡ 4 mod 8: 519 orbits, 505 nonzero; (200) at 505; T below 10⁷ an integer at 183; T > 0 at 264; controls: λ̄ 0 of 505, the other unit 0 of 108
     (201): β real at 505 of 505; in Z[ζ_m]⁺ at 229 of the 229 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 1 of 153
     (202): e integral at 144 of 144 n and b, every e_g even at 144; max |e_g|: 2 at 144; |e_1| the max at 76; control |β| for β 0 of 144
 PARI stack size set to 400000000 bytes, maximum size set to 400015360
     (203): Σ e² = c·(p + 1) + cusp part exactly at 144 of 144 primes, level 64, c = 2; orbits (dim, w): (1, -1) λ ≠ 0; a_1 = c + Σ Tr λ_f = 0; so Σ e² = 2·(p + 1 − a_p); controls: without the w = −1 forms no fit, Σ e² moved to the next prime no fit
+    (205): e_1 = 0 at even y, else ±2·χ₋₄(xy) at 144 of 144, zero at 68; control, λ̄ for λ: 0 of 76 nonzero
   ϑ, b ≡ 6 mod 8: 519 orbits, 505 nonzero; (200) at 505; T below 10⁷ an integer at 183; T > 0 at 278; controls: λ̄ 0 of 505, the other unit 0 of 108
     (201): β real at 505 of 505; in Z[ζ_m]⁺ at 229 of the 229 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 1 of 153
     (202): e integral at 144 of 144 n and b, every e_g even at 144; max |e_g|: 2 at 144; |e_1| the max at 76; control |β| for β 0 of 144
 PARI stack size set to 400000000 bytes, maximum size set to 400015360
     (203): Σ e² = c·(p + 1) + cusp part exactly at 144 of 144 primes, level 64, c = 2; orbits (dim, w): (1, -1) λ ≠ 0; a_1 = c + Σ Tr λ_f = 0; so Σ e² = 2·(p + 1 − a_p); controls: without the w = −1 forms no fit, Σ e² moved to the next prime no fit
+    (205): e_1 = 0 at even y, else ±2·χ₋₄(xy) at 144 of 144, zero at 68; control, λ̄ for λ: 0 of 76 nonzero
 
 n < 12,000 with two primes, m ≤ 48:
   θ, b odd: 4322 orbits, 4214 nonzero; (200) at 4214; T below 10⁷ an integer at 3064; T > 0 at 2188; controls: λ̄ 0 of 4214, the other unit 0 of 1102

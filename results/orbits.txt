@@ -9,6 +9,7 @@
     (202): e integral at 210 of 210 n and b, every e_g even at 0; max |e_g|: 1 at 210; |e_1| the max at 109; control |β| for β 0 of 210
 PARI stack size set to 400000000 bytes, maximum size set to 400015360
     (203): Σ e² = c·(p + 1) + cusp part exactly at 210 of 210 primes, level 64, c = 1/2; orbits (dim, w): (1, -1) λ ≠ 0; a_1 = c + Σ Tr λ_f = 0; so Σ e² = 1/2·(p + 1 − a_p); controls: without the w = −1 forms no fit, Σ e² moved to the next prime no fit
+    (205): e_1 = 0 at p ≡ 1 mod 8, −1 at p ≡ 5 mod 8 at 210 of 210, zero at 101; control, +1 for −1: 0 of 109 nonzero
   b odd: 3972 orbits, 2130 with every S ≠ 0; (195) at 2130; B tested an integer at 1080
     controls: s_ψ = 1 at 2-power m 0 of 189; no Jacobi symbol 0 of 0; n_o every prime of order ≥ 8 0 of 0; s_ψ = −1 at 8 | m 0 of 421; π̄_p for π_p real at 0; e_p of χ̄_p 0 of 798
     the odd part of B a square at 1080 of 1080; B a square at 899 of 899 with m not a power of 2

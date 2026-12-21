@@ -49,6 +49,7 @@ from theta_square import Z8, chi4, divisor, roots  # noqa: E402
 DS = (7, 11, 19, 43, 67, 163)
 TOP_P = {7: 2000, 11: 1500, 19: 1500, 43: 1500, 67: 1500, 163: 1500}
 LEVEL = {7: 49, 11: 11, 19: 19, 43: 43, 67: 67, 163: 163}
+M = {11: 2, 19: 2, 43: 4, 67: 6, 163: 20}
 TOP_PAIR = 12000
 TOP_PAIR_P = 1000
 TOP_M = 48
@@ -115,7 +116,11 @@ def check(job):
         Q = unit * lam
         if len(ps) == 1:
             p = ps[0]
-            cyclotomic.ring(c, (d, 1), [TH[(j,)] * TH[((-j) % (p - 1),)] / Q for j in range(p - 1)], p, want)
+            beta = [TH[(j,)] * TH[((-j) % (p - 1),)] / Q for j in range(p - 1)]
+            cyclotomic.ring(c, (d, 1), beta, p, want)
+            if d != 7:
+                sm = M[d] * (1 if (d + 1) // 4 % 4 == 1 else -1)
+                cyclotomic.first(c, (d, 1), beta, p, sm * cyclotomic.kappa(u, t), sm * cyclotomic.kappa(u, -t))
         else:
             neg = TH[tuple(np.ix_(*[(-np.arange(s)) % s for s in TH.shape]))]
             cyclotomic.ring_composite(c, (d, len(ps)), TH * neg / Q, ps, want)
@@ -178,7 +183,7 @@ def main():
             what = "primes, every order" if w == 1 else f"n < {TOP_PAIR:,} with two primes, m ≤ {TOP_M}"
             names = sorted(k for k in t if isinstance(k, str))
             ctl = "; ".join(f"{key[:-2]} {t[key[:-2]]} of {t[key]}" for key in names
-                            if key.endswith(" n") and key != "n" and key[:3] not in ("201", "202"))
+                            if key.endswith(" n") and key != "n" and key[:3] not in ("201", "202", "205"))
             print(f"d = {d}, {what}: {t['n']} orbits, {t['nz']} nonzero; (199) at {t['law']}; T below 10⁷ an integer "
                   f"at {t['tested']}; T > 0 at {t['T>0']}; controls: {ctl}")
             print("  " + cyclotomic.report(t))
@@ -186,6 +191,9 @@ def main():
                 print("  " + cyclotomic.ring_report(t, "e" if w == 1 else "D"))
             if w == 1:
                 print("  " + cyclotomic.moment(t, LEVEL[d]))
+                if d != 7:
+                    print("  " + cyclotomic.first_report(t, f"s·{M[d]}·κ(λ), s = {1 if (d + 1) // 4 % 4 == 1 else -1}",
+                                                         "λ̄ for λ"))
                 for line in lines204.get(d, []):
                     print("  " + line.lstrip())
 

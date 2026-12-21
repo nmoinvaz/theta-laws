@@ -110,7 +110,11 @@ def run(ps):
         q = unit * lam * TH4 ** 2
         if w == 1:
             p = ps[0]
-            cyclotomic.ring(c, (w, line), [TH[(j,)] * TH[((-j) % (p - 1),)] / q for j in range(p - 1)], p, int(four))
+            beta = [TH[(j,)] * TH[((-j) % (p - 1),)] / q for j in range(p - 1)]
+            cyclotomic.ring(c, (w, line), beta, p, int(four))
+            if four:
+                chi = y % 2 * (2 if b % 4 in (1, 2) else -2) * (1 if x * y % 4 == 1 else -1)
+                cyclotomic.first(c, (w, line), beta, p, chi, -chi)
         else:
             neg = TH[tuple(np.ix_(*[(-np.arange(s)) % s for s in TH.shape]))]
             cyclotomic.ring_composite(c, (w, line), TH * neg / q, ps, int(four))
@@ -175,6 +179,8 @@ def main():
                 print("    " + cyclotomic.ring_report(t, "e" if w == 1 else "D"))
                 if w == 1:
                     print("    " + cyclotomic.moment(t, 64))
+                    if t["205 n"]:
+                        print("    " + cyclotomic.first_report(t, "0 at even y, else ±2·χ₋₄(xy)", "λ̄ for λ"))
 
 
 if __name__ == "__main__":

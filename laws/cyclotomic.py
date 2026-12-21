@@ -111,6 +111,29 @@ def ring_composite(c, key, beta, ps, par):
         c[key + ("202 even",)] += bool(np.all(r % 2 == 0))
 
 
+def kappa(u, t):
+    """0, 1 or −1 as λ = (u + t·√−d)/2 is 1, ω or ω² mod 2, with ω = (1 + √−d)/2 and d ≡ 3 mod 8"""
+    return 0 if u % 2 == 0 else 1 if (u - t) % 4 == 0 else -1
+
+
+def first(c, key, beta, p, want, alt):
+    """count (205): e at g = 1 from beta as in ring at odd ψ, against its predicted value want; alt is the
+    prediction of the control, counted where want ≠ 0"""
+    e1 = 2 / (p - 1) * sum(beta[j] for j in range(1, p - 1, 2))
+    c[key + ("205 n",)] += 1
+    c[key + ("205",)] += abs(e1 - want) < 1e-6
+    c[key + ("205 zero",)] += want == 0
+    if want:
+        c[key + ("205 alt n",)] += 1
+        c[key + ("205 alt",)] += abs(e1 - alt) < 1e-6
+
+
+def first_report(t, rule, control):
+    """one line on (205) from the counts t"""
+    return (f"(205): e_1 = {rule} at {t['205']} of {t['205 n']}, zero at {t['205 zero']}; control, {control}: "
+            f"{t['205 alt']} of {t['205 alt n']} nonzero")
+
+
 def ring_report(t, name="e"):
     """one line on (202) from the counts t, of e at a prime or D at composite n"""
     tops = sorted((int(k.split()[-1]), v) for k, v in t.items() if isinstance(k, str) and k.startswith("202 max"))

@@ -116,6 +116,10 @@ def run(ps):
             p = ps[0]
             beta = [U[par][(j,)] * U[par][((-j) % (p - 1),)] / q for j in range(p - 1)]
             cyclotomic.ring(c, (w, f"ring {par}"), beta, p, par)
+            if par:
+                x, y = primary(p)
+                cyclotomic.first(c, (w, f"ring {par}"), beta, p, cyclotomic.kappa(y - 2 * x, y),
+                                 cyclotomic.kappa(y - 2 * x, -y))
         else:
             neg = U[par][tuple(np.ix_(*[(-np.arange(s)) % s for s in U[par].shape]))]
             cyclotomic.ring_composite(c, (w, f"ring {par}"), U[par] * neg / q, ps, par)
@@ -239,6 +243,8 @@ def main():
             print(f"  {name} ψ, with Q/3: " + cyclotomic.ring_report(t, "e" if w == 1 else "D"))
             if w == 1:
                 print("    " + cyclotomic.moment(t, 27))
+                if par:
+                    print("    " + cyclotomic.first_report(t, "κ(λ), λ = −(x + y·ζ₃⁻¹) of q", "λ̄ for λ"))
 
 
 if __name__ == "__main__":

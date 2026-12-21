@@ -134,6 +134,7 @@ def run(ps):
                 beta[js] = S[sum(js) % 2][js] * S[sum(js) % 2][neg] / (q * (1j if odd8 else 1))
             if w == 1:
                 cyclotomic.ring(c, (line, w), list(beta), ps[0], 1)
+                cyclotomic.first(c, (line, w), list(beta), ps[0], 0 if ps[0] % 8 == 1 else -1, 1)
             else:
                 cyclotomic.ring_composite(c, (line, w), beta, ps, 1)
         for ds in itertools.product(*divs):
@@ -276,6 +277,7 @@ def main():
                 print("    " + cyclotomic.ring_report(t, "e" if w == 1 else "D"))
                 if w == 1:
                     print("    " + cyclotomic.moment(t, 64))
+                    print("    " + cyclotomic.first_report(t, "0 at p ≡ 1 mod 8, −1 at p ≡ 5 mod 8", "+1 for −1"))
 
 
 if __name__ == "__main__":
