@@ -66,7 +66,7 @@ The theta value is a root of unity or residue symbol, times a theta constant at 
 - (186) is (160) over $`\mathbb Q(\sqrt{-7})`$, at all three 2-torsion points. As no unit enters, its sign $`\chi_{-4}(x + y)`$ is the whole content.
 - (187) is the product of the three lines of (186) at $`d = 7`$, and the same product at the five fields where 2 is inert, where the single lines leave $`K`$. Its sign is $`(d \cdot ac/n)`$ at all six.
 - (189) gives the theta squares of (176) and (177) at $`\varphi = (\cdot/n)`$ as $`\lambda`$ with the signs of (186) and (187), so their products with those division values have no sign. Where 2 is inert no theta constant serves, and the real period takes its place.
-- (52) squared is (53) at $`d = 7`$. (213) gives each term of Hopkins's sum in (52), sign included, from the Lagrangian of its class in $`\mathcal O_K^2`$.
+- (52) squared is (53) at $`d = 7`$. (213) gives each term of Hopkins's sum in (52), sign included, from the Lagrangian of its class in $`\mathcal O_K^2`$. (214) gives the terms that vanish at the five fields where 2 is inert, those whose class has that Lagrangian.
 
 ## 3. Counts of ternary forms
 

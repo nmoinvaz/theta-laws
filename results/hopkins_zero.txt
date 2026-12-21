@@ -1,0 +1,7 @@
+# primes p ≡ 3 mod 4 below 3,000 split in Q(√−d), every class of discriminant −p
+(214) d = 7: 108 p, 1,688 classes; every term a unit and every class with u, v at 1,688 and 1,688; |Σ θ_Q| = U(p) at 108 of 108 p
+(214) d = 11: 109 p, 1,695 classes, 1,023 zero; θ_Q(τ) = 0 ⇔ u, v exist at 1,695; even values at 1,695; |Σ θ_Q| = U(p) at 109 of 109 p; without the factor 2 (control) at 726, at 216 of the zeros
+(214) d = 19: 108 p, 1,872 classes, 627 zero; θ_Q(τ) = 0 ⇔ u, v exist at 1,872; even values at 1,872; |Σ θ_Q| = U(p) at 108 of 108 p; without the factor 2 (control) at 1,171, at 92 of the zeros
+(214) d = 43: 108 p, 1,802 classes, 251 zero; θ_Q(τ) = 0 ⇔ u, v exist at 1,802; even values at 1,802; |Σ θ_Q| = U(p) at 108 of 108 p; without the factor 2 (control) at 1,477, at 16 of the zeros
+(214) d = 67: 112 p, 1,888 classes, 178 zero; θ_Q(τ) = 0 ⇔ u, v exist at 1,888; even values at 1,888; |Σ θ_Q| = U(p) at 112 of 112 p; without the factor 2 (control) at 1,667, at 16 of the zeros
+(214) d = 163: 102 p, 1,810 classes, 56 zero; θ_Q(τ) = 0 ⇔ u, v exist at 1,810; even values at 1,810; |Σ θ_Q| = U(p) at 102 of 102 p; without the factor 2 (control) at 1,713, at 6 of the zeros

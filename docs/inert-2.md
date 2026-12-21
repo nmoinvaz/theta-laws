@@ -129,3 +129,15 @@ with $`u`$ as in (191).
 - [Kohen and Sirolli](https://arxiv.org/abs/1905.05048) prove a Gross–Kohnen–Zagier theorem for these points, with a Jacobi form of lattice index. (192) identifies it with the classical form $`g_-`$ of Kohnen's plus space. Their table for the curve of conductor $`17^2`$ gives $`m(D) = -g_-(\lvert D \rvert)`$ at all 48 $`D`$, with $`g_-`$ of level $`4 \cdot 17^2`$ supported on $`(D/17) = -1`$.
 - With (191), the two classes of (190) carry the Heegner points of $`X_0(121)`$ and the CM points of $`X_{\mathrm{ns}}^+(11)`$, each as one weighted count times a generator.
 - [inert_cartan.py](../laws/inert_cartan.py) checks (192) at all 92 $`m \le 400`$, 36 of them not fundamental, zero at 15. With $`x`$ for $`\mu`$ it holds at 15 of 92, and from the primitive orders alone at 5 of the 36 not fundamental. No source found gives (192). At $`d \ge 19`$, $`X_{\mathrm{ns}}^+(d)`$ has genus above 1, and the check would need its map to $`E`$.
+
+## Hopkins's sum
+
+In the setting of [(53)](cm.md), let $`t`$ be odd with $`t^2 \equiv -d \pmod{4p}`$, $`\tau = (-t + \sqrt{-d})/(2p)`$, and $`\theta_Q(\tau)`$ the terms of Hopkins's sum, as in [(213)](sqrt-7.md). Then $`|\sum_Q \theta_Q(\tau)| = p^{1/4} |\eta(z_d)|^2\, U(p)`$, and each $`|\theta_Q(\tau)|`$ is an even multiple of $`p^{1/4} |\eta(z_d)|^2`$. For $`Q = [a, b, c]`$:
+
+```math
+\text{(214)}\quad \theta_Q(\tau) = 0 \iff \text{there are } u, v \in \mathcal O_K^2 \text{ with } |u|^2 = 2c,\ |v|^2 = 2a,\ u_1 \bar v_1 + u_2 \bar v_2 = -b
+```
+
+- Such $`u, v`$ exist exactly when the lattice $`\Lambda_Q`$ of (213) is $`\mathcal O_K^2`$ as a hermitian lattice. Its theta characteristic is then $`q \oplus q`$ with $`q(z) = N(z) \bmod 2`$ on $`\mathcal O_K/2 = \mathbb F_4`$. That is 1 at every $`z \ne 0`$, so $`q`$ is odd, and the theta constant vanishes: $`\Leftarrow`$ is proved. At $`d = 7`$, $`\mathcal O_K/2 = \mathbb F_2^2`$ and $`q`$ is even. There every class has such $`u, v`$, no term vanishes, and (213) gives each one.
+- These are the zeros of Hopkins's Table 2 at $`d = 11`$, which she lists without a reason. With the even values, which are checked only, they give the evenness of $`U(p)`$ at $`d \ne 7`$ noted under (53).
+- [hopkins_zero.py](../laws/hopkins_zero.py) checks the equivalence at every class at the primes below 3,000: 1,695, 1,872, 1,802, 1,888 and 1,810 classes at $`d = 11`$, 19, 43, 67 and 163, of which 1,023, 627, 251, 178 and 56 vanish. The even values and the sum hold at every class and prime. Without the factor 2, the pairs find 216, 92, 16, 16 and 6 of the zeros.
