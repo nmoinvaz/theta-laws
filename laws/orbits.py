@@ -31,7 +31,7 @@ n_o the primes where ψ_p has 2-power order at least 8; s_ψ = −1 at every m d
 Σ 4·⟨a_p·c/m_p⟩. For (197): Π̄ for Π; the ζ₈ power of the other parity of b; Y over every p at 4 | m.
 
 Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (197) lies in Z[ζ_m]⁺, and laws (202), (203), (205) and (206) on their
-character transform e are checked on the same range by cyclotomic.py. For (201) and (202), Q takes Y over the p
+character transform e are checked on the same range by cyclotomic.py. For (202), Q takes Y over the p
 where ψ_p is even, and the sign (−1)^((p−1)(q−1)/16) for each pair p, q with ψ_p and ψ_q odd; the Y of (197),
 without the sign, is the control.
 
