@@ -188,3 +188,40 @@ The values of $`c`$ are those of (204). Each class of $`\Lambda_Q`$ is $`\mathrm
 - The order of $`i`$ is $`\mathrm{End}(E)`$, so $`j = 1728`$ there, where both vanish. The other $`j`$ in $`\mathbb F_d`$ is the lattice of minimum 2 of (216), where both take their largest value $`M`$. So (205) and (216) are one statement: the principal object of each lands at 1728 exactly when $`p = x^2 + dy^2`$.
 - [hopkins_phi.py](../laws/hopkins_phi.py) matches each label of $`\Lambda_Q`$ to its $`j`$ at the primes below 3,000. At each prime $`n \le 37`$ other than $`d`$, its number of vectors of norm $`n`$ must be $`|\mathrm{Aut}(E_j)|`$ times the multiplicity of $`j`$ as a root of $`\Phi_n(1728, Y)`$ mod $`d`$. One Frobenius orbit fits each of the 2, 2, 3, 4 and 8 labels, and $`c = \varphi_d`$ there at all 19. With the other $`j`$ in $`\mathbb F_d`$ as the base, the control, none fits. At $`n \le 13`$ the orbits of 8 and 10 at $`d = 163`$ agree, and the primes to 37 separate them.
 - (218) is checked, not proved: the labels are matched to $`j`$ by these counts, as Deuring's correspondence predicts. Pacetti's Theorem 62 gives the moduli as twice the Brandt eigenvector of level $`d^2`$: 0, 10, 1, 5, 7, 6, 2 and 4 up to sign at $`d = 163`$. So (218) makes $`\varphi_d`$ of (204) that eigenvector, doubled. No source found ties the eigenvector to the sums $`e_g`$ of (202).
+
+## Discriminant −dp
+
+Hopkins's sum needs $`p \equiv 3 \pmod 4`$. At $`p \equiv 1 \pmod 4`$ the classes of discriminant $`-dp`$ take its place, at a Heegner point of level $`dp`$. In the setting of [(58)](cm.md), with $`d = 7`$, 11, 19, 43, 67 or 163, let $`p \equiv 1 \pmod 4`$ be split in $`K`$, $`s \equiv \sqrt{-d} \bmod \mathfrak p`$ and $`\varphi = \psi\, (\cdot/\mathfrak p)`$. Let $`b`$ be odd with $`b \equiv s \pmod p`$ and $`b^2 \equiv -d \pmod{4dp}`$, $`\tau = (-b + \sqrt{-d})/(2dp)`$, and $`\theta_Q(\tau) = \sum_{x, y} e^{2\pi i \tau Q(x, y)}`$ over the classes $`Q`$ of discriminant $`-dp`$. Then
+
+```math
+\text{(219)}\quad L(\varphi, 1) = \frac{\pi}{\sqrt{dp}}\; \overline{\sum_Q \theta_Q(\tau)}, \qquad |\theta_Q(\tau)| = c(\Lambda_Q)\, (dp)^{1/4}\, |\eta(z_d)|^2
+```
+
+with $`c`$ of (215) on the class of $`\Lambda_Q = \mathbb Z^2 + \tau M_Q \mathbb Z^2`$, and the ratios of the terms real. So $`W(p)`$ of (58) is $`|\sum_Q \pm c(\Lambda_Q)|`$, and $`\theta_Q(\tau) = 0`$ exactly where $`\Lambda_Q \cong \mathcal O_K^2`$.
+
+- The first equation is Hecke's. As $`d \mid b`$, $`\omega_b = (-b + \sqrt{-d})/2`$ lies in $`\sqrt{-d}\, \mathfrak p`$, so on $`\beta = n + m\omega_b`$ the character of $`\varphi`$ mod $`\sqrt{-d}\, \mathfrak p`$ is $`\chi_{-dp}(n)`$. Then $`2\bar L(\varphi, 1) = \sum' \chi_{-dp}(n)/(n + m\omega_b)`$ is Hecke's weight 1 Eisenstein series of $`\chi_{-dp}`$ at $`\tau`$, which is $`(2\pi/\sqrt{dp}) \sum_Q \theta_Q`$. This proves it, phase included, by the route of Pacetti and Hopkins at a prime of norm $`\equiv 3 \pmod 4`$.
+- $`\Lambda_Q`$ is again a unimodular hermitian $`\mathcal O_K`$-lattice, and mod 2 its trace form is $`x' \cdot x''`$ at every class checked. So the proofs of (214) and of the modulus in (215) apply: $`c`$ is a constant of the class of $`\Lambda_Q`$, and it vanishes exactly at $`\mathcal O_K^2`$. The classes are those of (215), with its values, and so (218) holds here too.
+- Hopkins and Pacetti both need the prime to have norm $`\equiv 3 \pmod 4`$. No source found gives (219).
+
+Let $`A = [d, d, (d+p)/4]`$, the class of order 2 over $`d`$, and $`\chi(Q) = (n/d)`$ for $`n`$ prime to $`d`$ represented by $`Q`$, the genus character. Then
+
+```math
+\text{(220)}\quad \theta_{QA}(\tau) = \varepsilon\, \chi(Q)\, \theta_Q(\tau), \qquad \varepsilon = +1 \iff \begin{cases} 8 \mid h(-dp) & d = 7 \\ 8 \nmid h(-dp) & d \text{ inert} \end{cases}
+```
+
+- So each genus is a sum of pairs $`Q, QA`$ that cancel or agree. The genus with $`\chi = -\varepsilon`$ sums to 0, and the sum is twice a sum over the other genus mod $`A`$.
+- By Rédei, $`4 \mid h(-dp)`$, as $`(-d/p) = (p/d) = 1`$. At $`d = 7`$ each term is $`\pm\theta_{Q_0}`$, $`Q`$ and $`Q^{-1}`$ agree, and only $`Q_0`$ and $`A`$ are their own inverses. So $`W^\varepsilon = \sum_Q \theta_Q/\theta_{Q_0} \equiv h - 1 + \varepsilon \pmod 4`$: $`W(p)`$ is even, and $`v_2(W) = 1`$ exactly where $`8 \nmid h(-7p)`$. The bullet under (58) puts $`v_2(W) = 1`$ exactly where $`\pi_{\mathfrak p} \equiv -1 \pmod 4`$, so the two agree.
+- At the inert $`d`$ every $`c`$ is even, so $`4 \mid W(p)`$: the bound of (58) at $`d = 11`$, 19 and 67.
+- (220) is checked only. No source found gives it.
+
+At $`d = 7`$ every $`c`$ is 1. With $`\lambda = (1 + s)/2`$, the prime over 2, and $`P_a = a\omega/\sqrt{-7}`$ over the squares $`a`$ mod 7, as in (58):
+
+```math
+\text{(221)}\quad \sum_Q \theta_Q(\tau) = W^\varepsilon\, \theta_{Q_0}(\tau), \qquad W^\varepsilon \equiv -\Bigl(\frac{\lambda}{\mathfrak p}\Bigr)\, s^{(p-5)/4} \cdot 2 \sum_a \wp^{((p-3)/2)}(P_a) \pmod{\mathfrak p}
+```
+
+- $`W^\varepsilon = \pm W(p)`$, and this is the sign that (58) leaves open. Squared it is (58), as $`((p-1)/2)!^2 \equiv -1`$. It has the shape of (52) with (217) at $`p \equiv 3 \pmod 4`$, with $`(\lambda/\mathfrak p)`$ again carrying the prime over 2.
+- Without the factorial of (58) the square root of $`-1`$ drops out. No product of quartic symbols of $`s`$, $`\lambda`$ and small primes gives it, nor the unit of $`\mathbb Q(\sqrt p)`$.
+- The rule came from a search over products of up to three bits at the 50 primes below 1,500. It then held at all 130 primes from 1,500 to 6,000, which the search never saw.
+- At $`d = 11`$ and 19 the same ratio is $`\pm 1`$ at every prime below 2,500. No product of up to three bits from $`h`$, $`W`$, $`c(\Lambda_{Q_0})`$, $`p`$, $`(2/p)`$, $`(3/p)`$, $`(-d/p)_4`$ and the symbols of $`1 \pm s`$, $`2 + s`$, $`r`$ and $`r - 1`$ gives its sign above 70%, as for (53).
+- [hopkins_dp.py](../laws/hopkins_dp.py) checks (219) and (220) at every class at the primes below 3,000, and below 6,000 at $`d = 7`$: 184, 99, 103, 99, 109 and 98 primes, 83,012 classes, of which 10,672 vanish, all at $`\mathcal O_K^2`$. At the Heegner point of level $`p`$, the control, the sum matches $`L(\varphi, 1)`$ at none. Without $`\chi`$, (220) holds at about half the classes. (221) holds at all 184 primes, and with $`+(\lambda/\mathfrak p)`$ at the 10 where $`W = 0`$. No source found gives (221).
