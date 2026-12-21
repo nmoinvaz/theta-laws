@@ -245,7 +245,7 @@ with $`F`$ in the table of (203), so the integer function of (202) lives on the 
 
 ## Every n
 
-For squarefree $`n`$ built from split primes, each point of $`\mathbb P^1(\mathbb Z/n) = \prod_{p \mid n} \mathbb P^1(\mathbb F_p)`$ is a lattice $`L \supset n\mathbb Z^2`$ with $`\mathbb Z^2/L`$ cyclic of order $`n`$: at each $`p`$, $`k \equiv g_p l`$ or $`p \mid l`$. Let $`A_x`$ be the part of the theta sum over $`k \equiv x \bmod n`$ of the parity of $`\psi`$, and
+For $`n`$ built from split primes, the lattices $`L \supset n\mathbb Z^2`$ of index $`n`$ are the $`\sigma_1(n)`$ points of the Hecke operator $`T_n`$. At squarefree $`n`$ they are the points of $`\mathbb P^1(\mathbb Z/n) = \prod_{p \mid n} \mathbb P^1(\mathbb F_p)`$, with $`\mathbb Z^2/L`$ cyclic: at each $`p`$, $`k \equiv g_p l`$ or $`p \mid l`$. At $`p^e`$ they are the $`p^j L'`$, $`L'`$ cyclic of index $`p^{e-2j}`$. Let $`A_x`$ be the part of the theta sum over $`k \equiv x \bmod n`$ of the parity of $`\psi`$, and
 
 ```math
 e(L) = \frac{2}{Q} \sum_{(x, y) \in L / n\mathbb Z^2} A_x A_y, \qquad L_0 = \{(k, l) : n \mid k\}
@@ -254,15 +254,17 @@ e(L) = \frac{2}{Q} \sum_{(x, y) \in L / n\mathbb Z^2} A_x A_y, \qquad L_0 = \{(k
 At a prime, $`e(L) - e(L_0)`$ is the $`e_g - e_0`$ of (208). At every such $`n`$:
 
 ```math
-\text{(209)}\quad e(L) - e(L_0) \in \mathbb Z, \qquad \sum_{L \in \mathbb P^1(\mathbb Z/n)} \left(e(L) - e(L_0)\right)^2 = a_n(F)
+\text{(209)}\quad e(L) - e(L_0) \in \mathbb Z, \qquad \sum_{[\mathbb Z^2 : L] = n} \left(e(L) - e(L_0)\right)^2 = a_n(F)
 ```
 
 with $`F`$ the form of (203) and (208), $`a_n(F) = c\, \sigma_1(n) + \sum_f \mathrm{Tr}(\lambda_f a_n(f))`$.
 
-- (203) and (208) read $`F`$ at the primes, and (209) at every squarefree $`n`$. That is the shape of Gross's series $`\sum_m \langle e_D, T_m e_D \rangle q^m`$: $`T_n`$ moves a point along its $`n`$-isogenies, the lattices of $`\mathbb P^1(\mathbb Z/n)`$.
-- Over $`\mathbb Q(i)`$, $`Q`$ depends on the parity of $`\psi`$ at each prime, as in (197). There $`e(L)`$ sums the parts of the theta sums even or odd at each prime, each over its own $`Q`$.
-- Over the units $`g \bmod n`$ alone, the lattices $`k \equiv g l`$, the sum fits at no composite $`n`$: (209) needs every point of $`\mathbb P^1(\mathbb Z/n)`$.
-- [cyclotomic.py](../laws/cyclotomic.py), run by the four scripts of (197)–(200) at every $`n < 3000`$ with one or two primes, every $`b`$: $`e(L) - e(L_0)`$ is an integer at all 6,924, 406, 1,692 and 624 cases of $`n`$, $`b`$ and parity over the six fields of (199), $`\mathbb Q(\sqrt{-3})`$, $`\mathbb Q(\sqrt{-2})`$ and $`\mathbb Q(i)`$, and at none with $`\bar\lambda`$ for $`\lambda`$ in $`Q`$. $`F`$ fit at the primes holds at every composite $`n`$: 503, 176, 828 and 204. Over the units alone it holds at none of them.
+- (203) and (208) read $`F`$ at the primes, and (209) at every $`n`$. That is the shape of Gross's series $`\sum_m \langle e_D, T_m e_D \rangle q^m`$: $`T_n`$ moves a point along its cyclic $`n`$-isogenies, and at $`n`$ with a square factor also to the multiples $`p^j L'`$.
+- The cyclic $`L`$ alone fall short at $`p^3`$ and $`p^2 q`$. At $`p^2`$ the one other lattice, $`p\mathbb Z^2`$, adds 0 at odd $`\psi`$. Over the units $`g \bmod n`$ alone, the lattices $`k \equiv g l`$, the sum fits at no composite $`n`$.
+- Over $`\mathbb Q(i)`$, $`Q`$ depends on the parity of $`\psi`$ at each prime, as in (197). There $`e(L)`$ sums the parts of the theta sums even or odd at each prime power, each over its own $`Q`$. At $`p^e`$, $`\pi^e`$ stands in $`Q`$ for a prime of norm $`p^e`$: the factors of (197) read $`p^e \bmod 8`$ and the imaginary part of $`\pi^e`$. With $`p`$ and $`e`$ times that of $`\pi`$, $`e(L) - e(L_0)`$ is an integer at only 20 of the 56 cases with a square factor.
+- At $`p^e`$ over the other fields, $`\lambda = \pi^e`$, primitive of norm $`p^e`$, and $`b^2 \equiv -d \bmod 4n^2`$ as at squarefree $`n`$.
+- At the five fields $`d \ne 7`$ of (204), (209) is (204) at every lattice, as (203) is at primes. There $`\lvert e(L) - e(L_0) \rvert = \varphi_d(j(E/\ell_L))`$ at every $`L`$ of $`\mathbb P^1(\mathbb Z/n)`$, and Eichler's Brandt matrix of $`T_n`$ counts the isogenies of degree $`n`$, cyclic or not. At $`d = 7`$ and over $`\mathbb Q(\sqrt{-3})`$, $`\mathbb Q(\sqrt{-2})`$ and $`\mathbb Q(i)`$ no such reading is known.
+- [cyclotomic.py](../laws/cyclotomic.py), run by the four scripts of (197)–(200) at every $`n < 3000`$ built from split primes, every $`b`$: $`e(L) - e(L_0)`$ is an integer at all 8,788, 442, 2,190 and 688 cases of $`n`$, $`b`$ and parity over the six fields of (199), $`\mathbb Q(\sqrt{-3})`$, $`\mathbb Q(\sqrt{-2})`$ and $`\mathbb Q(i)`$, and at none with $`\bar\lambda`$ for $`\lambda`$ in $`Q`$. $`F`$ fit at the primes holds at every composite $`n`$: 711, 212, 1,320 and 266. Over the units alone it holds at none of them, and over the cyclic $`L`$ alone at 38 of the 170 $`n`$ with a square factor over the six fields, and at 12 of 34, 36 of 408 and 14 of 56 over the other three. [supersingular.py](../laws/supersingular.py) finds $`j(E/\ell_L)`$ at every lattice at $`n < 300`$, and $`\lvert e(L) - e(L_0) \rvert`$ takes there the value of (204) at each of the 28 supersingular $`j`$.
 
 ## Sources
 

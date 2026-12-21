@@ -22,8 +22,8 @@ thetas and b ≡ 0, 2, 4, 6 mod 8 at the odd one; T an integer wherever it is be
 Controls, counted where they predict a different value: λ̄ for λ; the i of b even at b odd, and none at b even.
 
 Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (200) lies in Z[ζ_m]⁺, and laws (202), (203), (205), (206) and (208) on their
-character transform e are checked on the same range by cyclotomic.py, and law (209) over the lattices of P¹(Z/n)
-below TOP_LATTICE.
+character transform e are checked on the same range by cyclotomic.py, and law (209) over the lattices of index n
+at every n below TOP_LATTICE.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/sqrt2_orbits.py
 """
@@ -43,6 +43,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cyclotomic  # noqa: E402
 from common import isprime  # noqa: E402
 from hexcomposite import crt  # noqa: E402
+from theta_square import lift  # noqa: E402
 
 R2 = math.sqrt(2)
 TOP_P = 2000
@@ -64,38 +65,61 @@ def prim_root(p):
                                               if (p - 1) % q == 0 and isprime(q)))
 
 
-def point(ps, res, mod):
-    """b with b² ≡ −2 mod n² and b ≡ res mod `mod`, and λ = (x, y)"""
-    n = math.prod(ps)
-    rs = []
-    for p in ps:
+def point(ps, res, mod, es=None):
+    """b with b² ≡ −2 mod n² and b ≡ res mod `mod`, and λ = (x, y), n = ∏ p^e"""
+    es = es or [1] * len(ps)
+    n = math.prod(p ** e for p, e in zip(ps, es))
+    rs, ms = [], [p ** (2 * e) for p, e in zip(ps, es)]
+    for p, m in zip(ps, ms):
         r = next(r for r in range(p) if (r * r + 2) % p == 0)
-        rs.append((r - (r * r + 2) * pow(2 * r, -1, p * p)) % (p * p))
-    b = crt([crt(rs, [p * p for p in ps]) if len(ps) > 1 else rs[0], res], [n * n, mod])
+        rs.append(lift(r, 2, m))
+    b = crt([crt(rs, ms) if len(ps) > 1 else rs[0], res], [n * n, mod])
     top = math.isqrt(n // 2) + 1
     for y in range(-top, top + 1):
         x2 = n - 2 * y * y
         x = math.isqrt(max(x2, 0))
         if x2 >= 0 and x * x == x2:
             for xx, yy in ((x, y), (-x, -y)):
-                if (xx + yy * b) % n == 0 and xx % 8 in (1, 3):
+                if (xx + yy * b) % n == 0 and xx % 8 in (1, 3) and math.gcd(xx, yy) == 1:
                     return b, (xx, yy)
     raise ValueError((ps, b))
 
 
-def thetas(ps, b, four):
-    """θ_φ(τ), or Σ (−4/k)·φ(k)·e(k²τ/4), at every φ = ∏ χ_p^(j_p), as an array over (j_p), and the sums over k mod n"""
-    n = math.prod(ps)
+def sums(qs, b, four):
+    """the sums of the terms of θ, or of Σ (−4/k)·e(k²τ/4), over k mod n = ∏ q, as an array over (k mod q)"""
+    n = math.prod(qs)
     k = np.arange(-12 * n - 1, 12 * n + 2, 2) if four else np.arange(-6 * n, 6 * n + 1)
     m = (8 if four else 2) * n * n
     ph = np.array([t * t * b % m for t in k.tolist()], dtype=float)
     t = np.exp(2j * np.pi * ph / m - 2 * np.pi * R2 * k.astype(float) ** 2 / m)
     if four:
         t = t * np.where(k % 4 == 1, 1, -1)
-    grid = np.zeros(tuple(ps), dtype=complex)
-    np.add.at(grid, tuple(k % p for p in ps), t)
+    grid = np.zeros(tuple(qs), dtype=complex)
+    np.add.at(grid, tuple(k % q for q in qs), t)
+    return grid
+
+
+def thetas(ps, b, four):
+    """θ_φ(τ), or Σ (−4/k)·φ(k)·e(k²τ/4), at every φ = ∏ χ_p^(j_p), as an array over (j_p), and the sums over k mod n"""
+    grid = sums(ps, b, four)
     powers = [[pow(prim_root(p), e, p) for e in range(p - 1)] for p in ps]
     return math.prod(p - 1 for p in ps) * np.fft.ifftn(grid[np.ix_(*powers)]), grid
+
+
+def lattice_only(fac):
+    """(209) at n = ∏ p^e in each setting, λ primitive of norm n"""
+    ps, es = [p for p, _ in fac], [e for _, e in fac]
+    qs = [p ** e for p, e in fac]
+    c = Counter()
+    for four, res, mod in SETTINGS:
+        b, (x, y) = point(ps, res, mod, es)
+        lam = complex(x, y * R2)
+        unit = 1 if b % 2 else 1j
+        line = ("ϑ" if four else "θ") + (", b odd" if b % 2 else f", b ≡ {b % 8} mod 8")
+        G = cyclotomic.total_part(sums(qs, b, four), qs, int(four))
+        cyclotomic.lattices(c, ("lattice", line), [(G, 1 / (unit * lam * TH4 ** 2))], ps,
+                            [(G, 1 / (unit * lam.conjugate() * TH4 ** 2))], es)
+    return c
 
 
 def run(ps):
@@ -111,9 +135,6 @@ def run(ps):
         unit = 1 if b % 2 else 1j
         line = ("ϑ" if four else "θ") + (", b odd" if b % 2 else f", b ≡ {b % 8} mod 8")
         q = unit * lam * TH4 ** 2
-        if math.prod(ps) < TOP_LATTICE:
-            G = cyclotomic.total_part(grid, ps, int(four))
-            cyclotomic.lattices(c, ("lattice", line), [(G, 1 / q)], ps, [(G, 1 / (unit * lam.conjugate() * TH4 ** 2))])
         if w == 1:
             p = ps[0]
             beta = [TH[(j,)] * TH[((-j) % (p - 1),)] / q for j in range(p - 1)]
@@ -172,6 +193,16 @@ def run(ps):
 TH4 = sum((-1) ** k * math.exp(-math.pi * R2 * k * k) for k in range(-30, 31))
 
 
+def lattice_jobs(PR):
+    """every n < TOP_LATTICE built from the primes PR, as [(p, e)]"""
+    out = []
+    for n in range(2, TOP_LATTICE):
+        fac = [(p, next(e for e in range(1, n) if n % p ** (e + 1))) for p in PR if n % p == 0]
+        if math.prod(p ** e for p, e in fac) == n:
+            out.append(fac)
+    return out
+
+
 def main():
     PR = [p for p in range(3, TOP_P) if isprime(p) and p % 8 in (1, 3)]
     pairs = [list(q) for q in itertools.combinations([p for p in PR if p < TOP_PAIR_P], 2) if q[0] * q[1] < TOP_PAIR]
@@ -179,6 +210,8 @@ def main():
     tot = Counter()
     with mp_.get_context("spawn").Pool(min(8, os.cpu_count() or 1)) as pool:
         for c in pool.imap_unordered(run, jobs, chunksize=2):
+            tot.update(c)
+        for c in pool.imap_unordered(lattice_only, lattice_jobs(PR), chunksize=4):
             tot.update(c)
     for w, what in ((1, f"primes below {TOP_P:,}, every order"), (2, f"n < {TOP_PAIR:,} with two primes, m ≤ {TOP_M}")):
         print(f"\n{what}:")
@@ -199,7 +232,7 @@ def main():
                         print("    " + cyclotomic.first_report(t, "0 at even y, else ±2·χ₋₄(xy)", "λ̄ for λ"))
                     print("    " + cyclotomic.conductor_report(t, "η(b)·e" if "ϑ" in line else "e − e_0",
                                                             "4(a² + c²)"))
-    print(f"\nn < {TOP_LATTICE:,} with one or two primes, the lattices of P¹(Z/n):")
+    print(f"\nevery n < {TOP_LATTICE:,} built from primes ≡ 1, 3 mod 8, the lattices of index n:")
     for line in sorted({key[1] for key in tot if key[0] == "lattice"}):
         t = Counter({k[2]: v for k, v in tot.items() if k[0] == "lattice" and k[1] == line})
         print(f"  {line}: " + (cyclotomic.lattice_report(t, 64) if "ϑ" in line else

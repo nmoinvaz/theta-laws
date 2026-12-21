@@ -221,13 +221,14 @@ def models(job):
                         double=ratios(lam, top, e, row, ps, d, 2), base=ratios(lam, top, e, crow, ps, d),
                         lattice=lattice_ratios(lam, f, frow, ps, d) if f else None,
                         lattice2=lattice_ratios(lam, f, frow, ps, d, 2) if f else None,
-                        js=[(m[1], abs(x)) for m, x in zip(row, e)] if len(ps) == 1 else []))
+                        js=[(m[1], abs(x)) for m, x in zip(row, e)] if len(ps) == 1 else [],
+                        jsL=[(m[1], abs(x)) for m, x in zip(frow, f)] if f else []))
     return d, ps, out
 
 
 def report207(d, results):
     """lines on (207) at one d from the models at each n, a prime or two primes"""
-    tot, consts, bare, js = Counter(), set(), set(), defaultdict(set)
+    tot, consts, bare, js, jsL = Counter(), set(), set(), defaultdict(set), defaultdict(set)
     for ps, out in results:
         w = len(ps)
         for r in out:
@@ -244,6 +245,8 @@ def report207(d, results):
                 tot[w, "2L"] += len(r["lattice2"]) == 1 and "≠" not in r["lattice2"]
             for j, v in r["js"]:
                 js[j].add(v)
+            for j, v in r["jsL"]:
+                jsL[j].add(v)
     c = sorted(consts, key=str)
     name = "e_g" if d != 7 else "(e_g − e_1)"
     one = sum(len(v) == 1 for v in js.values())
@@ -258,5 +261,7 @@ def report207(d, results):
             f"of {n}; base line other than ker λ one constant in {tot[1, 'base'] + tot[2, 'base']} of {n}",
             f"d = {d}: (207) at every lattice L of P¹(Z/n), λ·(e(L) − e(L_0)) over E_k(E/ℓ_L) − E_k(E/ℓ_0): the "
             f"constant of (207) at every L in {tot[1, 'L']} of {tot[1, 'L n']} cases at primes and {tot[2, 'L']} of "
-            f"{tot[2, 'L n']} at two primes; control, 2L for L: one constant in {tot[1, '2L'] + tot[2, '2L']} of "
-            f"{tot[1, 'L n'] + tot[2, 'L n']}"]
+            f"{tot[2, 'L n']} at two primes; " + ("" if d == 7 else
+            f"|e(L) − e(L_0)| one value per j(E/ℓ_L) at {sum(len(v) == 1 for v in jsL.values())} of {len(jsL)} j, "
+            f"{'the' if all(jsL[j] == js[j] for j in js) and set(jsL) == set(js) else 'not the'} values at primes; ") +
+            f"control, 2L for L: one constant in {tot[1, '2L'] + tot[2, '2L']} of {tot[1, 'L n'] + tot[2, 'L n']}"]

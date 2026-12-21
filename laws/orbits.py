@@ -31,8 +31,8 @@ n_o the primes where ψ_p has 2-power order at least 8; s_ψ = −1 at every m d
 Σ 4·⟨a_p·c/m_p⟩. For (197): Π̄ for Π; the ζ₈ power of the other parity of b; Y over every p at 4 | m.
 
 Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (197) lies in Z[ζ_m]⁺, and laws (202), (203), (205), (206) and (208) on their
-character transform e are checked on the same range by cyclotomic.py, and law (209) over the lattices of P¹(Z/n)
-below TOP_LATTICE, at even b. For (202), Q takes Y over the p
+character transform e are checked on the same range by cyclotomic.py, and law (209) over the lattices of index n
+at every n below TOP_LATTICE, at even b. For (202), Q takes Y over the p
 where ψ_p is even, and the sign (−1)^((p−1)(q−1)/16) for each pair p, q with ψ_p and ψ_q odd; the Y of (197),
 without the sign, is the control.
 
@@ -54,7 +54,8 @@ import cyclotomic  # noqa: E402
 from common import isprime, jacobi  # noqa: E402
 from hexcomposite import crt  # noqa: E402
 from quartic import point  # noqa: E402
-from square import TH3  # noqa: E402
+from square import TH3, primary  # noqa: E402
+from theta_square import lift  # noqa: E402
 
 TOP_PRIME = 3000
 TOP_PAIR = 20000
@@ -102,6 +103,57 @@ def exponents(orbit, ds, flip):
     return out
 
 
+def gpow(z, e):
+    r = (1, 0)
+    for _ in range(e):
+        r = (r[0] * z[0] - r[1] * z[1], r[0] * z[1] + r[1] * z[0])
+    return r
+
+
+def lattice_only(fac):
+    """(209) at n = ∏ p^e, b even, with Q of each parity of ψ at each prime power; π^e at p^e stands for a prime of
+    norm p^e in the factors of Q, as π does at squarefree n"""
+    ps, es = [p for p, _ in fac], [e for _, e in fac]
+    qs = [p ** e for p, e in fac]
+    n, w = math.prod(qs), len(fac)
+    pts, ys1 = [], []
+    for p, e in fac:
+        b1, z = point(p)
+        pts.append((lift(b1, 1, p ** (2 * e)), primary(gpow(z, e))))
+        ys1.append(e * z[1])
+    Pi = math.prod(complex(*z) for _, z in pts)
+    b = crt([b1 for b1, _ in pts], [q * q for q in qs]) if w > 1 else pts[0][0]
+    b = b if b % 2 == 0 else b + n * n
+    m2 = 16 * n * n
+    ks = list(range(-10 * n, 10 * n + 1))
+    k = np.array(ks, dtype=np.int64)
+    chi4 = np.where(k % 2 == 0, 0, np.where(k % 4 == 1, 1, -1))
+    base = (np.exp(2j * np.pi * np.array([v * v * b % m2 for v in ks], dtype=float) / m2)
+            * np.exp(-2 * np.pi * k.astype(float) ** 2 / m2))
+    lq = math.log(TH3 ** 2 * abs(Pi)) - 0.25 * math.log(2)
+    c = Counter()
+    for par, wt in ((1, chi4), (0, np.abs(chi4))):
+        G = np.zeros(tuple(qs), dtype=complex)
+        np.add.at(G, tuple(k % q for q in qs), 0.5 * wt * base)
+        parts = {}
+        for eps in itertools.product((0, 1), repeat=w):
+            if sum(eps) % 2 != par:
+                continue
+            A = cyclotomic.parity_part(G, qs, eps)
+            for tag, nn, yy, ang in (("", qs, [z[1] for _, z in pts], np.angle(Pi)),
+                                     ("Π̄", qs, [z[1] for _, z in pts], -np.angle(Pi)), ("p", ps, ys1, np.angle(Pi))):
+                ys = sum(y for y, x in zip(yy, eps) if x == 0)
+                sign = (-1) ** sum((q - 1) // 4 * ((r - 1) // 4)
+                                   for (q, x), (r, y) in itertools.combinations(zip(nn, eps), 2) if x and y)
+                odd8 = sum(x for q, x in zip(nn, eps) if q % 8 == 1) % 2
+                q = np.exp(lq + 1j * (math.pi * (b + ys) / 4 + ang)) * (1j if odd8 else 1)
+                parts.setdefault(tag, []).append((A, sign / q))
+        cyclotomic.lattices(c, ("lattice", par), parts[""], ps, parts["Π̄"], es)
+        if max(es) > 1:
+            cyclotomic.lattices(c, ("reading", par), parts["p"], ps, None, es)
+    return c
+
+
 def run(ps):
     n, w = math.prod(ps), len(ps)
     pts = [point(p) for p in ps]
@@ -123,28 +175,12 @@ def run(ps):
         line = "b odd" if b % 2 else "b even"
         lq = math.log(TH3 ** 2 * abs(Pi)) + (1.5 if b % 2 else -0.25) * math.log(2)
         base = np.exp(2j * np.pi * np.array([v * v * b % m2 for v in ks], dtype=float) / m2) * gauss
-        S, G = {}, {}
+        S = {}
         for parity, wt in ((1, chi4), (0, np.abs(chi4))):
             W = np.zeros(tuple(ps), dtype=complex)
             np.add.at(W, res, 0.5 * wt * base)
             S[parity] = math.prod(p - 1 for p in ps) * np.fft.ifftn(W[np.ix_(*powers)])
-            G[parity] = W
         A0 = W[(0,) * w]
-        if b % 2 == 0 and n < TOP_LATTICE:
-            for par in (0, 1):
-                parts = {}
-                for eps in itertools.product((0, 1), repeat=w):
-                    if sum(eps) % 2 != par:
-                        continue
-                    ys = sum(z[1] for (_, z), e in zip(pts, eps) if e == 0)
-                    sign = (-1) ** sum((p - 1) // 4 * ((r - 1) // 4)
-                                       for (p, e), (r, f) in itertools.combinations(zip(ps, eps), 2) if e and f)
-                    odd8 = sum(e for p, e in zip(ps, eps) if p % 8 == 1) % 2
-                    A = cyclotomic.parity_part(G[par], ps, eps)
-                    for tag, ang in (("", np.angle(Pi)), ("Π̄", -np.angle(Pi))):
-                        q = np.exp(lq + 1j * (math.pi * (b + ys) / 4 + ang)) * (1j if odd8 else 1)
-                        parts.setdefault(tag, []).append((A, sign / q))
-                cyclotomic.lattices(c, ("lattice", par), parts[""], ps, parts["Π̄"])
         if b % 2 == 0:
             beta = np.zeros(tuple(p - 1 for p in ps), dtype=complex)
             old = np.zeros(tuple(p - 1 for p in ps), dtype=complex)
@@ -282,6 +318,16 @@ def root_law(c, key, vals, half, law, alts, Pi, lq, tag):
             c[key + (tag + name,)] += side(sv - half * (math.pi * e / 4 + np.angle(Pi)), 1e-5) != 0
 
 
+def lattice_jobs(PR):
+    """every n < TOP_LATTICE built from the primes PR, as [(p, e)]"""
+    out = []
+    for n in range(2, TOP_LATTICE):
+        fac = [(p, next(e for e in range(1, n) if n % p ** (e + 1))) for p in PR if n % p == 0]
+        if math.prod(p ** e for p, e in fac) == n:
+            out.append(fac)
+    return out
+
+
 def main():
     PR = [p for p in range(5, TOP_PRIME, 4) if isprime(p)]
     pairs = [list(q) for q in itertools.combinations(PR, 2) if math.prod(q) < TOP_PAIR]
@@ -289,6 +335,8 @@ def main():
     tot = Counter()
     with mp_.get_context("spawn").Pool(min(8, os.cpu_count() or 1)) as pool:
         for n, c in pool.imap_unordered(run, jobs, chunksize=4):
+            tot.update(c)
+        for c in pool.imap_unordered(lattice_only, lattice_jobs(PR), chunksize=4):
             tot.update(c)
     for w, what in ((1, f"{len(PR) - 1} primes ≡ 1 mod 4 below {TOP_PRIME:,}, every order"),
                     (2, f"{len(pairs)} n with two primes below {TOP_PAIR:,}, m ≤ {TOP_M}"),
@@ -326,12 +374,15 @@ def main():
                                                               "else 2, at p ≡ 1 mod 8", "3 for 2"))
                         print("    " + cyclotomic.moment(t, 256, old=True))
                         print("    " + cyclotomic.conductor_report(t, "e − e_0", "4(a² + c²)"))
-    print(f"\nb even, n < {TOP_LATTICE:,} with one or two primes, the lattices of P¹(Z/n), with Q of each parity of ψ "
-          f"at each prime:")
+    print(f"\nb even, every n < {TOP_LATTICE:,} built from primes ≡ 1 mod 4, the lattices of index n, with Q of each "
+          f"parity of ψ at each prime:")
     for par, name in ((0, "even"), (1, "odd")):
         t = Counter({k[2]: v for k, v in tot.items() if k[0] == "lattice" and k[1] == par})
         print(f"  {name} ψ: " + (cyclotomic.lattice_report(t, 64, name="Π̄ for Π") if par else
                                  cyclotomic.lattice_report(t, 256, old=True, name="Π̄ for Π")))
+        r = Counter({k[2]: v for k, v in tot.items() if k[0] == "reading" and k[1] == par})
+        print(f"    control, p for p^e and e·y(π) for y(π^e) in Q: e(L) − e(L_0) integral at {r['209']} of "
+              f"{r['209 n']} n with a square factor")
 
 
 if __name__ == "__main__":

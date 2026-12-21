@@ -28,8 +28,8 @@ Controls, counted where they predict a different value: π_p for π̄_p; f_p of 
 odd |G|; the symbol turned, (n₁/n₂); n₁ the primes where ψ_p has order m. For (198): Π for Π̄.
 
 Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (198) lies in Z[ζ_m]⁺, and laws (202), (203), (205), (206) and (208) on their
-character transform e are checked on the same range by cyclotomic.py, and law (209) over the lattices of P¹(Z/n)
-below TOP_LATTICE.
+character transform e are checked on the same range by cyclotomic.py, and law (209) over the lattices of index n
+at every n below TOP_LATTICE.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/hexorbits.py
 """
@@ -93,6 +93,41 @@ def epsilon(ps, ds, odd_order):
     return rest * SC.jacobi(math.prod(n2), n1), rest * SC.jacobi(math.prod(n1), n2)
 
 
+def zmul(x, y):
+    (a, b), (c, d) = x, y
+    return (a * c - b * d, a * d + b * c - b * d)
+
+
+def lattice_only(fac):
+    """(209) at n = ∏ p^e, with π^e at p^e: b and Π as FC.point and run give them at squarefree n"""
+    ps, es = [p for p, _ in fac], [e for _, e in fac]
+    qs = [p ** e for p, e in fac]
+    n = math.prod(qs)
+    w2s, m2, pib = [], [], []
+    for p, e in fac:
+        a, b = primary(p)
+        z = (1, 0)
+        for _ in range(2 * e):
+            z = zmul(z, (-a, -b))
+        w2s.append((-z[0] * pow(z[1], -1, p ** (2 * e))) % p ** (2 * e))
+        m2.append(p ** (2 * e))
+        pib.append((-(a + b * W.conjugate())) ** e)
+    b = (2 * FC.R.crt(w2s, m2) + 1) % (n * n)
+    b = next(x for x in range(b, b + 6 * n * n + 1, n * n) if x % 2 and x % 3 == 0)
+    b = next(x for x in range(b, b + 36 * n * n, 6 * n * n) if x % 36 == 9)
+    th, va = SC.thetas(n, b)
+    c = Counter()
+    for par, arr in ((0, th), (1, va)):
+        grid = np.zeros(tuple(qs), dtype=complex)
+        for k in range(n):
+            grid[tuple(k % q for q in qs)] = arr[k]
+        G = cyclotomic.total_part(grid, qs, par)
+        q = (4 if par else 9) * math.prod(pib) / 3
+        cyclotomic.lattices(c, ("lattice", par), [(G, 1 / q)], ps,
+                            [(G, 3 / ((4 if par else 9) * math.prod(z.conjugate() for z in pib)))], es)
+    return c
+
+
 def run(ps):
     n, b, w1 = FC.point(ps)
     b = next(x for x in range(b, b + 36 * n * n, 6 * n * n) if x % 36 == 9)
@@ -102,23 +137,19 @@ def run(ps):
         x, y = primary(p)
         pib.append(-(x + y * W.conjugate()))
     powers = [[pow(root(p, (-w1 * w1) % p), e, p) for e in range(p - 1)] for p in ps]
-    U, A0, G = {}, {}, {}
+    U, A0 = {}, {}
     for parity, arr in ((0, th), (1, va)):
         grid = np.zeros(tuple(ps), dtype=complex)
         for k in range(n):
             grid[tuple(k % p for p in ps)] = arr[k]
         U[parity] = math.prod(p - 1 for p in ps) * np.fft.ifftn(grid[np.ix_(*powers)])
         A0[parity] = grid[(0,) * len(ps)]
-        G[parity] = cyclotomic.total_part(grid, ps, parity)
     w = len(ps)
     top_m = None if w == 1 else TOP_M
     divs = [[d for d in range(2, p) if (p - 1) % d == 0] for p in ps]
     c = Counter()
     for par in (0, 1):
         q = (4 if par else 9) * math.prod(pib) / 3
-        if n < TOP_LATTICE:
-            cyclotomic.lattices(c, ("lattice", par), [(G[par], 1 / q)], ps,
-                                [(G[par], 3 / ((4 if par else 9) * math.prod(z.conjugate() for z in pib)))])
         if w == 1:
             p = ps[0]
             beta = [U[par][(j,)] * U[par][((-j) % (p - 1),)] / q for j in range(p - 1)]
@@ -218,6 +249,16 @@ def root_law(c, key, vals, half, pib, ps, cc, tag):
     c[key + (tag + "198 pi",)] += side(sv + half * sum(np.angle(q) for q in pib), 1e-5) != 0
 
 
+def lattice_jobs(PR):
+    """every n < TOP_LATTICE built from the primes PR, as [(p, e)]"""
+    out = []
+    for n in range(2, TOP_LATTICE):
+        fac = [(p, next(e for e in range(1, n) if n % p ** (e + 1))) for p in PR if n % p == 0]
+        if math.prod(p ** e for p, e in fac) == n:
+            out.append(fac)
+    return out
+
+
 def main():
     PR = [p for p in range(7, TOP_PRIME, 6) if isprime(p)]
     pairs = [list(q) for q in itertools.combinations(PR, 2) if math.prod(q) < TOP_PAIR]
@@ -225,6 +266,8 @@ def main():
     tot = Counter()
     with mp_.get_context("spawn").Pool(min(8, os.cpu_count() or 1)) as pool:
         for n, c in pool.imap_unordered(run, jobs, chunksize=4):
+            tot.update(c)
+        for c in pool.imap_unordered(lattice_only, lattice_jobs(PR), chunksize=4):
             tot.update(c)
     for w, what in ((1, f"{len(PR)} primes ≡ 1 mod 6 below {TOP_PRIME:,}, every order"),
                     (2, f"{len(pairs)} n with two primes below {TOP_PAIR:,}, m ≤ {TOP_M}"),
@@ -259,7 +302,7 @@ def main():
                 if par:
                     print("    " + cyclotomic.first_report(t, "κ(λ), λ = −(x + y·ζ₃⁻¹) of q", "λ̄ for λ"))
                 print("    " + cyclotomic.conductor_report(t, "e" if par else "e − e_0"))
-    print(f"\nn < {TOP_LATTICE:,} with one or two primes, the lattices of P¹(Z/n):")
+    print(f"\nevery n < {TOP_LATTICE:,} built from primes ≡ 1 mod 6, the lattices of index n:")
     for par, name in ((0, "even"), (1, "odd")):
         t = Counter({k[2]: v for k, v in tot.items() if k[0] == "lattice" and k[1] == par})
         print(f"  {name} ψ: " + cyclotomic.lattice_report(t, 27, name="Π for Π̄"))

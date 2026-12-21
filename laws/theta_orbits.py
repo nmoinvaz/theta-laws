@@ -23,8 +23,8 @@ Controls, counted where they predict a different value: λ̄ for λ; ϖ̄ for ϖ
 Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (199) lies in Z[ζ_m]⁺, and laws (202), (203), (205), (206) and (208) on their
 character transform e at a prime are checked on the same range by cyclotomic.py; law (204), |e| as a function on the
 supersingular j mod d, and law (207), e mod √−d as the Eisenstein series of weight (d + 1)/2 at the curves isogenous
-to j = 1728, by supersingular.py at the n below its TOP_P. Law (209), (202) and (203) over the lattices of P¹(Z/n) at
-composite n, by cyclotomic.py below TOP_LATTICE.
+to j = 1728, by supersingular.py at the n below its TOP_P. Law (209), (203) over the lattices of index n at every
+n built from split primes, by cyclotomic.py below TOP_LATTICE.
 
 usage: uv run --with numpy --with cypari2 python laws/theta_orbits.py
 """
@@ -87,20 +87,46 @@ def run(job):
         raise RuntimeError(f"{job}: {ex}") from None
 
 
-def check(job):
-    d, ps, w = job
-    n = math.prod(ps)
+def terms(d, n):
+    """the k of the theta sums at n, their weights times the Gaussian, and 16n²"""
     m16 = 16 * n * n
     ks = list(range(-8 * n - 10, 8 * n + 11))
     k = np.array(ks)
     if d == 7:
         wt = np.ones(len(ks))
         gs = np.exp(-2 * np.pi * k.astype(float) ** 2 * math.sqrt(7) / (8 * n * n))
-        want = 0
     else:
         wt = np.where(k % 2 == 0, 0, np.where(k % 4 == 1, 1, -1)).astype(float)
         gs = np.exp(-2 * np.pi * k.astype(float) ** 2 * math.sqrt(d) / m16)
-        want = 1
+    return ks, k, wt * gs, m16
+
+
+def lattice_only(job):
+    """(209) at n = ∏ p^e, the n that check does not reach"""
+    d, fac, w = job
+    ps, es = [p for p, _ in fac], [e for _, e in fac]
+    qs = [p ** e for p, e in fac]
+    n = math.prod(qs)
+    ks, k, wg, m16 = terms(d, n)
+    mult = 2 if d == 7 else 1
+    c = Counter()
+    for b in roots(n, d):
+        base = wg * np.exp(2j * np.pi * np.array([mult * t * t * b % m16 for t in ks], dtype=float) / m16)
+        grid = np.zeros(tuple(qs), dtype=complex)
+        np.add.at(grid, tuple(k % q for q in qs), base)
+        u, t = divisor(n, b, d)
+        lam = complex(u, t * math.sqrt(7)) if d == 7 else complex(u, t * math.sqrt(d)) / 2
+        unit, _ = units(d, b, w)
+        cyclotomic.lattices(c, (d, "lattice"), [(grid, 1 / (unit * lam))], ps, [(grid, 1 / (unit * lam.conjugate()))],
+                            es)
+    return c
+
+
+def check(job):
+    d, ps, w = job
+    n = math.prod(ps)
+    ks, k, wg, m16 = terms(d, n)
+    want = 0 if d == 7 else 1
     powers = [[pow(prim_root(p), e, p) for e in range(p - 1)] for p in ps]
     res = tuple(k % p for p in ps)
     divs = [[x for x in range(2, p) if (p - 1) % x == 0] for p in ps]
@@ -108,7 +134,7 @@ def check(job):
     c = Counter()
     for b in roots(n, d):
         mult = 2 if d == 7 else 1
-        base = wt * gs * np.exp(2j * np.pi * np.array([mult * t * t * b % m16 for t in ks], dtype=float) / m16)
+        base = wg * np.exp(2j * np.pi * np.array([mult * t * t * b % m16 for t in ks], dtype=float) / m16)
         grid = np.zeros(tuple(ps), dtype=complex)
         np.add.at(grid, res, base)
         TH = math.prod(p - 1 for p in ps) * np.fft.ifftn(grid[np.ix_(*powers)])
@@ -180,7 +206,7 @@ def main():
     pari = cypari2.Pari()
     pari.allocatemem(10 ** 9, silent=True)
     pari.set_real_precision(40)
-    jobs = []
+    jobs, rest = [], []
     for d in DS:
         setup(pari, d)
         w = complex(pari("E.omega[1]")).real
@@ -188,9 +214,16 @@ def main():
         jobs += [(d, [p], w) for p in ps if p > 5]
         small = [p for p in ps if p < TOP_PAIR_P]
         jobs += [(d, list(q), w) for q in itertools.combinations(small, 2) if q[0] * q[1] < TOP_PAIR]
+        for n in range(3, TOP_LATTICE):
+            fac = [(p, next(e for e in range(1, n) if n % p ** (e + 1))) for p in ps if n % p == 0]
+            if math.prod(p ** e for p, e in fac) == n and not (len(fac) == 1 and fac[0] == (n, 1) and n > 5) and not (
+                    len(fac) == 2 and fac[0][1] == fac[1][1] == 1):
+                rest.append((d, fac, w))
     tot = Counter()
     with mp_.get_context("spawn").Pool(min(8, os.cpu_count() or 1)) as pool:
         for c in pool.imap_unordered(run, jobs, chunksize=2):
+            tot.update(c)
+        for c in pool.imap_unordered(lattice_only, rest, chunksize=4):
             tot.update(c)
         es = [k for k in tot if k[1] == 1 and isinstance(k[2], tuple) and k[2][0] == "204"]
         brandt = [(d, {k[2][1]: k[2][2] for k in es if k[0] == d}) for d in DS if d != 7]
@@ -229,7 +262,7 @@ def main():
                 for line in lines207.get(d, []):
                     print("  " + line)
         t = Counter({key[2]: v for key, v in tot.items() if key[0] == d and key[1] == "lattice"})
-        print(f"d = {d}, n < {TOP_LATTICE:,} with one or two primes:")
+        print(f"d = {d}, every n < {TOP_LATTICE:,} built from split primes, the lattices of index n:")
         print("  " + cyclotomic.lattice_report(t, LEVEL[d]))
 
 

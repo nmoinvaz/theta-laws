@@ -66,20 +66,30 @@ def moduli(d):
     return out
 
 
+def lift(s, d, q):
+    """the root of x² ≡ −d mod q above s, by Newton's method"""
+    while True:
+        x = (s - (s * s + d) * pow(2 * s, -1, q)) % q
+        if x == s:
+            return s
+        s = x
+
+
 def roots(n, d):
     """b mod 8n² with b² ≡ −7 mod 16n² at d = 7, odd b mod 4n² with b² ≡ −d mod 4n² otherwise"""
     ps = [p for p in range(3, n + 1) if n % p == 0 and isprime(p)]
+    qs = [p ** (2 * next(e for e in range(1, n) if n % p ** (e + 1))) for p in ps]
     per = []
-    for p in ps:
+    for p, q in zip(ps, qs):
         r = next(r for r in range(p) if (r * r + d) % p == 0)
-        per.append([(s - (s * s + d) * pow(2 * s, -1, p * p)) % (p * p) for s in (r, p - r)])
+        per.append([lift(s, d, q) for s in (r, p - r)])
     m2, top = (16, 8 * n * n) if d == 7 else (4, 4 * n * n)
     out = set()
     for combo in itertools.product(*per):
         for r2 in range(1, m2, 2):
             if (r2 * r2 + d) % m2:
                 continue
-            mods, rs = [m2] + [p * p for p in ps], [r2] + list(combo)
+            mods, rs = [m2] + qs, [r2] + list(combo)
             M = math.prod(mods)
             out.add(sum(r * (M // q) * pow(M // q, -1, q) for r, q in zip(rs, mods)) % M % top)
     return sorted(out)
