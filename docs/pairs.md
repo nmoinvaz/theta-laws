@@ -57,6 +57,7 @@ so that $`\beta_\psi = \sum_{g \in (\mathbb Z/p)^\times/\pm 1} e_g\, \psi(g)`$ a
 | Law | Parity | $`e_g`$, or $`e_g - e_1`$ at even $`\psi`$ | $`M`$ |
 |---|---|---|---|
 | (197), $`\mathbb Q(i)`$ at even $`b`$ | odd | integers | 1 |
+| (197), $`\mathbb Q(i)`$ at even $`b`$ | even | integers | 1 or 2 |
 | (198), $`\mathbb Q(\sqrt{-3})`$ | both | integers | 1 |
 | (200), $`\mathbb Q(\sqrt{-2})`$ | odd | even integers | 2 |
 | (200), $`\mathbb Q(\sqrt{-2})`$ at odd $`b`$ | even | even integers | 2 or 4 |
@@ -66,7 +67,7 @@ so that $`\beta_\psi = \sum_{g \in (\mathbb Z/p)^\times/\pm 1} e_g\, \psi(g)`$ a
 - $`M`$ is reached at almost every prime, and at $`d = 43`$, 67 and 163 by $`\lvert e_1 \rvert`$ at about two thirds of them.
 - At odd $`\psi`$, $`e_{-g} = -e_g`$, so $`\beta_\psi`$ is a sum of $`(p-1)/2`$ terms $`e_g \psi(g)`$. At even $`\psi \ne 1`$ the same holds with $`e_g - e_1`$. So two nontrivial characters of one parity whose quotient has order $`\ell^k`$ give $`\beta`$ congruent mod the primes over $`\ell`$.
 - The signs of $`\beta_\psi`$, which (197)–(200) leave open, carry the law: with $`\lvert \beta_\psi \rvert`$ it fails.
-- At even $`\psi`$ over $`\mathbb Q(i)`$, $`e`$ is not integral.
+- Over $`\mathbb Q(i)`$, $`Q`$ is that of (197) up to sign. $`Y`$ sums $`y_p`$ over the $`p`$ where $`\psi_p`$ is even, not where $`4 \nmid m_p`$. The two differ at $`p \equiv 1 \bmod 8`$, where $`\zeta_8^{y_p} = (2/p)_4`$. At a prime this changes only even $`\psi`$, where (197)'s $`Y`$ leaves $`e`$ integral at 184 of 210 primes.
 
 At squarefree $`n = p_1 \cdots p_r`$, let $`E_g`$ be the same transform over the primitive $`\psi`$ of the parity, normalized by $`\varphi(n)/2`$, and $`D`$ its alternating sum over the coordinates set to 1:
 
@@ -77,12 +78,12 @@ D_g = \sum_{S \subseteq \{1, \ldots, r\}} (-1)^{\lvert S \rvert}\, E_{g_S}, \qqu
 $`D`$ differs from $`E`$ by functions of fewer coordinates, so $`\beta_\psi = \frac12 \sum_{g \in (\mathbb Z/n)^\times} D_g\, \psi(g)`$ at every primitive $`\psi`$ of the parity. At a prime, $`D_g = e_g - e_1`$. (202) extends to:
 
 ```math
-D_g \in \mathbb Z \text{ over } \mathbb Q(\sqrt{-3}), \qquad D_g \in 2\mathbb Z \text{ over } \mathbb Q(\sqrt{-2}) \text{ and the six fields of (199)}
+D_g \in \mathbb Z \text{ over } \mathbb Q(i) \text{ and } \mathbb Q(\sqrt{-3}), \qquad D_g \in 2\mathbb Z \text{ over } \mathbb Q(\sqrt{-2}) \text{ and the six fields of (199)}
 ```
 
 - At two primes, $`\lvert D_g \rvert`$ reaches 8 over $`\mathbb Q(\sqrt{-2})`$, 4 at $`d = 7`$, and $`4M`$ at the odd $`\psi`$ elsewhere: 4 over $`\mathbb Q(\sqrt{-3})`$, and 8, 8, 16, 24 and 80 at the inert $`d`$.
-- Over $`\mathbb Q(i)`$, $`D`$ is integral at 387 of 656 $`n`$ with two primes and none of 4 with three. There $`Q`$ depends on $`\psi`$ through $`Y`$, which it does not at a prime and odd $`\psi`$.
-- [cyclotomic.py](../laws/cyclotomic.py), from [orbits.py](../laws/orbits.py), [hexorbits.py](../laws/hexorbits.py), [theta_orbits.py](../laws/theta_orbits.py) and [sqrt2_orbits.py](../laws/sqrt2_orbits.py), checks it on their ranges, every $`b`$ there. At primes it finds 3,377 cases at odd $`\psi`$ and 827 at even $`\psi`$, all integral, every $`e_g`$ even outside $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-3})`$. At two and three primes, $`D`$ is integral at all 17,140 cases over $`\mathbb Q(\sqrt{-3})`$, $`\mathbb Q(\sqrt{-2})`$ and the six fields, and even outside $`\mathbb Q(\sqrt{-3})`$. With $`\lvert \beta \rvert`$ for $`\beta`$, $`e`$ is integral at 6 of the 4,204 cases at primes, all over $`\mathbb Q(\sqrt{-3})`$ where $`M = 1`$, and $`D`$ at 13 of the 17,140.
+- Over $`\mathbb Q(i)`$, $`Q`$ also gains the sign $`(-1)^{(p-1)(q-1)/16}`$ of quartic reciprocity for each pair $`p, q`$ with $`\psi_p`$ and $`\psi_q`$ odd. Then $`D`$ is integral at every $`n`$ tested, both parities: 656 with two primes and 4 with three. With (197)'s $`Y`$, at 387 and 0 of them at odd $`\psi`$. Without the sign, at all 656 and 1 of 4.
+- [cyclotomic.py](../laws/cyclotomic.py), from [orbits.py](../laws/orbits.py), [hexorbits.py](../laws/hexorbits.py), [theta_orbits.py](../laws/theta_orbits.py) and [sqrt2_orbits.py](../laws/sqrt2_orbits.py), checks it on their ranges, every $`b`$ there. At primes it finds 3,377 cases at odd $`\psi`$ and 1,037 at even $`\psi`$, all integral, every $`e_g`$ even outside $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-3})`$. At two and three primes, $`D`$ is integral at all 18,460 cases, and even outside $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-3})`$. With $`\lvert \beta \rvert`$ for $`\beta`$, $`e`$ is integral at 8 of the 4,414 cases at primes, all over $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-3})`$, and $`D`$ at 13 of the 18,460.
 
 ## A weight-2 form
 

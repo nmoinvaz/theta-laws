@@ -31,7 +31,9 @@ n_o the primes where ψ_p has 2-power order at least 8; s_ψ = −1 at every m d
 Σ 4·⟨a_p·c/m_p⟩. For (197): Π̄ for Π; the ζ₈ power of the other parity of b; Y over every p at 4 | m.
 
 Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (197) lies in Z[ζ_m]⁺, and laws (202), (203), (205) and (206) on their
-character transform e are checked on the same range by cyclotomic.py.
+character transform e are checked on the same range by cyclotomic.py. For (201) and (202), Q takes Y over the p
+where ψ_p is even, and the sign (−1)^((p−1)(q−1)/16) for each pair p, q with ψ_p and ψ_q odd; the Y of (197),
+without the sign, is the control.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/orbits.py
 """
@@ -126,19 +128,29 @@ def run(ps):
             S[parity] = math.prod(p - 1 for p in ps) * np.fft.ifftn(W[np.ix_(*powers)])
         if b % 2 == 0:
             beta = np.zeros(tuple(p - 1 for p in ps), dtype=complex)
+            old = np.zeros(tuple(p - 1 for p in ps), dtype=complex)
             for js in itertools.product(*[range(p - 1) for p in ps]):
-                yq = sum(z[1] for (p, (_, z)), j in zip(zip(ps, pts), js) if (p - 1) // math.gcd(j, p - 1) % 4)
-                q = np.exp(lq + 1j * (math.pi * (b + yq) / 4 + np.angle(Pi)))
+                ys = (sum(z[1] for (_, z), j in zip(pts, js) if j % 2 == 0),
+                      sum(z[1] for (p, (_, z)), j in zip(zip(ps, pts), js) if (p - 1) // math.gcd(j, p - 1) % 4))
+                q, q0 = (np.exp(lq + 1j * (math.pi * (b + yq) / 4 + np.angle(Pi))) for yq in ys)
+                sign = (-1) ** sum((p - 1) // 4 * ((r - 1) // 4)
+                                   for (p, j), (r, k) in itertools.combinations(zip(ps, js), 2) if j % 2 and k % 2)
                 odd8 = sum(j for p, j in zip(ps, js) if p % 8 == 1) % 2
                 neg = tuple((-j) % (p - 1) for p, j in zip(ps, js))
-                beta[js] = S[sum(js) % 2][js] * S[sum(js) % 2][neg] / (q * (1j if odd8 else 1))
+                pair = S[sum(js) % 2][js] * S[sum(js) % 2][neg] / (1j if odd8 else 1)
+                beta[js], old[js] = sign * pair / q, pair / q0
+            for par in (1, 0):
+                tag = "" if par else ", even ψ"
+                if w == 1:
+                    cyclotomic.ring(c, (line + tag, w), list(beta), ps[0], par)
+                    cyclotomic.ring(c, (line + tag + ", Y of (197)", w), list(old), ps[0], par)
+                else:
+                    cyclotomic.ring_composite(c, (line + tag, w), beta, ps, par)
+                    cyclotomic.ring_composite(c, (line + tag + ", Y of (197)", w), old, ps, par)
             if w == 1:
-                cyclotomic.ring(c, (line, w), list(beta), ps[0], 1)
                 cyclotomic.first(c, (line, w), list(beta), ps[0], 0 if ps[0] % 8 == 1 else -1, 1)
                 x, y = pts[0][1]
                 cyclotomic.conductor(c, (line, w), list(beta), ps[0], powers[0][1], x * x + y * y, x, y, 1, 8)
-            else:
-                cyclotomic.ring_composite(c, (line, w), beta, ps, 1)
         for ds in itertools.product(*divs):
             m = math.lcm(*ds)
             if top_m and m > top_m:
@@ -281,6 +293,12 @@ def main():
                     print("    " + cyclotomic.moment(t, 64))
                     print("    " + cyclotomic.first_report(t, "0 at p ≡ 1 mod 8, −1 at p ≡ 5 mod 8", "+1 for −1"))
                     print("    " + cyclotomic.conductor_report(t, "e", "8(a² + c²)"))
+            if line == "b even":
+                for tag in (", even ψ", ", Y of (197)", ", even ψ, Y of (197)"):
+                    t = Counter({key[2]: v for key, v in tot.items() if key[0] == line + tag and key[1] == w})
+                    print(f"    b even{tag}: " + cyclotomic.ring_report(t, "e" if w == 1 else "D"))
+                    if w == 1 and tag == ", even ψ":
+                        print("    " + cyclotomic.moment(t, 64))
 
 
 if __name__ == "__main__":
