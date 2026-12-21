@@ -1,0 +1,33 @@
+Q(√−3): (211) on the tree at 12 of 12 primes p < 54, lines and b; with every row seen at 12, rows summing to p + 1 at 12; the eigenvalue p + 1 and the rest within 2√p at 12; B(p)B(q) = B(q)B(p) at 30 of 30 pairs; eigenvalues among p + 1 and ±a_p at levels 27 at 12; B(p) = ((p + 1 − a)/3)·J + a·I, a of 27a, at 6 of 6 at odd ψ; at n = pq < 1,000, the rows at 48 of 48 n, lines and b
+  e(pL′) = e(L′) with the signs at 156 of 156 L′; control, 2g for g at the deepest depth: rows depend on the value alone at 1 of 12
+  0 p = 7: values ['-1/3', '2/3'], rows (5, 3), (6, 2)
+  1 p = 7: values ['-1', '0', '1'], rows (2, 3, 3), (3, 2, 3), (3, 3, 2)
+Q(i): (211) on the tree at 14 of 14 primes p < 54, lines and b; with every row seen at 14, rows summing to p + 1 at 14; the eigenvalue p + 1 and the rest within 2√p at 14; B(p)B(q) = B(q)B(p) at 42 of 42 pairs; eigenvalues among p + 1 and ±a_p at levels 32, 64, 256 at 14; μ = a_p(64a) and λ = ±a_p of the CM form of level 256 at 14 of 14; at n = pq < 1,000, the rows at 62 of 62 n, lines and b
+  e(pL′) = e(L′) with the signs at 100 of 100 L′; control, 2g for g at the deepest depth: rows depend on the value alone at 0 of 14
+  0 p = 5: values ['-1', '0', '1'], rows (0, 2, 4), (1, 4, 1), (4, 2, 0)
+  1 p = 5: values ['-1', '0', '1'], rows (0, 2, 4), (1, 4, 1), (4, 2, 0)
+Q(√−2): (211) on the tree at 36 of 36 primes p < 54, lines and b; with every row seen at 36, rows summing to p + 1 at 36; the eigenvalue p + 1 and the rest within 2√p at 36; B(p)B(q) = B(q)B(p) at 90 of 90 pairs; eigenvalues among p + 1 and ±a_p at levels 32, 64, 256 at 36; μ = a_p(64a) and λ = ±a_p of the CM form of level 256 at 36 of 36; at n = pq < 1,000, the rows at 264 of 264 n, lines and b
+  e(pL′) = e(L′) with the signs at 2976 of 2976 L′; control, 2g for g at the deepest depth: rows depend on the value alone at 0 of 36
+  θ, b odd p = 3: values ['-2', '0', '2'], rows (0, 2, 2), (1, 2, 1), (2, 2, 0)
+  ϑ, b odd p = 3: values ['-2', '0', '2'], rows (2, 2, 0), (1, 2, 1), (0, 2, 2)
+  ϑ, b ≡ 0 mod 8 p = 3: values ['-2', '0', '2'], rows (0, 2, 2), (1, 2, 1), (2, 2, 0)
+  ϑ, b ≡ 2 mod 8 p = 3: values ['-2', '0', '2'], rows (0, 2, 2), (1, 2, 1), (2, 2, 0)
+  ϑ, b ≡ 4 mod 8 p = 3: values ['-2', '0', '2'], rows (0, 2, 2), (1, 2, 1), (2, 2, 0)
+  ϑ, b ≡ 6 mod 8 p = 3: values ['-2', '0', '2'], rows (0, 2, 2), (1, 2, 1), (2, 2, 0)
+Q(√−7): (211) on the tree at 24 of 24 primes p < 54, lines and b; with every row seen at 24, rows summing to p + 1 at 24; the eigenvalue p + 1 and the rest within 2√p at 24; B(p)B(q) = B(q)B(p) at 60 of 60 pairs; eigenvalues among p + 1 and ±a_p at levels 49 at 24; λ = ±a_p(49a) at 24 of 24; at n = pq < 1,000, the rows at 88 of 88 n, lines and b
+  e(pL′) = e(L′) with the signs at 48 of 48 L′; control, 2g for g at the deepest depth: rows depend on the value alone at 0 of 24
+   p = 11: values ['-1', '1'], rows (4, 8), (8, 4)
+Q(√−11): (211) on the tree at 28 of 28 primes p < 54, lines and b; with every row seen at 28, rows summing to p + 1 at 28; the eigenvalue p + 1 and the rest within 2√p at 28; B(p)B(q) = B(q)B(p) at 84 of 84 pairs; eigenvalues among p + 1 and ±a_p at levels 11 and of the CM form of level 121 at 28; at n = pq < 1,000, the rows at 400 of 400 n, lines and b
+  e(pL′) = e(L′) with the signs at 2080 of 2080 L′; control, 2g for g at the deepest depth: rows depend on the value alone at 0 of 28
+   p = 3: values ['-2', '0', '2'], rows (1, 3, 0), (1, 2, 1), (0, 3, 1)
+Q(√−19): (211) on the tree at 28 of 28 primes p < 54, lines and b; with every row seen at 28, rows summing to p + 1 at 28; the eigenvalue p + 1 and the rest within 2√p at 28; B(p)B(q) = B(q)B(p) at 84 of 84 pairs; eigenvalues among p + 1 and ±a_p at levels 19 and of the CM form of level 361 at 28; at n = pq < 1,000, the rows at 336 of 336 n, lines and b
+  e(pL′) = e(L′) with the signs at 448 of 448 L′; control, 2g for g at the deepest depth: rows depend on the value alone at 0 of 28
+   p = 5: values ['-2', '0', '2'], rows (2, 1, 3), (1, 4, 1), (3, 1, 2)
+Q(√−43): (211) on the tree at 32 of 32 primes p < 54, lines and b; with every row seen at 32, rows summing to p + 1 at 32; the eigenvalue p + 1 and the rest within 2√p at 32; B(p)B(q) = B(q)B(p) at 112 of 112 pairs; eigenvalues among p + 1 and ±a_p at levels 43 and of the CM form of level 1849 at 20; at n = pq < 1,000, the rows at 208 of 208 n, lines and b
+  e(pL′) = e(L′) with the signs at 104 of 104 L′; control, 2g for g at the deepest depth: rows depend on the value alone at 0 of 32
+   p = 11: values ['-4', '-2', '0', '2', '4'], rows (0, 4, 3, 4, 1), (2, 3, 1, 4, 2), (3, 2, 2, 2, 3), (2, 4, 1, 3, 2), (1, 4, 3, 4, 0)
+Q(√−67): (211) on the tree at 24 of 24 primes p < 54, lines and b; with every row seen at 20, rows summing to p + 1 at 20; the eigenvalue p + 1 and the rest within 2√p at 20; B(p)B(q) = B(q)B(p) at 40 of 40 pairs; eigenvalues among p + 1 and ±a_p at levels 67 and of the CM form of level 4489 at 0; at n = pq < 1,000, the rows at 88 of 88 n, lines and b
+  e(pL′) = e(L′) with the signs at 0 of 0 L′; control, 2g for g at the deepest depth: rows depend on the value alone at 0 of 24
+   p = 17: values ['-6', '-4', '-2', '0', '2', '4', '6'], rows (4, 0, 4, 1, 2, 4, 3), (0, 5, 3, 2, 3, 3, 2), (2, 3, 2, 1, 6, 3, 1), (1, 4, 2, 4, 2, 4, 1), (1, 3, 6, 1, 2, 3, 2), (2, 3, 3, 2, 3, 5, 0), (3, 4, 2, 1, 4, 0, 4)
+Q(√−163): (211) on the tree at 16 of 16 primes p < 54, lines and b; with every row seen at 0, rows summing to p + 1 at 0; the eigenvalue p + 1 and the rest within 2√p at 0; B(p)B(q) = B(q)B(p) at 0 of 0 pairs; eigenvalues among p + 1 and ±a_p at levels 163 and of the CM form of level 26569 at 0; at n = pq < 1,000, the rows at 0 of 0 n, lines and b
+  e(pL′) = e(L′) with the signs at 0 of 0 L′; control, 2g for g at the deepest depth: rows depend on the value alone at 0 of 16
