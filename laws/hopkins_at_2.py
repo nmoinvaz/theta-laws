@@ -16,8 +16,8 @@ h(−n) signs, and 2^ω divides it, ω the number of odd primes dividing n. At e
 χ_8(ψ(𝔭)) = 1, ψ(𝔭) the generator of (232), at a + bz ↦ a + b r₂ mod 8. Controls: the Heegner point over 𝔭̄₂,
 b ≡ −(2r₂ − 1) mod 2^(k+1); (√−7/𝔭) for χ_8(ψ(𝔭)). The rule for 4 | W was fit at the primes below 6,000.
 
-usage: uv run --with numpy --with sympy --with cypari2 python laws/hopkins_at_2.py [--max1 10000] [--max2 30000]
-       [--max3 100000] [--jobs 8]
+usage: uv run --with numpy --with sympy --with cypari2 python laws/hopkins_at_2.py [--max1 20000] [--max2 50000]
+       [--max3 150000] [--jobs 8]
 """
 
 import argparse
@@ -127,9 +127,9 @@ def job(args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--max1", type=int, default=10000)
-    parser.add_argument("--max2", type=int, default=30000)
-    parser.add_argument("--max3", type=int, default=100000)
+    parser.add_argument("--max1", type=int, default=20000)
+    parser.add_argument("--max2", type=int, default=50000)
+    parser.add_argument("--max3", type=int, default=150000)
     parser.add_argument("--jobs", type=int, default=8)
     args = parser.parse_args()
     import cypari2
