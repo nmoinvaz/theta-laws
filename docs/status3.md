@@ -20,6 +20,7 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | (203) | checked | [cyclotomic.py](../laws/cyclotomic.py), from the same four scripts: $`\sum_g e_g^2 = a_p(F)`$ solved exactly over $`\mathbb Q`$ at all 1,626 primes and settings, with $`a_1(F) = 0`$ and $`\lambda_f = 0`$ at sign $`+1`$ | without the forms of sign $`-1`$: no fit; $`\sum e_g^2`$ moved to the next prime: no fit |
 | (204) | checked | [supersingular.py](../laws/supersingular.py), run by [theta_orbits.py](../laws/theta_orbits.py): $`\varphi_d`$ fitted as 0 or 1 per supersingular $`j`$, then the multisets equal at 138 of 138 primes below 300 at $`d = 11`$, 19, 43, 67, 163 | from the other $`j`$ in $`\mathbb F_d`$: no fit at $`d = 43`$, 67, 163 |
 | (205) | checked | [cyclotomic.py](../laws/cyclotomic.py), from the four scripts: $`e_1`$ as predicted by $`\lambda`$ at 3,233 of 3,233 primes and $`b`$ | $`\bar\lambda`$ for $`\lambda`$, or $`+1`$ for $`-1`$ over $`\mathbb Q(i)`$: 0 of 2,107 with $`e_1 \ne 0`$ |
+| (206) | checked | [cyclotomic.py](../laws/cyclotomic.py), from [theta_orbits.py](../laws/theta_orbits.py) and [hexorbits.py](../laws/hexorbits.py): at $`a/c = 1`$, 2, 3, 4, 2/3, 3/4, 2/5, one value of $`e_{a/c}`$ in each of the 644 classes of $`\lambda`$ mod $`a^2 + c^2`$ met at two primes or more, over 16,970 cases | mod $`a^2 + c^2 + 1`$: one value in 17 of 933 classes |
 
 | Script | Laws | Output |
 |---|---|---|
@@ -32,5 +33,5 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | [hexorbits.py](../laws/hexorbits.py) | (196) and (198): the norm to $`\mathbb Q(\sqrt{-3})`$ of $`U_\psi`$, its sixth power at every order, and the product over all of $`(\mathbb Z/m)^\times`$ | [hexorbits.txt](../results/hexorbits.txt) |
 | [theta_orbits.py](../laws/theta_orbits.py) | (199): the orbit products of the theta values of (176) and (177) over the six fields of (189) | [theta_orbits.txt](../results/theta_orbits.txt) |
 | [sqrt2_orbits.py](../laws/sqrt2_orbits.py) | (200): the orbit products of the theta values of (158) over $`\mathbb Q(\sqrt{-2})`$ | [sqrt2_orbits.txt](../results/sqrt2_orbits.txt) |
-| [cyclotomic.py](../laws/cyclotomic.py) | (201)–(203) and (205): the coordinates of $`\vartheta_\psi \vartheta_{\bar\psi}/(\varepsilon Q)`$ in $`\mathbb Z[\zeta_m]^+`$, and at a prime the function $`e`$, for the four scripts above | their results |
+| [cyclotomic.py](../laws/cyclotomic.py) | (201)–(203), (205) and (206): the coordinates of $`\vartheta_\psi \vartheta_{\bar\psi}/(\varepsilon Q)`$ in $`\mathbb Z[\zeta_m]^+`$, and at a prime the function $`e`$, for the four scripts above | their results |
 | [supersingular.py](../laws/supersingular.py) | (204): the supersingular $`j`$ mod $`d`$, the roots of $`\Phi_p(1728, Y)`$ mod $`d`$, and the function $`\varphi_d`$, for [theta_orbits.py](../laws/theta_orbits.py) | [theta_orbits.txt](../results/theta_orbits.txt) |

@@ -120,6 +120,7 @@ def run(ps):
                 x, y = primary(p)
                 cyclotomic.first(c, (w, f"ring {par}"), beta, p, cyclotomic.kappa(y - 2 * x, y),
                                  cyclotomic.kappa(y - 2 * x, -y))
+                cyclotomic.conductor(c, (w, f"ring {par}"), beta, p, root(p, (-w1 * w1) % p), 3, -x, y)
         else:
             neg = U[par][tuple(np.ix_(*[(-np.arange(s)) % s for s in U[par].shape]))]
             cyclotomic.ring_composite(c, (w, f"ring {par}"), U[par] * neg / q, ps, par)
@@ -245,6 +246,7 @@ def main():
                 print("    " + cyclotomic.moment(t, 27))
                 if par:
                     print("    " + cyclotomic.first_report(t, "κ(λ), λ = −(x + y·ζ₃⁻¹) of q", "λ̄ for λ"))
+                    print("    " + cyclotomic.conductor_report(t))
 
 
 if __name__ == "__main__":

@@ -154,9 +154,24 @@ $`M`$ is the bound of (202), and 1 at $`d = 3`$ with $`Q/3`$. In terms of $`u`$ 
 - In (204), $`\varphi_d = M`$ only at the second $`j`$ in $`\mathbb F_d`$, and $`\varphi_d = 0`$ only at 1728. If (204) comes from a map $`g \mapsto j`$, the isogeny at $`g = 1`$ ends at 1728 when $`p = x^2 + dy^2`$ and at the second $`j`$ otherwise.
 - [cyclotomic.py](../laws/cyclotomic.py) checks (205) at every prime of the four scripts, every $`b`$: 2,332 cases at the five inert $`d > 3`$, 115 over $`\mathbb Q(\sqrt{-3})`$, $`4 \times 144`$ over $`\mathbb Q(\sqrt{-2})`$ and 210 over $`\mathbb Q(i)`$, all exact. With $`\bar\lambda`$ for $`\lambda`$, or $`+1`$ for $`-1`$ over $`\mathbb Q(i)`$, $`e_1`$ matches at none of the 2,107 cases with $`e_1 \ne 0`$.
 
+## The value at a/c
+
+(205) is the case $`g = 1`$ of a rule at every $`g`$ with a short representative. Over the six fields where 2 is inert, $`d = 3`$, 11, 19, 43, 67 and 163, write $`\lambda = A + B\omega`$. For coprime integers $`a`$ and $`c`$, let $`g \equiv a/c \bmod p`$ and $`N = a^2 + c^2 < p`$. At odd $`\psi`$:
+
+```math
+\text{(206)}\quad e_{a/c} \text{ depends only on the class of } \lambda \text{ in } (\mathcal O_K/N)^\times/(\mathbb Z/N)^\times
+```
+
+At $`d > 3`$, that group is the ring class group of conductor $`N`$, $`\mathrm{Pic}(\mathbb Z + N\mathcal O_K)`$.
+
+- The lattice $`\{(k, l) : k \equiv g l \bmod p\}`$ of (204) contains $`(a, c)`$, of norm $`a^2 + c^2`$. At $`a/c = 1`$, $`N = 2`$ and (205) gives the function.
+- The modulus is sharp: with $`a^2 + c^2 \pm 1`$ for $`N`$, almost every class holds two values.
+- Over $`\mathbb Q(i)`$, where $`Q`$ has a phase that moves with $`\psi`$, the rule fails.
+- [cyclotomic.py](../laws/cyclotomic.py) checks (206) at every prime of [theta_orbits.py](../laws/theta_orbits.py) and [hexorbits.py](../laws/hexorbits.py), every $`b`$, at $`a/c = 1`$, 2, 3, 4, 2/3, 3/4 and 2/5: 16,970 cases. Each of the 644 classes met at two primes or more holds one value. Mod $`a^2 + c^2 + 1`$, 17 of 933 do.
+
 ## Sources
 
-(201)–(205) are checked only, and no source found gives them. The nearest published results are those of Cohen and Zagier on $`B_\chi = A_\chi A_{\bar\chi}`$, $`A_\chi = \theta_\chi/\eta^{1+2\epsilon}`$ at $`\tau = ip`$, and [Bengoechea](https://arxiv.org/abs/1409.7214), who proves by Shimura reciprocity that the $`B_\chi(ip)`$ of order $`m`$ form one Galois orbit over a ring class field. There $`\theta_\chi(i)\, \theta_{\bar\chi}(i) = \lvert \theta_\chi(i) \rvert^2`$. Here $`\tau`$ is not on the imaginary axis, $`\vartheta_{\bar\psi} \ne \bar\vartheta_\psi`$, and the quotient by $`Q`$ falls to $`\mathbb Q(\zeta_m)^+`$. The group-ring elements with integer coefficients that interpolate twisted $`L`$-values are [Mazur and Tate's](https://www.arxiv.org/pdf/2511.07203), built from modular symbols; $`e`$ is built from theta values at one CM point.
+(201)–(206) are checked only, and no source found gives them. The nearest published results are those of Cohen and Zagier on $`B_\chi = A_\chi A_{\bar\chi}`$, $`A_\chi = \theta_\chi/\eta^{1+2\epsilon}`$ at $`\tau = ip`$, and [Bengoechea](https://arxiv.org/abs/1409.7214), who proves by Shimura reciprocity that the $`B_\chi(ip)`$ of order $`m`$ form one Galois orbit over a ring class field. There $`\theta_\chi(i)\, \theta_{\bar\chi}(i) = \lvert \theta_\chi(i) \rvert^2`$. Here $`\tau`$ is not on the imaginary axis, $`\vartheta_{\bar\psi} \ne \bar\vartheta_\psi`$, and the quotient by $`Q`$ falls to $`\mathbb Q(\zeta_m)^+`$. The group-ring elements with integer coefficients that interpolate twisted $`L`$-values are [Mazur and Tate's](https://www.arxiv.org/pdf/2511.07203), built from modular symbols; $`e`$ is built from theta values at one CM point.
 
 (203) has the shape of a reciprocity formula: a moment over the characters mod $`p`$ equals the Hecke eigenvalues at $`p`$ of a fixed level. The known exact formulas of that shape are for $`L`$-values: Conrey and Young's twisted second moment of Dirichlet $`L`$-functions, [Bui's](https://arxiv.org/abs/0903.4003) for weight-2 forms, and [Dasgupta, Khan and Tang's](https://arxiv.org/abs/2508.12401) first moment of $`GL(2)`$ $`L`$-functions twisted by Dirichlet characters. Gross (Heights and the special values of $`L`$-series, 1987) shows that $`\sum_m \langle e_D, T_m e_D \rangle q^m`$ is a weight-2 form of prime level whose cusp part is weighted by $`L(f, 1)\, L(f \otimes \varepsilon_D, 1)`$. None of them is about theta values or gives (203).
 

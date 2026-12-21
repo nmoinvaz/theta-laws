@@ -121,6 +121,7 @@ def check(job):
             if d != 7:
                 sm = M[d] * (1 if (d + 1) // 4 % 4 == 1 else -1)
                 cyclotomic.first(c, (d, 1), beta, p, sm * cyclotomic.kappa(u, t), sm * cyclotomic.kappa(u, -t))
+                cyclotomic.conductor(c, (d, 1), beta, p, prim_root(p), d, (u - t) // 2, t)
         else:
             neg = TH[tuple(np.ix_(*[(-np.arange(s)) % s for s in TH.shape]))]
             cyclotomic.ring_composite(c, (d, len(ps)), TH * neg / Q, ps, want)
@@ -194,6 +195,7 @@ def main():
                 if d != 7:
                     print("  " + cyclotomic.first_report(t, f"s·{M[d]}·κ(λ), s = {1 if (d + 1) // 4 % 4 == 1 else -1}",
                                                          "λ̄ for λ"))
+                    print("  " + cyclotomic.conductor_report(t))
                 for line in lines204.get(d, []):
                     print("  " + line.lstrip())
 
