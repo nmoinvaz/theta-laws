@@ -43,6 +43,7 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | (226) | the sum proved by Hecke's weight 1 Eisenstein series, as (219); the moduli, zeros and reality checked | [hopkins_composite.py](../laws/hopkins_composite.py): every $`N = pq`$ below 60,000 at the six fields, 5,129 cases and 411,432 classes | the sum without the conjugate: 189 of 5,129; the zeros with $`\tfrac12`$: 113 of 4,414 |
 | (227) | checked; fit below 8,000; with it the pairing gives $`U(N) \bmod 4`$ | the same; 2,058 cases held out | $`(\pi_{\mathfrak p}/\mathfrak q)`$: 326 of 715 at $`d = 7`$; $`\kappa = 1`$: 621 of 1,610 |
 | (228) | checked; the constant fit at $`p < 400`$ and $`q \le 53`$ | [hopkins_composite.py](../laws/hopkins_composite.py): 2,870 cases with $`q \le 400`$ below 60,000, 2,558 held out, 436 skipped where Frobenius does not separate the lines | $`\bar\pi_{\mathfrak q}`$ for $`\pi_{\mathfrak q}`$: 24 of 2,757 |
+| (229) | checked; fit at three primes below 400,000 | [hopkins_genus.py](../laws/hopkins_genus.py): 59,913 cases below 3,000,000 with three to five primes, 196,215 classes of order 2; 82,790 sign checks held out | $`(\pi_{\mathfrak m}/\mathfrak n)`$: 44,822 of 90,678; $`\kappa_m = 1`$: 32,988 of 72,582; the zeros with $`\pi_{\mathfrak m}\pi_{\mathfrak n}`$: 85,741 of 178,119 |
 
 | Script | Laws | Output |
 |---|---|---|
@@ -67,4 +68,5 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | [hopkins_dp.py](../laws/hopkins_dp.py) | (219)–(222), (225): the classes of discriminant $`-dp`$ against $`L(\varphi, 1)`$ of (58), the lattice of each, the class over $`d`$, the sign at $`d = 7`$, and the count of zero terms | [hopkins_dp.txt](../results/hopkins_dp.txt) |
 | [hopkins_inert_sign.py](../laws/hopkins_inert_sign.py) | (223), (224): the sign of Hopkins's sum where 2 is inert, at $`p \equiv 3`$ and $`1 \pmod 4`$, against $`\pi_{\mathfrak p} \bmod 8`$ | [hopkins_inert_sign.txt](../results/hopkins_inert_sign.txt) |
 | [hopkins_composite.py](../laws/hopkins_composite.py) | (226)–(228): Hopkins's sum at a conductor of two primes, its lattices, its zeros, the class of order 2 and the congruence of (53) | [hopkins_composite.txt](../results/hopkins_composite.txt) |
+| [hopkins_genus.py](../laws/hopkins_genus.py) | (229): the classes of order 2 in Hopkins's sum at three or more primes | [hopkins_genus.txt](../results/hopkins_genus.txt) |
 | [supersingular.py](../laws/supersingular.py) | (204) and (207): the supersingular $`j`$ mod $`d`$, the roots of $`\Phi_p(1728, Y)`$ mod $`d`$, the function $`\varphi_d`$, and the curves $`E/\ell_g`$ with $`E_{(d+1)/2}`$, for [theta_orbits.py](../laws/theta_orbits.py) | [theta_orbits.txt](../results/theta_orbits.txt) |
