@@ -156,13 +156,16 @@ def first(c, key, beta, p, want, alt):
 SLOPES = ((1, 1), (2, 1), (3, 1), (4, 1), (2, 3), (3, 4), (2, 5))
 
 
-def conductor(c, key, beta, p, g0, norm, A, B, par=1, scale=1, sign=None):
+def conductor(c, key, beta, p, g0, norm, A, B, par=1, scale=1, sign=None, e0=None):
     """count (206) at a prime p: e from beta as in ring, read at g ≡ a/c for each (a, c) in SLOPES, keyed by the
     class of λ = A + B·ω mod scale·(a² + c²) up to scalars, and mod scale·(a² + c² + 1) as the control, skipping
-    moduli that share a factor with norm = N(λ); at par = 0, sign·(e − e(1)), or |e − e(1)| without a sign"""
+    moduli that share a factor with norm = N(λ); at par = 0, e − e0 with e0 as in ring, else sign·(e − e(1)), or
+    |e − e(1)| without a sign"""
     v = np.array([beta[j] if j % 2 == par else 0 for j in range(p - 1)], dtype=complex)
     e = np.fft.fft(v) / ((p - 1) / 2)
-    e = np.round((e if par else sign * (e - e[0]) if sign else np.abs(e - e[0])).real).astype(int)
+    if not par:
+        e = e - e0 if e0 is not None else sign * (e - e[0]) if sign else np.abs(e - e[0])
+    e = np.round(e.real).astype(int)
     at = {pow(g0, i, p): int(x) for i, x in enumerate(e)}
     for a, k in SLOPES:
         for tag, n in (("206", scale * (a * a + k * k)), ("206 control", scale * (a * a + k * k + 1))):

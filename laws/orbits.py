@@ -155,6 +155,8 @@ def run(ps):
                 cyclotomic.first(c, (line, w), list(beta), ps[0], 0 if ps[0] % 8 == 1 else -1, 1)
                 x, y = pts[0][1]
                 cyclotomic.conductor(c, (line, w), list(beta), ps[0], powers[0][1], x * x + y * y, x, y, 1, 8)
+                cyclotomic.conductor(c, (line + ", even ψ", w), list(beta), ps[0], powers[0][1], x * x + y * y, x, y,
+                                     0, 4, e0=2 * A0 * beta[(0,)] / S[0][(0,)])
         for ds in itertools.product(*divs):
             m = math.lcm(*ds)
             if top_m and m > top_m:
@@ -305,6 +307,7 @@ def main():
                         print("    " + cyclotomic.p1_report(t, "−1 at p ≡ 5 mod 8; 0 where 2 is a fourth power mod p, "
                                                               "else 2, at p ≡ 1 mod 8", "3 for 2"))
                         print("    " + cyclotomic.moment(t, 256, old=True))
+                        print("    " + cyclotomic.conductor_report(t, "e − e_0", "4(a² + c²)"))
 
 
 if __name__ == "__main__":

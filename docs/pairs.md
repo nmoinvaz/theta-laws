@@ -171,10 +171,10 @@ At $`d > 3`$, that group is the ring class group of conductor $`N`$, $`\mathrm{P
 
 | Field | $`2^r`$ | Value fixed by the class |
 |---|---|---|
-| $`d = 3`$, 11, 19, 43, 67, 163, where 2 is inert | 1 | $`e_{a/c}`$ at odd $`\psi`$ |
+| $`d = 3`$, 11, 19, 43, 67, 163, where 2 is inert | 1 | $`e_{a/c}`$ at odd $`\psi`$; $`e_{a/c} - e_0`$ of (208) at even $`\psi`$ at $`d = 3`$ |
 | $`d = 7`$, where 2 splits | 1 | $`(u/7)\, D_{a/c}`$ at even $`\psi`$, $`D_g = e_g - e_1`$, $`\lambda = u + t\sqrt{-7}`$ |
-| $`\mathbb Q(\sqrt{-2})`$, $`\lambda = x + y\sqrt{-2}`$ | 4 | $`\eta(b)\,e_{a/c}`$ at odd $`\psi`$, $`\eta`$ of (205); $`\lvert D_{a/c} \rvert`$ at even $`\psi`$ |
-| $`\mathbb Q(i)`$, $`\lambda = x + yi`$, $`b`$ even | 8 | $`e_{a/c}`$ at odd $`\psi`$; its absolute value already at $`2^r = 4`$ |
+| $`\mathbb Q(\sqrt{-2})`$, $`\lambda = x + y\sqrt{-2}`$ | 4 | $`\eta(b)\,e_{a/c}`$ at odd $`\psi`$, $`\eta`$ of (205); $`e_{a/c} - e_0`$ at even $`\psi`$ |
+| $`\mathbb Q(i)`$, $`\lambda = x + yi`$, $`b`$ even | 8; 4 at even $`\psi`$ | $`e_{a/c}`$ at odd $`\psi`$, its absolute value already at $`2^r = 4`$; $`e_{a/c} - e_0`$ at even $`\psi`$ |
 
 - The lattice $`\{(k, l) : k \equiv g l \bmod p\}`$ of (204) contains $`(a, c)`$, of norm $`a^2 + c^2`$. At $`a/c = 1`$, (205) gives the function.
 - The modulus is sharp. With $`2^r(a^2 + c^2 + 1)`$ in place of $`N`$, most classes hold two values. So do classes mod $`a^2 + c^2`$ over $`\mathbb Q(\sqrt{-2})`$ and $`\mathbb Q(i)`$.
@@ -186,6 +186,8 @@ At $`d > 3`$, that group is the ring class group of conductor $`N`$, $`\mathrm{P
 | The six where 2 is inert, and $`d = 7`$ | 20,918 | 744 of 744 | 22 of 1,008 |
 | $`\mathbb Q(\sqrt{-2})`$, each of six settings | 966 | 233 of 233 | 54 to 70 of 218 |
 | $`\mathbb Q(i)`$ | 1,392 | 271 of 271 | 111 of 328 |
+| $`\mathbb Q(i)`$, even $`\psi`$, $`e - e_0`$ | 1,429 | 172 of 172 | 47 of 218 |
+| $`\mathbb Q(\sqrt{-3})`$, even $`\psi`$, $`e - e_0`$ | 794 | 113 of 113 | 18 of 95 |
 
 ## The Eisenstein value
 
@@ -234,6 +236,7 @@ with $`F`$ in the table of (203), so the integer function of (202) lives on the 
 | (199), $`d = 7`$ | 0 | $`2(E - f_{49a})`$ |
 
 - $`e_0 - e_1`$ is fixed by the Frobenius of $`p`$ in the ring class field of discriminant $`-256`$, $`-108`$ and $`-128`$: $`p = x^2 + 64y^2`$, $`x^2 + 27y^2`$ and $`x^2 + 32y^2`$.
+- (206) holds for $`e - e_0`$ at even $`\psi`$, sign included: mod $`a^2 + c^2`$ over $`\mathbb Q(\sqrt{-3})`$ and mod $`4(a^2 + c^2)`$ over $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-2})`$, but not mod $`2(a^2 + c^2)`$. With $`e - e_1`$, only $`\lvert D \rvert`$ over $`\mathbb Q(\sqrt{-2})`$ had one. $`e_1 - e_0`$ is its value at $`a/c = 1`$, fixed by $`\lambda`$ mod 2 over $`\mathbb Q(\sqrt{-3})`$ and mod 8 over $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-2})`$.
 - At $`d = 7`$, $`e_0 = e_1`$: the theta series of $`k \equiv l`$ and $`p \mid k`$, the forms $`2x^2 + 2pxy + p^2y^2`$ and $`x^2 + p^2y^2`$, differ but agree at the CM point. So (203) at $`d = 7`$, and (207) there, already used $`e_0`$.
 - Over $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-3})`$ both parities come from one $`b`$. Their sums add up to one curve: $`2\,\#E(\mathbb F_p)`$ with $`E: y^2 = x^3 + 2x`$ over $`\mathbb Q(i)`$, and $`\frac43\, \#E(\mathbb F_p)`$ with $`E`$ = 27a over $`\mathbb Q(\sqrt{-3})`$.
 - $`F`$ has $`a_1 = 0`$ and only forms of Atkin–Lehner sign $`-1`$, as in (203), but at $`\mathbb Q(i)`$ and $`\mathbb Q(\sqrt{-2})`$ it takes forms of level 32 and 64 into level 256.

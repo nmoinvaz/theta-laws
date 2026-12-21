@@ -114,10 +114,11 @@ def run(ps):
             rule = tuple(2 if p % 8 == 3 else 0 if any(math.isqrt(p - k * z * z) ** 2 == p - k * z * z
                                                        for z in range(1, math.isqrt(p // k) + 1)) else -4
                          for k in (32, 64))
-            cyclotomic.ring(c, (w, line), beta, p, int(four), None if four else 2 * A0 * TH[(0,)] / q, rule)
-            eta = 1 if b % 4 in (1, 2) else -1
+            e0 = None if four else 2 * A0 * TH[(0,)] / q
+            cyclotomic.ring(c, (w, line), beta, p, int(four), e0, rule)
+            eta = 1 if b % 4 in (1, 2) or not four else -1
             cyclotomic.conductor(c, (w, line), [z * eta for z in beta], p, prim_root(p), x * x + 2 * y * y, x, y,
-                                 int(four), 4)
+                                 int(four), 4, e0=e0)
             if four:
                 chi = y % 2 * (2 if b % 4 in (1, 2) else -2) * (1 if x * y % 4 == 1 else -1)
                 cyclotomic.first(c, (w, line), beta, p, chi, -chi)
@@ -190,7 +191,7 @@ def main():
                     print("    " + (cyclotomic.moment(t, 64) if "ϑ" in line else cyclotomic.moment(t, 256, old=True)))
                     if t["205 n"]:
                         print("    " + cyclotomic.first_report(t, "0 at even y, else ±2·χ₋₄(xy)", "λ̄ for λ"))
-                    print("    " + cyclotomic.conductor_report(t, "η(b)·e" if "ϑ" in line else "|e − e_1|",
+                    print("    " + cyclotomic.conductor_report(t, "η(b)·e" if "ϑ" in line else "e − e_0",
                                                             "4(a² + c²)"))
 
 
