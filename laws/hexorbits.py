@@ -28,7 +28,8 @@ Controls, counted where they predict a different value: π_p for π̄_p; f_p of 
 odd |G|; the symbol turned, (n₁/n₂); n₁ the primes where ψ_p has order m. For (198): Π for Π̄.
 
 Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (198) lies in Z[ζ_m]⁺, and laws (202), (203), (205), (206) and (208) on their
-character transform e are checked on the same range by cyclotomic.py.
+character transform e are checked on the same range by cyclotomic.py, and law (209) over the lattices of P¹(Z/n)
+below TOP_LATTICE.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/hexorbits.py
 """
@@ -54,6 +55,7 @@ TOP_PRIME = 1500
 TOP_PAIR = 12000
 TRIPLES = ([7, 13, 19], [7, 13, 37], [7, 19, 31], [13, 19, 37])
 TOP_M = 54
+TOP_LATTICE = 3000
 
 
 def side(ph, tol=1e-6):
@@ -100,19 +102,23 @@ def run(ps):
         x, y = primary(p)
         pib.append(-(x + y * W.conjugate()))
     powers = [[pow(root(p, (-w1 * w1) % p), e, p) for e in range(p - 1)] for p in ps]
-    U, A0 = {}, {}
+    U, A0, G = {}, {}, {}
     for parity, arr in ((0, th), (1, va)):
         grid = np.zeros(tuple(ps), dtype=complex)
         for k in range(n):
             grid[tuple(k % p for p in ps)] = arr[k]
         U[parity] = math.prod(p - 1 for p in ps) * np.fft.ifftn(grid[np.ix_(*powers)])
         A0[parity] = grid[(0,) * len(ps)]
+        G[parity] = cyclotomic.total_part(grid, ps, parity)
     w = len(ps)
     top_m = None if w == 1 else TOP_M
     divs = [[d for d in range(2, p) if (p - 1) % d == 0] for p in ps]
     c = Counter()
     for par in (0, 1):
         q = (4 if par else 9) * math.prod(pib) / 3
+        if n < TOP_LATTICE:
+            cyclotomic.lattices(c, ("lattice", par), [(G[par], 1 / q)], ps,
+                                [(G[par], 3 / ((4 if par else 9) * math.prod(z.conjugate() for z in pib)))])
         if w == 1:
             p = ps[0]
             beta = [U[par][(j,)] * U[par][((-j) % (p - 1),)] / q for j in range(p - 1)]
@@ -253,6 +259,10 @@ def main():
                 if par:
                     print("    " + cyclotomic.first_report(t, "κ(λ), λ = −(x + y·ζ₃⁻¹) of q", "λ̄ for λ"))
                 print("    " + cyclotomic.conductor_report(t, "e" if par else "e − e_0"))
+    print(f"\nn < {TOP_LATTICE:,} with one or two primes, the lattices of P¹(Z/n):")
+    for par, name in ((0, "even"), (1, "odd")):
+        t = Counter({k[2]: v for k, v in tot.items() if k[0] == "lattice" and k[1] == par})
+        print(f"  {name} ψ: " + cyclotomic.lattice_report(t, 27, name="Π for Π̄"))
 
 
 if __name__ == "__main__":

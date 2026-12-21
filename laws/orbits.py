@@ -31,7 +31,8 @@ n_o the primes where ψ_p has 2-power order at least 8; s_ψ = −1 at every m d
 Σ 4·⟨a_p·c/m_p⟩. For (197): Π̄ for Π; the ζ₈ power of the other parity of b; Y over every p at 4 | m.
 
 Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (197) lies in Z[ζ_m]⁺, and laws (202), (203), (205), (206) and (208) on their
-character transform e are checked on the same range by cyclotomic.py. For (202), Q takes Y over the p
+character transform e are checked on the same range by cyclotomic.py, and law (209) over the lattices of P¹(Z/n)
+below TOP_LATTICE, at even b. For (202), Q takes Y over the p
 where ψ_p is even, and the sign (−1)^((p−1)(q−1)/16) for each pair p, q with ψ_p and ψ_q odd; the Y of (197),
 without the sign, is the control.
 
@@ -59,6 +60,7 @@ TOP_PRIME = 3000
 TOP_PAIR = 20000
 TRIPLES = ([5, 13, 17], [5, 13, 29], [5, 17, 41], [13, 17, 29])
 TOP_M = 48
+TOP_LATTICE = 3000
 
 
 def two_power(m):
@@ -121,12 +123,28 @@ def run(ps):
         line = "b odd" if b % 2 else "b even"
         lq = math.log(TH3 ** 2 * abs(Pi)) + (1.5 if b % 2 else -0.25) * math.log(2)
         base = np.exp(2j * np.pi * np.array([v * v * b % m2 for v in ks], dtype=float) / m2) * gauss
-        S = {}
+        S, G = {}, {}
         for parity, wt in ((1, chi4), (0, np.abs(chi4))):
             W = np.zeros(tuple(ps), dtype=complex)
             np.add.at(W, res, 0.5 * wt * base)
             S[parity] = math.prod(p - 1 for p in ps) * np.fft.ifftn(W[np.ix_(*powers)])
+            G[parity] = W
         A0 = W[(0,) * w]
+        if b % 2 == 0 and n < TOP_LATTICE:
+            for par in (0, 1):
+                parts = {}
+                for eps in itertools.product((0, 1), repeat=w):
+                    if sum(eps) % 2 != par:
+                        continue
+                    ys = sum(z[1] for (_, z), e in zip(pts, eps) if e == 0)
+                    sign = (-1) ** sum((p - 1) // 4 * ((r - 1) // 4)
+                                       for (p, e), (r, f) in itertools.combinations(zip(ps, eps), 2) if e and f)
+                    odd8 = sum(e for p, e in zip(ps, eps) if p % 8 == 1) % 2
+                    A = cyclotomic.parity_part(G[par], ps, eps)
+                    for tag, ang in (("", np.angle(Pi)), ("Π̄", -np.angle(Pi))):
+                        q = np.exp(lq + 1j * (math.pi * (b + ys) / 4 + ang)) * (1j if odd8 else 1)
+                        parts.setdefault(tag, []).append((A, sign / q))
+                cyclotomic.lattices(c, ("lattice", par), parts[""], ps, parts["Π̄"])
         if b % 2 == 0:
             beta = np.zeros(tuple(p - 1 for p in ps), dtype=complex)
             old = np.zeros(tuple(p - 1 for p in ps), dtype=complex)
@@ -308,6 +326,12 @@ def main():
                                                               "else 2, at p ≡ 1 mod 8", "3 for 2"))
                         print("    " + cyclotomic.moment(t, 256, old=True))
                         print("    " + cyclotomic.conductor_report(t, "e − e_0", "4(a² + c²)"))
+    print(f"\nb even, n < {TOP_LATTICE:,} with one or two primes, the lattices of P¹(Z/n), with Q of each parity of ψ "
+          f"at each prime:")
+    for par, name in ((0, "even"), (1, "odd")):
+        t = Counter({k[2]: v for k, v in tot.items() if k[0] == "lattice" and k[1] == par})
+        print(f"  {name} ψ: " + (cyclotomic.lattice_report(t, 64, name="Π̄ for Π") if par else
+                                 cyclotomic.lattice_report(t, 256, old=True, name="Π̄ for Π")))
 
 
 if __name__ == "__main__":

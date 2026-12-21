@@ -23,7 +23,8 @@ Controls, counted where they predict a different value: λ̄ for λ; ϖ̄ for ϖ
 Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (199) lies in Z[ζ_m]⁺, and laws (202), (203), (205), (206) and (208) on their
 character transform e at a prime are checked on the same range by cyclotomic.py; law (204), |e| as a function on the
 supersingular j mod d, and law (207), e mod √−d as the Eisenstein series of weight (d + 1)/2 at the curves isogenous
-to j = 1728, by supersingular.py at the n below its TOP_P.
+to j = 1728, by supersingular.py at the n below its TOP_P. Law (209), (202) and (203) over the lattices of P¹(Z/n) at
+composite n, by cyclotomic.py below TOP_LATTICE.
 
 usage: uv run --with numpy --with cypari2 python laws/theta_orbits.py
 """
@@ -53,6 +54,7 @@ LEVEL = {7: 49, 11: 11, 19: 19, 43: 43, 67: 67, 163: 163}
 M = {11: 2, 19: 2, 43: 4, 67: 6, 163: 20}
 TOP_PAIR = 12000
 TOP_PAIR_P = 1000
+TOP_LATTICE = 3000
 TOP_M = 48
 
 
@@ -115,6 +117,8 @@ def check(job):
         unit, alts = units(d, b, w)
         alts = dict(alts, **{"λ̄": unit * lam.conjugate() / lam})
         Q = unit * lam
+        if n < TOP_LATTICE:
+            cyclotomic.lattices(c, (d, "lattice"), [(grid, 1 / Q)], ps, [(grid, 1 / (unit * lam.conjugate()))])
         if len(ps) == 1:
             p = ps[0]
             beta = [TH[(j,)] * TH[((-j) % (p - 1),)] / Q for j in range(p - 1)]
@@ -223,6 +227,9 @@ def main():
                     print("  " + line.lstrip())
                 for line in lines207.get(d, []):
                     print("  " + line)
+        t = Counter({key[2]: v for key, v in tot.items() if key[0] == d and key[1] == "lattice"})
+        print(f"d = {d}, n < {TOP_LATTICE:,} with one or two primes:")
+        print("  " + cyclotomic.lattice_report(t, LEVEL[d]))
 
 
 if __name__ == "__main__":

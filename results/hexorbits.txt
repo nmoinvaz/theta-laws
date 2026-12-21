@@ -37,3 +37,7 @@
     controls: π_p for π̄_p real at 0; f_p of χ̄_p 0 of 370; ε_ψ = 1 0 of 192; (n₁/n₂) 0 of 33; n₁ the primes of order m 0 of 123
   even ψ, with Q/3: (202): D integral at 4 of 4 n and b, every D_g even at 0; max |D_g|: 3 at 1, 4 at 3; control |β| for β 0 of 4
   odd ψ, with Q/3: (202): D integral at 4 of 4 n and b, every D_g even at 0; max |D_g|: 6 at 1, 7 at 1, 8 at 2; control |β| for β 0 of 4
+
+n < 3,000 with one or two primes, the lattices of P¹(Z/n):
+  even ψ: (209): e(L) − e(L_0) integral over P¹(Z/n) at 203 of 203 n and b, with Π for Π̄ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 115 primes with c = 2/3, holds at 88 of 88 composite n; control, the sum over the units mod n: holds at 0 of 88 composite n
+  odd ψ: (209): e(L) − e(L_0) integral over P¹(Z/n) at 203 of 203 n and b, with Π for Π̄ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 115 primes with c = 2/3, holds at 88 of 88 composite n; control, the sum over the units mod n: holds at 0 of 88 composite n

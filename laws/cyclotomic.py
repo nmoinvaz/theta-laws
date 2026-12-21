@@ -2,6 +2,8 @@
 they are the character sums of one integer function e on (Z/n)^×. Laws (203), (205) and (206) on e: its sum of
 squares as a weight-2 modular form, its value at 1, and its value at a/c as a function of λ mod a² + c². Law (208):
 at even ψ, e at g = 0, the lattice p | k, differs from e at 1 by an integer, and (203) holds for e − e_0.
+Law (209): over the lattices of P¹(Z/n) at squarefree n, the same, with the sum of squares the n-th coefficient of the
+form of (203).
 
 At values v_h, h ∈ (Z/m)^×, of the characters ψ^h, β_h = v_h·v_(−h)/(ε·Q) is in Z[ζ_m]⁺ with σ_h(β_1) = β_h when
 β_h = P(ζ_m^h) for one P = c_0 + Σ_k c_k·(x^k + x^(−k)) with integer c_k, k below φ(m)/2: the c_k are solved from
@@ -9,6 +11,7 @@ the φ(m)/2 conjugates. The controls solve them with the conjugates in an order 
 σ_h(ε) = χ₋₄(h)·i, as if ε were the i of Q(ζ_m).
 """
 
+import itertools
 import math
 
 import numpy as np
@@ -134,6 +137,99 @@ def ring_composite(c, key, beta, ps, par):
         c[key + ("202 even",)] += bool(np.all(r % 2 == 0))
         out = r
     return out
+
+
+def parity_part(A, ps, eps):
+    """the part of A, an array over (k mod p), even or odd in each coordinate as eps[i] is 0 or 1"""
+    for i, (p, e) in enumerate(zip(ps, eps)):
+        idx = [slice(None)] * len(ps)
+        idx[i] = (-np.arange(p)) % p
+        A = (A + (-1) ** e * A[tuple(idx)]) / 2
+    return A
+
+
+def total_part(A, ps, par):
+    """the part of A even or odd, as par is 0 or 1, under k → −k"""
+    return (A + (-1) ** par * A[np.ix_(*[(-np.arange(p)) % p for p in ps])]) / 2
+
+
+def lattices(c, key, parts, ps, alt=None):
+    """count (209) at squarefree n = ∏ ps: e(L) = Σ 2·Θ_A(L)·z over the pairs (A, z) in parts, at each lattice
+    L ⊃ nZ² with cyclic quotient, a point of ∏ P¹(F_p), with A the theta sums over the residues mod n as an array over
+    (k mod p) and Θ_A(L) the sum of A_x·A_y over the (x, y) of L mod n. Records e(L) − e(L_0), L_0 = {n | k}, as
+    integers, and the sums of their squares over every L and, as the control, over the L of the units g mod n;
+    alt in place of parts is the control on integrality"""
+    def lines(p):
+        out = [(np.arange(p) * g % p, np.arange(p)) for g in range(p)]
+        return out + [(np.arange(p), np.zeros(p, dtype=int))]
+
+    def values(prs):
+        vals, unit = [], []
+        for ls in itertools.product(*[enumerate(lines(p)) for p in ps]):
+            x = np.ix_(*[pt[0] for _, pt in ls])
+            y = np.ix_(*[pt[1] for _, pt in ls])
+            vals.append(sum(2 * np.sum(A[x] * A[y]) * z for A, z in prs))
+            unit.append(all(0 < g < p for (g, _), p in zip(ls, ps)))
+        f = np.array(vals) - vals[0]
+        good = np.max(np.abs(f.imag)) < 1e-6 and np.max(np.abs(f.real - np.round(f.real))) < 1e-6
+        return (np.round(f.real).astype(int) if good else None), np.array(unit)
+
+    n = math.prod(ps)
+    c[key + ("209 n",)] += 1
+    if alt is not None:
+        c[key + ("209 control",)] += values(alt)[0] is not None
+    r, unit = values(parts)
+    if r is None:
+        return
+    c[key + ("209",)] += 1
+    c[key + (("209 sum", n, len(ps), int(np.sum(r * r))),)] += 1
+    c[key + (("209 units", n, len(ps), int(np.sum(r[unit] ** 2))),)] += 1
+
+
+def lattice_report(t, level, old=False, name="λ̄ for λ"):
+    """one line on (209) from the counts t: fit Σ_L (e(L) − e(L_0))² = c·σ₁(n) + Σ_f Tr(λ_f·a_n(f)) at the primes,
+    over the newforms f of level `level`, or of every level dividing it when old, and test the fit at every n"""
+    import cypari2
+
+    pari = cypari2.Pari()
+    pari.allocatemem(10 ** 9)
+    pari(GP_ORBITS)
+    out = {}
+    for tag in ("209 sum", "209 units"):
+        pts = sorted({(k[1], k[2], k[3]) for k in t if isinstance(k, tuple) and k[0] == tag})
+        if len({n for n, _, _ in pts}) != len(pts):
+            out[tag] = None
+            continue
+        ns = [n for n, _, _ in pts]
+        cols = [[int(pari.sigma(n)) for n in ns]]
+        for m in [m for m in range(11, level + 1) if level % m == 0] if old else [level]:
+            for dim, w, traces in pari(f"orbits203({m}, {ns[-1]})"):
+                cols += [[int(tr[n]) for n in ns] for tr in traces]
+        prime = [i for i, (_, w, _) in enumerate(pts) if w == 1]
+        a = pari.matrix(len(prime), len(cols), [cols[j][i] for i in prime for j in range(len(cols))])
+        x = pari.matinverseimage(a, pari.Col([pts[i][2] for i in prime]))
+        if len(x) == 0:
+            out[tag] = (None, len(prime), 0, sum(w > 1 for _, w, _ in pts))
+            continue
+        hits = sum(sum(cols[j][i] * x[j] for j in range(len(cols))) == pts[i][2]
+                   for i in range(len(pts)) if pts[i][1] > 1)
+        out[tag] = (x[0], len(prime), hits, sum(w > 1 for _, w, _ in pts))
+    s = f"(209): e(L) − e(L_0) integral over P¹(Z/n) at {t['209']} of {t['209 n']} n and b"
+    if "209 control" in t:
+        s += f", with {name} at {t['209 control']}"
+    x = out["209 sum"]
+    if x is None:
+        return s + "; one sum per n fails"
+    if x[0] is None:
+        s += f"; Σ_L (e(L) − e(L_0))² has no fit at level {level}{' and below' if old else ''} over {x[1]} primes"
+    else:
+        s += (f"; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at {x[1]} primes with c = {x[0]}, holds at {x[2]} of {x[3]} "
+              f"composite n")
+    u = out["209 units"]
+    s += "; control, the sum over the units mod n: " + (
+        "one sum per n fails" if u is None else "no fit at the primes" if u[0] is None else
+        f"holds at {u[2]} of {u[3]} composite n")
+    return s
 
 
 def kappa(u, t):

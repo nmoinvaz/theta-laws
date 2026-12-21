@@ -58,3 +58,7 @@
     (197) at 4 ∤ m: 9 of 9; T below 10⁷ an integer at 9; T > 0 at 3; controls: Π̄ for Π 0; the ζ₈ power of the other parity 0 of 2
     (197) over all of (Z/m)^× at 4 | m: 66 of 66; T below 10⁷ an integer at 64; T > 0 at 30; controls: Π̄ for Π 0; the ζ₈ power of the other parity 0 of 0; Y over every p 0 of 0
     (201): β real at 75 of 75; in Z[ζ_m]⁺ at 75 of the 75 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 0 of 47
+
+b even, n < 3,000 with one or two primes, the lattices of P¹(Z/n), with Q of each parity of ψ at each prime:
+  even ψ: (209): e(L) − e(L_0) integral over P¹(Z/n) at 312 of 312 n and b, with Π̄ for Π at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 210 primes with c = 3/2, holds at 102 of 102 composite n; control, the sum over the units mod n: holds at 0 of 102 composite n
+  odd ψ: (209): e(L) − e(L_0) integral over P¹(Z/n) at 312 of 312 n and b, with Π̄ for Π at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 210 primes with c = 1/2, holds at 102 of 102 composite n; control, the sum over the units mod n: holds at 0 of 102 composite n

@@ -56,3 +56,11 @@ n < 12,000 with two primes, m ≤ 48:
   ϑ, b ≡ 6 mod 8: 4131 orbits, 4032 nonzero; (200) at 4032; T below 10⁷ an integer at 3034; T > 0 at 2096; controls: λ̄ 0 of 4032, the other unit 0 of 1202
     (201): β real at 4032 of 4032; in Z[ζ_m]⁺ at 4032 of the 4032 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 4 of 2683
     (202): D integral at 361 of 361 n and b, every D_g even at 361; max |D_g|: 2 at 3, 4 at 41, 6 at 152, 8 at 165; control |β| for β 1 of 361
+
+n < 3,000 with one or two primes, the lattices of P¹(Z/n):
+  θ, b odd: (209): e(L) − e(L_0) integral over P¹(Z/n) at 282 of 282 n and b, with λ̄ for λ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 144 primes with c = 6, holds at 138 of 138 composite n; control, the sum over the units mod n: holds at 0 of 138 composite n
+  ϑ, b odd: (209): e(L) − e(L_0) integral over P¹(Z/n) at 282 of 282 n and b, with λ̄ for λ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 144 primes with c = 2, holds at 138 of 138 composite n; control, the sum over the units mod n: holds at 0 of 138 composite n
+  ϑ, b ≡ 0 mod 8: (209): e(L) − e(L_0) integral over P¹(Z/n) at 282 of 282 n and b, with λ̄ for λ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 144 primes with c = 2, holds at 138 of 138 composite n; control, the sum over the units mod n: holds at 0 of 138 composite n
+  ϑ, b ≡ 2 mod 8: (209): e(L) − e(L_0) integral over P¹(Z/n) at 282 of 282 n and b, with λ̄ for λ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 144 primes with c = 2, holds at 138 of 138 composite n; control, the sum over the units mod n: holds at 0 of 138 composite n
+  ϑ, b ≡ 4 mod 8: (209): e(L) − e(L_0) integral over P¹(Z/n) at 282 of 282 n and b, with λ̄ for λ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 144 primes with c = 2, holds at 138 of 138 composite n; control, the sum over the units mod n: holds at 0 of 138 composite n
+  ϑ, b ≡ 6 mod 8: (209): e(L) − e(L_0) integral over P¹(Z/n) at 282 of 282 n and b, with λ̄ for λ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 144 primes with c = 2, holds at 138 of 138 composite n; control, the sum over the units mod n: holds at 0 of 138 composite n
