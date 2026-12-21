@@ -443,6 +443,9 @@ def qi(pool):
     for ln, name in (("0", "even ψ, t = s_q·(2/q)"), ("1", "odd ψ, t = s_q")):
         print(f"    {name}: {hit[(ln, 'ok')]} of {hit[(ln, 'n')]}; control, t = 1, {hit[(ln, 'ctl')]} of "
               f"{hit[(ln, 'ctl n')]}")
+    cls = {c for _, c in F}
+    one = sum((F.get(("0", c), {0}) != {0}) != (F.get(("1", c), {0}) != {0}) for c in cls)
+    print(f"  exactly one of F_0, F_1 is 0 at {one} of {len(cls)} classes")
     from quartic import point
     q4 = Counter()
     for p in range(5, TOP_Q4):

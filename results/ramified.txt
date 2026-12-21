@@ -26,4 +26,5 @@ Q(i), the Hurwitz order, 𝔓 = (1 + i)·O: at the 80 primes ≡ 1 mod 4 below 1
   at every cyclic lattice of the 46 other n, those below 1,000 and 1105, 1885, 2405, 5525:
     even ψ, t = s_q·(2/q): 40808 of 40808; control, t = 1, 0 of 11804
     odd ψ, t = s_q: 40808 of 40808; control, t = 1, 0 of 8534
+  exactly one of F_0, F_1 is 0 at 256 of 256 classes
   s_p = −(2/π_p)_4 at p ≡ 1 mod 8: 556 of 556; s_p = i·(2/π_p)_4 at p ≡ 5 mod 8: 569 of 569, at the primes below 20,000
