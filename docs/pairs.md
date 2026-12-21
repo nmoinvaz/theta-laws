@@ -21,6 +21,7 @@ Let $`m > 2`$ be the order of $`\psi`$, and $`\mathbb Q(\zeta_m)`$ the field of 
 
 - (197)–(200) are its norms. The product over $`(\mathbb Z/m)^\times`$ is $`\varepsilon^{\varphi(m)/2} N(\beta_\psi)\, Q^{\varphi(m)/2}`$, with $`N`$ the norm from $`\mathbb Q(\zeta_m)^+`$ to $`\mathbb Q`$. So $`T = \varepsilon^{\varphi(m)/2} N(\beta_\psi)`$.
 - The sign of $`T`$, open in (197)–(200), is the product of the signs of the $`\varphi(m)/2`$ real conjugates of $`\beta_\psi`$. $`\varepsilon = i`$ forces $`8 \mid m`$, so $`\varepsilon^{\varphi(m)/2} = \pm 1`$.
+- At a prime, (207) and (212) give $`e_g`$ of (202), and so $`\beta_\psi`$ and $`T`$ with its sign, from the supersingular curve: (207) for (199), and (212) for (197), (198) and (200).
 - Every prime $`q \nmid m`$ divides $`T`$ to a multiple of its residue degree in $`\mathbb Q(\zeta_m)^+`$, the order of $`q`$ in $`(\mathbb Z/m)^\times/\pm 1`$.
 - At $`m = 3`$, 4 and 6, $`\beta_\psi`$ is the integer $`T`$.
 - At $`8 \mid m`$ over $`\mathbb Q(i)`$, $`\varepsilon`$ is not the parity of $`\psi`$: the primes $`p \equiv 5 \pmod 8`$ do not count.
