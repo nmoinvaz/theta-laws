@@ -30,8 +30,8 @@ Controls, counted where they predict a different value: π̄_p for π_p; s_ψ = 
 n_o the primes where ψ_p has 2-power order at least 8; s_ψ = −1 at every m divisible by 8; e_p of χ̄_p for χ_p,
 Σ 4·⟨a_p·c/m_p⟩. For (197): Π̄ for Π; the ζ₈ power of the other parity of b; Y over every p at 4 | m.
 
-Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (197) lies in Z[ζ_m]⁺, and laws (202) and (203) on their character
-transform e are checked on the same range by cyclotomic.py.
+Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (197) lies in Z[ζ_m]⁺, and laws (202), (203), (205) and (206) on their
+character transform e are checked on the same range by cyclotomic.py.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/orbits.py
 """
@@ -135,6 +135,8 @@ def run(ps):
             if w == 1:
                 cyclotomic.ring(c, (line, w), list(beta), ps[0], 1)
                 cyclotomic.first(c, (line, w), list(beta), ps[0], 0 if ps[0] % 8 == 1 else -1, 1)
+                x, y = pts[0][1]
+                cyclotomic.conductor(c, (line, w), list(beta), ps[0], powers[0][1], x * x + y * y, x, y, 1, 8)
             else:
                 cyclotomic.ring_composite(c, (line, w), beta, ps, 1)
         for ds in itertools.product(*divs):
@@ -278,6 +280,7 @@ def main():
                 if w == 1:
                     print("    " + cyclotomic.moment(t, 64))
                     print("    " + cyclotomic.first_report(t, "0 at p ≡ 1 mod 8, −1 at p ≡ 5 mod 8", "+1 for −1"))
+                    print("    " + cyclotomic.conductor_report(t, "e", "8(a² + c²)"))
 
 
 if __name__ == "__main__":

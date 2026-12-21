@@ -27,8 +27,8 @@ every m ≤ 54; S an integer wherever it is below 10⁹, and B = √S and T wher
 Controls, counted where they predict a different value: π_p for π̄_p; f_p of χ̄_p, Σ 6·(1 − ⟨a_p·h/m_p⟩); ε_ψ = 1 at
 odd |G|; the symbol turned, (n₁/n₂); n₁ the primes where ψ_p has order m. For (198): Π for Π̄.
 
-Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (198) lies in Z[ζ_m]⁺, and laws (202) and (203) on their character
-transform e are checked on the same range by cyclotomic.py.
+Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (198) lies in Z[ζ_m]⁺, and laws (202), (203), (205) and (206) on their
+character transform e are checked on the same range by cyclotomic.py.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/hexorbits.py
 """
@@ -120,7 +120,8 @@ def run(ps):
                 x, y = primary(p)
                 cyclotomic.first(c, (w, f"ring {par}"), beta, p, cyclotomic.kappa(y - 2 * x, y),
                                  cyclotomic.kappa(y - 2 * x, -y))
-                cyclotomic.conductor(c, (w, f"ring {par}"), beta, p, root(p, (-w1 * w1) % p), 3, -x, y)
+                cyclotomic.conductor(c, (w, f"ring {par}"), beta, p, root(p, (-w1 * w1) % p),
+                                     x * x - x * y + y * y, -x, y)
         else:
             neg = U[par][tuple(np.ix_(*[(-np.arange(s)) % s for s in U[par].shape]))]
             cyclotomic.ring_composite(c, (w, f"ring {par}"), U[par] * neg / q, ps, par)

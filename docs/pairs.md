@@ -156,7 +156,7 @@ $`M`$ is the bound of (202), and 1 at $`d = 3`$ with $`Q/3`$. In terms of $`u`$ 
 
 ## The value at a/c
 
-(205) is the case $`g = 1`$ of a rule at every $`g`$ with a short representative. Over the six fields where 2 is inert, $`d = 3`$, 11, 19, 43, 67 and 163, write $`\lambda = A + B\omega`$. For coprime integers $`a`$ and $`c`$, let $`g \equiv a/c \bmod p`$ and $`N = a^2 + c^2 < p`$. At odd $`\psi`$:
+(205) is the case $`g = 1`$ of a rule at every $`g`$ with a short representative. For coprime integers $`a`$ and $`c`$, let $`g \equiv a/c \bmod p`$, and write $`\lambda`$ in a basis $`1, \omega`$ of $`\mathcal O_K`$. Then, for a modulus $`N = 2^r(a^2 + c^2)`$ below $`p`$:
 
 ```math
 \text{(206)}\quad e_{a/c} \text{ depends only on the class of } \lambda \text{ in } (\mathcal O_K/N)^\times/(\mathbb Z/N)^\times
@@ -164,11 +164,23 @@ $`M`$ is the bound of (202), and 1 at $`d = 3`$ with $`Q/3`$. In terms of $`u`$ 
 
 At $`d > 3`$, that group is the ring class group of conductor $`N`$, $`\mathrm{Pic}(\mathbb Z + N\mathcal O_K)`$.
 
-- The lattice $`\{(k, l) : k \equiv g l \bmod p\}`$ of (204) contains $`(a, c)`$, of norm $`a^2 + c^2`$. At $`a/c = 1`$, $`N = 2`$ and (205) gives the function.
-- The modulus is sharp: with $`a^2 + c^2 \pm 1`$ for $`N`$, almost every class holds two values.
-- At $`d = 7`$, with $`\lambda = A + B(1 + \sqrt{-7})/2`$, the same holds for $`\lvert D_{a/c} \rvert`$ at even $`\psi`$, where $`D_g = e_g - e_1`$. Its sign is not a function of the class: at one prime, two $`\lambda`$ in one class give opposite signs.
-- Over $`\mathbb Q(i)`$, where $`Q`$ has a phase that moves with $`\psi`$, the rule fails.
-- [cyclotomic.py](../laws/cyclotomic.py) checks (206) at every prime of [theta_orbits.py](../laws/theta_orbits.py) and [hexorbits.py](../laws/hexorbits.py), every $`b`$, at $`a/c = 1`$, 2, 3, 4, 2/3, 3/4 and 2/5: 20,918 cases. Each of the 744 classes met at two primes or more holds one value. Mod $`a^2 + c^2 + 1`$, 22 of 1,008 do.
+| Field | $`2^r`$ | Value fixed by the class |
+|---|---|---|
+| $`d = 3`$, 11, 19, 43, 67, 163, where 2 is inert | 1 | $`e_{a/c}`$ at odd $`\psi`$ |
+| $`d = 7`$, where 2 splits | 1 | $`\lvert D_{a/c} \rvert`$ at even $`\psi`$, $`D_g = e_g - e_1`$ |
+| $`\mathbb Q(\sqrt{-2})`$, $`\lambda = x + y\sqrt{-2}`$ | 4 | $`\eta(b)\,e_{a/c}`$ at odd $`\psi`$, $`\eta`$ of (205); $`\lvert D_{a/c} \rvert`$ at even $`\psi`$ |
+| $`\mathbb Q(i)`$, $`\lambda = x + yi`$, $`b`$ even | 8 | $`e_{a/c}`$ at odd $`\psi`$; its absolute value already at $`2^r = 4`$ |
+
+- The lattice $`\{(k, l) : k \equiv g l \bmod p\}`$ of (204) contains $`(a, c)`$, of norm $`a^2 + c^2`$. At $`a/c = 1`$, (205) gives the function.
+- The modulus is sharp. With $`2^r(a^2 + c^2 + 1)`$ in place of $`N`$, most classes hold two values. So do classes mod $`a^2 + c^2`$ over $`\mathbb Q(\sqrt{-2})`$ and $`\mathbb Q(i)`$.
+- At $`d = 7`$ the sign of $`D_{a/c}`$ is not a function of the class: at one prime, two $`\lambda`$ in one class give opposite signs.
+- [cyclotomic.py](../laws/cyclotomic.py) checks (206) at $`a/c = 1`$, 2, 3, 4, 2/3, 3/4 and 2/5, at every prime and $`b`$ of [theta_orbits.py](../laws/theta_orbits.py), [hexorbits.py](../laws/hexorbits.py), [sqrt2_orbits.py](../laws/sqrt2_orbits.py) and [orbits.py](../laws/orbits.py). Each class met at two primes or more holds one value:
+
+| Fields | Cases | Classes | Control: one value |
+|---|---|---|---|
+| The six where 2 is inert, and $`d = 7`$ | 20,918 | 744 of 744 | 22 of 1,008 |
+| $`\mathbb Q(\sqrt{-2})`$, each of six settings | 966 | 233 of 233 | 54 to 70 of 218 |
+| $`\mathbb Q(i)`$ | 1,392 | 271 of 271 | 111 of 328 |
 
 ## Sources
 

@@ -21,8 +21,8 @@ thetas and b ≡ 0, 2, 4, 6 mod 8 at the odd one; T an integer wherever it is be
 
 Controls, counted where they predict a different value: λ̄ for λ; the i of b even at b odd, and none at b even.
 
-Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (200) lies in Z[ζ_m]⁺, and laws (202) and (203) on their character
-transform e are checked on the same range by cyclotomic.py.
+Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (200) lies in Z[ζ_m]⁺, and laws (202), (203), (205) and (206) on their
+character transform e are checked on the same range by cyclotomic.py.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/sqrt2_orbits.py
 """
@@ -112,6 +112,9 @@ def run(ps):
             p = ps[0]
             beta = [TH[(j,)] * TH[((-j) % (p - 1),)] / q for j in range(p - 1)]
             cyclotomic.ring(c, (w, line), beta, p, int(four))
+            eta = 1 if b % 4 in (1, 2) else -1
+            cyclotomic.conductor(c, (w, line), [z * eta for z in beta], p, prim_root(p), x * x + 2 * y * y, x, y,
+                                 int(four), 4)
             if four:
                 chi = y % 2 * (2 if b % 4 in (1, 2) else -2) * (1 if x * y % 4 == 1 else -1)
                 cyclotomic.first(c, (w, line), beta, p, chi, -chi)
@@ -181,6 +184,8 @@ def main():
                     print("    " + cyclotomic.moment(t, 64))
                     if t["205 n"]:
                         print("    " + cyclotomic.first_report(t, "0 at even y, else ±2·χ₋₄(xy)", "λ̄ for λ"))
+                    print("    " + cyclotomic.conductor_report(t, "η(b)·e" if "ϑ" in line else "|e − e_1|",
+                                                            "4(a² + c²)"))
 
 
 if __name__ == "__main__":

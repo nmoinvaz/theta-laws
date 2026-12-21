@@ -20,8 +20,8 @@ primes at m ≤ 48; every b; T an integer wherever it is below 10⁷.
 Controls, counted where they predict a different value: λ̄ for λ; ϖ̄ for ϖ and ζ₈^(−χ₋₄(b)) at d = 7; ζ₈^b for
 ζ₈^(b + 2) at the inert d.
 
-Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (199) lies in Z[ζ_m]⁺, and laws (202) and (203) on their character
-transform e at a prime are checked on the same range by cyclotomic.py; law (204), |e| as a function on the
+Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (199) lies in Z[ζ_m]⁺, and laws (202), (203), (205) and (206) on their
+character transform e at a prime are checked on the same range by cyclotomic.py; law (204), |e| as a function on the
 supersingular j mod d, by supersingular.py at the primes below its TOP_P.
 
 usage: uv run --with numpy --with cypari2 python laws/theta_orbits.py
@@ -119,11 +119,11 @@ def check(job):
             beta = [TH[(j,)] * TH[((-j) % (p - 1),)] / Q for j in range(p - 1)]
             cyclotomic.ring(c, (d, 1), beta, p, want)
             if d == 7:
-                cyclotomic.conductor(c, (d, 1), beta, p, prim_root(p), d, u - t, 2 * t, 0)
+                cyclotomic.conductor(c, (d, 1), beta, p, prim_root(p), u * u + 7 * t * t, u - t, 2 * t, 0)
             else:
                 sm = M[d] * (1 if (d + 1) // 4 % 4 == 1 else -1)
                 cyclotomic.first(c, (d, 1), beta, p, sm * cyclotomic.kappa(u, t), sm * cyclotomic.kappa(u, -t))
-                cyclotomic.conductor(c, (d, 1), beta, p, prim_root(p), d, (u - t) // 2, t)
+                cyclotomic.conductor(c, (d, 1), beta, p, prim_root(p), (u * u + d * t * t) // 4, (u - t) // 2, t)
         else:
             neg = TH[tuple(np.ix_(*[(-np.arange(s)) % s for s in TH.shape]))]
             cyclotomic.ring_composite(c, (d, len(ps)), TH * neg / Q, ps, want)

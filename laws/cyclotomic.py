@@ -132,25 +132,24 @@ def first(c, key, beta, p, want, alt):
 SLOPES = ((1, 1), (2, 1), (3, 1), (4, 1), (2, 3), (3, 4), (2, 5))
 
 
-def conductor(c, key, beta, p, g0, d, A, B, par=1):
-    """count (206) at a prime p over Q(√−d), d ≡ 3 mod 4: e from beta as in ring, read at g ≡ a/c for each (a, c)
-    in SLOPES, keyed by the class of λ = A + B·(1 + √−d)/2 mod a² + c² up to scalars, and mod a² + c² + 1 as
-    the control; at par = 0, |e − e(1)|"""
+def conductor(c, key, beta, p, g0, norm, A, B, par=1, scale=1):
+    """count (206) at a prime p: e from beta as in ring, read at g ≡ a/c for each (a, c) in SLOPES, keyed by the
+    class of λ = A + B·ω mod scale·(a² + c²) up to scalars, and mod scale·(a² + c² + 1) as the control, skipping
+    moduli that share a factor with norm = N(λ); at par = 0, |e − e(1)|"""
     v = np.array([beta[j] if j % 2 == par else 0 for j in range(p - 1)], dtype=complex)
     e = np.fft.fft(v) / ((p - 1) / 2)
     e = np.round((e if par else np.abs(e - e[0])).real).astype(int)
     at = {pow(g0, i, p): int(x) for i, x in enumerate(e)}
-    norm = A * A + A * B + B * B * (d + 1) // 4
     for a, k in SLOPES:
-        for tag, n in (("206", a * a + k * k), ("206 control", a * a + k * k + 1)):
+        for tag, n in (("206", scale * (a * a + k * k)), ("206 control", scale * (a * a + k * k + 1))):
             if p <= n or math.gcd(norm, n) != 1:
                 continue
             cls = min((A * s % n, B * s % n) for s in range(1, n) if math.gcd(s, n) == 1)
             c[key + ((tag, a, k, cls, at[a * pow(k, -1, p) % p], p),)] += 1
 
 
-def conductor_report(t, name="e"):
-    """one line on (206) from the counts t, of e or of |e − e(1)|"""
+def conductor_report(t, name="e", mod="a² + c²"):
+    """one line on (206) from the counts t, of e or of |e − e(1)|, at the modulus mod"""
     out = []
     for tag in ("206", "206 control"):
         vals, primes, cases = {}, {}, 0
@@ -162,8 +161,8 @@ def conductor_report(t, name="e"):
         many = [cls for cls in vals if len(primes[cls]) > 1]
         out.append((len(many), sum(len(vals[cls]) == 1 for cls in many), cases))
     return (f"(206): {name} at g = a/c, a/c in {', '.join(f'{a}/{k}' for a, k in SLOPES)}, over {out[0][2]} cases: one "
-            f"value per class of λ mod a² + c² at {out[0][1]} of the {out[0][0]} classes met at two primes or more; "
-            f"control mod a² + c² + 1: one value at {out[1][1]} of {out[1][0]}")
+            f"value per class of λ mod {mod} at {out[0][1]} of the {out[0][0]} classes met at two primes or more; "
+            f"control with a² + c² + 1: one value at {out[1][1]} of {out[1][0]}")
 
 
 def first_report(t, rule, control):
