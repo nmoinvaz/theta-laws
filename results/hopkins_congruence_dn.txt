@@ -1,0 +1,17 @@
+# N = ℓq ≡ 1 mod 4 below 40,000, ℓ ≤ 1,000, q ≤ 300, dq ≤ 3,000; the second line of (235)
+d = 7: 464 pairs, W an integer at 464; held out (N ≥ 12,000 or ℓ > 400) at 277 of 277
+  ℓ ≡ 1 mod 4: 179 congruences, 1 skipped, 14 with ℓ | W, zero rule at 179; (235) at 165 of 165; with +(√−d/𝔑) (control) at 0, with ψ(𝔮̄) (control) at 0
+  ℓ ≡ 3 mod 4: 303 congruences, 9 skipped, 42 with ℓ | W, zero rule at 303; (235) at 261 of 261; with +(√−d/𝔑) (control) at 0, with ψ(𝔮̄) (control) at 0
+d = 11: 991 pairs, W an integer at 991; held out (N ≥ 12,000 or ℓ > 400) at 259 of 259
+  ℓ ≡ 1 mod 4: 183 congruences, 16 skipped, 18 with ℓ | W, zero rule at 183; (235) at 165 of 165; with +(√−d/𝔑) (control) at 0, with ψ(𝔮̄) (control) at 1
+  ℓ ≡ 3 mod 4: 274 congruences, 49 skipped, 38 with ℓ | W, zero rule at 274; (235) at 236 of 236; with +(√−d/𝔑) (control) at 0, with ψ(𝔮̄) (control) at 0
+d = 19: 876 pairs, W an integer at 876; held out (N ≥ 12,000 or ℓ > 400) at 228 of 228
+  ℓ ≡ 1 mod 4: 147 congruences, 19 skipped, 9 with ℓ | W, zero rule at 147; (235) at 138 of 138; with +(√−d/𝔑) (control) at 0, with ψ(𝔮̄) (control) at 1
+  ℓ ≡ 3 mod 4: 241 congruences, 21 skipped, 15 with ℓ | W, zero rule at 241; (235) at 226 of 226; with +(√−d/𝔑) (control) at 0, with ψ(𝔮̄) (control) at 0
+d = 43: 681 pairs, W an integer at 681; held out (N ≥ 12,000 or ℓ > 400) at 197 of 197
+  ℓ ≡ 1 mod 4: 139 congruences, 6 skipped, 3 with ℓ | W, zero rule at 139; (235) at 136 of 136; with +(√−d/𝔑) (control) at 0, with ψ(𝔮̄) (control) at 0
+  ℓ ≡ 3 mod 4: 221 congruences, 5 skipped, 6 with ℓ | W, zero rule at 221; (235) at 215 of 215; with +(√−d/𝔑) (control) at 0, with ψ(𝔮̄) (control) at 0
+d = 67: 560 pairs, W an integer at 560; held out (N ≥ 12,000 or ℓ > 400) at 116 of 116
+  ℓ ≡ 1 mod 4: 117 congruences, 3 skipped, 2 with ℓ | W, zero rule at 117; (235) at 115 of 115; with +(√−d/𝔑) (control) at 0, with ψ(𝔮̄) (control) at 0
+  ℓ ≡ 3 mod 4: 91 congruences, 3 skipped, 4 with ℓ | W, zero rule at 91; (235) at 87 of 87; with +(√−d/𝔑) (control) at 0, with ψ(𝔮̄) (control) at 0
+d = 163: 212 pairs, W an integer at 212
