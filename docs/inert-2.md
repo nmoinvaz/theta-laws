@@ -196,6 +196,7 @@ Let $`s = -t`$, so that $`s \equiv \sqrt{-d} \bmod \mathfrak p`$, and $`\pi_{\ma
 ```
 
 - $`(2/v)`$ is the Kronecker symbol, 1 at $`v \equiv \pm 1`$ and −1 at $`v \equiv \pm 3 \pmod 8`$, and $`[u \text{ even}]`$ is 1 or 0. With $`e_k \equiv (-1)^{(p-3)/4} h^*(-p) E_k(c_4, c_6)`$ from (53), it reads $`U^\varepsilon \equiv -(-1)^{(p-3)/4} (2/v) (2/p)^{[u \text{ even}]}\, h(-p)\, s^{-k/2} E_k(c_4, c_6)`$, with the class number unsigned.
+- At $`d = 7`$, (52) and (217) give $`U^\varepsilon = h^\varepsilon \equiv (-1)^{(h-1)/2} (\lambda/\mathfrak p)\, s^{-k/2} e_k`$, the same shape with $`(\lambda/\mathfrak p)`$, also a function of $`\pi_{\mathfrak p} \bmod 8`$, in place of $`-(2/v)(2/p)^{[u \text{ even}]}`$.
 - So the sign of the sum against $`e_k`$, which (217) leaves open where 2 is inert, depends only on $`\pi_{\mathfrak p} \bmod 8`$ and $`h(-p) \bmod 4`$. The $`(\lambda/\mathfrak p)`$ of (52) drops out. No product of two Kronecker symbols of linear forms in $`u`$ and $`v`$ gives the factor $`(2/v)(2/p)^{[u \text{ even}]}`$.
 - The line of (217) where 2 is inert, $`U^\varepsilon \equiv \sum_Q c_Q \pmod 8`$, fixes the sign of $`U^\varepsilon`$ where $`U(p) \equiv 2 \pmod 4`$. There (223) gives the sign of $`U(p)`$ against $`e_k`$, which (53) leaves open. Where $`4 \mid U(p)`$ the sign of $`U^\varepsilon`$ is open.
 - (223) came from the classes of $`\pi_{\mathfrak p} \bmod 8`$ at the primes below 3,000. The sign against $`(\lambda/\mathfrak p)\, s^{-k/2} e_k`$, the form of (52), took both values in nearly every class. Times $`(-1)^{(h-1)/2} (\lambda/\mathfrak p)`$ it took one value in each class at four fields, and at $`d = 43`$ every exception was a zero of $`L(\varphi, 1)`$. It then held at all 3,131 nonzero primes from 3,000 to 40,000, which the fit never saw.
@@ -274,3 +275,29 @@ At the inert $`d`$, let $`\pi_{\mathfrak p} = u + v\omega`$ be the generator of 
 - $`W^\varepsilon \equiv \sum_{\chi(Q) = \varepsilon} c(\Lambda_Q) \pmod{16}`$. By (220) the genus with $`\chi = \varepsilon`$ carries the sum in pairs $`Q, QA`$ of equal terms, and inversion pairs these again. Only the pair of $`Q_0`$ is fixed, and only where $`8 \nmid h(-dp)`$. Every $`c`$ is even, so the signs drop out mod 16. This fixes the sign of $`W^\varepsilon`$ where $`v_2(W) = 2`$, at $`d = 11`$, 19 and 67, and there (224) gives (58) with its sign. It is proved given (219) and (220), and it holds at all 968 primes; with $`-W^\varepsilon`$, the control, it holds only where $`8 \mid W`$.
 - (224) came from the classes of $`\pi_{\mathfrak p} \bmod 8`$ at the primes below 4,000 at $`d = 11`$ and 19 and below 2,500 at the others, after the bits above gave at most 70%. Each class took one sign. It then held at all 580 nonzero primes beyond, to 12,000 and 8,000. No source found gives it.
 - [hopkins_inert_sign.py](../laws/hopkins_inert_sign.py) checks (224) at every prime below 12,000 at $`d = 11`$ and 19 and below 8,000 at the others with $`\theta_{Q_0} \ne 0`$: 232, 231, 168, 168 and 169 primes, 44 of them zeros. With $`(2/v)`$ for $`(-2/v)`$, the control, it holds at 339 of the 608 held-out primes, and without $`(2/p)^{[u \text{ even}]}`$ at 457.
+
+## Two primes
+
+Hopkins's sum also runs over a conductor of two primes. In the setting of (53), let $`p \equiv 3`$ and $`q \equiv 1 \pmod 4`$ be primes split in $`K`$, $`N = pq`$, $`\mathfrak p`$ and $`\mathfrak q`$ primes over them, and $`\varphi((\beta)) = (\beta/\mathfrak p)(\beta/\mathfrak q)\, \beta`$, of conductor $`\mathfrak p \mathfrak q`$, as $`(-1/\mathfrak p \mathfrak q) = -1`$. Let $`t`$ be odd with $`t \equiv \sqrt{-d}`$ mod $`\mathfrak p`$ and mod $`\mathfrak q`$, $`\tau = (-t + \sqrt{-d})/(2N)`$, and $`\theta_Q(\tau)`$ over the classes $`Q`$ of discriminant $`-N`$. Then
+
+```math
+\text{(226)}\quad L(\varphi, 1) = \frac{\pi}{\sqrt N}\; \overline{\sum_Q \theta_Q(\tau)}, \qquad |\theta_Q(\tau)| = c(\Lambda_Q)\, N^{1/4}\, |\eta(z_d)|^2
+```
+
+with $`c`$ of (215) on the class of $`\Lambda_Q`$, the ratios real, and $`\theta_Q(\tau) = 0`$ exactly where $`\Lambda_Q \cong \mathcal O_K^2`$. Where 2 is inert the zeros are counted by (215) at $`N`$, with its $`\tfrac14`$. So $`U(N) = N^{1/4} |L(\varphi, 1)|/(\pi |\eta(z_d)|^2) = |\sum_Q \pm c(\Lambda_Q)|`$.
+
+- The first equation is Hecke's, as in (219): $`\omega_t = (-t + \sqrt{-d})/2`$ lies in $`\mathfrak p \mathfrak q`$, so on $`n + m\omega_t`$ the character is $`(n/N) = \chi_{-N}(n)`$. The rest is checked, by the route of (219).
+- $`d`$ is inert in $`\mathbb Q(\sqrt{-N})`$, as in $`\mathbb Q(\sqrt{-p})`$, so the $`\tfrac14`$ of (215) returns, against the $`\tfrac12`$ of (225).
+
+Let $`A = [p, p, (p+q)/4]`$, the class of order 2, and $`\pi_{\mathfrak p} = u + v\omega`$ a generator of $`\mathfrak p`$, with conjugate $`\bar\pi_{\mathfrak p}`$. Where $`\theta_{Q_0}(\tau) \ne 0`$:
+
+```math
+\text{(227)}\quad \theta_A(\tau) = \kappa \Bigl(\frac{\bar\pi_{\mathfrak p}}{\mathfrak q}\Bigr) \frac{c(\Lambda_A)}{c(\Lambda_{Q_0})}\, \theta_{Q_0}(\tau), \qquad \kappa = \begin{cases} -1 & 2 \text{ inert and } p = x^2 + dy^2 \\ 1 & \text{otherwise} \end{cases}
+```
+
+- The symbol does not depend on the generator, as $`(-1/\mathfrak q) = 1`$. At $`d = 7`$ every $`c`$ is 1.
+- Where 2 is inert, $`c(\Lambda_{Q_0}) = 0`$ exactly where $`\pi_{\mathfrak p}\pi_{\mathfrak q} \equiv \pm 1 \pmod 2`$, $`c(\Lambda_A) = 0`$ exactly where $`\pi_{\mathfrak p}\bar\pi_{\mathfrak q} \equiv \pm 1 \pmod 2`$, and each is $`c_2`$ otherwise. This is the criterion of (216) for the two ideals $`\mathfrak p \mathfrak q`$ and $`\mathfrak p \bar{\mathfrak q}`$ of norm $`N`$: each vanishes where its ideal has a generator $`x + y\sqrt{-d}`$.
+- Inversion fixes only $`Q_0`$ and $`A`$. Where 2 is inert every $`c`$ is even, so $`U(N) \equiv c(\Lambda_{Q_0}) + c(\Lambda_A) \pmod 4`$. At $`d = 11`$, 19 and 67, $`U(N) \equiv 2 \pmod 4`$ exactly where neither $`p`$ nor $`q`$ is $`x^2 + dy^2`$: the condition of (216) at each prime. At $`d = 43`$ and 163, $`4 \mid U(N)`$.
+- At $`d = 7`$, $`U^\varepsilon \equiv h(-N) - 1 + (\bar\pi_{\mathfrak p}/\mathfrak q) \pmod 4`$. By Rédei, $`4 \mid h(-N)`$ exactly where $`(p/q) = 1`$, and $`(p/q) = (\pi_{\mathfrak p}/\mathfrak q)(\bar\pi_{\mathfrak p}/\mathfrak q)`$. So $`U(N)`$ is even, and $`4 \mid U(N)`$ exactly where $`(\pi_{\mathfrak p}/\mathfrak q) = 1`$, against $`H(p)`$ odd in (52).
+- (227) came from a search over the residue symbols of each prime at the other at the 81 cases below 8,000 at $`d = 7`$, and over the 2-adic bits of the generators where 2 is inert. It then held at all 2,058 cases from 8,000 to 60,000. No source found gives (226) or (227); Hopkins and Pacetti take a prime conductor.
+- [hopkins_composite.py](../laws/hopkins_composite.py) checks (226) and (227) at every $`N`$ below 60,000: 715, 897, 1,296, 1,011, 850 and 360 cases at $`d = 7`$, 11, 19, 43, 67 and 163, and 411,432 classes, with $`L(\varphi, 1)`$ from its Dirichlet series. Without the conjugate, the control, the sum matches $`L`$ at 189 of the 5,129 cases. The zeros with $`\tfrac12`$ for $`\tfrac14`$ match at 113 of 4,414. With $`(\pi_{\mathfrak p}/\mathfrak q)`$ for $`(\bar\pi_{\mathfrak p}/\mathfrak q)`$, (227) holds at 326 of 715 at $`d = 7`$, and with $`\kappa = 1`$ at 621 of 1,610 where 2 is inert.
