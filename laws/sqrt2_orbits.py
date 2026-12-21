@@ -22,8 +22,8 @@ thetas and b ≡ 0, 2, 4, 6 mod 8 at the odd one; T an integer wherever it is be
 Controls, counted where they predict a different value: λ̄ for λ; the i of b even at b odd, and none at b even.
 
 Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (200) lies in Z[ζ_m]⁺, and laws (202), (203), (205), (206) and (208) on their
-character transform e are checked on the same range by cyclotomic.py, and law (209) over the lattices of index n
-at every n below TOP_LATTICE.
+character transform e are checked on the same range by cyclotomic.py, and laws (209) and (210) over the lattices
+of index n at every n below TOP_LATTICE.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/sqrt2_orbits.py
 """
@@ -110,15 +110,20 @@ def lattice_only(fac):
     """(209) at n = ∏ p^e in each setting, λ primitive of norm n"""
     ps, es = [p for p, _ in fac], [e for _, e in fac]
     qs = [p ** e for p, e in fac]
-    c = Counter()
+    c, rs = Counter(), {}
     for four, res, mod in SETTINGS:
         b, (x, y) = point(ps, res, mod, es)
         lam = complex(x, y * R2)
         unit = 1 if b % 2 else 1j
         line = ("ϑ" if four else "θ") + (", b odd" if b % 2 else f", b ≡ {b % 8} mod 8")
         G = cyclotomic.total_part(sums(qs, b, four), qs, int(four))
-        cyclotomic.lattices(c, ("lattice", line), [(G, 1 / (unit * lam * TH4 ** 2))], ps,
-                            [(G, 1 / (unit * lam.conjugate() * TH4 ** 2))], es)
+        rs[line] = cyclotomic.lattices(c, ("lattice", line), [(G, 1 / (unit * lam * TH4 ** 2))], ps,
+                                       [(G, 1 / (unit * lam.conjugate() * TH4 ** 2))], es)
+    th = rs.pop("θ, b odd")
+    for line, r in rs.items():
+        if th is not None and r is not None:
+            c[("θ", line, "n")] += 1
+            c[("θ", line, "mod 4")] += all((x - y) % 4 == 0 for x, y in zip(th, r))
     return c
 
 
@@ -237,6 +242,10 @@ def main():
         t = Counter({k[2]: v for k, v in tot.items() if k[0] == "lattice" and k[1] == line})
         print(f"  {line}: " + (cyclotomic.lattice_report(t, 64) if "ϑ" in line else
                                cyclotomic.lattice_report(t, 256, old=True)))
+        print("    " + (cyclotomic.level_report(t, 64) if "ϑ" in line else cyclotomic.level_report(t, 256, old=True)))
+        if "ϑ" in line:
+            print(f"    (210) at every L, e(L) − e(L_0) the same as θ, b odd, mod 4 at {tot['θ', line, 'mod 4']} of "
+                  f"{tot['θ', line, 'n']} n")
 
 
 if __name__ == "__main__":

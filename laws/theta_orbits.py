@@ -23,8 +23,8 @@ Controls, counted where they predict a different value: λ̄ for λ; ϖ̄ for ϖ
 Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (199) lies in Z[ζ_m]⁺, and laws (202), (203), (205), (206) and (208) on their
 character transform e at a prime are checked on the same range by cyclotomic.py; law (204), |e| as a function on the
 supersingular j mod d, and law (207), e mod √−d as the Eisenstein series of weight (d + 1)/2 at the curves isogenous
-to j = 1728, by supersingular.py at the n below its TOP_P. Law (209), (203) over the lattices of index n at every
-n built from split primes, by cyclotomic.py below TOP_LATTICE.
+to j = 1728, by supersingular.py at the n below its TOP_P. Laws (209), (203) over the lattices of index n at
+every n built from split primes, and (210), its level sets, by cyclotomic.py below TOP_LATTICE.
 
 usage: uv run --with numpy --with cypari2 python laws/theta_orbits.py
 """
@@ -264,6 +264,7 @@ def main():
         t = Counter({key[2]: v for key, v in tot.items() if key[0] == d and key[1] == "lattice"})
         print(f"d = {d}, every n < {TOP_LATTICE:,} built from split primes, the lattices of index n:")
         print("  " + cyclotomic.lattice_report(t, LEVEL[d]))
+        print("  " + cyclotomic.level_report(t, LEVEL[d]))
 
 
 if __name__ == "__main__":

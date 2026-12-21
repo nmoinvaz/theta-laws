@@ -40,4 +40,7 @@
 
 every n < 3,000 built from primes ≡ 1 mod 6, the lattices of index n:
   even ψ: (209): e(L) − e(L_0) integral over the lattices of index n at 221 of 221 n and b, with Π for Π̄ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 115 primes with c = 2/3, holds at 106 of 106 composite n; controls, the sum over the units mod n: holds at 0 of 106 composite n; over the cyclic L alone, at n with a square factor: holds at 6 of 17
+    (210): e(L) − e(L_0) in {-1, 0} at every L; the level sets of |e(L) − e(L_0)|, fit at 115 primes: |e| = 1: c = 2/3, holds at 106 of 106 composite n
   odd ψ: (209): e(L) − e(L_0) integral over the lattices of index n at 221 of 221 n and b, with Π for Π̄ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 115 primes with c = 2/3, holds at 106 of 106 composite n; controls, the sum over the units mod n: holds at 0 of 106 composite n; over the cyclic L alone, at n with a square factor: holds at 6 of 17
+    (210): e(L) − e(L_0) in {-1, 0, 1} at every L; the level sets of |e(L) − e(L_0)|, fit at 115 primes: |e| = 1: c = 2/3, holds at 106 of 106 composite n; symmetric in the sign at every n
+  (210) at every L, the even e(L) − e(L_0) the same as the odd mod 2 at 221 of 221 n, and minus its square at 221

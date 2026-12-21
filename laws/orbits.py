@@ -31,8 +31,8 @@ n_o the primes where ψ_p has 2-power order at least 8; s_ψ = −1 at every m d
 Σ 4·⟨a_p·c/m_p⟩. For (197): Π̄ for Π; the ζ₈ power of the other parity of b; Y over every p at 4 | m.
 
 Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (197) lies in Z[ζ_m]⁺, and laws (202), (203), (205), (206) and (208) on their
-character transform e are checked on the same range by cyclotomic.py, and law (209) over the lattices of index n
-at every n below TOP_LATTICE, at even b. For (202), Q takes Y over the p
+character transform e are checked on the same range by cyclotomic.py, and laws (209) and (210) over the lattices
+of index n at every n below TOP_LATTICE, at even b. For (202), Q takes Y over the p
 where ψ_p is even, and the sign (−1)^((p−1)(q−1)/16) for each pair p, q with ψ_p and ψ_q odd; the Y of (197),
 without the sign, is the control.
 
@@ -131,7 +131,7 @@ def lattice_only(fac):
     base = (np.exp(2j * np.pi * np.array([v * v * b % m2 for v in ks], dtype=float) / m2)
             * np.exp(-2 * np.pi * k.astype(float) ** 2 / m2))
     lq = math.log(TH3 ** 2 * abs(Pi)) - 0.25 * math.log(2)
-    c = Counter()
+    c, rs = Counter(), {}
     for par, wt in ((1, chi4), (0, np.abs(chi4))):
         G = np.zeros(tuple(qs), dtype=complex)
         np.add.at(G, tuple(k % q for q in qs), 0.5 * wt * base)
@@ -148,9 +148,13 @@ def lattice_only(fac):
                 odd8 = sum(x for q, x in zip(nn, eps) if q % 8 == 1) % 2
                 q = np.exp(lq + 1j * (math.pi * (b + ys) / 4 + ang)) * (1j if odd8 else 1)
                 parts.setdefault(tag, []).append((A, sign / q))
-        cyclotomic.lattices(c, ("lattice", par), parts[""], ps, parts["Π̄"], es)
+        rs[par] = cyclotomic.lattices(c, ("lattice", par), parts[""], ps, parts["Π̄"], es)
         if max(es) > 1:
             cyclotomic.lattices(c, ("reading", par), parts["p"], ps, None, es)
+    if None not in rs.values():
+        mixed = len({q % 8 for q in qs}) > 1
+        c[("both", mixed, "n")] += 1
+        c[("both", mixed, "mod 2")] += all((x - y) % 2 == 0 for x, y in zip(rs[0], rs[1]))
     return c
 
 
@@ -380,9 +384,13 @@ def main():
         t = Counter({k[2]: v for k, v in tot.items() if k[0] == "lattice" and k[1] == par})
         print(f"  {name} ψ: " + (cyclotomic.lattice_report(t, 64, name="Π̄ for Π") if par else
                                  cyclotomic.lattice_report(t, 256, old=True, name="Π̄ for Π")))
+        print("    " + (cyclotomic.level_report(t, 64) if par else cyclotomic.level_report(t, 256, old=True)))
         r = Counter({k[2]: v for k, v in tot.items() if k[0] == "reading" and k[1] == par})
         print(f"    control, p for p^e and e·y(π) for y(π^e) in Q: e(L) − e(L_0) integral at {r['209']} of "
               f"{r['209 n']} n with a square factor")
+    print(f"  (210) at every L, the even e(L) − e(L_0) the same as the odd mod 2 at {tot['both', False, 'mod 2']} of "
+          f"{tot['both', False, 'n']} n with every p^e in one class mod 8, and at {tot['both', True, 'mod 2']} of "
+          f"{tot['both', True, 'n']} with p^e ≡ 1 and 5 mod 8")
 
 
 if __name__ == "__main__":

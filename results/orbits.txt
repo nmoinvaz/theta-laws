@@ -61,6 +61,9 @@
 
 b even, every n < 3,000 built from primes ≡ 1 mod 4, the lattices of index n, with Q of each parity of ψ at each prime:
   even ψ: (209): e(L) − e(L_0) integral over the lattices of index n at 344 of 344 n and b, with Π̄ for Π at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 211 primes with c = 3/2, holds at 133 of 133 composite n; controls, the sum over the units mod n: holds at 0 of 133 composite n; over the cyclic L alone, at n with a square factor: holds at 7 of 28
+    (210): e(L) − e(L_0) in {-2, -1, 0, 1, 2} at every L; the level sets of |e(L) − e(L_0)|, fit at 211 primes: |e| = 1: c = 1/2, holds at 133 of 133 composite n; |e| = 2: c = 1/4, holds at 133 of 133 composite n; control, the signed level sets: -2: no fit; -1: no fit; 1: no fit; 2: no fit
     control, p for p^e and e·y(π) for y(π^e) in Q: e(L) − e(L_0) integral at 13 of 28 n with a square factor
   odd ψ: (209): e(L) − e(L_0) integral over the lattices of index n at 344 of 344 n and b, with Π̄ for Π at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 211 primes with c = 1/2, holds at 133 of 133 composite n; controls, the sum over the units mod n: holds at 0 of 133 composite n; over the cyclic L alone, at n with a square factor: holds at 7 of 28
+    (210): e(L) − e(L_0) in {-1, 0, 1} at every L; the level sets of |e(L) − e(L_0)|, fit at 211 primes: |e| = 1: c = 1/2, holds at 133 of 133 composite n; symmetric in the sign at every n
     control, p for p^e and e·y(π) for y(π^e) in Q: e(L) − e(L_0) integral at 7 of 28 n with a square factor
+  (210) at every L, the even e(L) − e(L_0) the same as the odd mod 2 at 282 of 282 n with every p^e in one class mod 8, and at 0 of 62 with p^e ≡ 1 and 5 mod 8

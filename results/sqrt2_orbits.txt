@@ -59,8 +59,19 @@ n < 12,000 with two primes, m ≤ 48:
 
 every n < 3,000 built from primes ≡ 1, 3 mod 8, the lattices of index n:
   θ, b odd: (209): e(L) − e(L_0) integral over the lattices of index n at 365 of 365 n and b, with λ̄ for λ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 145 primes with c = 6, holds at 220 of 220 composite n; controls, the sum over the units mod n: holds at 0 of 220 composite n; over the cyclic L alone, at n with a square factor: holds at 6 of 68
+    (210): e(L) − e(L_0) in {-4, -2, 0, 2, 4} at every L; the level sets of |e(L) − e(L_0)|, fit at 145 primes: |e| = 2: c = 1/2, holds at 220 of 220 composite n; |e| = 4: c = 1/4, holds at 220 of 220 composite n; control, the signed level sets: -4: no fit; -2: no fit; 2: no fit; 4: no fit
   ϑ, b odd: (209): e(L) − e(L_0) integral over the lattices of index n at 365 of 365 n and b, with λ̄ for λ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 145 primes with c = 2, holds at 220 of 220 composite n; controls, the sum over the units mod n: holds at 0 of 220 composite n; over the cyclic L alone, at n with a square factor: holds at 6 of 68
+    (210): e(L) − e(L_0) in {-2, 0, 2} at every L; the level sets of |e(L) − e(L_0)|, fit at 145 primes: |e| = 2: c = 1/2, holds at 220 of 220 composite n; symmetric in the sign at every n
+    (210) at every L, e(L) − e(L_0) the same as θ, b odd, mod 4 at 365 of 365 n
   ϑ, b ≡ 0 mod 8: (209): e(L) − e(L_0) integral over the lattices of index n at 365 of 365 n and b, with λ̄ for λ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 145 primes with c = 2, holds at 220 of 220 composite n; controls, the sum over the units mod n: holds at 0 of 220 composite n; over the cyclic L alone, at n with a square factor: holds at 6 of 68
+    (210): e(L) − e(L_0) in {-2, 0, 2} at every L; the level sets of |e(L) − e(L_0)|, fit at 145 primes: |e| = 2: c = 1/2, holds at 220 of 220 composite n; symmetric in the sign at every n
+    (210) at every L, e(L) − e(L_0) the same as θ, b odd, mod 4 at 365 of 365 n
   ϑ, b ≡ 2 mod 8: (209): e(L) − e(L_0) integral over the lattices of index n at 365 of 365 n and b, with λ̄ for λ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 145 primes with c = 2, holds at 220 of 220 composite n; controls, the sum over the units mod n: holds at 0 of 220 composite n; over the cyclic L alone, at n with a square factor: holds at 6 of 68
+    (210): e(L) − e(L_0) in {-2, 0, 2} at every L; the level sets of |e(L) − e(L_0)|, fit at 145 primes: |e| = 2: c = 1/2, holds at 220 of 220 composite n; symmetric in the sign at every n
+    (210) at every L, e(L) − e(L_0) the same as θ, b odd, mod 4 at 365 of 365 n
   ϑ, b ≡ 4 mod 8: (209): e(L) − e(L_0) integral over the lattices of index n at 365 of 365 n and b, with λ̄ for λ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 145 primes with c = 2, holds at 220 of 220 composite n; controls, the sum over the units mod n: holds at 0 of 220 composite n; over the cyclic L alone, at n with a square factor: holds at 6 of 68
+    (210): e(L) − e(L_0) in {-2, 0, 2} at every L; the level sets of |e(L) − e(L_0)|, fit at 145 primes: |e| = 2: c = 1/2, holds at 220 of 220 composite n; symmetric in the sign at every n
+    (210) at every L, e(L) − e(L_0) the same as θ, b odd, mod 4 at 365 of 365 n
   ϑ, b ≡ 6 mod 8: (209): e(L) − e(L_0) integral over the lattices of index n at 365 of 365 n and b, with λ̄ for λ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 145 primes with c = 2, holds at 220 of 220 composite n; controls, the sum over the units mod n: holds at 0 of 220 composite n; over the cyclic L alone, at n with a square factor: holds at 6 of 68
+    (210): e(L) − e(L_0) in {-2, 0, 2} at every L; the level sets of |e(L) − e(L_0)|, fit at 145 primes: |e| = 2: c = 1/2, holds at 220 of 220 composite n; symmetric in the sign at every n
+    (210) at every L, e(L) − e(L_0) the same as θ, b odd, mod 4 at 365 of 365 n

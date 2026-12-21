@@ -28,8 +28,8 @@ Controls, counted where they predict a different value: π_p for π̄_p; f_p of 
 odd |G|; the symbol turned, (n₁/n₂); n₁ the primes where ψ_p has order m. For (198): Π for Π̄.
 
 Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (198) lies in Z[ζ_m]⁺, and laws (202), (203), (205), (206) and (208) on their
-character transform e are checked on the same range by cyclotomic.py, and law (209) over the lattices of index n
-at every n below TOP_LATTICE.
+character transform e are checked on the same range by cyclotomic.py, and laws (209) and (210) over the lattices
+of index n at every n below TOP_LATTICE.
 
 usage: uv run --with numpy --with mpmath --with cypari2 python laws/hexorbits.py
 """
@@ -116,15 +116,19 @@ def lattice_only(fac):
     b = next(x for x in range(b, b + 6 * n * n + 1, n * n) if x % 2 and x % 3 == 0)
     b = next(x for x in range(b, b + 36 * n * n, 6 * n * n) if x % 36 == 9)
     th, va = SC.thetas(n, b)
-    c = Counter()
+    c, rs = Counter(), {}
     for par, arr in ((0, th), (1, va)):
         grid = np.zeros(tuple(qs), dtype=complex)
         for k in range(n):
             grid[tuple(k % q for q in qs)] = arr[k]
         G = cyclotomic.total_part(grid, qs, par)
         q = (4 if par else 9) * math.prod(pib) / 3
-        cyclotomic.lattices(c, ("lattice", par), [(G, 1 / q)], ps,
-                            [(G, 3 / ((4 if par else 9) * math.prod(z.conjugate() for z in pib)))], es)
+        rs[par] = cyclotomic.lattices(c, ("lattice", par), [(G, 1 / q)], ps,
+                                      [(G, 3 / ((4 if par else 9) * math.prod(z.conjugate() for z in pib)))], es)
+    if None not in rs.values():
+        c[("both", "n")] += 1
+        c[("both", "mod 2")] += all((x - y) % 2 == 0 for x, y in zip(rs[0], rs[1]))
+        c[("both", "−odd²")] += all(x == -y * y for x, y in zip(rs[0], rs[1]))
     return c
 
 
@@ -306,6 +310,9 @@ def main():
     for par, name in ((0, "even"), (1, "odd")):
         t = Counter({k[2]: v for k, v in tot.items() if k[0] == "lattice" and k[1] == par})
         print(f"  {name} ψ: " + cyclotomic.lattice_report(t, 27, name="Π for Π̄"))
+        print("    " + cyclotomic.level_report(t, 27))
+    print(f"  (210) at every L, the even e(L) − e(L_0) the same as the odd mod 2 at {tot['both', 'mod 2']} of "
+          f"{tot['both', 'n']} n, and minus its square at {tot['both', '−odd²']}")
 
 
 if __name__ == "__main__":

@@ -266,9 +266,35 @@ with $`F`$ the form of (203) and (208), $`a_n(F) = c\, \sigma_1(n) + \sum_f \mat
 - At the five fields $`d \ne 7`$ of (204), (209) is (204) at every lattice, as (203) is at primes. There $`\lvert e(L) - e(L_0) \rvert = \varphi_d(j(E/\ell_L))`$ at every $`L`$ of $`\mathbb P^1(\mathbb Z/n)`$, and Eichler's Brandt matrix of $`T_n`$ counts the isogenies of degree $`n`$, cyclic or not. At $`d = 7`$ and over $`\mathbb Q(\sqrt{-3})`$, $`\mathbb Q(\sqrt{-2})`$ and $`\mathbb Q(i)`$ no such reading is known.
 - [cyclotomic.py](../laws/cyclotomic.py), run by the four scripts of (197)–(200) at every $`n < 3000`$ built from split primes, every $`b`$: $`e(L) - e(L_0)`$ is an integer at all 8,788, 442, 2,190 and 688 cases of $`n`$, $`b`$ and parity over the six fields of (199), $`\mathbb Q(\sqrt{-3})`$, $`\mathbb Q(\sqrt{-2})`$ and $`\mathbb Q(i)`$, and at none with $`\bar\lambda`$ for $`\lambda`$ in $`Q`$. $`F`$ fit at the primes holds at every composite $`n`$: 711, 212, 1,320 and 266. Over the units alone it holds at none of them, and over the cyclic $`L`$ alone at 38 of the 170 $`n`$ with a square factor over the six fields, and at 12 of 34, 36 of 408 and 14 of 56 over the other three. [supersingular.py](../laws/supersingular.py) finds $`j(E/\ell_L)`$ at every lattice at $`n < 300`$, and $`\lvert e(L) - e(L_0) \rvert`$ takes there the value of (204) at each of the 28 supersingular $`j`$.
 
+## A few values
+
+At every lattice of every $`n`$, $`e(L) - e(L_0)`$ takes a few values, the same at all $`n`$. At the five fields $`d \ne 7`$ they are the values of $`\varphi_d`$, by (204) at every lattice. Elsewhere:
+
+| field | even $`\psi`$, or $`\theta`$ | odd $`\psi`$, or $`\vartheta`$ | level |
+|---|---|---|---|
+| $`d = 7`$ | $`0, \pm 2`$ | | 49 |
+| $`\mathbb Q(\sqrt{-3})`$ | $`0, -1`$ | $`0, \pm 1`$ | 27 |
+| $`\mathbb Q(\sqrt{-2})`$ | $`0, \pm 2, \pm 4`$ | $`0, \pm 2`$ | 256, 64 |
+| $`\mathbb Q(i)`$ | $`0, \pm 1, \pm 2`$ | $`0, \pm 1`$ | 256, 64 |
+
+Let $`N_v(n)`$ count the lattices of index $`n`$ with $`\lvert e(L) - e(L_0) \rvert = v`$. At every $`n`$:
+
+```math
+\text{(210)}\quad N_v(n) = a_n(F_v), \qquad F = \sum_{v > 0} v^2 F_v
+```
+
+with $`F_v`$ a weight-2 form of the level of $`F`$, the form of (209).
+
+- Over $`\mathbb Q(i)`$ at even $`\psi`$, $`F_1`$ and $`F_2`$ have $`c = \frac{1}{2}`$ and $`\frac{1}{4}`$, and $`F = F_1 + 4F_2`$ has $`\frac{3}{2}`$. Over $`\mathbb Q(\sqrt{-2})`$ on the $`\theta`$ line, $`F_2`$ and $`F_4`$ have $`\frac{1}{2}`$ and $`\frac{1}{4}`$, and $`F = 4F_2 + 16F_4`$ has 6. (209) sees only these sums. With one value of $`v`$, as in the other rows, (210) is (209).
+- Over $`\mathbb Q(\sqrt{-3})`$ at even $`\psi`$, $`e(L) = e(L_0)`$ at $`\frac{1}{3}(\sigma_1(n) + 2a_n(f_{27a}))`$ of the $`\sigma_1(n)`$ lattices, the split of $`T_n`$ by a Brandt matrix with two classes.
+- The parities agree lattice by lattice. Over $`\mathbb Q(\sqrt{-3})`$ the even $`e(L) - e(L_0)`$ is minus the square of the odd. Over $`\mathbb Q(\sqrt{-2})`$ each $`\vartheta`$ line is $`\theta`$ mod 4. Over $`\mathbb Q(i)`$ the even is the odd mod 2 where every $`p^e \mid n`$ lies in one class mod 8, and not where $`n`$ has $`p^e \equiv 1`$ and $`p^e \equiv 5 \bmod 8`$.
+- At the five fields $`d \ne 7`$, (210) is (204) at every lattice: each level set of $`\varphi_d`$ gives one of Eichler's Brandt series. Over $`\mathbb Q(\sqrt{-3})`$, $`\mathbb Q(\sqrt{-2})`$, $`\mathbb Q(i)`$ and at $`d = 7`$, the few values and the modular level sets point to such a set of classes, at level 27, 64 or 256, or 49. None is known.
+- The signed level sets, where both signs of a value occur, fit at no $`n`$ over $`\mathbb Q(i)`$ at even $`\psi`$ or on the $`\theta`$ line over $`\mathbb Q(\sqrt{-2})`$.
+- [cyclotomic.py](../laws/cyclotomic.py), run by the four scripts of (197)–(200) at every $`n < 3000`$ built from split primes: the values above at every lattice, at all 8,788, 442, 2,190 and 688 cases of (209). Each $`F_v`$ fit at the primes holds at every composite $`n`$: 711 over the six fields, 106 for each parity over $`\mathbb Q(\sqrt{-3})`$, 220 in each setting over $`\mathbb Q(\sqrt{-2})`$ and 133 for each parity over $`\mathbb Q(i)`$. The parities agree at all 221 $`n`$ over $`\mathbb Q(\sqrt{-3})`$, all 365 in each $`\vartheta`$ setting over $`\mathbb Q(\sqrt{-2})`$, and over $`\mathbb Q(i)`$ at all 282 $`n`$ in one class mod 8 and none of the 62 in both.
+
 ## Sources
 
-(201)–(209) are checked only, and no source found gives them. The nearest published results are those of Cohen and Zagier on $`B_\chi = A_\chi A_{\bar\chi}`$, $`A_\chi = \theta_\chi/\eta^{1+2\epsilon}`$ at $`\tau = ip`$, and [Bengoechea](https://arxiv.org/abs/1409.7214), who proves by Shimura reciprocity that the $`B_\chi(ip)`$ of order $`m`$ form one Galois orbit over a ring class field. There $`\theta_\chi(i)\, \theta_{\bar\chi}(i) = \lvert \theta_\chi(i) \rvert^2`$. Here $`\tau`$ is not on the imaginary axis, $`\vartheta_{\bar\psi} \ne \bar\vartheta_\psi`$, and the quotient by $`Q`$ falls to $`\mathbb Q(\zeta_m)^+`$. The group-ring elements with integer coefficients that interpolate twisted $`L`$-values are [Mazur and Tate's](https://www.arxiv.org/pdf/2511.07203), built from modular symbols; $`e`$ is built from theta values at one CM point.
+(201)–(210) are checked only, and no source found gives them. The nearest published results are those of Cohen and Zagier on $`B_\chi = A_\chi A_{\bar\chi}`$, $`A_\chi = \theta_\chi/\eta^{1+2\epsilon}`$ at $`\tau = ip`$, and [Bengoechea](https://arxiv.org/abs/1409.7214), who proves by Shimura reciprocity that the $`B_\chi(ip)`$ of order $`m`$ form one Galois orbit over a ring class field. There $`\theta_\chi(i)\, \theta_{\bar\chi}(i) = \lvert \theta_\chi(i) \rvert^2`$. Here $`\tau`$ is not on the imaginary axis, $`\vartheta_{\bar\psi} \ne \bar\vartheta_\psi`$, and the quotient by $`Q`$ falls to $`\mathbb Q(\zeta_m)^+`$. The group-ring elements with integer coefficients that interpolate twisted $`L`$-values are [Mazur and Tate's](https://www.arxiv.org/pdf/2511.07203), built from modular symbols; $`e`$ is built from theta values at one CM point.
 
 (203) has the shape of a reciprocity formula: a moment over the characters mod $`p`$ equals the Hecke eigenvalues at $`p`$ of a fixed level. The known exact formulas of that shape are for $`L`$-values: Conrey and Young's twisted second moment of Dirichlet $`L`$-functions, [Bui's](https://arxiv.org/abs/0903.4003) for weight-2 forms, and [Dasgupta, Khan and Tang's](https://arxiv.org/abs/2508.12401) first moment of $`GL(2)`$ $`L`$-functions twisted by Dirichlet characters. Gross (Heights and the special values of $`L`$-series, 1987) shows that $`\sum_m \langle e_D, T_m e_D \rangle q^m`$ is a weight-2 form of prime level whose cusp part is weighted by $`L(f, 1)\, L(f \otimes \varepsilon_D, 1)`$. None of them is about theta values or gives (203).
 

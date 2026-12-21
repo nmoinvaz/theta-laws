@@ -2,8 +2,8 @@
 they are the character sums of one integer function e on (Z/n)^×. Laws (203), (205) and (206) on e: its sum of
 squares as a weight-2 modular form, its value at 1, and its value at a/c as a function of λ mod a² + c². Law (208):
 at even ψ, e at g = 0, the lattice p | k, differs from e at 1 by an integer, and (203) holds for e − e_0.
-Law (209): over the lattices of P¹(Z/n) at squarefree n, the same, with the sum of squares the n-th coefficient of the
-form of (203).
+Law (209): over the lattices of index n, the same, with the sum of squares the n-th coefficient of the form of
+(203). Law (210): there e(L) − e(L_0) takes a few values, and each level set of |e(L) − e(L_0)| is a weight-2 form.
 
 At values v_h, h ∈ (Z/m)^×, of the characters ψ^h, β_h = v_h·v_(−h)/(ε·Q) is in Z[ζ_m]⁺ with σ_h(β_1) = β_h when
 β_h = P(ζ_m^h) for one P = c_0 + Σ_k c_k·(x^k + x^(−k)) with integer c_k, k below φ(m)/2: the c_k are solved from
@@ -13,6 +13,7 @@ the φ(m)/2 conjugates. The controls solve them with the conjugates in an order 
 
 import itertools
 import math
+from collections import Counter
 
 import numpy as np
 
@@ -201,35 +202,54 @@ def lattices(c, key, parts, ps, alt=None, es=None):
     c[key + (("209 units", n, sum(es), int(np.sum(r[unit] ** 2))),)] += 1
     if max(es) > 1:
         c[key + (("209 cyclic", n, sum(es), int(np.sum(r[cyc] ** 2))),)] += 1
+    c[key + (("210 levels", n, sum(es), tuple(sorted(Counter(abs(int(x)) for x in r).items()))),)] += 1
+    c[key + (("210 signed", n, sum(es), tuple(sorted(Counter(int(x) for x in r).items()))),)] += 1
     return tuple(int(x) for x in r)
 
 
-def lattice_report(t, level, old=False, name="λ̄ for λ"):
-    """one line on (209) from the counts t: fit Σ_L (e(L) − e(L_0))² = c·σ₁(n) + Σ_f Tr(λ_f·a_n(f)) at the primes,
-    over the newforms f of level `level`, or of every level dividing it when old, and test the fit at every n; the
-    sum over the units is fit on its own, and the sum over the cyclic L is tested with the fit of the full sum"""
+def form_columns(ns, level, old=False):
+    """pari, and at each n of ns the coefficients σ₁(n) and Tr(α^j·a_n(f)) over the newforms f of level `level`, or of
+    every level dividing it when old"""
     import cypari2
 
     pari = cypari2.Pari()
     pari.allocatemem(10 ** 9)
     pari(GP_ORBITS)
-    pts = {tag: sorted({(k[1], k[2], k[3]) for k in t if isinstance(k, tuple) and k[0] == tag})
-           for tag in ("209 sum", "209 units", "209 cyclic")}
-    ns = sorted({n for v in pts.values() for n, _, _ in v})
-    if not ns:
-        return "(209): no n"
     col = {n: [int(pari.sigma(n))] for n in ns}
     for m in [m for m in range(11, level + 1) if level % m == 0] if old else [level]:
         for dim, w, traces in pari(f"orbits203({m}, {ns[-1]})"):
             for tr in traces:
                 for n in ns:
                     col[n].append(int(tr[n]))
+    return pari, col
+
+
+def form_fit(pari, col, v):
+    """the coefficients x with Σ x_j·col[n]_j = s at the primes of v, a list of (n, Ω(n), s), or None; and the hits
+    and count at the other n"""
+    prime = [p for p in v if p[1] == 1]
+    a = pari.matrix(len(prime), len(next(iter(col.values()))), [x for n, _, _ in prime for x in col[n]])
+    x = pari.matinverseimage(a, pari.Col([s for _, _, s in prime]))
+    if len(x) == 0:
+        return None, len(prime), 0, 0
+    hits = sum(sum(a * b for a, b in zip(col[n], x)) == s for n, w, s in v if w > 1)
+    return x, len(prime), hits, sum(w > 1 for _, w, _ in v)
+
+
+def lattice_report(t, level, old=False, name="λ̄ for λ"):
+    """one line on (209) from the counts t: fit Σ_L (e(L) − e(L_0))² = c·σ₁(n) + Σ_f Tr(λ_f·a_n(f)) at the primes,
+    over the newforms f of level `level`, or of every level dividing it when old, and test the fit at every n; the
+    sum over the units is fit on its own, and the sum over the cyclic L is tested with the fit of the full sum"""
+    pts = {tag: sorted({(k[1], k[2], k[3]) for k in t if isinstance(k, tuple) and k[0] == tag})
+           for tag in ("209 sum", "209 units", "209 cyclic")}
+    ns = sorted({n for v in pts.values() for n, _, _ in v})
+    if not ns:
+        return "(209): no n"
+    pari, col = form_columns(ns, level, old)
 
     def fit(v):
-        prime = [p for p in v if p[1] == 1]
-        a = pari.matrix(len(prime), len(col[ns[0]]), [x for n, _, _ in prime for x in col[n]])
-        x = pari.matinverseimage(a, pari.Col([s for _, _, s in prime]))
-        return (x if len(x) else None), len(prime)
+        x, np_, _, _ = form_fit(pari, col, v)
+        return x, np_
 
     def hits(v, x):
         return sum(sum(a * b for a, b in zip(col[n], x)) == s for n, w, s in v if w > 1), sum(w > 1 for _, w, _ in v)
@@ -257,6 +277,43 @@ def lattice_report(t, level, old=False, name="λ̄ for λ"):
         s += "; over the cyclic L alone, at n with a square factor: holds at {} of {}".format(
             *hits(pts["209 cyclic"], x))
     return s
+
+
+def level_report(t, level, old=False):
+    """one line on (210) from the counts t: the values of e(L) − e(L_0) over every lattice of every n, and each level
+    set N_v(n) = #{L : |e(L) − e(L_0)| = v}, one count per n, fit at the primes as (209) and tested at every n; the
+    control is the same for the signed level sets, where the values are not symmetric"""
+    out = {}
+    for tag in ("210 levels", "210 signed"):
+        per = {}
+        for k in t:
+            if isinstance(k, tuple) and k[0] == tag:
+                per.setdefault((k[1], k[2]), set()).add(k[3])
+        out[tag] = per
+    vals = sorted({v for cs in out["210 signed"].values() for c in cs for v, _ in c})
+    s = "(210): e(L) − e(L_0) in {" + ", ".join(map(str, vals)) + "} at every L"
+    per = out["210 levels"]
+    if any(len(cs) > 1 for cs in per.values()):
+        return s + "; the level sets differ between b at one n"
+    ns = sorted({n for n, _ in per})
+    pari, col = form_columns(ns, level, old)
+    fits = []
+    for v in sorted({v for cs in per.values() for c in cs for v, _ in c} - {0}):
+        pts = [(n, w, dict(next(iter(cs))).get(v, 0)) for (n, w), cs in sorted(per.items())]
+        x, np_, h, m = form_fit(pari, col, pts)
+        fits.append(f"|e| = {v}: " + ("no fit" if x is None else f"c = {x[0]}, holds at {h} of {m} composite n"))
+    s += f"; the level sets of |e(L) − e(L_0)|, fit at {np_ if fits else 0} primes: " + "; ".join(fits)
+    sig = out["210 signed"]
+    if any(len(cs) > 1 for cs in sig.values()):
+        return s + "; the signed level sets differ between the b at one n"
+    if all(dict(next(iter(cs))).get(v, 0) == dict(next(iter(cs))).get(-v, 0) for cs in sig.values() for v in vals):
+        return s + "; symmetric in the sign at every n"
+    ctl = []
+    for v in [v for v in vals if v and -v in vals]:
+        pts = [(n, w, dict(next(iter(cs))).get(v, 0)) for (n, w), cs in sorted(sig.items())]
+        x, _, h, m = form_fit(pari, col, pts)
+        ctl.append(f"{v}: " + ("no fit" if x is None else f"holds at {h} of {m}"))
+    return s + ("; control, the signed level sets: " + "; ".join(ctl) if ctl else "")
 
 
 def kappa(u, t):

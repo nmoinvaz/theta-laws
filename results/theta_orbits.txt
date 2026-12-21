@@ -11,6 +11,7 @@ d = 7, n < 12,000 with two primes, m ≤ 48: 26152 orbits, 25808 nonzero; (199) 
   (202): D integral at 1952 of 1952 n and b, every D_g even at 1952; max |D_g|: 4 at 1952; control |β| for β 0 of 1952
 d = 7, every n < 3,000 built from split primes, the lattices of index n:
   (209): e(L) − e(L_0) integral over the lattices of index n at 988 of 988 n and b, with λ̄ for λ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 142 primes with c = 2, holds at 56 of 56 composite n; controls, the sum over the units mod n: holds at 0 of 56 composite n; over the cyclic L alone, at n with a square factor: holds at 6 of 8
+  (210): e(L) − e(L_0) in {-2, 0, 2} at every L; the level sets of |e(L) − e(L_0)|, fit at 142 primes: |e| = 2: c = 1/2, holds at 56 of 56 composite n; the signed level sets differ between the b at one n
 d = 11, primes, every order: 1752 orbits, 1732 nonzero; (199) at 1732; T below 10⁷ an integer at 732; T > 0 at 860; controls: ζ₈^b 0 of 488; λ̄ 0 of 1732
   (201): β real at 1732 of 1732; in Z[ζ_m]⁺ at 908 of the 908 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 4 of 520
   (202): e integral at 460 of 460 n and b, every e_g even at 460; max |e_g|: 2 at 460; |e_1| the max at 316; control |β| for β 0 of 460
@@ -25,6 +26,7 @@ d = 11, n < 12,000 with two primes, m ≤ 48: 21688 orbits, 21432 nonzero; (199)
   (202): D integral at 2640 of 2640 n and b, every D_g even at 2640; max |D_g|: 2 at 16, 4 at 100, 6 at 1400, 8 at 1124; control |β| for β 8 of 2640
 d = 11, every n < 3,000 built from split primes, the lattices of index n:
   (209): e(L) − e(L_0) integral over the lattices of index n at 2804 of 2804 n and b, with λ̄ for λ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 117 primes with c = 8/5, holds at 269 of 269 composite n; controls, the sum over the units mod n: holds at 0 of 269 composite n; over the cyclic L alone, at n with a square factor: holds at 7 of 92
+  (210): e(L) − e(L_0) in {-2, 0, 2} at every L; the level sets of |e(L) − e(L_0)|, fit at 117 primes: |e| = 2: c = 2/5, holds at 269 of 269 composite n; symmetric in the sign at every n
 d = 19, primes, every order: 1780 orbits, 1760 nonzero; (199) at 1760; T below 10⁷ an integer at 704; T > 0 at 854; controls: ζ₈^b 0 of 492; λ̄ 0 of 1760
   (201): β real at 1760 of 1760; in Z[ζ_m]⁺ at 916 of the 916 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 0 of 512
   (202): e integral at 468 of 468 n and b, every e_g even at 468; max |e_g|: 2 at 468; |e_1| the max at 320; control |β| for β 0 of 468
@@ -39,6 +41,7 @@ d = 19, n < 12,000 with two primes, m ≤ 48: 28368 orbits, 28064 nonzero; (199)
   (202): D integral at 3224 of 3224 n and b, every D_g even at 3224; max |D_g|: 4 at 12, 6 at 1280, 8 at 1932; control |β| for β 0 of 3224
 d = 19, every n < 3,000 built from split primes, the lattices of index n:
   (209): e(L) − e(L_0) integral over the lattices of index n at 2128 of 2128 n and b, with λ̄ for λ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 118 primes with c = 8/3, holds at 194 of 194 composite n; controls, the sum over the units mod n: holds at 0 of 194 composite n; over the cyclic L alone, at n with a square factor: holds at 7 of 45
+  (210): e(L) − e(L_0) in {-2, 0, 2} at every L; the level sets of |e(L) − e(L_0)|, fit at 118 primes: |e| = 2: c = 2/3, holds at 194 of 194 composite n; symmetric in the sign at every n
 d = 43, primes, every order: 1616 orbits, 1592 nonzero; (199) at 1592; T below 10⁷ an integer at 612; T > 0 at 782; controls: ζ₈^b 0 of 476; λ̄ 0 of 1592
   (201): β real at 1592 of 1592; in Z[ζ_m]⁺ at 816 of the 816 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 0 of 448
   (202): e integral at 448 of 448 n and b, every e_g even at 448; max |e_g|: 4 at 448; |e_1| the max at 308; control |β| for β 0 of 448
@@ -54,6 +57,7 @@ d = 43, n < 12,000 with two primes, m ≤ 48: 34704 orbits, 34336 nonzero; (199)
   (202): D integral at 3296 of 3296 n and b, every D_g even at 3296; max |D_g|: 10 at 84, 12 at 1060, 14 at 476, 16 at 1676; control |β| for β 0 of 3296
 d = 43, every n < 3,000 built from split primes, the lattices of index n:
   (209): e(L) − e(L_0) integral over the lattices of index n at 1312 of 1312 n and b, with λ̄ for λ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 112 primes with c = 48/7, holds at 112 of 112 composite n; controls, the sum over the units mod n: holds at 0 of 112 composite n; over the cyclic L alone, at n with a square factor: holds at 8 of 15
+  (210): e(L) − e(L_0) in {-4, -2, 0, 2, 4} at every L; the level sets of |e(L) − e(L_0)|, fit at 112 primes: |e| = 2: c = 4/7, holds at 112 of 112 composite n; |e| = 4: c = 2/7, holds at 112 of 112 composite n; symmetric in the sign at every n
 d = 67, primes, every order: 1776 orbits, 1756 nonzero; (199) at 1756; T below 10⁷ an integer at 636; T > 0 at 852; controls: ζ₈^b 0 of 480; λ̄ 0 of 1756
   (201): β real at 1756 of 1756; in Z[ζ_m]⁺ at 876 of the 876 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 0 of 452
   (202): e integral at 500 of 500 n and b, every e_g even at 500; max |e_g|: 6 at 500; |e_1| the max at 352; control |β| for β 0 of 500
@@ -69,6 +73,7 @@ d = 67, n < 12,000 with two primes, m ≤ 48: 27888 orbits, 27664 nonzero; (199)
   (202): D integral at 2448 of 2448 n and b, every D_g even at 2448; max |D_g|: 14 at 4, 16 at 168, 18 at 672, 20 at 32, 22 at 476, 24 at 1096; control |β| for β 0 of 2448
 d = 67, every n < 3,000 built from split primes, the lattices of index n:
   (209): e(L) − e(L_0) integral over the lattices of index n at 1004 of 1004 n and b, with λ̄ for λ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 125 primes with c = 152/11, holds at 66 of 66 composite n; controls, the sum over the units mod n: holds at 0 of 66 composite n; over the cyclic L alone, at n with a square factor: holds at 6 of 6
+  (210): e(L) − e(L_0) in {-6, -4, -2, 0, 2, 4, 6} at every L; the level sets of |e(L) − e(L_0)|, fit at 125 primes: |e| = 2: c = 4/11, holds at 66 of 66 composite n; |e| = 4: c = 4/11, holds at 66 of 66 composite n; |e| = 6: c = 2/11, holds at 66 of 66 composite n; symmetric in the sign at every n
 d = 163, primes, every order: 1728 orbits, 1704 nonzero; (199) at 1704; T below 10⁷ an integer at 516; T > 0 at 858; controls: ζ₈^b 0 of 460; λ̄ 0 of 1704
   (201): β real at 1704 of 1704; in Z[ζ_m]⁺ at 852 of the 852 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 0 of 468
   (202): e integral at 456 of 456 n and b, every e_g even at 456; max |e_g|: 20 at 456; |e_1| the max at 316; control |β| for β 0 of 456
@@ -84,3 +89,4 @@ d = 163, n < 12,000 with two primes, m ≤ 48: 9120 orbits, 9104 nonzero; (199) 
   (202): D integral at 688 of 688 n and b, every D_g even at 688; max |D_g|: 48 at 20, 50 at 12, 52 at 32, 54 at 128, 60 at 72, 68 at 44, 70 at 20, 72 at 64, 74 at 208, 80 at 88; control |β| for β 0 of 688
 d = 163, every n < 3,000 built from split primes, the lattices of index n:
   (209): e(L) − e(L_0) integral over the lattices of index n at 552 of 552 n and b, with λ̄ for λ at 0; Σ_L (e(L) − e(L_0))² = a_n(F), F fit at 114 primes with c = 2896/27, holds at 14 of 14 composite n; controls, the sum over the units mod n: holds at 0 of 14 composite n; over the cyclic L alone, at n with a square factor: holds at 4 of 4
+  (210): e(L) − e(L_0) in {-20, -14, -12, -10, -8, -4, -2, 0, 2, 4, 8, 10, 12, 14, 20} at every L; the level sets of |e(L) − e(L_0)|, fit at 114 primes: |e| = 2: c = 4/27, holds at 14 of 14 composite n; |e| = 4: c = 4/27, holds at 14 of 14 composite n; |e| = 8: c = 4/27, holds at 14 of 14 composite n; |e| = 10: c = 4/27, holds at 14 of 14 composite n; |e| = 12: c = 4/27, holds at 14 of 14 composite n; |e| = 14: c = 4/27, holds at 14 of 14 composite n; |e| = 20: c = 2/27, holds at 14 of 14 composite n; symmetric in the sign at every n
