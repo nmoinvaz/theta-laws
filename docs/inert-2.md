@@ -149,9 +149,9 @@ Let $`Z(p)`$ be the number of classes $`Q`$ with such $`u, v`$: the terms that v
 \text{(215)}\quad Z(p) = \tfrac14\, \#\{(y, w, z) \in \mathbb Z^3 : 4y^2 + 4yw + (d+1)w^2 + dz^2 = p\}
 ```
 
-- The form is Gross's ternary lattice of the maximal order $`\mathbb Z\langle 1, i, (1+j)/2, (i+k)/2\rangle`$ of the quaternion algebra $`(-1, -d)`$, ramified at $`d`$ and $`\infty`$. Its norm form, $`x^2 + xz + c_0 z^2 + y^2 + yw + c_0 w^2`$ with $`c_0 = (d+1)/4`$, is the hermitian form of $`\mathcal O_K^2`$. So (215) says the classes of (214) are the Gross points of discriminant $`-p`$ at this order, four vectors to a class. This is checked, not proved.
-- Each modulus depends only on the class of $`\Lambda_Q`$. $`|\theta(\Omega)| (\det \mathrm{Im}\, \Omega)^{1/4}`$ is invariant under the matrices of $`\mathrm{Sp}_4(\mathbb Z)`$ that fix the characteristic, and the isometries of $`\Lambda_Q`$ fix $`q`$. As $`\det \mathrm{Im}(\tau M_Q) = d/(4p)`$, $`c = |\theta_Q(\tau)|/(p^{1/4} |\eta(z_d)|^2)`$ is a constant of the class of $`\Lambda_Q`$. This is proved, and at $`d = 7`$ it gives the modulus in (213) at every class with $`u, v`$.
-- The classes of $`\Lambda_Q`$ are as many as the types of maximal orders of $`(-1, -d)`$, and their shares fit the masses: $`1/2`$ at the order above, 1 at the other $`j`$ in $`\mathbb F_d`$ ($`1/3`$ at $`j = 0`$ for $`d = 11`$), and 2 at a pair of conjugate $`j`$. The values of $`c`$, checked, are below. What $`c`$ is at each type is open.
+- The form is Gross's ternary lattice of the maximal order $`\mathbb Z\langle 1, i, (1+j)/2, (i+k)/2\rangle`$ of the quaternion algebra $`(-1, -d)`$, ramified at $`d`$ and $`\infty`$. Its norm form, $`x^2 + xz + c_0 z^2 + y^2 + yw + c_0 w^2`$ with $`c_0 = (d+1)/4`$, is the hermitian form of $`\mathcal O_K^2`$. Hopkins's Theorems 3.2 and 3.3 put $`h_R(-p)/2`$ classes over each maximal order $`R`$ of this algebra, and Gross counts $`h_R`$ by such lattices. So (215) is (214) with this order as the one of $`\mathcal O_K^2`$: the norm forms match, and the count is checked, not proved.
+- Each modulus depends only on the class of $`\Lambda_Q`$. $`|\theta(\Omega)| (\det \mathrm{Im}\, \Omega)^{1/4}`$ is invariant under the matrices of $`\mathrm{Sp}_4(\mathbb Z)`$ that fix the characteristic, and the isometries of $`\Lambda_Q`$ fix $`q`$. As $`\det \mathrm{Im}(\tau M_Q) = d/(4p)`$, $`c = |\theta_Q(\tau)|/(p^{1/4} |\eta(z_d)|^2)`$ is a constant of the class of $`\Lambda_Q`$. This is Hopkins's $`\Theta_{[R]}`$ of her Corollary 3.9, an integer in her tables, and at $`d = 7`$ it gives the modulus in (213) at every class with $`u, v`$.
+- The classes of $`\Lambda_Q`$ are as many as the types of maximal orders of $`(-1, -d)`$, and their shares fit the masses: $`1/2`$ at the order above, 1 at the other $`j`$ in $`\mathbb F_d`$ ($`1/3`$ at $`j = 0`$ for $`d = 11`$), and 2 at a pair of conjugate $`j`$. Her Table 2 gives 0 and 2 at $`d = 11`$. The other values below are new, and checked. What $`c`$ is at each type is open.
 
 | $`d`$ | The order above | The other $`j`$ in $`\mathbb F_d`$ | The pairs of conjugate $`j`$ |
 |---|---|---|---|
@@ -162,4 +162,18 @@ Let $`Z(p)`$ be the number of classes $`Q`$ with such $`u, v`$: the terms that v
 | 163 | 0 | 20 | 2, 4, 8, 10, 12, 14 |
 
 - [hopkins_gross.py](../laws/hopkins_gross.py) checks (215) at every prime below 3,000 at the six fields: 108, 109, 108, 108, 112 and 102 primes at $`d = 7`$, 11, 19, 43, 67 and 163. Without the parity, $`2y`$ in place of $`2y + w`$, it holds at 0, 5, 17, 31, 39 and 61 of them. It labels each $`\Lambda_Q`$ by its number of vectors of each norm up to 16. Then $`c`$ is one value at each of the 20 labels, and the theta constant at the characteristic $`(1, 0, 0, 0)`$, the control, at 1.
-- Gross (Heights and the special values of $`L`$-series, 1987) counts optimal embeddings by these ternary lattices. No source found ties them to Hopkins's sum.
+- Gross (Heights and the special values of $`L`$-series, 1987) counts optimal embeddings by these ternary lattices. Hopkins ties the orders to her sum and leaves the zeros unexplained. (215) adds their count and the values beyond $`d = 11`$.
+
+Write $`c_2`$ for $`c`$ at the lattice of minimum 2: 2, 2, 4, 6 and 20 at $`d = 11`$, 19, 43, 67 and 163. Then
+
+```math
+\text{(216)}\quad U(p) \equiv \begin{cases} 0 & p = x^2 + dy^2 \\ c_2 & \text{otherwise} \end{cases} \pmod 4
+```
+
+- So $`4 \mid U(p)`$ at every prime for $`d = 43`$ and 163, and for $`d = 11`$, 19 and 67 exactly where $`p = x^2 + dy^2`$. This is the note under (53), made exact.
+- $`\theta_{[a,-b,c]} = \theta_{[a,b,c]}`$, so Hopkins's sum is $`\theta_{Q_0}(\tau)`$ plus twice a sum over the pairs $`Q, Q^{-1}`$. By her Theorem 3.6 the terms are $`\pm\Theta_{[R]}`$ times one number, and every $`\Theta_{[R]} = c`$ is even. So $`U(p) \equiv c(\Lambda_{Q_0}) \pmod 4`$.
+- $`\Lambda_{Q_0}`$ has $`e_2`$, of norm $`2a = 2`$. A lattice with a vector $`v`$ of norm 2 contains $`\mathcal O_K v \perp \mathcal O_K v'`$ with index 4, glued by $`\alpha \in \mathbb F_4^\times`$. $`\alpha = 1`$ gives $`\mathcal O_K^2`$, and the other two, swapped by $`v \leftrightarrow v'`$, give one lattice, that of minimum 2.
+- In $`\mathcal O_K^2`$ a vector of norm 2 is $`(\pm 1, \pm 1)`$. With $`v = (1, 1)`$, $`u = (u_1, -1 - u_1)`$ needs $`2N(u_1) + \mathrm{Tr}\, u_1 = (p-1)/2`$, that is $`(2x + y + 1)^2 + dy^2 = p`$ for $`u_1 = x + y\omega`$. So $`\Lambda_{Q_0} \cong \mathcal O_K^2`$ exactly when $`p = x^2 + dy^2`$, and (216) is proved, given Hopkins's Theorem 3.6 and the 20 values of $`c`$, which are computed.
+- At $`d = 11`$ and 19 every nonzero $`c`$ is 2, and the same pairing gives $`U(p) \equiv \pm(2h(-p) - r(p)/2) \pmod 8`$, with $`r(p)`$ the count of (215).
+- [hopkins_mod4.py](../laws/hopkins_mod4.py) checks (216) from the $`L`$-values of [heegner.py](../laws/heegner.py), not from the theta series, at every prime below 30,000: 817, 819, 811, 808 and 821 primes, of which 275, 272, 273, 265 and 275 have the form $`x^2 + dy^2`$. With the norm form of the order of conductor 3 in its place, the control, it holds at 410, 482 and 472 of them at $`d = 11`$, 19 and 67. The law mod 8 holds at all 817 and 819, and without the count at 542 and 547.
+- Hopkins's Table 2 shows (216) at $`d = 11`$ below 250, without remark. No source found gives (216).
