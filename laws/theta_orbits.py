@@ -118,7 +118,9 @@ def check(job):
             p = ps[0]
             beta = [TH[(j,)] * TH[((-j) % (p - 1),)] / Q for j in range(p - 1)]
             cyclotomic.ring(c, (d, 1), beta, p, want)
-            if d != 7:
+            if d == 7:
+                cyclotomic.conductor(c, (d, 1), beta, p, prim_root(p), d, u - t, 2 * t, 0)
+            else:
                 sm = M[d] * (1 if (d + 1) // 4 % 4 == 1 else -1)
                 cyclotomic.first(c, (d, 1), beta, p, sm * cyclotomic.kappa(u, t), sm * cyclotomic.kappa(u, -t))
                 cyclotomic.conductor(c, (d, 1), beta, p, prim_root(p), d, (u - t) // 2, t)
@@ -192,7 +194,9 @@ def main():
                 print("  " + cyclotomic.ring_report(t, "e" if w == 1 else "D"))
             if w == 1:
                 print("  " + cyclotomic.moment(t, LEVEL[d]))
-                if d != 7:
+                if d == 7:
+                    print("  " + cyclotomic.conductor_report(t, "|e − e_1|"))
+                else:
                     print("  " + cyclotomic.first_report(t, f"s·{M[d]}·κ(λ), s = {1 if (d + 1) // 4 % 4 == 1 else -1}",
                                                          "λ̄ for λ"))
                     print("  " + cyclotomic.conductor_report(t))

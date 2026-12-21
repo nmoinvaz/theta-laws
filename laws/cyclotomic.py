@@ -132,12 +132,13 @@ def first(c, key, beta, p, want, alt):
 SLOPES = ((1, 1), (2, 1), (3, 1), (4, 1), (2, 3), (3, 4), (2, 5))
 
 
-def conductor(c, key, beta, p, g0, d, A, B):
-    """count (206) at a prime p over Q(√−d), d ≡ 3 mod 8: e from beta as in ring at odd ψ, read at g ≡ a/c for
-    each (a, c) in SLOPES, keyed by the class of λ = A + B·(1 + √−d)/2 mod a² + c² up to scalars, and mod
-    a² + c² + 1 as the control"""
-    v = np.array([beta[j] if j % 2 else 0 for j in range(p - 1)], dtype=complex)
-    e = np.round((np.fft.fft(v) / ((p - 1) / 2)).real).astype(int)
+def conductor(c, key, beta, p, g0, d, A, B, par=1):
+    """count (206) at a prime p over Q(√−d), d ≡ 3 mod 4: e from beta as in ring, read at g ≡ a/c for each (a, c)
+    in SLOPES, keyed by the class of λ = A + B·(1 + √−d)/2 mod a² + c² up to scalars, and mod a² + c² + 1 as
+    the control; at par = 0, |e − e(1)|"""
+    v = np.array([beta[j] if j % 2 == par else 0 for j in range(p - 1)], dtype=complex)
+    e = np.fft.fft(v) / ((p - 1) / 2)
+    e = np.round((e if par else np.abs(e - e[0])).real).astype(int)
     at = {pow(g0, i, p): int(x) for i, x in enumerate(e)}
     norm = A * A + A * B + B * B * (d + 1) // 4
     for a, k in SLOPES:
@@ -148,8 +149,8 @@ def conductor(c, key, beta, p, g0, d, A, B):
             c[key + ((tag, a, k, cls, at[a * pow(k, -1, p) % p], p),)] += 1
 
 
-def conductor_report(t):
-    """one line on (206) from the counts t"""
+def conductor_report(t, name="e"):
+    """one line on (206) from the counts t, of e or of |e − e(1)|"""
     out = []
     for tag in ("206", "206 control"):
         vals, primes, cases = {}, {}, 0
@@ -160,7 +161,7 @@ def conductor_report(t):
                 cases += v
         many = [cls for cls in vals if len(primes[cls]) > 1]
         out.append((len(many), sum(len(vals[cls]) == 1 for cls in many), cases))
-    return (f"(206): e at g = a/c, a/c in {', '.join(f'{a}/{k}' for a, k in SLOPES)}, over {out[0][2]} cases: one "
+    return (f"(206): {name} at g = a/c, a/c in {', '.join(f'{a}/{k}' for a, k in SLOPES)}, over {out[0][2]} cases: one "
             f"value per class of λ mod a² + c² at {out[0][1]} of the {out[0][0]} classes met at two primes or more; "
             f"control mod a² + c² + 1: one value at {out[1][1]} of {out[1][0]}")
 

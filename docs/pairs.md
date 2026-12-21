@@ -166,8 +166,9 @@ At $`d > 3`$, that group is the ring class group of conductor $`N`$, $`\mathrm{P
 
 - The lattice $`\{(k, l) : k \equiv g l \bmod p\}`$ of (204) contains $`(a, c)`$, of norm $`a^2 + c^2`$. At $`a/c = 1`$, $`N = 2`$ and (205) gives the function.
 - The modulus is sharp: with $`a^2 + c^2 \pm 1`$ for $`N`$, almost every class holds two values.
+- At $`d = 7`$, with $`\lambda = A + B(1 + \sqrt{-7})/2`$, the same holds for $`\lvert D_{a/c} \rvert`$ at even $`\psi`$, where $`D_g = e_g - e_1`$. Its sign is not a function of the class: at one prime, two $`\lambda`$ in one class give opposite signs.
 - Over $`\mathbb Q(i)`$, where $`Q`$ has a phase that moves with $`\psi`$, the rule fails.
-- [cyclotomic.py](../laws/cyclotomic.py) checks (206) at every prime of [theta_orbits.py](../laws/theta_orbits.py) and [hexorbits.py](../laws/hexorbits.py), every $`b`$, at $`a/c = 1`$, 2, 3, 4, 2/3, 3/4 and 2/5: 16,970 cases. Each of the 644 classes met at two primes or more holds one value. Mod $`a^2 + c^2 + 1`$, 17 of 933 do.
+- [cyclotomic.py](../laws/cyclotomic.py) checks (206) at every prime of [theta_orbits.py](../laws/theta_orbits.py) and [hexorbits.py](../laws/hexorbits.py), every $`b`$, at $`a/c = 1`$, 2, 3, 4, 2/3, 3/4 and 2/5: 20,918 cases. Each of the 744 classes met at two primes or more holds one value. Mod $`a^2 + c^2 + 1`$, 22 of 1,008 do.
 
 ## Sources
 
@@ -176,3 +177,5 @@ At $`d > 3`$, that group is the ring class group of conductor $`N`$, $`\mathrm{P
 (203) has the shape of a reciprocity formula: a moment over the characters mod $`p`$ equals the Hecke eigenvalues at $`p`$ of a fixed level. The known exact formulas of that shape are for $`L`$-values: Conrey and Young's twisted second moment of Dirichlet $`L`$-functions, [Bui's](https://arxiv.org/abs/0903.4003) for weight-2 forms, and [Dasgupta, Khan and Tang's](https://arxiv.org/abs/2508.12401) first moment of $`GL(2)`$ $`L`$-functions twisted by Dirichlet characters. Gross (Heights and the special values of $`L`$-series, 1987) shows that $`\sum_m \langle e_D, T_m e_D \rangle q^m`$ is a weight-2 form of prime level whose cusp part is weighted by $`L(f, 1)\, L(f \otimes \varepsilon_D, 1)`$. None of them is about theta values or gives (203).
 
 (204) reads $`\lvert e \rvert`$ on the supersingular $`j`$ mod $`d`$ as Gross's height pairing reads CM points there, through Eichler's Brandt matrices. The vector $`\varphi_d`$ is not the reduction of one class polynomial: below $`\lvert D \rvert = 1600`$, the reduction of $`H_D`$ mod 67 is proportional to $`\varphi_{67}`$ only at $`D = -419`$.
+
+(206) is not in [Burungale, He, Kobayashi and Ota](https://arxiv.org/abs/2408.13932), the nearest work found: it reads Hecke $`L`$-values on definite Shimura sets, as (204) does, but only mod $`\ell`$, and fixes no value at $`a/c`$.

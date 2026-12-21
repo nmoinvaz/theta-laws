@@ -2,6 +2,7 @@ d = 7, primes, every order: 3688 orbits, 3596 nonzero; (199) at 3596; T below 10
   (201): β real at 3596 of 3596; in Z[ζ_m]⁺ at 2068 of the 2068 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 0 of 1312
   (202): e integral at 568 of 568 n and b, every e_g even at 568; max |e_g|: 2 at 568; |e_1| the max at 0; control |β| for β 0 of 568
   (203): Σ e² = c·(p + 1) + cusp part exactly at 142 of 142 primes, level 49, c = 2; orbits (dim, w): (1, -1) λ ≠ 0; a_1 = c + Σ Tr λ_f = 0; so Σ e² = 2·(p + 1 − a_p); controls: without the w = −1 forms no fit, Σ e² moved to the next prime no fit
+  (206): |e − e_1| at g = a/c, a/c in 1/1, 2/1, 3/1, 4/1, 2/3, 3/4, 2/5, over 3948 cases: one value per class of λ mod a² + c² at 100 of the 100 classes met at two primes or more; control mod a² + c² + 1: one value at 5 of 75
 d = 7, n < 12,000 with two primes, m ≤ 48: 26152 orbits, 25808 nonzero; (199) at 25808; T below 10⁷ an integer at 18768; T > 0 at 13112; controls: ζ₈^(−χ) 0 of 9056; λ̄ 0 of 25808; ϖ̄ 0 of 25808
   (201): β real at 25808 of 25808; in Z[ζ_m]⁺ at 25808 of the 25808 with φ(m)/2 ≤ 12 and β < 10⁷; scrambled conjugates 40 of 18816
   (202): D integral at 1952 of 1952 n and b, every D_g even at 1952; max |D_g|: 4 at 1952; control |β| for β 0 of 1952
