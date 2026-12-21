@@ -117,15 +117,16 @@ def check(job):
         unit, alts = units(d, b, w)
         alts = dict(alts, **{"λ̄": unit * lam.conjugate() / lam})
         Q = unit * lam
+        lat = None
         if n < TOP_LATTICE:
-            cyclotomic.lattices(c, (d, "lattice"), [(grid, 1 / Q)], ps, [(grid, 1 / (unit * lam.conjugate()))])
+            lat = cyclotomic.lattices(c, (d, "lattice"), [(grid, 1 / Q)], ps, [(grid, 1 / (unit * lam.conjugate()))])
         if len(ps) == 1:
             p = ps[0]
             beta = [TH[(j,)] * TH[((-j) % (p - 1),)] / Q for j in range(p - 1)]
             r = cyclotomic.ring(c, (d, 1), beta, p, want, 2 * grid[(0,)] * TH[(0,)] / Q if d == 7 else None)
             if r is not None and p < supersingular.TOP_P:
                 at = {x: r[i] for i, x in enumerate(powers[0])}
-                c[(d, 1, ("207", (p,), u, t, tuple(at[g] for g in range(1, p))))] += 1
+                c[(d, 1, ("207", (p,), u, t, tuple(at[g] for g in range(1, p)), lat))] += 1
             if d == 7:
                 cyclotomic.conductor(c, (d, 1), beta, p, prim_root(p), u * u + 7 * t * t, u - t, 2 * t, 0,
                                      sign=jacobi(u % 7, 7))
@@ -140,7 +141,7 @@ def check(job):
                 at = {sum(x * (n // p) * pow(n // p, -1, p) for x, p in zip(xs, ps)) % n: int(r[idx])
                       for idx, xs in zip(itertools.product(*[range(p - 1) for p in ps]),
                                          itertools.product(*powers))}
-                c[(d, 2, ("207", tuple(ps), u, t, tuple(at.get(g, 0) for g in range(1, n))))] += 1
+                c[(d, 2, ("207", tuple(ps), u, t, tuple(at.get(g, 0) for g in range(1, n)), lat))] += 1
         for ds in itertools.product(*divs):
             m = math.lcm(*ds)
             if m == 2 or (top_m and m > top_m):

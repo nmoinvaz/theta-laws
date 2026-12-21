@@ -23,6 +23,7 @@ base line other than ker λ.
 Run by theta_orbits.py.
 """
 
+import itertools
 import math
 from collections import Counter, defaultdict
 
@@ -107,22 +108,21 @@ GP207 = (
     "M = matrix(N + 1, #ms, n, i, polcoef(E4^ms[i][1] * E6^ms[i][2], n - 1)), "
     "c = matsolve(M[1..#ms, ], vector(#ms, n, polcoef(Ek, n - 1))~)); "
     "if(M * c != vector(N + 1, n, polcoef(Ek, n - 1))~, error(\"basis\")); [ms, c]",
-    "models207(d, ps, lams, base, ek) = my(k = lcm(apply(p -> znorder(Mod(-d, p)), ps)), a = ffgen(d^(2 * k), 'a), "
-    "E = ellinit([0, 0, 0, -1, 0], a), io = sqrt(-a^0), m = abs((-d)^k - 1), n = vecprod(ps), per = vector(#ps), "
-    "im, fr, ab, val, out = vector(#lams)); im = (R -> [-R[1], io * R[2]]); fr = (R -> [R[1]^d, R[2]^d]); "
-    "ab = (z -> [lift(polcoef(((z + z^d) / 2).pol, 0)), lift(polcoef(((z - z^d) / (2 * io)).pol, 0))]); "
-    "val = (F -> sum(r = 1, #ek[1], ek[2][r] * (-48 * F[4])^ek[1][r][1] * (864 * F[5])^ek[1][r][2])); "
-    "for(s = 1, #ps, my(p = ps[s], cof = m / p^valuation(m, p), P1 = pt207(E, cof, p), P2, w = a^0, tab = Map()); "
-    "while(w == a^0, P2 = pt207(E, cof, p); w = ellweilpairing(E, P1, P2, p)); "
-    "for(j = 0, p - 1, mapput(tab, w^j, j)); "
-    "per[s] = [P1, P2, matconcat([lin207(E, P1, P2, tab, p, im(P1)), lin207(E, P1, P2, tab, p, im(P2))]) * Mod(1, p), "
-    "matconcat([lin207(E, P1, P2, tab, p, fr(P1)), lin207(E, P1, P2, tab, p, fr(P2))]) * Mod(1, p)]); "
-    "for(r = 1, #lams, my(v0 = vector(#ps, s, if(base, [1, 0]~ * Mod(1, ps[s]), "
-    "matker((lams[r][1] * matid(2) + lams[r][2] * per[s][4]) / 2)[, 1])), row = vector(n - 1)); "
-    "for(g = 1, n - 1, if(gcd(g, n) == 1, my(G = [0], F); for(s = 1, #ps, "
-    "my(vv = (matid(2) + g * per[s][3]) * v0[s]); "
-    "G = elladd(E, G, elladd(E, ellmul(E, per[s][1], lift(vv[1])), ellmul(E, per[s][2], lift(vv[2]))))); "
-    "F = ellisogeny(E, G, 1); row[g] = [ab(val(F) * a^0), ab(ellinit(F).j)])); out[r] = row); "
+    "models207(d, ps, lams, base, ek, full) = my(k = lcm(apply(p -> znorder(Mod(-d, p)), ps)), a = ffgen(d^(2 * k), "
+    "'a), E = ellinit([0, 0, 0, -1, 0], a), io = sqrt(-a^0), m = abs((-d)^k - 1), n = vecprod(ps), per = "
+    "vector(#ps), im, fr, ab, val, out = vector(#lams)); im = (R -> [-R[1], io * R[2]]); fr = (R -> [R[1]^d, "
+    "R[2]^d]); ab = (z -> [lift(polcoef(((z + z^d) / 2).pol, 0)), lift(polcoef(((z - z^d) / (2 * io)).pol, 0))]); "
+    "val = (F -> sum(r = 1, #ek[1], ek[2][r] * (-48 * F[4])^ek[1][r][1] * (864 * F[5])^ek[1][r][2])); for(s = 1, "
+    "#ps, my(p = ps[s], cof = m / p^valuation(m, p), P1 = pt207(E, cof, p), P2, w = a^0, tab = Map()); while(w == "
+    "a^0, P2 = pt207(E, cof, p); w = ellweilpairing(E, P1, P2, p)); for(j = 0, p - 1, mapput(tab, w^j, j)); per[s] "
+    "= [P1, P2, matconcat([lin207(E, P1, P2, tab, p, im(P1)), lin207(E, P1, P2, tab, p, im(P2))]) * Mod(1, p), "
+    "matconcat([lin207(E, P1, P2, tab, p, fr(P1)), lin207(E, P1, P2, tab, p, fr(P2))]) * Mod(1, p)]); for(r = 1, "
+    "#lams, my(v0 = vector(#ps, s, if(base, [1, 0]~ * Mod(1, ps[s]), matker((lams[r][1] * matid(2) + lams[r][2] * "
+    "per[s][4]) / 2)[, 1])), row = if(full, List(), vector(n - 1)), at); at = (v -> my(G = [0], F); for(s = 1, #ps, "
+    "my(vv = if(v[s] == ps[s], per[s][3] * v0[s], (matid(2) + v[s] * per[s][3]) * v0[s])); G = elladd(E, G, "
+    "elladd(E, ellmul(E, per[s][1], lift(vv[1])), ellmul(E, per[s][2], lift(vv[2]))))); F = ellisogeny(E, G, 1); "
+    "[ab(val(F) * a^0), ab(ellinit(F).j)]); if(full, forvec(v = vector(#ps, s, [0, ps[s]]), listput(row, at(v))), "
+    "for(g = 1, n - 1, if(gcd(g, n) == 1, row[g] = at(vector(#ps, s, g % ps[s]))))); out[r] = Vec(row)); "
     "[ab(val([0, 0, 0, -1, 0]) * a^0), out]",
 )
 
@@ -162,9 +162,34 @@ def ratios(scale, top, e, models, ps, d, shift=1):
     return out
 
 
+def point(ps, xs):
+    """the index of the point (x_p) of ∏ P¹(F_p), x_p = p at ∞, in the order of cyclotomic.lattices"""
+    i = 0
+    for p, x in zip(ps, xs):
+        i = i * (p + 1) + x
+    return i
+
+
+def lattice_ratios(scale, f, models, ps, d, shift=1):
+    """the set of scale·f(shift·L) over E_k(E/ℓ_L) − E_k(E/ℓ_0) at the lattices L of P¹(Z/n), in F_d[ι], with "≠"
+    where one side alone vanishes; f is e(L) − e(L_0) in the order of cyclotomic.lattices"""
+    out = set()
+    for xs in itertools.product(*[range(p + 1) for p in ps]):
+        num = (scale * f[point(ps, [x if x == p else x * shift % p for p, x in zip(ps, xs)])] % d, 0)
+        m, m0 = models[point(ps, xs)][0], models[0][0]
+        den = ((m[0] - m0[0]) % d, (m[1] - m0[1]) % d)
+        if num == (0, 0) or den == (0, 0):
+            if num != den:
+                out.add("≠")
+            continue
+        out.add(gdiv(num, den, d))
+    return out
+
+
 def models(job):
-    """(207) at one d and squarefree n = Π ps: for each (u, t, e) of λ, the ratios of the law and its controls, and
-    at a prime the pairs (j(E_g), |e_g|); e is indexed by g, e[g − 1] at g = 1, ..., n − 1"""
+    """(207) at one d and squarefree n = Π ps: for each (u, t, e, f) of λ, the ratios of the law and its controls,
+    over the units and over every lattice, and at a prime the pairs (j(E_g), |e_g|); e is indexed by g, e[g − 1] at
+    g = 1, ..., n − 1, and f by the lattices of P¹(Z/n)"""
     import cypari2
 
     d, ps, cases = job
@@ -174,10 +199,10 @@ def models(job):
         pari(f)
     pari.setrand(1)
     k = (d + 1) // 2
-    lams = [[2 * u, 2 * t] if d == 7 else [u, t] for u, t, _ in cases]
+    lams = [[2 * u, 2 * t] if d == 7 else [u, t] for u, t, _, _ in cases]
     try:
-        ek0, rows = pari(f"models207({d}, {list(ps)}, {lams}, 0, eis207({k}))")
-        _, ctl = pari(f"models207({d}, {list(ps)}, {lams}, 1, eis207({k}))")
+        ek0, full = pari(f"models207({d}, {list(ps)}, {lams}, 0, eis207({k}), 1)")
+        _, ctl = pari(f"models207({d}, {list(ps)}, {lams}, 1, eis207({k}), 0)")
     except cypari2.PariError as ex:
         raise RuntimeError(f"{d} {ps}: {ex}") from None
 
@@ -186,12 +211,16 @@ def models(job):
 
     ek0 = (int(ek0[0]), int(ek0[1]))
     out = []
-    for (u, t, e), row, crow in zip(cases, rows, ctl):
-        row, crow = conv(row), conv(crow)
+    n = math.prod(ps)
+    for (u, t, e, f), frow, crow in zip(cases, full, ctl):
+        frow, crow = conv(frow), conv(crow)
+        row = [frow[point(ps, [g % p for p in ps])] if math.gcd(g, n) == 1 else None for g in range(1, n)]
         lam = u % d if d == 7 else u * pow(2, -1, d) % d
         top = gmul((pow(lam, k, d), 0), ek0, d)
         out.append(dict(law=ratios(lam, top, e, row, ps, d), bare=ratios(1, top, e, row, ps, d),
                         double=ratios(lam, top, e, row, ps, d, 2), base=ratios(lam, top, e, crow, ps, d),
+                        lattice=lattice_ratios(lam, f, frow, ps, d) if f else None,
+                        lattice2=lattice_ratios(lam, f, frow, ps, d, 2) if f else None,
                         js=[(m[1], abs(x)) for m, x in zip(row, e)] if len(ps) == 1 else []))
     return d, ps, out
 
@@ -209,6 +238,10 @@ def report207(d, results):
                 bare |= r["bare"]
             tot[w, "2g"] += len(r["double"]) == 1 and "≠" not in r["double"]
             tot[w, "base"] += len(r["base"]) == 1 and "≠" not in r["base"]
+            if r["lattice"] is not None:
+                tot[w, "L n"] += 1
+                tot[w, "L"] += r["lattice"] == r["law"] and "≠" not in r["law"]
+                tot[w, "2L"] += len(r["lattice2"]) == 1 and "≠" not in r["lattice2"]
             for j, v in r["js"]:
                 js[j].add(v)
     c = sorted(consts, key=str)
@@ -222,4 +255,8 @@ def report207(d, results):
             f"{tot[2, 'law']} of {tot[2, 'n']} at two primes, n below {TOP_P}; {len(c)} constant over all, {cname} mod "
             f"{d}; {per_j}"
             f"controls: without λ {len(bare)} constants; e_2g for e_g one constant in {tot[1, '2g'] + tot[2, '2g']} "
-            f"of {n}; base line other than ker λ one constant in {tot[1, 'base'] + tot[2, 'base']} of {n}"]
+            f"of {n}; base line other than ker λ one constant in {tot[1, 'base'] + tot[2, 'base']} of {n}",
+            f"d = {d}: (207) at every lattice L of P¹(Z/n), λ·(e(L) − e(L_0)) over E_k(E/ℓ_L) − E_k(E/ℓ_0): the "
+            f"constant of (207) at every L in {tot[1, 'L']} of {tot[1, 'L n']} cases at primes and {tot[2, 'L']} of "
+            f"{tot[2, 'L n']} at two primes; control, 2L for L: one constant in {tot[1, '2L'] + tot[2, '2L']} of "
+            f"{tot[1, 'L n'] + tot[2, 'L n']}"]

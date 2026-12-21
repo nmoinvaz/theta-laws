@@ -158,7 +158,7 @@ def lattices(c, key, parts, ps, alt=None):
     L ⊃ nZ² with cyclic quotient, a point of ∏ P¹(F_p), with A the theta sums over the residues mod n as an array over
     (k mod p) and Θ_A(L) the sum of A_x·A_y over the (x, y) of L mod n. Records e(L) − e(L_0), L_0 = {n | k}, as
     integers, and the sums of their squares over every L and, as the control, over the L of the units g mod n;
-    alt in place of parts is the control on integrality"""
+    alt in place of parts is the control on integrality. Returns the integers, or None"""
     def lines(p):
         out = [(np.arange(p) * g % p, np.arange(p)) for g in range(p)]
         return out + [(np.arange(p), np.zeros(p, dtype=int))]
@@ -180,10 +180,11 @@ def lattices(c, key, parts, ps, alt=None):
         c[key + ("209 control",)] += values(alt)[0] is not None
     r, unit = values(parts)
     if r is None:
-        return
+        return None
     c[key + ("209",)] += 1
     c[key + (("209 sum", n, len(ps), int(np.sum(r * r))),)] += 1
     c[key + (("209 units", n, len(ps), int(np.sum(r[unit] ** 2))),)] += 1
+    return tuple(int(x) for x in r)
 
 
 def lattice_report(t, level, old=False, name="λ̄ for λ"):
