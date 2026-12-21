@@ -2,7 +2,26 @@ Q(√−3): (212) at every lattice of index n < 1,000 built from primes ≡ 1 mo
   odd ψ, e ≡ y mod 3: 55808 of 55808 lattices, 55762 cyclic; controls, λ̄ for λ 0 of 37248, (2k, l) for (k, l) 0 of 37032
   even ψ, e = 2/3 − y²: 55808 of 55808 lattices, 55762 cyclic; controls, λ̄ for λ 0 of 0, (2k, l) for (k, l) 0 of 24684
   the classes of α in O^×\(O/3O)^× at the norms 7–43: 3, with y [0], [-1], [1]
-Q(√−2), at the 20 split primes below 200: 𝔓^3: 2 classes, e a function of the class at each p ≥ 17 not on every line, |e| one function at all p not on every line; 𝔓^4: 8 classes, e a function of the class at each p ≥ 17 not on every line, |e| one function at all p on every line; 𝔓^5: 16 classes, e a function of the class at each p ≥ 17 on every line, |e| one function at all p on every line
-  at 𝔓^4: e = 0 on 4 classes on the θ line; every ϑ line vanishes on the other 4
-Q(i), at the 21 split primes below 200: 𝔓^3: 1 classes, e a function of the class at each p ≥ 17 not on every line, |e| one function at all p not on every line; 𝔓^4: 4 classes, e a function of the class at each p ≥ 17 not on every line, |e| one function at all p not on every line; 𝔓^5: 16 classes, e a function of the class at each p ≥ 17 not on every line, |e| one function at all p on every line; 𝔓^6: 64 classes, e a function of the class at each p ≥ 17 on every line, |e| one function at all p on every line
-  at 𝔓^5: e = 0 on 8 classes at even ψ and on the other 8 at odd ψ
+Q(√−2), O maximal in (−1, −2), 𝔓 = √−2·O: at the 95 split primes below 1,200, sign·e one function of the class of α_L in O^×\(O/𝔓^5)^× on the θ line and one on the five ϑ lines, 16 classes, the θ line on 8 and the ϑ lines on the other 8; F = ±2 at 16 of 16
+  the formula at every cyclic lattice of the 73 other n < 1,000, every line: 285180 of 285180; control, without (−1)^((x−1)/2), 0 of 69852
+  F at a representative α = (A + Bi + Cj + Dk)/2 of each class, with the line on which e ≠ 0:
+    N(α) =  3, (A, B, C, D) = (-3, -1, -1, 0)   F = -2  ϑ
+    N(α) =  3, (A, B, C, D) = (-3, -1, 0, -1)   F =  2  θ
+    N(α) =  3, (A, B, C, D) = (-3, -1, 0, 1)    F =  2  θ
+    N(α) =  3, (A, B, C, D) = (-3, -1, 1, 0)    F =  2  ϑ
+    N(α) = 11, (A, B, C, D) = (-6, -2, -1, -1)  F = -2  ϑ
+    N(α) = 11, (A, B, C, D) = (-6, -2, -1, 1)   F = -2  θ
+    N(α) = 11, (A, B, C, D) = (-6, -2, 1, -1)   F = -2  θ
+    N(α) = 11, (A, B, C, D) = (-6, -2, 1, 1)    F =  2  ϑ
+    N(α) = 17, (A, B, C, D) = (-8, -2, 0, 0)    F = -2  θ
+    N(α) = 17, (A, B, C, D) = (-7, -3, -2, -1)  F = -2  θ
+    N(α) = 17, (A, B, C, D) = (-7, -3, -2, 1)   F = -2  ϑ
+    N(α) = 17, (A, B, C, D) = (-7, -3, -1, -2)  F =  2  ϑ
+    N(α) = 17, (A, B, C, D) = (-7, -3, -1, 2)   F =  2  θ
+    N(α) = 17, (A, B, C, D) = (-7, -3, 1, 2)    F = -2  ϑ
+    N(α) = 17, (A, B, C, D) = (-7, -3, 2, -1)   F =  2  ϑ
+    N(α) = 41, (A, B, C, D) = (-10, -8, 0, 0)   F =  2  θ
+Q(i), the Hurwitz order, 𝔓 = (1 + i)·O: at the 80 primes ≡ 1 mod 4 below 1,000, e one function of the class of α_L in O^×\(O/𝔓^7)^× at each parity, 256 classes
+  at every cyclic lattice of the 46 other n, those below 1,000 and 1105, 1885, 2405, 5525:
+    even ψ, t = s_q·(2/q): 40808 of 40808; control, t = 1, 0 of 11804
+    odd ψ, t = s_q: 40808 of 40808; control, t = 1, 0 of 8534
