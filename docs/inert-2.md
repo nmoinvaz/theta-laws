@@ -189,6 +189,19 @@ The values of $`c`$ are those of (204). Each class of $`\Lambda_Q`$ is $`\mathrm
 - [hopkins_phi.py](../laws/hopkins_phi.py) matches each label of $`\Lambda_Q`$ to its $`j`$ at the primes below 3,000. At each prime $`n \le 37`$ other than $`d`$, its number of vectors of norm $`n`$ must be $`|\mathrm{Aut}(E_j)|`$ times the multiplicity of $`j`$ as a root of $`\Phi_n(1728, Y)`$ mod $`d`$. One Frobenius orbit fits each of the 2, 2, 3, 4 and 8 labels, and $`c = \varphi_d`$ there at all 19. With the other $`j`$ in $`\mathbb F_d`$ as the base, the control, none fits. At $`n \le 13`$ the orbits of 8 and 10 at $`d = 163`$ agree, and the primes to 37 separate them.
 - (218) is checked, not proved: the labels are matched to $`j`$ by these counts, as Deuring's correspondence predicts. Pacetti's Theorem 62 gives the moduli as twice the Brandt eigenvector of level $`d^2`$: 0, 10, 1, 5, 7, 6, 2 and 4 up to sign at $`d = 163`$. So (218) makes $`\varphi_d`$ of (204) that eigenvector, doubled. No source found ties the eigenvector to the sums $`e_g`$ of (202).
 
+Let $`s = -t`$, so that $`s \equiv \sqrt{-d} \bmod \mathfrak p`$, and $`\pi_{\mathfrak p} = u + v\omega`$ the generator of $`\mathfrak p`$ of trace $`a_p`$. Where $`p \ne x^2 + dy^2`$, $`v`$ is odd and $`\theta_{Q_0}(\tau) \ne 0`$. With $`U^\varepsilon = c(\Lambda_{Q_0}) \sum_Q \theta_Q(\tau)/\theta_{Q_0}(\tau) = \pm U(p)`$, as in (217), and $`k`$ and $`e_k`$ as in (53):
+
+```math
+\text{(223)}\quad U^\varepsilon \equiv -(-1)^{(h-1)/2} \Bigl(\frac{2}{v}\Bigr) \Bigl(\frac{2}{p}\Bigr)^{[u \text{ even}]} s^{-k/2}\, e_k \pmod{\mathfrak p}, \qquad h = h(-p)
+```
+
+- $`(2/v)`$ is the Kronecker symbol, 1 at $`v \equiv \pm 1`$ and −1 at $`v \equiv \pm 3 \pmod 8`$, and $`[u \text{ even}]`$ is 1 or 0. With $`e_k \equiv (-1)^{(p-3)/4} h^*(-p) E_k(c_4, c_6)`$ from (53), it reads $`U^\varepsilon \equiv -(-1)^{(p-3)/4} (2/v) (2/p)^{[u \text{ even}]}\, h(-p)\, s^{-k/2} E_k(c_4, c_6)`$, with the class number unsigned.
+- So the sign of the sum against $`e_k`$, which (217) leaves open where 2 is inert, depends only on $`\pi_{\mathfrak p} \bmod 8`$ and $`h(-p) \bmod 4`$. The $`(\lambda/\mathfrak p)`$ of (52) drops out. No product of two Kronecker symbols of linear forms in $`u`$ and $`v`$ gives the factor $`(2/v)(2/p)^{[u \text{ even}]}`$.
+- The line of (217) where 2 is inert, $`U^\varepsilon \equiv \sum_Q c_Q \pmod 8`$, fixes the sign of $`U^\varepsilon`$ where $`U(p) \equiv 2 \pmod 4`$. There (223) gives the sign of $`U(p)`$ against $`e_k`$, which (53) leaves open. Where $`4 \mid U(p)`$ the sign of $`U^\varepsilon`$ is open.
+- (223) came from the classes of $`\pi_{\mathfrak p} \bmod 8`$ at the primes below 3,000. The sign against $`(\lambda/\mathfrak p)\, s^{-k/2} e_k`$, the form of (52), took both values in nearly every class. Times $`(-1)^{(h-1)/2} (\lambda/\mathfrak p)`$ it took one value in each class at four fields, and at $`d = 43`$ every exception was a zero of $`L(\varphi, 1)`$. It then held at all 3,131 nonzero primes from 3,000 to 40,000, which the fit never saw.
+- No source found gives (223). [Pacetti](https://arxiv.org/abs/math/0309023) writes that it is not clear how to fix the signs of the terms a priori. (223) fixes the sign of their sum mod $`\mathfrak p`$, not of each term.
+- [hopkins_inert_sign.py](../laws/hopkins_inert_sign.py) checks (223) at every prime below 40,000 with $`\theta_{Q_0} \ne 0`$: 702, 699, 706, 703 and 708 primes at $`d = 11`$, 19, 43, 67 and 163, 29 of them zeros. $`\theta_{Q_0} = 0`$ exactly where $`v`$ is even, at 1,755 more. Without $`(2/p)^{[u \text{ even}]}`$, the control, it holds at 2,377 of the 3,153 held-out primes, and without $`(-1)^{(h-1)/2}`$ at 1,625.
+
 ## Discriminant −dp
 
 Hopkins's sum needs $`p \equiv 3 \pmod 4`$. At $`p \equiv 1 \pmod 4`$ the classes of discriminant $`-dp`$ take its place, at a Heegner point of level $`dp`$. In the setting of [(58)](cm.md), with $`d = 7`$, 11, 19, 43, 67 or 163, let $`p \equiv 1 \pmod 4`$ be split in $`K`$, $`s \equiv \sqrt{-d} \bmod \mathfrak p`$ and $`\varphi = \psi\, (\cdot/\mathfrak p)`$. Let $`b`$ be odd with $`b \equiv s \pmod p`$ and $`b^2 \equiv -d \pmod{4dp}`$, $`\tau = (-b + \sqrt{-d})/(2dp)`$, and $`\theta_Q(\tau) = \sum_{x, y} e^{2\pi i \tau Q(x, y)}`$ over the classes $`Q`$ of discriminant $`-dp`$. Then
@@ -223,7 +236,7 @@ At $`d = 7`$ every $`c`$ is 1. With $`\lambda = (1 + s)/2`$, the prime over 2, a
 - $`W^\varepsilon = \pm W(p)`$, and this is the sign that (58) leaves open. Squared it is (58), as $`((p-1)/2)!^2 \equiv -1`$. It has the shape of (52) with (217) at $`p \equiv 3 \pmod 4`$, with $`(\lambda/\mathfrak p)`$ again carrying the prime over 2.
 - Without the factorial of (58) the square root of $`-1`$ drops out. No product of quartic symbols of $`s`$, $`\lambda`$ and small primes gives it, nor the unit of $`\mathbb Q(\sqrt p)`$.
 - The rule came from a search over products of up to three bits at the 50 primes below 1,500. It then held at all 130 primes from 1,500 to 6,000, which the search never saw.
-- At $`d = 11`$ and 19 the same ratio is $`\pm 1`$ at every prime below 2,500. No product of up to three bits from $`h`$, $`W`$, $`c(\Lambda_{Q_0})`$, $`p`$, $`(2/p)`$, $`(3/p)`$, $`(-d/p)_4`$ and the symbols of $`1 \pm s`$, $`2 + s`$, $`r`$ and $`r - 1`$ gives its sign above 70%, as for (53).
+- At $`d = 11`$ and 19 the same ratio is $`\pm 1`$ at every prime below 2,500. No product of up to three bits from $`h`$, $`W`$, $`c(\Lambda_{Q_0})`$, $`p`$, $`(2/p)`$, $`(3/p)`$, $`(-d/p)_4`$ and the symbols of $`1 \pm s`$, $`2 + s`$, $`r`$ and $`r - 1`$ gives its sign above 70%, as for (53). (224) below gives it from $`\pi_{\mathfrak p} \bmod 8`$.
 
 Where $`8 \mid h(-7p)`$, let $`B`$ be a class with $`B^2 = A`$, one of the two classes of order 4, which share their term. Then
 
@@ -238,3 +251,14 @@ Where $`8 \mid h(-7p)`$, let $`B`$ be a class with $`B^2 = A`$, one of the two c
 - The class of order 8 does not continue (222): no product of up to four of these symbols gives its sign above 63% at the 92 primes below 12,000 with $`16 \mid h`$.
 - (222) came from a search over products of up to three bits at the 49 primes below 3,000 with $`8 \mid h`$. It then held at all 85 from 3,000 to 9,000. No source found gives it.
 - [hopkins_dp.py](../laws/hopkins_dp.py) checks (219) and (220) at every class at the primes below 3,000, and below 9,000 at $`d = 7`$: 270, 99, 103, 99, 109 and 98 primes, 93,608 classes, of which 10,672 vanish, all at $`\mathcal O_K^2`$. At the Heegner point of level $`p`$, the control, the sum matches $`L(\varphi, 1)`$ at none. Without $`\chi`$, (220) holds at about half the classes. (221) holds at all 270 primes, and with $`+(\lambda/\mathfrak p)`$ at the 13 where $`W = 0`$. (222) holds at all 134 with $`8 \mid h`$, and without $`(-1)^{h/8}`$ at 72. No source found gives (221).
+
+At the inert $`d`$, let $`\pi_{\mathfrak p} = u + v\omega`$ be the generator of $`\mathfrak p`$ of trace $`a_p`$ and $`P_a = a\omega/\sqrt{-d}`$ over the squares $`a`$ mod $`d`$. Where $`p \ne x^2 + dy^2`$, $`v`$ is odd and $`\theta_{Q_0}(\tau) \ne 0`$. With $`W^\varepsilon = c(\Lambda_{Q_0}) \sum_Q \theta_Q(\tau)/\theta_{Q_0}(\tau) = \pm W(p)`$:
+
+```math
+\text{(224)}\quad W^\varepsilon \equiv \Bigl(\frac{-2}{v}\Bigr) \Bigl(\frac{2}{p}\Bigr)^{[u \text{ even}]} s^{-(p+3)/4} \cdot 2 \sum_a \wp^{((p-3)/2)}(P_a) \pmod{\mathfrak p}
+```
+
+- $`(-2/v)`$ is 1 at $`v \equiv 1, 3`$ and −1 at $`v \equiv 5, 7 \pmod 8`$, the $`\chi_{-8}`$ of (55). In this form (221) has $`-(\lambda/\mathfrak p)(s/\mathfrak p)`$ in place of the sign at $`d = 7`$.
+- So the sign that (58) leaves open at the inert $`d`$ depends only on $`\pi_{\mathfrak p} \bmod 8`$. No quadratic character of $`(\mathcal O_K/8)^\times`$ or $`(\mathcal O_K/16)^\times`$ gives it. (223) has the same factor $`(2/p)^{[u \text{ even}]}`$, with $`-(2/v)`$ for $`(-2/v)`$ and $`(-1)^{(h-1)/2}`$ for the class number.
+- (224) came from the classes of $`\pi_{\mathfrak p} \bmod 8`$ at the primes below 4,000 at $`d = 11`$ and 19 and below 2,500 at the others, after the bits above gave at most 70%. Each class took one sign. It then held at all 580 nonzero primes beyond, to 12,000 and 8,000. No source found gives it.
+- [hopkins_inert_sign.py](../laws/hopkins_inert_sign.py) checks (224) at every prime below 12,000 at $`d = 11`$ and 19 and below 8,000 at the others with $`\theta_{Q_0} \ne 0`$: 232, 231, 168, 168 and 169 primes, 44 of them zeros. With $`(2/v)`$ for $`(-2/v)`$, the control, it holds at 339 of the 608 held-out primes, and without $`(2/p)^{[u \text{ even}]}`$ at 457.

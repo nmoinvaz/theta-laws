@@ -37,6 +37,8 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | (220) | checked; the parity of $`W`$ at $`d = 7`$ and its second level at 11, 19 and 67 follow from it | the same | $`\chi`$ dropped: about half the classes |
 | (221) | checked; fit below 1,500 | the same, 270 primes at $`d = 7`$ | $`+(\lambda/\mathfrak p)`$: only the 13 zeros |
 | (222) | checked; fit below 3,000; with (220) it gives $`v_2(W) = 2`$ at $`d = 7`$ | the same, 134 primes with $`8 \mid h(-7p)`$ | $`(-1)^{h/8}`$ dropped: 72 |
+| (223) | checked; fit below 3,000; with (217) it gives the sign of (53) where $`U(p) \equiv 2 \pmod 4`$ | [hopkins_inert_sign.py](../laws/hopkins_inert_sign.py): every prime below 40,000 with $`\theta_{Q_0} \ne 0`$ at the five inert fields, 3,518 primes, 3,153 held out | $`(2/p)^{[u \text{ even}]}`$ dropped: 2,377 of 3,153; $`(-1)^{(h-1)/2}`$ dropped: 1,625 |
+| (224) | checked; fit below 4,000 at $`d = 11`$, 19 and 2,500 at the others | the same, below 12,000 and 8,000, 968 primes, 608 held out | $`(2/v)`$ for $`(-2/v)`$: 339 of 608; $`(2/p)^{[u \text{ even}]}`$ dropped: 457 |
 
 | Script | Laws | Output |
 |---|---|---|
@@ -59,4 +61,5 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | [hopkins_principal.py](../laws/hopkins_principal.py) | (217): Hopkins's sum against its principal term, mod 4 at $`d = 7`$ and mod 8 where 2 is inert | [hopkins_principal.txt](../results/hopkins_principal.txt) |
 | [hopkins_phi.py](../laws/hopkins_phi.py) | (218): each class of $`\Lambda_Q`$ against the supersingular $`j`$, through $`\Phi_n(1728, Y)`$ mod $`d`$, and $`c`$ against $`\varphi_d`$ of (204) | [hopkins_phi.txt](../results/hopkins_phi.txt) |
 | [hopkins_dp.py](../laws/hopkins_dp.py) | (219)–(222): the classes of discriminant $`-dp`$ against $`L(\varphi, 1)`$ of (58), the lattice of each, the class over $`d`$, and the sign at $`d = 7`$ | [hopkins_dp.txt](../results/hopkins_dp.txt) |
+| [hopkins_inert_sign.py](../laws/hopkins_inert_sign.py) | (223), (224): the sign of Hopkins's sum where 2 is inert, at $`p \equiv 3`$ and $`1 \pmod 4`$, against $`\pi_{\mathfrak p} \bmod 8`$ | [hopkins_inert_sign.txt](../results/hopkins_inert_sign.txt) |
 | [supersingular.py](../laws/supersingular.py) | (204) and (207): the supersingular $`j`$ mod $`d`$, the roots of $`\Phi_p(1728, Y)`$ mod $`d`$, the function $`\varphi_d`$, and the curves $`E/\ell_g`$ with $`E_{(d+1)/2}`$, for [theta_orbits.py](../laws/theta_orbits.py) | [theta_orbits.txt](../results/theta_orbits.txt) |

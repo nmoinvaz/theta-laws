@@ -1,0 +1,21 @@
+# inert d; p ≡ 3 mod 4 below 40000; p ≡ 1 mod 4 below 12000 at d = 11, 19 and 8000 at d = 43, 67, 163
+(223) d = 11, fit: 74 of 74 primes, 0 of them zeros (v even, p = x² + dy², θ_Q₀ = 0, at 35 more); controls: (2/p) dropped at 57, h dropped at 31
+(223) d = 11, held out: 628 of 628 primes, 0 of them zeros (v even, p = x² + dy², θ_Q₀ = 0, at 320 more); controls: (2/p) dropped at 452, h dropped at 323
+(223) d = 19, fit: 72 of 72 primes, 0 of them zeros (v even, p = x² + dy², θ_Q₀ = 0, at 35 more); controls: (2/p) dropped at 51, h dropped at 28
+(223) d = 19, held out: 627 of 627 primes, 0 of them zeros (v even, p = x² + dy², θ_Q₀ = 0, at 317 more); controls: (2/p) dropped at 474, h dropped at 331
+(223) d = 43, fit: 73 of 73 primes, 7 of them zeros (v even, p = x² + dy², θ_Q₀ = 0, at 35 more); controls: (2/p) dropped at 61, h dropped at 36
+(223) d = 43, held out: 633 of 633 primes, 19 of them zeros (v even, p = x² + dy², θ_Q₀ = 0, at 313 more); controls: (2/p) dropped at 495, h dropped at 313
+(223) d = 67, fit: 76 of 76 primes, 0 of them zeros (v even, p = x² + dy², θ_Q₀ = 0, at 36 more); controls: (2/p) dropped at 54, h dropped at 34
+(223) d = 67, held out: 627 of 627 primes, 0 of them zeros (v even, p = x² + dy², θ_Q₀ = 0, at 306 more); controls: (2/p) dropped at 483, h dropped at 332
+(223) d = 163, fit: 70 of 70 primes, 0 of them zeros (v even, p = x² + dy², θ_Q₀ = 0, at 32 more); controls: (2/p) dropped at 53, h dropped at 30
+(223) d = 163, held out: 638 of 638 primes, 3 of them zeros (v even, p = x² + dy², θ_Q₀ = 0, at 326 more); controls: (2/p) dropped at 473, h dropped at 326
+(224) d = 11, fit: 89 of 89 primes, 9 of them zeros (v even, p = x² + dy², θ_Q₀ = 0, at 40 more); controls: (2/p) dropped at 64, (2/v) at 49
+(224) d = 11, held out: 143 of 143 primes, 14 of them zeros (v even, p = x² + dy², θ_Q₀ = 0, at 73 more); controls: (2/p) dropped at 111, (2/v) at 85
+(224) d = 19, fit: 88 of 88 primes, 3 of them zeros (v even, p = x² + dy², θ_Q₀ = 0, at 40 more); controls: (2/p) dropped at 71, (2/v) at 46
+(224) d = 19, held out: 143 of 143 primes, 8 of them zeros (v even, p = x² + dy², θ_Q₀ = 0, at 68 more); controls: (2/p) dropped at 103, (2/v) at 79
+(224) d = 43, fit: 60 of 60 primes, 4 of them zeros (v even, p = x² + dy², θ_Q₀ = 0, at 25 more); controls: (2/p) dropped at 44, (2/v) at 33
+(224) d = 43, held out: 108 of 108 primes, 3 of them zeros (v even, p = x² + dy², θ_Q₀ = 0, at 46 more); controls: (2/p) dropped at 78, (2/v) at 65
+(224) d = 67, fit: 62 of 62 primes, 0 of them zeros (v even, p = x² + dy², θ_Q₀ = 0, at 32 more); controls: (2/p) dropped at 45, (2/v) at 27
+(224) d = 67, held out: 106 of 106 primes, 2 of them zeros (v even, p = x² + dy², θ_Q₀ = 0, at 45 more); controls: (2/p) dropped at 83, (2/v) at 53
+(224) d = 163, fit: 61 of 61 primes, 0 of them zeros (v even, p = x² + dy², θ_Q₀ = 0, at 19 more); controls: (2/p) dropped at 46, (2/v) at 29
+(224) d = 163, held out: 108 of 108 primes, 1 of them zeros (v even, p = x² + dy², θ_Q₀ = 0, at 56 more); controls: (2/p) dropped at 82, (2/v) at 57
