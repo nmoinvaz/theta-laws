@@ -22,7 +22,8 @@ Controls, counted where they predict a different value: λ̄ for λ; ϖ̄ for ϖ
 
 Law (201), that each pair ϑ_ψ·ϑ_ψ̄/(ε·Q) of (199) lies in Z[ζ_m]⁺, and laws (202), (203), (205) and (206) on their
 character transform e at a prime are checked on the same range by cyclotomic.py; law (204), |e| as a function on the
-supersingular j mod d, by supersingular.py at the primes below its TOP_P.
+supersingular j mod d, and law (207), e mod √−d as the Eisenstein series of weight (d + 1)/2 at the curves isogenous
+to j = 1728, by supersingular.py at the n below its TOP_P.
 
 usage: uv run --with numpy --with cypari2 python laws/theta_orbits.py
 """
@@ -117,16 +118,25 @@ def check(job):
         if len(ps) == 1:
             p = ps[0]
             beta = [TH[(j,)] * TH[((-j) % (p - 1),)] / Q for j in range(p - 1)]
-            cyclotomic.ring(c, (d, 1), beta, p, want)
+            r = cyclotomic.ring(c, (d, 1), beta, p, want)
+            if r is not None and p < supersingular.TOP_P:
+                at = {x: r[i] for i, x in enumerate(powers[0])}
+                c[(d, 1, ("207", (p,), u, t, tuple(at[g] for g in range(1, p))))] += 1
             if d == 7:
-                cyclotomic.conductor(c, (d, 1), beta, p, prim_root(p), u * u + 7 * t * t, u - t, 2 * t, 0)
+                cyclotomic.conductor(c, (d, 1), beta, p, prim_root(p), u * u + 7 * t * t, u - t, 2 * t, 0,
+                                     sign=jacobi(u % 7, 7))
             else:
                 sm = M[d] * (1 if (d + 1) // 4 % 4 == 1 else -1)
                 cyclotomic.first(c, (d, 1), beta, p, sm * cyclotomic.kappa(u, t), sm * cyclotomic.kappa(u, -t))
                 cyclotomic.conductor(c, (d, 1), beta, p, prim_root(p), (u * u + d * t * t) // 4, (u - t) // 2, t)
         else:
             neg = TH[tuple(np.ix_(*[(-np.arange(s)) % s for s in TH.shape]))]
-            cyclotomic.ring_composite(c, (d, len(ps)), TH * neg / Q, ps, want)
+            r = cyclotomic.ring_composite(c, (d, len(ps)), TH * neg / Q, ps, want)
+            if r is not None and n < supersingular.TOP_P:
+                at = {sum(x * (n // p) * pow(n // p, -1, p) for x, p in zip(xs, ps)) % n: int(r[idx])
+                      for idx, xs in zip(itertools.product(*[range(p - 1) for p in ps]),
+                                         itertools.product(*powers))}
+                c[(d, 2, ("207", tuple(ps), u, t, tuple(at.get(g, 0) for g in range(1, n))))] += 1
         for ds in itertools.product(*divs):
             m = math.lcm(*ds)
             if m == 2 or (top_m and m > top_m):
@@ -180,6 +190,14 @@ def main():
         es = [k for k in tot if k[1] == 1 and isinstance(k[2], tuple) and k[2][0] == "204"]
         brandt = [(d, {k[2][1]: k[2][2] for k in es if k[0] == d}) for d in DS if d != 7]
         lines204 = {job[0]: lines for job, lines in zip(brandt, pool.map(supersingular.check, brandt, chunksize=1))}
+        cases = {}
+        for k in tot:
+            if isinstance(k[2], tuple) and k[2][0] == "207":
+                cases.setdefault((k[0], k[2][1]), []).append(list(k[2][2:]))
+        found = {}
+        for d, ps, out in pool.imap_unordered(supersingular.models, [(d, ps, v) for (d, ps), v in cases.items()]):
+            found.setdefault(d, []).append((ps, out))
+        lines207 = {d: supersingular.report207(d, v) for d, v in found.items()}
     for d in DS:
         for w in (1, 2):
             t = Counter({key[2]: v for key, v in tot.items() if key[0] == d and key[1] == w})
@@ -195,13 +213,15 @@ def main():
             if w == 1:
                 print("  " + cyclotomic.moment(t, LEVEL[d]))
                 if d == 7:
-                    print("  " + cyclotomic.conductor_report(t, "|e − e_1|"))
+                    print("  " + cyclotomic.conductor_report(t, "(u/7)·(e − e_1)"))
                 else:
                     print("  " + cyclotomic.first_report(t, f"s·{M[d]}·κ(λ), s = {1 if (d + 1) // 4 % 4 == 1 else -1}",
                                                          "λ̄ for λ"))
                     print("  " + cyclotomic.conductor_report(t))
                 for line in lines204.get(d, []):
                     print("  " + line.lstrip())
+                for line in lines207.get(d, []):
+                    print("  " + line)
 
 
 if __name__ == "__main__":

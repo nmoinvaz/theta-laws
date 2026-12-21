@@ -67,8 +67,10 @@ def pairs(c, key, hv, m, q, eps=1, alt_eps=None):
 
 def ring(c, key, beta, p, par):
     """count (202) at a prime p from beta[j], the β of χ^j with χ(g) = e(1/(p − 1)) at the root g of the grid:
-    e at g^i is (2/(p − 1))·Σ_j e(−ij/(p − 1))·beta[j] over the j of parity par; at par = 0 only e − e(1) is tested"""
+    e at g^i is (2/(p − 1))·Σ_j e(−ij/(p − 1))·beta[j] over the j of parity par; at par = 0 only e − e(1) is tested.
+    Returns the integers e over the g^i, or e − e(1) at par = 0, or None where they are not integers"""
     c[key + ("202 n",)] += 1
+    out = None
     for tag, vals in (("", beta), ("|β| ", [abs(v) for v in beta])):
         v = np.array([vals[j] if j % 2 == par else 0 for j in range(p - 1)], dtype=complex)
         e = np.fft.fft(v) / ((p - 1) / 2)
@@ -86,16 +88,19 @@ def ring(c, key, beta, p, par):
         c[key + ("202 at 1",)] += par == 1 and abs(r[0]) == top
         c[key + (("203", p, int(np.sum(r * r))),)] += 1
         c[key + (("204", p, tuple(int(x) for x in r)),)] += 1
+        out = [int(x) for x in r]
+    return out
 
 
 def ring_composite(c, key, beta, ps, par):
     """count (202) at squarefree n = Π ps from the grid beta over Π Z/(p − 1), indexed as in ring: D is the
     transform of beta over the primitive ψ of parity par, minus its values with coordinates set to 1, by
-    inclusion and exclusion, which leaves the transform at primitive ψ unchanged"""
+    inclusion and exclusion, which leaves the transform at primitive ψ unchanged. Returns D as integers, or None"""
     shape = beta.shape
     grids = np.meshgrid(*[np.arange(s) for s in shape], indexing="ij")
     mask = (sum(grids) % 2 == par) & np.all([g != 0 for g in grids], axis=0)
     c[key + ("202 n",)] += 1
+    out = None
     for tag, vals in (("", beta), ("|β| ", np.abs(beta))):
         e = np.fft.fftn(np.where(mask, vals, 0)) / (beta.size / 2)
         d = np.zeros(shape, dtype=complex)
@@ -110,6 +115,8 @@ def ring_composite(c, key, beta, ps, par):
         r = np.round(d.real).astype(int)
         c[key + (f"202 max {int(np.max(np.abs(r)))}",)] += 1
         c[key + ("202 even",)] += bool(np.all(r % 2 == 0))
+        out = r
+    return out
 
 
 def kappa(u, t):
@@ -132,13 +139,13 @@ def first(c, key, beta, p, want, alt):
 SLOPES = ((1, 1), (2, 1), (3, 1), (4, 1), (2, 3), (3, 4), (2, 5))
 
 
-def conductor(c, key, beta, p, g0, norm, A, B, par=1, scale=1):
+def conductor(c, key, beta, p, g0, norm, A, B, par=1, scale=1, sign=None):
     """count (206) at a prime p: e from beta as in ring, read at g ≡ a/c for each (a, c) in SLOPES, keyed by the
     class of λ = A + B·ω mod scale·(a² + c²) up to scalars, and mod scale·(a² + c² + 1) as the control, skipping
-    moduli that share a factor with norm = N(λ); at par = 0, |e − e(1)|"""
+    moduli that share a factor with norm = N(λ); at par = 0, sign·(e − e(1)), or |e − e(1)| without a sign"""
     v = np.array([beta[j] if j % 2 == par else 0 for j in range(p - 1)], dtype=complex)
     e = np.fft.fft(v) / ((p - 1) / 2)
-    e = np.round((e if par else np.abs(e - e[0])).real).astype(int)
+    e = np.round((e if par else sign * (e - e[0]) if sign else np.abs(e - e[0])).real).astype(int)
     at = {pow(g0, i, p): int(x) for i, x in enumerate(e)}
     for a, k in SLOPES:
         for tag, n in (("206", scale * (a * a + k * k)), ("206 control", scale * (a * a + k * k + 1))):
@@ -149,7 +156,7 @@ def conductor(c, key, beta, p, g0, norm, A, B, par=1, scale=1):
 
 
 def conductor_report(t, name="e", mod="a² + c²"):
-    """one line on (206) from the counts t, of e or of |e − e(1)|, at the modulus mod"""
+    """one line on (206) from the counts t, of e or of e − e(1) with a sign or absolute value, at the modulus mod"""
     out = []
     for tag in ("206", "206 control"):
         vals, primes, cases = {}, {}, 0

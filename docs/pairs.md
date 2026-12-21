@@ -133,7 +133,7 @@ as multisets. $`\Phi_p`$ is the modular polynomial, and its roots $`j \in \mathb
 | 163 | 14 | 0 at 1728; 2, 4, 8, 10, 12, 14 at the roots of $`j^2 + 72j + 61`$, $`j^2 + 152j + 110`$, $`j^2 + 70j + 135`$, $`j^2 + 125j + 27`$, $`j^2 + 119j + 21`$, $`j^2 + 24j + 78`$; 20 at 127 |
 
 - $`\varphi_d`$ vanishes only at 1728, the reduction of $`j`$ at both $`\mathbb Z[i]`$ and $`\mathcal O_{-d}`$: $`-960^3 \equiv 1728 \bmod 43`$, and $`-640320^3 \equiv 1728 \bmod 163`$. At the other $`j`$ in $`\mathbb F_d`$ it takes its largest value, the bound $`M`$ of (202). Elsewhere it is constant on each pair $`j, j^d`$.
-- The sign of $`e_g`$ is not a function of $`j`$: $`e_{-g} = -e_g`$ falls on $`j^d`$, so at $`j \in \mathbb F_d`$ both signs occur.
+- The sign of $`e_g`$ is not a function of $`j`$: $`e_{-g} = -e_g`$ falls on $`j^d`$, so at $`j \in \mathbb F_d`$ both signs occur. (207) gives it, from the differential that the isogeny carries.
 - (204) gives (203) at these $`d`$. With $`B_{1728, j}(p)`$ the number of roots $`j`$ of $`\Phi_p(1728, Y)`$, (204) reads $`\sum_g e_g^2 = \sum_j \varphi_d(j)^2 B_{1728, j}(p)`$. Eichler's Brandt series $`\sum_n B_{ij}(n) q^n`$ are weight-2 forms of level $`d`$, with Eisenstein part $`\frac{12}{(d - 1) w_j} E_d`$ for $`w_j = \lvert \mathrm{Aut}(E_j) \rvert / 2`$. That gives $`c = \frac{12}{d - 1} \sum_j \varphi_d(j)^2 / w_j`$: $`\frac{2}{7}(4 + 4 + 16) = \frac{48}{7}`$ at $`d = 43`$. Frobenius acts on the $`j`$ as the Atkin–Lehner involution, and $`\varphi_d`$ and 1728 are fixed by it, so only one sign of $`w_d`$ enters. $`a_1(F) = 0`$ because $`\varphi_d(1728) = 0`$. Each level set of $`\lvert e \rvert`$ is likewise the coefficient at $`p`$ of a weight-2 form.
 - At $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-2})`$, $`\mathbb Q(\sqrt{-3})`$ and $`\mathbb Q(\sqrt{-7})`$ there is one supersingular $`j`$ in characteristic 2, 2, 3 and 7, so (204) says nothing there; (203) needs the levels 64, 27 and 49.
 - [supersingular.py](../laws/supersingular.py), run by [theta_orbits.py](../laws/theta_orbits.py), fits $`\varphi_d`$ from the counts of each value, as 0 or 1 per $`j`$, then checks the multisets at every prime below 300: 24, 27, 32, 34 and 21 of 24, 27, 32, 34 and 21 at $`d = 11`$, 19, 43, 67 and 163. From the other $`j`$ in $`\mathbb F_d`$ in place of 1728, no fit exists at $`d = 43`$, 67 and 163. With two supersingular $`j`$ at $`d = 11`$ and 19, every base fits.
@@ -168,13 +168,13 @@ At $`d > 3`$, that group is the ring class group of conductor $`N`$, $`\mathrm{P
 | Field | $`2^r`$ | Value fixed by the class |
 |---|---|---|
 | $`d = 3`$, 11, 19, 43, 67, 163, where 2 is inert | 1 | $`e_{a/c}`$ at odd $`\psi`$ |
-| $`d = 7`$, where 2 splits | 1 | $`\lvert D_{a/c} \rvert`$ at even $`\psi`$, $`D_g = e_g - e_1`$ |
+| $`d = 7`$, where 2 splits | 1 | $`(u/7)\, D_{a/c}`$ at even $`\psi`$, $`D_g = e_g - e_1`$, $`\lambda = u + t\sqrt{-7}`$ |
 | $`\mathbb Q(\sqrt{-2})`$, $`\lambda = x + y\sqrt{-2}`$ | 4 | $`\eta(b)\,e_{a/c}`$ at odd $`\psi`$, $`\eta`$ of (205); $`\lvert D_{a/c} \rvert`$ at even $`\psi`$ |
 | $`\mathbb Q(i)`$, $`\lambda = x + yi`$, $`b`$ even | 8 | $`e_{a/c}`$ at odd $`\psi`$; its absolute value already at $`2^r = 4`$ |
 
 - The lattice $`\{(k, l) : k \equiv g l \bmod p\}`$ of (204) contains $`(a, c)`$, of norm $`a^2 + c^2`$. At $`a/c = 1`$, (205) gives the function.
 - The modulus is sharp. With $`2^r(a^2 + c^2 + 1)`$ in place of $`N`$, most classes hold two values. So do classes mod $`a^2 + c^2`$ over $`\mathbb Q(\sqrt{-2})`$ and $`\mathbb Q(i)`$.
-- At $`d = 7`$ the sign of $`D_{a/c}`$ is not a function of the class: at one prime, two $`\lambda`$ in one class give opposite signs.
+- At $`d = 7`$, $`D_{a/c}`$ alone has one value in 52 of the 100 classes met twice. (207) gives the factor $`(u/7)`$.
 - [cyclotomic.py](../laws/cyclotomic.py) checks (206) at $`a/c = 1`$, 2, 3, 4, 2/3, 3/4 and 2/5, at every prime and $`b`$ of [theta_orbits.py](../laws/theta_orbits.py), [hexorbits.py](../laws/hexorbits.py), [sqrt2_orbits.py](../laws/sqrt2_orbits.py) and [orbits.py](../laws/orbits.py). Each class met at two primes or more holds one value:
 
 | Fields | Cases | Classes | Control: one value |
@@ -183,12 +183,34 @@ At $`d > 3`$, that group is the ring class group of conductor $`N`$, $`\mathrm{P
 | $`\mathbb Q(\sqrt{-2})`$, each of six settings | 966 | 233 of 233 | 54 to 70 of 218 |
 | $`\mathbb Q(i)`$ | 1,392 | 271 of 271 | 111 of 328 |
 
+## The Eisenstein value
+
+(207) gives $`e_g`$ itself, sign included, at the six fields of (199). It holds (204) at each $`g`$, and gives (206) there.
+
+Let $`E`$ be $`y^2 = x^3 - x`$ over $`\mathbb F_{d^2}`$, with $`\omega = dx/2y`$. Let $`i`$ act as $`(x, y) \mapsto (-x, \iota y)`$, $`\iota^2 = -1`$, and $`\sqrt{-d}`$ as the Frobenius $`(x, y) \mapsto (x^d, y^d)`$, so that $`\mathcal O_K`$ acts on $`E`$. At squarefree $`n`$ built from split primes, $`\lambda`$ of norm $`n`$ kills a cyclic subgroup $`\ker\lambda`$ of order $`n`$. For $`g \in (\mathbb Z/n)^\times`$ let $`\ell_g = (1 + g\, i) \ker\lambda`$, $`E_g = E/\ell_g`$, and $`\omega_g`$ the differential on $`E_g`$ that $`E \to E_g`$ pulls back to $`\omega`$. Let $`k = (d + 1)/2`$, and $`E_k`$ the Eisenstein series of weight $`k`$, read on $`y^2 = x^3 + Ax + B`$ with $`dx/2y`$ through $`E_4 = -48A`$ and $`E_6 = 864B`$. With $`D`$ and $`g_S`$ of (202), mod $`\sqrt{-d}`$:
+
+```math
+\text{(207)}\quad \lambda\, D_g \equiv C_d \sum_{S \subseteq \{1, \ldots, r\}} (-1)^{\lvert S \rvert}\, E_k(E_{g_S}, \omega_{g_S}), \qquad \lambda\, e_g \equiv C_d\, E_k(E_g, \omega_g) \text{ at a prime and odd } \psi
+```
+
+| $`d`$ | 7 | 11 | 19 | 43 | 67 | 163 |
+|---|---|---|---|---|---|---|
+| $`k`$ | 4 | 6 | 10 | 22 | 34 | 82 |
+| $`C_d`$ | $`-1`$ | $`4\iota`$ | $`14\iota`$ | $`38\iota`$ | $`45\iota`$ | $`42\iota`$ |
+
+- $`\lambda \bmod \sqrt{-d}`$ is $`u/2`$, and $`u`$ at $`d = 7`$. At a prime, with $`(2u/d) = 1`$, it is $`p^{(d+1)/4} \bmod d`$. Without $`\lambda`$ the constant changes from prime to prime.
+- Mod $`d`$, $`E_k`$ is the theta series $`\theta_K = \sum_{\alpha \in \mathcal O_K} q^{N\alpha}`$. $`h(-d) = 1`$ makes $`\theta_K = 1 + 2 \sum_n \sum_{m \mid n} \chi_{-d}(m)\, q^n`$, and $`\chi_{-d}(m) \equiv m^{(d-1)/2}`$. $`e_g`$ is the theta series of the lattice $`\{(k, l) : k \equiv g l \bmod n\}`$ of $`\mathbb Z[i]`$ at a CM point of $`K`$. (207) reduces it to the theta series of $`\mathcal O_K`$ at the curve $`E_g`$, $`n`$-isogenous to $`\mathbb C/\mathbb Z[i]`$: the two fields trade places.
+- At the inert $`d`$, $`k \equiv 2 \bmod 4`$. So $`E_k`$ vanishes at $`j = 1728`$, and $`\omega \mapsto \iota\omega`$ changes its sign, as $`g \mapsto -1/g`$ changes the sign of $`e`$. At $`d = 7`$, $`k = 4`$ and $`\psi`$ is even, and at a prime $`E_4(E_1, \omega_1) = E_4(E, \lambda^{-1}\omega)`$, the value at $`\ell_0 = \ker\lambda`$.
+- $`2\lvert e_g \rvert \le 2M < d`$, so (207) fixes $`e_g`$. It gives (204) at each $`g`$: $`\lvert e_g \rvert`$ depends only on $`j(E_g)`$, and $`\varphi_d(j)^2 \equiv C_d^2\, E_k(E_g, \omega_g)^2/p`$.
+- It gives (206) at these fields. $`\lambda(c - ai)`$ kills $`\ell_{a/c}`$, so it factors through $`E_{a/c}`$ by an $`N`$-isogeny to $`E`$, $`N = a^2 + c^2`$, whose dual has kernel $`\lambda \ker(c + ai) \subset E[N]`$. So $`E_{a/c}`$, and $`\omega_{a/c}`$ up to the factor $`\lambda (c - a\iota)/N`$, depend only on $`\lambda \bmod N`$, and $`\lambda^{k-1} \equiv (2u/d) = 1`$. At $`d = 7`$ the factor $`\lambda^3 \equiv (u/7)`$ is left, so the class fixes $`(u/7)\, D_{a/c}`$.
+- [supersingular.py](../laws/supersingular.py), run by [theta_orbits.py](../laws/theta_orbits.py), finds $`\ker\lambda`$, $`\ell_g`$ and Vélu's model of $`E_g`$ over $`\mathbb F_{d^{2m}}`$, $`m`$ the order of $`-d`$ mod $`n`$, at every $`n < 300`$ and $`b`$. (207) holds at all 330 cases at primes, every $`g`$, and all 136 at two primes, with one constant at each $`d`$, and $`\lvert e_g \rvert`$ takes one value at each of the 28 supersingular $`j`$. Without $`\lambda`$, 5 to 26 constants at each $`d`$. With $`e_{2g}`$ for $`e_g`$ it holds at none of the 466, and from a base line other than $`\ker\lambda`$ at 8.
+
 ## Sources
 
-(201)–(206) are checked only, and no source found gives them. The nearest published results are those of Cohen and Zagier on $`B_\chi = A_\chi A_{\bar\chi}`$, $`A_\chi = \theta_\chi/\eta^{1+2\epsilon}`$ at $`\tau = ip`$, and [Bengoechea](https://arxiv.org/abs/1409.7214), who proves by Shimura reciprocity that the $`B_\chi(ip)`$ of order $`m`$ form one Galois orbit over a ring class field. There $`\theta_\chi(i)\, \theta_{\bar\chi}(i) = \lvert \theta_\chi(i) \rvert^2`$. Here $`\tau`$ is not on the imaginary axis, $`\vartheta_{\bar\psi} \ne \bar\vartheta_\psi`$, and the quotient by $`Q`$ falls to $`\mathbb Q(\zeta_m)^+`$. The group-ring elements with integer coefficients that interpolate twisted $`L`$-values are [Mazur and Tate's](https://www.arxiv.org/pdf/2511.07203), built from modular symbols; $`e`$ is built from theta values at one CM point.
+(201)–(207) are checked only, and no source found gives them. The nearest published results are those of Cohen and Zagier on $`B_\chi = A_\chi A_{\bar\chi}`$, $`A_\chi = \theta_\chi/\eta^{1+2\epsilon}`$ at $`\tau = ip`$, and [Bengoechea](https://arxiv.org/abs/1409.7214), who proves by Shimura reciprocity that the $`B_\chi(ip)`$ of order $`m`$ form one Galois orbit over a ring class field. There $`\theta_\chi(i)\, \theta_{\bar\chi}(i) = \lvert \theta_\chi(i) \rvert^2`$. Here $`\tau`$ is not on the imaginary axis, $`\vartheta_{\bar\psi} \ne \bar\vartheta_\psi`$, and the quotient by $`Q`$ falls to $`\mathbb Q(\zeta_m)^+`$. The group-ring elements with integer coefficients that interpolate twisted $`L`$-values are [Mazur and Tate's](https://www.arxiv.org/pdf/2511.07203), built from modular symbols; $`e`$ is built from theta values at one CM point.
 
 (203) has the shape of a reciprocity formula: a moment over the characters mod $`p`$ equals the Hecke eigenvalues at $`p`$ of a fixed level. The known exact formulas of that shape are for $`L`$-values: Conrey and Young's twisted second moment of Dirichlet $`L`$-functions, [Bui's](https://arxiv.org/abs/0903.4003) for weight-2 forms, and [Dasgupta, Khan and Tang's](https://arxiv.org/abs/2508.12401) first moment of $`GL(2)`$ $`L`$-functions twisted by Dirichlet characters. Gross (Heights and the special values of $`L`$-series, 1987) shows that $`\sum_m \langle e_D, T_m e_D \rangle q^m`$ is a weight-2 form of prime level whose cusp part is weighted by $`L(f, 1)\, L(f \otimes \varepsilon_D, 1)`$. None of them is about theta values or gives (203).
 
 (204) reads $`\lvert e \rvert`$ on the supersingular $`j`$ mod $`d`$ as Gross's height pairing reads CM points there, through Eichler's Brandt matrices. The vector $`\varphi_d`$ is not the reduction of one class polynomial: below $`\lvert D \rvert = 1600`$, the reduction of $`H_D`$ mod 67 is proportional to $`\varphi_{67}`$ only at $`D = -419`$.
 
-(206) is not in [Burungale, He, Kobayashi and Ota](https://arxiv.org/abs/2408.13932), the nearest work found: it reads Hecke $`L`$-values on definite Shimura sets, as (204) does, but only mod $`\ell`$, and fixes no value at $`a/c`$.
+(206) is not in [Burungale, He, Kobayashi and Ota](https://arxiv.org/abs/2408.13932), the nearest work found: it reads Hecke $`L`$-values on definite Shimura sets, as (204) does, but only mod $`\ell`$, and fixes no value at $`a/c`$. (207) is not in it either. The congruence it rests on, $`E_{(p+1)/2}`$ to a theta series of discriminant $`-p`$, is the first case of the $`p`$-adic limit of Eisenstein series that [Nagaoka](https://arxiv.org/abs/2212.00917) quotes: the genus theta series of discriminant $`-p`$. No source found evaluates it at the curves $`p`$-isogenous to $`j = 1728`$ against theta values.
