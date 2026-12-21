@@ -46,9 +46,19 @@ Mod $`\mathfrak q`$ the weight is odd, as in (58). Let $`k' = (q+1)/2`$ and $`e_
 ```
 
 - (58) reads $`W^2 \equiv -(-d)^{(k-1)/2} S_k^2`$, with the twist at $`\sqrt{-d}`$. Here the twist is at $`\mathfrak p`$, and the constant carries $`\pi^*_{\mathfrak p}/\sqrt{-d}`$. As $`k'`$ is odd, the sign of the generator matters, and $`-1`$ is a square mod $`q`$, so the sign is not forced.
-- For the Frobenius generators $`\psi(\mathfrak p)`$ and $`\psi(\mathfrak q)`$, of trace $`a_p`$ and $`a_q`$, $`(\psi(\mathfrak q)/\mathfrak p) = (\psi(\mathfrak p)/\mathfrak q)(\sqrt{-d}/\mathfrak q)`$ at all 5,129 cases of (226). Frobenius at $`\mathfrak q`$ acts on $`E[\mathfrak p]`$ as $`\psi(\mathfrak q)`$, so $`e_{k'}(\mathfrak p)`$ lies in $`\mathbb F_q`$ exactly where $`(\psi(\mathfrak q)/\mathfrak p) = 1`$. This relation makes that consistent with (230).
+- For the Frobenius generators $`\psi(\mathfrak p)`$ and $`\psi(\mathfrak q)`$, of trace $`a_p`$ and $`a_q`$, $`(\psi(\mathfrak q)/\mathfrak p) = (\psi(\mathfrak p)/\mathfrak q)(\sqrt{-d}/\mathfrak q)`$ at all 5,129 cases of (226). Frobenius at $`\mathfrak q`$ acts on $`E[\mathfrak p]`$ as $`\psi(\mathfrak q)`$, so $`e_{k'}(\mathfrak p)`$ lies in $`\mathbb F_q`$ exactly where $`(\psi(\mathfrak q)/\mathfrak p) = 1`$. This relation, the case $`p \equiv 3`$, $`q \equiv 1 \pmod 4`$ of (232), makes that consistent with (230).
 - The monomial came from 301 cases with $`p < 120`$. Then $`\pi^*_{\mathfrak p}`$ came from the sign at 263 primes below 1,000, with two $`q`$ each, by a search over the 2-adic digits of $`u`$ and $`v`$, $`h(-p) \bmod 4`$ and their products. It then held at all 98 cases at the 53 primes from 1,000 to 1,300.
 - [hopkins_composite.py](../laws/hopkins_composite.py) checks (230) at every $`N`$ below 60,000 with $`p \le 400`$, on the $`\mathfrak p`$-torsion of $`E`$ mod $`q`$. It holds at all 3,173 cases, 1,366 of them with $`q \ge 600`$, beyond the fit, and 114 with $`U(N) = 0`$. It skips 202 where $`\pi_{\mathfrak q} \equiv \pm \bar\pi_{\mathfrak q} \pmod{\mathfrak p}`$. With $`\bar\pi^*_{\mathfrak p}`$ for $`\pi^*_{\mathfrak p}`$, the control, it holds at 12 of 3,059, and with $`\psi(\mathfrak p)`$ at 1,628 of 3,053. No source found gives (230).
+
+The relation in (230) is one case of a reciprocity law for the generators that $`E`$ fixes. For split primes $`p \ne q`$ above 3, with $`\psi(\mathfrak p)`$ and $`\psi(\mathfrak q)`$ as in (230),
+
+```math
+\text{(232)}\quad \Bigl(\frac{\psi(\mathfrak p)}{\mathfrak q}\Bigr) \Bigl(\frac{\psi(\mathfrak q)}{\mathfrak p}\Bigr) = (-1)^{\frac{p-1}{2} \frac{q-1}{2}} \Bigl(\frac{\sqrt{-d}}{\mathfrak p}\Bigr)^{(q-1)/2} \Bigl(\frac{\sqrt{-d}}{\mathfrak q}\Bigr)^{(p-1)/2}
+```
+
+- Proved ([psi-reciprocity.md](../proofs/psi-reciprocity.md)). $`\psi(\mathfrak p)`$ is a square mod $`\sqrt{-d}`$, so Hilbert reciprocity turns both sides into bimultiplicative forms on $`(\mathcal O_K \otimes \mathbb Z_2)^\times`$ mod squares. [psi_reciprocity.py](../laws/psi_reciprocity.py) checks them at witnesses of every pair of classes.
+- At $`p \equiv q \equiv 1 \pmod 4`$ the two symbols agree. At $`p \equiv 3`$, $`q \equiv 1`$ the factor is $`(\sqrt{-d}/\mathfrak q)`$, as in (230), and at $`p \equiv q \equiv 3`$ it is $`-(\sqrt{-d}/\mathfrak p)(\sqrt{-d}/\mathfrak q)`$. Without the $`\sqrt{-d}`$ factors, the control, (232) holds at 22,788 of the 39,542 ordered pairs below 1,000.
+- The law for elements $`\equiv 1 \pmod 4`$ is classical. (232) is its form for generators normalized at $`\sqrt{-d}`$ rather than at 2.
 
 ## Several primes
 

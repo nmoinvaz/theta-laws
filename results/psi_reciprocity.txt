@@ -1,0 +1,7 @@
+# split primes 3 < p < 1,000; ψ(𝔭) = u + vz with (2a/d) = 1, a = 2u + v
+(232) d = 7: 80 primes, ψ(𝔭) of trace a_p at 80; 16 of 16 classes of V, each at 2 primes or more; (232) at 6320 of 6320 ordered pairs; without the √−d factors (control) at 3592
+(232) d = 11: 82 primes, ψ(𝔭) of trace a_p at 82; 8 of 8 classes of V, each at 6 primes or more; (232) at 6642 of 6642 ordered pairs; without the √−d factors (control) at 3670
+(232) d = 19: 83 primes, ψ(𝔭) of trace a_p at 83; 8 of 8 classes of V, each at 8 primes or more; (232) at 6806 of 6806 ordered pairs; without the √−d factors (control) at 3816
+(232) d = 43: 84 primes, ψ(𝔭) of trace a_p at 84; 8 of 8 classes of V, each at 7 primes or more; (232) at 6972 of 6972 ordered pairs; without the √−d factors (control) at 4276
+(232) d = 67: 89 primes, ψ(𝔭) of trace a_p at 89; 8 of 8 classes of V, each at 6 primes or more; (232) at 7832 of 7832 ordered pairs; without the √−d factors (control) at 4472
+(232) d = 163: 71 primes, ψ(𝔭) of trace a_p at 71; 8 of 8 classes of V, each at 5 primes or more; (232) at 4970 of 4970 ordered pairs; without the √−d factors (control) at 2962
