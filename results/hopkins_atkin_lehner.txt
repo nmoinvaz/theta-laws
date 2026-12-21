@@ -1,0 +1,25 @@
+# N with two primes below 20,000, three below 60,000 and four below 300,000; every m | N, every class
+d = 7, N ≡ 3 mod 4: 248 cases, 868 divisors m, 48,094 classes; (236) at 868 of 868, 763 of 763 held out
+  controls: without the factor at m ≡ 3 at 580; ψ(𝔪̄) in the constant at 0; ψ(𝔪̄) in the symbol at 512
+d = 7, N ≡ 1 mod 4: 261 cases, 951 divisors m, 157,152 classes; (236) at 951 of 951, 849 of 849 held out; A_d as in (233) at 261 of 261
+  controls: without the factor at m ≡ 3 at 694; ψ(𝔪̄) in the constant at 0; ψ(𝔪̄) in the symbol at 594
+d = 11, N ≡ 3 mod 4: 1049 cases, 6803 divisors m, 690,630 classes; (236) at 6803 of 6803, 6485 of 6485 held out
+  controls: without the factor at m ≡ 3 at 4737; ψ(𝔪̄) in the constant at 0; ψ(𝔪̄) in the symbol at 3873
+d = 11, N ≡ 1 mod 4: 1054 cases, 6830 divisors m, 2,525,352 classes; (236) at 6830 of 6830, 6512 of 6512 held out; A_d as in (233) at 1054 of 1054
+  controls: without the factor at m ≡ 3 at 4967; ψ(𝔪̄) in the constant at 0; ψ(𝔪̄) in the symbol at 3911
+d = 19, N ≡ 3 mod 4: 898 cases, 5626 divisors m, 646,690 classes; (236) at 5626 of 5626, 5353 of 5353 held out
+  controls: without the factor at m ≡ 3 at 3828; ψ(𝔪̄) in the constant at 0; ψ(𝔪̄) in the symbol at 3216
+d = 19, N ≡ 1 mod 4: 906 cases, 5726 divisors m, 2,921,392 classes; (236) at 5726 of 5726, 5444 of 5444 held out; A_d as in (233) at 906 of 906
+  controls: without the factor at m ≡ 3 at 4182; ψ(𝔪̄) in the constant at 0; ψ(𝔪̄) in the symbol at 3297
+d = 43, N ≡ 3 mod 4: 503 cases, 2313 divisors m, 216,110 classes; (236) at 2313 of 2313, 2115 of 2115 held out
+  controls: without the factor at m ≡ 3 at 1538; ψ(𝔪̄) in the constant at 0; ψ(𝔪̄) in the symbol at 1391
+d = 43, N ≡ 1 mod 4: 494 cases, 2270 divisors m, 1,373,144 classes; (236) at 2270 of 2270, 2063 of 2063 held out; A_d as in (233) at 494 of 494
+  controls: without the factor at m ≡ 3 at 1680; ψ(𝔪̄) in the constant at 0; ψ(𝔪̄) in the symbol at 1329
+d = 67, N ≡ 3 mod 4: 310 cases, 1094 divisors m, 70,116 classes; (236) at 1094 of 1094, 950 of 950 held out
+  controls: without the factor at m ≡ 3 at 664; ψ(𝔪̄) in the constant at 0; ψ(𝔪̄) in the symbol at 656
+d = 67, N ≡ 1 mod 4: 322 cases, 1182 divisors m, 668,536 classes; (236) at 1182 of 1182, 1059 of 1059 held out; A_d as in (233) at 322 of 322
+  controls: without the factor at m ≡ 3 at 811; ψ(𝔪̄) in the constant at 0; ψ(𝔪̄) in the symbol at 752
+d = 163, N ≡ 3 mod 4: 92 cases, 276 divisors m, 14,958 classes; (236) at 276 of 276, 249 of 249 held out
+  controls: without the factor at m ≡ 3 at 154; ψ(𝔪̄) in the constant at 0; ψ(𝔪̄) in the symbol at 178
+d = 163, N ≡ 1 mod 4: 88 cases, 264 divisors m, 193,656 classes; (236) at 264 of 264, 237 of 237 held out; A_d as in (233) at 88 of 88
+  controls: without the factor at m ≡ 3 at 176; ψ(𝔪̄) in the constant at 0; ψ(𝔪̄) in the symbol at 178

@@ -24,4 +24,4 @@ with a factor that does not depend on $`Q`$.
 
 with $`F`$ the same for every $`Q`$. So $`\theta_Q(\tau)/\theta_{Q'}(\tau)`$ equals its conjugate. ∎
 
-The same argument applies at every conductor of (226) and (233), and at every Heegner point of level $`n`$ and discriminant $`-d`$. It needs $`h(-d) = 1`$ only in Step 3. [hopkins_dp.py](../laws/hopkins_dp.py), [hopkins_composite.py](../laws/hopkins_composite.py) and [hopkins_dn.py](../laws/hopkins_dn.py) check the reality at every class they compute.
+The same argument applies at every conductor of (226) and (233), and at every Heegner point of level $`n`$ and discriminant $`-d`$. It needs $`h(-d) = 1`$ only in Step 3. By (236) at $`m = N`$, checked but not proved, $`F = -\kappa(\sqrt{-d}/\mathfrak N)\, \psi(\mathfrak N)/\sqrt{-N}`$ at $`N \equiv 3 \pmod 4`$ and $`\kappa(\sqrt{-d}/\mathfrak N)\, \psi(\mathfrak N)/\sqrt N`$ at $`N \equiv 1 \pmod 4`$ ([several-primes.md](../docs/several-primes.md#the-atkinlehner-involutions)). [hopkins_dp.py](../laws/hopkins_dp.py), [hopkins_composite.py](../laws/hopkins_composite.py) and [hopkins_dn.py](../laws/hopkins_dn.py) check the reality at every class they compute.
