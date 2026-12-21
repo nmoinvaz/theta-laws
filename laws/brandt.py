@@ -11,7 +11,16 @@ s·e(v):
 with B(p) a matrix over the values whose rows sum to p + 1. Across primes: at n = pq, the values at the q + 1
 lattices L_p ∩ L_q inside one L_p of index p are the row of B(q) at e(L_p), up to a sign at each n. The eigenvalues
 of B(p) are p + 1 and Hecke eigenvalues a_p of newforms, the forms of (203) and (209) and one more on the vector
-odd in the value, whose sign at each p the sign s fixes:
+odd in the value, whose sign at each p the sign s fixes. Where e(L_0) ≠ 0 the values are that eigenvector, and
+the sum over the lattices of index n fixes the sign at every n:
+
+    Σ_{[Z² : L] = n} e(L) = a_n(g)·e(L_0),   g = 27a, the g below with a_5 = 4 and a_3 = 2, and 49a
+
+at even ψ over Q(√−3) and Q(i), on the θ line at odd b over Q(√−2), and at d = 7; elsewhere both sides are 0.
+Over Q(√−3) e(L_0) = 2/3, and over Q(i) e(L_0) = χ_8(n): the signed level sets there are forms, with the Eisenstein
+series χ_8(n)·σ_1(n) that the basis of (210) lacks. On the θ line over Q(√−2), e(L_0) at a prime p is 2 at p ≡ 3
+mod 8 and at p = x² + 32y², else −2, which no character of p gives.
+
 
     Q(√−3):  values −1, 0, 1 at odd ψ, B(p) = ((p + 1 − a)/3)·J + a·I, a = a_p(27a); at even ψ e = 2/3 − e_odd²
     Q(i), Q(√−2):  values −c, 0, c, rows (α, β, γ), (β/2, δ, β/2), (γ, β, α), masses 1, 2, 1:
@@ -24,10 +33,10 @@ odd in the value, whose sign at each p the sign s fixes:
 Checks: every split p with p² < TOP_TREE at every depth with p^e < TOP_TREE, every line and every b; e(pL′) = e(L′)
 with the signs; B(p) in the closed forms above; B(p)·B(q) = B(q)·B(p); every eigenvalue but p + 1 within 2√p, and
 among ±a_p of the newforms of LEVELS; at every n = pq < TOP_PAIR, every b, the rows of B(q) and B(p) at the
-lattices of index pq.
+lattices of index pq; the sum at every n < TOP_PAIR built from split primes and at the prime powers.
 
 Control: at the deepest depth, the value at k ≡ 2g·l for the value at k ≡ g·l, which keeps the values and moves
-them off the tree.
+them off the tree. For the sum, g ⊗ χ for g, with χ = χ_8 over Q(i) and χ_−4 elsewhere.
 
 usage: uv run --with numpy --with cypari2 --with mpmath python laws/brandt.py
 """
@@ -53,6 +62,54 @@ TOP_PAIR = 1000
 FIELDS = ("Q(√−3)", "Q(i)", "Q(√−2)", 7, 11, 19, 43, 67, 163)
 MODULE = {"Q(√−3)": "hexorbits", "Q(i)": "orbits", "Q(√−2)": "sqrt2_orbits"}
 LEVELS = {"Q(√−3)": (27,), "Q(i)": (32, 64, 256), "Q(√−2)": (32, 64, 256), 7: (49,)}
+
+
+def factored(ps, top):
+    """every n < top built from the primes ps, as ((p, e), ...)"""
+    out = []
+
+    def go(i, n, fac):
+        if fac:
+            out.append(tuple(fac))
+        for j in range(i, len(ps)):
+            m, e = n * ps[j], 1
+            while m < top:
+                go(j + 1, m, fac + [(ps[j], e)])
+                m, e = m * ps[j], e + 1
+    go(0, 1, [])
+    return out
+
+
+def represents(p, k):
+    """whether p = x² + k·y²"""
+    return any(math.isqrt(p - k * y * y) ** 2 == p - k * y * y for y in range(math.isqrt(p // k) + 1))
+
+
+def signed_fit(data, f, line):
+    """the signed level sets #{L : e(L) − e(L_0) = v}, fit at the primes on the basis of (210) at level 256 with and
+    without χ_8(n)·σ_1(n), and tested at the other n"""
+    pts = defaultdict(list)
+    for (g, fac), out in data.items():
+        if g == f:
+            n = math.prod(p ** e for p, e in fac)
+            r = out[line][0]
+            for v, k in Counter(x - r[0] for x in r).items():
+                pts[v].append((n, sum(e for _, e in fac), k))
+    vals = sorted(v for v in pts if v)
+    ns = sorted({n for n, _, _ in pts[0]})
+    for v in vals:
+        have = {n for n, _, _ in pts[v]}
+        pts[v] += [(n, w, 0) for n, w, _ in pts[0] if n not in have]
+        pts[v].sort()
+    pari, col = cyclotomic.form_columns(ns, 256, old=True)
+    out = []
+    for tag, cols in (("with", {n: c + [jacobi(2, n) * int(pari.sigma(n))] for n, c in col.items()}), ("without", col)):
+        got = []
+        for v in vals:
+            x, np_, h, m = cyclotomic.form_fit(pari, cols, pts[v])
+            got.append(f"{v}: " + ("no fit" if x is None else f"fit at {np_} primes, holds at {h} of {m} other n"))
+        out.append(f"{tag} χ_8(n)σ_1(n) in the basis of (210), " + ", ".join(got))
+    return "the signed level sets at even ψ " + "; ".join(out)
 
 
 def split(f, p):
@@ -184,7 +241,7 @@ def cm_trace(d, p):
 
 
 def main():
-    global AP27, AP
+    global AP27, AP, AN
     import cypari2
     pari = cypari2.Pari()
     pari.allocatemem(10 ** 9, silent=True)
@@ -192,11 +249,13 @@ def main():
     AP27 = {p: int(pari.ellap(pari.ellinit([0, 0, 1, 0, -7]), p)) for p in ps}
     AP = {"64a": {p: int(pari.ellap(pari.ellinit([0, 0, 0, -4, 0]), p)) for p in ps},
           "49a": {p: int(pari.ellap(pari.ellinit([1, -1, 0, -2, -1]), p)) for p in ps}}
-    for k, cm in (("Q(i)", -4), ("Q(√−2)", -8)):
+    AN = {"Q(√−3)": [0] + [int(x) for x in pari.ellan(pari.ellinit([0, 0, 1, 0, -7]), TOP_TREE)],
+          7: [0] + [int(x) for x in pari.ellan(pari.ellinit([1, -1, 0, -2, -1]), TOP_TREE)]}
+    for k, cm, q, aq in (("Q(i)", -4, 5, 4), ("Q(√−2)", -8, 3, 2)):
         g = [h for h in pari.mfeigenbasis(pari.mfinit([256, 2], 0)) if pari.mfisCM(h) == cm
-             and str(pari.type(pari.mfcoefs(h, 3)[3])) == "t_INT"][0]
-        c = pari.mfcoefs(g, TOP_TREE)
-        AP[k] = {p: int(c[p]) for p in ps}
+             and str(pari.type(pari.mfcoefs(h, 3)[3])) == "t_INT" and pari.mfcoefs(h, q)[q] == aq][0]
+        AN[k] = [int(x) for x in pari.mfcoefs(g, TOP_TREE)]
+        AP[k] = {p: AN[k][p] for p in ps}
     want, plan = set(), {}
     for f in FIELDS:
         ps = [p for p in range(3, int(TOP_TREE ** 0.5) + 1) if isprime(p) and split(f, p)]
@@ -208,6 +267,7 @@ def main():
         for p, q in itertools.combinations(allp, 2):
             if p * q < TOP_PAIR:
                 want |= {(f, ((p, 1), (q, 1))), (f, ((p, 1),)), (f, ((q, 1),))}
+        want |= {(f, fac) for fac in factored(allp, TOP_PAIR)}
     data = {}
     with mp.get_context("spawn").Pool(8) as pool:
         jobs = sorted(((f, list(fac)) for f, fac in want), key=lambda j: -math.prod(p ** e for p, e in j[1]))
@@ -266,7 +326,7 @@ def main():
                     tot["commute"] += bool(np.allclose(B @ C, C @ B))
         pairs = Counter()
         for (g, fac), out in data.items():
-            if g != f or len(fac) != 2:
+            if g != f or len(fac) != 2 or fac[0][1] + fac[1][1] != 2:
                 continue
             (p, _), (q, _) = fac
             for line, rs in out.items():
@@ -284,6 +344,30 @@ def main():
                                 good = good or match(m, mats, two, line)
                         ok = ok and good
                     pairs["ok"] += ok
+        mom = Counter()
+        chi = (lambda n: jacobi(2, n)) if f == "Q(i)" else (lambda n: jacobi(-1, n))
+        for (g, fac), out in data.items():
+            if g != f:
+                continue
+            n = math.prod(p ** e for p, e in fac)
+            for line, rs in out.items():
+                for r in rs:
+                    if r[0] == 0:
+                        mom["zero n"] += 1
+                        mom["zero"] += sum(r) == 0
+                    else:
+                        mom["n"] += 1
+                        mom["ok"] += f in AN and sum(r) == AN[f][n] * r[0]
+                        mom["control"] += f in AN and sum(r) == chi(n) * AN[f][n] * r[0]
+                        mom["chi8"] += r[0] == jacobi(2, n)
+        extra = ""
+        if f == "Q(i)":
+            extra = "; " + signed_fit(data, f, "0")
+        if f == "Q(√−2)":
+            rule = [out["θ, b odd"][0][0] == (2 if fac[0][0] % 8 == 3 or represents(fac[0][0], 32) else -2)
+                    for (g, fac), out in data.items() if g == f and len(fac) == 1 and fac[0][1] == 1]
+            extra = (f"; on the θ line, e(L_0) = 2 at p ≡ 3 mod 8 and p = x² + 32y², else −2, at {sum(rule)} of "
+                     f"{len(rule)} primes")
         name = f if f in MODULE else f"Q(√−{f})"
         print(f"{name}: (211) on the tree at {tot['tree ok']} of {tot['tree']} primes p < {int(TOP_TREE ** 0.5)}, "
               f"lines and b; with every row seen at {tot['tree ok'] - tot['incomplete']}, rows "
@@ -299,6 +383,10 @@ def main():
               + f"; at n = pq < {TOP_PAIR:,}, the rows at {pairs['ok']} of {pairs['n']} n, lines and b")
         print(f"  e(pL′) = e(L′) with the signs at {tot['homothety']} of {tot['homothety n']} L′; control, 2g for g at "
               f"the deepest depth: rows depend on the value alone at {tot['control']} of {tot['tree ok']}")
+        print(f"  Σ e(L) over the lattices of index n, at every n < {TOP_PAIR:,} and p^e < {TOP_TREE:,}, lines and b: "
+              f"a_n(g)·e(L_0) at {mom['ok']} of {mom['n']} with e(L_0) ≠ 0, control g ⊗ χ at {mom['control']}; 0 at "
+              f"{mom['zero']} of {mom['zero n']} with e(L_0) = 0"
+              + (f"; e(L_0) = χ_8(n) at {mom['chi8']} of {mom['n']}" if f == "Q(i)" else "") + extra)
         shown = set()
         for (p, line, bi), (vals, B) in sorted(mats.items(), key=lambda t: (t[0][1], t[0][0], t[0][2])):
             if (line, bi) not in shown and bi == 0:
