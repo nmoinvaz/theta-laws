@@ -1,0 +1,7 @@
+# primes p ≡ 3 mod 4 split in Q(√−d), below 20,000 at d = 7 and 6,000 elsewhere
+(217) d = 7: 573 p; θ_Q/θ_{Q₀} = ±1 at 573, |h^ε| = H at 573; h^ε ≡ h(−p) mod 4 at 573, ≡ 1 (control) at 266; h^ε = (h/h*) H* at 573; the congruence mod 𝔭 at 573
+(217) d = 11: 197 p, θ_{Q₀} = 0 at 64; at the other 133, |U^ε| = U at 133, U^ε ≡ Σ c_Q mod 8 at 133, −U^ε (control) at 0; U^ε ≡ 2h − r/2 mod 8 at 133
+(217) d = 19: 196 p, θ_{Q₀} = 0 at 66; at the other 130, |U^ε| = U at 130, U^ε ≡ Σ c_Q mod 8 at 130, −U^ε (control) at 0; U^ε ≡ 2h − r/2 mod 8 at 130
+(217) d = 43: 197 p, θ_{Q₀} = 0 at 69; at the other 128, |U^ε| = U at 128, U^ε ≡ Σ c_Q mod 8 at 128, −U^ε (control) at 128
+(217) d = 67: 200 p, θ_{Q₀} = 0 at 67; at the other 133, |U^ε| = U at 133, U^ε ≡ Σ c_Q mod 8 at 133, −U^ε (control) at 0
+(217) d = 163: 194 p, θ_{Q₀} = 0 at 60; at the other 134, |U^ε| = U at 134, U^ε ≡ Σ c_Q mod 8 at 134, −U^ε (control) at 134
