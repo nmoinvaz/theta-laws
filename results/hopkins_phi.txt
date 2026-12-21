@@ -1,0 +1,6 @@
+# primes p ≡ 3 mod 4 below 3,000 split in Q(√−d); labels of Λ_Q by their norms 1–40
+(218) d = 11: 2 labels, 2 orbits of supersingular j; one orbit fits at 2, and c = φ_d there at 2; with base j = 0 (control) at 0
+(218) d = 19: 2 labels, 2 orbits of supersingular j; one orbit fits at 2, and c = φ_d there at 2; with base j = 7 (control) at 0
+(218) d = 43: 3 labels, 3 orbits of supersingular j; one orbit fits at 3, and c = φ_d there at 3; with base j = 41 (control) at 0
+(218) d = 67: 4 labels, 4 orbits of supersingular j; one orbit fits at 4, and c = φ_d there at 4; with base j = 66 (control) at 0
+(218) d = 163: 8 labels, 8 orbits of supersingular j; one orbit fits at 8, and c = φ_d there at 8; with base j = 127 (control) at 0
