@@ -1,0 +1,9 @@
+# primes p ≡ 3 mod 4 with (p/7) = 1 below 12,000: 369 p, 11,623 classes
+(213) eight pairs for 𝔭 at 11,623 of 11,623 classes, eight for 𝔭̄ at 11,623
+(213) θ_Q(τ) as complex numbers at 532,224 of 532,224 (pair, k), every pair, every valid |k| ≤ 3
+(213) θ_Q(τ)/θ_Q₀(τ) = ±1 at 11,623 of 11,623 classes
+(213) without −2 (control) at 273,584 of 532,224 (pair, k)
+(213) s = 0 (control) at 313,144 of 579,064 (pair, k)
+(213) principal branch (control) at 460,824 of 532,224 (pair, k)
+(213) ε = 1 (control) at 268,600 of 532,224 (pair, k)
+(213) pairs for 𝔭̄ (control) at 0 of 532,300 (pair, k)

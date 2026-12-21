@@ -58,7 +58,7 @@ The theta value is a root of unity or residue symbol, times a theta constant at 
 | $`\mathbb Q(\sqrt{-2})`$ | (157) | (158) | (160)–(162) |
 | $`\mathbb Q(\sqrt{-7})`$ | | (189) | (186), (187) |
 | $`\mathbb Q(\sqrt{-d})`$, 2 inert | | (189) | (187) |
-| Every CM curve, at a prime | | (52), (53), (55), (58): $`\lvert L(\varphi, 1) \rvert`$ as the integers $`H`$, $`U`$, $`n`$, $`W`$ | |
+| Every CM curve, at a prime | | (52), (53), (55), (58): $`\lvert L(\varphi, 1) \rvert`$ as the integers $`H`$, $`U`$, $`n`$, $`W`$; (213), each term of $`H`$ at $`d = 7`$ | |
 
 - (184) contains (22) and (23). Its sign is the product of theirs at the primes where $`\varphi`$ is sextic or quadratic, $`-1`$ at each prime where it is cubic, and the Jacobi symbol between the two sets of primes. (185) contains (24) and (25). Each further prime where $`\varphi`$ is quartic multiplies the fourth power by $`-4`$, and each where it is quadratic by 4 and the same Jacobi symbol.
 - (188) is a second fourth power for the $`L`$-values of (185), at the point of (178), and the only one at odd $`\varphi`$, where $`\vartheta_\varphi = 0`$. Its sign is that of (185) times $`i^b`$, and it adds the twists $`y^2 = x^3 + 2Dx`$.
@@ -66,7 +66,7 @@ The theta value is a root of unity or residue symbol, times a theta constant at 
 - (186) is (160) over $`\mathbb Q(\sqrt{-7})`$, at all three 2-torsion points. As no unit enters, its sign $`\chi_{-4}(x + y)`$ is the whole content.
 - (187) is the product of the three lines of (186) at $`d = 7`$, and the same product at the five fields where 2 is inert, where the single lines leave $`K`$. Its sign is $`(d \cdot ac/n)`$ at all six.
 - (189) gives the theta squares of (176) and (177) at $`\varphi = (\cdot/n)`$ as $`\lambda`$ with the signs of (186) and (187), so their products with those division values have no sign. Where 2 is inert no theta constant serves, and the real period takes its place.
-- (52) squared is (53) at $`d = 7`$.
+- (52) squared is (53) at $`d = 7`$. (213) gives each term of Hopkins's sum in (52), sign included, from the Lagrangian of its class in $`\mathcal O_K^2`$.
 
 ## 3. Counts of ternary forms
 
