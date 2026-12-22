@@ -1,4 +1,5 @@
-"""Laws 247 and 248: the product of Hopkins's terms over the class group, and the pairing of its classes.
+"""Laws 247 to 249: the product of Hopkins's terms over the class group, the pairing of its classes, and the other
+conductors.
 
 Let D ≠ −3, −4 be a fundamental discriminant of class number h, K = Q(√D), and N = p_1 ⋯ p_n ≡ 3 mod 4 a product of
 distinct primes split in K and prime to the first coefficients of the reduced forms of discriminant D, with
@@ -22,6 +23,14 @@ Proof: as for the real ratios at class number 1, by τ → −τ̄, the Fricke i
 and Γ0(N); the point W_N(−τ̄_X) has the root b of τ_X and the class (X[𝔑])⁻¹ = Y. Control: Y = X⁻¹, at the X with
 X⁻¹ ≠ X and X⁻¹ ≠ Y, one count for each X with two classes Q where θ_Q(τ_X) ≠ 0; it fails if the ratio differs at
 one Q. (248) is checked at the Q up to inversion, as θ_[a,−b,c] = θ_[a,b,c].
+
+For a prime m | N let 𝔪 be the prime of 𝔑 above m, 𝔑_m = 𝔑 𝔪̄/𝔪, τ'_X the points of 𝔑_m, A_m = [m, m, (m + N/m)/4]
+and χ_m(Q) = (Q(x, y)/m) at a value prime to m. Then, with X' = X[𝔪]⁻¹,
+
+    (249) θ_Q(τ'_X) = F · χ_m(Q) · θ_{Q A_m}(τ_X'), with F the same at every Q and |F|² = a_X/a_X'.
+
+At h = 1 this is (236) without the argument of F. So m(Q) of (247) at 𝔑_m is m(Q A_m) at 𝔑. Control: X[𝔪] for X', at
+the X where they differ, one count for each X with two classes Q where θ_{Q A_m}(τ_X') ≠ 0.
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/hopkins_norm.py [--hmin 1] [--hmax 5]
        [--max1 1500] [--max2 4000] [--jobs 8]
@@ -57,6 +66,46 @@ def group(D, cm, N, ps, bs):
     x = sum(b * (N // p) * pow(N // p, -1, p) for p, b in zip(ps, bs)) % N
     b = x if (x - D) % 2 == 0 else x + N
     return comp, inv, inv[idx[red(N, b, (b * b - D) // (4 * N))]]
+
+
+def chi(q, m):
+    a, b, c = q
+    return next(leg(a * x * x + b * x * y + c * y * y, m) for x in range(m) for y in range(m)
+                if (a * x * x + b * x * y + c * y * y) % m)
+
+
+def atkin_lehner(D, cm, N, ps, bs, qs, T, comp, inv, o):
+    from hopkins_dp import theta
+    pari = PARI[0]
+    idx = {red(*f): i for i, f in enumerate(cm)}
+    qidx = {red(*q): i for i, q in enumerate(qs)}
+    h = len(cm)
+    for k, m in enumerate(ps):
+        bm = list(bs)
+        bm[k] = (-bs[k]) % (2 * m)
+        am = pari.Qfb(m, m, (m + N // m) // 4)
+        qa = [qidx[red(*(int(x) for x in pari.qfbcomp(pari.Qfb(*q), am)))] for q in qs]
+        mc = idx[red(m, bs[k], (bs[k] ** 2 - D) // (4 * m))]
+        pm = [point(D, f, N, ps, bm) for f in cm]
+        tm = [[theta(q, t, N) for t in pm] for q in qs]
+        cs = [chi(q, m) for q in qs]
+        o["(249) n"] += h * sum(q[1] >= 0 for q in qs)
+        o["(247) at 𝔑_m n"] += len(qs)
+        o["(247) at 𝔑_m"] += sum(abs(math.prod(abs(t) for t in tm[i]) - math.prod(abs(t) for t in T[qa[i]]))
+                                  < 1e-9 * (1 + math.prod(abs(t) for t in T[qa[i]])) for i in range(len(qs)))
+        for x in range(h):
+            for y, key in ((comp[x][inv[mc]], "(249)"), (comp[x][mc], "(249) control")):
+                if key != "(249)" and y == comp[x][inv[mc]]:
+                    continue
+                ix = [i for i, q in enumerate(qs) if q[1] >= 0]
+                j = max(ix, key=lambda i: abs(T[qa[i]][y]))
+                f = tm[j][x] * cs[j] / T[qa[j]][y]
+                ok = [abs(tm[i][x] * cs[i] - f * T[qa[i]][y]) < 1e-9 * (1 + abs(f)) for i in ix]
+                if key == "(249)":
+                    o[key] += sum(ok) if abs(abs(f) ** 2 - cm[x][0] / cm[y][0]) < 1e-8 else 0
+                elif sum(abs(T[qa[i]][y]) > 1e-4 for i in ix) > 1:
+                    o[key + " n"] += 1
+                    o[key] += all(ok)
 
 
 def near_int(x):
@@ -100,8 +149,11 @@ def job(args):
         vals = set()
         ratios = [[] for _ in range(h)]
         ctl = [[] for _ in range(h)]
-        for q in forms(-N):
+        qs = forms(-N)
+        T = []
+        for q in qs:
             thc = [theta(q, t, N) for t in pts]
+            T.append(thc)
             ths = [abs(t) for t in thc]
             for x in range(h):
                 if ths[x] > 1e-4 and q[1] >= 0:
@@ -131,6 +183,8 @@ def job(args):
             if inv[x] != x and inv[x] != pair[x] and len(ctl[x]) > 1:
                 o["(248) control n"] += 1
                 o["(248) control"] += all(abs(r - ctl[x][0]) < 1e-8 for r in ctl[x])
+        if len(ps) > 1:
+            atkin_lehner(D, cm, N, ps, bs, qs, T, comp, inv, o)
         return (h, D), o, vals
     except Exception as ex:
         raise RuntimeError(f"{D} {ps} {ex!r}") from None
@@ -177,13 +231,17 @@ def main():
               f"θ_Q(τ_A)^h (control) at {o['control']:,} of {o['control n']:,}; m in "
               f"{{{', '.join(map(str, sorted(vals[h, D])))}}}; primes {ps}, none split and all below |D|/4: {rule}; "
               f"(248) at {o['(248)']:,} of {o['(248) n']:,} classes, with Y = X⁻¹ (control) at {o['(248) control']:,} "
-              f"of {o['(248) control n']:,} points")
+              f"of {o['(248) control n']:,} points; (249) at {o['(249)']:,} of {o['(249) n']:,} classes, with X[𝔪] "
+              f"(control) at {o['(249) control']:,} of {o['(249) control n']:,} points; (247) at 𝔑_m and Q A_m at "
+              f"{o['(247) at 𝔑_m']:,} of {o['(247) at 𝔑_m n']:,}")
     for h, o in sorted(by_h.items()):
         print(f"h = {h}: {o['fields']} fields, {o['cases']:,} cases, {o['classes']:,} classes, {o['zeros']:,} zeros; "
               f"(247) at {o['(247)']:,} of {o['nonzero']:,}, {o['held out']:,} of {o['held out n']:,} held out; "
               f"control at {o['control']:,} of {o['control n']:,}; the rule on the primes at {o['rule']} of "
               f"{o['fields']} fields; (248) at {o['(248)']:,} of {o['(248) n']:,} classes, control at "
-              f"{o['(248) control']:,} of {o['(248) control n']:,} points")
+              f"{o['(248) control']:,} of {o['(248) control n']:,} points; (249) at {o['(249)']:,} of "
+              f"{o['(249) n']:,} classes, control at {o['(249) control']:,} of {o['(249) control n']:,} points; (247) "
+              f"at 𝔑_m and Q A_m at {o['(247) at 𝔑_m']:,} of {o['(247) at 𝔑_m n']:,}")
 
 
 if __name__ == "__main__":

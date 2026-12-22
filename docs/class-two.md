@@ -108,5 +108,20 @@ with $`F`$ the same for every class $`Q`$ of discriminant $`-N`$. The proof, by 
 
 - At $`h = 2`$, $`Y = X[\mathfrak N]`$, so (245) is the modulus of (248) where $`\mathfrak N`$ is not principal. Where it is principal, the ratios at each point are real.
 - [hopkins_norm.py](../laws/hopkins_norm.py) checks (248) at every class $`X`$ and every class $`Q`$, up to inversion, with $`\theta_Q(\tau_X) \ne 0`$, in the run of (247): 351,563 pairs at 120 fields with $`h \le 5`$. With $`Y = X^{-1}`$, the control, the ratio is the same at every $`Q`$ at 18 of 13,662 points.
+
+## The other conductors
+
+At two or more primes, the conductors of norm $`N`$ differ in which prime above each $`p_i`$ they take. Let $`m \mid N`$ be prime, $`\mathfrak m`$ the prime of $`\mathfrak N`$ above it, $`\mathfrak N_m = \mathfrak N \bar{\mathfrak m}/\mathfrak m`$, and $`\tau'_X`$ the points of $`\mathfrak N_m`$. With $`A_m`$ and $`\chi_m`$ as in (236) on [several-primes.md](several-primes.md#the-atkinlehner-involutions),
+
+```math
+\text{(249)}\quad \theta_Q(\tau'_X) = F\, \chi_m(Q)\, \theta_{QA_m}(\tau_{X'}), \qquad X' = X[\mathfrak m]^{-1}, \quad \lvert F \rvert^2 = a_X/a_{X'},
+```
+
+with $`F`$ the same for every class $`Q`$ of discriminant $`-N`$.
+
+- At $`h = 1`$, (249) is (236) at prime $`m`$, without the argument of $`F`$.
+- The $`\lvert F \rvert`$ multiply to 1 over the classes. So $`m(Q)`$ of (247) at $`\mathfrak N_m`$ is $`m(QA_m)`$ at $`\mathfrak N`$, and $`m`$ takes the same values at every conductor of norm $`N`$.
+- (249) would follow as (248) does, as $`W_m`$ moves the Heegner points of $`\mathfrak N`$ to those of $`\mathfrak N_m`$ and shifts the class by $`[\mathfrak m]`$, if $`\theta_Q \mid W_m`$ is $`\chi_m(Q)\, \theta_{QA_m}`$ times a constant fixed in $`Q`$. (236) checks this at $`h = 1`$. No source found states it.
+- [hopkins_norm.py](../laws/hopkins_norm.py) checks (249) at every prime $`m`$ of every $`N`$ of two primes in the run of (247), at every class $`X`$ and every class $`Q`$ up to inversion: 374,962, at all 120 fields. The products of (247) at $`\mathfrak N_m`$ and $`QA_m`$ agree at all 201,544 classes. With $`X[\mathfrak m]`$ for $`X'`$, the control, $`F`$ is the same at every $`Q`$ at 10 of 16,866 points, all at $`h \ge 3`$, as at $`h = 2`$ the two classes agree.
 - [Hopkins](https://arxiv.org/abs/1005.1240) (3.6)–(3.10), after [Pacetti](https://arxiv.org/abs/math/0309023) Proposition 23, divides each term by $`\eta(\bar{\mathfrak N})\eta(\mathcal O_K)`$ and has the quotient an algebraic integer, at $`\lvert D \rvert`$ and $`N`$ prime. (247) is the product of the terms over the class group at a fixed $`Q`$, a rational integer up to $`2^{h(1 - (D/2))/2} u`$, and it holds at composite $`D`$ and $`N`$. No source found gives the product or the rule on its primes.
 - Hecke's method is classical. [Hopkins](https://arxiv.org/abs/1005.1240) and [Pacetti](https://arxiv.org/abs/math/0309023) take $`-d`$ prime, and [Stoll and Yang](https://www.mathe2.uni-bayreuth.de/stoll/papers/StollYang-2002-09-18.pdf) work over $`\mathbb Q(\zeta_5)`$. No source found gives (243) at class number 2 in this form, or (244)–(247).
