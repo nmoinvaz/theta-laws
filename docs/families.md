@@ -59,6 +59,7 @@ The theta value is a root of unity or residue symbol, times a theta constant at 
 | $`\mathbb Q(\sqrt{-7})`$ | | (189) | (186), (187) |
 | $`\mathbb Q(\sqrt{-d})`$, 2 inert | | (189) | (187) |
 | Every CM curve, at a prime | | (52), (53), (55), (58): $`\lvert L(\varphi, 1) \rvert`$ as the integers $`H`$, $`U`$, $`n`$, $`W`$; (213), each term of $`H`$ at $`d = 7`$ | |
+| Every CM curve, at several primes | | (219), (226), (233): Hopkins's sum at every conductor above $`N`$; (237) at the conductors at 2 over $`\mathbb Q(\sqrt{-7})`$; (240) over $`\mathbb Q(\sqrt{-2})`$ | |
 
 - (184) contains (22) and (23). Its sign is the product of theirs at the primes where $`\varphi`$ is sextic or quadratic, $`-1`$ at each prime where it is cubic, and the Jacobi symbol between the two sets of primes. (185) contains (24) and (25). Each further prime where $`\varphi`$ is quartic multiplies the fourth power by $`-4`$, and each where it is quadratic by 4 and the same Jacobi symbol.
 - (188) is a second fourth power for the $`L`$-values of (185), at the point of (178), and the only one at odd $`\varphi`$, where $`\vartheta_\varphi = 0`$. Its sign is that of (185) times $`i^b`$, and it adds the twists $`y^2 = x^3 + 2Dx`$.
@@ -66,6 +67,7 @@ The theta value is a root of unity or residue symbol, times a theta constant at 
 - (186) is (160) over $`\mathbb Q(\sqrt{-7})`$, at all three 2-torsion points. As no unit enters, its sign $`\chi_{-4}(x + y)`$ is the whole content.
 - (187) is the product of the three lines of (186) at $`d = 7`$, and the same product at the five fields where 2 is inert, where the single lines leave $`K`$. Its sign is $`(d \cdot ac/n)`$ at all six.
 - (189) gives the theta squares of (176) and (177) at $`\varphi = (\cdot/n)`$ as $`\lambda`$ with the signs of (186) and (187), so their products with those division values have no sign. Where 2 is inert no theta constant serves, and the real period takes its place.
+- (236) and (238) give the Atkin–Lehner involutions on these sums. Each moves the Heegner point to another conductor above $`N`$, with a constant $`\pm\psi(\mathfrak m)/\sqrt{m^*}`$ and a genus character, so the twisted sums at one point give every conductor. At the principal class, (236) explains the classes of order 2 in (227), (229) and (234).
 - (52) squared is (53) at $`d = 7`$. (213) gives each term of Hopkins's sum in (52), sign included, from the Lagrangian of its class in $`\mathcal O_K^2`$. (217) gives the sign of the sum: the class number mod 4, against the principal term. (214) gives the terms that vanish at the five fields where 2 is inert, those whose class has that Lagrangian. (215) counts them as Gross points of the quaternion algebra ramified at $`d`$ and $`\infty`$. (216) gives $`U(p)`$ of (53) mod 4 from the lattice of the principal form.
 
 ## 3. Counts of ternary forms
@@ -74,10 +76,11 @@ The theta value is a root of unity or residue symbol, times a theta constant at 
 
 ## 4. The integer mod p is a Taylor coefficient
 
-Mod $`p`$, the integer of family 2 is a Taylor coefficient of the theta constant at the base point, of index $`(p - 1)/r`$: (5), (6), (11), (12), (15), (16), (17), (18), (38), (39), (40), (46), and the congruences of (22)–(25), (52), (53) and (55)–(63).
+Mod $`p`$, the integer of family 2 is a Taylor coefficient of the theta constant at the base point, of index $`(p - 1)/r`$: (5), (6), (11), (12), (15), (16), (17), (18), (38), (39), (40), (46), and the congruences of (22)–(25), (52), (53), (55)–(63), (228)–(231), (235), (239) and (241).
 
 - (16) is (5) and (6) at $`n = 1`$, and by CRT it gives $`A - 2B`$ and $`C - 2D`$ at every $`n`$.
 - (18) carries them to $`p^2`$.
+- (235) puts (53), (58), (228), (230) and (231) in one form at every conductor, and (239) carries it to the conductors at 2 over $`\mathbb Q(\sqrt{-7})`$. (241) is its first line over $`\mathbb Q(\sqrt{-2})`$ at a prime.
 - (39) with (42) at $`k = (p + 1)/2`$ gives (12) squared at $`p \equiv 1 \pmod{12}`$ and (40) at $`p \equiv 3 \pmod 4`$.
 
 ## 5. Central values of higher weight as squares
