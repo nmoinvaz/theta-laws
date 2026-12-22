@@ -3,3 +3,31 @@
 19 3 41 rank 2 twists 496 fallbacks 0 92s
 19 3 59 rank 2 twists 496 fallbacks 0 96s
 19 3 67 rank 2 twists 496 fallbacks 0 100s
+163 pairs: [(3, 5, 2), (5, 7, 2), (3, 13, 2), (3, 17, 2), (5, 233, 4), (5, 257, 4), (103, 127, 4), (103, 139, 4)]
+163 3 5 rank 2 twists 299 fallbacks 0 91s
+163 5 7 rank 2 twists 299 fallbacks 0 94s
+163 3 13 rank 2 twists 299 fallbacks 0 97s
+163 3 17 rank 2 twists 299 fallbacks 0 100s
+163 5 233 rank 4 twists 299 fallbacks 0 109s
+163 5 257 rank 4 twists 299 fallbacks 0 117s
+163 103 127 rank 4 twists 299 fallbacks 0 126s
+163 103 139 rank 4 twists 299 fallbacks 0 135s
+43 pairs: [(5, 7, 2), (3, 29, 2), (3, 37, 2), (3, 61, 2), (37, 113, 4), (37, 131, 4), (37, 191, 4), (37, 241, 4)]
+43 5 7 rank 2 twists 396 fallbacks 0 99s
+43 3 29 rank 2 twists 396 fallbacks 0 102s
+43 3 37 rank 2 twists 396 fallbacks 0 106s
+43 3 61 rank 2 twists 396 fallbacks 0 109s
+43 37 113 rank 4 twists 396 fallbacks 0 120s
+43 37 131 rank 4 twists 396 fallbacks 0 131s
+43 37 191 rank 4 twists 396 fallbacks 0 142s
+43 37 241 rank 4 twists 396 fallbacks 0 154s
+11 pairs: [(7, 13, 2), (7, 43, 2), (7, 83, 2), (17, 41, 2)]
+11 7 13 rank 2 twists 501 fallbacks 0 83s
+11 7 43 rank 2 twists 501 fallbacks 0 87s
+11 7 83 rank 2 twists 501 fallbacks 0 91s
+11 17 41 rank 2 twists 501 fallbacks 0 96s
+67 pairs: [(3, 5, 2), (3, 7, 2), (3, 13, 2), (7, 11, 2)]
+67 3 5 rank 2 twists 358 fallbacks 0 84s
+67 3 7 rank 2 twists 358 fallbacks 0 87s
+67 3 13 rank 2 twists 358 fallbacks 0 90s
+67 7 11 rank 2 twists 358 fallbacks 0 93s
