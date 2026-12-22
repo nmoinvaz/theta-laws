@@ -26,3 +26,4 @@
 - 2026-12-22 23:25:30 A done (13916 sets, 40654 n!=1 twists, 0 failures, 344 s). B,F,C running. Writing report/doc generators in /tmp/fill_doc.py, /tmp/assemble.sh
 - 2026-12-22 23:29:27 B done (12500 sets, 0 failures, 373 s). F (v=0 sets, pairs up to 1000) and C (stats) running. report generator /tmp/make_report.py ready
 - 2026-12-22 23:37:49 waiting on F (d=163 k=2 Q=1000, then zonly runs) and C (stats). Doc review done; generators ready (/tmp/fill_doc.py, /tmp/make_report.py, /tmp/assemble.sh)
+- 2026-12-22 23:45:13 F at d=67 k=5; then d=43,163 zonly k=3,4,5; then C stats. ~12 min left.
