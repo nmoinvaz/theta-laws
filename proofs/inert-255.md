@@ -1,6 +1,6 @@
 # Proof: the 4-part of Ш where 2 is inert, law (255) at d = 43 and 163
 
-The statement is on [inert-2.md](../docs/inert-2.md#the-4-part-of-ш), and the notation is on [notation.md](../docs/notation.md). The finite steps are in [inert_255_proof.py](../laws/inert_255_proof.py), output in [inert_255_proof.txt](../results/inert_255_proof.txt).
+The statement is on [sha-inert.md](../docs/sha-inert.md#twists-in-the-cell), and the notation is on [notation.md](../docs/notation.md). The finite steps are in [inert_255_proof.py](../laws/inert_255_proof.py), output in [inert_255_proof.txt](../results/inert_255_proof.txt).
 
 Let $`d = 43`$ or 163, $`K = \mathbb Q(\sqrt{-d})`$, and $`E: y^2 = x^3 + a_4 x + a_6`$ the curve of (190), of conductor $`d^2`$ with CM by $`\mathcal O_K`$. Let $`\theta`$ be a root of the cubic and $`L = \mathbb Q(\theta) = \mathbb Q(E[2])`$, of discriminant $`-4d`$. For a fundamental $`D`$ let $`E^{(D)}: y^2 = x^3 + a_4 D^2 x + a_6 D^3`$. Let $`\mathcal F`$ be the set of fundamental $`D = -m`$ with $`d \nmid m`$ and $`I(m) + s(m) = 0`$. Then $`8 \nmid m`$, and every odd $`p \mid m`$ splits in $`K`$ with $`a_p`$ odd, so $`\mathrm{Frob}_p`$ is a 3-cycle on $`E[2]`$ and $`p`$ is inert in $`L`$. Let $`S = \{2, d, \infty\}`$, $`n(m) = \#\{p \mid m : p \in \mathcal S_d\}`$, and $`\langle\ ,\ \rangle_D`$ the Cassels–Tate pairing on $`\mathrm{Sel}_2(E^{(D)})`$.
 
