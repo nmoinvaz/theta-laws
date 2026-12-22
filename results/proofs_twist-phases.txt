@@ -1,0 +1,8 @@
+103 n: every character at the 13 primes below 110 and at [(5, 13), (5, 17), (13, 17), (5, 29)]; the quartic characters at the primes below 700, the 42 products of two primes below 2,000, and [(5, 13, 17), (5, 13, 29)]; both points
+(a) Poisson identity at τ = z + (0.013 + 0.021i)/n²: 1450 of 1450; φ(f) for φ(2f) (control) 0 of the 1122 where they differ; φ̄(2f) (control) 0 of 650
+(b) det M = n², Mz = −z̄, 2f(β + i) + n²e = ±π̄_n², (f/p) = (2/p) at each p: 206 of 206; = ±π_n² (control) 0
+(c) θ₀(z) = ε_β π_n θ_c(i): 206 of 206; without ε_β (control) 0 of the 52 with ε_β = −1
+(d) ϑ_φ(z) = ε_β G(φ) φ(2f)/π̄_n · conj ϑ_φ(z) at every even φ with ϑ_φ ≠ 0: 1058 of 1058, of orders [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] … [48, 50, 54] (29 orders); π_n for π̄_n (control) 0; without φ(2f) (control) 0 of the 714 with φ(2f) ≠ 1; ϑ_φ = 0 at 544
+(e) G(χ_π)² = −χ_π(−1)√p π and G((·/p)) = √p at primes, the CRT factorization at composite n: 323 of 323; π̄ for π (control) 0
+(f) ϑ_φ⁴ = ε_φ ∏ π_p^(4 − a_p) p^(−(4 − a_p)/2) |ϑ_φ|⁴, ε_φ = (−1)^ω(n₁) (n₂/n₁): 327 of 327; (−1)^ω for ε_φ (control) 0 of the 79 where they differ
+(g) ϑ_φ ϑ_φ̄/π_n real: 252 of 252; /π̄_n (control) 0
