@@ -25,3 +25,19 @@ with a factor that does not depend on $`Q`$.
 with $`F`$ the same for every $`Q`$. So $`\theta_Q(\tau)/\theta_{Q'}(\tau)`$ equals its conjugate. ∎
 
 The same argument applies at every conductor of (226) and (233), at those of (237), where $`n = 2^k 7^e N`$ and $`b_0`$ is odd, at (240) over $`\mathbb Q(\sqrt{-2})`$, with $`-8`$ for $`-d`$, and at every Heegner point of level $`n`$ and discriminant $`-d`$. It needs $`h(-d) = 1`$ only in Step 3. By (236) at $`m = N`$, checked but not proved, $`F = -\kappa(\sqrt{-d}/\mathfrak N)\, \psi(\mathfrak N)/\sqrt{-N}`$ at $`N \equiv 3 \pmod 4`$ and $`\kappa(\sqrt{-d}/\mathfrak N)\, \psi(\mathfrak N)/\sqrt N`$ at $`N \equiv 1 \pmod 4`$, and by (242) $`F = (\sqrt{-2}/\mathfrak N)\, \psi(\mathfrak N)/\sqrt{-N}`$ at (240) ([several-primes.md](../docs/several-primes.md#the-atkinlehner-involutions)). [hopkins_dp.py](../laws/hopkins_dp.py), [hopkins_composite.py](../laws/hopkins_composite.py) and [hopkins_dn.py](../laws/hopkins_dn.py) check the reality at every class they compute.
+
+## At every class number
+
+Let $`D`$, $`N`$, $`\mathfrak N`$ and the points $`\tau_X`$ be as in (247) on [class-two.md](../docs/class-two.md#the-product-at-every-class-number), with $`h = h(D)`$ arbitrary. The same four steps give
+
+```math
+\text{(248)}\quad \theta_Q(\tau_Y) = F\, \overline{\theta_Q(\tau_X)} \quad \text{whenever } XY[\mathfrak N] = 1 \text{ in } \mathrm{Cl}(D), \qquad \lvert F \rvert^2 = a_Y/a_X,
+```
+
+with $`F`$ the same for every class $`Q`$ of discriminant $`-N`$.
+
+**Proof.** $`\tau_X`$ is a root of $`[a_X N, b, c]`$. Its class is $`X[\mathfrak N]`$, as the composite of $`[a_X, b, Nc] \sim X`$ and $`[N, b, a_X c]`$, the form of $`\mathfrak N`$. By Step 1, $`\overline{\theta_Q(\tau_X)} = \theta_Q(-\bar\tau_X)`$, with $`-\bar\tau_X`$ a root of $`[a_X N, -b, c]`$. By Step 2 at $`z = -\bar\tau_X`$, $`\theta_Q(w) = i\sqrt N\, \bar\tau_X\, \theta_Q(-\bar\tau_X)`$, with $`w = 1/(N\bar\tau_X)`$ a root of $`[Nc, b, a_X]`$. So $`w`$ has the $`B`$ of $`\tau_X`$, and its class in Step 3 is that of $`[c, b, N a_X] \sim [N a_X, -b, c]`$, which is $`(X[\mathfrak N])^{-1} = Y`$. The point $`\tau_Y`$, a root of $`[a_Y N, b', c']`$ with $`b' \equiv b \pmod{2N}`$, has class $`[a_Y, b', Nc'] \sim Y`$. So $`w = \gamma\tau_Y`$ with $`\gamma \in \Gamma_0(N)`$, and Step 4 gives $`\theta_Q(\tau_Y) = F\, \overline{\theta_Q(\tau_X)}`$ with $`F = i\sqrt N\, \bar\tau_X / (\chi_{-N}(\delta)(\kappa\tau_Y + \delta))`$. Comparing $`\mathrm{Im}\, w`$ computed both ways gives $`\lvert F \rvert^2 = \mathrm{Im}\, \tau_X / \mathrm{Im}\, \tau_Y = a_Y/a_X`$. ∎
+
+- Where $`X^2[\mathfrak N] = 1`$, $`Y = X`$ and the ratios $`\theta_Q(\tau_X)/\theta_{Q'}(\tau_X)`$ are real. At $`h = 1`$ this is the claim above. At odd $`h`$ it holds at exactly one class.
+- At $`h = 2`$, $`Y = X[\mathfrak N]`$. Where $`\mathfrak N`$ is not principal, the moduli of (248) are (245), which is proved. Where it is principal, the ratios at both points are real.
+- [hopkins_norm.py](../laws/hopkins_norm.py) checks (248) at every class $`X`$ and every class $`Q`$, up to inversion, with $`\theta_Q(\tau_X) \ne 0`$, in the run of (247): 351,563 pairs at 120 fields with $`h \le 5`$. With $`Y = X^{-1}`$, the control, the ratio is the same at every $`Q`$ at 18 of 13,662 points.

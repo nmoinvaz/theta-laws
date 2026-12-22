@@ -96,5 +96,17 @@ with $`u = \sqrt k`$ at $`D = -4k`$ with $`k`$ a prime $`\equiv 1 \pmod 4`$ and 
 | 5 | 25 | 39,246 | 1,947 | 37,299 of 37,299 | 37,299 | 901 |
 
 - The rule on the primes holds at all 120 fields. The terms vanish only where 2 is inert, and they do at every such field but $`D = -1867`$. The control holds at 1,447 of the 171,978 classes at $`h \ge 2`$.
+## The pairing of the classes
+
+The terms of (247) pair up. If $`XY[\mathfrak N] = 1`$ in $`\mathrm{Cl}(D)`$, then
+
+```math
+\text{(248)}\quad \theta_Q(\tau_Y) = F\, \overline{\theta_Q(\tau_X)}, \qquad \lvert F \rvert^2 = a_Y/a_X,
+```
+
+with $`F`$ the same for every class $`Q`$ of discriminant $`-N`$. The proof, by the Fricke involution as for the real ratios at class number 1, is on [theta-ratios.md](../proofs/theta-ratios.md#at-every-class-number).
+
+- At $`h = 2`$, $`Y = X[\mathfrak N]`$, so (245) is the modulus of (248) where $`\mathfrak N`$ is not principal. Where it is principal, the ratios at each point are real.
+- [hopkins_norm.py](../laws/hopkins_norm.py) checks (248) at every class $`X`$ and every class $`Q`$, up to inversion, with $`\theta_Q(\tau_X) \ne 0`$, in the run of (247): 351,563 pairs at 120 fields with $`h \le 5`$. With $`Y = X^{-1}`$, the control, the ratio is the same at every $`Q`$ at 18 of 13,662 points.
 - [Hopkins](https://arxiv.org/abs/1005.1240) (3.6)–(3.10), after [Pacetti](https://arxiv.org/abs/math/0309023) Proposition 23, divides each term by $`\eta(\bar{\mathfrak N})\eta(\mathcal O_K)`$ and has the quotient an algebraic integer, at $`\lvert D \rvert`$ and $`N`$ prime. (247) is the product of the terms over the class group at a fixed $`Q`$, a rational integer up to $`2^{h(1 - (D/2))/2} u`$, and it holds at composite $`D`$ and $`N`$. No source found gives the product or the rule on its primes.
 - Hecke's method is classical. [Hopkins](https://arxiv.org/abs/1005.1240) and [Pacetti](https://arxiv.org/abs/math/0309023) take $`-d`$ prime, and [Stoll and Yang](https://www.mathe2.uni-bayreuth.de/stoll/papers/StollYang-2002-09-18.pdf) work over $`\mathbb Q(\zeta_5)`$. No source found gives (243) at class number 2 in this form, or (244)–(247).

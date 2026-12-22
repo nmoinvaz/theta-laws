@@ -1,4 +1,4 @@
-"""Law 247: the product of Hopkins's terms over the class group, at every class number.
+"""Laws 247 and 248: the product of Hopkins's terms over the class group, and the pairing of its classes.
 
 Let D ≠ −3, −4 be a fundamental discriminant of class number h, K = Q(√D), and N = p_1 ⋯ p_n ≡ 3 mod 4 a product of
 distinct primes split in K and prime to the first coefficients of the reduced forms of discriminant D, with
@@ -16,6 +16,13 @@ values under (214), at h = 2 it is (244).
 The fit was at h ≤ 3 and one prime below 400. Control, at h ≥ 2: θ_Q(τ_A)^h, the principal point alone, for the
 product.
 
+    (248) θ_Q(τ_Y) = F · conj θ_Q(τ_X) whenever XY[𝔑] = 1, with F the same at every Q and |F|² = a_Y/a_X.
+
+Proof: as for the real ratios at class number 1, by τ → −τ̄, the Fricke involution θ_Q(−1/(Nτ)) = −i√N τ θ_Q(τ)
+and Γ0(N); the point W_N(−τ̄_X) has the root b of τ_X and the class (X[𝔑])⁻¹ = Y. Control: Y = X⁻¹, at the X with
+X⁻¹ ≠ X and X⁻¹ ≠ Y, one count for each X with two classes Q where θ_Q(τ_X) ≠ 0; it fails if the ratio differs at
+one Q. (248) is checked at the Q up to inversion, as θ_[a,−b,c] = θ_[a,b,c].
+
 usage: uv run --with numpy --with sympy --with cypari2 python laws/hopkins_norm.py [--hmin 1] [--hmax 5]
        [--max1 1500] [--max2 4000] [--jobs 8]
 """
@@ -30,6 +37,26 @@ from hopkins_class2 import eta2, kron, leg, prime_factors
 from hopkins_dn import products
 
 FIT = 400
+PARI = []
+
+
+def red(a, b, c):
+    if not PARI:
+        import cypari2
+        PARI.append(cypari2.Pari())
+    v = PARI[0].qfbred(PARI[0].Qfb(a, b, c))
+    return tuple(int(x) for x in (v[0], v[1], v[2]))
+
+
+def group(D, cm, N, ps, bs):
+    """the composition table of the classes, their inverses, and the index of [𝔑]⁻¹"""
+    idx = {red(*f): i for i, f in enumerate(cm)}
+    pari = PARI[0]
+    comp = [[idx[red(*(int(x) for x in pari.qfbcomp(pari.Qfb(*f), pari.Qfb(*g))))] for g in cm] for f in cm]
+    inv = [idx[red(f[0], -f[1], f[2])] for f in cm]
+    x = sum(b * (N // p) * pow(N // p, -1, p) for p, b in zip(ps, bs)) % N
+    b = x if (x - D) % 2 == 0 else x + N
+    return comp, inv, inv[idx[red(N, b, (b * b - D) // (4 * N))]]
 
 
 def near_int(x):
@@ -67,10 +94,19 @@ def job(args):
         k = -D // 4
         u = math.sqrt(k) if D % 4 == 0 and k % 4 == 1 and isprime(k) and chi2 == -1 else 1
         scale = 2 ** (h * (1 - kron(D, 2)) / 2) * N ** (h / 4)
+        comp, inv, cn = group(D, cm, N, ps, bs)
+        pair = [comp[inv[x]][cn] for x in range(h)]
         o = Counter(cases=1)
         vals = set()
+        ratios = [[] for _ in range(h)]
+        ctl = [[] for _ in range(h)]
         for q in forms(-N):
-            ths = [abs(theta(q, t, N)) for t in pts]
+            thc = [theta(q, t, N) for t in pts]
+            ths = [abs(t) for t in thc]
+            for x in range(h):
+                if ths[x] > 1e-4 and q[1] >= 0:
+                    ratios[x].append(thc[pair[x]] / thc[x].conjugate())
+                    ctl[x].append(thc[inv[x]] / thc[x].conjugate())
             prod = math.prod(ths)
             o["classes"] += 1
             if prod < 1e-9 * scale * math.prod(etas):
@@ -88,6 +124,13 @@ def job(args):
                 o["control"] += near_int(ths[0] ** h / (scale * math.prod(etas) * u))
             if ok:
                 vals.add(round(m))
+        for x in range(h):
+            for r in ratios[x]:
+                o["(248) n"] += 1
+                o["(248)"] += abs(r - ratios[x][0]) < 1e-8 and abs(abs(r) ** 2 - cm[pair[x]][0] / cm[x][0]) < 1e-8
+            if inv[x] != x and inv[x] != pair[x] and len(ctl[x]) > 1:
+                o["(248) control n"] += 1
+                o["(248) control"] += all(abs(r - ctl[x][0]) < 1e-8 for r in ctl[x])
         return (h, D), o, vals
     except Exception as ex:
         raise RuntimeError(f"{D} {ps} {ex!r}") from None
@@ -132,12 +175,16 @@ def main():
         print(f"h = {h}, D = {D}: {o['cases']} cases, {o['classes']:,} classes, {o['zeros']:,} zeros; (247) at "
               f"{o['(247)']:,} of {o['nonzero']:,}, {o['held out']:,} of {o['held out n']:,} held out; with "
               f"θ_Q(τ_A)^h (control) at {o['control']:,} of {o['control n']:,}; m in "
-              f"{{{', '.join(map(str, sorted(vals[h, D])))}}}; primes {ps}, none split and all below |D|/4: {rule}")
+              f"{{{', '.join(map(str, sorted(vals[h, D])))}}}; primes {ps}, none split and all below |D|/4: {rule}; "
+              f"(248) at {o['(248)']:,} of {o['(248) n']:,} classes, with Y = X⁻¹ (control) at {o['(248) control']:,} "
+              f"of {o['(248) control n']:,} points")
     for h, o in sorted(by_h.items()):
         print(f"h = {h}: {o['fields']} fields, {o['cases']:,} cases, {o['classes']:,} classes, {o['zeros']:,} zeros; "
               f"(247) at {o['(247)']:,} of {o['nonzero']:,}, {o['held out']:,} of {o['held out n']:,} held out; "
               f"control at {o['control']:,} of {o['control n']:,}; the rule on the primes at {o['rule']} of "
-              f"{o['fields']} fields")
+              f"{o['fields']} fields; (248) at {o['(248)']:,} of {o['(248) n']:,} classes, control at "
+              f"{o['(248) control']:,} of {o['(248) control n']:,} points")
+
 
 if __name__ == "__main__":
     main()
