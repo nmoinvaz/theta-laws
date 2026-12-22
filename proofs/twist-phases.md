@@ -1,13 +1,16 @@
 # Proofs: the phases of the quartic twists over Q(i)
 
-The statements are on [congruent.md](../docs/congruent.md), and the notation is on [notation.md](../docs/notation.md). The finite checks are [twist-phases/phase.py](twist-phases/phase.py), whose output is [proofs_twist-phases.txt](../results/proofs_twist-phases.txt).
+The statements are on [congruent.md](../docs/congruent.md), and the notation is on [notation.md](../docs/notation.md). The finite checks are [twist-phases/phase.py](twist-phases/phase.py) and [twist-phases/integrality.py](twist-phases/integrality.py), with output in [proofs_twist-phases.txt](../results/proofs_twist-phases.txt) and [proofs_twist-phases-integrality.txt](../results/proofs_twist-phases-integrality.txt).
 
 | Law | Status | Rests on |
 |---|---|---|
 | (185): the fourth powers at $`\tau_n`$ and $`\tau_n + \tfrac12`$ | proved | Theorem P and Corollary F below; law (2) and the even point of (3) on [congruent-hexagonal.md](congruent-hexagonal.md#law-2); Lemma J of [root-numbers-higher.md](root-numbers-higher.md) |
 | (185): $`U`$ and $`W`$ are real, with $`U^2`$ and $`W^2`$ the products of the values at $`\varphi`$ and $`\bar\varphi`$ | proved | Corollary R below |
 | (24), (25): the four fourth powers, $`U^2 = SS'`$ and $`W^2 = S^+S'^+`$ | proved | Corollaries F and R at $`n = p`$ |
-| (185), (24), (25): $`S`$, $`U`$ and the others are integers; $`S = Ш`$ | not proved | see the last section |
+| (185): $`2^{\omega-1}S`$ and $`2^{\omega-2}S^+`$ are the BSD quotients of $`y^2 = x^3 \mp \prod_p p^{a_p}x`$ | proved | Theorem B below; (178) and [gaussian-lines.md](gaussian-lines.md#the-θτ_n-form-at-even-φ); Ireland–Rosen; Tate's algorithm |
+| (185): $`S`$, $`S^+`$, $`U`$, $`W`$ are integers, and $`S`$, $`S^+`$ squares at every $`a_p`$ odd | proved, citing Burungale–Flach | Theorem B; at $`D = p^2`$, Tunnell and Guo–Ye–Yin through (3) |
+| (24), (25): $`S`$, $`S'`$, $`S^+`$, $`S'^+`$ are the analytic orders of Ш | proved | Theorem B |
+| (24), (25): those are squares, and $`U`$, $`W`$ integers | proved, citing Burungale–Flach | Theorem B |
 | (24), (25): the congruences of $`S`$, $`S'`$, $`S^+`$, $`S'^+`$ | not proved | see the last section |
 
 The $`U`$ and $`W`$ congruences of (24) and (25) are proved on [congruent-hexagonal.md](congruent-hexagonal.md#the-u-and-w-congruences-of-24-and-25).
@@ -137,7 +140,51 @@ So the $`U`$ and $`W`$ of (185), (24) and (25) are real, and $`U^2 = \lvert U \r
 | Corollary F | 327 of 327 | $`(-1)^\omega`$ for $`\varepsilon_\varphi`$: 0 of 79 |
 | Corollary R | 252 of 252 | $`\bar\pi_n`$ for $`\pi_n`$: 0 |
 
+## Theorem B: the curves and Ш
+
+Let $`\varphi`$ be even, $`D = \prod_p p^{a_p}`$, $`E_D: y^2 = x^3 - Dx`$ and $`E_{-D}: y^2 = x^3 + Dx`$, and let $`k`$ be the number of $`p`$ with $`a_p = 2`$ and $`(Dp^{-2}/p) = 1`$. Write $`Ш(E)`$ for $`L(E, 1)\, \lvert E(\mathbb Q)_{\mathrm{tors}} \rvert^2/(\Omega(E) \prod_\ell c_\ell)`$, the analytic order.
+
+**Theorem B.**
+
+1. $`L(E_D, 1)/\Omega(E_D) = 2^{\omega-1} S`$ and $`L(E_{-D}, 1)/\Omega(E_{-D}) = 2^{\omega-2} S^+`$.
+2. $`S = 2^k\, Ш(E_D)`$ if $`D`$ is not a square, $`S = 2^{\omega-2}\, Ш(E_D)`$ if $`D = n^2`$, and $`S^+ = 2^k\, Ш(E_{-D})`$.
+3. $`S`$, $`S^+`$, $`U`$ and $`W`$ are integers, and at every $`a_p`$ odd $`S`$ and $`S^+`$ are squares, given the Birch and Swinnerton-Dyer formula of Burungale and Flach.
+
+In (24) and (25), $`k = 0`$, so $`S`$, $`S'`$, $`S^+`$ and $`S'^+`$ are the analytic orders of Ш of $`y^2 = x^3 - px`$, $`y^2 = x^3 - p^3x`$, $`y^2 = x^3 + px`$ and $`y^2 = x^3 + p^3x`$. Given Burungale–Flach they are squares, and $`U`$ and $`W`$ are integers.
+
+*Proof.* **The curve.** Let $`\beta`$ be a primary prime of $`\mathbb Z[i]`$ prime to $`2n`$. As $`i \equiv b \pmod{\pi_p}`$, $`\varphi(\bar\beta/\beta \bmod q)`$ in (178) is $`\prod_p \bigl((\bar\beta/\pi_p)_4 \overline{(\beta/\pi_p)_4}\bigr)^{a_p}`$. Complex conjugation gives $`(\bar\beta/\pi_p)_4 = \overline{(\beta/\bar\pi_p)_4}`$. Quartic reciprocity [IR, Ch. 9 §9, Theorem 2] turns $`(\beta/\pi_p)_4`$ and $`(\beta/\bar\pi_p)_4`$ into $`(\pi_p/\beta)_4`$ and $`(\bar\pi_p/\beta)_4`$, each times the same sign $`\pm 1`$. So
+
+```math
+\varphi(\bar\beta/\beta \bmod q) = \prod_p \overline{(p/\beta)_4}^{\,a_p} = \overline{(D/\beta)_4},
+```
+
+and both sides are multiplicative in $`\beta`$. At a split prime $`\ell = \pi\bar\pi \nmid 2D`$, Ireland and Rosen [IR, Ch. 18 §4, Theorem 5] give $`a_\ell(E_D) = \overline{(D/\pi)_4}\, \pi + (D/\pi)_4\, \bar\pi`$. At $`q \equiv 3 \pmod 4`$, $`x \mapsto -x`$ negates $`x^3 - Dx`$ and $`-1`$ is not a square, so $`a_q = 0`$; there the primary generator is $`-q`$, and $`(D/{-q})_4 = 1`$ as $`4 \mid q + 1`$. $`E_D`$ has additive reduction at 2 and at each $`p \mid n`$, so those Euler factors are 1. Hence $`L(E_D, s) = L(E_0 \otimes \varphi, s)`$. For $`E_{-D}`$, $`\overline{(-1/\beta)_4} = (-1)^{c/2} = i^c`$ at primary $`\beta = a + ci`$: at a split prime by Euler's criterion, $`(-1)^{(a^2 + c^2 - 1)/4} = (-1)^{c/2}`$, at $`-q`$ both are 1, and both sides are multiplicative. So $`L(E_{-D}, s) = L(E_2 \otimes \varphi, s)`$.
+
+**The values.** The $`\theta(\tau_n)`$ form on [gaussian-lines.md](gaussian-lines.md#the-θτ_n-form-at-even-φ) gives $`L(E_0 \otimes \varphi, 1) = \pi \lvert \vartheta_\varphi(\tau_n) \rvert^2/(4\sqrt2\, n)`$. (178) at $`b + n^2`$, with the same $`q`$, gives $`L(E_2 \otimes \varphi, 1) = \pi \lvert \vartheta_\varphi(\tau_n + \tfrac12) \rvert^2/(2\sqrt2\, n)`$.
+
+**The periods.** $`\Delta = 64D^3`$, so $`v_p(\Delta) = 3a_p`$ and $`v_2(\Delta) = 6`$, and both models are minimal. $`(x, y) \mapsto (D^{1/2}x, D^{3/4}y)`$ maps $`E_{\pm 1}(\mathbb R)`$ onto $`E_{\pm D}(\mathbb R)`$ and pulls $`dx/2y`$ back to $`D^{-1/4}\, dx/2y`$. $`E_1(\mathbb R)`$ has two components, and $`x = 1/t^2`$ on the one with $`x \ge 1`$ and $`x = -t^2`$ on the other give $`2 \int_0^1 dt/\sqrt{1 - t^4} = \varpi`$ each. $`E_{-1}(\mathbb R)`$ is connected, and $`x = t^2`$ gives $`2\int_0^\infty dt/\sqrt{1 + t^4} = \tfrac12 B(\tfrac14, \tfrac14) = \sqrt2\, \varpi`$. So $`\Omega(E_D) = 2\varpi/D^{1/4}`$ and $`\Omega(E_{-D}) = \sqrt2\, \varpi/D^{1/4}`$.
+
+With $`\theta_3(i) = \pi^{1/4}/\Gamma(\tfrac34)`$ and $`\theta_4(i) = 2^{-1/4}\theta_3(i)`$ ([Fungrim](https://fungrim.org/topic/Specific_values_of_Jacobi_theta_functions)) and $`\Gamma(\tfrac14)\Gamma(\tfrac34) = \sqrt2\, \pi`$, $`\theta_3(i)^2 = \sqrt2\, \varpi/\pi`$ and $`\theta_4(i)^2 = \varpi/\pi`$. As $`D^{1/4} \prod_p p^{(4 - a_p)/4} = n`$, the definitions of $`S`$ and $`S^+`$ in (185) give part 1.
+
+**The local data.** At $`p \mid n`$, Tate's algorithm [Silverman, Advanced Topics, IV.9.4] on $`y^2 = x^3 \mp Dx`$ stops at step 4 with type III and $`c_p = 2`$ where $`a_p = 1`$, at step 9 with type III\* and $`c_p = 2`$ where $`a_p = 3`$, and at step 6 with type $`I_0^*`$ where $`a_p = 2`$. There the cubic is $`T^3 \mp (Dp^{-2})T`$, so $`c_p = 1 + \#\{\text{roots mod } p\} = 3 + (Dp^{-2}/p)`$, as $`(-1/p) = 1`$. Over $`\mathbb Q_2`$, $`E_{\pm D} \cong E_{\pm Du^4}`$ for units $`u`$, and $`(\mathbb Z_2^\times)^4 = 1 + 16\mathbb Z_2`$. $`D \equiv 1 \pmod 4`$, so $`c_2`$ depends only on $`D \bmod 16`$. PARI's Tate algorithm gives $`c_2 = 2`$ for $`E_D`$ and $`c_2 = 1`$ for $`E_{-D}`$ at all four classes. $`D`$ is fourth-power free, so $`\lvert E_D(\mathbb Q)_{\mathrm{tors}} \rvert`$ is 4 if $`D`$ is a square and 2 otherwise, and $`\lvert E_{-D}(\mathbb Q)_{\mathrm{tors}} \rvert = 2`$ ([arXiv:1812.10415](https://arxiv.org/abs/1812.10415), Proposition 6.2). Putting these into part 1 gives part 2.
+
+**Integrality.** Where $`L(E, 1) \ne 0`$, Burungale and Flach ([arXiv:2206.09874](https://arxiv.org/abs/2206.09874), Corollary 2) prove that Ш is finite of the analytic order, and the Cassels–Tate pairing makes that order a square. Where $`L(E, 1) = 0`$, $`S = 0`$. So $`S`$ and $`S^+`$ are integers by part 2, except possibly at $`D = n^2`$ with $`\omega = 1`$. There $`\varphi = (\cdot/p)`$ and $`\vartheta_\varphi`$ is the $`\theta`$ of (3). Guo–Ye–Yin and Tunnell give $`\lvert \theta(\tau_p) \rvert = \tfrac{\theta_3(i)}{2} \lvert A - 2B \rvert p^{1/4}`$ ([congruent-hexagonal.md](congruent-hexagonal.md#law-3-up-to-sign-odd)), so $`S = (A - 2B)^2/32`$. At $`p \equiv 5 \pmod 8`$, $`\theta(\tau_p) = 0`$ ([congruent-hexagonal.md](congruent-hexagonal.md#law-3-vanishes-at-n--5-mod-8)) and $`S = 0`$. At $`p \equiv 1 \pmod 8`$, the solutions of $`x^2 + 2y^2 + 8z^2 = p`$ fall into sign orbits of 8, or of 4 where $`yz = 0`$. The orbits with $`yz = 0`$ are those of $`x^2 + 2y^2 = p`$ and of $`x^2 + 2(2z)^2 = p`$. $`p = x^2 + 2y^2`$ has one solution with $`x, y \gt 0`$, and $`y`$ is even, as $`x^2 \equiv 1 \pmod 8`$. So there are two such orbits and $`A \equiv 0 \pmod 8`$. Every orbit of $`x^2 + 2y^2 + 32z^2 = p`$ has 4 or 8 elements, so $`B \equiv 0 \pmod 4`$. Hence $`8 \mid A - 2B`$, and $`S = 2\bigl((A - 2B)/8\bigr)^2`$ is an integer.
+
+At every $`a_p`$ odd, $`k = 0`$ and $`D`$ is not a square, so $`S = Ш(E_D)`$ and $`S^+ = Ш(E_{-D})`$, squares. For $`U`$: if $`D`$ is not a square, neither is $`\bar D = \prod_p p^{4 - a_p}`$, which has the same $`k`$, as $`\bar Dp^{-2}`$ is $`Dp^{-2}`$ times a square. So $`U^2 = S\bar S = 4^k\, Ш(E_D)\, Ш(E_{\bar D})`$ is the square of an integer, or 0, and $`U`$ is real by Corollary R. If $`D = n^2`$, $`\bar\varphi = \varphi`$ and $`U = \pm S`$. $`W`$ is the same with $`E_{-D}`$ and $`E_{-\bar D}`$. ∎
+
+[twist-phases/integrality.py](twist-phases/integrality.py) checks each step, with output in [proofs_twist-phases-integrality.txt](../results/proofs_twist-phases-integrality.txt):
+
+| Step | Holds | Control, which fails |
+|---|---|---|
+| the character, at split and inert $`\beta`$ and every quartic $`\varphi`$ of eight $`n`$ | 3,642 of 3,642 | no conjugate: 0 of 1,012 |
+| Ireland–Rosen's $`a_\ell`$ at ten $`D`$ | 496 of 496 | no conjugate: 0 of 240 |
+| the periods and $`\theta_3(i)^2`$, $`\theta_4(i)^2`$ | 18 of 18 | constants swapped: 0 |
+| part 1, against PARI's $`L(1)`$ at the even $`\varphi`$ of eight $`n`$ | 48 of 48 | twice that: 0 of 22 nonzero |
+| $`c_2`$ at the four classes mod 16, every odd fourth-power-free $`D`$ below 400 | all | $`D \equiv 3 \pmod 4`$: $`c_2`$ takes 1 and 2 |
+| $`c_p`$ | 294 of 294 | $`3 - (Dp^{-2}/p)`$: 0 of 98 |
+| the torsion | 132 of 132 | |
+| $`A \equiv 0 \pmod 8`$ and $`B \equiv 0 \pmod 4`$ at the 556 primes $`p \equiv 1 \pmod 8`$ below 20,000 | 556 | $`16 \mid A - 2B`$: fails, $`A - 2B \equiv 8`$ occurs |
+
 ## What remains
 
-- **Integrality.** Nothing above makes $`S`$, $`S^+`$, $`U`$ or $`W`$ an integer. (178) and the $`\theta(\tau_n)`$ form on [gaussian-lines.md](gaussian-lines.md#the-θτ_n-form-at-even-φ) give $`L(1)`$. $`S = Ш`$ needs the real period, the Tamagawa numbers and the torsion of $`y^2 = x^3 \mp \prod_p p^{a_p}x`$, and then Burungale–Flach's Birch and Swinnerton-Dyer formula for CM curves with $`L(1) \ne 0`$ ([arXiv:2206.09874](https://arxiv.org/abs/2206.09874), Corollary 2). Then $`U^2 = SS'`$ with $`S`$ and $`S'`$ squares makes $`U`$ an integer at $`n = p`$.
 - **The congruences of $`S`$ in (24) and (25).** They fix $`S`$ with its sign, a square root of the fourth power that Corollary F gives. With $`U^2 = SS'`$ and $`(2/p)_4^2 = 1`$ at $`p \equiv 1 \pmod 8`$, the product of the two is the square of the $`U`$ congruence. Neither is proved.

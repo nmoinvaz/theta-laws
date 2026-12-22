@@ -1,0 +1,8 @@
+(C) φ(β̄/β mod π_n) = conj (D/β)₄: 3642 of 3642 (β, φ) at 8 n, split and inert β; without the conjugate (control) 0 of the 1012 where the symbol is not real
+(T) a_ℓ = conj (D/π)₄ π + (D/π)₄ π̄: 496 of 496 (D, ℓ); without the conjugate (control) 0 of 240
+(Ω) θ₃(i)² = √2ϖ/π and θ₄(i)² = ϖ/π: True; Ω(E_D) = 2ϖ/D^(1/4), Ω(E_−D) = √2ϖ/D^(1/4): 18 of 18; swapped (control) 0
+(L) L(E_D, 1)/Ω = 2^(ω−1) S, L(E_−D, 1)/Ω = 2^(ω−2) S⁺: 48 of 48 at the even φ of 8 n; twice that (control) 0 of the 22 nonzero
+(2) c₂ = 2 for E_D and 1 for E_−D at D ≡ 1, 5, 9, 13 mod 16, every odd fourth-power-free D below 400: True; at D ≡ 3 mod 4 (control) c₂ takes [1, 2]
+(p) c_p = 2 at a_p odd and 3 + (Dp⁻²/p) at a_p = 2: 294 of 294; 3 − (Dp⁻²/p) (control) 0 of 98
+(t) |E_D(Q)_tors| = 4 at D square and 2 otherwise, |E_−D(Q)_tors| = 2: 132 of 132
+(8) A ≡ 0 mod 8 and B ≡ 0 mod 4 at the 556 primes p ≡ 1 mod 8 below 20,000: 556; 16 | A − 2B (control) fails: A − 2B mod 16 takes [0, 8]
