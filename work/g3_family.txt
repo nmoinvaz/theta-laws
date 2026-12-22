@@ -1,0 +1,5 @@
+d = 11: 9 pairs, 99 twists, pairs with more than one rank over n: 0; ranks [0, 2]
+d = 19: 10 pairs, 110 twists, pairs with more than one rank over n: 0; ranks [0, 2]
+d = 43: 7 pairs, 77 twists, pairs with more than one rank over n: 0; ranks [0, 2, 4]
+d = 67: 7 pairs, 77 twists, pairs with more than one rank over n: 0; ranks [0, 2]
+d = 163: 14 pairs, 126 twists, pairs with more than one rank over n: 0; ranks [0, 2]

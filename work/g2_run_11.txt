@@ -1,0 +1,10 @@
+11 rank-2 q: [13, 19, 29, 41, 61, 73, 127, 167, 193]
+11 {'q': 13, 'ok': True, 'rank': 5, 'nels': 7, 'nbasis': 11, 'used': 110, 'secs': 2.327765703201294, 'kappa': 1, 'ker': 3, 'agree': True, 'cyc': []}
+11 {'q': 19, 'ok': True, 'rank': 5, 'nels': 7, 'nbasis': 11, 'used': 110, 'secs': 2.3430709838867188, 'kappa': 0, 'ker': 3, 'agree': True, 'cyc': []}
+11 {'q': 29, 'ok': True, 'rank': 5, 'nels': 7, 'nbasis': 11, 'used': 110, 'secs': 2.5363709926605225, 'kappa': 0, 'ker': 3, 'agree': True, 'cyc': []}
+11 {'q': 41, 'ok': True, 'rank': 5, 'nels': 7, 'nbasis': 11, 'used': 110, 'secs': 2.413998603820801, 'kappa': 1, 'ker': 3, 'agree': True, 'cyc': []}
+11 {'q': 61, 'ok': True, 'rank': 5, 'nels': 7, 'nbasis': 11, 'used': 110, 'secs': 2.5921876430511475, 'kappa': 1, 'ker': 3, 'agree': True, 'cyc': []}
+11 {'q': 73, 'ok': True, 'rank': 5, 'nels': 7, 'nbasis': 11, 'used': 110, 'secs': 2.5574653148651123, 'kappa': 1, 'ker': 3, 'agree': True, 'cyc': []}
+11 {'q': 127, 'ok': True, 'rank': 5, 'nels': 7, 'nbasis': 11, 'used': 110, 'secs': 2.5403048992156982, 'kappa': 1, 'ker': 3, 'agree': True, 'cyc': []}
+11 {'q': 167, 'ok': True, 'rank': 5, 'nels': 7, 'nbasis': 11, 'used': 110, 'secs': 2.7760133743286133, 'kappa': 0, 'ker': 3, 'agree': True, 'cyc': []}
+11 {'q': 193, 'ok': True, 'rank': 5, 'nels': 7, 'nbasis': 11, 'used': 110, 'secs': 2.9985711574554443, 'kappa': 0, 'ker': 3, 'agree': True, 'cyc': []}

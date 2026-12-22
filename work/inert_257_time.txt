@@ -1,0 +1,2 @@
+nice -n 10 uv run --with numpy --with sympy --with cypari2 python  --X 5000    305.69s user 10.14s system 259% cpu 2:01.80 total
+finished

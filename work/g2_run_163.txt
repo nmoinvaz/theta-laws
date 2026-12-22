@@ -1,0 +1,14 @@
+163 rank-2 q: [5, 11, 23, 67, 79, 89, 103, 107, 127, 139, 149, 157, 181]
+163 {'q': 5, 'ok': True, 'rank': 6, 'nels': 9, 'nbasis': 13, 'used': 110, 'secs': 2.7492921352386475, 'kappa': 0, 'ker': 4, 'agree': True, 'cyc': []}
+163 {'q': 11, 'ok': True, 'rank': 6, 'nels': 9, 'nbasis': 13, 'used': 110, 'secs': 2.7652549743652344, 'kappa': 0, 'ker': 4, 'agree': True, 'cyc': []}
+163 {'q': 23, 'ok': True, 'rank': 6, 'nels': 9, 'nbasis': 13, 'used': 110, 'secs': 2.7074432373046875, 'kappa': 1, 'ker': 4, 'agree': True, 'cyc': []}
+163 {'q': 67, 'ok': True, 'rank': 6, 'nels': 9, 'nbasis': 13, 'used': 110, 'secs': 2.7528226375579834, 'kappa': 1, 'ker': 4, 'agree': True, 'cyc': []}
+163 {'q': 79, 'ok': True, 'rank': 6, 'nels': 9, 'nbasis': 13, 'used': 110, 'secs': 2.8134703636169434, 'kappa': 0, 'ker': 4, 'agree': True, 'cyc': []}
+163 {'q': 89, 'ok': True, 'rank': 6, 'nels': 9, 'nbasis': 13, 'used': 110, 'secs': 2.716736316680908, 'kappa': 1, 'ker': 4, 'agree': True, 'cyc': []}
+163 {'q': 103, 'ok': True, 'rank': 6, 'nels': 9, 'nbasis': 13, 'used': 110, 'secs': 2.8775947093963623, 'kappa': 1, 'ker': 4, 'agree': True, 'cyc': []}
+163 {'q': 107, 'ok': True, 'rank': 6, 'nels': 9, 'nbasis': 13, 'used': 110, 'secs': 2.9212019443511963, 'kappa': 0, 'ker': 4, 'agree': True, 'cyc': []}
+163 {'q': 127, 'ok': True, 'rank': 6, 'nels': 9, 'nbasis': 13, 'used': 110, 'secs': 2.9983081817626953, 'kappa': 1, 'ker': 4, 'agree': True, 'cyc': []}
+163 {'q': 139, 'ok': True, 'rank': 6, 'nels': 9, 'nbasis': 13, 'used': 110, 'secs': 2.7956082820892334, 'kappa': 0, 'ker': 4, 'agree': True, 'cyc': []}
+163 {'q': 149, 'ok': True, 'rank': 6, 'nels': 9, 'nbasis': 13, 'used': 110, 'secs': 2.8770503997802734, 'kappa': 1, 'ker': 4, 'agree': True, 'cyc': []}
+163 {'q': 157, 'ok': True, 'rank': 6, 'nels': 9, 'nbasis': 13, 'used': 110, 'secs': 2.8298027515411377, 'kappa': 0, 'ker': 4, 'agree': True, 'cyc': []}
+163 {'q': 181, 'ok': True, 'rank': 6, 'nels': 9, 'nbasis': 13, 'used': 110, 'secs': 2.8187499046325684, 'kappa': 0, 'ker': 4, 'agree': True, 'cyc': []}

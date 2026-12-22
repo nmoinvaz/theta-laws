@@ -1,0 +1,2 @@
+d = 163: dim of the cell Selmer group a = 2; 11 inert q <= 500, 55 pairs; rule failures 0; (v, predicted, ellrank r2+s) counts [((0, 2, 2), 29), ((0, 4, 4), 26)]
+d = 43: dim of the cell Selmer group a = 2; 9 inert q <= 500, 36 pairs; rule failures 0; (v, predicted, ellrank r2+s) counts [((0, 2, 2), 22), ((0, 4, 4), 14)]
