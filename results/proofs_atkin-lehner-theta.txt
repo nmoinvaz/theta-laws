@@ -1,0 +1,8 @@
+# Part 0: the Gauss sum at every odd n below 700
+Gauss sum at 350 of 350 n, every a; control ε_n = 1 at 175
+# Part 1: N ≡ 3 mod 4 squarefree below 700, every m | N, every class, at a random z
+Theorem AL at 3309 of 3309 classes, 357 pairs (N, m); controls: without χ_m at 2289, θ_Q at 0 of 1908, +i at 0
+# Part 2: the six fields, N of one prime or two below 3,000, every m | N, every class
+(236) with F from Lemma H at 1908 of 1908 pairs (N, m); control ψ(𝔪̄) at 0; (233) pairing at 387 of 387; 5 N where every term vanishes skipped
+# Part 3: q ≡ 3 mod 4 prime below 200, N of one prime below 120 or two below 600, X = Y
+(250): λ = χ_(−N)(−B) λ₀ at 314 of 314 points; control λ₀ at 132
