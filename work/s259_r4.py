@@ -134,7 +134,7 @@ def main(d, q1, q2):
 
     def coord(c):
         n = rep[c]
-        return (int(n % 4 == 3), int(n % 8 in (3, 5)), int(c[1] < 0), int(c[2] < 0))
+        return (int(n % 4 == 3), int(n % 8 in (3, 5)), int(int(c[1]) < 0), int(int(c[2]) < 0))
     aff = 0
     for pr in itertools.combinations(range(4), 2):
         pts = [(coord(c), M[pr]) for c, M in Mc.items()]
