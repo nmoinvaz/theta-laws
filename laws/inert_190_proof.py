@@ -21,7 +21,7 @@ eigenspace of T(3) = a₃ and T(5) = a₅ in M_2(Γ0(2d²)), and the eigenform a
 weight 3/2 computation. Step symbols checks the plus modular symbols against mfinit at d = 11 and 19.
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_190_proof.py --d 11 [--q 7]
-       [--step counts|hecke|classes|mftime|symbols]
+       [--step counts|hecke|classes|mftime|symbols|u4]
 """
 
 import argparse
@@ -540,6 +540,26 @@ def step_symbols(pari, ds=(11, 19)):
     done("symbols", t0)
 
 
+def step_u4(pari, ds=(11, 19)):
+    """U(4) maps S_3/2(Γ0(4d²)) into itself, as the lemma of proofs/inert-190.md says: the coefficients a(4n) of the
+    PARI basis lie in its span to m = Sturm bound of Γ0(16d²) + 1; U(2), which only maps into level 8d², does not"""
+    t0 = time.time()
+    for d in ds:
+        mf = pari.mfinit([4 * d * d, pari("3/2")], 1)
+        dim, B = int(pari.mfdim(mf)), sturm(16 * d * d) + 1
+        C = pari.mfcoefs(mf, 4 * B)
+        base = pari.matrix(B + 1, dim, [C[n, j] for n in range(B + 1) for j in range(dim)])
+        ranks = []
+        for m in (4, 2):
+            img = pari.matrix(B + 1, dim, [C[m * n, j] for n in range(B + 1) for j in range(dim)])
+            ranks.append(int(pari.matrank(pari.concat(base, img))))
+        assert ranks[0] == dim and ranks[1] > dim
+        print(f"u4: d = {d}: dim S_3/2(Γ0({4 * d * d})) = {dim}; with the images under U(4) to m = {B}, past the Sturm "
+              f"bound of Γ0({16 * d * d}), the rank is {ranks[0]}; control, with the images under U(2): {ranks[1]}",
+              flush=True)
+    done("u4", t0)
+
+
 def step_mftime(pari, ds):
     """mfinit([4d², 3/2], 1) at small d, and the time and memory it would take at 4·43²"""
     t00, pts = time.time(), []
@@ -654,7 +674,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--d", type=int, default=11, choices=(11, 19, 43, 67, 163))
     ap.add_argument("--q", type=int)
-    ap.add_argument("--step", choices=("counts", "hecke", "classes", "mftime", "symbols"))
+    ap.add_argument("--step", choices=("counts", "hecke", "classes", "mftime", "symbols", "u4"))
     a = ap.parse_args()
     pari = cypari2.Pari()
     pari.allocatemem(4 * 10 ** 9)
@@ -663,6 +683,8 @@ def main():
         step_mftime(pari, (11, 19, 23))
     if a.step == "symbols":
         step_symbols(pari)
+    if a.step == "u4":
+        step_u4(pari)
     if a.step in (None, "counts"):
         step_counts(pari, a.d, a.q or AUX[a.d])
     if a.step in (None, "hecke"):

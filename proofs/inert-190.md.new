@@ -1,6 +1,6 @@
-# Proof: the weighted counts where 2 is inert, law (190) at d = 11 and 19, and its steps at 43, 67 and 163
+# Proof: the weighted counts where 2 is inert, law (190) at d = 11, 19, 43 and 67, and the level at 163
 
-The statement is on [inert-2.md](../docs/inert-2.md), and the notation is on [notation.md](../docs/notation.md). The finite steps are in [inert_190_proof.py](../laws/inert_190_proof.py), output in [inert_190_proof.txt](../results/inert_190_proof.txt).
+The statement is on [inert-2.md](../docs/inert-2.md), and the notation is on [notation.md](../docs/notation.md). The finite steps are in [inert_190_proof.py](../laws/inert_190_proof.py), output in [inert_190_proof.txt](../results/inert_190_proof.txt), and those of the level $`4d^2`$ in [inert_190_level.py](../laws/inert_190_level.py).
 
 Let $`d = 11`$, $`K = \mathbb Q(\sqrt{-11})`$, $`E = [0, -1, 1, -7, 10]`$ the curve of conductor 121 with CM by $`\mathcal O_K`$, $`f`$ its newform and $`\Omega`$ its real period. Let $`g_\pm \in S_{3/2}(\Gamma_0(484))`$ be the forms of Kohnen's plus space that [inert_weighted.py](../laws/inert_weighted.py) builds from PARI's basis, with the eigenvalues of $`E`$ and supported on $`(-m/11) = \pm 1`$. The claim has two parts:
 
@@ -30,7 +30,7 @@ by quadratic reciprocity, as $`7 \equiv 11 \equiv 3 \pmod 4`$. Both forms give $
 
 ## Step 2: the counts are $`g_\pm`$
 
-$`H_+ = -\tfrac14 \Theta_{w_+} \vert U(7) - g_+`$ and $`H_- = \tfrac12 \Theta_{w_-} \vert U(7) - g_-`$ lie in $`M_{3/2}(\Gamma_0(N_0))`$, as $`484 \mid N_0`$. $`H^4`$ has weight 6 and trivial character, so by Sturm's theorem $`H = 0`$ once its first coefficients vanish past $`\tfrac18 [\mathrm{SL}_2(\mathbb Z) : \Gamma_0(N_0)] = 5{,}544`$. The script finds $`H_\pm(m) = 0`$ at every $`m \le 5{,}545`$.
+$`H_+ = -\tfrac14 \Theta_{w_+} \vert U(7) - g_+`$ and $`H_- = \tfrac12 \Theta_{w_-} \vert U(7) - g_-`$ lie in $`M_{3/2}(\Gamma_0(N_0))`$, as $`484 \mid N_0`$. $`H^4`$ has weight 6 and character $`(-1/\cdot)`$, as $`\theta^{12}`$ has that multiplier, so by Sturm's theorem $`H = 0`$ once its first coefficients vanish past $`\tfrac18 [\mathrm{SL}_2(\mathbb Z) : \Gamma_0(N_0)] = 5{,}544`$. The script finds $`H_\pm(m) = 0`$ at every $`m \le 5{,}545`$.
 
 ## Step 3: the eigenvalues of $`g_\pm`$ at every prime
 
@@ -281,7 +281,7 @@ At $`d = 67`$, with $`c_+ = 4`$ and $`c_- = 2`$:
 
 *Proof.* Let $`\gamma = \left(\begin{smallmatrix} a & b \\ c & \delta \end{smallmatrix}\right) \in \Gamma_0(4N)`$ with $`c > 0`$, and $`F = f \vert U(4) = \tfrac14 \sum_{j=0}^{3} f((z + j)/4)`$. For each $`j`$ let $`j' \in \{0, \dots, 3\}`$ with $`a j' \equiv b + j\delta \pmod 4`$; $`j \mapsto j'`$ is a bijection, as $`\delta`$ is odd. Then $`\gamma'_j = \left(\begin{smallmatrix} a + jc & b' \\ 4c & \delta - c j' \end{smallmatrix}\right)`$ with $`4b' = b + j\delta - (a + jc) j'`$ has determinant 1, lies in $`\Gamma_0(4N)`$, and $`(\gamma z + j)/4 = \gamma'_j ((z + j')/4)`$. With $`w = (z + j')/4`$, $`4c\, w + \delta' = cz + \delta`$ for $`\delta' = \delta - cj'`$. As $`4 \mid c`$, $`\delta' \equiv \delta \pmod c`$, so $`\varepsilon_{\delta'} = \varepsilon_\delta`$ and $`(4c/\delta') = (c/\delta') = (c/\delta)`$, the symbol $`(c/\cdot)`$ being even and periodic mod $`c`$ for $`c > 0`$ with $`4 \mid c`$. So $`j(\gamma'_j, w) = j(\gamma, z)`$ and $`f((\gamma z + j)/4) = j(\gamma, z)^3 f((z + j')/4)`$. Summing over $`j`$ gives $`F(\gamma z) = j(\gamma, z)^3 F(z)`$. For $`c = 0`$ it is the translation invariance of $`F`$. The expansions of $`F`$ at the cusps are combinations of those of $`f`$. $`\square`$
 
-$`U(4)`$ commutes with $`T(p^2)`$ for odd $`p`$, as $`(-4n/p) = (-n/p)`$. At $`d = 11`$ PARI's $`S_{3/2}(\Gamma_0(484))`$ is mapped into itself by $`U(4)`$ (rank test to $`m = 400`$, past the Sturm bound 396 of $`\Gamma_0(1936)`$), as the lemma says.
+$`U(4)`$ commutes with $`T(p^2)`$ for odd $`p`$, as $`(-4n/p) = (-n/p)`$. Step `u4` confirms the lemma on PARI's $`S_{3/2}(\Gamma_0(4d^2))`$: at $`d = 11`$ and 19 the images under $`U(4)`$ lie in the span of the basis to $`m = 397`$ and $`1{,}141`$, past the Sturm bounds of $`\Gamma_0(16d^2)`$, while those under $`U(2)`$ do not (control).
 
 | step at $`d = 43`$ | status | time | peak memory |
 |---|---|---|---|
@@ -304,8 +304,10 @@ The level holds at $`d = 163`$ too: `inert_190_level.py --d 163` checks all 2,30
 ## What the proof rests on
 
 - Shimura's Proposition 2.1 and Main Theorem, Niwa's level, Sturm's theorem and Waldspurger's Corollaire 2, all published.
-- PARI's Hecke matrices on $`S_{3/2}(\Gamma_0(4d^2))`$ and $`M_2(\Gamma_0(2d^2))`$, its basis for $`g_\pm`$, and the normalization of its modular symbols, which the script confirms against $`L`$-values.
-- At $`d = 43`$, 67 and 163 the proof also rests on the level $`4d^2`$ of the counts, which is not proved; see the sections above.
-- The proof covers the auxiliary prime 7 of the table at $`d = 11`$, and 3 at $`d = 19`$. Step 1 needs $`q \equiv 3 \pmod 4`$, for the character; the other steps do not involve $`q`$.
+- At $`d = 43`$ and 67, Borcherds' Theorem 4.1 and Strömberg's Lemma 5.13 for the level $`4d^2`$ of the counts, with the exact checks of `inert_190_level.py`.
+- PARI's Hecke matrices on $`S_{3/2}(\Gamma_0(4d^2))`$ at $`d = 11`$ and 19 and on $`M_2(\Gamma_0(2d^2))`$ at 11, 19 and 43, its basis for $`g_\pm`$ at 11 and 19, and the normalization of its modular symbols, which the script confirms against $`L`$-values.
+- At $`d = 67`$ the weight 2 eigenspace rests on PARI's plus modular symbols and on the Eichler–Shimura isomorphism as stated by Stein, with the data of step `symbols` linking PARI's cuspidal plus symbols to $`S_2`$. That is the one part of the proof at 67 that is not a theorem or an exact computation on the space itself.
+- At $`d = 43`$ and 67 the combinations $`G_\pm`$ are defined by the kernel of $`T(9) - a_3`$ and $`T(25) - a_5`$ on the counts. Their equality with the $`g_\pm`$ of `inert_weighted.py` to $`m = 1{,}000`$ is data, and is not used in the proof.
+- The proof covers the auxiliary prime 7 of the table at $`d = 11`$, 43 and 67, and 3 at $`d = 19`$. Step 1 needs $`q \equiv 3 \pmod 4`$, for the character; the other steps do not involve $`q`$.
 
-Mao, Rodriguez Villegas and Tornaría state the modularity of such weighted theta series at prime level and defer its proof; Step 1 proves it here from Shimura's formula.
+Mao, Rodriguez Villegas and Tornaría state the modularity of such weighted theta series at prime level and defer its proof; Step 1 proves it here from Shimura's formula, and the level $`4d^2`$ they state for them (arXiv math/0606762, §3.3) from the Weil representation.

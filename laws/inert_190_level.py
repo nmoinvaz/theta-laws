@@ -28,7 +28,7 @@ import time
 import cypari2
 import numpy as np
 
-from inert_190_proof import AUX, COMBOS, done, level, solved, sublattice
+from inert_190_proof import AUX, COMBOS, done, level, sublattice
 from inert_weighted import EXPLICIT, counts, genus, gram, isotropic, legendre, points, unit_form
 
 
@@ -113,6 +113,17 @@ def controls(pari, d, q, G, v):
                  for kind, flip in (("cone", None), ("omega", 0), ("linear", None)))
 
 
+FORMS_19_Q3 = [
+    ([[18, -8, -6], [-8, 88, 28], [-6, 28, 154]], (18, 11, 13), (1, 0, 0)),
+    ([[10, -2, -4], [-2, 122, 16], [-4, 16, 184]], (10, 17, 15), (1, 0, 1)),
+    ([[8, -4, -4], [-4, 154, -36], [-4, -36, 192]], (8, 15, 15), (0, 0, 1)),
+    ([[58, -8, -6], [-8, 64, -28], [-6, -28, 74]], (1, 11, 13), (1, 0, 1)),
+    ([[42, -2, -14], [-2, 58, 26], [-14, 26, 106]], (4, 17, 5), (1, 0, 0)),
+    ([[42, -16, -14], [-16, 64, -20], [-14, -20, 106]], (4, 3, 5), (1, 0, 0)),
+    ([[24, -4, -4], [-4, 26, -12], [-4, -12, 368]], (5, 15, 15), (1, 0, 0)),
+    ([[16, -4, -4], [-4, 58, 20], [-4, 20, 248]], (16, 15, 15), (1, 1, 0)),
+]
+
 ROWS, CLASSES = {}, {}
 
 
@@ -129,16 +140,19 @@ def proof_rows(pari, d, q):
 
 
 def proof_rows_(pari, d, q):
-    """(G, μ, v) of the forms in the proof's combinations; at d = 163 the first classes of the genus, as the
-    combinations are found in inert_190_proof.py by a 16 minute run"""
+    """(G, μ, v) of the forms in the proof's combinations: FORMS_19_Q3 are those of `solved` in inert_190_proof.py
+    (867 s); at d = 163 the first classes of the genus, as the combinations are found in inert_190_proof.py by a
+    16 minute run"""
     if d in EXPLICIT and EXPLICIT[d]["q"] == q:
         rows = [r for cls in (1, -1) for r in EXPLICIT[d]["forms"][cls]]
+    elif (d, q) == (19, 3):
+        return FORMS_19_Q3
     elif d in COMBOS:
         rows = [r for cls in (1, -1) for r in COMBOS[d][cls]]
     elif d == 163:
         return [(G, unit_form(G, d), isotropic(G, q)) for G in classes(pari, d)[:20]]
     else:
-        rows = [r for cls in (1, -1) for r in solved(pari, d, q)[cls]]
+        raise ValueError((d, q))
     return [r[:3] for r in rows]
 
 
@@ -209,8 +223,12 @@ def step_numeric(pari, d, q):
     gz = (a * z + b) / (c * z + delta)
     top = int(5.2 * c)
     rows = proof_rows(pari, d, q)
-    for G, mu, v in ([rows[0], rows[-1]] if len(rows) > 1 else rows):
-        numeric_form(pari, d, q, G, mu, v, z, gz, top, c, (a, b, delta))
+    tested = 0
+    for G, mu, v in [rows[0]] + rows[:0:-1]:
+        tested += numeric_form(pari, d, q, G, mu, v, z, gz, top, c, (a, b, delta))
+        if tested == min(2, len(rows)):
+            break
+    assert tested
     done("numeric", t0)
 
 
@@ -219,6 +237,9 @@ def numeric_form(pari, d, q, G, mu, v, z, gz, top, c, gamma):
     print(f"numeric: d = {d}, q = {q}, γ = ({gamma[0]} {gamma[1]}; {c} {gamma[2]}), z = {z:.3e}, γz = {gz:.3e}, series "
           f"to m = {top}, {len(X)} lattice points, G = {G}", flush=True)
     res = {}
+    if not weighted_counts(X, G, mu, d, q, table(G, v, q)[1], top).any():
+        print("  the counts of this class are zero: skipped", flush=True)
+        return False
     for name, kind, flip in (("ω", "omega", None), ("(⟨u, x⟩/q) on the cone", "linear", None),
                              ("ω, one sign changed", "omega", 0)):
         P, w = table(G, v, q, kind, flip)
@@ -232,6 +253,7 @@ def numeric_form(pari, d, q, G, mu, v, z, gz, top, c, gamma):
         res[name] = ratio
         print(f"  {name}: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = {ratio:.12f}   (|F(z)| = {abs(Fz):.4g})", flush=True)
     assert abs(res["ω"] - 1) < 1e-8 and all(abs(r - 1) > 1e-3 for k, r in res.items() if k != "ω")
+    return True
 
 
 def main():
