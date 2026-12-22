@@ -254,8 +254,34 @@ def law_family(pari, d, Lpol, Lnf, L0, a4, a6, data, label, coord, delta, primes
     for pr in prs:
         vecs2[pr] = {p: vecs[pr][p] ^ (sum(lin[pr][k] * delta(p)[k] for k in range(nco)) % 2) for p in primes}
     M = dict(Mc[base])
-    return dict(xs=xs, ent=ent, vecs=vecs2, M=M, classes=classes, Mc=Mc, multi=multi, nok=nok, nent=nent,
+    return dict(xs=xs, ent=ent, vecs=vecs2, lin=lin, M=M, classes=classes, Mc=Mc, multi=multi, nok=nok, nent=nent,
                 options=[ent[pr][1] for pr in prs], nclasses=len(classes), nsel=len(sel))
+
+
+def poly_check(pari, res, label_chars, primes, show):
+    """r = 2: α' = α · u with u ∈ ⟨−1, 2, q1*, q2*⟩ the product of the characters of the correction. P is the degree
+    12 field of F(√α'); at the primes p of the data, P mod p is two sextics where the symbol is 1, four cubics if 0"""
+    pr = (0, 1)
+    F, els, c = res["ent"][pr][2]
+    u = 1
+    for k, base in enumerate(label_chars):
+        if res["lin"][pr][k]:
+            u *= base
+    al = combine(pari, F, els, c)
+    al = pari.lift(pari.Mod(al * u, F.nf_get_pol()))
+    w = pari("w")
+    Fw = pari.bnfinit(pari.subst(F.nf_get_pol(), "x", w), 1)
+    P = pari.polredabs(pari.rnfequation(Fw, pari("y") ** 2 - pari.subst(al, "x", w)))
+    disc = int(pari.poldisc(P))
+    seen = bad = 0
+    for p in primes:
+        if disc % p == 0:
+            continue
+        degs = sorted(int(pari.poldegree(f)) for f in pari.factormod(P, p)[0])
+        assert degs in ([3, 3, 3, 3], [6, 6]), (p, degs)
+        seen += 1
+        bad += (degs == [6, 6]) != bool(res["vecs"][pr][p])
+    return P if show else None, int(pari.poldegree(P)), seen, bad
 
 
 def check_law(data, vecs, M, r):
@@ -313,12 +339,19 @@ def run_pair(pari, pool, d, E, a4, a6, Lpol, Lnf, L0, ns, q1, q2, r, tag, prev):
         if all(p in pv[prs[0]] for p in primes) and list(pv) == prs:
             ctrl["N_p of the previous pair"] = check_law(data, pv, res["M"], r)
     hist = {k: sum(1 for s in data.values() if s == k) for k in (0, 2, 4)}
+    pol = ""
+    if r == 2:
+        chars = (-1, 2, q1 if q1 % 4 == 1 else -q1, q2 if q2 % 4 == 1 else -q2)
+        P, deg, seen, pbad = poly_check(pari, res, chars, primes, prev is None and tag == "dev")
+        assert pbad == 0
+        pol = f"; P of degree {deg} cuts out 𝒮 at {seen} primes, failures {pbad}"
+        pol += f", P = {P}" if P is not None else ""
     print(f"  {tag} d = {d}, q = ({q1}, {q2}): r = {r}, {len(data)} twists, rank r₂ + s = {r} at all: {rank_bad == 0}, "
           f"s hist {hist}, ellrank fallbacks {fb}; s constant on {ncon} of {ncl} classes of 10 or more twists; "
           f"additive [s = r] {add_r[0]}, [s/2] {add_h[0]} ({add_r[1]} twists, {add_r[2]} primes); options "
           f"{res['options']}; classes with one M_c {res['nclasses'] - res['multi']} of {res['nclasses']}, entries "
           f"affine in the class {res['nok']} of {res['nent']}; M = {[v for v in res['M'].values()]}, law failures "
-          f"{bad}; controls fail at {ctrl}; {time.time() - t0:.0f} s", flush=True)
+          f"{bad}{pol}; controls fail at {ctrl}; {time.time() - t0:.0f} s", flush=True)
     assert rank_bad == 0 and bad == 0 and res["multi"] == 0 and res["nok"] == res["nent"] and ncon == 0
     assert (add_r[0] and add_h[0]) if r == 2 else not (add_r[0] or add_h[0])
     assert ctrl["N_p dropped"] > 0 and ctrl["one entry changed"] > 0
@@ -352,14 +385,15 @@ def pair_section(d, workers, nmax, t0):
     Lnf = pari.nfinit(Lpol)
     L0 = pari.bnfinit(Lpol, 1)
     dev, fresh = pick_pairs(pari, d, 300)
-    ns = family_ns(pari, E, d, nmax)
-    print(f"pairs, d = {d}: family n ≤ {nmax}: {len(ns)} values; development pairs (explored first) "
+    nss = {2: family_ns(pari, E, d, nmax), 4: family_ns(pari, E, d, 2 * nmax)}
+    print(f"pairs, d = {d}: family n ≤ {nmax} ({len(nss[2])} values) for r = 2, n ≤ {2 * nmax} ({len(nss[4])} values) "
+          f"for r = 4; development pairs (explored first) "
           f"{[(p[1], p[2], p[3]) for p in dev]}, fresh pairs {[(p[1], p[2], p[3]) for p in fresh]}", flush=True)
     with get_context("spawn").Pool(workers, initializer=I.init, initargs=(d, 7 * 10 ** 8)) as pool:
         prev = {2: None, 4: None}
         for tag, lst in (("dev", dev), ("fresh", fresh)):
             for _, x, y, r, v, c in lst:
-                prev[r] = run_pair(pari, pool, d, E, a4, a6, Lpol, Lnf, L0, ns, x, y, r, tag, prev[r])[:2]
+                prev[r] = run_pair(pari, pool, d, E, a4, a6, Lpol, Lnf, L0, nss[r], x, y, r, tag, prev[r])[:2]
     print(f"d = {d} pairs done, {time.time() - t0:.0f} s", flush=True)
 
 
