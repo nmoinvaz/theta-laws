@@ -113,7 +113,16 @@ With BSD, (190) gives the order of Ш at every imaginary twist with $`L \ne 0`$.
 - The power of 2 is BSD's other terms. $`E^{(-m)}`$ has no torsion, $`c_2 = 1`$ and $`c_d = 2`$, and $`\sqrt{dm}\, \Omega(E^{(-m)})/\Omega`$ is 2 if $`8 \mid m`$ and 1 otherwise. At odd $`p \mid m`$, $`c_p`$ is 2 where $`p`$ is inert, and where it splits 4 or 1 as $`a_p`$ is even or odd. $`E[2] \cong \mathcal O_K/2`$, so the 2-division field is an $`S_3`$ field that holds $`K`$.
 - [inert-254.md](../proofs/inert-254.md) proves (254) at $`d = 11`$ and 19 from (190), the BSD formula of [Burungale and Flach](https://arxiv.org/abs/2206.09874) and Tate's algorithm.
 - [Coates, Kim, Liang and Zhao](https://arxiv.org/abs/1303.5218) prove $`v_2 \ge r(m)`$ at $`d = 11`$, their (20), for $`m \equiv 3 \pmod 4`$ with every split prime of $`m`$ special, where $`r(m)`$ counts the primes of $`K`$ over $`m`$. From their Table II they guess $`r(m) + 1`$. At such $`m`$, $`r(m) = I(m) + 2s(m)`$, so (254) gives $`v_2 = r(m) + 1 + v_2(\#Ш)`$: their guess, exact where Ш is odd. [Zhai](https://arxiv.org/abs/2102.11798) bounds $`v_2`$ below at $`M \equiv 1 \pmod 4`$, and [Kezuka and Li](https://arxiv.org/abs/2305.08689) find it for Gross's curves where 2 splits. No source found gives (254).
-- [inert_sha.py](../laws/inert_sha.py) computes $`g_\pm(m)`$ at every $`m \le X`$ at once, from a split of each form of (190) as $`AQ = U^2 + cB(y, z)`$. At $`d = 11`$ and $`m \le 10^7`$, of conductor $`121m^2`$ up to $`1.2 \cdot 10^{16}`$, there are 2,786,324 fundamental $`-m`$, and $`L = 0`$ at 112,030. At the other 2,674,294, $`2^{1 + I + 2s}`$ divides $`c_\pm g_\pm^2`$, Ш is odd at 1,609,974, and $`\#Ш = 1`$ at 221,763. Without $`s`$, the control, the divisibility holds and is weaker. With every odd prime of $`m`$ in $`I`$, it holds at 1,320,313. At $`d = 19`$ and $`m \le 10^6`$ the divisibility holds at all 273,776 with $`L \ne 0`$.
+- [inert_sha.py](../laws/inert_sha.py) computes $`g_\pm(m)`$ at every $`m \le X`$ at once, from a split of each form of (190) as $`AQ = U^2 + cB(y, z)`$. At $`d \ge 43`$, $`g_\pm`$ is the combination of the class counts of the genus that $`T(9)`$ and $`T(25)`$ multiply by $`a_3`$ and $`a_5`$, from 17 and 33 forms at 43, 43 and 85 at 67, and 267 and 533 at 163, each split after a change of coordinates. At 43 and 67, $`T(9)`$ and $`T(25)`$ act on $`g_\pm`$ as $`a_3`$ and $`a_5`$ past the Sturm bounds 79,464 and 191,352 of the level of the counts, so $`g_\pm`$ is an eigenform of both there. $`2^{1 + I + 2s}`$ divides $`c_\pm g_\pm^2`$ at every twist with $`L \ne 0`$, of conductor up to $`1.2 \cdot 10^{16}`$ at $`d = 11`$. Without $`s`$, the control, the divisibility holds and is weaker. With every odd prime of $`m`$ in $`I`$, it holds at 1,320,313 at $`d = 11`$.
+
+| $`d`$ | $`m \le`$ | fundamental $`-m`$ | $`L = 0`$ | (254) | Ш odd | $`\#Ш = 1`$ |
+|---|---|---|---|---|---|---|
+| 11 | $`10^7`$ | 2,786,324 | 112,030 | 2,674,294 | 1,609,974 | 221,763 |
+| 19 | $`10^6`$ | 288,769 | 14,993 | 273,776 | 165,085 | 31,265 |
+| 43 | $`2 \cdot 10^6`$ | 594,107 | 23,024 | 571,083 | 289,091 | 38,926 |
+| 67 | $`5 \cdot 10^6`$ | 1,497,453 | 36,881 | 1,460,572 | 868,798 | 73,792 |
+| 163 | $`10^6`$ | 302,113 | 6,644 | 295,469 | 137,037 | 9,864 |
+
 - Against PARI's BSD quotient at every twist with $`g_\pm \ne 0`$:
 
 | $`d`$ | $`m \le`$ | twists | (254) | without $`s`$ | every odd prime in $`I`$ |
@@ -125,41 +134,9 @@ With BSD, (190) gives the order of Ш at every imaginary twist with $`L \ne 0`$.
 | 163 | 1,200 | 343 | 343 | 326 | 228 |
 
 - BSD's other terms hold at every fundamental $`-m`$ with $`m \le 20{,}000`$ at $`d = 11`$, 7,500 at 19, and the ranges above at 43, 67 and 163, in all 16 classes of $`\mathbb Q_2^\times/\square \times \mathbb Q_d^\times/\square`$.
-- The share of twists with $`L = 0`$ rises with $`k`$: at $`d = 11`$ and $`m \le 10^7`$ it is 2.1%, 5.0%, 9.0% and 14.5% at $`k = 0`$ to 3. Where $`L \ne 0`$, $`\sqrt{dm}\, L/\Omega \ge 2^{1 + I + 2s}`$. In the model of [Conrey, Keating, Rubinstein and Snaith](https://arxiv.org/abs/math/0012043), $`L`$ vanishes where a continuous value falls below the least nonzero one, with chance about $`2^{(I + 2s)/2}\, m^{-1/4}`$ up to a power of $`\log m`$. So each inert prime should multiply the share by $`\sqrt2`$, and each split prime with $`a_p`$ even by 2. At $`d = 11`$ and $`m`$ from $`10^6`$ to $`10^7`$, the share over $`m^{-1/4}`$, against $`(I, s) = (1, 0)`$:
-
-| $`(I, s)`$ | (2, 0) | (3, 0) | (0, 1) | (1, 1) | (2, 1) | (1, 2) |
-|---|---|---|---|---|---|---|
-| measured | 1.47 | 1.98 | 1.63 | 2.29 | 3.08 | 4.40 |
-| $`2^{(I + 2s - 1)/2}`$ | 1.41 | 2.00 | 1.41 | 2.00 | 2.83 | 4.00 |
-
-- At $`I + s = 0`$ no twist vanishes, by the 2-Selmer group below. Over the densities 1/2, 1/6 and 1/3 of the three kinds of primes, the model gives $`N(X) \sim c X^{3/4} (\log X)^b`$ zeros to $`X`$, with $`b = 3/8 + 1/\sqrt2 - 1/3 \approx 0.749`$. The count's local power is 1.323 to 1.328 from $`10^4`$ to $`10^7`$, so that power is not reached at this range.
-- At odd $`m`$, [Radziwiłł and Soundararajan](https://arxiv.org/abs/1403.7067), Conjecture 1, predict $`\log(\#Ш/\sqrt m)`$ Gaussian with mean $`-(1/2 + (5/6)\log 2) \log\log m`$ and variance $`(1 + (7/6)(\log 2)^2) \log\log m`$, as the 2-division field has degree 6. For $`\log L`$, Keating and Snaith predict mean $`-\tfrac12 \log\log m`$ and variance $`\log\log m`$. Their Theorem 3 proves the upper bound in that law assuming BSD; with Burungale and Flach that bound holds here outright. At $`d = 11`$, from decade to decade up to $`10^7`$, the median of $`\log L`$ falls at −0.40, −0.54, −0.54 per unit of $`\log\log m`$, against $`-\tfrac12`$. The median of $`\log(\#Ш/\sqrt m)`$, with zeros as $`-\infty`$, falls at −0.70, −0.99, −1.04, against $`-1.078`$.
-- Where $`L \ne 0`$, the mean of $`\log L`$ falls at −1.12 to −0.98 instead, and its variance grows at 2.90 to 3.65, from the bottom of the range. Near 0, $`\pm\sqrt{\#Ш}`$ has a flat density, which is $`P(L \le \varepsilon) \propto \varepsilon^{1/2}`$, so the count at 0 is half the others. The least nonzero value sits about $`\tfrac12 \log m`$ below the center of $`\log L`$. The counts of $`\sqrt{\#Ш} = 0`$ to 4 over the count at 1, at odd $`m \ge 10^6`$:
-
-| $`(I, s)`$ | 0 | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|---|
-| (1, 0) | 0.57 | 1.00 | 0.92 | 1.03 | 0.86 |
-| (2, 0) | 0.57 | 1.00 | 0.91 | 0.99 | 0.80 |
-| (3, 0) | 0.63 | 1.00 | 1.02 | 0.94 | 0.84 |
-| (0, 1) | 0.61 | 1.00 | 0.95 | 0.98 | 0.85 |
-| (1, 1) | 0.68 | 1.00 | 1.05 | 0.93 | 0.88 |
-| (0, 0) | 0.00 | 1.00 | 0.00 | 1.03 | 0.00 |
-| flat | 0.50 | 1 | 1 | 1 | 1 |
-
-- At $`I + s = 0`$ only odd values occur, by the 2-Selmer group below, and they stay flat.
+- [twist-statistics.md](twist-statistics.md) tests these orders against the models of Conrey, Keating, Rubinstein and Snaith, Radziwiłł and Soundararajan, Poonen and Rains, Bhargava, Kane, Lenstra, Poonen and Rains, and Delaunay.
 - Ш is odd at every twist with $`I(m) + s(m) = 0`$, where $`8 \nmid m`$ and each prime of $`m`$ splits in $`K`$ with $`a_p`$ odd: at 349,613 at $`d = 11`$ and $`m \le 10^7`$, and 35,597 at 19 and $`m \le 10^6`$, all with $`L \ne 0`$. At those primes $`E(\mathbb Q_p)[2] = 0`$, so $`H^1(\mathbb Q_p, E[2]) = 0`$, and the 2-Selmer group of $`E^{(-m)}`$ depends only on the class of $`-m`$ in $`\mathbb Q_2^\times/\square \times \mathbb Q_d^\times/\square`$. It is 0 at the least $`m`$ of each of the four classes, by (254): 3, 15, 4 and 20 at $`d = 11`$, and 11, 7, 4 and 20 at 19. So it is 0 at every such $`m`$. With $`I = 0`$ alone, the control, Ш is odd at 467,483 of 588,095.
 - The argument holds at every $`d`$. PARI's 2-descent, `ellrank`, whose Selmer rank is $`r_2 + s`$, gives the rank at the first three $`m`$ of each class: 0 at $`d = 11`$, 19 and 67, and 2 at 43 and 163. As $`E(\mathbb Q)[2] = 0`$, the rank of $`E^{(-m)}`$ plus that of $`Ш[2]`$ is then 2 at every twist with $`I + s = 0`$ at $`d = 43`$ and 163. Where $`L \ne 0`$ the rank is 0, so $`Ш[2] = (\mathbb Z/2)^2`$ and $`4 \mid \#Ш`$, as $`c_- = 8`$ in (254) gives: $`\#Ш = 4g_-^2`$ there. `ellrank` finds rank 2 at $`m = 11`$ and 52 at $`d = 43`$, and 43 at 163; at 11, 19 and 67 the rank there is 0.
-- Over all the twists at $`d = 11`$, Ш is odd at 57.8%, and at 54.6%, 49.8% and 48.2% where $`I + s = 1`$, 2 and 3. Poonen and Rains predict 41.9% at even parity, and [Smith](https://arxiv.org/abs/2207.05143) proves it in the limit for the twists of a curve with no rational 2-torsion, with an error that decays like $`\exp(-c\sqrt{\log\log\log H})`$.
-- The share of twists with $`p \mid \#Ш`$ does not depend on how $`p`$ splits in $`K`$, though Ш over $`K`$ is a module over $`\mathcal O_K`$. At $`m \le 10^6`$:
-
-| $`p`$ | $`d = 11`$ | $`d = 19`$ | Delaunay |
-|---|---|---|---|
-| 3 | 30.6%, split | 31.8%, inert | 36.1% |
-| 5 | 15.7%, split | 16.0%, split | 20.7% |
-| 7 | 9.4%, inert | 9.9%, split | 14.5% |
-| 13 | 3.1%, inert | 3.4%, inert | 7.7% |
-
-- $`d = 19`$ is a little higher at every $`p`$, split or inert. Both fields lie below Delaunay's $`1 - \prod_j (1 - p^{1 - 2j})`$ and rise toward it with $`m`$: at $`d = 11`$, 3 divides #Ш at 22.8% of the twists with $`m`$ below $`10^4`$ and 32.9% from $`3 \cdot 10^6`$ to $`10^7`$. [Shu](https://arxiv.org/abs/2504.21274) proves a unitary law at inert $`p`$ for the $`p`$-th twists of CM abelian varieties; for quadratic twists it would give 28.0% at 3, and $`d = 19`$ is at 32.1% from $`10^5`$ to $`10^6`$.
 
 ## Heegner points
 

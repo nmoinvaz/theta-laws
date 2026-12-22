@@ -14,19 +14,26 @@ checks:
   sha           c± g²/2^(1 + I + 2s) against PARI's BSD quotient L(E', 1)/ellbsd(E') of E' = E^(−m), at m ≤ T.
 controls: k without s; k counting every odd prime of m.
 
-also: #Ш odd by I + s, odd at every twist with I + s = 0, where the 2-Selmer group is that of the least m of the
-class (control: I = 0 alone); and the share with p | #Ш at split and inert p against Delaunay's heuristic.
-The rate of L = 0 by (I, s) against 2^((I + 2s)/2), the least nonzero value that (254) forces, and the count of
-L = 0 to X against c X^(3/4) (log X)^b of Conrey, Keating, Rubinstein and Snaith with that discretization.
+also: #Ш odd by I + s; at I + s = 0, where the 2-Selmer group is that of the least m of the class, #Ш is odd at
+d = 11, 19 and 67 and 4 | #Ш at 43 and 163 (control: I = 0 alone); and the share with p | #Ш at split and inert p
+against Delaunay's heuristic.
+The rate of L = 0 by (I, s) against √ℓ, ℓ = max(c±, 2^(1 + I + 2s)) the least nonzero value that (254) forces, and
+the count of L = 0 to X against c X^(3/4) (log X)^b of Conrey, Keating, Rubinstein and Snaith with that
+discretization. At I + s = 0 at 43 and 163, where Ш[2] = (Z/2)², a = v₂(#Ш)/2 against P(a + 1)/P(a) = 1/2 of
+Bhargava, Kane, Lenstra, Poonen and Rains.
 At odd m, the medians of log L and log(#Ш/√m) against the means −(1/2) log log m of Keating and Snaith and
 −(1/2 + (5/6) log 2) log log m of Radziwiłł and Soundararajan (Conjecture 1, 2-division field of degree 6), and the
 counts of the least values of √#Ш against a flat density at 0.
 At I + s = 0, the 2-Selmer rank at the first m of each class from ellrank, which is the rank there at every m.
 
-usage: uv run --with numpy --with cypari2 python laws/inert_sha.py [--d 11 19] [--X 10000000] [--T 4000]
+At d ≥ 43, g± is the combination of the class counts that T(9) and T(25) multiply by a₃ and a₅, from the genus to
+m = 25·GTOP, counted fast after a change of coordinates; with X = 0 the genus counts to T alone.
+
+usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_sha.py [--d 11 19] [--X 10000000] [--T 4000]
 """
 
 import argparse
+import itertools
 import math
 import time
 from fractions import Fraction
@@ -34,9 +41,12 @@ from fractions import Fraction
 import cypari2
 import numpy as np
 
-from inert_weighted import CURVES, EXPLICIT, combine, genus_forms, legendre
+from inert_190_proof import level, sturm, sublattice
+from inert_weighted import (CURVES, EXPLICIT, GENUS, HECKE, combine, counts, genus, genus_forms, hecke, isotropic,
+                            legendre, on_class, points, unit_form)
 
-TOP = {11: (10 ** 7, 4000), 19: (10 ** 6, 1500), 43: (0, 400), 67: (0, 400), 163: (0, 1200)}
+TOP = {11: (10 ** 7, 4000), 19: (10 ** 6, 1500), 43: (2 * 10 ** 6, 400), 67: (5 * 10 ** 6, 400), 163: (10 ** 6, 1200)}
+GTOP = {43: 200, 67: 300, 163: 1600}
 C = {11: {1: 4, -1: 2}, 19: {1: 4, -1: 2}, 43: {1: 4, -1: 8}, 67: {1: 4, -1: 2}, 163: {1: 4, -1: 8}}
 
 
@@ -124,6 +134,107 @@ def g_fast(d, X):
     return out
 
 
+def arrange(G, mu, v, d, q):
+    """an order and shear x = U x' of the coordinates in which split meets the conditions of fast_counts; the count
+    is unchanged with G' = UᵀGU, μ' = Uᵀμ and v' = U⁻¹v"""
+    for p in itertools.permutations(range(3)):
+        G1 = [[G[p[i]][p[j]] for j in range(3)] for i in range(3)]
+        m1, v1 = [mu[p[i]] for i in range(3)], [v[p[i]] for i in range(3)]
+        for a, b in sorted(itertools.product(range(-3, 4), repeat=2), key=lambda t: abs(t[0]) + abs(t[1])):
+            U = [[1, 0, 0], [a, 1, 0], [b, 0, 1]]
+            Gp = [[sum(U[k][i] * G1[k][t] * U[t][j] for k in range(3) for t in range(3)) for j in range(3)]
+                  for i in range(3)]
+            if all(t % d == 0 for t in Gp[0]):
+                continue
+            try:
+                A, c, B, s_, _ = split(Gp)
+            except AssertionError:
+                continue
+            M, K = A * q, math.lcm(q, s_)
+            if (math.gcd(c, M) == 1 and K % M == 0) or M == q:
+                mp = tuple(sum(U[k][i] * m1[k] for k in range(3)) for i in range(3))
+                return Gp, mp, (v1[0], v1[1] - a * v1[0], v1[2] - b * v1[0])
+    raise ValueError(G)
+
+
+def genus_combination(pari, d, q, top):
+    """g± at d ≥ 43 as a combination of the counts of the classes, with its coefficients: the part that T(9) and T(25)
+    multiply by a₃ and a₅ and that vanishes off one class, as eigen_part of inert_weighted.py finds it"""
+    E = pari.ellinit(CURVES[d])
+    P2 = max(HECKE) ** 2
+    rows = []
+    for G in genus(pari, d):
+        mu, v = unit_form(G, d), isotropic(G, q)
+        Sv = counts(points(pari, G, q * P2 * top), G, d, mu, q, v, P2 * top)
+        if Sv.any():
+            rows.append((G, mu, v, Sv))
+    vecs = [r[3] for r in rows]
+    nc = len(vecs)
+    eqs = []
+    for p in HECKE:
+        ap = int(pari.ellap(E, p))
+        H = [hecke(Sv, p, top) for Sv in vecs]
+        eqs += [[H[j][n] - ap * int(vecs[j][n]) for j in range(nc)] for n in range(1, top + 1)]
+    K = pari.matker(pari.matrix(len(eqs), nc, [x for r in eqs for x in r]))
+    Kd = [[int(pari.numerator(K[j, i] * pari.denominator(pari.Vec(K[i])))) for j in range(nc)] for i in range(len(K))]
+    A = [[int(vecs[j][n]) for j in range(nc)] for n in range(top + 1)]
+    out = {}
+    for cls in (1, -1):
+        off = [n for n in range(1, top + 1) if not on_class(n, d, cls)]
+        Z = pari.matker(pari.matrix(len(off), len(Kd), [sum(A[n][j] * Kd[i][j] for j in range(nc)) for n in off
+                                                        for i in range(len(Kd))]))
+        assert len(Z) == 1
+        z = [Z[0][i] * pari.denominator(Z[0]) for i in range(len(Kd))]
+        coef = [sum(int(z[i]) * Kd[i][j] for i in range(len(Kd))) for j in range(nc)]
+        acc = np.zeros(len(vecs[0]), dtype=object)
+        for j in range(nc):
+            if coef[j]:
+                acc = acc + coef[j] * vecs[j].astype(object)
+        g = [int(x) for x in acc]
+        c = math.gcd(*g[:top + 1])
+        sign = 1 if next(x for x in g if x) > 0 else -1
+        out[cls] = ([(rows[j][0], rows[j][1], rows[j][2], Fraction(sign * coef[j], c)) for j in range(nc) if coef[j]],
+                    [sign * x // c for x in g])
+    return out, nc
+
+
+def g_genus_fast(pari, d, X, top):
+    """g± to X at d ≥ 43 from the fast counts of the forms of genus_combination, with its checks"""
+    q = GENUS[d]["q"]
+    E = pari.ellinit(CURVES[d])
+    t0 = time.time()
+    combo, nc = genus_combination(pari, d, q, top)
+    out, notes = {}, []
+    for cls in (1, -1):
+        rows, gref = combo[cls]
+        N0 = math.lcm(*[level(pari, sublattice(pari, G, mu, d, q)) for G, mu, v, _ in rows])
+        den = math.lcm(*[a.denominator for *_, a in rows])
+        tot = np.zeros(X + 1, dtype=np.int64)
+        direct = True
+        for G, mu, v, a in rows:
+            f = fast_counts(*arrange(G, mu, v, d, q), d, q, X)
+            ref = counts(points(pari, G, q * 300), G, d, mu, q, v, 300)
+            direct &= all(int(f[n]) == int(t) for n, t in enumerate(ref))
+            tot += f * int(a * den)
+        assert np.all(tot % den == 0)
+        g = tot // den
+        same = all(int(g[n]) == int(gref[n]) for n in range(len(gref)))
+        off = not np.any(g[[n for n in range(1, X + 1) if not on_class(n, d, cls)]])
+        hk = []
+        for p in HECKE + (11, 13):
+            ap, lim = int(pari.ellap(E, p)), X // (p * p)
+            h = hecke(g, p, lim)
+            hk.append(f"{p}: to {lim} {all(h[n] == ap * int(g[n]) for n in range(1, lim + 1))}")
+        notes.append(f"g{'₊' if cls == 1 else '₋'} from {len(rows)} forms, each equal to its direct count to m = 300: "
+                     f"{direct}; equal to the g of the genus to m = {len(gref) - 1}: {same}; "
+                     f"zero off the class: {off}; "
+                     f"T(p²) g = a_p g, p {', '.join(hk)}; level {N0}, Sturm bound {sturm(N0)}")
+        out[cls] = g
+    print(f"d = {d}: the counts of (190) at m ≤ {X} from the {nc} classes with nonzero counts in "
+          f"{time.time() - t0:.0f} s; " + "; ".join(notes), flush=True)
+    return out
+
+
 def sieve(pari, d, X):
     """I, s, every odd ω, the fundamental −m with d ∤ m, and the class (−m/d)"""
     E = pari.ellinit(CURVES[d])
@@ -207,8 +318,9 @@ def main():
     for d in a.d:
         E = pari.ellinit(CURVES[d])
         selmer_classes(pari, d, E)
-        if d not in EXPLICIT:
-            top = a.T or TOP[d][1]
+        X, T = a.X if a.X is not None else TOP[d][0], a.T or TOP[d][1]
+        if d not in EXPLICIT and not X:
+            top = T
             g = genus_forms(pari, d, 7, top)[2]
             ms = fundamental_list(pari, d, top)
             pd = {m: prime_data(pari, d, E, m) for m in ms}
@@ -218,21 +330,24 @@ def main():
                         lambda m: pd[m][1], lambda m: pd[m][2])
             local(pari, d, E, ms, pd)
             continue
-        X, T = a.X or TOP[d][0], a.T or TOP[d][1]
         t0 = time.time()
-        g = g_fast(d, X)
-        top = min(X, 1000)
-        k = combine(pari, d, EXPLICIT[d], EXPLICIT[d]["q"], top)
-        same = all(int(g[c][n]) == int(k[c][n]) for c in (1, -1) for n in range(1, top + 1))
-        print(f"d = {d}: the counts of (190) at m ≤ {X} in {time.time() - t0:.0f} s; equal to the direct counts "
-              f"at m ≤ {top}: {same}", flush=True)
+        if d in EXPLICIT:
+            g = g_fast(d, X)
+            top = min(X, 1000)
+            k = combine(pari, d, EXPLICIT[d], EXPLICIT[d]["q"], top)
+            same = all(int(g[c][n]) == int(k[c][n]) for c in (1, -1) for n in range(1, top + 1))
+            print(f"d = {d}: the counts of (190) at m ≤ {X} in {time.time() - t0:.0f} s; equal to the direct counts "
+                  f"at m ≤ {top}: {same}", flush=True)
+        else:
+            g = g_genus_fast(pari, d, X, GTOP[d])
         ni, s, w, fund, cls = sieve(pari, d, X)
         val = np.where(cls == 1, g[1], g[-1])
         idx = np.flatnonzero(fund)
         nz = idx[val[idx] != 0]
-        vL = v2(val[nz]) * 2 + np.where(cls[nz] == 1, 2, 1)
+        cc = np.where(cls[nz] == 1, C[d][1], C[d][-1])
+        vL = v2(val[nz]) * 2 + v2(cc)
         need = 1 + ni[nz] + 2 * s[nz]
-        one = np.where(cls[nz] == 1, 4, 2) * val[nz] * val[nz] == 1 << need
+        one = cc * val[nz] * val[nz] == 1 << need
         print(f"  {len(idx)} fundamental −m with {d} ∤ m, m ≤ {X}: g = 0 at {len(idx) - len(nz)}; "
               f"2^(1 + I + 2s) | c± g² at {int((vL >= need).sum())} of {len(nz)}, #Ш odd at {int((vL == need).sum())}, "
               f"#Ш = 1 at {int(one.sum())}")
@@ -243,7 +358,8 @@ def main():
         print("  share with L = 0 by k = ⌊I/2⌋ + s:", ", ".join(
             f"k = {t}: {int(zero[kk == t].sum())} of {int((kk == t).sum())}" for t in range(5) if (kk == t).any()))
         selmer(d, idx, val, cls, ni, s)
-        vanishing(idx, val, ni, s)
+        vanishing(d, idx, val, ni, s)
+        two_part(d, idx, val, cls, ni, s)
         distribution(d, idx, val, cls, ni, s)
         ms = [int(m) for m in idx[idx <= T]]
         against_bsd(pari, d, E, ms, lambda m: int(val[m]), lambda m: int(ni[m]), lambda m: int(s[m]),
@@ -252,8 +368,9 @@ def main():
         local(pari, d, E, ml, {m: (int(ni[m]), int(s[m])) for m in ml})
 
 
-def vanishing(idx, val, ni, s):
-    """L = 0 by (I, s) against 2^((I + 2s)/2) m^(-1/4), the discretization of (254); N(X) against its log power"""
+def vanishing(d, idx, val, ni, s):
+    """L = 0 by (I, s) against √ℓ m^(-1/4), ℓ = max(c±, 2^(1 + I + 2s)) the least nonzero value of (254), against the
+    (1, 0) cell where ℓ = 4; N(X) against its log power"""
     g = val[idx]
     zero = g == 0
     lo = max(int(idx[-1]) // 10, 1)
@@ -269,8 +386,10 @@ def vanishing(idx, val, ni, s):
         for t in range(3):
             q = k & (ni[idx] == i) & (s[idx] == t)
             if q.sum() >= 1000 and (i, t) != (1, 0):
-                cells.append(f"({i}, {t}) {rate(q) / base:.2f} ({2 ** ((i + 2 * t - 1) / 2):.2f})")
-    print(f"  L = 0 at {lo} ≤ m, by (I, s), the rate over m^(-1/4) against (1, 0), and 2^((I + 2s − 1)/2):",
+                least = max(C[d][1 if i % 2 else -1], 2 ** (1 + i + 2 * t))
+                cells.append(f"({i}, {t}) {rate(q) / base:.2f} ({math.sqrt(least / 4):.2f})")
+    print(f"  L = 0 at {lo} ≤ m, by (I, s), the rate over m^(-1/4) against (1, 0), and √(ℓ/4) with "
+          f"ℓ = max(c±, 2^(1 + I + 2s)):",
           ", ".join(cells), flush=True)
     b = 3 / 8 + 1 / math.sqrt(2) - 1 / 3
     zs = idx[zero]
@@ -285,6 +404,25 @@ def vanishing(idx, val, ni, s):
         out.append(f"X = {X}: N = {n}, N/X^(3/4) = {r:.4f}{loc}")
         prev = (X, r)
     print(f"  N(X) = #{{m ≤ X: L = 0}}, against c X^(3/4) (log X)^b with b = 3/8 + 1/√2 − 1/3 = {b:.4f}:",
+          "; ".join(out), flush=True)
+
+
+def two_part(d, idx, val, cls, ni, s):
+    """at I + s = 0 where Ш[2] = (Z/2)², the counts of a = v₂(#Ш)/2 by range of m, against P(a + 1)/P(a) = 1/2 from
+    #G/#Sp(G) at G = (Z/2^a)², Theorem 3.11 of Bhargava, Kane, Lenstra, Poonen and Rains"""
+    k = (ni[idx] + s[idx] == 0) & (val[idx] != 0)
+    m, g = idx[k], val[idx[k]]
+    sha = np.where(cls[m] == 1, C[d][1], C[d][-1]) * g * g // 2
+    a = v2(sha) // 2
+    if not a.any():
+        return
+    cuts = [c for c in (1, 10 ** 5, 10 ** 6) if c < m[-1]] + [int(m[-1]) + 1]
+    out = []
+    for lo, hi in zip(cuts, cuts[1:]):
+        n = np.bincount(a[(m >= lo) & (m < hi)], minlength=8)[1:8]
+        out.append(f"{lo} ≤ m < {hi}: a = 1..7 at {', '.join(str(int(x)) for x in n)}, ratios "
+                   + " ".join(f"{n[t + 1] / n[t]:.3f}" for t in range(5) if n[t]))
+    print(f"  at I + s = 0, the {len(m)} twists with L ≠ 0 by a = v₂(#Ш)/2, against P(a + 1)/P(a) = 1/2:",
           "; ".join(out), flush=True)
 
 
@@ -321,9 +459,11 @@ def distribution(d, idx, val, cls, ni, s):
     cells = []
     for i, t in ((1, 0), (2, 0), (3, 0), (0, 1), (1, 1), (0, 0)):
         n = np.bincount(root[q & (ni[m] == i) & (s[m] == t)], minlength=5)[:5]
-        cells.append(f"({i}, {t}) " + " ".join(f"{x / n[1]:.2f}" for x in n))
+        b = next(x for x in n[1:] if x)
+        cells.append(f"({i}, {t}) " + " ".join(f"{x / b:.2f}" for x in n))
     print(f"  odd m ≥ {tops[-2]}, the counts of √#Ш = 0, 1, 2, 3, 4 over the count at 1 by (I, s), "
-          f"against 1/2, 1, 1, 1, 1 for a flat density at 0:", ", ".join(cells), flush=True)
+          f"against 1/2, 1, 1, 1, 1 for a flat density at 0 (over the least nonzero value where 1 does not occur):",
+          ", ".join(cells), flush=True)
 
 
 def selmer_classes(pari, d, E, top=4000, per=3):
@@ -361,6 +501,10 @@ def selmer(d, idx, val, cls, ni, s):
         least.setdefault((two_class(int(m)), int(cls[m])), int(m))
     print(f"  at I + s = 0 #Ш is odd at {int(odd[j == 0].sum())} of {int((j == 0).sum())}; least m of each class: "
           + ", ".join(f"{k}: {m}" for k, m in sorted(least.items())))
+    z0 = (j == 0) & (g != 0)
+    vals = np.bincount(v2(sha[z0])) if z0.any() else []
+    print(f"  at I + s = 0, L = 0 at {int(((j == 0) & (g == 0)).sum())} of {int((j == 0).sum())}; v₂(#Ш) where L ≠ 0: "
+          + ", ".join(f"{t}: {int(c)}" for t, c in enumerate(vals) if c), flush=True)
     i0 = ni[idx] == 0
     print(f"  control, I = 0 alone: #Ш odd at {int(odd[i0].sum())} of {int(i0.sum())}", flush=True)
     top = min(int(idx[-1]), 10 ** 6)
