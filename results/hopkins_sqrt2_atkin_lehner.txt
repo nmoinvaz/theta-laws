@@ -1,0 +1,7 @@
+# K = Q(√−2), N ≡ 3 mod 4 with one prime below 20,000, two below 60,000, three below 200,000; every m | N, every class
+1 prime: 571 cases, 571 divisors m, 13,307 classes; (242) at 571 of 571, 462 of 462 held out (N ≥ 3,000)
+  controls: ψ(𝔪̄) in the constant at 0; ψ(𝔪̄) in the symbol at 571; without the factor at m ≡ 3 at 307; χ_−4 ψ at 0
+2 primes: 1335 cases, 4005 divisors m, 162,624 classes; (242) at 4005 of 4005, 3189 of 3189 held out (N ≥ 12,000)
+  controls: ψ(𝔪̄) in the constant at 0; ψ(𝔪̄) in the symbol at 2601; without the factor at m ≡ 3 at 3060; χ_−4 ψ at 1335
+3 primes: 1131 cases, 7917 divisors m, 584,612 classes; (242) at 7917 of 7917, 6615 of 6615 held out (N ≥ 40,000)
+  controls: ψ(𝔪̄) in the constant at 0; ψ(𝔪̄) in the symbol at 4485; without the factor at m ≡ 3 at 6185; χ_−4 ψ at 3393

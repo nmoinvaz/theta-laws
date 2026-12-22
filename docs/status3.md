@@ -56,6 +56,7 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | (239) | checked; the constant fit at one prime below 3,000 | [hopkins_congruence_at_2.py](../laws/hopkins_congruence_at_2.py): 2,625 cases with up to three primes, 3,396 congruences, 3,028 with $`\ell \nmid W`$, 2,442 held out | the opposite sign: 0 of 3,028; $`\psi(\bar{\mathfrak n})`$: 25; without $`\chi_2(\sqrt{-7})`$: 0 of 2,014 |
 | (240) | the sum proved by Hecke's weight 1 Eisenstein series, as (219); the reality proved ([theta-ratios.md](../proofs/theta-ratios.md)); the moduli checked | [hopkins_sqrt2.py](../laws/hopkins_sqrt2.py): 3,037 cases with up to three primes, 151,031 classes | the point over $`\bar{\mathfrak N}`$: only at the 267 zeros |
 | (241) | checked; fit below 4,000 | [hopkins_sqrt2.py](../laws/hopkins_sqrt2.py): 363 primes below 12,000, 223 held out | the opposite sign: 0 of 363 |
+| (242) | checked; the sign fit at one prime below 3,000, two below 12,000 and three below 40,000 | [hopkins_sqrt2_atkin_lehner.py](../laws/hopkins_sqrt2_atkin_lehner.py): 3,037 cases with up to three primes, 12,493 pairs $`(N, m)`$, 760,543 classes, 10,266 held out | $`\psi(\bar{\mathfrak m})`$ in the constant: 0 of 12,493; $`\chi_{-4}\psi`$: only at the 4,728 with $`m \equiv 1 \pmod 4`$ |
 
 | Script | Laws | Output |
 |---|---|---|
@@ -90,4 +91,5 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | [hopkins_at_2_atkin_lehner.py](../laws/hopkins_at_2_atkin_lehner.py) | (238): the involutions of (236) at the conductors of (237) | [hopkins_at_2_atkin_lehner.txt](../results/hopkins_at_2_atkin_lehner.txt) |
 | [hopkins_congruence_at_2.py](../laws/hopkins_congruence_at_2.py) | (239): the congruences of (235) at the conductors of (237) | [hopkins_congruence_at_2.txt](../results/hopkins_congruence_at_2.txt) |
 | [hopkins_sqrt2.py](../laws/hopkins_sqrt2.py) | (240) and (241): Hopkins's sum over $`\mathbb Q(\sqrt{-2})`$ and its congruence at a prime | [hopkins_sqrt2.txt](../results/hopkins_sqrt2.txt) |
+| [hopkins_sqrt2_atkin_lehner.py](../laws/hopkins_sqrt2_atkin_lehner.py) | (242): the involutions of (236) over $`\mathbb Q(\sqrt{-2})`$ | [hopkins_sqrt2_atkin_lehner.txt](../results/hopkins_sqrt2_atkin_lehner.txt) |
 | [supersingular.py](../laws/supersingular.py) | (204) and (207): the supersingular $`j`$ mod $`d`$, the roots of $`\Phi_p(1728, Y)`$ mod $`d`$, the function $`\varphi_d`$, and the curves $`E/\ell_g`$ with $`E_{(d+1)/2}`$, for [theta_orbits.py](../laws/theta_orbits.py) | [theta_orbits.txt](../results/theta_orbits.txt) |
