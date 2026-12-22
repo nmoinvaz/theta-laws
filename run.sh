@@ -221,6 +221,7 @@ uv run -q --with numpy --with sympy --with cypari2 python laws/inert_256.py 2>&1
 { uv run -q --with numpy --with sympy --with cypari2 python laws/inert_256_fit.py; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_256_fit.py --pairs 11:19 11:29 19:31 19:53 43:37 43:71 67:41 67:79 163:11 163:23; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_256_fit.py --which; } 2>&1 | grep -v "Warn\|stack" > results/inert_256_fit.txt
 { uv run -q --with numpy --with sympy --with cypari2 python laws/inert_256_proof.py --X 2000000; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_256_proof.py --X 1000000 --pairs 11:19 11:29 19:31 19:53 43:37 43:71 67:41 67:79 163:11 163:23; } 2>&1 | grep -v "Warn\|stack" > results/inert_256_proof.txt
 uv run -q --with numpy --with sympy --with cypari2 python laws/inert_257.py 2>&1 | grep -v "Warn\|stack" > results/inert_257.txt
+uv run -q --with numpy --with sympy --with cypari2 python laws/inert_256_q.py 2>&1 | grep -v "Warn\|stack" > results/inert_256_q.txt
 uv run -q --with numpy --with sympy --with cypari2 --with mpmath python proofs/sqrt-2/integrality165.py 2>&1 | grep -v "PARI stack" > results/proofs_sqrt-2-integrality.txt
 uv run -q --with numpy --with sympy --with cypari2 python laws/inert_190_proof.py --d 11 2>&1 | grep -v "Warn\|stack" > results/inert_190_proof.txt
 uv run -q --with numpy --with sympy --with cypari2 python laws/inert_190_proof.py --d 19 --q 3 2>&1 | grep -v "Warn\|stack" > results/inert_190_proof_19.txt
