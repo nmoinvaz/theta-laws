@@ -157,8 +157,28 @@ with every prime factor of $`m(Q)`$ inert or ramified in $`K`$ and below $`\lver
 with every prime factor of $`m(Q)`$ inert or ramified in $`K`$, or dividing $`f`$, and below $`\lvert D \rvert/4`$.
 
 - The primes of $`f`$ occur where they split in $`K`$, as 5 at $`D = -275 = 5^2 \cdot (-11)`$.
-- At even $`f`$ the factor of 2 changes and $`\sqrt{\lvert D_0 \rvert}`$ appears at some $`N`$, as at $`D = -28`$, $`-44`$, $`-76`$ and $`-92`$. At $`D_0 = -3`$ cube roots appear, as $`2^{1/3}`$ at $`D = -12`$ and $`-48`$ and $`3^{1/3}`$ at $`-27`$ and $`-243`$. (252) does not cover these.
+- (253) covers the even conductors and $`D_0 = -3`$.
 - [hopkins_norm.py](../laws/hopkins_norm.py) with `--orders` checks (252) at the 49 orders of odd conductor with $`\lvert D \rvert`$ below 3,000 and $`h \le 8`$, at the $`N`$ of (247): 4,239 cases, 62,597 classes, 60,683 with $`m \ne 0`$. It holds at all of them, with the rule on the primes at every order. The pairing (248) with its factor, and (249), hold there too, at all 209,856, 26,642 and 191,766. With $`\theta_Q(\tau_A)^h`$, the control, it holds at 2,842 of the 60,683. The results are in [hopkins_norm_orders.txt](../results/hopkins_norm_orders.txt).
+
+## Every conductor
+
+At an even conductor the power of 2 comes from the odd part of $`f`$, and at $`D_0 = -3`$ the units add a cube root. Let $`D = f^2 D_0`$ with $`f \ge 2`$ and $`D_0 \ne -4`$ fundamental, $`f'`$ the odd part of $`f`$, $`h' = h(f'^2 D_0)`$, and $`\Lambda`$ the von Mangoldt function. Then
+
+```math
+\text{(253)}\quad \Bigl|\prod_X \theta_Q(\tau_X)\Bigr| = 2^{h'(1 - (D_0/2))/2}\, N^{h/4} \prod_X |\eta_X|^2\, u\, c\, m(Q), \qquad m(Q) \in \mathbb Z,
+```
+
+with the primes of $`m(Q)`$ as in (252), and
+
+- $`u = \sqrt q`$ at $`D = -4k`$ with $`k`$ a power of an odd prime $`q`$ and $`(2/N) = -1`$, and $`u = 1`$ otherwise;
+- $`c = e^{\Lambda(f)/3}`$ at $`D_0 = -3`$, the cube root of $`p`$ when $`f`$ is a power of $`p`$, and $`c = 1`$ otherwise;
+- the power of 2 read as 1 at $`D_0 = -3`$ and $`f' = 1`$.
+
+At odd $`f`$ and $`D_0 \ne -3`$ it is (252). At $`f = 1`$ the $`u`$ of (247) is this $`u`$, since $`-4k`$ is fundamental at odd $`k`$ only when $`k \equiv 1 \pmod 4`$ is squarefree.
+
+- The rule on $`u`$ is the same at $`k \equiv 1`$ and $`k \equiv 3 \pmod 4`$, as $`\sqrt 7`$ at $`D = -28`$ and $`\sqrt{11}`$ at $`D = -44`$, at one, two and three primes. Prime powers count, as $`\sqrt 3`$ at $`D = -108 = -4 \cdot 27`$ and $`\sqrt 7`$ at $`D = -1372 = -4 \cdot 7^3`$. Composite $`k`$ give none, as at $`D = -60`$ and $`-140`$.
+- $`\Lambda(f) = -\sum_{d \mid f} \mu(d) \log d`$ is the derivative at 0 of the Euler factors at $`f`$ that turn $`\zeta_K`$ into the zeta function of the order. Divided by the index 3 of the units, it would give $`c`$, as in the Chowla–Selberg formula. This is a reading, not a proof.
+- [hopkins_norm.py](../laws/hopkins_norm.py) with `--orders` checks (253) at the 166 orders with $`\lvert D \rvert`$ below 3,000, $`h \le 8`$ and $`D_0 \ne -4`$, the 49 of (252) among them: 14,809 cases, 217,439 classes, 214,203 with $`m \ne 0`$. It holds at all of them, with the rule on the primes at every order. (248) with its factor, and (249), hold there too, at all 695,055, 86,834 and 632,168. With $`\theta_Q(\tau_A)^h`$, the control, it holds at 7,792 of the 210,584 at $`h \ge 2`$. The 239 values at $`D = -2832`$ that doubles cannot settle, past $`10^9`$ or at $`\mathrm{Im}\,\tau`$ near $`10^{-4}`$, are integers at 40 digits, with the phases reduced exactly.
 
 - [Hopkins](https://arxiv.org/abs/1005.1240) (3.6)–(3.10), after [Pacetti](https://arxiv.org/abs/math/0309023) Proposition 23, divides each term by $`\eta(\bar{\mathfrak N})\eta(\mathcal O_K)`$ and has the quotient an algebraic integer, at $`\lvert D \rvert`$ and $`N`$ prime. (247) is the product of the terms over the class group at a fixed $`Q`$, a rational integer up to $`2^{h(1 - (D/2))/2} u`$, and it holds at composite $`D`$ and $`N`$. No source found gives the product or the rule on its primes.
 - Hecke's method is classical. [Hopkins](https://arxiv.org/abs/1005.1240) and [Pacetti](https://arxiv.org/abs/math/0309023) take $`-d`$ prime, and [Stoll and Yang](https://www.mathe2.uni-bayreuth.de/stoll/papers/StollYang-2002-09-18.pdf) work over $`\mathbb Q(\zeta_5)`$. No source found gives (243) at class number 2 in this form, or (244)–(247).

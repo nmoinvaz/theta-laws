@@ -67,6 +67,7 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | (250) | checked; at $`h = 1`$ the sign that (236) gives at $`m = N`$ | [hopkins_norm.py](../laws/hopkins_norm.py): 4,763 classes with $`X = Y`$ at 47 fields of prime $`\lvert D \rvert`$ with $`h \le 5`$ | $`(2\lambda/\sqrt D) = 1`$: 2,401 of 4,763 |
 | (251) | checked; the moduli of (233) at $`h = 1`$ | [hopkins_norm.py](../laws/hopkins_norm.py): 77 odd fields with $`h \le 5`$, 1,742 cases, 101,412 classes with $`m \ne 0`$; the pairing of (248) at all 138,548 | $`\lvert \eta_A \rvert`$ for every $`\lvert \eta_X \rvert`$: 44 of 66,686 |
 | (252) | checked; (247) at the orders of odd conductor | [hopkins_norm.py](../laws/hopkins_norm.py) `--orders`: 49 orders with $`h \le 8`$, 4,239 cases, 60,683 classes with $`m \ne 0`$; (248) and (249) there too | $`\theta_Q(\tau_A)^h`$: 2,842 of 60,683 |
+| (253) | checked; (247) at every conductor, with $`e^{\Lambda(f)/3}`$ at $`D_0 = -3`$ | [hopkins_norm.py](../laws/hopkins_norm.py) `--orders`: 166 orders with $`h \le 8`$, 14,809 cases, 214,203 classes with $`m \ne 0`$; (248) and (249) there too | $`\theta_Q(\tau_A)^h`$: 7,792 of 210,584 |
 
 | Script | Laws | Output |
 |---|---|---|
@@ -104,5 +105,5 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | [hopkins_sqrt2_atkin_lehner.py](../laws/hopkins_sqrt2_atkin_lehner.py) | (242): the involutions of (236) over $`\mathbb Q(\sqrt{-2})`$ | [hopkins_sqrt2_atkin_lehner.txt](../results/hopkins_sqrt2_atkin_lehner.txt) |
 | [hopkins_class2.py](../laws/hopkins_class2.py) | (243)–(245): Hopkins's sum at class number 2 and the products of its two values | [hopkins_class2.txt](../results/hopkins_class2.txt) |
 | [hopkins_class2_zero.py](../laws/hopkins_class2_zero.py) | (246): the terms of Hopkins's sum that vanish at class number 2 | [hopkins_class2_zero.txt](../results/hopkins_class2_zero.txt) |
-| [hopkins_norm.py](../laws/hopkins_norm.py) | (247)–(252): the product of Hopkins's terms over the class group at every class number, their pairing and its factor, the other conductors, $`N \equiv 1 \pmod 4`$, and the orders of odd conductor | [hopkins_norm.txt](../results/hopkins_norm.txt), [hopkins_norm_orders.txt](../results/hopkins_norm_orders.txt) |
+| [hopkins_norm.py](../laws/hopkins_norm.py) | (247)–(253): the product of Hopkins's terms over the class group at every class number, their pairing and its factor, the other conductors, $`N \equiv 1 \pmod 4`$, and the orders | [hopkins_norm.txt](../results/hopkins_norm.txt), [hopkins_norm_orders.txt](../results/hopkins_norm_orders.txt) |
 | [supersingular.py](../laws/supersingular.py) | (204) and (207): the supersingular $`j`$ mod $`d`$, the roots of $`\Phi_p(1728, Y)`$ mod $`d`$, the function $`\varphi_d`$, and the curves $`E/\ell_g`$ with $`E_{(d+1)/2}`$, for [theta_orbits.py](../laws/theta_orbits.py) | [theta_orbits.txt](../results/theta_orbits.txt) |

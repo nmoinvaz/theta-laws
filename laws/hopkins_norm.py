@@ -1,5 +1,5 @@
-"""Laws 247 to 249: the product of Hopkins's terms over the class group, the pairing of its classes, and the other
-conductors.
+"""Laws 247 to 253: the product of Hopkins's terms over the class group, the pairing of its classes, the other
+conductors, N ≡ 1 mod 4, and the orders.
 
 Let D ≠ −3, −4 be a fundamental discriminant of class number h, K = Q(√D), and N = p_1 ⋯ p_n ≡ 3 mod 4 a product of
 distinct primes split in K and prime to the first coefficients of the reduced forms of discriminant D, with
@@ -10,7 +10,7 @@ b_i² ≡ D mod 4p_i, 𝔭_i = (p_i, (√D − b_i)/2) and 𝔑 = ∏ 𝔭_i. Fo
     (247) |∏_X θ_Q(τ_X)| = 2^(h(1 − (D/2))/2) N^(h/4) ∏_X |η_X|² · u · m(Q),
 
 with (D/2) the Kronecker symbol, m(Q) an integer, and u = √k at D = −4k with k a prime ≡ 1 mod 4 and (2/N) = −1,
-else 1.
+else 1. (253) gives u at every order.
 Every prime factor of m(Q) is inert or ramified in K and below |D|/4. At h = 1 this is the modulus of (240) and the
 values under (214), at h = 2 it is (244).
 
@@ -51,7 +51,15 @@ classes of discriminant D:
 
     (252) (247) at D = f² D_0, f odd, with every prime of m(Q) inert or ramified in K, or dividing f, and below |D|/4.
 
---orders runs these D in place of the fundamental ones, and skips (251).
+At every order, D = f² D_0 with f ≥ 2 and D_0 ≠ −4 fundamental, let f' be the odd part of f and h' the class number
+of f'² D_0, with 2^(h'(1 − (D_0/2))/2) read as 1 when D_0 = −3 and f' = 1. Then
+
+    (253) |∏_X θ_Q(τ_X)| = 2^(h'(1 − (D_0/2))/2) N^(h/4) ∏_X |η_X|² · u · e^(Λ(f)/3 [D_0 = −3]) · m(Q),
+
+with Λ the von Mangoldt function, u = √q at D = −4k with k a power of the odd prime q and (2/N) = −1, else 1, and
+m(Q) an integer with the primes of (252). At odd f and D_0 ≠ −3 it is (252); at f = 1 the u of (247) is this u.
+
+--orders runs these D in place of the fundamental ones, and skips (251). It counts (252) and (253) apart.
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/hopkins_norm.py [--hmin 1] [--hmax 5]
        [--max1 1500] [--max2 4000] [--jobs 8]
@@ -151,12 +159,17 @@ def near_int(x):
     return abs(x) < 1e9 and abs(x - round(x)) < 1e-5 + 2e-13 * abs(x)
 
 
-def odd_order(D):
-    """the odd conductor f > 1 of D over a fundamental D_0 ≠ −3, −4, or 0"""
-    for f in range(3, math.isqrt(-D) + 1, 2):
-        if D % (f * f) == 0 and fundamental(D // (f * f)) and D // (f * f) not in (-3, -4):
-            return f
-    return 0
+def conductor(D):
+    """f and D_0 with D = f² D_0 and D_0 fundamental"""
+    for f in range(math.isqrt(-D), 0, -1):
+        if D % (f * f) == 0 and fundamental(D // (f * f)):
+            return f, D // (f * f)
+
+
+def prime_power(n):
+    """the prime q if n is a power of q, else 1"""
+    ps = prime_factors(n)
+    return min(ps) if len(ps) == 1 else 1
 
 
 def fundamental(D):
@@ -169,11 +182,47 @@ def fundamental(D):
     return all(m % (q * q) for q in range(2, math.isqrt(m) + 1))
 
 
-def point(D, f, N, ps, bs):
+def point_b(D, f, N, ps, bs):
     a0, bX, _ = f
     x = sum(b * (N // p) * pow(N // p, -1, p) for p, b in zip(ps, bs)) % N
-    b = next(y for y in range(x, 4 * a0 * N, N) if (y * y - D) % (4 * a0 * N) == 0 and (y - bX) % (2 * a0) == 0)
-    return (-b + 1j * math.sqrt(-D)) / (2 * a0 * N)
+    return next(y for y in range(x, 4 * a0 * N, N) if (y * y - D) % (4 * a0 * N) == 0 and (y - bX) % (2 * a0) == 0)
+
+
+def point(D, f, N, ps, bs):
+    return (-point_b(D, f, N, ps, bs) + 1j * math.sqrt(-D)) / (2 * f[0] * N)
+
+
+def exact_m(D, cm, N, ps, bs, Q, e2, uq, uc):
+    """m(Q) of (247) to 40 digits, with every phase reduced in integers, for values doubles cannot settle"""
+    import mpmath
+    with mpmath.workdps(40):
+        mp = mpmath.mp
+        sq = mp.sqrt(-D)
+        a, b, c = Q
+        prod = mp.mpf(1)
+        for f in cm:
+            den = 2 * f[0] * N
+            bb = point_b(D, f, N, ps, bs)
+            im = sq / den
+            top = float(50 * mp.log(10) / (2 * mp.pi * im))
+            count = Counter()
+            ymax = int(math.sqrt(4 * a * top / N)) + 2
+            for y in range(-ymax, ymax + 1):
+                disc = b * b * y * y - 4 * a * (c * y * y - top)
+                if disc < 0:
+                    continue
+                x0 = (-b * y - math.sqrt(disc)) / (2 * a)
+                for x in range(math.floor(x0), math.ceil(x0 + math.sqrt(disc) / a) + 1):
+                    count[a * x * x + b * x * y + c * y * y] += 1
+            prod *= abs(sum(k * mp.exp(-2 * mp.pi * im * v) * mp.expjpi(mp.mpf(2 * (-bb * v % den)) / den)
+                            for v, k in count.items()))
+        etas = mp.mpf(1)
+        for a0, b0, _ in cm:
+            iz = sq / (2 * a0)
+            qs = (mp.exp(-2 * mp.pi * iz * n) * mp.expjpi(mp.mpf(-b0 * n) / a0) for n in range(1, 120))
+            etas *= mp.exp(-mp.pi * iz / 6) * abs(mp.fprod(1 - x for x in qs)) ** 2
+        return prod / (mp.mpf(2) ** mp.mpf(e2) * mp.mpf(N) ** (mp.mpf(len(cm)) / 4) * etas * mp.sqrt(uq)
+                       * mp.cbrt(uc))
 
 
 def rep(f, avoid):
@@ -260,9 +309,15 @@ def job(args):
         etas = [eta2((-f[1] + 1j * math.sqrt(-D)) / (2 * f[0])) for f in cm]
         pts = [point(D, f, N, ps, bs) for f in cm]
         chi2 = math.prod(leg(2, p) for p in ps)
+        f, D0 = conductor(D)
+        f1 = f // (f & -f)
+        h1 = 0 if D0 == -3 and f1 == 1 else len(forms(f1 * f1 * D0))
         k = -D // 4
-        u = math.sqrt(k) if D % 4 == 0 and k % 4 == 1 and isprime(k) and chi2 == -1 else 1
-        scale = 2 ** (h * (1 - kron(D, 2)) / 2) * N ** (h / 4)
+        uq = prime_power(k) if D % 4 == 0 and k % 2 and chi2 == -1 else 1
+        uc = prime_power(f) if D0 == -3 else 1
+        u = math.sqrt(uq) * uc ** (1 / 3)
+        e2 = h1 * (1 - kron(D0, 2)) / 2
+        scale = 2 ** e2 * N ** (h / 4)
         comp, inv, cn = group(D, cm, N, ps, bs)
         pair = [comp[inv[x]][cn] for x in range(h)]
         o = Counter(cases=1)
@@ -286,6 +341,13 @@ def job(args):
                 continue
             m = prod / (scale * math.prod(etas) * u)
             ok = near_int(m)
+            if not ok and m > 0.5:
+                o["40 digits"] += 1
+                import mpmath
+                m = exact_m(D, cm, N, ps, bs, q, e2, uq, uc)
+                r = mpmath.nint(m)
+                ok = abs(m - r) < 1e-20 * max(1, m)
+                m = int(r)
             o["(247)"] += ok
             o["nonzero"] += 1
             if h > 3 or len(ps) > 1 or N > FIT:
@@ -327,14 +389,14 @@ def main():
     ap.add_argument("--max1", type=int, default=1500)
     ap.add_argument("--max2", type=int, default=4000)
     ap.add_argument("--jobs", type=int, default=8)
-    ap.add_argument("--orders", action="store_true", help="(252): the orders of odd conductor")
+    ap.add_argument("--orders", action="store_true", help="(252) and (253): the orders")
     ap.add_argument("--dn1", type=int, default=30000, help="n = |D| N bound at one prime of (251)")
     ap.add_argument("--dn2", type=int, default=60000, help="n = |D| N bound at two primes of (251)")
     a = ap.parse_args()
     from hopkins_signs import forms
     tasks = []
     for D in range(-5, -a.dmax, -1):
-        if not (odd_order(D) if a.orders else fundamental(D)):
+        if D % 4 in (2, 3) or not ((not fundamental(D) and conductor(D)[1] != -4) if a.orders else fundamental(D)):
             continue
         cm = forms(D)
         if not a.hmin <= len(cm) <= a.hmax:
@@ -360,15 +422,18 @@ def main():
         for key, o, v in pool.imap_unordered(run, tasks, chunksize=4):
             tot.setdefault(key, Counter()).update(o)
             vals.setdefault(key, set()).update(v)
-    kind = "orders of odd conductor" if a.orders else "fundamental"
-    print(f"# {kind} D down to −{a.dmax:,} of class number {a.hmin} to {a.hmax}, without −3 and −4; "
+    kind = "orders D = f² D_0, D_0 ≠ −4," if a.orders else "fundamental D, without −3 and −4,"
+    print(f"# {kind} down to −{a.dmax:,} of class number {a.hmin} to {a.hmax}; "
           f"N ≡ 3 mod 4 with one prime below {a.max1:,} or two below {a.max2:,}")
     by_h = {}
     for (h, D) in sorted((k for k in tot if len(k) == 2), key=lambda t: (t[0], -t[1])):
         o = tot[h, D]
         ps = sorted(set().union(*map(prime_factors, vals[h, D] - {0, 1})))
         rule = all(kron(D, q) != 1 and 4 * q < -D for q in ps)
-        by_h.setdefault(h, Counter()).update(o + Counter(fields=1, rule=int(rule)))
+        f, D0 = conductor(D)
+        laws = (["(252)"] if f % 2 and D0 != -3 else []) + ["(253)"] if a.orders else [""]
+        for law in laws:
+            by_h.setdefault((law, h), Counter()).update(o + Counter(fields=1, rule=int(rule)))
         print(f"h = {h}, D = {D}: {o['cases']} cases, {o['classes']:,} classes, {o['zeros']:,} zeros; (247) at "
               f"{o['(247)']:,} of {o['nonzero']:,}, {o['held out']:,} of {o['held out n']:,} held out; with "
               f"θ_Q(τ_A)^h (control) at {o['control']:,} of {o['control n']:,}; m in "
@@ -379,8 +444,9 @@ def main():
               f"of {o['(248) control n']:,} points; (249) at {o['(249)']:,} of {o['(249) n']:,} classes, with X[𝔪] "
               f"(control) at {o['(249) control']:,} of {o['(249) control n']:,} points; (247) at 𝔑_m and Q A_m at "
               f"{o['(247) at 𝔑_m']:,} of {o['(247) at 𝔑_m n']:,}")
-    for h, o in sorted(by_h.items()):
-        print(f"h = {h}: {o['fields']} fields, {o['cases']:,} cases, {o['classes']:,} classes, {o['zeros']:,} zeros; "
+    for (law, h), o in sorted(by_h.items()):
+        print(f"{law + ' ' if law else ''}h = {h}: {o['fields']} fields, {o['cases']:,} cases, "
+              f"{o['classes']:,} classes, {o['zeros']:,} zeros; "
               f"(247) at {o['(247)']:,} of {o['nonzero']:,}, {o['held out']:,} of {o['held out n']:,} held out; "
               f"control at {o['control']:,} of {o['control n']:,}; the rule on the primes at {o['rule']} of "
               f"{o['fields']} fields; (248) at {o['(248)']:,} of {o['(248) n']:,} classes and γ at {o['(248) γ']:,} of "
