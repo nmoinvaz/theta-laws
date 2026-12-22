@@ -1,6 +1,6 @@
 # The 4-part of Ш where 2 is inert
 
-These laws give the Cassels–Tate pairing on the 2-Selmer group of the imaginary twists $`E^{(-m)}`$ of the curves of (190), where that group has rank 2, by one Frobenius condition at each prime of $`m`$. $`E`$, $`g_\pm`$, $`I`$, $`s`$ and (254) are on [inert-2.md](inert-2.md#ш-of-the-twists), and notation is on [notation.md](notation.md). The cell of (255) is the set of primes inert in $`L = \mathbb Q(E[2])`$, which split in $`K`$ with $`a_p`$ odd.
+These laws give the 2-Selmer group of some families of imaginary twists $`E^{(-m)}`$ of the curves of (190), and the Cassels–Tate pairing on it where it has rank 2, by one Frobenius condition at each prime of $`m`$. $`E`$, $`g_\pm`$, $`I`$, $`s`$ and (254) are on [inert-2.md](inert-2.md#ш-of-the-twists), and notation is on [notation.md](notation.md). The cell of (255) is the set of primes inert in $`L = \mathbb Q(E[2])`$, which split in $`K`$ with $`a_p`$ odd.
 
 ## Twists in the cell
 
@@ -32,7 +32,19 @@ So $`Ш[2^\infty] = Ш[2] = (\mathbb Z/2)^2`$ where the count is even, and $`16 
 
 ## Twists by one inert prime
 
-Let $`q`$ be a prime inert in $`K`$, and take the fundamental $`-m`$ with $`m = qn`$ or $`4qn`$, $`d \nmid m`$, and every odd prime of $`n`$ in the cell. Then $`I(m) = 1`$ and $`s(m) = 0`$. The 2-Selmer group of $`E^{(-m)}`$ has one rank for all these $`m`$, 0 or 2 as $`q`$ varies. At the five pairs $`(d, q)`$ below it is $`(\mathbb Z/2)^2`$. Let $`\mathcal S_{d,q}`$ be the primes $`p`$ at which $`P_{d,q}`$ is a product of two irreducible sextics mod $`p`$:
+Let $`q`$ be a prime inert in $`K`$, and take the fundamental $`-m`$ with $`m = qn`$ or $`4qn`$, $`d \nmid m`$, and every odd prime of $`n`$ in the cell. Then $`I(m) = 1`$ and $`s(m) = 0`$. Let $`q^*`$ be $`q`$ or $`4q`$, the $`m`$ with $`n = 1`$, and $`P_E`$ a generator of $`E(\mathbb Q) \cong \mathbb Z`$. The 2-Selmer group is the same at every $`m`$ of the family:
+
+```math
+\text{(257)}\quad \mathrm{Sel}_2(E^{(-m)}) \cong (\mathbb Z/2)^2 \text{ if } P_E \in 2E(\mathbb F_q), \text{ and } 0 \text{ otherwise}
+```
+
+Where it is $`(\mathbb Z/2)^2`$, let $`\mathcal S_{d,q}`$ be the primes at which a polynomial $`P_{d,q}`$ of degree 12 is a product of two irreducible sextics, and $`s`$ the rank of $`Ш[2]/2Ш[4]`$, as `ellrank` gives it:
+
+```math
+\text{(256)}\quad [s(m) = 2] \equiv [s(q^*) = 2] + \#\{p \mid n : p \in \mathcal S_{d,q}\} \pmod 2
+```
+
+Where $`s(m) = 2`$, $`E^{(-m)}(\mathbb Q)`$ has rank 0 and $`Ш[2^\infty] = (\mathbb Z/2)^2`$. Elsewhere $`16 \mid \#Ш`$ or $`L(E^{(-m)}, 1) = 0`$. At the first $`q`$ of each $`d`$:
 
 ```math
 \begin{aligned}
@@ -44,18 +56,11 @@ P_{163,5} &= y^{12} - 2y^{11} - 24y^{10} - 2y^9 - 11y^8 + 44y^7 + 2240y^6 - 2668
 \end{aligned}
 ```
 
-With $`\kappa = 0`$ at $`d = 163`$ and 1 at the other four:
-
-```math
-\text{(256)}\quad \mathrm{rank}\, E^{(-m)}(\mathbb Q) = 0 \text{ and } Ш[2^\infty] = (\mathbb Z/2)^2 \iff \#\{p \mid n : p \in \mathcal S_{d,q}\} \equiv 1 + \kappa \pmod 2
-```
-
-Elsewhere $`16 \mid \#Ш`$ or $`L(E^{(-m)}, 1) = 0`$.
-
-- (256) is (255) with $`q`$ added to the places of the 2-Selmer group. As there, the left side says the pairing is nondegenerate. Its proof should carry over with $`S = \{2, d, q, \infty\}`$ and a base case in each of the eight classes of $`m`$ at 2 and of $`-n`$ at $`q`$. That is not done, and (256) is checked only.
-- With (254), $`\#Ш = g_+(m)^2`$ where $`L \ne 0`$, as $`(-m/d) = 1`$ and $`c_+ = 4`$. So $`v_2(g_+(m)) = 1`$ exactly where the count is $`1 + \kappa`$ mod 2, and $`\sqrt{dm}\, L/\Omega = 4\,\#Ш`$ has 2-adic valuation 4 there and at least 6 elsewhere.
-- The 2-Selmer group has rank 2 at the inert $`q`$ below 60 listed here, and rank 0 at the others: 13, 19, 29 and 41 at $`d = 11`$; 13, 31 and 53 at 19; 19 and 37 at 43; 11 and 41 at 67; 5, 11 and 23 at 163.
-- $`P_{d,q}`$ defines a quadratic extension of a sextic field that holds $`L`$, as $`P_d`$ does. It was solved over $`\mathbb F_2`$ from `ellrank`'s $`s`$ at the twists with $`n`$ prime and $`m`$ below $`10^5`$, among the 2-Selmer group of that field at $`\{2, d, q\}`$.
-- [inert_256.py](../laws/inert_256.py) checks (256) at every twist of each family with $`m \le 2 \cdot 10^6`$: all 6,597, 6,096, 3,619, 5,494 and 9,507 in the order of the list, 31,313 in all. One $`\kappa`$ serves all eight classes at 2 and $`q`$ at each pair. At $`m \le 10^4`$ it checks Ш against PARI's BSD quotient: $`v_2(\#Ш) = 2`$ where $`s = 2`$, and $`L = 0`$ or $`v_2(\#Ш) \ge 4`$ elsewhere.
+- (256) is proved in this form at these five pairs and at ten more, on [inert-256.md](../proofs/inert-256.md): the proof of (255) with $`q`$ in $`S`$, and a base case in each of the eight classes of $`m`$ at 2 and of $`-n`$ at $`q`$. The eight base cases give one bit at each pair, and it is $`[s(q^*) = 2]`$. It is 1 at these pairs but $`(163, 5)`$. At the ten more it is 0 at $`(11, 19)`$, $`(11, 29)`$, $`(43, 71)`$, $`(67, 41)`$, $`(67, 79)`$ and $`(163, 11)`$, and 1 at $`(19, 31)`$, $`(19, 53)`$, $`(43, 37)`$ and $`(163, 23)`$.
+- With (254), $`\#Ш = g_+(m)^2`$ where $`L \ne 0`$, as $`(-m/d) = 1`$ and $`c_+ = 4`$. So $`v_2(g_+(m)) = 1`$ exactly where $`s(m) = 2`$, and $`\sqrt{dm}\, L/\Omega = 4\,\#Ш`$ has 2-adic valuation 4 there and at least 6 elsewhere. This form is checked only.
+- (257) is checked at every inert $`q \le 1500`$, 599 primes over the five fields, by `ellrank` at $`q^*`$, and at every inert $`q \le 100`$ from the local images in all eight classes.
+- $`P_{d,q}`$ defines a quadratic extension of a sextic field $`L(\sqrt{\xi_1})`$, with $`\xi_1`$ a Selmer class. [inert_256_fit.py](../laws/inert_256_fit.py) solves for it over $`\mathbb F_2`$ from `ellrank`'s $`s`$ at the twists with $`n`$ prime and $`qn \le 3 \cdot 10^5`$. The solutions form a coset of 4 or 8 fields that split alike at every cell prime tested. The polynomials of the ten more pairs are in [inert_256_fit.txt](../results/inert_256_fit.txt).
+- [inert_256_proof.py](../laws/inert_256_proof.py) checks (256) at every twist of each family with $`m \le 2 \cdot 10^6`$ at the five pairs, 31,313 in all, and with $`m \le 10^6`$ at the ten more, 12,669 in all. [inert_256.py](../laws/inert_256.py) checks Ш against PARI's BSD quotient at the 240 twists with $`m \le 10^4`$: $`v_2(\#Ш) = 2`$ where $`s = 2`$, and $`L = 0`$ or $`v_2(\#Ш) \ge 4`$ elsewhere.
 - Controls: with the polynomial of another pair, or with $`P_d`$ of (255) at 43 and 163, the count gives $`s`$ at about half the twists.
-- Open: why $`\kappa`$ is 0 at 163, and which $`q`$ give rank 2. [Barrera Salazar, Pacetti and Tornaría](https://arxiv.org/abs/2001.02263) show that many twists by primes share one 2-Selmer group; their pairing is not treated there. No source found gives (256).
+- Open: a rule for $`[s(q^*) = 2]`$, and how $`\mathcal S_{d,q}`$ moves with $`q`$. A proof of (257).
+- [Barrera Salazar, Pacetti and Tornaría](https://arxiv.org/abs/2001.02263) show that many twists by primes share one 2-Selmer group; their pairing is not treated there. No source found gives (256) or (257).
