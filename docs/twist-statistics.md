@@ -48,7 +48,7 @@ Notation is on [notation.md](notation.md), and $`E`$, $`g_\pm`$, $`c_\pm`$, $`I`
 | 163 | $`10^5`$ to $`10^6`$ | 10,181 | 5,025 | 2,481 | 1,190 | 589 | 229 |
 
 - The ratios are 0.496, 0.490, 0.482, 0.390 and 0.275 at 43, and 0.494, 0.494, 0.480, 0.495 and 0.389 at 163. They fall where $`4^a`$ nears the size of Ш and rise with $`m`$: from $`10^5`$ to $`10^6`$ at 43, $`P(a \ge 4 \mid a \ge 3)`$ is 0.392, against 0.420 above. With the twists where $`L = 0`$ counted as $`g_- = 0`$, $`P(2^t \mid g_-)`$ over the cell at 43 is 0.497, 0.247, 0.123 and 0.066 at $`t = 1`$ to 4.
-- (255) on [inert-2.md](inert-2.md#the-4-part-of-ш) gives the first step: $`a = 1`$ exactly where an even number of primes of $`m`$ lie in $`\mathcal S_d`$.
+- (255) on [inert-2.md](inert-2.md#the-4-part-of-ш) gives the first step: $`a = 1`$ exactly where an even number of primes of $`m`$ lie in $`\mathcal S_d`$. [inert-255.md](../proofs/inert-255.md) proves it, with $`L \ne 0`$ at every such twist.
 
 ## Odd primes
 

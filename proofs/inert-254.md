@@ -37,7 +37,7 @@ Let $`R(m) = \sqrt{dm}\, \Omega(E')/\Omega`$. Then $`R(m) = 2`$ if $`8 \mid m`$ 
 
 These depend only on the class of $`-m`$ in $`\mathbb Q_2^\times/\square`$ and in $`\mathbb Q_d^\times/\square`$. $`c_2`$ and $`c_d`$ depend only on $`E'`$ over $`\mathbb Q_2`$ and $`\mathbb Q_d`$, so on these classes. For $`R`$, let $`W`$ be a model of $`E`$ with $`a_1 = a_3 = 0`$, reached by a change of variables of 2-power scale, and $`W^{(D)}`$ its twist $`y^2 = x^3 + a_2 D x^2 + a_4 D^2 x + a_6 D^3`$ at $`D = -m`$. The real period of $`W^{(D)}`$ is a fixed period of $`W`$ over $`\sqrt{\lvert D \rvert}`$, as $`W^{(D)}(\mathbb R)`$ is connected. At odd $`p \mid D`$, $`v_p(\Delta)`$ is 6, and at $`d`$ it is that of $`E`$, so $`W^{(D)}`$ is minimal at every odd prime. So $`R(m)`$ is a fixed number times the 2-power scale that makes $`W^{(D)}`$ minimal at 2. That depends only on $`D`$ up to the square of a 2-adic unit, and for fundamental $`D`$ of fixed $`v_2(D)`$ that is the class in $`\mathbb Q_2^\times/\square`$.
 
-Negative fundamental discriminants fill 8 classes at 2 and 2 at $`d`$. inert_sha.py checks all three terms at every fundamental $`-m`$ with $`m \le 20{,}000`$ at $`d = 11`$ and $`m \le 7{,}500`$ at 19, which covers the 16 classes.
+Negative fundamental discriminants fill 8 classes at 2 and 2 at $`d`$. inert_sha.py checks all three terms at every fundamental $`-m`$ with $`m \le 20{,}000`$ at $`d = 11`$ and $`m \le 7{,}500`$ at 19, which covers the 16 classes. It does the same at 43, 67 and 163, to 2,000, 2,000 and 6,000, again in all 16 classes. Steps 1–5 use no more of $`d`$ than $`d \equiv 3 \pmod 8`$, so they hold at all five fields, and only Step 6 needs (190). [inert-255.md](inert-255.md) uses them at 43 and 163.
 
 ## Step 5: the parity
 
