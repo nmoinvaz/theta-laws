@@ -25,6 +25,7 @@ import ThetaLaws.Powers
 import ThetaLaws.GaussianTau
 import ThetaLaws.Inert2
 import ThetaLaws.Gaussian
+import ThetaLaws.AtkinLehner
 
 /-!
 # The finite arithmetic behind law (19)
