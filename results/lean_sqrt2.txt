@@ -18,6 +18,7 @@ average 1.62 2.49 5.06 from other work (Law172 at 4.09 4.14 4.40, Law166 at 2.13
 | Law163 | the phase of (163): e ≡ 1 (mod 4), the congruence mod 16f, the unit (-1)^((n-1)/8) | 0.4 s | 0.6 s |
 | Law164 | the phase of (164): j(τ)² = Cτ + A, the units of (158) | 0.8 s | 0.5 s |
 | Law166 | (166) and (170) from the shift: the closed form, the zeros where the bound is positive, R where it is 0 | 0.3 s | 0.5 s |
+| Law165Int | the integrality of m_{n,j}: m_{1,j}² = 1 where 3 = 0, n^(2j+1) n s² = (n^(j+1) s)², the forms of z₀ and 64n² z₀ | 1.3 s | 1.0 s |
 | Law168 | (168) and (169): q_r(y) by Step 2, the value at √−2 through Eta27's zagier, the table, Zagier's coefficients in closed form and their factor p | 2.5 s | 3.4 s |
 | Law172 | (172) and (173): the induction step at 2h + 1 = 0, the bases from Fermat through par_zero, the shift at every M | 0.8 s | 1.5 s |
 | total | | 31 s | 51 s |
@@ -46,6 +47,7 @@ in base0 or D^h f = εDf in base1, swap 2m + 1 and 2m + 2 in shift0 or shift1, o
 Mutants of Law166 that take the factor J + 2 for J + 1 or p = 1 for p = 0 in closed, start rise at a + 2, allow
 j ≤ p + 1 or p ≤ j + t + 1 or take m(p) = m(0) in vanish, allow j + t ≤ p, units only below p − 1 or C^(t+1) in
 ratio, or p = 6 in law166_consistent, fail to compile.
+Mutants of Law165Int that take m(j + 2) = m(j) only from j = 2, m(2) = 0, n^j for n^(j+1) in gauss_power, -511 in disc_point, b² + 1 = n² m, n even in odd_m, or 3 = 1 in mod3_consistent, fail to compile. Law165Int was timed separately, at load average 35.8.
 Mutants of Law161 that drop τ at p₁ ≡ 3 and n' ≡ 1, take c(λ₁) for c(λ₁)⁻¹ at p₁ ≡ n' ≡ 3 or for c(λ₁)^n' at
 p₁ ≡ 1, take ζ for ζ⁻¹ in c₃'s last case, drop s_n from c₃, take +2y₁y₂ in the product, take χ₈ = 1 at x ≡ 3,
 claim γ τ(γ) = 4, δ = κ³ τ(κ), or (1 + ζ)⁷ in del_kummer, fail to compile. The mutant that takes ζ^(xy) for
@@ -57,7 +59,7 @@ fail to compile. Its axioms are at most propext, Classical.choice and Quot.sound
 Mutants of Law165Line that take +K or 2s for -K or 4s in the Maass recursion, (-1)^i for (-1)^(r-i) in the
 Laguerre form, ∏(2t + 3) in H_{2r}, 2^(r+i) in H_{2r+1}, 3c² for 2c² in the moments, or 3 + 2δ in the constant of
 (168), fail to compile.
-`lake build ThetaLaws.Sqrt2` builds the fourteen modules and the aggregator.
+`lake build ThetaLaws.Sqrt2` builds the fifteen modules and the aggregator.
 
 ## Axioms
 
@@ -110,6 +112,12 @@ Laguerre form, ∏(2t + 3) in H_{2r}, 2^(r+i) in H_{2r+1}, 3c² for 2c² in the 
 'ThetaLaws.Sqrt2.Law166.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Sqrt2.Law166.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Sqrt2.Law166.law166_consistent' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Sqrt2.Law165Int.mod3_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.Law165Int.mod3_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.Law165Int.gauss_power' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Sqrt2.Law165Int.disc_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.Law165Int.disc_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Sqrt2.Law165Int.odd_m' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.Sqrt2.Law172.step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Sqrt2.Law172.first' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Sqrt2.Law172.shift0' depends on axioms: [propext, Classical.choice, Quot.sound]
