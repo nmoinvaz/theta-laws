@@ -64,8 +64,8 @@ They equal the $`g_\pm`$ of `inert_weighted.py` at every $`m \le 1{,}000`$, both
 
 - Step 1: each form has $`N_0 = 362{,}404 = 2^2 \cdot 7^2 \cdot 43^2`$, and the character of the count is trivial at every residue prime to $`N_0`$, by the reciprocity step of Step 1 with $`7 \equiv 43 \equiv 3 \pmod 4`$. The Sturm bound of $`\Gamma_0(N_0)`$ is 79,464.
 - Step 2, in place of the comparison with PARI's $`g_\pm`$, which needs the plus space at level 7,396: write $`G_\pm`$ for the combinations. $`T(p^2) G_\pm - a_p G_\pm`$ lies in $`M_{3/2}(\Gamma_0(N_0))`$ for $`p \nmid N_0`$, and its fourth power has weight 6, so it vanishes once its coefficients do past 79,464. The script counts $`G_\pm`$ to $`m = 1{,}986{,}625`$ and finds $`T(9) G_\pm = a_3 G_\pm`$ to $`m = 220{,}736`$ and $`T(25) G_\pm = a_5 G_\pm`$ to $`m = 79{,}465`$, with $`a_3 = a_5 = 0`$. So $`G_\pm`$ are exact eigenforms of $`T(9)`$ and $`T(25)`$ in level $`N_0`$. Controls: one coefficient raised by 1 in a combination, and the eigenvalue $`a_p + 2`$, fail at both primes.
-- Step 3, weight 2: PARI's `mfinit([3698, 2], 4)` has dimension 517, and the part where $`T(3) = a_3(E)`$ and $`T(5) = a_5(E)`$ has dimension 2, holding $`f(z)`$ and $`f(2z)`$ to the Sturm bound. With $`a_p + 2`$ the dimension is not 2. The plus modular symbols of $`\Gamma_0(3698)`$ (`msinit`, dimension 475) give the same upper bound 2, in 6 s against 7 min, and are what runs at 67.
-- Step 3, weight 3/2: not done. `mfinit([4 * 43**2, 3/2], 1)` has dimension about 380. Measured on `mfinit([4 d^2, 3/2], 1)`: 2 s and 102 MB at $`d = 11`$, 57 s and 855 MB at 19, 192 s and 2.1 GB at 23. The last two points give exponents 2.9 in time and 2.2 in memory in the dimension, so about 1.9 h and 30 GB at 43, on a machine with about 6 GB free. The call was not tried.
+- Step 3, weight 2: PARI's `mfinit([3698, 2], 4)` has dimension 517, and the part where $`T(3) = a_3(E)`$ and $`T(5) = a_5(E)`$ has dimension 2, holding $`f(z)`$ and $`f(2z)`$ to the Sturm bound. With $`a_p + 2`$ the dimension is not 2. The plus modular symbols of $`\Gamma_0(3698)`$ (`msinit`, dimension 475) give the same upper bound 2, in 6 s against 8 min, and are what runs at 67.
+- Step 3, weight 3/2: not done. `mfinit([4 * 43**2, 3/2], 1)` has dimension about 380. Measured on `mfinit([4 d^2, 3/2], 1)`: 2 s and 104 MB at $`d = 11`$, 59 s and 840 MB at 19, 201 s and 2.2 GB at 23. The last two points give exponents 2.9 in time and 2.2 in memory in the dimension, so about 2.0 h and 33 GB at 43, on a machine with about 6 GB free. The call was not tried.
 - Step 4 and the rest need $`G_\pm \in S_{3/2}(\Gamma_0(7396))`$. Given that, any common eigenform $`h`$ of the $`T(p^2)`$, $`p \nmid 86`$, in the part of $`S_{3/2}(\Gamma_0(7396))`$ where $`T(9) = a_3`$ and $`T(25) = a_5`$ has $`T(p^2) = \lambda_p`$ with $`\lambda_3 = a_3`$ and $`\lambda_5 = a_5`$. Its Shimura lift is in $`M_2(\Gamma_0(3698))`$ with $`T(p) = \lambda_p`$, so in the span of $`f(z)`$ and $`f(2z)`$, and $`\lambda_p = a_p(E)`$ at every $`p`$. So $`G_\pm`$ lie in Waldspurger's $`S_{3/2}(7396, f)`$, and Step 4 applies. Mao, Rodriguez Villegas and Tornaría (arXiv math/0606762, §3.3) state level $`4p^2`$ for such series, without proof. Evidence only: $`G_\pm(49n) + (-n/7)\, G_\pm(n) + 7\, G_\pm(n/49) = a_7 G_\pm(n)`$ at every $`n \le 3{,}000`$, which a form of level 7,396 satisfies and which is not an operator on level $`N_0`$.
 - Step 5, the constants. $`\omega_2/\omega_1 = (43 - \sqrt{-43})/86`$ exactly, and $`\kappa`$ is $`c_\pm`$ on all 16 classes, with $`g`$ taken from the combinations. The table assumes Step 4:
 
@@ -89,3 +89,24 @@ They equal the $`g_\pm`$ of `inert_weighted.py` at every $`m \le 1{,}000`$, both
 | $`n/2 \equiv 7 \pmod 8`$, − | 56 | 72 | $`-3`$ | 8 |
 
 The control $`c_\pm`$ doubled fails at all 16.
+
+| step at $`d = 43`$ | status | time | peak memory |
+|---|---|---|---|
+| `counts`, with the reference $`g_\pm`$ to $`m = 1{,}000`$ (201 s of it) | passes | 343 s | 663 MB |
+| `hecke`, weight 2, `mfinit` and modular symbols | passes | 490 s (6 s by symbols) | 1,276 MB |
+| `hecke`, weight 3/2 | not done | about 2.0 h, extrapolated | about 33 GB, extrapolated |
+| `mftime`, `mfinit` at $`d = 11, 19, 23`$ | measurement | 287 s | 2,155 MB |
+| `classes` | passes, given Step 4 | 1 s | 86 MB |
+
+## At d = 67 and 163
+
+Both have the same status as $`d = 43`$: the counts and the weight 2 side pass where noted, and the level $`4d^2`$ of the counts is not done. The combinations come from the same kernel, 43 and 85 forms at 67 (`COMBOS[67]`) and 267 and 533 at 163, which `--d 163` recomputes (`inert_sha.genus_combination`). $`c_\pm = (4, 2)`$ at 67 and $`(4, 8)`$ at 163.
+
+| step | $`d = 67`$ | $`d = 163`$ |
+|---|---|---|
+| `counts`: $`N_0`$, character, Sturm bound, $`T(9)`$, $`T(25)`$ eigen to the bound | passes, $`N_0 = 879{,}844`$, bound 191,352, 1,754 s, 802 MB | not done: $`T(9)`$ needs the counts to $`9 \cdot 1{,}122{,}744`$ over 800 forms, about 1.6 h by the time per form at $`10^6`$ in [inert_sha.txt](../results/inert_sha.txt) |
+| `hecke`, weight 2, by plus modular symbols of $`\Gamma_0(2d^2)`$ | passes, dimension 1,141, at most 2, with $`a_p + 2`$ at most 0, 62 s, 1,776 MB | @@163H@@ |
+| `hecke`, weight 3/2 | not done, larger than $`d = 43`$ | not done |
+| `classes`, 16 constants | passes, 4 s, 241 MB | passes, 985 s, 5,958 MB, including the 2,132-form combination |
+
+Output: [inert_190_proof_67.txt](../results/inert_190_proof_67.txt), [inert_190_proof_163.txt](../results/inert_190_proof_163.txt). The `counts` run at 67 predates the $`T(7^2)`$ evidence line.

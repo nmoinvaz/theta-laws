@@ -470,7 +470,13 @@ def step_hecke_weight2(pari, d):
               f"so it is their span, on which T(p) = a_p(E) at every p ∤ {2 * d}", flush=True)
         print(f"  [weight 2 by mfinit: {time.time() - t0:.0f} s, peak memory {peak_mb()} MB]", flush=True)
     t1 = time.time()
-    n, (good, wrong) = weight2_symbols(pari, d, ps)
+    try:
+        n, (good, wrong) = weight2_symbols(pari, d, ps)
+    except cypari2.PariError as err:
+        print(f"  plus modular symbols of Γ0({2 * d * d}): not done, msinit({2 * d * d}, 2, 1) failed after "
+              f"{time.time() - t1:.0f} s, peak memory {peak_mb()} MB: {str(err).splitlines()[0]}", flush=True)
+        done("hecke, weight 2", t0)
+        return
     print(f"  plus modular symbols of Γ0({2 * d * d}), dimension {n}: common eigenspace T(p) = a_p(E) at p in "
           f"{list(ps)}: dimension at most {good}; with a_p + 2: at most {wrong}", flush=True)
     assert good == 2 and wrong != 2

@@ -20,3 +20,5 @@
 - 17:25 UTC: 67 counts: genus ref to m=1000 took 244 s; now fast counts. 163 classes: genus_combination running (3.4 GB RSS). Note: time only advances while a tool call runs; wait with foreground until-loops.
 - 17:29 UTC: 163 classes PASS (985 s, 5958 MB; genus_combination at runtime). 67 counts class +1 passes.
 - 17:30 UTC: final 43 runs started -> work/final/43_*.txt (with 67 counts still running).
+- 17:42 UTC: 43 final runs done (counts 343 s/663 MB, hecke 490 s/1276 MB, mftime 287 s/2155 MB -> 2.0 h, 33 GB, classes 1 s). 67 counts done (1754 s, 802 MB; that run predates the evidence line). 67 hecke started.
+- 17:43 UTC: 67 hecke (ms) PASS: dim 1141, eigenspace ≤2, a_p+2: 0, 62 s, 1776 MB. 163 hecke (msinit(53138,2,1), stack 4e9) started -> work/final/163_hecke.txt.
