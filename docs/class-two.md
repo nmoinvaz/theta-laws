@@ -96,6 +96,8 @@ with $`u = \sqrt k`$ at $`D = -4k`$ with $`k`$ a prime $`\equiv 1 \pmod 4`$ and 
 | 5 | 25 | 39,246 | 1,947 | 37,299 of 37,299 | 37,299 | 901 |
 
 - The rule on the primes holds at all 120 fields. The terms vanish only where 2 is inert, and they do at every such field but $`D = -1867`$. The control holds at 1,447 of the 171,978 classes at $`h \ge 2`$.
+- As a function for class polynomials, $`f = \theta_Q(\tau)/\eta(N\tau)^2`$ cuts heights by a factor of about 12 against $`j`$. $`f^{24}`$ is a function on $`X_0(N)`$ with $`2(N + 1)`$ poles, as $`\theta_Q`$ vanishes at no cusp, and $`j`$ has $`N + 1`$. At $`N = 7`$, $`Q = x^2 + xy + 2y^2`$ and $`D = -1039`$, $`-10079`$, $`-100019`$ and $`-1000039`$, of class number 23, 135, 193 and 877, the sum of $`\log^+ \lvert j \rvert`$ over the classes is 15.2, 14.5, 17.7 and 13.3 times that of $`\log^+ \lvert f/c \rvert`$, with $`c = 2^{(1 - (D/2))/2} N^{1/4}`$. Weber's $`\mathfrak f`$ cuts them by 72 ([Houben and Streng](https://link.springer.com/article/10.1007/s40993-022-00400-2)), so (247) gives no smaller class polynomials. [hopkins_height.py](../laws/hopkins_height.py) measures it.
+
 ## The pairing of the classes
 
 The terms of (247) pair up. If $`XY[\mathfrak N] = 1`$ in $`\mathrm{Cl}(D)`$, then
