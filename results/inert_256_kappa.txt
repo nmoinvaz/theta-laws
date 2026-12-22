@@ -1,4 +1,4 @@
-d = 11: rank-2 inert q ≤ 200: [13, 19, 29, 41, 61, 73, 127, 167, 193]; 5907 twists with m ≤ 500000, ellrank direct at 0, 37 s
+d = 11: rank-2 inert q ≤ 200: [13, 19, 29, 41, 61, 73, 127, 167, 193]; 5907 twists with m ≤ 500000, ellrank direct at 0, 35 s
 kappa, d = 11, q =  13: 64 solutions, κ_c(α) affine in c for all 64; the 8 vectors b occur [8] times each, with A = 1 at all; b₃ is the parity of the valuation at the degree-1 primes over q: True
 four, d = 11, q =  13: from the four base cases b = (1, 1, 0), u* = -2; α* = α u* has κ_c = [1] at all eight classes; the other four base cases are those predicted: True; three base cases leave 2 affine functions
 law, d = 11, q =  13: 1807 twists with m ≤ 500000, failures 0; controls: a predicted base case changed breaks the fit: True; α* q fails at 901 twists; A + 1 fails at all: True
@@ -26,7 +26,7 @@ law, d = 11, q = 167: 173 twists with m ≤ 500000, failures 0; controls: a pred
 kappa, d = 11, q = 193: 64 solutions, κ_c(α) affine in c for all 64; the 8 vectors b occur [8] times each, with A = 0 at all; b₃ is the parity of the valuation at the degree-1 primes over q: True
 four, d = 11, q = 193: from the four base cases b = (1, 0, 0), u* = -1; α* = α u* has κ_c = [0] at all eight classes; the other four base cases are those predicted: True; three base cases leave 2 affine functions
 law, d = 11, q = 193: 153 twists with m ≤ 500000, failures 0; controls: a predicted base case changed breaks the fit: True; α* q fails at 70 twists; A + 1 fails at all: True
-d = 19: rank-2 inert q ≤ 200: [13, 31, 53, 67, 79, 89, 97, 109, 193]; 4418 twists with m ≤ 500000, ellrank direct at 0, 76 s
+d = 19: rank-2 inert q ≤ 200: [13, 31, 53, 67, 79, 89, 97, 109, 193]; 4418 twists with m ≤ 500000, ellrank direct at 0, 70 s
 kappa, d = 19, q =  13: 64 solutions, κ_c(α) affine in c for all 64; the 8 vectors b occur [8] times each, with A = 1 at all; b₃ is the parity of the valuation at the degree-1 primes over q: True
 four, d = 19, q =  13: from the four base cases b = (1, 0, 0), u* = -1; α* = α u* has κ_c = [1] at all eight classes; the other four base cases are those predicted: True; three base cases leave 2 affine functions
 law, d = 19, q =  13: 1652 twists with m ≤ 500000, failures 0; controls: a predicted base case changed breaks the fit: True; α* q fails at 832 twists; A + 1 fails at all: True
@@ -54,7 +54,7 @@ law, d = 19, q = 109: 241 twists with m ≤ 500000, failures 0; controls: a pred
 kappa, d = 19, q = 193: 64 solutions, κ_c(α) affine in c for all 64; the 8 vectors b occur [8] times each, with A = 0 at all; b₃ is the parity of the valuation at the degree-1 primes over q: True
 four, d = 19, q = 193: from the four base cases b = (0, 0, 0), u* = 1; α* = α u* has κ_c = [0] at all eight classes; the other four base cases are those predicted: True; three base cases leave 2 affine functions
 law, d = 19, q = 193: 136 twists with m ≤ 500000, failures 0; controls: a predicted base case changed breaks the fit: True; α* q fails at 69 twists; A + 1 fails at all: True
-d = 43: rank-2 inert q ≤ 200: [19, 37, 71, 113, 131, 137, 149, 157, 191, 199]; 2875 twists with m ≤ 500000, ellrank direct at 0, 106 s
+d = 43: rank-2 inert q ≤ 200: [19, 37, 71, 113, 131, 137, 149, 157, 191, 199]; 2875 twists with m ≤ 500000, ellrank direct at 0, 98 s
 kappa, d = 43, q =  19: 64 solutions, κ_c(α) affine in c for all 64; the 8 vectors b occur [8] times each, with A = 1 at all; b₃ is the parity of the valuation at the degree-1 primes over q: True
 four, d = 43, q =  19: from the four base cases b = (0, 0, 0), u* = 1; α* = α u* has κ_c = [1] at all eight classes; the other four base cases are those predicted: True; three base cases leave 2 affine functions
 law, d = 43, q =  19: 984 twists with m ≤ 500000, failures 0; controls: a predicted base case changed breaks the fit: True; α* q fails at 485 twists; A + 1 fails at all: True
@@ -85,7 +85,7 @@ law, d = 43, q = 191: 119 twists with m ≤ 500000, failures 0; controls: a pred
 kappa, d = 43, q = 199: 64 solutions, κ_c(α) affine in c for all 64; the 8 vectors b occur [8] times each, with A = 0 at all; b₃ is the parity of the valuation at the degree-1 primes over q: True
 four, d = 43, q = 199: from the four base cases b = (0, 1, 0), u* = 2; α* = α u* has κ_c = [0] at all eight classes; the other four base cases are those predicted: True; three base cases leave 2 affine functions
 law, d = 43, q = 199: 117 twists with m ≤ 500000, failures 0; controls: a predicted base case changed breaks the fit: True; α* q fails at 62 twists; A + 1 fails at all: True
-d = 67: rank-2 inert q ≤ 200: [11, 41, 79, 97, 113, 137, 179]; 2871 twists with m ≤ 500000, ellrank direct at 0, 139 s
+d = 67: rank-2 inert q ≤ 200: [11, 41, 79, 97, 113, 137, 179]; 2871 twists with m ≤ 500000, ellrank direct at 0, 129 s
 kappa, d = 67, q =  11: 64 solutions, κ_c(α) affine in c for all 64; the 8 vectors b occur [8] times each, with A = 1 at all; b₃ is the parity of the valuation at the degree-1 primes over q: True
 four, d = 67, q =  11: from the four base cases b = (0, 0, 0), u* = 1; α* = α u* has κ_c = [1] at all eight classes; the other four base cases are those predicted: True; three base cases leave 2 affine functions
 law, d = 67, q =  11: 1509 twists with m ≤ 500000, failures 0; controls: a predicted base case changed breaks the fit: True; α* q fails at 767 twists; A + 1 fails at all: True
@@ -107,7 +107,7 @@ law, d = 67, q = 137: 151 twists with m ≤ 500000, failures 0; controls: a pred
 kappa, d = 67, q = 179: 64 solutions, κ_c(α) affine in c for all 64; the 8 vectors b occur [8] times each, with A = 1 at all; b₃ is the parity of the valuation at the degree-1 primes over q: True
 four, d = 67, q = 179: from the four base cases b = (0, 1, 0), u* = 2; α* = α u* has κ_c = [1] at all eight classes; the other four base cases are those predicted: True; three base cases leave 2 affine functions
 law, d = 67, q = 179: 114 twists with m ≤ 500000, failures 0; controls: a predicted base case changed breaks the fit: True; α* q fails at 57 twists; A + 1 fails at all: True
-d = 163: rank-2 inert q ≤ 200: [5, 11, 23, 67, 79, 89, 103, 107, 127, 139, 149, 157, 181]; 5805 twists with m ≤ 500000, ellrank direct at 0, 186 s
+d = 163: rank-2 inert q ≤ 200: [5, 11, 23, 67, 79, 89, 103, 107, 127, 139, 149, 157, 181]; 5805 twists with m ≤ 500000, ellrank direct at 0, 174 s
 kappa, d = 163, q =   5: 64 solutions, κ_c(α) affine in c for all 64; the 8 vectors b occur [8] times each, with A = 0 at all; b₃ is the parity of the valuation at the degree-1 primes over q: True
 four, d = 163, q =   5: from the four base cases b = (1, 1, 0), u* = -2; α* = α u* has κ_c = [0] at all eight classes; the other four base cases are those predicted: True; three base cases leave 2 affine functions
 law, d = 163, q =   5: 2558 twists with m ≤ 500000, failures 0; controls: a predicted base case changed breaks the fit: True; α* q fails at 1295 twists; A + 1 fails at all: True
@@ -147,4 +147,4 @@ law, d = 163, q = 157: 101 twists with m ≤ 500000, failures 0; controls: a pre
 kappa, d = 163, q = 181: 64 solutions, κ_c(α) affine in c for all 64; the 8 vectors b occur [8] times each, with A = 0 at all; b₃ is the parity of the valuation at the degree-1 primes over q: True
 four, d = 163, q = 181: from the four base cases b = (0, 0, 0), u* = 1; α* = α u* has κ_c = [0] at all eight classes; the other four base cases are those predicted: True; three base cases leave 2 affine functions
 law, d = 163, q = 181: 92 twists with m ≤ 500000, failures 0; controls: a predicted base case changed breaks the fit: True; α* q fails at 47 twists; A + 1 fails at all: True
-total: 48 pairs, 21876 twists, failures 0; ellrank called directly at 0 twists (none skipped); controls failing at {'changed base case': 48, 'α* q': 48, 'A + 1': 48}; 204 s
+total: 48 pairs, 21876 twists, failures 0; ellrank called directly at 0 twists (none skipped); controls failing at {'changed base case': 48, 'α* q': 48, 'A + 1': 48}; 192 s

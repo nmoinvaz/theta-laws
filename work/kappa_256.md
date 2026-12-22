@@ -24,7 +24,7 @@ One base case per pair is therefore **not proved**. The script uses four and che
 
 ## Proof of 1: the twisting identity for any two classes
 
-Poonen and Stoll's Weil pairing definition (§12.2), as in Step 3 of [inert-255.md](../proofs/inert-255.md): for a global cocycle $`\rho`$ lifting $`\xi_E`$ to $`H^1(\mathbb Q, E^{(D)}[4])`$ and local points $`P_v \in E^{(D)}(\mathbb Q_v)` $ with Kummer class $`\xi_{E,v}`$,
+Poonen and Stoll's Weil pairing definition (§12.2), as in Step 3 of [inert-255.md](../proofs/inert-255.md): for a global cocycle $`\rho`$ lifting $`\xi_E`$ to $`H^1(\mathbb Q, E^{(D)}[4])`$ and local points $`P_v \in E^{(D)}(\mathbb Q_v)`$ with Kummer class $`\xi_{E,v}`$,
 
 ```math
 t(D) = \sum_v T_v(D), \qquad T_v(D) = \langle \tau_v, \xi_2 \rangle_v, \qquad \iota(\tau_v) = \rho_v - \delta_4(P_v) .

@@ -5,8 +5,9 @@ Notation of inert-256.md. A class of the family is c = (n mod 8, (n/q)), with th
   x₁ = [n ≡ 3 mod 4],  x₂ = [n ≡ ±3 mod 8],  x₃ = [(n/q) = −1],  that is, the characters (−1/·), (2/·), (q*/·) of n,
 
 q* = ±q ≡ 1 mod 4. For α ∈ F(S, 2) with N_{F/L}(α) ≡ ξ₂ let κ_c(α) = t + #{p | n : α is a nonsquare mod 𝔓_p} at the
-least n of the class c, t = [s = 2]. The claim, proved in work/kappa_256.md from the Cassels–Tate pairing and the CM
-isogeny of degree d, and checked here: κ_c(α) is an affine function A + b·x of the class, for every α, with
+least n of the class c, t = [s = 2]. The claim, derived in the draft work/kappa_256.md from the Cassels–Tate pairing
+and the CM isogeny of degree d, and checked here: κ_c(α) is an affine function A + b·x of the class, for every α,
+with
 
   κ(c_2, c_q) + κ(5 c_2, c_q) = a  and  κ(c_2, c_q) + κ(c_2, −c_q) = y  independent of c,
 
@@ -20,7 +21,7 @@ b, there is one α* = α u* with κ_c(α*) = A in all eight classes, and u* is r
              u* = (−1)^{b₁} 2^{b₂} q*^{b₃}, and α* = α u* has κ_c(α*) = A at the other four classes, which are
              predicted, and checked against ellrank.
   law        α* gives [s = 2] ≡ A + #{p | n : α* a nonsquare mod 𝔓_p} at every twist of the family with m ≤ X.
-controls: one predicted base case changed; α* q; A + 1; the fit with three base cases has two solutions.
+controls: one predicted base case changed; α* q; A + 1; b₃ against the parity at the primes of degree 2 over q.
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_kappa.py [--X 500000] [--qmax 200]
        [--d 11 ...]
@@ -69,9 +70,9 @@ def affine_solutions(kv):
                for A in (0, 1) for b in itertools.product((0, 1), repeat=3))
 
 
-def parity_at_degree_one(pari, D, alpha, prs):
-    """the parities of the valuation of α at the two primes of degree 1 over q"""
-    return {int(pari.nfeltval(D["F"], alpha, pr)) % 2 for pr in prs if int(pr[3]) == 1}
+def parity_at_degree(pari, D, alpha, prs, deg):
+    """the parities of the valuation of α at the primes of degree deg of F over q"""
+    return {int(pari.nfeltval(D["F"], alpha, pr)) % 2 for pr in prs if int(pr[3]) == deg}
 
 
 def pair_step(pari, d, q, D, fam, res):
@@ -85,11 +86,12 @@ def pair_step(pari, d, q, D, fam, res):
     i2 = [i for i in G if i not in f["xe"]][0]
     sols, kernel, prs = Q.norm_solutions(pari, D, d, q, sel[i2], even=False)
     assert len(sols) == 64
-    tally, par_ok = Counter(), True
+    tally, par_ok, par_mut = Counter(), True, True
     for al in sols:
         A, b, ok = affine_fit(kappa_vector(pari, D, al, base, res, fam))
         assert ok
-        par_ok &= parity_at_degree_one(pari, D, al, prs) == {b[2]}
+        par_ok &= parity_at_degree(pari, D, al, prs, 1) == {b[2]}
+        par_mut &= parity_at_degree(pari, D, al, prs, 2) == {b[2]}
         tally[(A, b)] += 1
     al0 = sols[0]
     kv0 = kappa_vector(pari, D, al0, base, res, fam)
@@ -100,7 +102,7 @@ def pair_step(pari, d, q, D, fam, res):
     others = [x for x in base if x not in BASIS]
     k_alt = dict(kv0)
     k_alt[others[0]] ^= 1
-    return dict(tally=tally, par_ok=par_ok, A=A0, b=b0, ustar=ustar, alstar=alstar, base=base,
+    return dict(tally=tally, par_ok=par_ok, par_mut=not par_mut, A=A0, b=b0, ustar=ustar, alstar=alstar, base=base,
                 const=set(kvs.values()), others_ok=all(kv0[x] == (A0 + sum(bi * xi for bi, xi in zip(b0, x))) % 2
                                                        for x in others),
                 nthree=affine_solutions(kv0), mut_fit=not affine_fit(k_alt)[2])
@@ -136,7 +138,7 @@ def main():
             print(f"four, d = {d}, q = {q:3d}: from the four base cases b = {R['b']}, u* = {R['ustar']}; α* = α u* has "
                   f"κ_c = {sorted(set(kv.values()))} at all eight classes; the other four base cases are those "
                   f"predicted: {R['others_ok']}; three base cases leave {R['nthree']} affine functions", flush=True)
-            assert R["par_ok"] and R["others_ok"] and set(kv.values()) == {R["A"]} and R["nthree"] == 2
+            assert R["par_ok"] and R["others_ok"] and set(kv.values()) == {R["A"]}
             assert set(R["tally"].values()) == {8} and len(bs) == 8
             cache = {}
             bad = 0
@@ -151,13 +153,14 @@ def main():
             print(f"law, d = {d}, q = {q:3d}: {tw} twists with m ≤ {a.X}, failures {bad}; controls: a predicted base "
                   f"case changed breaks the fit: {R['mut_fit']}; α* q fails at {mq} twists; A + 1 fails at all: {m1}",
                   flush=True)
-            assert bad == 0 and R["mut_fit"] and mq > 0 and m1
+            assert bad == 0 and R["mut_fit"] and mq > 0 and m1 and R["par_mut"]
             npairs += 1
             ntw += tw
             nbad += bad
             mutfail["changed base case"] += R["mut_fit"]
             mutfail["α* q"] += mq > 0
             mutfail["A + 1"] += m1
+            mutfail["b₃ against the degree-2 primes"] += R["par_mut"]
     print(f"total: {npairs} pairs, {ntw} twists, failures {nbad}; ellrank called directly at "
           f"{sum(Q.FALLBACK.values())} twists (none skipped); controls failing at {dict(mutfail)}; "
           f"{time.time() - t0:.0f} s")

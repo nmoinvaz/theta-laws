@@ -19,3 +19,6 @@
 - 2026-12-22T22:50:48Z item3: not fn of q mod 8,16,32,64,d,8d,16d; not fn of (q mod 8, 4E); not Frob cycle type on E[4] or 16 pts 4R=+-P_E; not ray class linear (L,F); not (xi2/q1). Now writing md (proofs/inert-256.md), work/kappa_256.md, report.
 - 2026-12-22T22:51:18Z added exact support check of (alpha) to inert_256_q.py alpha_facts; rerunning full -> work/q_run3.txt
 - 2026-12-22T22:53:18Z wrote proofs/inert-256.md (48 pairs). TODO: after q_run3: copy to results; write work/kappa_256.md draft, REPORT.md; check md math with grep for '<' in math; kappa docstring edit.
+- 2026-12-22T22:56:15Z final results/inert_256_q.txt (260 s). draft work/kappa_256.md written. Next: lint all, REPORT.md, final checks (git status; no commits).
+- 2026-12-22T23:00:24Z final results/inert_256_kappa.txt (193 s). Remaining: REPORT.md
+- 2026-12-22T23:02:31Z kappa script: added parity-at-deg-2 mutant, dropped tautological nthree assert; rerun kappa_run3 -> results. REPORT.md written (needs final numbers check). findings log rows added.
