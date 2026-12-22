@@ -34,7 +34,7 @@ from collections import Counter
 import cypari2
 
 from inert_255_proof import group_step, in_span, loc_sq
-from inert_256_fit import (FIT, KAPPA, PAIRS, P_DQ, conductor, eight_classes, family, field_for, h1_classes,
+from inert_256_fit import (KAPPA, PAIRS, P_DQ, conductor, eight_classes, family, field_for, h1_classes,
                            inert_in_l, law, local_image, pattern, ranks, same_class, setup, two_class)
 
 
@@ -175,7 +175,7 @@ def main():
         if (d, q) in P_DQ:
             P, kappa = pari(P_DQ[(d, q)]), KAPPA[d]
         else:
-            got = field_for(pari, d, q, FIT, 300000, a.workers)
+            got = field_for(pari, d, q, 300000, a.workers)
             P, kappa = got["P"], got["kappa"]
         pari.setrand(1)
         L, Lnf, sel, selmer = selmer_step(pari, d, q, a4, a6, Lpol, reps)
@@ -183,7 +183,7 @@ def main():
         P, i1 = alpha_step(pari, d, q, L, Lnf, sel, selmer, P)
         base_step(pari, d, q, E, P, reps, fam, kappa)
         res = ranks(d, list(fam), a.workers)
-        tab = law(pari, dict(fam=fam, cell=cell, res=res, fit=FIT), P, kappa)
+        tab = law(pari, dict(fam=fam, cell=cell, res=res, fitset=set()), P, kappa)
         bad = sum(v for (kind, inrange, ok), v in tab.items() if not ok)
         by = Counter()
         for m, (r1, r2, s) in res.items():

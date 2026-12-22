@@ -9,18 +9,21 @@ sextics:
 
 with s of ellrank, the rank of Ш[2]/2Ш[4]. This script derives P_{d,q}, as inert_cassels.py derives P_d:
 
-  classes  H¹(G_S, V), the classes of L(S, 2) with square norm, and ξ₁, the least in the order of the generators that
+  classes  H¹(G_S, V), the classes of L(S, 2) with square norm, and ξ₁, the first in the order of the generators that
            is the class of a point on a twist of the family.
   field    F = L(√ξ₁), and F(S, 2) with Cl_S[2] taken in by adding primes that span the class group and removing
-           them again by valuation; the products of its basis with square norm in Q, at 80 primes.
-  fit      β solved over F₂ in that space: [s = 2] = κ + the symbol of χβ at the primes of F of degree 3 over p, for the
-           primes n = p of the family with q p ≤ FIT, for each χ in ±1, ±2. P_{d,q} is the polredabs polynomial of
-           F(√(χβ)) for the χ that makes it unramified where it can be.
-  law      [s = 2] against κ + the count at every twist of the family with m ≤ X, composites held out.
-controls: a random right side leaves the system inconsistent; the polynomial with a constant changed does not define
-the field; the other two Selmer classes as ξ₁ give other fields.
+           them again by valuation; the products of its basis with square norm in Q, found by characters at 80 primes.
+  fit      β solved over F₂ in that space: [s = 2] = κ + the symbol of β at the primes of F of degree 3 over p, for the
+           primes n = p of the cell with q p ≤ SCAN, plus the few primes that raise the rank of the symbol matrix to its
+           rank at all cell primes ≤ 20000. The solutions form a coset of the kernel of the symbol map; the fields
+           F(√α) of its elements are P_{d,q}'s candidates, each with its conductor. χ = ±1, ±2 gives the same coset.
+           P_{d,q} is the polredabs polynomial of the stored field where one is stored, else the least conductor.
+  law      [s = 2] against κ + the count at every twist of the family with m ≤ SCAN, composites held out.
+  which    with --which: at every inert q ≤ 100, the Selmer group of the family from the local images, and the test of
+           the rule "q qualifies exactly when the generator of E(Q) lies in 2E(F_q)".
+controls: a random right side leaves the system inconsistent; P + 1 fails the law at half the twists.
 
-usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_fit.py [--pairs 11:13 ...] [--fit 60000]
+usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_fit.py [--pairs 11:13 ...] [--which]
 """
 
 import argparse
@@ -51,7 +54,6 @@ P_DQ = {
     (163, 5): "x^12 - 2*x^11 - 24*x^10 - 2*x^9 - 11*x^8 + 44*x^7 + 2240*x^6 - 2668*x^5 - 5527*x^4 + 5906*x^3"
               " + 1586*x^2 - 274*x + 81",
 }
-FIT = 60000
 CHIS = (1, -1, 2, -2)
 
 
@@ -295,22 +297,30 @@ def ranks(d, ms, workers):
     return {m: (r1, r2, s) for m, r1, r2, s in res}
 
 
-def derive(pari, d, q, fit, scan, workers):
+def derive(pari, d, q, scan, workers):
     """L, the classes, ξ₁ from a point, F, and the symbols of the primes n = p of the family with m ≤ scan"""
     E, a4, a6, Lpol = setup(pari, d)
-    fam, cell = family(pari, E, d, q, max(fit, scan))
+    fam, cell = family(pari, E, d, q, scan)
     pari.setrand(1)
     L, gens, sel = h1_classes(pari, Lpol, (2, d, q))
     res = ranks(d, [m for m in fam if m <= scan], workers)
     withpts = sorted(m for m, r in res.items() if r[0] > 0)
     pts = point_classes(pari, a4, a6, Lpol, sel, withpts[:60])
     found = sorted({i for cl in pts.values() for c in cl for i in c})
-    i1 = found[0]
-    m0 = min(m for m, cl in pts.items() if any(i1 in c for c in cl))
+    if found:
+        i1 = found[0]
+        m0 = min(m for m, cl in pts.items() if any(i1 in c for c in cl))
+        how = f"the class of a point of E^(−{m0})"
+    else:
+        key, m = next(iter(sorted(eight_classes(pari, d, q, fam).items(), key=str)))
+        rng = random.Random(1)
+        W = {v: local_image(pari, L, a4, a6, -m, v, rng) for v in (2, d, q)}
+        found = [i for i, u in enumerate(sel) if loc_sq(pari, L, u, 0) and all(in_span(pari, L, W[v], u, v) for v in W)]
+        i1, m0 = found[0], None
+        how = "the first Selmer class by the local images, as no twist to the bound has a point"
     print(f"d = {d}, q = {q}: L = Q[t]/({Lpol}), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank {len(gens)}, "
           f"{len(sel)} nonzero classes with square norm; {len(res)} family twists with m ≤ {scan}, points on "
-          f"{len(withpts)}, classes of the points seen: {found}; ξ₁ = class {i1}, the class of a point of E^(−{m0})",
-          flush=True)
+          f"{len(withpts)}, Selmer classes seen: {found}; ξ₁ = class {i1}, {how}", flush=True)
     xi1 = sel[i1]
     rnf = pari.rnfequation(L, pari("x") ** 2 - xi1, 1)
     pari.setrand(1)
@@ -320,21 +330,53 @@ def derive(pari, d, q, fit, scan, workers):
     print(f"  F = L(√ξ₁) = {pari.polredabs(rnf[0])}, class group {F.bnf_get_cyc()}; F(S, 2) has a basis of "
           f"{len(basis)} elements, {len(els)} products with square norm", flush=True)
     ms = sorted(m for m in fam if m <= scan and fam[m] in cell)
-    rows, ys = [], []
+    rows, ys, rp = [], [], []
     for m in ms:
         sy = symbols(pari, F, els, fam[m])
-        assert sy is not None and sy[0] == sy[1]
-        rows.append(sy[0])
-        ys.append(int(res[m][2] == 2))
-    return dict(E=E, fam=fam, cell=cell, res=res, F=F, els=els, rows=rows, ys=ys, ms=ms, i1=i1, m0=m0)
+        assert sy is not None
+        for v in sy:
+            rows.append(v)
+            ys.append(int(res[m][2] == 2))
+            rp.append(fam[m])
+    return dict(E=E, fam=fam, cell=cell, res=res, F=F, els=els, rows=rows, ys=ys, rp=rp, ms=ms, i1=i1, m0=m0,
+                fitset=set(ms))
 
 
-def restrict(D, fit):
-    """the data of the primes n = p of the family with m ≤ fit"""
-    keep = [i for i, m in enumerate(D["ms"]) if m <= fit]
-    out = dict(D)
-    out.update(fit=fit, ms=[D["ms"][i] for i in keep], rows=[D["rows"][i] for i in keep], ys=[D["ys"][i] for i in keep])
-    return out
+def extend(pari, d, q, D, B=20000):
+    """add the primes n = p ≤ B of the cell, with the ellrank data of their twist, until the symbol matrix of the data
+    has the rank it has at all the cell primes ≤ B, both primes of F over p counted; returns the primes added, that rank
+    and the number of primes"""
+    E = D["E"]
+    _, cellB = cell_prime_table(pari, E, d, B)
+    big = []
+    for p in sorted(cellB):
+        sy = symbols(pari, D["F"], D["els"], p)
+        if sy is not None:
+            big += [(p, [1] + v) for v in sy]
+    rank_big = f2_rank([r for _, r in big])
+    A = [[1] + r for r in D["rows"]]
+    have = f2_rank(A)
+    added = []
+    er = pari.ellrankinit(E)
+    for p, row in big:
+        if have == rank_big:
+            break
+        if f2_rank(A + [row]) > have:
+            m = q * p if q * p % 4 == 3 else 4 * q * p
+            if m not in D["res"]:
+                r = pari.ellrank([er, pari.ellinit(pari.elltwist(E, -m))])
+                D["fam"][m] = p
+                D["res"][m] = (int(r[0]), int(r[1]), int(r[2]))
+                D["fitset"].add(m)
+                D["ms"].append(m)
+            D["rows"].append(row[1:])
+            D["ys"].append(int(D["res"][m][2] == 2))
+            D["rp"].append(p)
+            A.append(row)
+            have += 1
+            added.append(p)
+    assert have == rank_big
+    return sorted(set(added)), rank_big, len({p for p, _ in big})
 
 
 def coset(pari, D):
@@ -390,15 +432,15 @@ def law(pari, D, P, kappa, strict=True):
         k = sum(in_s(int(p)) for p in pari.factor(n)[0])
         assert not strict or r2 + s == 2, (m, r1, r2, s)
         kind = "prime" if pari.isprime(n) else "composite" if n > 1 else "n = 1"
-        tab[(kind, m <= D["fit"], (s == 2) == ((kappa + k) % 2 == 1))] += 1
+        tab[(kind, m in D["fitset"], (s == 2) == ((kappa + k) % 2 == 1))] += 1
     return tab
 
 
 def chi_check(pari, D, A, cand):
     """χ ∈ F(S, 2) has square norm, so χβ_χ runs over the same solutions for every χ: its field is in cand"""
-    F, els, ys, ms, fam = D["F"], D["els"], D["ys"], D["ms"], D["fam"]
+    F, els, ys, rp = D["F"], D["els"], D["ys"], D["rp"]
     for chi in CHIS:
-        rhs = [(y + (0 if int(pari.kronecker(chi, fam[m])) == 1 else 1)) % 2 for y, m in zip(ys, ms)]
+        rhs = [(y + (0 if int(pari.kronecker(chi, p)) == 1 else 1)) % 2 for y, p in zip(ys, rp)]
         x = f2_solve(A, rhs)
         assert x is not None
         alpha = pari.lift(pari.Mod(chi * combine(pari, F, els, x[1:]), F.nf_get_pol()))
@@ -414,21 +456,16 @@ def control_random(A, seed=1):
     return bad
 
 
-def field_for(pari, d, q, fit=FIT, scan=300000, workers=4):
+def field_for(pari, d, q, scan=300000, workers=4):
     """derive P_{d,q} and κ, print the steps, run the law and the controls; P is the stored field where there is one"""
     t0 = time.time()
-    D0 = derive(pari, d, q, fit, scan, workers)
-    full = f2_rank([[1] + r for r in D0["rows"]])
-    while True:
-        D = restrict(D0, fit)
-        if f2_rank([[1] + r for r in D["rows"]]) == full or fit >= scan:
-            break
-        fit = min(2 * fit, scan)
-    assert f2_solve([[1] + r for r in D0["rows"]], D0["ys"]) is not None
+    D = derive(pari, d, q, scan, workers)
+    added, rank_big, nbig = extend(pari, d, q, D)
     A, x0, ker, cand = coset(pari, D)
-    print(f"  the fit: {len(D['ms'])} primes n = p with m ≤ {fit}, symbol matrix of rank {f2_rank(A)} (constant "
-          f"column included), the same as at all {len(D0['ms'])} primes n = p with m ≤ {scan}, where the system is "
-          f"consistent; {2 ** len(ker)} solutions, {len(cand)} distinct fields F(√α)", flush=True)
+    print(f"  the fit: {len(D['ms']) - len(added)} primes n = p of the cell with m ≤ {scan}, plus the primes {added} "
+          f"with their twists, two equations each, one per prime of F over p; symbol matrix of rank {f2_rank(A)} "
+          f"(constant column included), the rank at all {nbig} cell primes ≤ 20000; {2 ** len(ker)} solutions, "
+          f"{len(cand)} distinct fields F(√α)", flush=True)
     for v in sorted(cand.values(), key=lambda v: (v["nm"], str(v["real"]))):
         print(f"    conductor of norm {v['nm']} = {v['primes']}, real places {v['real']}, κ = {v['kappa']}", flush=True)
     kappas = {v["kappa"] for v in cand.values()}
@@ -436,30 +473,38 @@ def field_for(pari, d, q, fit=FIT, scan=300000, workers=4):
     kappa = kappas.pop()
     chi_check(pari, D, A, cand)
     free = {p: any(p not in v["primes"] for v in cand.values()) for p in (2, d, q)}
+    Lnf = pari.nfinit(setup(pari, d)[3])
+    for v in cand.values():
+        tabv = law(pari, D, v["pol"], kappa, strict=False)
+        v["fails"] = sum(n for (kind, inr, ok), n in tabv.items() if not ok)
+        v["bad_index"] = index_inert(pari, Lnf, v["pol"])
+    good = [v for v in cand.values() if v["fails"] == 0 and not v["bad_index"]]
     stored = pari(P_DQ[(d, q)]) if (d, q) in P_DQ else None
     if stored is not None:
         hit = [v for v in cand.values() if pari.nfisisom(v["pol"], stored)]
-        assert len(hit) == 1 and kappa == KAPPA[d]
+        assert len(hit) == 1 and kappa == KAPPA[d] and hit[0] in good
         pick = hit[0]
     else:
-        Lnf = pari.nfinit(setup(pari, d)[3])
-        ok = [v for v in cand.values() if not index_inert(pari, Lnf, v["pol"])]
-        pick = min(ok, key=lambda v: (v["nm"], len(v["primes"]), str(v["real"]), str(v["pol"])))
+        pick = min(good, key=lambda v: (v["nm"], len(v["primes"]), str(v["real"]), str(v["pol"])))
     P = pick["pol"]
     print(f"  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at "
           f"{[p for p in free if free[p]]} and at ∞ ({any(not any(v['real']) for v in cand.values())}); κ = {kappa}",
           flush=True)
+    print(f"  {len(good)} of the {len(cand)} fields satisfy the law at all {len(D['res'])} twists and have no index "
+          f"prime inert in L; failures of the others: {sorted(v['fails'] for v in cand.values() if v not in good)}",
+          flush=True)
     print(f"  P_{{{d},{q}}} = {P}, conductor of norm {pick['nm']} = {pick['primes']}, real places {pick['real']}; "
-          + ("the same field as the stored polynomial" if stored is not None else "least conductor of the fields"),
+          + ("the same field as the stored polynomial" if stored is not None else "least conductor of those"),
           flush=True)
     nfP = pari.nfinit(P)
-    ncell = 0
-    for v in cand.values():
+    first = sorted(D["cell"])[:300]
+    nsame = 0
+    for v in good:
         nfv = pari.nfinit(v["pol"])
-        ncell += sum(splitting(pari, nfv, p) == splitting(pari, nfP, p) for p in sorted(D["cell"])[:300])
-    assert ncell == 300 * len(cand)
-    print(f"  all {len(cand)} fields split alike at the first 300 primes of the cell: {ncell} of {300 * len(cand)}",
-          flush=True)
+        nsame += sum(splitting(pari, nfv, p) == splitting(pari, nfP, p) for p in first)
+    print(f"  the {len(good)} fields split alike at the first {len(first)} primes of the cell: {nsame} of "
+          f"{len(first) * len(good)}", flush=True)
+    assert nsame == len(first) * len(good)
     tab = law(pari, D, P, kappa)
     bad = sum(v for (kind, inrange, ok), v in tab.items() if not ok)
     parts = [f"{kind}, {'fit' if inr else 'held out'}: {v}" for (kind, inr, ok), v in sorted(tab.items()) if ok]
@@ -532,7 +577,6 @@ def which_q(workers):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pairs", nargs="*", default=[f"{d}:{q}" for d, q in PAIRS])
-    ap.add_argument("--fit", type=int, default=FIT)
     ap.add_argument("--scan", type=int, default=300000)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--which", action="store_true")
@@ -544,7 +588,7 @@ def main():
     pari.allocatemem(4 * 10 ** 9)
     for pair in a.pairs:
         d, q = map(int, pair.split(":"))
-        field_for(pari, d, q, a.fit, a.scan, a.workers)
+        field_for(pari, d, q, a.scan, a.workers)
 
 
 if __name__ == "__main__":

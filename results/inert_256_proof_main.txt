@@ -21,7 +21,7 @@ base, d = 11, q = 13, class m ≡ 3 (mod 8), (−n/q) =  1: m = 299, ellrank [0,
 base, d = 11, q = 13, class m ≡ 7 (mod 8), (−n/q) = -1: m = 767, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
 base, d = 11, q = 13, class m ≡ 7 (mod 8), (−n/q) =  1: m = 39, ellrank [2, 2, 0], count 1, t = 0, κ = t + count = 1
 control, d = 11, q = 13: with κ = 0 the eight base cases fail at 8
-check, d = 11, q = 13: 6597 twists with m ≤ 2000000, 41 s; 2-Selmer rank r₂ + s = 2 at all; s = 2 exactly where κ + count is odd: True; s = 2 at 3309 twists
+check, d = 11, q = 13: 6597 twists with m ≤ 2000000, 40 s; 2-Selmer rank r₂ + s = 2 at all; s = 2 exactly where κ + count is odd: True; s = 2 at 3309 twists
 classes, d = 19, q = 13: 6096 twists; −m is a square at 19 and q ∥ m at all; every one of the 4746 cell primes to 153841 is inert in L: True
 selmer, d = 19, q = 13: L(S, 2) has rank 7 (class group [], certified: True); 7 nonzero classes with square norm; trivial at 2, 19, 13 and ∞: 0; quadratic fields unramified outside S and split at 2, 19, 13 and ∞: 0
   class 4n ≡ 1 (mod 8), (−n/q) = -1, m = 260: local images of dimension 1, 1, 1 at 2, 19, 13; the Selmer group has 3 nonzero classes, indices 
