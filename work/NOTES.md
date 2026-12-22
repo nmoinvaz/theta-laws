@@ -28,3 +28,22 @@
 - proof script: written, passes at (11,13) X=60000. Fixes: inertness via idealprimedec (not factormod of Lpol, which fails at p|3 index), nffactor needs F in variable w (priority). Started full run -> work/proof_run1.txt (X=500000).
 - Selmer group at (11,13): indices [1,2,3] in all 8 classes; Sel NOT inside L({2,d},2) (1 of 3 classes there) => 255's S={2,d} does not carry over; control.
 - TODO: proof_256.md; which-q scan (needs own script, maybe laws/ not allowed -> do in work/ and report), extra q per d via fit+proof pairs arg; results files; REPORT.
+
+## 18:12 UTC which-q results (scripts work/whichq*.py, outputs whichq1.txt whichq2.txt)
+- Local-image Selmer dims over the 8 classes for all inert odd q<=100, q!=d (62 pairs): ALWAYS constant, same group in all 8 classes; dim 0 or 2 (never 1 or 4). ellrank C=r2+s on 32 twists per pair agrees at all 62 (C=2 const or C=0 const).
+- Qualifying q: d=11: 13,19,29,41,61,73 | d=19: 13,31,53,67,79,89,97 | d=43: 19,37,71 | d=67: 11,41,79,97 | d=163: 5,11,23,67,79,89.
+- RULE (0 mismatches of 62): q qualifies iff the Mordell-Weil generator P_E of E(Q) (rank 1) lies in 2E(F_q), i.e. ((q+1)/2) P_E = O mod q. Equivalent: xi_E=Kummer class of P_E (the unique class of L({2,d},2)_{N=sq} in W_2 cap W_d^+) is a square at the degree-1 prime of L over q. Mechanism: q-family Sel cap unramified-at-q = {0,xi_E} when phi_q(xi_E)=0; parity makes dim 2. 'only if' is data.
+- Also: (cell Sel at d=11,19,67 is NOT small=H^1(G_{2,d},V): W_2 cap W_d^- is empty there) -> don't claim cell Selmer there.
+- kappa = [s=2] at n=1 twist (m=q or 4q): d=163 has rank 2 there (t=0 => kappa 0), others rank 0 s=2.
+- Plan: move local_image/eight_classes/inert_in_l into fit module, add --which, run extras (2 more q per d: 11:19,29; 19:31,53; 43:37,71; 67:41,79; 163:11,23), proof for P from fit when no stored.
+
+## 18:15 UTC refactor done
+- fit module now holds local_image/eight_classes/inert_in_l/field_for/which_q (--which), proof imports; proof uses field_for for pairs without stored P (extras). which q run: 62/62 rule matches (work/which_run1.txt).
+- extra (d,q): kappa NOT always 0 at 163/1 else: (11,19) kappa=0. kappa = [s=2] at the n=1 twist (m=q or 4q): kappa=1 iff Sha[2]=(Z/2)^2 there (rank 0), kappa=0 iff that twist has rank 2.
+- Running proof X=2e6 main five -> work/proof_run2.txt. Next: extras run, lint, results files, proof_256.md, REPORT.
+
+## 18:13 UTC proof_run2 (X=2e6) in progress; drafted work/proof_256.md (placeholders BASE_TABLE, CHECK_TABLE to fill from runs).
+- Lint todo: E501 in docstrings/prints, E731 lambda in spanning_primes, unused vars (cell in law, bad in alpha_step).
+- Extras to run after: 11:19 11:29 19:31 19:53 43:37 43:71 67:41 67:79 163:11 163:23 (proof script handles via field_for).
+
+## 18:16 UTC lint clean (E,F,W, 120). Final runs started: work/run_final.sh -> results/inert_256_fit.txt (5 + 10 extra pairs + --which), results/inert_256_proof_main.txt (X=2e6), results/inert_256_proof_extra.txt (X=1e6); to be concatenated into results/inert_256_proof.txt.

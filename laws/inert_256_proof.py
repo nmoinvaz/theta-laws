@@ -1,9 +1,10 @@
-"""The finite steps of the proof of (256) at (d, q) = (11, 13), (19, 13), (43, 19), (67, 11), (163, 5), in work/proof_256.md.
+"""The finite steps of the proof of (256) at (d, q) = (11, 13), (19, 13), (43, 19), (67, 11), (163, 5), in
+work/proof_256.md.
 
-Let −m run over the fundamental discriminants with m = q n or 4 q n, n odd and squarefree, every prime of n in the cell of
-(255) (split in K, a_p odd, p ∤ dq), D = −m, E^(D) the twist, L = Q(E[2]) = Q(θ), V = E[2], S = {2, d, q}, and 𝒮 the primes at
-which P_{d,q} mod p is two sextics. The claim: Sel_2(E^(D)) ≅ (Z/2)², and the Cassels–Tate pairing on it is nondegenerate
-exactly where κ + #{p | n : p ∈ 𝒮} is odd, κ = 0 at d = 163 and 1 elsewhere. The steps:
+Let −m run over the fundamental discriminants with m = q n or 4 q n, n odd and squarefree, every prime of n in the cell
+of (255) (split in K, a_p odd, p ∤ dq), D = −m, E^(D) the twist, L = Q(E[2]) = Q(θ), V = E[2], S = {2, d, q}, and 𝒮 the
+primes at which P_{d,q} mod p is two sextics. The claim: Sel_2(E^(D)) ≅ (Z/2)², and the Cassels–Tate pairing on it is
+nondegenerate exactly where κ + #{p | n : p ∈ 𝒮} is odd, κ = 0 at d = 163 and 1 elsewhere. The steps:
 
   classes  D is negative, a square at d and a nonsquare unit times q at q: it takes four classes at 2 (m ≡ 3, 7 mod 8,
            m = 4n' with n' ≡ 1, 5 mod 8) and two at q ((−n/q) = ±1): eight classes. Every odd p | n is inert in L.
@@ -33,44 +34,8 @@ from collections import Counter
 import cypari2
 
 from inert_255_proof import group_step, in_span, loc_sq
-from inert_256_fit import (KAPPA, PAIRS, P_DQ, conductor, family, h1_classes, law, pattern, point_classes, ranks,
-                           same_class, setup, two_class)
-
-
-def inert_in_l(pari, Lnf, p):
-    return [(int(pr[2]), int(pr[3])) for pr in pari.idealprimedec(Lnf, p)] == [(1, 3)]
-
-
-def eight_classes(pari, d, q, fam):
-    """the least m of the family in each class (class at 2, (−n/q))"""
-    out = {}
-    for m in sorted(fam):
-        out.setdefault((two_class(m), int(pari.kronecker(-fam[m], q))), m)
-    return out
-
-
-def local_image(pari, L, a4, a6, D, v, rng):
-    """a basis of the image of E^(D)(Q_v)/2 in ⊕_{w | v} L_w^×/□, E^(D): y² = x³ + a4 D² x + a6 D³, roots Dθ"""
-    f = pari(f"x^3 + ({a4 * D * D})*x + ({a6 * D ** 3})")
-    roots = sum(1 for pr in pari.idealprimedec(L, v) if int(pr[2]) == 1 and int(pr[3]) == 1)
-    want = {0: 0, 1: 1, 3: 2}[roots] + (1 if v == 2 else 0)
-    gens = []
-    for _ in range(400000):
-        if len(gens) == want:
-            break
-        x = pari(rng.randint(-v ** 6, v ** 6)) * pari(v) ** (2 * rng.randint(-3, 3))
-        if rng.random() < 0.5:
-            x = x + rng.randint(-50, 50)
-        if rng.random() < 0.3:
-            x = x * v
-        fx = pari.subst(f, "x", x)
-        if fx == 0 or not int(pari.issquare(fx + pari(f"O({v}^40)"))):
-            continue
-        u = pari.lift(pari.Mod(x - D * pari("t"), L.nf_get_pol()))
-        if not in_span(pari, L, gens, u, v):
-            gens.append(u)
-    assert len(gens) == want, (v, D, len(gens), want)
-    return gens
+from inert_256_fit import (FIT, KAPPA, PAIRS, P_DQ, conductor, eight_classes, family, field_for, h1_classes,
+                           inert_in_l, law, local_image, pattern, ranks, same_class, setup, two_class)
 
 
 def selmer_step(pari, d, q, a4, a6, Lpol, reps):
@@ -105,9 +70,8 @@ def selmer_step(pari, d, q, a4, a6, Lpol, reps):
     return L, Lnf, sel, first
 
 
-def alpha_step(pari, d, q, L, Lnf, sel, selmer):
+def alpha_step(pari, d, q, L, Lnf, sel, selmer, P):
     """ξ₁, F, α, and the checks of Step 6"""
-    P = pari(P_DQ[(d, q)])
     subs = [s[0] for s in pari.nfsubfields(P, 6)]
     emb = {}
     for i in selmer:
@@ -137,12 +101,11 @@ def alpha_step(pari, d, q, L, Lnf, sel, selmer):
     ramified = [int(p) for p in pari.factor(fd)[0]]
     index = [int(p) for p in pari.factor(disc)[0] if (pari.valuation(disc, p) - pari.valuation(fd, p)) > 0]
     inert = [p for p in index if p % 2 and inert_in_l(pari, Lnf, p)]
-    bad = [i for i in selmer if i != i1 and not emb[i]]
     wrong = pari.nffactor(Fw, pari.subst(P + 1, "x", "y"))[0]
-    print(f"alpha, d = {d}, q = {q}: ξ₁ is class {i1} of H¹(G_S, V), the only Selmer class with L(√ξ₁) inside Q[y]/(P); "
-          f"P over F has factors of degrees {degs}; F(√α)/F has conductor of norm {nm}, primes {primes}, real places "
-          f"{real}; Q[y]/(P) ≅ F(√α): {same}; N_{{F/L}}(α) is class {which}; primes ramified in Q[y]/(P): {ramified}; "
-          f"primes of the index of P: {index}, inert in L: {inert}", flush=True)
+    print(f"alpha, d = {d}, q = {q}: ξ₁ is class {i1} of H¹(G_S, V), the only Selmer class with L(√ξ₁) inside "
+          f"Q[y]/(P); P over F has factors of degrees {degs}; F(√α)/F has conductor of norm {nm}, primes {primes}, "
+          f"real places {real}; Q[y]/(P) ≅ F(√α): {same}; N_{{F/L}}(α) is class {which}; primes ramified in "
+          f"Q[y]/(P): {ramified}; primes of the index of P: {index}, inert in L: {inert}", flush=True)
     print(f"control, d = {d}, q = {q}: the other Selmer classes as ξ₁ give fields inside Q[y]/(P): "
           f"{[emb[i] for i in selmer if i != i1]}; P + 1 has {len([f for f in wrong if int(pari.poldegree(f)) == 2])} "
           f"quadratic factors over F", flush=True)
@@ -157,8 +120,8 @@ def sel_control(pari, d, q, Lpol, sel, selmer):
     Lnf = pari.nfinit(Lpol)
     _, _, small = h1_classes(pari, Lpol, (2, d))
     inside = [i for i in selmer if any(same_class(pari, Lnf, sel[i], u) for u in small)]
-    print(f"control, d = {d}, q = {q}: {len(small)} nonzero classes in H¹(G_{{2,{d}}}, V), {len(inside)} of the 3 Selmer "
-          f"classes among them", flush=True)
+    print(f"control, d = {d}, q = {q}: {len(small)} nonzero classes in H¹(G_{{2,{d}}}, V), {len(inside)} of the 3 "
+          f"Selmer classes among them", flush=True)
     assert len(inside) < 3
 
 
@@ -173,12 +136,12 @@ def base_step(pari, d, q, E, P, reps, fam, kappa):
         r1, r2, s = int(r[0]), int(r[1]), int(r[2])
         t = int(s == 2)
         ks.append((t + k) % 2)
-        print(f"base, d = {d}, q = {q}, class {key[0][0]} ≡ {key[0][1]} (mod 8), (−n/q) = {key[1]:2d}: m = {m}, ellrank "
-              f"[{r1}, {r2}, {s}], count {k}, t = {t}, κ = t + count = {ks[-1]}", flush=True)
+        print(f"base, d = {d}, q = {q}, class {key[0][0]} ≡ {key[0][1]} (mod 8), (−n/q) = {key[1]:2d}: m = {m}, "
+              f"ellrank [{r1}, {r2}, {s}], count {k}, t = {t}, κ = t + count = {ks[-1]}", flush=True)
         assert r2 + s == 2 and (r1 == 0 or s == 0)
     assert len(set(ks)) == 1 and ks[0] == kappa
-    print(f"control, d = {d}, q = {q}: with κ = {1 - kappa} the eight base cases fail at {sum(k != 1 - kappa for k in ks)}",
-          flush=True)
+    print(f"control, d = {d}, q = {q}: with κ = {1 - kappa} the eight base cases fail at "
+          f"{sum(k != 1 - kappa for k in ks)}", flush=True)
     assert all(k != 1 - kappa for k in ks)
 
 
@@ -209,13 +172,18 @@ def main():
         arithmetic(pari, d, q, Lpol, fam, cell)
         reps = eight_classes(pari, d, q, fam)
         assert len(reps) == 8
+        if (d, q) in P_DQ:
+            P, kappa = pari(P_DQ[(d, q)]), KAPPA[d]
+        else:
+            got = field_for(pari, d, q, FIT, 300000, a.workers)
+            P, kappa = got["P"], got["kappa"]
         pari.setrand(1)
         L, Lnf, sel, selmer = selmer_step(pari, d, q, a4, a6, Lpol, reps)
         sel_control(pari, d, q, Lpol, sel, selmer)
-        P, i1 = alpha_step(pari, d, q, L, Lnf, sel, selmer)
-        base_step(pari, d, q, E, P, reps, fam, KAPPA[d])
+        P, i1 = alpha_step(pari, d, q, L, Lnf, sel, selmer, P)
+        base_step(pari, d, q, E, P, reps, fam, kappa)
         res = ranks(d, list(fam), a.workers)
-        tab = law(pari, dict(fam=fam, cell=cell, res=res), P, KAPPA[d])
+        tab = law(pari, dict(fam=fam, cell=cell, res=res, fit=FIT), P, kappa)
         bad = sum(v for (kind, inrange, ok), v in tab.items() if not ok)
         by = Counter()
         for m, (r1, r2, s) in res.items():

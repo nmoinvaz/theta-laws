@@ -1,8 +1,9 @@
 """Law (256): the 4-part of Ш on the q-family at (d, q) = (11, 13), (19, 13), (43, 19), (67, 11), (163, 5).
 
-The family is the fundamental −m with m = q n or 4 q n, n odd and squarefree, every prime of n in the cell of (255) (split
-in K = Q(√−d) with a_p odd, p ∤ dq), and q a fixed prime inert in K. E is the curve of conductor d² with CM by O_K, L =
-Q(E[2]) = Q(θ), V = E[2], S = {2, d, q, ∞}. The claim, with 𝒮 the primes p at which P_{d,q} mod p is two sextics:
+The family is the fundamental −m with m = q n or 4 q n, n odd and squarefree, every prime of n in the cell of (255)
+(split in K = Q(√−d) with a_p odd, p ∤ dq), and q a fixed prime inert in K. E is the curve of conductor d² with CM by
+O_K, L = Q(E[2]) = Q(θ), V = E[2], S = {2, d, q, ∞}. The claim, with 𝒮 the primes p at which P_{d,q} mod p is two
+sextics:
 
   Sel_2(E^(−m)) ≅ (Z/2)²  and  [s = 2] ≡ κ + #{p | n : p ∈ 𝒮}  (mod 2),  κ = 0 at d = 163, 1 elsewhere,
 
@@ -32,6 +33,7 @@ from multiprocessing import get_context
 import cypari2
 import numpy as np
 
+from inert_255_proof import in_span, loc_sq
 from inert_cassels import f2_kernel, f2_rank, f2_solve, symbols
 from inert_weighted import CURVES
 
@@ -154,7 +156,9 @@ def spanning_primes(pari, F, S):
                 sub = new
         return sub
 
-    cls = lambda pr: tuple(int(c) % o for c, o in zip(pari.bnfisprincipal(F, pr, 0), cyc))
+    def cls(pr):
+        return tuple(int(c) % o for c, o in zip(pari.bnfisprincipal(F, pr, 0), cyc))
+
     have = [cls(pr) for pr in S]
     extra = []
     for p in pari.primes(40):
@@ -225,6 +229,43 @@ def combine(pari, F, els, x):
         if ci:
             beta = pari.lift(pari.Mod(beta * e, F.nf_get_pol()))
     return beta
+
+
+def inert_in_l(pari, Lnf, p):
+    return [(int(pr[2]), int(pr[3])) for pr in pari.idealprimedec(Lnf, p)] == [(1, 3)]
+
+
+def eight_classes(pari, d, q, fam):
+    """the least m of the family in each class (class at 2, (−n/q))"""
+    out = {}
+    for m in sorted(fam):
+        out.setdefault((two_class(m), int(pari.kronecker(-fam[m], q))), m)
+    return out
+
+
+def local_image(pari, L, a4, a6, D, v, rng):
+    """a basis of the image of E^(D)(Q_v)/2 in ⊕_{w | v} L_w^×/□, E^(D): y² = x³ + a4 D² x + a6 D³, roots Dθ"""
+    f = pari(f"x^3 + ({a4 * D * D})*x + ({a6 * D ** 3})")
+    roots = sum(1 for pr in pari.idealprimedec(L, v) if int(pr[2]) == 1 and int(pr[3]) == 1)
+    want = {0: 0, 1: 1, 3: 2}[roots] + (1 if v == 2 else 0)
+    gens = []
+    for _ in range(400000):
+        if len(gens) == want:
+            break
+        x = pari(rng.randint(-v ** 6, v ** 6)) * pari(v) ** (2 * rng.randint(-3, 3))
+        if rng.random() < 0.5:
+            x = x + rng.randint(-50, 50)
+        if rng.random() < 0.3:
+            x = x * v
+        fx = pari.subst(f, "x", x)
+        if fx == 0 or not int(pari.issquare(fx + pari(f"O({v}^40)"))):
+            continue
+        u = pari.lift(pari.Mod(x - D * pari("t"), L.nf_get_pol()))
+        if not in_span(pari, L, gens, u, v):
+            gens.append(u)
+    assert len(gens) == want, (v, D, len(gens), want)
+    return gens
+
 
 
 _st = {}
@@ -314,7 +355,7 @@ def pattern(pari, P, p):
 
 def law(pari, D, P, kappa, strict=True):
     """[s = 2] against κ + #{p | n : P mod p is two sextics}, and C = r₂ + s = 2, at every twist of the family"""
-    fam, cell, res = D["fam"], D["cell"], D["res"]
+    fam, res = D["fam"], D["res"]
     cache = {}
 
     def in_s(p):
@@ -329,12 +370,13 @@ def law(pari, D, P, kappa, strict=True):
         n = fam[m]
         k = sum(in_s(int(p)) for p in pari.factor(n)[0])
         assert not strict or r2 + s == 2, (m, r1, r2, s)
-        tab[("prime" if pari.isprime(n) else "composite" if n > 1 else "n = 1", m <= FIT, (s == 2) == ((kappa + k) % 2 == 1))] += 1
+        kind = "prime" if pari.isprime(n) else "composite" if n > 1 else "n = 1"
+        tab[(kind, m <= D["fit"], (s == 2) == ((kappa + k) % 2 == 1))] += 1
     return tab
 
 
 def chi_check(pari, D, A, cand):
-    """χ ∈ F(S, 2) has square norm, so χβ_χ runs over the same solutions for every χ: the field of one such α is in cand"""
+    """χ ∈ F(S, 2) has square norm, so χβ_χ runs over the same solutions for every χ: its field is in cand"""
     F, els, ys, ms, fam = D["F"], D["els"], D["ys"], D["ms"], D["fam"]
     for chi in CHIS:
         rhs = [(y + (0 if int(pari.kronecker(chi, fam[m])) == 1 else 1)) % 2 for y, m in zip(ys, ms)]
@@ -353,61 +395,126 @@ def control_random(A, seed=1):
     return bad
 
 
+def field_for(pari, d, q, fit=FIT, scan=300000, workers=4):
+    """derive P_{d,q} and κ, print the steps, run the law and the controls; P is the stored field where there is one"""
+    t0 = time.time()
+    D = derive(pari, d, q, fit, scan, workers)
+    D["fit"] = fit
+    A, x0, ker, cand = coset(pari, D)
+    print(f"  the fit: {len(D['ms'])} primes n = p with m ≤ {fit}, symbol matrix of rank {f2_rank(A)} (constant "
+          f"column included); {2 ** len(ker)} solutions, {len(cand)} distinct fields F(√α)", flush=True)
+    for v in sorted(cand.values(), key=lambda v: (v["nm"], str(v["real"]))):
+        print(f"    conductor of norm {v['nm']} = {v['primes']}, real places {v['real']}, κ = {v['kappa']}", flush=True)
+    kappas = {v["kappa"] for v in cand.values()}
+    assert len(kappas) == 1
+    kappa = kappas.pop()
+    chi_check(pari, D, A, cand)
+    free = {p: any(p not in v["primes"] for v in cand.values()) for p in (2, d, q)}
+    stored = pari(P_DQ[(d, q)]) if (d, q) in P_DQ else None
+    if stored is not None:
+        hit = [v for v in cand.values() if pari.nfisisom(v["pol"], stored)]
+        assert len(hit) == 1 and kappa == KAPPA[d]
+        pick = hit[0]
+    else:
+        pick = min(cand.values(), key=lambda v: (v["nm"], len(v["primes"]), str(v["real"]), str(v["pol"])))
+    P = pick["pol"]
+    print(f"  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at "
+          f"{[p for p in free if free[p]]} and at ∞ ({any(not any(v['real']) for v in cand.values())}); κ = {kappa}",
+          flush=True)
+    print(f"  P_{{{d},{q}}} = {P}, conductor of norm {pick['nm']} = {pick['primes']}, real places {pick['real']}; "
+          + ("the same field as the stored polynomial" if stored is not None else "least conductor of the fields"),
+          flush=True)
+    ncell = 0
+    for v in cand.values():
+        for p in sorted(D["cell"])[:300]:
+            ncell += pattern(pari, v["pol"], p) == pattern(pari, P, p)
+    assert ncell == len(cand) * min(300, len(D["cell"]))
+    print(f"  all {len(cand)} fields give the same pattern of P mod p at the first 300 primes of the cell", flush=True)
+    tab = law(pari, D, P, kappa)
+    bad = sum(v for (kind, inrange, ok), v in tab.items() if not ok)
+    parts = [f"{kind}, {'fit' if inr else 'held out'}: {v}" for (kind, inr, ok), v in sorted(tab.items()) if ok]
+    print(f"  the law at the {len(D['res'])} twists with m ≤ {scan}: failures {bad}; " + ", ".join(parts), flush=True)
+    assert bad == 0
+    tabw = law(pari, D, P + 1, kappa, strict=False)
+    badw = sum(v for (kind, inrange, ok), v in tabw.items() if not ok)
+    nrand = control_random(A)
+    print(f"  controls: random right sides are inconsistent in {nrand} of 20; P + 1 defines the same field: "
+          f"{bool(pari.nfisisom(P + 1, P))}, and the law with it fails at {badw} of {len(D['res'])} twists; "
+          f"time {time.time() - t0:.0f} s", flush=True)
+    assert nrand == 20 and not pari.nfisisom(P + 1, P) and badw > 0
+    return dict(P=P, kappa=kappa, D=D)
+
+
+def _which_job(args):
+    d, q = args
+    pari = cypari2.Pari()
+    pari.allocatemem(10 ** 9)
+    pari.setrand(1)
+    E, a4, a6, Lpol = setup(pari, d)
+    fam, cell = family(pari, E, d, q, 400000)
+    reps = eight_classes(pari, d, q, fam)
+    L, gens, sel = h1_classes(pari, Lpol, (2, d, q))
+    rng = random.Random(1)
+    groups = {}
+    for key, m in sorted(reps.items(), key=str):
+        W = {v: local_image(pari, L, a4, a6, -m, v, rng) for v in (2, d, q)}
+        groups[key] = tuple(i for i, u in enumerate(sel) if loc_sq(pari, L, u, 0)
+                            and all(in_span(pari, L, W[v], u, v) for v in W))
+    ms = sorted(fam)
+    pick = ms[:6] + rng.sample(ms[6:], 6)
+    er = pari.ellrankinit(E)
+    C = Counter()
+    for m in pick:
+        r = pari.ellrank([er, pari.ellinit(pari.elltwist(E, -m))])
+        C[int(r[1]) + int(r[2])] += 1
+    P = pari.ellrank(E)[3][0]
+    Eq = pari.ellinit(CURVES[d], q)
+    assert int(pari.ellcard(Eq)) == q + 1
+    z = pari.ellmul(Eq, pari([pari.Mod(P[0], q), pari.Mod(P[1], q)]), (q + 1) // 2)
+    dims = sorted({len(g) for g in groups.values()})
+    return d, q, len(reps), dims, len(set(groups.values())) == 1, dict(C), len(z) == 1
+
+
+def which_q(workers):
+    pari = cypari2.Pari()
+    jobs = [(d, int(q)) for d in sorted({d for d, _ in PAIRS}) for q in pari.primes(25)
+            if int(q) > 2 and int(q) != d and int(pari.kronecker(-d, int(q))) == -1]
+    out = {}
+    with get_context("spawn").Pool(workers) as pool:
+        for d, q, ncl, dims, same, C, in2e in pool.imap(_which_job, jobs):
+            out.setdefault(d, []).append((q, ncl, dims, same, C, in2e))
+    tot = bad = 0
+    for d, rows in out.items():
+        good = [q for q, ncl, dims, same, C, in2e in rows if dims == [3] and same]
+        print(f"which q, d = {d}: the inert q ≤ 100 with the same Selmer group of rank 2 in all eight classes: {good}; "
+              f"all other q: Selmer group 0 in all eight classes: "
+              f"{all(dims == [0] and same for q, ncl, dims, same, C, in2e in rows if q not in good)}", flush=True)
+        for q, ncl, dims, same, C, in2e in rows:
+            tot += 1
+            bad += (q in good) != in2e
+            print(f"  q = {q:2d} (mod 8: {q % 8}): classes {ncl}, nonzero Selmer classes {dims}, same group {same}; "
+                  f"ellrank r₂ + s at 12 twists: {C}; P_E ∈ 2E(F_q): {in2e}", flush=True)
+    print(f"rule: q qualifies exactly when the generator of E(Q) lies in 2E(F_q): {tot - bad} of {tot} (d, q)",
+          flush=True)
+    assert bad == 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pairs", nargs="*", default=[f"{d}:{q}" for d, q in PAIRS])
     ap.add_argument("--fit", type=int, default=FIT)
     ap.add_argument("--scan", type=int, default=300000)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--which", action="store_true")
     a = ap.parse_args()
+    if a.which:
+        which_q(a.workers)
+        return
     pari = cypari2.Pari()
     pari.allocatemem(4 * 10 ** 9)
     for pair in a.pairs:
         d, q = map(int, pair.split(":"))
-        t0 = time.time()
-        D = derive(pari, d, q, a.fit, a.scan, a.workers)
-        A, x0, ker, cand = coset(pari, D)
-        print(f"  the fit: {len(D['ms'])} primes n = p with m ≤ {a.fit}, symbol matrix of rank {f2_rank(A)} (constant "
-              f"column included); {2 ** len(ker)} solutions, {len(cand)} distinct fields F(√α)", flush=True)
-        for v in sorted(cand.values(), key=lambda v: (v["nm"], str(v["real"]))):
-            print(f"    conductor of norm {v['nm']} = {v['primes']}, real places {v['real']}, κ = {v['kappa']}",
-                  flush=True)
-        kappas = {v["kappa"] for v in cand.values()}
-        assert len(kappas) == 1
-        kappa = kappas.pop()
-        chi_check(pari, D, A, cand)
-        free = {p: any(p not in v["primes"] for v in cand.values()) for p in (2, d, q)}
-        stored = pari(P_DQ[(d, q)]) if (d, q) in P_DQ else None
-        if stored is not None:
-            hit = [v for v in cand.values() if pari.nfisisom(v["pol"], stored)]
-            assert len(hit) == 1 and kappa == KAPPA[d]
-            pick = hit[0]
-        else:
-            pick = min(cand.values(), key=lambda v: (v["nm"], len(v["primes"]), str(v["real"]), str(v["pol"])))
-        P = pick["pol"]
-        print(f"  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at "
-              f"{[p for p in free if free[p]]} and at ∞ ({any(not any(v['real']) for v in cand.values())}); "
-              f"κ = {kappa}", flush=True)
-        print(f"  P_{{{d},{q}}} = {P}, conductor of norm {pick['nm']} = {pick['primes']}, real places {pick['real']}; "
-              f"same field as the stored polynomial: {stored is not None}", flush=True)
-        ncell = 0
-        for v in cand.values():
-            for p in sorted(D["cell"])[:300]:
-                ncell += pattern(pari, v["pol"], p) == pattern(pari, P, p)
-        assert ncell == len(cand) * min(300, len(D["cell"]))
-        print(f"  all {len(cand)} fields give the same pattern of P mod p at the first 300 primes of the cell", flush=True)
-        tab = law(pari, D, P, kappa)
-        bad = sum(v for (kind, inrange, ok), v in tab.items() if not ok)
-        print("  the law at the " + str(len(D["res"])) + f" twists with m ≤ {a.scan}: failures {bad}; "
-              + ", ".join(f"{kind}, {'fit' if inrange else 'held out'}: {v}"
-                          for (kind, inrange, ok), v in sorted(tab.items()) if ok), flush=True)
-        assert bad == 0
-        tabw = law(pari, D, P + 1, kappa, strict=False)
-        badw = sum(v for (kind, inrange, ok), v in tabw.items() if not ok)
-        print(f"  controls: random right sides are inconsistent in {control_random(A)} of 20; P + 1 defines the same "
-              f"field: {bool(pari.nfisisom(P + 1, P))}, and the law with it fails at {badw} of {len(D['res'])} twists; "
-              f"time {time.time() - t0:.0f} s", flush=True)
-        assert control_random(A) == 20 and not pari.nfisisom(P + 1, P) and badw > 0
+        field_for(pari, d, q, a.fit, a.scan, a.workers)
 
 
 if __name__ == "__main__":
