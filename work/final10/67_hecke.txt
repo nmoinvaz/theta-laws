@@ -1,0 +1,6 @@
+PARI stack size set to 4000000000 bytes, maximum size set to 4000002048
+  plus modular symbols of Γ0(8978), dimension 1141: common eigenspace T(p) = a_p(E) at p in [3, 5]: dimension at most 2; with a_p + 2: at most 0
+  E_2(Γ0(8978)) has dimension 135, the number of cusps less 1, and T(3) is invertible on it, as a₃ = 0; control, T(3) − 4 is singular: True. So M_2 = S_2 ⊕ E_2 has the same eigenspace as S_2
+  [weight 2 by modular symbols: 74 s, peak memory 1776 MB]
+  S_3/2(17956) is not computed (step mftime). By inert_190_level.py, G± lie in S_3/2(Γ0(17956)); with T(9) = a₃ and T(25) = a₅ on G± (step counts) and the eigenspace above, the eigenform argument of proofs/inert-190.md puts G± in Waldspurger's space
+  [hecke, weight 2: 74 s, peak memory 1776 MB]

@@ -2,3 +2,10 @@ PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
 weil: d = 163, q = 7: 20 forms of the proof's combinations
   20 forms: level of K₀ = 743932 = 7·106276, 106276 | 106276; det K₀ = 2^5 7^3 163^5; Σ e(Q/q) = √343 e(6/8); v_q fixed by ρ(S) and ρ(T)
   controls on the first form, v_q = cone indicator, ω with one sign changed, (⟨u, x⟩/7) on the cone, u not isotropic: fixed by ρ(S): (False, False, False)
+  all 2300 classes of the genus of level 4d² and rank 1 mod d, with their own μ and an isotropic v: the same conditions hold; levels of K₀: {743932: 2300}; controls fixed at 0
+  [weil: 499 s, peak memory 62 MB]
+numeric: d = 163, q = 7, γ = (70851 2; 106276 3), z = -2.823e-05+9.409e-06j, γz = 6.667e-01+9.409e-06j, series to m = 552635, 7657286 lattice points, first form of the proof
+  ω: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.000000000009+0.000000000006j   (|F(z)| = 35.14)
+  (⟨u, x⟩/q) on the cone: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.445436333906-0.268934497383j   (|F(z)| = 79.51)
+  ω, one sign changed: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.938100246384+0.094570183651j   (|F(z)| = 32.61)
+  [numeric: 252 s, peak memory 2116 MB]

@@ -29,7 +29,7 @@ import cypari2
 import numpy as np
 
 from inert_190_proof import AUX, COMBOS, done, level, solved, sublattice
-from inert_weighted import EXPLICIT, genus, gram, isotropic, legendre, points, unit_form
+from inert_weighted import EXPLICIT, counts, genus, gram, isotropic, legendre, points, unit_form
 
 
 def table(G, v, q, kind="omega", flip=None):
@@ -113,7 +113,22 @@ def controls(pari, d, q, G, v):
                  for kind, flip in (("cone", None), ("omega", 0), ("linear", None)))
 
 
+ROWS, CLASSES = {}, {}
+
+
+def classes(pari, d):
+    if d not in CLASSES:
+        CLASSES[d] = genus(pari, d)
+    return CLASSES[d]
+
+
 def proof_rows(pari, d, q):
+    if (d, q) not in ROWS:
+        ROWS[d, q] = proof_rows_(pari, d, q)
+    return ROWS[d, q]
+
+
+def proof_rows_(pari, d, q):
     """(G, μ, v) of the forms in the proof's combinations; at d = 163 the first classes of the genus, as the
     combinations are found in inert_190_proof.py by a 16 minute run"""
     if d in EXPLICIT and EXPLICIT[d]["q"] == q:
@@ -121,7 +136,7 @@ def proof_rows(pari, d, q):
     elif d in COMBOS:
         rows = [r for cls in (1, -1) for r in COMBOS[d][cls]]
     elif d == 163:
-        return [(G, unit_form(G, d), isotropic(G, q)) for G in genus(pari, d)[:20]]
+        return [(G, unit_form(G, d), isotropic(G, q)) for G in classes(pari, d)[:20]]
     else:
         rows = [r for cls in (1, -1) for r in solved(pari, d, q)[cls]]
     return [r[:3] for r in rows]
@@ -144,7 +159,7 @@ def step_weil(pari, d, q):
     assert not any(ctl)
     print(f"  controls on the first form, v_q = cone indicator, ω with one sign changed, (⟨u, x⟩/{q}) on the cone, "
           f"u not isotropic: fixed by ρ(S): {ctl}", flush=True)
-    cl = genus(pari, d)
+    cl = classes(pari, d)
     levels, bad = {}, 0
     for G in cl:
         mu, v = unit_form(G, d), isotropic(G, q)
@@ -183,7 +198,7 @@ def theta_and_series(S, z, c):
     return F, th
 
 
-def step_numeric(pari, d, q, X=None):
+def step_numeric(pari, d, q):
     t0 = time.time()
     c = 4 * d * d
     delta = next(t for t in (3, 5, 7, 9, 11) if math.gcd(t, c) == 1)
@@ -193,17 +208,22 @@ def step_numeric(pari, d, q, X=None):
     z = complex(-delta / c, 1 / c)
     gz = (a * z + b) / (c * z + delta)
     top = int(5.2 * c)
-    G, mu, v = proof_rows(pari, d, q)[0]
+    rows = proof_rows(pari, d, q)
+    for G, mu, v in ([rows[0], rows[-1]] if len(rows) > 1 else rows):
+        numeric_form(pari, d, q, G, mu, v, z, gz, top, c, (a, b, delta))
+    done("numeric", t0)
+
+
+def numeric_form(pari, d, q, G, mu, v, z, gz, top, c, gamma):
     X = points(pari, G, q * top)
-    print(f"numeric: d = {d}, q = {q}, γ = ({a} {b}; {c} {delta}), z = {z:.3e}, γz = {gz:.3e}, series to m = {top}, "
-          f"{len(X)} lattice points, first form of the proof", flush=True)
+    print(f"numeric: d = {d}, q = {q}, γ = ({gamma[0]} {gamma[1]}; {c} {gamma[2]}), z = {z:.3e}, γz = {gz:.3e}, series "
+          f"to m = {top}, {len(X)} lattice points, G = {G}", flush=True)
     res = {}
     for name, kind, flip in (("ω", "omega", None), ("(⟨u, x⟩/q) on the cone", "linear", None),
                              ("ω, one sign changed", "omega", 0)):
         P, w = table(G, v, q, kind, flip)
         S = weighted_counts(X, G, mu, d, q, w, top)
         if name == "ω":
-            from inert_weighted import counts
             ref = counts(X, G, d, mu, q, v, 300)
             assert (ref == S[:301]).all()
         Fz, tz = theta_and_series(S, z, c)
@@ -212,7 +232,6 @@ def step_numeric(pari, d, q, X=None):
         res[name] = ratio
         print(f"  {name}: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = {ratio:.12f}   (|F(z)| = {abs(Fz):.4g})", flush=True)
     assert abs(res["ω"] - 1) < 1e-8 and all(abs(r - 1) > 1e-3 for k, r in res.items() if k != "ω")
-    done("numeric", t0)
 
 
 def main():

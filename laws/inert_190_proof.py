@@ -429,6 +429,12 @@ def step_counts(pari, d, q):
     done("counts", t0)
 
 
+def cusps_of(N):
+    """the cusps of Γ0(N), as pairs (c, class of a mod gcd(c, N/c))"""
+    return [(c, a) for c in range(1, N + 1) if N % c == 0 for a in range(1, math.gcd(c, N // c) + 1)
+            if math.gcd(a, math.gcd(c, N // c)) == 1]
+
+
 def weight2_symbols(pari, d, ps):
     """dimension of the common eigenspace T(p) = a_p(E), and = a_p(E) + 2, at p in ps on the plus modular symbols of
     Γ0(2d²), by the rank mod a prime of the stacked Hecke matrices, which bounds the dimension over Q from above"""
@@ -444,6 +450,16 @@ def weight2_symbols(pari, d, ps):
         stacked = pari.matconcat(pari.Col(rows)) if len(rows) > 1 else rows[0]
         out.append(n - int(pari.matrank(stacked * ell)))
     return n, out
+
+
+def eisenstein_part(pari, d):
+    """dimension of E_2(Γ0(2d²)) from mfinit, whether T(3) is invertible on it (a₃ = 0), and whether T(3) − 4, with
+    4 = 1 + 3 the eigenvalue of the Eisenstein series, is singular"""
+    N = 2 * d * d
+    mf = pari.mfinit([N, 2], 3)
+    T = pari.mfheckemat(mf, 3)
+    n = int(pari.mfdim(mf))
+    return n, int(pari.matdet(T)) != 0, int(pari.matdet(T - 4)) == 0
 
 
 def step_hecke_weight2(pari, d):
@@ -485,6 +501,11 @@ def step_hecke_weight2(pari, d):
     print(f"  plus modular symbols of Γ0({2 * d * d}), dimension {n}: common eigenspace T(p) = a_p(E) at p in "
           f"{list(ps)}: dimension at most {good}; with a_p + 2: at most {wrong}", flush=True)
     assert good == 2 and wrong != 2
+    ne, inv, ctl = eisenstein_part(pari, d)
+    assert int(pari.ellap(E, 3)) == 0 and inv and ctl and ne == len(cusps_of(2 * d * d)) - 1
+    print(f"  E_2(Γ0({2 * d * d})) has dimension {ne}, the number of cusps less 1, and T(3) is invertible on it, as "
+          f"a₃ = 0; control, T(3) − 4 is singular: {ctl}. So M_2 = S_2 ⊕ E_2 has the same eigenspace as S_2",
+          flush=True)
     print(f"  [weight 2 by modular symbols: {time.time() - t1:.0f} s, peak memory {peak_mb()} MB]", flush=True)
     print(f"  S_3/2({4 * d * d}) is not computed (step mftime). By inert_190_level.py, G± lie in "
           f"S_3/2(Γ0({4 * d * d})); with T(9) = a₃ and T(25) = a₅ on G± (step counts) and the eigenspace above, "
