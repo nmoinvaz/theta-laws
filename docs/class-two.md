@@ -1,6 +1,6 @@
 # Hopkins's sum at class number 2
 
-Notation is on [notation.md](notation.md), and what is proved, what is checked, the controls and the scripts are on [status3.md](status3.md). Hopkins's sum, (226) on [several-primes.md](several-primes.md), takes one Heegner point because the class number is 1. At class number 2 there is a point in each class. (243) is the sum over both. (244) gives the product of the two values at each class as an integer times one period, as (240) gives the single modulus. (246) gives the terms that vanish, as (214) does.
+Notation is on [notation.md](notation.md), and what is proved, what is checked, the controls and the scripts are on [status3.md](status3.md). Hopkins's sum, (226) on [several-primes.md](several-primes.md), takes one Heegner point because the class number is 1. At class number 2 there is a point in each class. (243) is the sum over both. (244) gives the product of the two values at each class as an integer times one period, as (240) gives the single modulus. (246) gives the terms that vanish, as (214) does. (247) gives the product over the class group at every class number.
 
 ## The sum
 
@@ -72,4 +72,29 @@ Where 2 is inert in $`K`$, at the ten $`D \equiv 5 \pmod 8`$, terms vanish, as i
 - (214) is the case of class number 1, where only $`\mathcal O \perp \mathcal O`$ occurs. On each of the three lattices $`L`$, $`h(z, z) \bmod 2`$ on $`L/2L`$ is $`q \oplus q`$ with $`q`$ the norm of $`\mathbb F_4`$, which is odd. That is the mechanism of (214), but the link between the pairs and $`\mathfrak N`$ is not worked out, so (246) is checked only.
 - At $`D = -15`$, where 2 splits, no term vanishes, though 2,089 of the 2,274 classes have $`u, v`$, as at $`d = 7`$. At even $`D`$ none vanishes either.
 - [hopkins_class2_zero.py](../laws/hopkins_class2_zero.py) checks (246) at every $`N`$ of one prime below 1,500 or two below 6,000. That is 1,228 cases and 24,337 classes at the ten discriminants, 5,040 of which vanish at some $`\mathfrak N`$. (246) and the equivalence of $`\tau_A`$ and $`\tau_B`$ hold at all of them, and at one prime exactly one lattice holds $`u, v`$ at each of the 914 zeros. With $`\mathcal O \perp \mathcal O`$ alone, the control, it finds 1,335 of the 5,040 classes that vanish somewhere.
-- Hecke's method is classical. [Hopkins](https://arxiv.org/abs/1005.1240) and [Pacetti](https://arxiv.org/abs/math/0309023) take $`-d`$ prime, and [Stoll and Yang](https://www.mathe2.uni-bayreuth.de/stoll/papers/StollYang-2002-09-18.pdf) work over $`\mathbb Q(\zeta_5)`$. No source found gives (243) at class number 2 in this form, or (244)–(246).
+
+## The product at every class number
+
+(244) holds at every class number $`h`$, with the product over the class group. Let $`D \ne -3, -4`$ be a fundamental discriminant of class number $`h`$, and $`N`$, $`\mathfrak N`$ as above, prime to the first coefficient of every reduced form $`X = [a_X, b_X, c_X]`$ of discriminant $`D`$. Let $`\tau_X = (-b + \sqrt D)/(2a_X N)`$, with $`b \equiv b_X \pmod{2a_X}`$, $`b \equiv b_i \pmod{p_i}`$ and $`b^2 \equiv D \pmod{4a_X N}`$, and let $`\eta_X = \eta((-b_X + \sqrt D)/(2a_X))`$. At every class $`Q`$ of discriminant $`-N`$,
+
+```math
+\text{(247)}\quad \Bigl|\prod_X \theta_Q(\tau_X)\Bigr| = 2^{h(1 - (D/2))/2}\, N^{h/4} \prod_X |\eta_X|^2\, u\, m(Q), \qquad m(Q) \in \mathbb Z,
+```
+
+with $`u = \sqrt k`$ at $`D = -4k`$ with $`k`$ a prime $`\equiv 1 \pmod 4`$ and $`\chi(2) = -1`$, and $`u = 1`$ otherwise. Every prime factor of $`m(Q)`$ is inert or ramified in $`K`$ and below $`\lvert D \rvert/4`$.
+
+- At $`h = 1`$, (247) is the modulus of (240), with $`m = 1`$, and the values under (214): $`m = 1`$ at $`d = 7`$, and the even multiples where 2 is inert. At $`h = 2`$ it is (244).
+- At $`k \equiv 1 \pmod 4`$ composite, as at $`k = 21`$, 33, 57 and 85, no factor $`\sqrt k`$ occurs.
+- [hopkins_norm.py](../laws/hopkins_norm.py) checks (247) at every fundamental $`D`$ with $`h \le 5`$, at every $`N`$ of one prime below 1,500 or two below 4,000. The fit was at $`h \le 3`$ and one prime below 400, so every case at $`h = 4`$ and 5 is held out. The control puts $`\theta_Q(\tau_A)^h`$, the principal point alone, in place of the product.
+
+| $`h`$ | fields | classes | zeros | (247) | held out | control |
+|---|---|---|---|---|---|---|
+| 1 | 7 | 13,062 | 3,014 | 10,048 of 10,048 | 9,358 | |
+| 2 | 18 | 31,308 | 2,144 | 29,164 of 29,164 | 27,068 | 45 |
+| 3 | 16 | 29,232 | 2,657 | 26,575 of 26,575 | 24,628 | 30 |
+| 4 | 54 | 81,181 | 2,241 | 78,940 of 78,940 | 78,940 | 471 |
+| 5 | 25 | 39,246 | 1,947 | 37,299 of 37,299 | 37,299 | 901 |
+
+- The rule on the primes holds at all 120 fields. The terms vanish only where 2 is inert, and they do at every such field but $`D = -1867`$. The control holds at 1,447 of the 171,978 classes at $`h \ge 2`$.
+- [Hopkins](https://arxiv.org/abs/1005.1240) (3.6)–(3.10), after [Pacetti](https://arxiv.org/abs/math/0309023) Proposition 23, divides each term by $`\eta(\bar{\mathfrak N})\eta(\mathcal O_K)`$ and has the quotient an algebraic integer, at $`\lvert D \rvert`$ and $`N`$ prime. (247) is the product of the terms over the class group at a fixed $`Q`$, a rational integer up to $`2^{h(1 - (D/2))/2} u`$, and it holds at composite $`D`$ and $`N`$. No source found gives the product or the rule on its primes.
+- Hecke's method is classical. [Hopkins](https://arxiv.org/abs/1005.1240) and [Pacetti](https://arxiv.org/abs/math/0309023) take $`-d`$ prime, and [Stoll and Yang](https://www.mathe2.uni-bayreuth.de/stoll/papers/StollYang-2002-09-18.pdf) work over $`\mathbb Q(\zeta_5)`$. No source found gives (243) at class number 2 in this form, or (244)–(247).

@@ -61,6 +61,7 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | (244) | checked; fit at one prime below 1,500 | [hopkins_class2.py](../laws/hopkins_class2.py): 511,127 classes, 475,737 with $`m \ne 0`$, 462,815 held out; the primes of $`m`$ in every cell | $`\lvert \eta_A \rvert^4`$ for $`\lvert \eta_A \eta_B \rvert^2`$: 0 of 475,737 |
 | (245) | checked; fit at one prime below 1,500 | [hopkins_class2.py](../laws/hopkins_class2.py): 296,930 classes where $`\mathfrak N`$ is not principal | where $`\mathfrak N`$ is principal: 0 of 178,807 |
 | (246) | checked; the mechanism of (214), the odd theta characteristic of a split lattice where 2 is inert | [hopkins_class2_zero.py](../laws/hopkins_class2_zero.py): 24,337 classes at the ten $`D \equiv 5 \pmod 8`$ with up to two primes, 5,040 that vanish at some $`\mathfrak N`$ | $`\mathcal O \perp \mathcal O`$ alone: 1,335 of the 5,040 |
+| (247) | checked; fit at $`h \le 3`$ and one prime below 400 | [hopkins_norm.py](../laws/hopkins_norm.py): 120 fields with $`h \le 5`$, 194,029 classes, 182,026 with $`m \ne 0`$, 177,293 held out; the primes of $`m`$ at every field | $`\theta_Q(\tau_A)^h`$ for the product: 1,447 of 171,978 at $`h \ge 2`$ |
 
 | Script | Laws | Output |
 |---|---|---|
@@ -98,4 +99,5 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | [hopkins_sqrt2_atkin_lehner.py](../laws/hopkins_sqrt2_atkin_lehner.py) | (242): the involutions of (236) over $`\mathbb Q(\sqrt{-2})`$ | [hopkins_sqrt2_atkin_lehner.txt](../results/hopkins_sqrt2_atkin_lehner.txt) |
 | [hopkins_class2.py](../laws/hopkins_class2.py) | (243)–(245): Hopkins's sum at class number 2 and the products of its two values | [hopkins_class2.txt](../results/hopkins_class2.txt) |
 | [hopkins_class2_zero.py](../laws/hopkins_class2_zero.py) | (246): the terms of Hopkins's sum that vanish at class number 2 | [hopkins_class2_zero.txt](../results/hopkins_class2_zero.txt) |
+| [hopkins_norm.py](../laws/hopkins_norm.py) | (247): the product of Hopkins's terms over the class group at every class number | [hopkins_norm.txt](../results/hopkins_norm.txt) |
 | [supersingular.py](../laws/supersingular.py) | (204) and (207): the supersingular $`j`$ mod $`d`$, the roots of $`\Phi_p(1728, Y)`$ mod $`d`$, the function $`\varphi_d`$, and the curves $`E/\ell_g`$ with $`E_{(d+1)/2}`$, for [theta_orbits.py](../laws/theta_orbits.py) | [theta_orbits.txt](../results/theta_orbits.txt) |

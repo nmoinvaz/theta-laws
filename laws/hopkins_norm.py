@@ -1,0 +1,143 @@
+"""Law 247: the product of Hopkins's terms over the class group, at every class number.
+
+Let D ≠ −3, −4 be a fundamental discriminant of class number h, K = Q(√D), and N = p_1 ⋯ p_n ≡ 3 mod 4 a product of
+distinct primes split in K and prime to the first coefficients of the reduced forms of discriminant D, with
+b_i² ≡ D mod 4p_i, 𝔭_i = (p_i, (√D − b_i)/2) and 𝔑 = ∏ 𝔭_i. For each class X = [a_X, b_X, c_X] of discriminant D let
+τ_X = (−b + √D)/(2 a_X N) with b ≡ b_X mod 2a_X, b ≡ b_i mod p_i and b² ≡ D mod 4 a_X N, and let
+η_X = η((−b_X + √D)/(2a_X)). At every class Q of discriminant −N,
+
+    (247) |∏_X θ_Q(τ_X)| = 2^(h(1 − (D/2))/2) N^(h/4) ∏_X |η_X|² · u · m(Q),
+
+with (D/2) the Kronecker symbol, m(Q) an integer, and u = √k at D = −4k with k a prime ≡ 1 mod 4 and (2/N) = −1,
+else 1.
+Every prime factor of m(Q) is inert or ramified in K and below |D|/4. At h = 1 this is the modulus of (240) and the
+values under (214), at h = 2 it is (244).
+
+The fit was at h ≤ 3 and one prime below 400. Control, at h ≥ 2: θ_Q(τ_A)^h, the principal point alone, for the
+product.
+
+usage: uv run --with numpy --with sympy --with cypari2 python laws/hopkins_norm.py [--hmin 1] [--hmax 5]
+       [--max1 1500] [--max2 4000] [--jobs 8]
+"""
+
+import argparse
+import math
+import multiprocessing
+from collections import Counter
+
+from common import isprime
+from hopkins_class2 import eta2, kron, leg, prime_factors
+from hopkins_dn import products
+
+FIT = 400
+
+
+def near_int(x):
+    return abs(x - round(x)) < 1e-5
+
+
+def fundamental(D):
+    if D % 4 == 1:
+        m = -D
+    elif D % 4 == 0 and (D // 4) % 4 in (2, 3):
+        m = -D // 4
+    else:
+        return False
+    return all(m % (q * q) for q in range(2, math.isqrt(m) + 1))
+
+
+def point(D, f, N, ps, bs):
+    a0, bX, _ = f
+    x = sum(b * (N // p) * pow(N // p, -1, p) for p, b in zip(ps, bs)) % N
+    b = next(y for y in range(x, 4 * a0 * N, N) if (y * y - D) % (4 * a0 * N) == 0 and (y - bX) % (2 * a0) == 0)
+    return (-b + 1j * math.sqrt(-D)) / (2 * a0 * N)
+
+
+def job(args):
+    D, ps, bs = args
+    try:
+        from hopkins_dp import theta
+        from hopkins_signs import forms
+        N = math.prod(ps)
+        cm = forms(D)
+        h = len(cm)
+        etas = [eta2((-f[1] + 1j * math.sqrt(-D)) / (2 * f[0])) for f in cm]
+        pts = [point(D, f, N, ps, bs) for f in cm]
+        chi2 = math.prod(leg(2, p) for p in ps)
+        k = -D // 4
+        u = math.sqrt(k) if D % 4 == 0 and k % 4 == 1 and isprime(k) and chi2 == -1 else 1
+        scale = 2 ** (h * (1 - kron(D, 2)) / 2) * N ** (h / 4)
+        o = Counter(cases=1)
+        vals = set()
+        for q in forms(-N):
+            ths = [abs(theta(q, t, N)) for t in pts]
+            prod = math.prod(ths)
+            o["classes"] += 1
+            if prod < 1e-9 * scale * math.prod(etas):
+                o["zeros"] += 1
+                continue
+            m = prod / (scale * math.prod(etas) * u)
+            ok = near_int(m)
+            o["(247)"] += ok
+            o["nonzero"] += 1
+            if h > 3 or len(ps) > 1 or N > FIT:
+                o["held out n"] += 1
+                o["held out"] += ok
+            if h > 1:
+                o["control n"] += 1
+                o["control"] += near_int(ths[0] ** h / (scale * math.prod(etas) * u))
+            if ok:
+                vals.add(round(m))
+        return (h, D), o, vals
+    except Exception as ex:
+        raise RuntimeError(f"{D} {ps} {ex!r}") from None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--hmin", type=int, default=1)
+    ap.add_argument("--hmax", type=int, default=5)
+    ap.add_argument("--dmax", type=int, default=3000)
+    ap.add_argument("--max1", type=int, default=1500)
+    ap.add_argument("--max2", type=int, default=4000)
+    ap.add_argument("--jobs", type=int, default=8)
+    a = ap.parse_args()
+    from hopkins_signs import forms
+    tasks = []
+    for D in range(-5, -a.dmax, -1):
+        if not fundamental(D):
+            continue
+        cm = forms(D)
+        if not a.hmin <= len(cm) <= a.hmax:
+            continue
+        primes = [p for p in range(3, max(a.max1, a.max2 // 3)) if all(p % j for j in range(2, math.isqrt(p) + 1))
+                  and D % p and all(f[0] % p for f in cm) and kron(D, p) == 1]
+        roots = {p: next(r for r in range(2 * p) if (r * r - D) % (4 * p) == 0) for p in primes}
+        tasks += [(D, (p,), [roots[p]]) for p in primes if p % 4 == 3 and p < a.max1]
+        tasks += [(D, ps, [roots[x] for x in ps]) for ps in products(primes, 2, a.max2) if math.prod(ps) % 4 == 3]
+    tasks.sort(key=lambda t: -math.prod(t[1]) * len(forms(t[0])))
+    tot, vals = {}, {}
+    with multiprocessing.Pool(a.jobs) as pool:
+        for key, o, v in pool.imap_unordered(job, tasks, chunksize=4):
+            tot.setdefault(key, Counter()).update(o)
+            vals.setdefault(key, set()).update(v)
+    print(f"# fundamental D down to −{a.dmax:,} of class number {a.hmin} to {a.hmax}, without −3 and −4; N ≡ 3 mod 4 "
+          f"with one prime below {a.max1:,} or two below {a.max2:,}")
+    by_h = {}
+    for (h, D) in sorted(tot, key=lambda t: (t[0], -t[1])):
+        o = tot[h, D]
+        ps = sorted(set().union(*map(prime_factors, vals[h, D] - {0, 1})))
+        rule = all(kron(D, q) != 1 and 4 * q < -D for q in ps)
+        by_h.setdefault(h, Counter()).update(o + Counter(fields=1, rule=rule))
+        print(f"h = {h}, D = {D}: {o['cases']} cases, {o['classes']:,} classes, {o['zeros']:,} zeros; (247) at "
+              f"{o['(247)']:,} of {o['nonzero']:,}, {o['held out']:,} of {o['held out n']:,} held out; with "
+              f"θ_Q(τ_A)^h (control) at {o['control']:,} of {o['control n']:,}; m in "
+              f"{{{', '.join(map(str, sorted(vals[h, D])))}}}; primes {ps}, none split and all below |D|/4: {rule}")
+    for h, o in sorted(by_h.items()):
+        print(f"h = {h}: {o['fields']} fields, {o['cases']:,} cases, {o['classes']:,} classes, {o['zeros']:,} zeros; "
+              f"(247) at {o['(247)']:,} of {o['nonzero']:,}, {o['held out']:,} of {o['held out n']:,} held out; "
+              f"control at {o['control']:,} of {o['control n']:,}; the rule on the primes at {o['rule']} of "
+              f"{o['fields']} fields")
+
+if __name__ == "__main__":
+    main()
