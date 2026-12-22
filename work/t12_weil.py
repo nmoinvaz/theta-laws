@@ -132,7 +132,7 @@ def word(A):
     a, b, c, d = A
     out = []
     while c != 0:
-        k = a // c
+        k = (2 * a + c) // (2 * c)
         out.append(("T", k))
         a, b = a - k * c, b - k * d
         out.append(("S",))

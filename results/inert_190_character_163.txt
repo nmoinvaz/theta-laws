@@ -1,0 +1,10 @@
+character: d = 163, q = 7, G = [[610, -292, -300], [-292, 640, -316], [-300, -316, 1024]]: det K₀ = 2^5 · q³ · d^5, Jordan exponents at d [1, 2, 2]; 7 matrices A ∈ Γ0(4d²) with c in [-106276, 106276, 212552, 318828, 743932]: v is an eigenvector of ρ(Ã)ᵀ in all three parts and |ψ(A) − 1| ≤ 5.8e-11
+character: d = 163, q = 7, G = [[610, -292, -292], [-292, 640, -12], [-292, -12, 640]]: det K₀ = 2^5 · q³ · d^5, Jordan exponents at d [1, 2, 2]; 7 matrices A ∈ Γ0(4d²) with c in [-106276, 106276, 212552, 318828, 743932]: v is an eigenvector of ρ(Ã)ᵀ in all three parts and |ψ(A) − 1| ≤ 5.8e-11
+  control v_q = cone indicator: eigenvector False, ψ = 0.0000+0.0540j
+  control v_q with one sign changed: eigenvector False, ψ = 0.9167+0.0045j
+  control v_q = linear character on the cone: eigenvector False, ψ = -0.1429-0.0000j
+  control dual representation: eigenvector True, ψ = -1.0000+0.0000j
+  control weight (k/d) replaced by 1: eigenvector True, ψ = -1.0000-0.0000j
+  control A ∈ Γ0(2d²) ∖ Γ0(4d²), A = (… 2d² 3): eigenvector False, ψ = 0.0000-0.0000j
+  controls at A = (70851, 2, 106276, 3), δ = 3 a non-residue mod d, unless stated
+  [character: 323 s, peak memory 400 MB]

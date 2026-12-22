@@ -1,11 +1,11 @@
-character: d = 19, q = 3, G = [[18, -8, -6], [-8, 88, 28], [-6, 28, 154]]: det K₀ = 2^5 · q³ · d^5, Jordan exponents at d [1, 2, 2]; 6 matrices A ∈ Γ0(4d²) with c in [-1444, 1444, 2888, 4332]: v is an eigenvector of ρ(Ã)ᵀ in all three parts and |ψ(A) − 1| ≤ 1.4e-12
-character: d = 19, q = 3, G = [[10, -2, -4], [-2, 122, 16], [-4, 16, 184]]: det K₀ = 2^5 · q³ · d^5, Jordan exponents at d [1, 2, 2]; 6 matrices A ∈ Γ0(4d²) with c in [-1444, 1444, 2888, 4332]: v is an eigenvector of ρ(Ã)ᵀ in all three parts and |ψ(A) − 1| ≤ 1.5e-12
-  control v_q = cone indicator: eigenvector False, ψ = 0.0000+0.1925j
+character: d = 19, q = 3, G = [[18, -8, -6], [-8, 88, 28], [-6, 28, 154]]: det K₀ = 2^5 · q³ · d^5, Jordan exponents at d [1, 2, 2]; 6 matrices A ∈ Γ0(4d²) with c in [-1444, 1444, 2888, 4332]: v is an eigenvector of ρ(Ã)ᵀ in all three parts and |ψ(A) − 1| ≤ 4.6e-13
+character: d = 19, q = 3, G = [[10, -2, -4], [-2, 122, 16], [-4, 16, 184]]: det K₀ = 2^5 · q³ · d^5, Jordan exponents at d [1, 2, 2]; 6 matrices A ∈ Γ0(4d²) with c in [-1444, 1444, 2888, 4332]: v is an eigenvector of ρ(Ã)ᵀ in all three parts and |ψ(A) − 1| ≤ 4.7e-13
+  control v_q = cone indicator: eigenvector False, ψ = -0.0000+0.1925j
   control v_q with one sign changed: eigenvector False, ψ = 0.5000+0.0962j
-  control v_q = linear character on the cone: eigenvector False, ψ = -0.3333+0.0000j
-  control dual representation: eigenvector True, ψ = -1.0000-0.0000j
-  control weight (k/d) replaced by 1: eigenvector True, ψ = -1.0000+0.0000j
+  control v_q = linear character on the cone: eigenvector False, ψ = -0.3333-0.0000j
+  control dual representation: eigenvector True, ψ = -1.0000+0.0000j
+  control weight (k/d) replaced by 1: eigenvector True, ψ = -1.0000-0.0000j
   control A ∈ Γ0(2d²) ∖ Γ0(4d²), A = (… 2d² 3): eigenvector False, ψ = 0.0000+0.0000j
   controls at A = (963, 2, 1444, 3), δ = 3 a non-residue mod d, unless stated
   all classes of the genus, three matrices each, by (2-exponent of det K₀, Jordan exponents at d): {(1, (1, 2, 2)): 22, (5, (1, 2, 2)): 22}: all pass
-  [character: 2 s, peak memory 49 MB]
+  [character: 2 s, peak memory 48 MB]

@@ -20,3 +20,6 @@
 - 21:07 UTC: results/inert_190_character_{11,19,43}.txt done, 67 sweep running, 163 started (NPROC=2). results/inert_190_level_numeric_{11,19,43,67}.txt written (k with q|k skipped: at d=19,q=3 c=3*4d^2 is in Gamma0(4d^2 q) so controls trivially 1). Left: md numeric table text, d=163, ruff both scripts, rerun proof.py? (not changed), REPORT.
 - 21:08 UTC: lint clean (level, proof). Waiting for 67 character sweep and 163. Then REPORT.md. Findings list drafted: (1) H^4 char wrong fixed, (2) (d/q)=1 condition, (3) psi=1 directly, (4) ms 67 open, (5) Waldspurger/PT 4.12 kappa_p, (6) Shimura k=3 not reread, (7) Borcherds proof typo S=(.,i), stretch results.
 - 21:12 UTC: work/level.md addendum written; waiting 163 character run (bmun7lrtz waiter)
+- 21:39 UTC: BUG in my word(): floor Euclid gave 30k-letter words for c<0 at d=163 (hang); fixed with nearest-integer k=(2a+c)//(2c); reran character 11,19,43,67 and 163 (results/inert_190_character_*.txt).
+- 21:45 UTC: 163 character passes (323 s). md 163 paragraph updated. Waiting 67 rerun; then final check of REPORT length and files.
+- 21:45 UTC: all runs redone and pass; REPORT.md written to ~/out12. Done.

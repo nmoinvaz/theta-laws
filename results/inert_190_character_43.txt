@@ -1,11 +1,11 @@
-character: d = 43, q = 7, G = [[112, -28, -20], [-28, 136, 48], [-20, 48, 194]]: det K₀ = 2^5 · q³ · d^5, Jordan exponents at d [1, 2, 2]; 7 matrices A ∈ Γ0(4d²) with c in [-7396, 7396, 14792, 22188, 51772]: v is an eigenvector of ρ(Ã)ᵀ in all three parts and |ψ(A) − 1| ≤ 1.3e-11
-character: d = 43, q = 7, G = [[106, -42, -26], [-42, 114, 46], [-26, 46, 266]]: det K₀ = 2^5 · q³ · d^5, Jordan exponents at d [1, 2, 2]; 7 matrices A ∈ Γ0(4d²) with c in [-7396, 7396, 14792, 22188, 51772]: v is an eigenvector of ρ(Ã)ᵀ in all three parts and |ψ(A) − 1| ≤ 1.3e-11
-  control v_q = cone indicator: eigenvector False, ψ = -0.0000+0.0540j
+character: d = 43, q = 7, G = [[112, -28, -20], [-28, 136, 48], [-20, 48, 194]]: det K₀ = 2^5 · q³ · d^5, Jordan exponents at d [1, 2, 2]; 7 matrices A ∈ Γ0(4d²) with c in [-7396, 7396, 14792, 22188, 51772]: v is an eigenvector of ρ(Ã)ᵀ in all three parts and |ψ(A) − 1| ≤ 2.6e-12
+character: d = 43, q = 7, G = [[106, -42, -26], [-42, 114, 46], [-26, 46, 266]]: det K₀ = 2^5 · q³ · d^5, Jordan exponents at d [1, 2, 2]; 7 matrices A ∈ Γ0(4d²) with c in [-7396, 7396, 14792, 22188, 51772]: v is an eigenvector of ρ(Ã)ᵀ in all three parts and |ψ(A) − 1| ≤ 2.6e-12
+  control v_q = cone indicator: eigenvector False, ψ = 0.0000+0.0540j
   control v_q with one sign changed: eigenvector False, ψ = 0.9167+0.0045j
-  control v_q = linear character on the cone: eigenvector False, ψ = -0.1429-0.0000j
-  control dual representation: eigenvector True, ψ = -1.0000+0.0000j
-  control weight (k/d) replaced by 1: eigenvector True, ψ = -1.0000-0.0000j
+  control v_q = linear character on the cone: eigenvector False, ψ = -0.1429+0.0000j
+  control dual representation: eigenvector True, ψ = -1.0000-0.0000j
+  control weight (k/d) replaced by 1: eigenvector True, ψ = -1.0000+0.0000j
   control A ∈ Γ0(2d²) ∖ Γ0(4d²), A = (… 2d² 3): eigenvector False, ψ = 0.0000-0.0000j
   controls at A = (4931, 2, 7396, 3), δ = 3 a non-residue mod d, unless stated
   all classes of the genus, three matrices each, by (2-exponent of det K₀, Jordan exponents at d): {(1, (1, 2, 2)): 90, (5, (1, 2, 2)): 90}: all pass
-  [character: 44 s, peak memory 58 MB]
+  [character: 24 s, peak memory 58 MB]
