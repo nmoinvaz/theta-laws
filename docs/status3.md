@@ -65,6 +65,7 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | (248) | proved ([theta-ratios.md](../proofs/theta-ratios.md#at-every-class-number)), by the Fricke involution and the Heegner points of Gross, Kohnen and Zagier | [hopkins_norm.py](../laws/hopkins_norm.py): 351,563 pairs $`(X, Q)`$ at 120 fields with $`h \le 5`$; the generator at all 41,301 classes $`X`$ | $`Y = X^{-1}`$: 18 of 13,662 |
 | (249) | checked; at $`h = 1`$ it is (236) without the argument of the constant | [hopkins_norm.py](../laws/hopkins_norm.py): 374,962 classes at the two-prime $`N`$ of 120 fields with $`h \le 5`$; the products of (247) at all 201,544 | $`X[\mathfrak m]`$ for $`X'`$: 10 of 16,866 |
 | (250) | checked; at $`h = 1`$ the sign that (236) gives at $`m = N`$ | [hopkins_norm.py](../laws/hopkins_norm.py): 4,763 classes with $`X = Y`$ at 47 fields of prime $`\lvert D \rvert`$ with $`h \le 5`$ | $`(2\lambda/\sqrt D) = 1`$: 2,401 of 4,763 |
+| (251) | checked; the moduli of (233) at $`h = 1`$ | [hopkins_norm.py](../laws/hopkins_norm.py): 77 odd fields with $`h \le 5`$, 1,742 cases, 101,412 classes with $`m \ne 0`$; the pairing of (248) at all 138,548 | $`\lvert \eta_A \rvert`$ for every $`\lvert \eta_X \rvert`$: 122 of 66,686 |
 
 | Script | Laws | Output |
 |---|---|---|
@@ -102,5 +103,5 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | [hopkins_sqrt2_atkin_lehner.py](../laws/hopkins_sqrt2_atkin_lehner.py) | (242): the involutions of (236) over $`\mathbb Q(\sqrt{-2})`$ | [hopkins_sqrt2_atkin_lehner.txt](../results/hopkins_sqrt2_atkin_lehner.txt) |
 | [hopkins_class2.py](../laws/hopkins_class2.py) | (243)–(245): Hopkins's sum at class number 2 and the products of its two values | [hopkins_class2.txt](../results/hopkins_class2.txt) |
 | [hopkins_class2_zero.py](../laws/hopkins_class2_zero.py) | (246): the terms of Hopkins's sum that vanish at class number 2 | [hopkins_class2_zero.txt](../results/hopkins_class2_zero.txt) |
-| [hopkins_norm.py](../laws/hopkins_norm.py) | (247)–(250): the product of Hopkins's terms over the class group at every class number, their pairing and its factor, and the other conductors | [hopkins_norm.txt](../results/hopkins_norm.txt) |
+| [hopkins_norm.py](../laws/hopkins_norm.py) | (247)–(251): the product of Hopkins's terms over the class group at every class number, their pairing and its factor, the other conductors, and $`N \equiv 1 \pmod 4`$ | [hopkins_norm.txt](../results/hopkins_norm.txt) |
 | [supersingular.py](../laws/supersingular.py) | (204) and (207): the supersingular $`j`$ mod $`d`$, the roots of $`\Phi_p(1728, Y)`$ mod $`d`$, the function $`\varphi_d`$, and the curves $`E/\ell_g`$ with $`E_{(d+1)/2}`$, for [theta_orbits.py](../laws/theta_orbits.py) | [theta_orbits.txt](../results/theta_orbits.txt) |

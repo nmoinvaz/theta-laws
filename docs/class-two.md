@@ -130,5 +130,20 @@ with $`F`$ the same for every class $`Q`$ of discriminant $`-N`$.
 - The $`\lvert F \rvert`$ multiply to 1 over the classes. So $`m(Q)`$ of (247) at $`\mathfrak N_m`$ is $`m(QA_m)`$ at $`\mathfrak N`$, and $`m`$ takes the same values at every conductor of norm $`N`$.
 - (249) would follow as (248) does, as $`W_m`$ moves the Heegner points of $`\mathfrak N`$ to those of $`\mathfrak N_m`$ and shifts the class by $`[\mathfrak m]`$, if $`\theta_Q \mid W_m`$ is $`\chi_m(Q)\, \theta_{QA_m}`$ times a constant fixed in $`Q`$. (236) checks this at $`h = 1`$. No source found states it.
 - [hopkins_norm.py](../laws/hopkins_norm.py) checks (249) at every prime $`m`$ of every $`N`$ of two primes in the run of (247), at every class $`X`$ and every class $`Q`$ up to inversion: 374,962, at all 120 fields. The products of (247) at $`\mathfrak N_m`$ and $`QA_m`$ agree at all 201,544 classes. With $`X[\mathfrak m]`$ for $`X'`$, the control, $`F`$ is the same at every $`Q`$ at 10 of 16,866 points, all at $`h \ge 3`$, as at $`h = 2`$ the two classes agree.
+
+## At N ≡ 1 mod 4
+
+(247) carries to $`N \equiv 1 \pmod 4`$ over the classes of discriminant $`-\lvert D \rvert N`$, as Hopkins's sum does in (233). Let $`D`$ be odd, $`N \equiv 1 \pmod 4`$ and $`\mathfrak N`$ as above, and $`n = \lvert D \rvert N`$. For each class $`X`$ take a form $`[a_X, b_X, c_X]`$ of $`X`$ with $`a_X`$ prime to $`DN`$. Let $`\tau_X = (-b + \sqrt D)/(2a_X n)`$ with $`D \mid b`$, $`b \equiv b_X \pmod{2a_X}`$, $`b \equiv b_i \pmod{p_i}`$ and $`b^2 \equiv D \pmod{4a_X n}`$, and let $`\tau^0_X = (-b_X + \sqrt D)/(2a_X)`$. At every class $`Q`$ of discriminant $`-n`$,
+
+```math
+\text{(251)}\quad \prod_X \frac{|\theta_Q(\tau_X)|\, (\mathrm{Im}\, \tau_X)^{1/2}}{|\eta(\tau^0_X)|^2\, (\mathrm{Im}\, \tau^0_X)^{1/2}} = 2^{h(1 - (D/2))/2}\, n^{-h/4}\, m(Q), \qquad m(Q) \in \mathbb Z,
+```
+
+with every prime factor of $`m(Q)`$ inert or ramified in $`K`$ and below $`\lvert D \rvert/4`$.
+
+- $`\lvert\theta_Q\rvert (\mathrm{Im}\, \tau)^{1/2}`$ is invariant under $`\Gamma_0(n)`$ and $`\lvert\eta\rvert^2 (\mathrm{Im}\, \tau)^{1/2}`$ under $`\mathrm{SL}_2(\mathbb Z)`$, so (251) does not depend on the forms chosen. With the reduced forms and $`N`$ for $`n`$, it is (247).
+- At $`h = 1`$ it is the moduli of (233), with $`c_Q = 2^{(1 - (D/2))/2}\, m(Q)`$.
+- The pairing of (248) holds at these points with the same proof, as the steps of [theta-ratios.md](../proofs/theta-ratios.md) apply at $`D \mid n`$, as in (233).
+- [hopkins_norm.py](../laws/hopkins_norm.py) checks (251) at the 77 odd $`D`$ with $`h \le 5`$, at $`n`$ of one prime below 30,000 and two below 60,000: 1,742 cases, 123,056 classes, 101,412 with $`m \ne 0`$. It holds at all of them, with the rule on the primes at every field, and the pairing of (248) at all 138,548 classes. With $`\lvert \eta_A \rvert`$ for every $`\lvert \eta_X \rvert`$, the control, it holds at 122 of the 66,686 classes at $`h \ge 2`$.
 - [Hopkins](https://arxiv.org/abs/1005.1240) (3.6)–(3.10), after [Pacetti](https://arxiv.org/abs/math/0309023) Proposition 23, divides each term by $`\eta(\bar{\mathfrak N})\eta(\mathcal O_K)`$ and has the quotient an algebraic integer, at $`\lvert D \rvert`$ and $`N`$ prime. (247) is the product of the terms over the class group at a fixed $`Q`$, a rational integer up to $`2^{h(1 - (D/2))/2} u`$, and it holds at composite $`D`$ and $`N`$. No source found gives the product or the rule on its primes.
 - Hecke's method is classical. [Hopkins](https://arxiv.org/abs/1005.1240) and [Pacetti](https://arxiv.org/abs/math/0309023) take $`-d`$ prime, and [Stoll and Yang](https://www.mathe2.uni-bayreuth.de/stoll/papers/StollYang-2002-09-18.pdf) work over $`\mathbb Q(\zeta_5)`$. No source found gives (243) at class number 2 in this form, or (244)–(247).

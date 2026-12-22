@@ -37,6 +37,15 @@ and χ_m(Q) = (Q(x, y)/m) at a value prime to m. Then, with X' = X[𝔪]⁻¹,
 At h = 1 this is (236) without the argument of F. So m(Q) of (247) at 𝔑_m is m(Q A_m) at 𝔑. Control: X[𝔪] for X', at
 the X where they differ, one count for each X with two classes Q where θ_{Q A_m}(τ_X') ≠ 0.
 
+At N ≡ 1 mod 4 and odd D, with n = |D| N, classes Q of discriminant −n, and points τ_X = (−b + √D)/(2 a_X n) with
+|D| | b and a_X prime to D N,
+
+    (251) ∏_X |θ_Q(τ_X)| (Im τ_X)^(1/2) / (|η_X|² (Im τ⁰_X)^(1/2)) = 2^(h(1 − (D/2))/2) n^(−h/4) m(Q),
+
+with τ⁰_X the root of the form of X used, and m(Q) an integer with the primes of (247). This is (247) in a form that
+does not depend on the forms chosen, with n for N. Control: |η_A|² for every |η_X|². The pairing of (248), with the
+same proof, is checked at these points too.
+
 usage: uv run --with numpy --with sympy --with cypari2 python laws/hopkins_norm.py [--hmin 1] [--hmax 5]
        [--max1 1500] [--max2 4000] [--jobs 8]
 """
@@ -151,6 +160,79 @@ def point(D, f, N, ps, bs):
     return (-b + 1j * math.sqrt(-D)) / (2 * a0 * N)
 
 
+def rep(f, avoid):
+    """a form of the class of f with first coefficient prime to avoid"""
+    a, b, c = f
+    for x in range(0, 30):
+        for y in range(0, 30):
+            if math.gcd(x, y) != 1:
+                continue
+            a1 = a * x * x + b * x * y + c * y * y
+            if math.gcd(a1, avoid) != 1:
+                continue
+            z, w = next((z, w) for z in range(-30, 31) for w in range(-30, 31) if x * w - y * z == 1)
+            b1 = 2 * a * x * z + b * (x * w + y * z) + 2 * c * y * w
+            return a1, b1, (b1 * b1 - (b * b - 4 * a * c)) // (4 * a1)
+    raise ValueError(f)
+
+
+def job_dn(args):
+    D, ps, bs, _ = args
+    try:
+        from hopkins_dp import theta
+        from hopkins_signs import forms
+        N = math.prod(ps)
+        q = -D
+        n = q * N
+        cm = [rep(f, q * N) for f in forms(D)]
+        h = len(cm)
+        x0 = sum(b * (N // p) * pow(N // p, -1, p) for p, b in zip(ps, bs)) % N
+        pts, inv0 = [], []
+        for a0, bX, _ in cm:
+            b = next(y for y in range(x0, 4 * a0 * n, N) if y % q == 0 and (y * y - D) % (4 * a0 * n) == 0
+                     and (y - bX) % (2 * a0) == 0)
+            pts.append((-b + 1j * math.sqrt(q)) / (2 * a0 * n))
+        for a0, bX, _ in cm:
+            z = (-bX + 1j * math.sqrt(q)) / (2 * a0)
+            inv0.append(eta2(z) * math.sqrt(z.imag))
+        scale = 2 ** (h * (1 - kron(D, 2)) / 2) * n ** (-h / 4)
+        comp, inv, cn = group(D, forms(D), N, ps, bs)
+        pair = [comp[inv[x]][cn] for x in range(h)]
+        ratios = [[] for _ in range(h)]
+        o = Counter(cases=1)
+        vals = set()
+        for Q in forms(-n):
+            thc = [theta(Q, t, n) for t in pts]
+            for x in range(h):
+                if abs(thc[x]) > 1e-4 and Q[1] >= 0:
+                    ratios[x].append(thc[pair[x]] / thc[x].conjugate())
+            w = math.prod(abs(t) * math.sqrt(pt.imag) for t, pt in zip(thc, pts))
+            o["classes"] += 1
+            if w < 1e-9 * scale * math.prod(inv0):
+                o["zeros"] += 1
+                continue
+            m = w / (scale * math.prod(inv0))
+            ok = near_int(m)
+            o["(251)"] += ok
+            o["nonzero"] += 1
+            if h > 1:
+                o["control n"] += 1
+                o["control"] += near_int(w / (scale * inv0[0] ** h))
+            if ok:
+                vals.add(round(m))
+        for x in range(h):
+            for r in ratios[x]:
+                o["(248) n"] += 1
+                o["(248)"] += abs(r - ratios[x][0]) < 1e-8
+        return (h, D, "dn"), o, vals
+    except Exception as ex:
+        raise RuntimeError(f"{D} {ps} {ex!r}") from None
+
+
+def run(args):
+    return job_dn(args) if len(args) == 4 else job(args)
+
+
 def job(args):
     D, ps, bs = args
     try:
@@ -229,6 +311,8 @@ def main():
     ap.add_argument("--max1", type=int, default=1500)
     ap.add_argument("--max2", type=int, default=4000)
     ap.add_argument("--jobs", type=int, default=8)
+    ap.add_argument("--dn1", type=int, default=30000, help="n = |D| N bound at one prime of (251)")
+    ap.add_argument("--dn2", type=int, default=60000, help="n = |D| N bound at two primes of (251)")
     a = ap.parse_args()
     from hopkins_signs import forms
     tasks = []
@@ -243,16 +327,26 @@ def main():
         roots = {p: next(r for r in range(2 * p) if (r * r - D) % (4 * p) == 0) for p in primes}
         tasks += [(D, (p,), [roots[p]]) for p in primes if p % 4 == 3 and p < a.max1]
         tasks += [(D, ps, [roots[x] for x in ps]) for ps in products(primes, 2, a.max2) if math.prod(ps) % 4 == 3]
+        if D % 2:
+            allp = [p for p in range(3, a.dn1 // -D + 1) if all(p % j for j in range(2, math.isqrt(p) + 1))
+                    and D % p and kron(D, p) == 1]
+            rt = {p: next(r for r in range(2 * p) if (r * r - D) % (4 * p) == 0) for p in allp}
+            tasks += [(D, (p,), [rt[p]], "dn") for p in allp if p % 4 == 1]
+            allp2 = [p for p in range(3, a.dn2 // (-3 * D) + 1) if all(p % j for j in range(2, math.isqrt(p) + 1))
+                     and D % p and kron(D, p) == 1]
+            rt2 = {p: next(r for r in range(2 * p) if (r * r - D) % (4 * p) == 0) for p in allp2}
+            tasks += [(D, ps, [rt2[x] for x in ps], "dn") for ps in products(allp2, 2, a.dn2 // -D)
+                      if math.prod(ps) % 4 == 1]
     tasks.sort(key=lambda t: -math.prod(t[1]) * len(forms(t[0])))
     tot, vals = {}, {}
     with multiprocessing.Pool(a.jobs) as pool:
-        for key, o, v in pool.imap_unordered(job, tasks, chunksize=4):
+        for key, o, v in pool.imap_unordered(run, tasks, chunksize=4):
             tot.setdefault(key, Counter()).update(o)
             vals.setdefault(key, set()).update(v)
     print(f"# fundamental D down to −{a.dmax:,} of class number {a.hmin} to {a.hmax}, without −3 and −4; N ≡ 3 mod 4 "
           f"with one prime below {a.max1:,} or two below {a.max2:,}")
     by_h = {}
-    for (h, D) in sorted(tot, key=lambda t: (t[0], -t[1])):
+    for (h, D) in sorted((k for k in tot if len(k) == 2), key=lambda t: (t[0], -t[1])):
         o = tot[h, D]
         ps = sorted(set().union(*map(prime_factors, vals[h, D] - {0, 1})))
         rule = all(kron(D, q) != 1 and 4 * q < -D for q in ps)
@@ -277,6 +371,23 @@ def main():
               f"{o['(248) control']:,} of {o['(248) control n']:,} points; (249) at {o['(249)']:,} of "
               f"{o['(249) n']:,} classes, control at {o['(249) control']:,} of {o['(249) control n']:,} points; (247) "
               f"at 𝔑_m and Q A_m at {o['(247) at 𝔑_m']:,} of {o['(247) at 𝔑_m n']:,}")
+    print(f"# (251): odd D as above, N ≡ 1 mod 4 with n = |D| N below {a.dn1:,} at one prime and {a.dn2:,} at two")
+    by_h = {}
+    for key in sorted((k for k in tot if len(k) == 3), key=lambda t: (t[0], -t[1])):
+        h, D, _ = key
+        o = tot[key]
+        ps = sorted(set().union(*map(prime_factors, vals[key] - {0, 1})))
+        rule = all(kron(D, q) != 1 and 4 * q < -D for q in ps)
+        by_h.setdefault(h, Counter()).update(o + Counter(fields=1, rule=rule))
+        print(f"(251) h = {h}, D = {D}: {o['cases']} cases, {o['classes']:,} classes, {o['zeros']:,} zeros; (251) at "
+              f"{o['(251)']:,} of {o['nonzero']:,}; with |η_A| (control) at {o['control']:,} of {o['control n']:,}; "
+              f"m in {{{', '.join(map(str, sorted(vals[key])))}}}; primes {ps}, none split and all below |D|/4: "
+              f"{rule}; (248) at {o['(248)']:,} of {o['(248) n']:,} classes")
+    for h, o in sorted(by_h.items()):
+        print(f"(251) h = {h}: {o['fields']} fields, {o['cases']:,} cases, {o['classes']:,} classes, {o['zeros']:,} "
+              f"zeros; (251) at {o['(251)']:,} of {o['nonzero']:,}; control at {o['control']:,} of {o['control n']:,}; "
+              f"the rule on the primes at {o['rule']} of {o['fields']} fields; (248) at {o['(248)']:,} of "
+              f"{o['(248) n']:,} classes")
 
 
 if __name__ == "__main__":
