@@ -1,0 +1,16 @@
+# d = 7, N = 1 and N with one prime below 10,000, two below 30,000, three below 100,000; every m | 2^k N, every class
+χ_−4, N ≡ 1 mod 4: 724 cases, 4502 divisors m, 52,811 classes; (238) at 4502 of 4502 (m = 2^k at 724 of 724, odd m at 1889 of 1889, mixed m at 1889 of 1889), 3975 of 3975 held out
+  controls: ψ(𝔪̄) in the constant at 0; without the factor at odd χ_𝔪 at 3482; without χ₂ in χ_m at 1
+χ_−4 (β/√−7), N ≡ 3 mod 4: 731 cases, 4497 divisors m, 164,504 classes; (238) at 4497 of 4497 (m = 2^k at 731 of 731, odd m at 1883 of 1883, mixed m at 1883 of 1883), 3967 of 3967 held out
+  controls: ψ(𝔪̄) in the constant at 0; without the factor at odd χ_𝔪 at 3470; without χ₂ in χ_m at 0
+  A₇ pairs the terms at 731 of 731, with C = χ₂(√−7)(√−7/𝔑) at 731 and C = (√−7/𝔑) at 0
+χ_8, N ≡ 3 mod 4: 731 cases, 4497 divisors m, 75,472 classes; (238) at 4497 of 4497 (m = 2^k at 731 of 731, odd m at 1883 of 1883, mixed m at 1883 of 1883), 3967 of 3967 held out
+  controls: ψ(𝔪̄) in the constant at 0; without the factor at odd χ_𝔪 at 3190; without χ₂ in χ_m at 0
+χ_−8, N ≡ 1 mod 4: 724 cases, 4502 divisors m, 75,303 classes; (238) at 4502 of 4502 (m = 2^k at 724 of 724, odd m at 1889 of 1889, mixed m at 1889 of 1889), 3975 of 3975 held out
+  controls: ψ(𝔪̄) in the constant at 0; without the factor at odd χ_𝔪 at 2845; without χ₂ in χ_m at 1
+χ_8 (β/√−7), N ≡ 1 mod 4: 724 cases, 4502 divisors m, 231,172 classes; (238) at 4502 of 4502 (m = 2^k at 724 of 724, odd m at 1889 of 1889, mixed m at 1889 of 1889), 3975 of 3975 held out
+  controls: ψ(𝔪̄) in the constant at 0; without the factor at odd χ_𝔪 at 3704; without χ₂ in χ_m at 0
+  A₇ pairs the terms at 724 of 724, with C = χ₂(√−7)(√−7/𝔑) at 724 and C = (√−7/𝔑) at 0
+χ_−8 (β/√−7), N ≡ 3 mod 4: 731 cases, 4497 divisors m, 222,384 classes; (238) at 4497 of 4497 (m = 2^k at 731 of 731, odd m at 1883 of 1883, mixed m at 1883 of 1883), 3967 of 3967 held out
+  controls: ψ(𝔪̄) in the constant at 0; without the factor at odd χ_𝔪 at 2853; without χ₂ in χ_m at 0
+  A₇ pairs the terms at 731 of 731, with C = χ₂(√−7)(√−7/𝔑) at 731 and C = (√−7/𝔑) at 731
