@@ -72,7 +72,7 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 
 | Script | Laws | Output |
 |---|---|---|
-| [inert_190_proof.py](../laws/inert_190_proof.py) | the finite steps of the proof of (190) at $`d = 11`$: the character and Sturm's bound at level 23,716, the Hecke eigenspaces at levels 484 and 242, and the 16 class constants from modular symbols | [inert_190_proof.txt](../results/inert_190_proof.txt) |
+| [inert_190_proof.py](../laws/inert_190_proof.py) | the finite steps of the proof of (190) at $`d = 11`$ and 19: the character and Sturm's bound at levels 23,716 and 12,996, the Hecke eigenspaces at levels 484 and 242, and 1444 and 722, and the 16 class constants from modular symbols at each | [inert_190_proof.txt](../results/inert_190_proof.txt), [inert_190_proof_19.txt](../results/inert_190_proof_19.txt) |
 | [inert_weighted.py](../laws/inert_weighted.py) | (190) at all five fields: fixed forms at $`d = 11`$ and 19, and at $`d \ge 43`$ the classes of level $`4d^2`$ with $`g_\pm`$ solved from $`T(9)`$ and $`T(25)`$ | [inert_weighted.txt](../results/inert_weighted.txt) |
 | [inert_sha.py](../laws/inert_sha.py) | (254): $`g_\pm`$ of (190) at every $`m \le X`$ from a split of each form, the divisibility, Ш against PARI's BSD quotient, and BSD's other terms in the 16 classes | [inert_sha.txt](../results/inert_sha.txt) |
 | [inert_heegner.py](../laws/inert_heegner.py) | (191): the Heegner points of $`X_0(d^2)`$ against $`g_+`$ of [inert_weighted.py](../laws/inert_weighted.py) | [inert_heegner.txt](../results/inert_heegner.txt) |
