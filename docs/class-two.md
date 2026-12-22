@@ -1,6 +1,6 @@
 # Hopkins's sum at class number 2
 
-Notation is on [notation.md](notation.md), and what is proved, what is checked, the controls and the scripts are on [status3.md](status3.md). Hopkins's sum, (226) on [several-primes.md](several-primes.md), takes one Heegner point because the class number is 1. At class number 2 there is a point in each class. (243) is the sum over both. (244) gives the product of the two values at each class as an integer times one period, as (240) gives the single modulus.
+Notation is on [notation.md](notation.md), and what is proved, what is checked, the controls and the scripts are on [status3.md](status3.md). Hopkins's sum, (226) on [several-primes.md](several-primes.md), takes one Heegner point because the class number is 1. At class number 2 there is a point in each class. (243) is the sum over both. (244) gives the product of the two values at each class as an integer times one period, as (240) gives the single modulus. (246) gives the terms that vanish, as (214) does.
 
 ## The sum
 
@@ -57,6 +57,19 @@ where $`u_D = 2^{-(D/2)}`$, with the Kronecker symbol, times $`\sqrt k`$ at $`D 
 
 - As with the differences of singular moduli of Gross and Zagier, the primes are never split and are bounded by the discriminant. Which class takes which value is open.
 - Where a cell has one value and $`\mathfrak N`$ is not principal, (244) and (245) fix every modulus. So at $`D = -20`$, every class has $`|\theta_Q(\tau_A)|^2 = \sqrt{2N}\, |\eta_A \eta_B|^2\, 5^{(1 - \chi(2))/4}`$.
-- $`m(Q) = 0`$ at 35,390 of the 511,127 classes, all at odd $`D`$.
+- $`m(Q) = 0`$ at 35,390 of the 511,127 classes, all where 2 is inert, and (246) gives them.
 - (244) and the rule on its primes hold at all 511,127 classes. Of the 475,737 with $`m \ne 0`$, 462,815 are held out, the fit being at one prime below 1,500. With $`|\eta_A|^4`$ for $`|\eta_A \eta_B|^2`$, the control, (244) holds at none of them. (245) holds at all 296,930 classes where $`\mathfrak N`$ is not principal, and where it is principal, the control, at none of the 178,807.
-- Hecke's method is classical. [Hopkins](https://arxiv.org/abs/1005.1240) and [Pacetti](https://arxiv.org/abs/math/0309023) take $`-d`$ prime, and [Stoll and Yang](https://www.mathe2.uni-bayreuth.de/stoll/papers/StollYang-2002-09-18.pdf) work over $`\mathbb Q(\zeta_5)`$. No source found gives (243) at class number 2 in this form, or (244) and (245).
+
+## The zeros
+
+Where 2 is inert in $`K`$, at the ten $`D \equiv 5 \pmod 8`$, terms vanish, as in (214). Give $`\mathcal O`$ the form $`z \bar z'`$ and $`\mathfrak a`$ the form $`z \bar z'/a_B`$. Then $`\mathcal O \perp \mathcal O`$, $`\mathcal O \perp \mathfrak a`$ and $`\mathfrak a \perp \mathfrak a`$ are the unimodular hermitian lattices of rank 2 that split into lines. At every class $`Q = [a, b, c]`$, $`\theta_Q(\tau_A) = 0`$ exactly when $`\theta_Q(\tau_B) = 0`$, and
+
+```math
+\text{(246)}\quad \theta_Q(\tau_A) = 0 \text{ for some } \mathfrak N \text{ of norm } N \iff \text{there are } u, v \in \mathcal O \perp \mathcal O,\ \mathcal O \perp \mathfrak a \text{ or } \mathfrak a \perp \mathfrak a \text{ with } h(u, u) = 2c,\ h(v, v) = 2a,\ h(u, v) = -b
+```
+
+- At one prime, $`\mathfrak p`$ and $`\bar{\mathfrak p}`$ give the same zeros, so (246) gives the zeros at $`\mathfrak N = \mathfrak p`$, and exactly one of the three lattices holds $`u, v`$. At two primes the zeros at $`\mathfrak p_1 \mathfrak p_2`$ and $`\mathfrak p_1 \bar{\mathfrak p}_2`$ differ, and the pairs give both.
+- (214) is the case of class number 1, where only $`\mathcal O \perp \mathcal O`$ occurs. On each of the three lattices $`L`$, $`h(z, z) \bmod 2`$ on $`L/2L`$ is $`q \oplus q`$ with $`q`$ the norm of $`\mathbb F_4`$, which is odd. That is the mechanism of (214), but the link between the pairs and $`\mathfrak N`$ is not worked out, so (246) is checked only.
+- At $`D = -15`$, where 2 splits, no term vanishes, though 2,089 of the 2,274 classes have $`u, v`$, as at $`d = 7`$. At even $`D`$ none vanishes either.
+- [hopkins_class2_zero.py](../laws/hopkins_class2_zero.py) checks (246) at every $`N`$ of one prime below 1,500 or two below 6,000. That is 1,228 cases and 24,337 classes at the ten discriminants, 5,040 of which vanish at some $`\mathfrak N`$. (246) and the equivalence of $`\tau_A`$ and $`\tau_B`$ hold at all of them, and at one prime exactly one lattice holds $`u, v`$ at each of the 914 zeros. With $`\mathcal O \perp \mathcal O`$ alone, the control, it finds 1,335 of the 5,040 classes that vanish somewhere.
+- Hecke's method is classical. [Hopkins](https://arxiv.org/abs/1005.1240) and [Pacetti](https://arxiv.org/abs/math/0309023) take $`-d`$ prime, and [Stoll and Yang](https://www.mathe2.uni-bayreuth.de/stoll/papers/StollYang-2002-09-18.pdf) work over $`\mathbb Q(\zeta_5)`$. No source found gives (243) at class number 2 in this form, or (244)–(246).

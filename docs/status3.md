@@ -60,6 +60,7 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | (243) | proved by Hecke's weight 1 Eisenstein series, as (219), with a lattice for each class | [hopkins_class2.py](../laws/hopkins_class2.py): 10,905 cases at the 18 discriminants of class number 2, with up to two primes, both roots of $`\varphi(\mathfrak a)`$ | $`-\varphi(\mathfrak a)/a_B`$: 0 of 21,734 |
 | (244) | checked; fit at one prime below 1,500 | [hopkins_class2.py](../laws/hopkins_class2.py): 511,127 classes, 475,737 with $`m \ne 0`$, 462,815 held out; the primes of $`m`$ in every cell | $`\lvert \eta_A \rvert^4`$ for $`\lvert \eta_A \eta_B \rvert^2`$: 0 of 475,737 |
 | (245) | checked; fit at one prime below 1,500 | [hopkins_class2.py](../laws/hopkins_class2.py): 296,930 classes where $`\mathfrak N`$ is not principal | where $`\mathfrak N`$ is principal: 0 of 178,807 |
+| (246) | checked; the mechanism of (214), the odd theta characteristic of a split lattice where 2 is inert | [hopkins_class2_zero.py](../laws/hopkins_class2_zero.py): 24,337 classes at the ten $`D \equiv 5 \pmod 8`$ with up to two primes, 5,040 that vanish at some $`\mathfrak N`$ | $`\mathcal O \perp \mathcal O`$ alone: 1,335 of the 5,040 |
 
 | Script | Laws | Output |
 |---|---|---|
@@ -96,4 +97,5 @@ The laws are listed in the [README](../README.md#1-laws), and their notation is 
 | [hopkins_sqrt2.py](../laws/hopkins_sqrt2.py) | (240) and (241): Hopkins's sum over $`\mathbb Q(\sqrt{-2})`$ and its congruences | [hopkins_sqrt2.txt](../results/hopkins_sqrt2.txt) |
 | [hopkins_sqrt2_atkin_lehner.py](../laws/hopkins_sqrt2_atkin_lehner.py) | (242): the involutions of (236) over $`\mathbb Q(\sqrt{-2})`$ | [hopkins_sqrt2_atkin_lehner.txt](../results/hopkins_sqrt2_atkin_lehner.txt) |
 | [hopkins_class2.py](../laws/hopkins_class2.py) | (243)–(245): Hopkins's sum at class number 2 and the products of its two values | [hopkins_class2.txt](../results/hopkins_class2.txt) |
+| [hopkins_class2_zero.py](../laws/hopkins_class2_zero.py) | (246): the terms of Hopkins's sum that vanish at class number 2 | [hopkins_class2_zero.txt](../results/hopkins_class2_zero.txt) |
 | [supersingular.py](../laws/supersingular.py) | (204) and (207): the supersingular $`j`$ mod $`d`$, the roots of $`\Phi_p(1728, Y)`$ mod $`d`$, the function $`\varphi_d`$, and the curves $`E/\ell_g`$ with $`E_{(d+1)/2}`$, for [theta_orbits.py](../laws/theta_orbits.py) | [theta_orbits.txt](../results/theta_orbits.txt) |

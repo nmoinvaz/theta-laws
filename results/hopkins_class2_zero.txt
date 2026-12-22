@@ -1,0 +1,24 @@
+# hopkins_class2_zero.py
+# N ≡ 3 mod 4 with one prime below 1,500 or two below 6,000
+D = -15, 1 prime: 62 cases, 744 classes, 0 zeros at 𝔑, 0 at some 𝔑, 641 with u, v; τ_A ⇔ τ_B at 744; (246) at 103; one lattice at 641 of those with u, v; O ⊥ O alone (control) at 581, at 0 of the zeros
+D = -15, 2 primes: 58 cases, 1,530 classes, 0 zeros at 𝔑, 0 at some 𝔑, 1,448 with u, v; τ_A ⇔ τ_B at 1,530; (246) at 82; one lattice at 1,086 of those with u, v; O ⊥ O alone (control) at 1,013, at 0 of the zeros
+D = -35, 1 prime: 61 cases, 785 classes, 277 zeros at 𝔑, 277 at some 𝔑, 277 with u, v; τ_A ⇔ τ_B at 785; (246) at 785; one lattice at 277 of those with u, v; O ⊥ O alone (control) at 579, at 71 of the zeros
+D = -35, 2 primes: 72 cases, 1,882 classes, 677 zeros at 𝔑, 1,122 at some 𝔑, 1,122 with u, v; τ_A ⇔ τ_B at 1,882; (246) at 1,882; one lattice at 1,050 of those with u, v; O ⊥ O alone (control) at 1,060, at 300 of the zeros
+D = -51, 1 prime: 62 cases, 858 classes, 205 zeros at 𝔑, 205 at some 𝔑, 205 with u, v; τ_A ⇔ τ_B at 858; (246) at 858; one lattice at 205 of those with u, v; O ⊥ O alone (control) at 706, at 53 of the zeros
+D = -51, 2 primes: 125 cases, 3,098 classes, 728 zeros at 𝔑, 1,226 at some 𝔑, 1,226 with u, v; τ_A ⇔ τ_B at 3,098; (246) at 3,098; one lattice at 1,140 of those with u, v; O ⊥ O alone (control) at 2,197, at 325 of the zeros
+D = -91, 1 prime: 59 cases, 741 classes, 98 zeros at 𝔑, 98 at some 𝔑, 98 with u, v; τ_A ⇔ τ_B at 741; (246) at 741; one lattice at 98 of those with u, v; O ⊥ O alone (control) at 663, at 20 of the zeros
+D = -91, 2 primes: 64 cases, 1,742 classes, 225 zeros at 𝔑, 430 at some 𝔑, 430 with u, v; τ_A ⇔ τ_B at 1,742; (246) at 1,742; one lattice at 426 of those with u, v; O ⊥ O alone (control) at 1,438, at 126 of the zeros
+D = -115, 1 prime: 64 cases, 784 classes, 89 zeros at 𝔑, 89 at some 𝔑, 89 with u, v; τ_A ⇔ τ_B at 784; (246) at 784; one lattice at 89 of those with u, v; O ⊥ O alone (control) at 710, at 15 of the zeros
+D = -115, 2 primes: 108 cases, 2,850 classes, 286 zeros at 𝔑, 562 at some 𝔑, 562 with u, v; τ_A ⇔ τ_B at 2,850; (246) at 2,850; one lattice at 562 of those with u, v; O ⊥ O alone (control) at 2,430, at 142 of the zeros
+D = -123, 1 prime: 64 cases, 838 classes, 87 zeros at 𝔑, 87 at some 𝔑, 87 with u, v; τ_A ⇔ τ_B at 838; (246) at 838; one lattice at 87 of those with u, v; O ⊥ O alone (control) at 770, at 19 of the zeros
+D = -123, 2 primes: 85 cases, 2,302 classes, 205 zeros at 𝔑, 400 at some 𝔑, 400 with u, v; τ_A ⇔ τ_B at 2,302; (246) at 2,302; one lattice at 390 of those with u, v; O ⊥ O alone (control) at 2,004, at 102 of the zeros
+D = -187, 1 prime: 64 cases, 796 classes, 45 zeros at 𝔑, 45 at some 𝔑, 45 with u, v; τ_A ⇔ τ_B at 796; (246) at 796; one lattice at 45 of those with u, v; O ⊥ O alone (control) at 762, at 11 of the zeros
+D = -187, 2 primes: 37 cases, 1,066 classes, 69 zeros at 𝔑, 136 at some 𝔑, 136 with u, v; τ_A ⇔ τ_B at 1,066; (246) at 1,066; one lattice at 136 of those with u, v; O ⊥ O alone (control) at 973, at 43 of the zeros
+D = -235, 1 prime: 62 cases, 774 classes, 33 zeros at 𝔑, 33 at some 𝔑, 33 with u, v; τ_A ⇔ τ_B at 774; (246) at 774; one lattice at 33 of those with u, v; O ⊥ O alone (control) at 752, at 11 of the zeros
+D = -235, 2 primes: 51 cases, 1,548 classes, 74 zeros at 𝔑, 146 at some 𝔑, 146 with u, v; τ_A ⇔ τ_B at 1,548; (246) at 1,548; one lattice at 144 of those with u, v; O ⊥ O alone (control) at 1,439, at 37 of the zeros
+D = -267, 1 prime: 67 cases, 927 classes, 36 zeros at 𝔑, 36 at some 𝔑, 36 with u, v; τ_A ⇔ τ_B at 927; (246) at 927; one lattice at 36 of those with u, v; O ⊥ O alone (control) at 901, at 10 of the zeros
+D = -267, 2 primes: 28 cases, 750 classes, 25 zeros at 𝔑, 50 at some 𝔑, 50 with u, v; τ_A ⇔ τ_B at 750; (246) at 750; one lattice at 50 of those with u, v; O ⊥ O alone (control) at 715, at 15 of the zeros
+D = -403, 1 prime: 60 cases, 786 classes, 22 zeros at 𝔑, 22 at some 𝔑, 22 with u, v; τ_A ⇔ τ_B at 786; (246) at 786; one lattice at 22 of those with u, v; O ⊥ O alone (control) at 776, at 12 of the zeros
+D = -403, 2 primes: 5 cases, 236 classes, 7 zeros at 𝔑, 14 at some 𝔑, 14 with u, v; τ_A ⇔ τ_B at 236; (246) at 236; one lattice at 14 of those with u, v; O ⊥ O alone (control) at 223, at 1 of the zeros
+D = -427, 1 prime: 64 cases, 874 classes, 22 zeros at 𝔑, 22 at some 𝔑, 22 with u, v; τ_A ⇔ τ_B at 874; (246) at 874; one lattice at 22 of those with u, v; O ⊥ O alone (control) at 864, at 12 of the zeros
+D = -427, 2 primes: 26 cases, 700 classes, 20 zeros at 𝔑, 40 at some 𝔑, 40 with u, v; τ_A ⇔ τ_B at 700; (246) at 700; one lattice at 40 of those with u, v; O ⊥ O alone (control) at 670, at 10 of the zeros
