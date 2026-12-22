@@ -8,6 +8,8 @@ P_{d,q} was solved over F₂ from s at the twists with n prime and m ≤ 100,000
 
   ranks    at each d and inert q < 60, the 2-Selmer rank r₂ + s at the first 24 twists of the family: 0 or 2, one value
            for each q.
+  rule     (257) at every inert q ≤ Q: the twist by −q or −4q has 2-Selmer rank r₂ + s = 2 where the generator P_E of
+           E(Q) lies in 2E(F_q), and 0 elsewhere; control: the rule with 4E(F_q) fails.
   field    P_{d,q} is irreducible and holds a sextic field that holds L = Q(E[2]).
   check    ellrank at every twist of the family with m ≤ X: r₂ + s = 2, and one κ in each of the eight classes of m at
            2 and of −n at q.
@@ -15,7 +17,7 @@ P_{d,q} was solved over F₂ from s at the twists with n prime and m ≤ 100,000
            L = 0 or v₂(#Ш) ≥ 4 where s = 0.
   control  the count with the polynomial of another pair, or with P_d of (255), in place of P_{d,q}.
 
-usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_256.py [--X 2000000] [--T 10000]
+usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_256.py [--X 2000000] [--T 10000] [--Q 1500]
 """
 
 import argparse
@@ -148,6 +150,31 @@ def ranks(d):
     assert all(q in two for a, q in PAIRS if a == d)
 
 
+def rule(d, Q):
+    import cypari2
+    pari = cypari2.Pari()
+    pari.allocatemem(2 * 10 ** 9)
+    E = pari.ellinit(CURVES[d])
+    e = pari.ellrankinit(E)
+    PE = pari.ellrank(E)[3][0]
+    tab, ctl = Counter(), 0
+    for q in [int(q) for q in pari.primes([3, Q])]:
+        if q == d or pari.kronecker(-d, q) != -1:
+            continue
+        Eq = pari.ellinit(E, q)
+        two = pari.ellmul(Eq, PE, (q + 1) // 2) == [0]
+        four = pari.ellmul(Eq, PE, (q + 1) // 4) == [0] if (q + 1) % 4 == 0 else False
+        m = q if q % 4 == 3 else 4 * q
+        r = pari.ellrank([e, pari.ellinit(pari.elltwist(E, -m))])
+        sel = int(r[1]) + int(r[2])
+        tab[(bool(two), sel)] += 1
+        ctl += (sel == 2) != bool(four)
+    n = sum(tab.values())
+    print(f"rule, d = {d}: {n} inert q ≤ {Q}; (P_E in 2E(F_q), 2-Selmer rank at q*): {dict(sorted(tab.items()))}; "
+          f"control, the rule with 4E(F_q) fails at {ctl}", flush=True)
+    assert set(tab) <= {(True, 2), (False, 0)} and ctl > 0
+
+
 def field(d, q):
     import cypari2
     pari = cypari2.Pari()
@@ -164,10 +191,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--X", type=int, default=2000000)
     ap.add_argument("--T", type=int, default=10000)
+    ap.add_argument("--Q", type=int, default=1500)
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
     for d in sorted({d for d, _ in PAIRS}):
         ranks(d)
+        rule(d, a.Q)
     for d, q in PAIRS:
         field(d, q)
         run(d, q, a.X, a.T, a.workers)
