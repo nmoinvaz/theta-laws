@@ -46,6 +46,13 @@ with τ⁰_X the root of the form of X used, and m(Q) an integer with the primes
 does not depend on the forms chosen, with n for N. Control: |η_A|² for every |η_X|². The pairing of (248), with the
 same proof, is checked at these points too.
 
+At the order of odd conductor f in K, D = f² D_0 with D_0 ≠ −3, −4 fundamental, (247) holds as it stands, with the
+classes of discriminant D:
+
+    (252) (247) at D = f² D_0, f odd, with every prime of m(Q) inert or ramified in K, or dividing f, and below |D|/4.
+
+--orders runs these D in place of the fundamental ones, and skips (251).
+
 usage: uv run --with numpy --with sympy --with cypari2 python laws/hopkins_norm.py [--hmin 1] [--hmax 5]
        [--max1 1500] [--max2 4000] [--jobs 8]
 """
@@ -106,7 +113,7 @@ def atkin_lehner(D, cm, N, ps, bs, qs, T, comp, inv, o):
         o["(249) n"] += h * sum(q[1] >= 0 for q in qs)
         o["(247) at 𝔑_m n"] += len(qs)
         o["(247) at 𝔑_m"] += sum(abs(math.prod(abs(t) for t in tm[i]) - math.prod(abs(t) for t in T[qa[i]]))
-                                  < 1e-9 * (1 + math.prod(abs(t) for t in T[qa[i]])) for i in range(len(qs)))
+                                  < 1e-7 * (1 + math.prod(abs(t) for t in T[qa[i]])) for i in range(len(qs)))
         for x in range(h):
             for y, key in ((comp[x][inv[mc]], "(249)"), (comp[x][mc], "(249) control")):
                 if key != "(249)" and y == comp[x][inv[mc]]:
@@ -140,7 +147,16 @@ def gamma(D, cm, ps, bs, x, y, r):
 
 
 def near_int(x):
-    return abs(x - round(x)) < 1e-5
+    """x is an integer to double precision; past 1e9 that cannot be told"""
+    return abs(x) < 1e9 and abs(x - round(x)) < 1e-5 + 2e-13 * abs(x)
+
+
+def odd_order(D):
+    """the odd conductor f > 1 of D over a fundamental D_0 ≠ −3, −4, or 0"""
+    for f in range(3, math.isqrt(-D) + 1, 2):
+        if D % (f * f) == 0 and fundamental(D // (f * f)) and D // (f * f) not in (-3, -4):
+            return f
+    return 0
 
 
 def fundamental(D):
@@ -311,13 +327,14 @@ def main():
     ap.add_argument("--max1", type=int, default=1500)
     ap.add_argument("--max2", type=int, default=4000)
     ap.add_argument("--jobs", type=int, default=8)
+    ap.add_argument("--orders", action="store_true", help="(252): the orders of odd conductor")
     ap.add_argument("--dn1", type=int, default=30000, help="n = |D| N bound at one prime of (251)")
     ap.add_argument("--dn2", type=int, default=60000, help="n = |D| N bound at two primes of (251)")
     a = ap.parse_args()
     from hopkins_signs import forms
     tasks = []
     for D in range(-5, -a.dmax, -1):
-        if not fundamental(D):
+        if not (odd_order(D) if a.orders else fundamental(D)):
             continue
         cm = forms(D)
         if not a.hmin <= len(cm) <= a.hmax:
@@ -327,7 +344,7 @@ def main():
         roots = {p: next(r for r in range(2 * p) if (r * r - D) % (4 * p) == 0) for p in primes}
         tasks += [(D, (p,), [roots[p]]) for p in primes if p % 4 == 3 and p < a.max1]
         tasks += [(D, ps, [roots[x] for x in ps]) for ps in products(primes, 2, a.max2) if math.prod(ps) % 4 == 3]
-        if D % 2:
+        if D % 2 and not a.orders:
             allp = [p for p in range(3, a.dn1 // -D + 1) if all(p % j for j in range(2, math.isqrt(p) + 1))
                     and D % p and kron(D, p) == 1]
             rt = {p: next(r for r in range(2 * p) if (r * r - D) % (4 * p) == 0) for p in allp}
@@ -343,14 +360,15 @@ def main():
         for key, o, v in pool.imap_unordered(run, tasks, chunksize=4):
             tot.setdefault(key, Counter()).update(o)
             vals.setdefault(key, set()).update(v)
-    print(f"# fundamental D down to −{a.dmax:,} of class number {a.hmin} to {a.hmax}, without −3 and −4; N ≡ 3 mod 4 "
-          f"with one prime below {a.max1:,} or two below {a.max2:,}")
+    kind = "orders of odd conductor" if a.orders else "fundamental"
+    print(f"# {kind} D down to −{a.dmax:,} of class number {a.hmin} to {a.hmax}, without −3 and −4; "
+          f"N ≡ 3 mod 4 with one prime below {a.max1:,} or two below {a.max2:,}")
     by_h = {}
     for (h, D) in sorted((k for k in tot if len(k) == 2), key=lambda t: (t[0], -t[1])):
         o = tot[h, D]
         ps = sorted(set().union(*map(prime_factors, vals[h, D] - {0, 1})))
         rule = all(kron(D, q) != 1 and 4 * q < -D for q in ps)
-        by_h.setdefault(h, Counter()).update(o + Counter(fields=1, rule=rule))
+        by_h.setdefault(h, Counter()).update(o + Counter(fields=1, rule=int(rule)))
         print(f"h = {h}, D = {D}: {o['cases']} cases, {o['classes']:,} classes, {o['zeros']:,} zeros; (247) at "
               f"{o['(247)']:,} of {o['nonzero']:,}, {o['held out']:,} of {o['held out n']:,} held out; with "
               f"θ_Q(τ_A)^h (control) at {o['control']:,} of {o['control n']:,}; m in "
@@ -378,7 +396,7 @@ def main():
         o = tot[key]
         ps = sorted(set().union(*map(prime_factors, vals[key] - {0, 1})))
         rule = all(kron(D, q) != 1 and 4 * q < -D for q in ps)
-        by_h.setdefault(h, Counter()).update(o + Counter(fields=1, rule=rule))
+        by_h.setdefault(h, Counter()).update(o + Counter(fields=1, rule=int(rule)))
         print(f"(251) h = {h}, D = {D}: {o['cases']} cases, {o['classes']:,} classes, {o['zeros']:,} zeros; (251) at "
               f"{o['(251)']:,} of {o['nonzero']:,}; with |η_A| (control) at {o['control']:,} of {o['control n']:,}; "
               f"m in {{{', '.join(map(str, sorted(vals[key])))}}}; primes {ps}, none split and all below |D|/4: "

@@ -144,6 +144,21 @@ with every prime factor of $`m(Q)`$ inert or ramified in $`K`$ and below $`\lver
 - $`\lvert\theta_Q\rvert (\mathrm{Im}\, \tau)^{1/2}`$ is invariant under $`\Gamma_0(n)`$ and $`\lvert\eta\rvert^2 (\mathrm{Im}\, \tau)^{1/2}`$ under $`\mathrm{SL}_2(\mathbb Z)`$, so (251) does not depend on the forms chosen. With the reduced forms and $`N`$ for $`n`$, it is (247).
 - At $`h = 1`$ it is the moduli of (233), with $`c_Q = 2^{(1 - (D/2))/2}\, m(Q)`$.
 - The pairing of (248) holds at these points with the same proof, as the steps of [theta-ratios.md](../proofs/theta-ratios.md) apply at $`D \mid n`$, as in (233).
-- [hopkins_norm.py](../laws/hopkins_norm.py) checks (251) at the 77 odd $`D`$ with $`h \le 5`$, at $`n`$ of one prime below 30,000 and two below 60,000: 1,742 cases, 123,056 classes, 101,412 with $`m \ne 0`$. It holds at all of them, with the rule on the primes at every field, and the pairing of (248) at all 138,548 classes. With $`\lvert \eta_A \rvert`$ for every $`\lvert \eta_X \rvert`$, the control, it holds at 122 of the 66,686 classes at $`h \ge 2`$.
+- [hopkins_norm.py](../laws/hopkins_norm.py) checks (251) at the 77 odd $`D`$ with $`h \le 5`$, at $`n`$ of one prime below 30,000 and two below 60,000: 1,742 cases, 123,056 classes, 101,412 with $`m \ne 0`$. It holds at all of them, with the rule on the primes at every field, and the pairing of (248) at all 138,548 classes. With $`\lvert \eta_A \rvert`$ for every $`\lvert \eta_X \rvert`$, the control, it holds at 44 of the 66,686 classes at $`h \ge 2`$.
+
+## Orders
+
+(247) holds as it stands at the orders of odd conductor. Let $`D = f^2 D_0`$ with $`f \ge 3`$ odd and $`D_0 \ne -3, -4`$ fundamental, $`h = h(D)`$ the number of classes of primitive forms of discriminant $`D`$, and $`N`$, $`\mathfrak N`$, $`\tau_X`$ and $`\eta_X`$ as in (247), with the primes of $`N`$ prime to $`f`$. Then
+
+```math
+\text{(252)}\quad \Bigl|\prod_X \theta_Q(\tau_X)\Bigr| = 2^{h(1 - (D/2))/2}\, N^{h/4} \prod_X |\eta_X|^2\, m(Q), \qquad m(Q) \in \mathbb Z,
+```
+
+with every prime factor of $`m(Q)`$ inert or ramified in $`K`$, or dividing $`f`$, and below $`\lvert D \rvert/4`$.
+
+- The primes of $`f`$ occur where they split in $`K`$, as 5 at $`D = -275 = 5^2 \cdot (-11)`$.
+- At even $`f`$ the factor of 2 changes and $`\sqrt{\lvert D_0 \rvert}`$ appears at some $`N`$, as at $`D = -28`$, $`-44`$, $`-76`$ and $`-92`$. At $`D_0 = -3`$ cube roots appear, as $`2^{1/3}`$ at $`D = -12`$ and $`-48`$ and $`3^{1/3}`$ at $`-27`$ and $`-243`$. (252) does not cover these.
+- [hopkins_norm.py](../laws/hopkins_norm.py) with `--orders` checks (252) at the 49 orders of odd conductor with $`\lvert D \rvert`$ below 3,000 and $`h \le 8`$, at the $`N`$ of (247): 4,239 cases, 62,597 classes, 60,683 with $`m \ne 0`$. It holds at all of them, with the rule on the primes at every order. The pairing (248) with its factor, and (249), hold there too, at all 209,856, 26,642 and 191,766. With $`\theta_Q(\tau_A)^h`$, the control, it holds at 2,842 of the 60,683. The results are in [hopkins_norm_orders.txt](../results/hopkins_norm_orders.txt).
+
 - [Hopkins](https://arxiv.org/abs/1005.1240) (3.6)–(3.10), after [Pacetti](https://arxiv.org/abs/math/0309023) Proposition 23, divides each term by $`\eta(\bar{\mathfrak N})\eta(\mathcal O_K)`$ and has the quotient an algebraic integer, at $`\lvert D \rvert`$ and $`N`$ prime. (247) is the product of the terms over the class group at a fixed $`Q`$, a rational integer up to $`2^{h(1 - (D/2))/2} u`$, and it holds at composite $`D`$ and $`N`$. No source found gives the product or the rule on its primes.
 - Hecke's method is classical. [Hopkins](https://arxiv.org/abs/1005.1240) and [Pacetti](https://arxiv.org/abs/math/0309023) take $`-d`$ prime, and [Stoll and Yang](https://www.mathe2.uni-bayreuth.de/stoll/papers/StollYang-2002-09-18.pdf) work over $`\mathbb Q(\zeta_5)`$. No source found gives (243) at class number 2 in this form, or (244)–(247).
