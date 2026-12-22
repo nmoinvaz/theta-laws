@@ -3,7 +3,7 @@
 Let d = 11, 19, 43, 67, 163, K = Q(√−d), E the curve of conductor d² with CM by O_K, L = Q(E[2]) the cubic field of
 discriminant −4d, V = E[2], P_E a point of E(Q) outside 2E(Q), and q ∤ 2d a prime inert in K. The family of q is the
 set of D = −m with m = q n or 4 q n, n odd and squarefree, every prime of n inert in L. The claim, proved in
-work/proof_257.md: Sel_2(E^(D)) is one group of rank 2 for every D of the family if P_E ∈ 2E(F_q), and 0 if not. The
+proofs/inert-257.md: Sel_2(E^(D)) is one group of rank 2 for every D of the family if P_E ∈ 2E(F_q), and 0 if not. The
 steps:
 
   arith    q inert in K means Frob_q is a transposition of V, so q = 𝔮₁𝔮₂ in L with degrees 1 and 2. A prime p ∤ 2d
@@ -21,10 +21,14 @@ steps:
            quartic of the x(R) has a root mod q exactly then.
   check    ellrank at the twist by −q or −4q for every inert q ≤ X: r₂ + s = 2 where P_E ∈ 2E(F_q), 0 elsewhere. Also
            at the twists by q p and 4 q p, p a prime of n, for q ≤ 100.
+  bsd      at every inert q ≤ Q0 and every twist of its family with m ≤ T, √(dm) L(E^(D), 1)/Ω = 4 #Ш, with #Ш PARI's
+           BSD quotient and Ω the real period of E. Where P_E ∉ 2E(F_q), Sel_2 = 0, so L ≠ 0 and #Ш is odd at every
+           twist (the corollary); where P_E ∈ 2E(F_q), L = 0 or 4 | #Ш, the control.
 controls: the rule with 4E(F_q) in place of 2E(F_q) fails at the q ≡ 3 (mod 4) with P_E ∈ 2E(F_q) − 4E(F_q); with D
 a nonsquare at d the group A_c is not ⟨ξ_E⟩ at d = 11, 19, 67, so the class at d matters.
 
-usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_257.py [--X 5000] [--workers 4]
+usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_257.py [--X 5000] [--T 20000] [--Q0 60]
+       [--workers 4]
 """
 
 import argparse
@@ -193,6 +197,57 @@ def rule_check(pari, d, qs, cell, workers):
     return {q: a for q, (a, b, s) in r2.items()}
 
 
+_bsd = {}
+
+
+def bsd_init(d):
+    pari = cypari2.Pari()
+    pari.allocatemem(10 ** 9)
+    E = pari.ellinit(CURVES[d])
+    _bsd.update(pari=pari, E=E, d=d, om=E.omega()[0])
+
+
+def bsd_job(ms):
+    pari, E, d, om = _bsd["pari"], _bsd["E"], _bsd["d"], _bsd["om"]
+    out = []
+    for m in ms:
+        Em = pari.ellinit(pari.ellminimalmodel(pari.ellinit(pari.elltwist(E, -m))))
+        L = pari.ellL1(Em)
+        sha = L / pari.ellbsd(Em)
+        ratio = pari.sqrt(d * m) * L / om
+        k, r = int(pari.round(sha)), int(pari.round(ratio))
+        assert abs(float(sha) - k) < 1e-6 and abs(float(ratio) - r) < 1e-6 and r == 4 * k, (m, sha, ratio)
+        out.append((m, k))
+    return out
+
+
+def v2(x):
+    return (x & -x).bit_length() - 1
+
+
+def bsd_step(pari, d, in2e, T, Q0, workers):
+    import numpy as np
+    from inert_sha import sieve
+    ni, s, _, fund, _ = sieve(pari, d, T)
+    idx = np.arange(len(fund))
+    base = fund & (ni + s == 1)
+    qs = [q for q in sorted(in2e) if q <= Q0]
+    fams = {q: [int(m) for m in idx[base & (idx % q == 0)]] for q in qs}
+    allm = sorted(m for f in fams.values() for m in f)
+    with get_context("spawn").Pool(workers, initializer=bsd_init, initargs=(d,)) as pool:
+        parts = pool.map(bsd_job, [allm[i::workers * 8] for i in range(workers * 8)])
+    sha = dict(x for part in parts for x in part)
+    q0, q2 = [q for q in qs if not in2e[q]], [q for q in qs if in2e[q]]
+    n0, n2 = sum(len(fams[q]) for q in q0), sum(len(fams[q]) for q in q2)
+    odd0 = sum(sha[m] % 2 == 1 for q in q0 for m in fams[q])
+    hi2 = sum(sha[m] == 0 or v2(sha[m]) >= 2 for q in q2 for m in fams[q])
+    lz2 = sum(sha[m] == 0 for q in q2 for m in fams[q])
+    print(f"bsd, d = {d}: √(dm) L/Ω = 4 #Ш at all {n0 + n2} twists with m ≤ {T} of the families of the inert q ≤ {Q0}; "
+          f"at the q with P_E ∉ 2E(F_q), {q0}, L ≠ 0 and #Ш odd at {odd0} of {n0}; control, at the q with "
+          f"P_E ∈ 2E(F_q), {q2}, L = 0 or 4 | #Ш at {hi2} of {n2}, L = 0 at {lz2}", flush=True)
+    assert odd0 == n0 and hi2 == n2 and n0 and n2
+
+
 def frobenius_step(pari, d, a4, a6, in2e):
     """Gal(N/Q) = S₄ on Ω = {R : 2R = P_E}, and Frob_q is a transposition exactly where P_E ∈ 2E(F_q)"""
     E = pari.ellinit(CURVES[d])
@@ -221,6 +276,8 @@ def frobenius_step(pari, d, a4, a6, in2e):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--X", type=int, default=5000)
+    ap.add_argument("--T", type=int, default=20000)
+    ap.add_argument("--Q0", type=int, default=60)
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
     pari = cypari2.Pari()
@@ -235,6 +292,7 @@ def main():
         _, cell = cell_prime_table(pari, E, d, 200)
         in2e = rule_check(pari, d, inert_primes(pari, d, a.X), cell, a.workers)
         frobenius_step(pari, d, a4, a6, in2e)
+        bsd_step(pari, d, in2e, a.T, a.Q0, a.workers)
         print(f"d = {d} done, {time.time() - t0:.0f} s", flush=True)
     with get_context("spawn").Pool(a.workers) as pool:
         rows = pool.map(_which_job, [(d, q) for d in DS for q in inert_primes(pari, d, 100)])

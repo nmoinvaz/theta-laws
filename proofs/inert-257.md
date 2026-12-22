@@ -114,6 +114,18 @@ Let $`\Omega = \{R : 2R = P_E\}`$, a torsor under $`V`$ with $`G_{\mathbb Q}`$ a
 
 With $`G_d(X) = X^4 - 2a_4 X^2 - 8 a_6 X + a_4^2 - 4 x_P (X^3 + a_4 X + a_6)`$ ($`x_P`$ the $`x`$-coordinate of $`P_E`$ in $`y^2 = x^3 + a_4 x + a_6`$), whose roots are the $`x`$-coordinates of $`\Omega`$, the rank is 2 exactly where $`G_d`$ has a root mod $`q`$, pattern $`1 + 1 + 2`$, and 0 where it is irreducible. The script checks this for all inert $`q \le 5000`$ with $`q \nmid \mathrm{disc}\, G_d`$, and finds the least $`q`$ of each pattern.
 
+## The corollary
+
+Where $`P_E \notin 2E(\mathbb F_q)`$, $`\mathrm{Sel}_2(E^{(-m)}) = 0`$ at every $`m`$ of the family. So $`E^{(-m)}(\mathbb Q)`$ has rank 0, $`Ш[2] = 0`$ and $`\mathrm{Sel}_{2^\infty}(E^{(-m)}) = 0`$, and [Burungale and Tian](https://arxiv.org/abs/2506.03465), Theorem 1.1, give $`L(E^{(-m)}, 1) \ne 0`$, as in [inert-255.md](inert-255.md#the-corollary). Ш is then finite, by Rubin, and of odd order. The local terms of the BSD formula are those of [inert-256.md](inert-256.md#the-corollary), which do not depend on $`q`$: $`R = 1`$, $`c_2 = 1`$, $`c_d = 2`$, $`c_q = 2`$, $`c_p = 1`$ at the primes of $`n`$, and no torsion. So the BSD formula of Burungale and Flach gives, at every twist of the family,
+
+```math
+\frac{\sqrt{dm}\, L(E^{(-m)}, 1)}{\Omega} = 4\, \#Ш(E^{(-m)}), \qquad \#Ш \text{ odd},
+```
+
+and the left side has 2-adic valuation exactly 2. By Step 5 this holds at the inert $`q`$ with $`\mathrm{Frob}_q`$ a 4-cycle in $`\mathrm{Gal}(N/\mathbb Q) \cong S_4`$, a set of density one half.
+
+Step `bsd` of [inert_257.py](../laws/inert_257.py) checks the formula against PARI's BSD quotient at every twist with $`m \le 20{,}000`$ of the families of the inert $`q \le 60`$: $`L \ne 0`$ and $`\#Ш`$ odd at all 2,546 twists of the families with $`P_E \notin 2E(\mathbb F_q)`$, and, as the control, $`L = 0`$ or $`4 \mid \#Ш`$ at all 790 of the families with $`P_E \in 2E(\mathbb F_q)`$.
+
 ## The check
 
 [inert_257.py](../laws/inert_257.py) runs `ellrank` at the twist by $`-q`$ or $`-4q`$ for every inert $`q \le 5000`$ at the five $`d`$: the 2-Selmer rank $`r_2 + s`$ is 2 where $`P_E \in 2E(\mathbb F_q)`$ and 0 where not, at all 341, 338, 347, 336 and 351 of them (173, 164, 170, 162 and 181 of rank 2). At $`q \le 100`$ it also runs 165, 143, 180, 168 and 192 twists by $`qp`$ and $`qpp'`$ for primes of the cell, with the rank of $`n = 1`$, and the eight classes by local images at the 62 pairs $`(d, q)`$. The quartic $`G_d`$ has a root mod $`q`$ exactly at the rank-2 $`q`$. The control, $`4E(\mathbb F_q)`$ in place of $`2E(\mathbb F_q)`$, fails at 46, 47, 44, 34 and 52 of these $`q`$, all $`\equiv 3 \pmod 4`$: those where $`P_E \in 2E(\mathbb F_q)`$ and not in $`4E(\mathbb F_q)`$.
@@ -125,4 +137,5 @@ With $`G_d(X) = X^4 - 2a_4 X^2 - 8 a_6 X + a_4^2 - 4 x_P (X^3 + a_4 X + a_6)`$ (
 - PARI, in exact steps: the class group and units of $`L`$ certified by `bnfcertify`; local squares by `nfislocalpower`; `ellrank` for $`E`$.
 - The sampled local images at 2 and $`d`$, which are exact because the dimensions are known.
 - What is only data: the check against `ellrank` at $`q \le 5000`$. The theorem holds for every inert $`q`$ by Steps 1 to 5, which use $`q`$ only through $`\mathrm{Frob}_q`$ on $`V`$, the good reduction of $`E`$ at $`q`$, and the existence of $`p_1`$.
+- For the corollary, Theorem 1.1 of Burungale and Tian, Rubin's finiteness of Ш, the BSD formula of Burungale and Flach, and the local terms that [inert_sha.py](../laws/inert_sha.py) checks in all 16 classes.
 - Not touched: the value $`\kappa(q)`$ of the Cassels–Tate pairing on $`G_q`$.
