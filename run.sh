@@ -168,6 +168,7 @@ S="uv run --with sympy --with mpmath python"
 { echo "## proofs/quartic/comparison.py 17 41 73 89 97 113"; $U python proofs/quartic/comparison.py 17 41 73 89 97 113 2>&1 | grep -v "PARI stack"; } > results/proofs_quartic.txt
 uv run -q --with numpy --with mpmath python proofs/twist-phases/phase.py > results/proofs_twist-phases.txt
 uv run -q --with numpy --with mpmath --with cypari2 python proofs/twist-phases/integrality.py 2>&1 | grep -v "PARI stack" > results/proofs_twist-phases-integrality.txt
+uv run -q --with numpy --with mpmath --with cypari2 python proofs/quartic-lines/lines.py 2>&1 | grep -v "PARI stack" > results/proofs_quartic-lines.txt
 { for f in bridge inert0 oneprime7 qi_selmer oneprime2 periods redei7 redei3 redei2 inert1 cassels7 inert2 zeta8 fisher2; do echo "# proofs/two_adic/$f.py"; uv run -q --with numpy --with cypari2 python proofs/two_adic/$f.py 2>&1 | grep -v "PARI stack"; done; } > results/proofs_two_adic.txt
 uv run -q --with sympy python proofs/two_adic/pushout2.py > results/proofs_two_adic-pushout2.txt
 uv run -q --with numpy --with cypari2 python proofs/two_adic/schaefer7.py 2>&1 | grep -v "PARI stack" > results/proofs_two_adic-schaefer7.txt

@@ -1,0 +1,11 @@
+(M) form, e ≡ 1, f ≡ 0 mod 4, det M = n², Mw = −w̄, (−1)^(f/4) = (2/n), (f/p) = 1: 128 of 128 (n, b); with π_n² for π̄_n² (control) e is an integer at 0
+(A) S_φ(Mτ) = K G(φ) φ(−8f) S_φ̄(τ): 1788 of 1788 (n, b, φ), every order at the primes below 70 and four pairs, quartic elsewhere; S_1(Mτ) = nK S_1(n²τ): 128 of 128; φ(8f) at odd φ (control): 0 of 880
+(G) H(0)² = 32if, e(−X/8f) = i^b (−1)^(mf/4), K(w)² = π̄_n² e(X/8f)/n²: 128 of 128; −32if (control): 0; i^b alone where (2/n) = −1 at b even (control): 0 of 36
+(P) conj S_φ(w) = K(w) G(φ̄) φ̄(−8f) S_φ(w): 1229 of 1229 nonzero; φ̄(8f) at odd φ (control): 0 of 624
+(F) the fourth powers of (188), both lines: 481 of 481 nonzero (n, b, φ) at quartic φ, 254 of them odd; without i^b or (−1)^(b/2)(2/n) (control): 0 of 319; (−1)^ω for ε_φ (control): 0 of 110
+(S) (−2/β)₄ = i^(c/2) at the primary primes of norm below 2000: 294 of 294; (2/β)₄ (control): 136
+(T) a_ℓ(y² = x³ + 2Dx) = i^(3c/2) conj (D/π)₄ π + conj: 545 of 545 (D, ℓ); i^(c/2) (control): 261
+(Ω) Ω(y² = x³ + 2Dx) = 2^(1/4) ϖ/D^(1/4): 9 of 9; √2ϖ/D^(1/4) (control): 0
+(L) B = L(E, 1)/Ω(E), E_D at b odd and E_−2D at b even: 114 of 114 (n, b, φ); the other curve (control): 14 of 67 nonzero
+(B) B = 2^(ω+k−1) Ш, 2^(2ω−3) Ш at D = n², 2^(ω+k'−1) Ш at b even, Ш an integer: 114 of 114, 47 of them 0
+(p) y² = x³ + 2Dx: type III, c₂ = 2, |tors| = 2 at D ≡ 1, 5, 9, 13 mod 16, every D ≡ 1 mod 4 below 400: True; c_p = 2, 2, 3 + (2Dp⁻²/p): 147 of 147; 3 + (Dp⁻²/p) at p ≡ 5 mod 8 (control): 0 of 36; |tors| = 2: 66 of 66
