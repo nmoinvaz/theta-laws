@@ -14,12 +14,14 @@ Kohnen's plus space of weight 3/2 and level 4d², and √(dm) L(E^(−m), 1)/Ω 
            g = g± at squarefree m and g±|U(4) at m = 4n. One m in each of the 16 classes, with the left side exact
            from modular symbols, gives the constant.
 
-At d = 43 the plus space of level 4d² = 7396 is out of reach of PARI's mfinit (step mftime), so counts proves that
-the combination is a form of level N₀ with T(9) = a₃ and T(25) = a₅ to the Sturm bound of N₀, and hecke does the
-weight 2 side only. The level reduction from N₀ to 4d² is not proved at 43.
+At d ≥ 43 the plus space of level 4d² is out of reach of PARI's mfinit (step mftime). There counts proves that the
+combination G± has N₀ and trivial character and, given its level 4d² (inert_190_level.py, proofs/inert-190.md "The
+level 4d²"), that T(9) = a₃ and T(25) = a₅ on it, to the Sturm bound of Γ0(4d²); hecke does the weight 2 side by the
+eigenspace of T(3) = a₃ and T(5) = a₅ in M_2(Γ0(2d²)), and the eigenform argument of proofs/inert-190.md replaces the
+weight 3/2 computation. Step symbols checks the plus modular symbols against mfinit at d = 11 and 19.
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_190_proof.py --d 11 [--q 7]
-       [--step counts|hecke|classes|mftime]
+       [--step counts|hecke|classes|mftime|symbols]
 """
 
 import argparse
@@ -361,7 +363,7 @@ def step_counts_fixed(pari, d, q):
         N0 = math.lcm(*[level(pari, sublattice(pari, G, mu, d, q)) for G, mu, v, _ in rows])
         chi = character_trivial(pari, [G for G, *_ in rows], N0, d, q)
         assert chi
-        top = sturm(N0) + 1
+        top = sturm(4 * d * d) + 1
         ps = HECKE_P[d]
         X = max(p * p for p in ps) * top
         g, first, direct = fixed_g(d, q, rows, X, 300, pari)
@@ -382,14 +384,16 @@ def step_counts_fixed(pari, d, q):
               f"{pari.factor(N0)}; character trivial at every residue: {chi}; supported on the class to m = {X}",
               flush=True)
         print("    T(p²) g = a_p g to m = " + ", ".join(f"{lim} at p = {p}" for p, (lim, *_) in res.items())
-              + f", past the Sturm bound {sturm(N0)}; controls, T(p²) = a_p g with one coefficient raised by 1, and "
+              + f", past the Sturm bound {sturm(4 * d * d)} of Γ0({4 * d * d}); controls, T(p²) = a_p g with one "
+              "coefficient raised by 1, and "
               "T(p²) = (a_p + 2) g, hold at " + ", ".join(f"p = {p}: {b}, {a}" for p, (_, b, a) in res.items()),
               flush=True)
         print(f"    coefficients {[str(c) for *_, c in rows]}", flush=True)
-        a7, lim7 = int(pari.ellap(E, 7)), 3000
+        a7, lim7 = int(pari.ellap(E, 7)), X // 49
         ev = all(h == a7 * int(g[n]) for n, h in enumerate(hecke(g, 7, lim7)))
-        print(f"    evidence for the level 4d², not a proof: g(49n) + (−n/7) g(n) + 7 g(n/49) = a₇ g(n) at every "
-              f"n ≤ {lim7}: {ev}", flush=True)
+        assert ev
+        print(f"    consequence of the level 4d², where T(7²) is an operator: g(49n) + (−n/7) g(n) + 7 g(n/49) = a₇ "
+              f"g(n) at every n ≤ {lim7}: {ev}", flush=True)
     done("counts", t0)
 
 
@@ -433,6 +437,7 @@ def weight2_symbols(pari, d, ps):
     n = int(pari.msdim(M))
     ell = pari.Mod(1, 1000003)
     mats = [(pari.mshecke(M, p), int(pari.ellap(E, p))) for p in ps]
+    assert all(pari.denominator(T) == 1 for T, _ in mats)
     out = []
     for shift in (0, 2):
         rows = [(T - (ap + shift) * pari.matid(n)) for T, ap in mats]
@@ -481,9 +486,29 @@ def step_hecke_weight2(pari, d):
           f"{list(ps)}: dimension at most {good}; with a_p + 2: at most {wrong}", flush=True)
     assert good == 2 and wrong != 2
     print(f"  [weight 2 by modular symbols: {time.time() - t1:.0f} s, peak memory {peak_mb()} MB]", flush=True)
-    print(f"  S_3/2({4 * d * d}): not done. PARI's mfinit([{4 * d * d}, 3/2], 1) is out of reach, see step mftime; "
-          f"g± in S_3/2({4 * d * d}) is not proved", flush=True)
+    print(f"  S_3/2({4 * d * d}) is not computed (step mftime). By inert_190_level.py, G± lie in "
+          f"S_3/2(Γ0({4 * d * d})); with T(9) = a₃ and T(25) = a₅ on G± (step counts) and the eigenspace above, "
+          f"the eigenform argument of proofs/inert-190.md puts G± in Waldspurger's space", flush=True)
     done("hecke, weight 2", t0)
+
+
+def step_symbols(pari, ds=(11, 19)):
+    """the Hecke action on the cuspidal plus modular symbols of Γ0(2d²) is that of S_2(Γ0(2d²)): equal dimensions and
+    characteristic polynomials of T(3), T(5) against mfinit, with the characteristic polynomial of T(5) as the control
+    for T(3)"""
+    t0 = time.time()
+    for d in ds:
+        N = 2 * d * d
+        M = pari.msinit(N, 2, 1)
+        S = pari.mscuspidal(M)
+        mf = pari.mfinit([N, 2], 1)
+        assert int(pari.msdim(S)) == int(pari.mfdim(mf))
+        cps = {p: (pari.charpoly(pari.mshecke(M, p, S)), pari.charpoly(pari.mfheckemat(mf, p))) for p in (3, 5)}
+        assert all(a == b for a, b in cps.values()) and cps[3][0] != cps[5][1]
+        print(f"symbols: d = {d}: cuspidal plus symbols of Γ0({N}) have dimension {int(pari.msdim(S))} = dim "
+              f"S_2(Γ0({N})); the characteristic polynomials of T(3) and T(5) equal those on S_2; control, "
+              f"T(3) against T(5): differ", flush=True)
+    done("symbols", t0)
 
 
 def step_mftime(pari, ds):
@@ -600,13 +625,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--d", type=int, default=11, choices=(11, 19, 43, 67, 163))
     ap.add_argument("--q", type=int)
-    ap.add_argument("--step", choices=("counts", "hecke", "classes", "mftime"))
+    ap.add_argument("--step", choices=("counts", "hecke", "classes", "mftime", "symbols"))
     a = ap.parse_args()
     pari = cypari2.Pari()
     pari.allocatemem(4 * 10 ** 9)
     pari.set_real_precision(60)
     if a.step == "mftime":
         step_mftime(pari, (11, 19, 23))
+    if a.step == "symbols":
+        step_symbols(pari)
     if a.step in (None, "counts"):
         step_counts(pari, a.d, a.q or AUX[a.d])
     if a.step in (None, "hecke"):

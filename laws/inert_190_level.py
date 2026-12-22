@@ -1,8 +1,8 @@
 """The level 4d² of the weighted counts of (190), by the Weil representation, at d = 11, 19, 43, 67 and 163.
 
 For a form Q on L = Z³ with Gram matrix G, a prime q ∤ 4d, a linear form μ and a vector v isotropic mod q, the count
-S(qm) is the m-th coefficient of F = Θ_w | U(q) = Σ_{x ∈ L, q | Q(x)} w(x) e((Q(x)/q) z), with w(x) = (μ(x)/d) ω(x mod q).
-The steps:
+S(qm) is the m-th coefficient of F = Θ_w | U(q) = Σ_{x ∈ L, q | Q(x)} w(x) e((Q(x)/q) z), with
+w(x) = (μ(x)/d) ω(x mod q). The steps:
 
   weil     K₀ = {y ∈ qL : μ(y) ≡ 0 mod d} with the form Q/q is an even lattice with F = Σ_γ v(γ) θ_{K₀+γ}, v supported
            on L/K₀ ⊂ D = K₀'/K₀, v = v_q ⊗ v'' for D = D_q ⊕ D'', D_q = (L/qL, Q/q) and v_q = ω·1_{Q ≡ 0}. This
@@ -47,7 +47,8 @@ def table(G, v, q, kind="omega", flip=None):
     if kind == "cone":
         w = np.ones_like(w)
     elif kind == "linear":
-        u = next(e for e in np.eye(3, dtype=np.int64) if (e @ Ga @ e // 2) % q)
+        u = next(np.array(e) for e in itertools.product(range(2), repeat=3)
+                 if (np.array(e) @ Ga @ np.array(e) // 2) % q)
         w = Lq[(P @ Ga @ u) % q]
     w = np.where(cone, w, 0)
     if flip is not None:
@@ -108,7 +109,7 @@ def check_form(pari, d, q, G, mu, v):
 def controls(pari, d, q, G, v):
     """whether the cone indicator, ω with one sign changed, and the character (⟨u, x⟩/q) of a non-isotropic u on the
     cone are fixed by ρ(S)"""
-    return tuple(fixed_by_S(G, *(lambda t: (t[0], t[1]))(table(G, v, q, kind, flip)), q)
+    return tuple(fixed_by_S(G, *table(G, v, q, kind, flip), q)
                  for kind, flip in (("cone", None), ("omega", 0), ("linear", None)))
 
 
