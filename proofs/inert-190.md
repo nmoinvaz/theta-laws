@@ -89,6 +89,8 @@ The script checks this against PARI's $`L(E^{(D)}, 1)`$ to 38 digits at $`D = -3
 
 So $`\kappa = c_\pm`$ on every class, which proves (190) at $`d = 11`$.
 
+[Inert190.lean](../lean/ThetaLaws/Ternary/Inert190.lean) checks this step in core Lean. Sums of squares bound each coordinate of a point of $`Q_\pm = 7m`$, so the 16 counts are complete over their boxes. From the 16 values and Waldspurger's relation, both hypotheses, it derives $`\Lambda = c_\pm S_\pm^2`$ at every fundamental $`-m`$ with $`11 \nmid m`$. Twelve mutants fail to build.
+
 ## What the proof rests on
 
 - Shimura's Proposition 2.1 and Main Theorem, Niwa's level, Sturm's theorem and Waldspurger's Corollaire 2, all published.

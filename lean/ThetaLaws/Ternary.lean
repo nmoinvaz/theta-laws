@@ -22,13 +22,15 @@ import ThetaLaws.Ternary.RvzP
 import ThetaLaws.Ternary.RvzLaws
 import ThetaLaws.Ternary.Descent27
 import ThetaLaws.Ternary.Models
+import ThetaLaws.Ternary.Inert190
 
 /-!
 # The finite arithmetic of the ternary-form proofs
 
 Core Lean only, no Mathlib. `proofs/twists-28.md`, `proofs/twists-29.md` and `proofs/twists-45.md` prove laws on
 `hexagonal.md` and `sqrt-7.md` through Waldspurger's theorem and reciprocity laws, and `proofs/rvz-twists.md`
-proves (41)–(44) through Rodriguez Villegas–Zagier's method. Those cited theorems stay
+proves (41)–(44) through Rodriguez Villegas–Zagier's method, and `proofs/inert-190.md` proves (190) at
+`d = 11` through Waldspurger's corollary. Those cited theorems stay
 hypotheses: arguments named after their source, with the paper and theorem number in their docstrings. This
 library proves the parts that are the proofs' own: the counts, the class tables and the algebra that joins the
 cited results.
@@ -213,6 +215,19 @@ Hypotheses: the fields of `Local` (Serre, *A Course in Arithmetic*, II.3.3, Theo
 and `∞` from the Lemma's proof (`Places`), and in `Bsd27` the exact sequence of the 2-isogeny, Coates–Wiles,
 Burungale–Tian (Theorem 1.1), Burungale–Flach (Corollary 2), Rubin's finiteness of Ш and the first line of (10).
 
+**`inert-190.md`, Step 5, law (190) at `d = 11`** (`ThetaLaws/Ternary/Inert190.lean`):
+
+* `Qp_bounds`, `Qm_bounds`: sums of squares bound each coordinate of a point of `Q₊ = n` or `Q₋ = n`, so a box
+  holds every point.
+* `Sp_box`, `Sm_box`: `S±(n)` is its sum over the box of each row.
+* `table190_ok`: at one `m` in each of the 16 classes, the count `S`, the class, and `Λ = c± S²`, by
+  `decide +kernel`; the 16 rows meet every class once.
+* `law190`: `Λ(m) = c±(m) S±(7m)²` at every fundamental `-m` with `11 ∤ m`.
+* `law190_consistent`: `Λ = c± S²` satisfies both hypotheses.
+
+Hypotheses: `Waldspurger190` (Waldspurger's Corollaire 2 in the form of Pacetti and Tornaría, Theorem 4.12, with
+Steps 1–3 of `inert-190.md`) and `ModSym190` (the 16 values of `Λ` from PARI's modular symbols).
+
 ## Not formalized
 
 * The cited theorems of Step 2 of `twists-28.md`: Waldspurger's theorem through (9), (10) and (29).
@@ -379,5 +394,10 @@ end Rvz
 #print axioms Models.lemmaH_odd_model
 #print axioms Models.lemmaH_vanish_model
 #print axioms Models.law27_consistent
+#print axioms Qp_bounds
+#print axioms Qm_bounds
+#print axioms table190_ok
+#print axioms law190
+#print axioms law190_consistent
 
 end ThetaLaws.Ternary

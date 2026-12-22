@@ -4,7 +4,7 @@ Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Each mod
 `cd lean && lake env lean ThetaLaws/Ternary/<Module>.lean`, one at a time, on an M5 with 10 cores shared with
 other jobs. The first eleven were timed at load average 85.05 95.17 99.34, the next eight at 10.14 37.16 33.55,
 Models at 1.51 1.87 2.14, Descent27Data and Descent27 at 11.45 14.98 10.50, and RvzQ3, RvzH, RvzP, RvzLaws
-and Models again at 2.47 2.59 2.65:
+and Models again at 2.47 2.59 2.65, and Inert190 at 91.14 64.67 59.17:
 
 | Module | Content | Wall | CPU |
 |---|---|---|---|
@@ -33,13 +33,14 @@ and Models again at 2.47 2.59 2.65:
 | Descent27Data | certificates and square masks of (27) | 1.4 s | 1.3 s |
 | Descent27 | first line of (27): images at 2 and 3, Selmer groups | 20.7 s | 19.9 s |
 | Models | the hypotheses hold together | 2.4 s | 2.7 s |
-| total | | 575 s | 296 s |
+| Inert190 | (190) at d = 11: box bounds, the 16 classes | 23.3 s | 16.2 s |
+| total | | 598 s | 312 s |
 
 Wall times of the first eleven are long because the load stayed near 100; CPU time is the better measure. The
 `decide +kernel` checks dominate: Theta31 (the two sides and their readings to q^400), RvzQi and RvzQ3
 (the mod 8 certificates of Lemma B at each residue of p), Descent27 (the local images of (27)), Forms45 and Twists45 (Θ at the 16
 representatives of (45)), Twists29 (the counts of (29)) and Biquadratic (`law26_control` at p = 13).
-`lake build ThetaLaws.Ternary` builds all twenty-five modules and the aggregator.
+`lake build ThetaLaws.Ternary` builds all twenty-six modules and the aggregator.
 
 #print axioms (lake env lean ThetaLaws/Ternary.lean):
 
@@ -171,3 +172,13 @@ representatives of (45)), Twists29 (the counts of (29)) and Biquadratic (`law26_
 'ThetaLaws.Ternary.Models.lemmaH_odd_model' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Ternary.Models.lemmaH_vanish_model' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Ternary.Models.law27_consistent' does not depend on any axioms
+'ThetaLaws.Ternary.Qp_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Qm_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.table190_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.law190' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.law190_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Inert190 mutants, each in a copy of the module, all fail to build: a value of Λ in table190; a count S in
+table190; c₊ = 1/2 for 1/4; μ₊ = 2x + z for 2x - z; the weight without ω where ⟨v, x⟩ ≡ 0 (mod 7); v₋ for v₊;
+a coefficient of Q₋; a smaller box at m = 312; a class missing from classes190; a weaker x bound in Qp_bounds;
+(2/11) for (a/11) in l11; a representative off its class.

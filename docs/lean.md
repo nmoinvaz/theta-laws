@@ -138,7 +138,7 @@ Shimura's transformation formula and its form for $`\theta_0(z) - \theta_0(4z)`$
 
 ## Ternary forms and twists
 
-[Ternary.lean](../lean/ThetaLaws/Ternary.lean) maps each theorem to its step of [twists-28.md](../proofs/twists-28.md), [twists-29.md](../proofs/twists-29.md), [twists-45.md](../proofs/twists-45.md) and [rvz-twists.md](../proofs/rvz-twists.md), and [lean_ternary.txt](../results/lean_ternary.txt) has the axioms and build times. No theorem uses `native_decide`.
+[Ternary.lean](../lean/ThetaLaws/Ternary.lean) maps each theorem to its step of [twists-28.md](../proofs/twists-28.md), [twists-29.md](../proofs/twists-29.md), [twists-45.md](../proofs/twists-45.md), [rvz-twists.md](../proofs/rvz-twists.md) and [inert-190.md](../proofs/inert-190.md), and [lean_ternary.txt](../results/lean_ternary.txt) has the axioms and build times. No theorem uses `native_decide`.
 
 | Law | Step | Status | Hypotheses |
 |---|---|---|---|
@@ -150,6 +150,7 @@ Shimura's transformation formula and its form for $`\theta_0(z) - \theta_0(4z)`$
 | (29) | Steps 3 and 4 of twists-29.md: the class tables | formalized with hypotheses | Waldspurger in Purkait's form with Steps 1 and 2 and Serre's classes; $`w(d)`$ from PARI and Sturm; the 16 values $`r`$, entered |
 | (45) | Steps 3 and 4 of twists-45.md: the class table and $`\kappa`$ | formalized with hypotheses | the same, at $`d = 7`$, with Dombrowsky's four forms; the values $`r`$ from Birch's modular symbols, entered |
 | (45) | Steps 5 and 6 | formalized with hypotheses; the period algebra that turns (48) into the hypothesis is not | quadratic reciprocity at 7, Euler's criterion, the second supplement, (48); $`\sigma^2 \equiv -2(-7)^m`$ from sqrt-7.md |
+| (190) | Step 5 of inert-190.md at $`d = 11`$: the box bounds, the counts and the constants $`c_\pm`$ at one $`m`$ in each of the 16 classes | formalized with hypotheses; the counts in the box are proved complete, and 12 mutants fail | Waldspurger's Corollaire 2 in the form of Pacetti and Tornaría, with Steps 1–3; the 16 values $`\Lambda`$ from PARI's modular symbols, entered |
 | (51) | Step 7: the table of $`\kappa`$ and (51) squared | the table formalized; (51) squared equivalent to the square-root identity, which is open | as for (45) |
 | (41)–(44) | Step 2 of Theorem F of rvz-twists.md, part 1 of cases.py, at every row | formalized, at every $`N`$ | — |
 | (41)–(44) | Lemma B, part 2 of cases.py: $`S_\theta = \kappa L`$ at every row, and $`\kappa_+`$ of the sum in (42) at $`\chi = 1`$ | formalized with hypotheses, at every $`p`$ | Hecke's continuation of the lattice sum, as linearity and the substitutions $`\alpha = \pi\beta`$ and $`\alpha = u\beta`$, which the zero sum also satisfies |
