@@ -28,7 +28,7 @@ Steps 2, 4 and 5 are unchanged. The family has $`8 \nmid m`$ and $`n`$ odd, so t
 
 ## Step 1: the Selmer group
 
-$`E(\mathbb Q)[2] = 0`$ and $`\mathrm{Gal}(\bar{\mathbb Q}/\mathbb Q)`$ acts on $`V`$ through $`S_3`$. Twisting keeps $`V`$. As in (255), every odd $`p \mid n`$ is inert in $`L`$, so $`H^1(\mathbb Q_p, V) = 0`$ and every Selmer class is trivial at $`p`$. The script checks that every prime of the cell to $`1.5 \cdot 10^5`$ is inert in $`L`$ (by `idealprimedec`, not by factoring the cubic, which fails at primes dividing its index).
+$`E(\mathbb Q)[2] = 0`$ and $`\mathrm{Gal}(\bar{\mathbb Q}/\mathbb Q)`$ acts on $`V`$ through $`S_3`$. Twisting keeps $`V`$. As in (255), every odd $`p \mid n`$ is inert in $`L`$, so $`H^1(\mathbb Q_p, V) = 0`$ and every Selmer class is trivial at $`p`$. The script checks that every prime of the cell to $`X/q`$ is inert in $`L`$ (by `idealprimedec`, not by factoring the cubic, which fails at primes dividing its index).
 
 The class of $`D`$ at each place of $`S`$:
 
@@ -93,15 +93,51 @@ t(-m) + t(-m_0) \equiv n_{\mathcal S}(m) + n_{\mathcal S}(m_0) \pmod 2 .
 
 With $`t = [s = 2]`$, the least $`m_c`$ of each class $`c`$ gives $`\kappa_c = t(-m_c) + n_{\mathcal S}(m_c)`$ and $`t(-m) \equiv \kappa_c + n_{\mathcal S}(m)`$ on the class. The base cases, $`m\ (t,\ n_{\mathcal S})`$:
 
-BASE_TABLE
+| $`(d, q)`$ | $`m \equiv 3`$, $`(-n/q) = -1`$ | $`m \equiv 3`$, $`(-n/q) = +1`$ | $`m \equiv 7`$, $`(-n/q) = -1`$ | $`m \equiv 7`$, $`(-n/q) = +1`$ | $`n' \equiv 1`$, $`(-n/q) = -1`$ | $`n' \equiv 1`$, $`(-n/q) = +1`$ | $`n' \equiv 5`$, $`(-n/q) = -1`$ | $`n' \equiv 5`$, $`(-n/q) = +1`$ | $`\kappa`$ |
+|---|---|---|---|---|---|---|---|---|---|
+| (11, 13) | 195 (1, 2) | 299 (1, 0) | 767 (1, 0) | 39 (0, 1) | 260 (0, 1) | 3588 (0, 1) | 4628 (0, 1) | 52 (1, 0) | 1 |
+| (19, 13) | 91 (1, 0) | 715 (0, 1) | 143 (0, 1) | 455 (1, 0) | 260 (1, 0) | 3172 (0, 1) | 3796 (0, 1) | 52 (1, 0) | 1 |
+| (43, 19) | 19 (1, 0) | 779 (0, 1) | 1919 (1, 0) | 247 (0, 1) | 836 (0, 1) | 5092 (1, 0) | 1748 (0, 1) | 2356 (1, 0) | 1 |
+| (67, 11) | 11 (1, 0) | 187 (1, 0) | 407 (0, 1) | 319 (0, 1) | 2596 (1, 0) | 836 (1, 0) | 1012 (0, 1) | 5588 (1, 0) | 1 |
+| (163, 5) | 235 (1, 1) | 355 (0, 0) | 215 (1, 1) | 655 (0, 0) | 1060 (0, 0) | 1220 (1, 1) | 1940 (0, 0) | 20 (0, 0) | 0 |
+| (11, 19) | 19 (0, 0) | 1691 (0, 0) | 95 (1, 1) | 703 (0, 0) | 8740 (1, 1) | 228 (1, 1) | 1748 (0, 0) | 1140 (0, 2) | 0 |
+| (11, 29) | 435 (0, 2) | 667 (1, 1) | 87 (1, 1) | 1711 (1, 1) | 4292 (1, 1) | 580 (1, 1) | 10324 (1, 1) | 116 (0, 0) | 0 |
+| (19, 31) | 155 (0, 1) | 1891 (0, 1) | 31 (1, 0) | 527 (1, 0) | 868 (0, 1) | 6820 (0, 1) | 4340 (1, 2) | 1364 (1, 0) | 1 |
+| (19, 53) | 2915 (1, 0) | 371 (1, 0) | 1855 (1, 0) | 583 (1, 0) | 1060 (1, 0) | 16324 (1, 0) | 15476 (0, 1) | 212 (1, 0) | 1 |
+| (43, 37) | 851 (0, 1) | 4699 (0, 1) | 6919 (1, 0) | 407 (1, 0) | 1924 (0, 1) | 7844 (0, 1) | 2516 (1, 0) | 148 (1, 0) | 1 |
+| (43, 71) | 7171 (0, 0) | 923 (0, 0) | 71 (0, 0) | 1207 (0, 0) | 29252 (0, 0) | 6532 (0, 0) | 23572 (1, 1) | 3124 (1, 1) | 0 |
+| (67, 41) | 779 (0, 0) | 2419 (0, 0) | 1927 (0, 0) | 943 (1, 1) | 2788 (1, 1) | 164 (0, 0) | 4756 (1, 1) | 6068 (1, 1) | 0 |
+| (67, 79) | 14299 (0, 0) | 2291 (0, 0) | 79 (0, 0) | 1343 (0, 0) | 7268 (1, 1) | 14852 (0, 0) | 6004 (0, 0) | 18644 (1, 1) | 0 |
+| (163, 11) | 11 (0, 0) | 451 (0, 0) | 583 (1, 1) | 671 (1, 1) | 11044 (1, 1) | 1892 (0, 0) | 2068 (0, 0) | 6644 (1, 1) | 0 |
+| (163, 23) | 3979 (0, 1) | 1219 (1, 0) | 23 (1, 0) | 2231 (1, 0) | 4324 (1, 0) | 33764 (1, 0) | 12052 (1, 0) | 3956 (0, 1) | 1 |
 
-In all 40 cases $`\kappa_c`$ is the same within a pair, and $`\mathrm{ellrank}`$ gives $`r_2 + s = 2`$. So $`t(-m) \equiv \kappa + n_{\mathcal S}(m)`$ on the whole of $`\mathcal F_q`$ and the theorem follows.
+In all 40 cases of the first five rows, and in the other ten rows, $`\kappa_c`$ is the same within a pair, and $`\mathrm{ellrank}`$ gives $`r_2 + s = 2`$. So $`t(-m) \equiv \kappa + n_{\mathcal S}(m)`$ on the whole of $`\mathcal F_q`$ and the theorem follows.
 
-**Where $`\kappa`$ comes from.** $`\kappa`$ is not a fit: it is $`\kappa_c`$, read off each class. The eight values agree in every pair, which is a finite check and the only place where the eight classes meet. Since $`n = 1`$ is in the family, $`\kappa = t(-m_1)`$ with $`m_1 = q`$ or $`4q`$ and $`n_{\mathcal S} = 0`$. So $`\kappa = 1`$ where $`E^{(-m_1)}`$ has $`Ш[2] \cong (\mathbb Z/2)^2`$ with the pairing nondegenerate, and $`\kappa = 0`$ where it does not. At $`(163, 5)`$, $`m_1 = 20`$ and `ellrank` gives $`[2, 2, 0]`$: two independent points, so the points alone put the classes in the kernel and $`t = 0`$. At the other four pairs $`m_1`$ gives $`[0, 0, 2]`$. I have no reason why the eight classes agree, nor why $`E^{(-m_1)}`$ has rank 2 at $`(163, 5)`$ and rank 0 at the others.
+**Where $`\kappa`$ comes from.** $`\kappa`$ is not a fit: it is $`\kappa_c`$, read off each class. The eight values agree in every pair, which is a finite check and the only place where the eight classes meet. Since $`n = 1`$ is in the family, $`\kappa = t(-m_1)`$ with $`m_1 = q`$ or $`4q`$ and $`n_{\mathcal S} = 0`$. So $`\kappa = 1`$ exactly where `ellrank` gives $`s = 2`$ at $`m_1`$, which is $`[0, 0, 2]`$ at all five pairs but $`(163, 5)`$: rank 0 and $`Ш[2] \cong (\mathbb Z/2)^2`$ with a nondegenerate pairing. At $`(163, 5)`$, $`m_1 = 20`$ gives $`[2, 2, 0]`$: two independent points, which put the classes in the kernel, so $`t = 0`$ and $`\kappa = 0`$. In the ten other pairs $`\kappa = 0`$ has the same two sources: $`[2, 2, 0]`$ at $`m_1 = 19, 116, 71, 79`$ and $`[0, 2, 0]`$ at $`m_1 = 164, 11`$, which is $`Ш[2] \subset 2Ш[4]`$ with no point found. I have no reason why the eight classes agree, nor which $`q`$ give $`\kappa = 0`$.
 
 ## The check
 
-The script runs `ellrank` at every twist of $`\mathcal F_q`$ with $`m \le X`$ and checks $`r_2 + s = 2`$, which is the Selmer rank of Step 1 at that twist, and $`[s = 2] \equiv \kappa + n_{\mathcal S}(m)`$. CHECK_TABLE
+The script runs `ellrank` at every twist of $`\mathcal F_q`$ with $`m \le X`$ and checks $`r_2 + s = 2`$, which is the Selmer rank of Step 1 at that twist, and $`[s = 2] \equiv \kappa + n_{\mathcal S}(m)`$. 
+
+| $`(d, q)`$ | twists | $`m \le`$ | $`s = 2`$ at | $`s = 0`$ at |
+|---|---|---|---|---|
+| (11, 13) | 6597 | 2000000 | 3309 | 3288 |
+| (19, 13) | 6096 | 2000000 | 3108 | 2988 |
+| (43, 19) | 3619 | 2000000 | 1803 | 1816 |
+| (67, 11) | 5494 | 2000000 | 2801 | 2693 |
+| (163, 5) | 9507 | 2000000 | 4766 | 4741 |
+| (11, 19) | 2427 | 1000000 | 1203 | 1224 |
+| (11, 29) | 1627 | 1000000 | 829 | 798 |
+| (19, 31) | 1407 | 1000000 | 714 | 693 |
+| (19, 53) | 861 | 1000000 | 414 | 447 |
+| (43, 37) | 1013 | 1000000 | 502 | 511 |
+| (43, 71) | 547 | 1000000 | 298 | 249 |
+| (67, 41) | 850 | 1000000 | 439 | 411 |
+| (67, 79) | 455 | 1000000 | 231 | 224 |
+| (163, 11) | 2326 | 1000000 | 1167 | 1159 |
+| (163, 23) | 1156 | 1000000 | 591 | 565 |
+
+The first five rows are the five pairs of the theorem, to $`m \le 2 \cdot 10^6`$. The other ten are the pairs of Which $`q`$ in the report, to $`m \le 10^6`$, with $`P_{d,q}`$ derived by the fit script and $`\kappa`$ from the base cases: the same proof applies to them, with the same finite checks. At them $`\kappa`$ is not 1 off $`d = 163`$: it is 0 at $`(11, 19)`$, $`(11, 29)`$, $`(43, 71)`$, $`(67, 41)`$, $`(67, 79)`$ and $`(163, 11)`$, so the statement "$`\kappa = 0`$ at 163 and 1 elsewhere" holds only for the five pairs of the theorem.
 
 ## What the proof rests on
 

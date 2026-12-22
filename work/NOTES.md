@@ -62,3 +62,7 @@
 ## 18:35 UTC restarted run_final.sh again (threshold fix ntot>200*len(cand); (19,53) has 245 squarefree primes per candidate of 300). NB: pkill -f on a script name kills the invoking shell (logged).
 
 ## 18:50 UTC final run relaunched after more fixes in the fit: (a) rows for BOTH primes of F over p (the two symbols differ for kernel elements whose norm class is not Selmer), (b) extend(): add primes whose twist data raise the symbol rank to its rank at all cell primes <= 20000 (greedy, few ellranks), (c) P chosen among candidates that satisfy the law at all twists and have no inert index prime, (d) comparison of splittings via nfinit+idealprimedec (factormod is wrong at index primes). The cell has only 245 primes below scan/q at (19,53), so '300' became len(first).
+
+## 18:55 UTC all runs done. results/inert_256_fit.txt (15 pairs + which), results/inert_256_proof.txt (5 pairs X=2e6, 10 pairs X=1e6). Mutations: KAPPA[11]=0 -> assert in base_step; P_{19,13} as P_{11,13} -> assert len(inside)==1 in alpha_step. proof_256.md filled. Writing ~/out8/REPORT.md.
+
+## 18:50 UTC DONE. ~/out8/REPORT.md written (60 lines). Deliverables: laws/inert_256_fit.py, laws/inert_256_proof.py, results/inert_256_fit.txt, results/inert_256_proof.txt, work/proof_256.md. Extra verification: work/xiE.py shows the Kummer class of the generator of E(Q) is the cell Selmer class that survives at q (all 5 d); ellrank vs local-image dims agree at all 62 (d,q).

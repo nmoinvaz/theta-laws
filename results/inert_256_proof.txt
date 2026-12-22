@@ -1,0 +1,509 @@
+group: |Γ₀| = 96; ξ₁ ∪ ξ₂ = Cor(y₁ ∪ y₂) at every pair: True; control, ξ₁ ∪ ξ₂ a coboundary on Γ₀: False
+classes, d = 11, q = 13: 6597 twists; −m is a square at 11 and q ∥ m at all; every one of the 4729 cell primes to 153739 is inert in L: True
+selmer, d = 11, q = 13: L(S, 2) has rank 7 (class group [], certified: True); 7 nonzero classes with square norm; trivial at 2, 11, 13 and ∞: 0; quadratic fields unramified outside S and split at 2, 11, 13 and ∞: 0
+  class 4n ≡ 1 (mod 8), (−n/q) = -1, m = 260: local images of dimension 1, 1, 1 at 2, 11, 13; the Selmer group has 3 nonzero classes, indices [1, 2, 3]
+  class 4n ≡ 1 (mod 8), (−n/q) =  1, m = 3588: local images of dimension 1, 1, 1 at 2, 11, 13; the Selmer group has 3 nonzero classes, indices [1, 2, 3]
+  class 4n ≡ 5 (mod 8), (−n/q) = -1, m = 4628: local images of dimension 1, 1, 1 at 2, 11, 13; the Selmer group has 3 nonzero classes, indices [1, 2, 3]
+  class 4n ≡ 5 (mod 8), (−n/q) =  1, m = 52: local images of dimension 1, 1, 1 at 2, 11, 13; the Selmer group has 3 nonzero classes, indices [1, 2, 3]
+  class m ≡ 3 (mod 8), (−n/q) = -1, m = 195: local images of dimension 1, 1, 1 at 2, 11, 13; the Selmer group has 3 nonzero classes, indices [1, 2, 3]
+  class m ≡ 3 (mod 8), (−n/q) =  1, m = 299: local images of dimension 1, 1, 1 at 2, 11, 13; the Selmer group has 3 nonzero classes, indices [1, 2, 3]
+  class m ≡ 7 (mod 8), (−n/q) = -1, m = 767: local images of dimension 1, 1, 1 at 2, 11, 13; the Selmer group has 3 nonzero classes, indices [1, 2, 3]
+  class m ≡ 7 (mod 8), (−n/q) =  1, m = 39: local images of dimension 1, 1, 1 at 2, 11, 13; the Selmer group has 3 nonzero classes, indices [1, 2, 3]
+control, d = 11, q = 13: 3 nonzero classes in H¹(G_{2,11}, V), 1 of the 3 Selmer classes among them
+alpha, d = 11, q = 13: ξ₁ is class 1 of H¹(G_S, V), the only Selmer class with L(√ξ₁) inside Q[y]/(P); P over F has factors of degrees [2, 2, 8]; F(√α)/F has conductor of norm 3455881, primes [11, 13], real places [0, 0]; Q[y]/(P) ≅ F(√α): True; N_{F/L}(α) is class [2]; primes ramified in Q[y]/(P): [2, 11, 13]; primes of the index of P: [2, 11, 13], inert in L: []
+control, d = 11, q = 13: the other Selmer classes as ξ₁ give fields inside Q[y]/(P): [False, False]; P + 1 has 0 quadratic factors over F
+base, d = 11, q = 13, class 4n ≡ 1 (mod 8), (−n/q) = -1: m = 260, ellrank [2, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 11, q = 13, class 4n ≡ 1 (mod 8), (−n/q) =  1: m = 3588, ellrank [0, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 11, q = 13, class 4n ≡ 5 (mod 8), (−n/q) = -1: m = 4628, ellrank [2, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 11, q = 13, class 4n ≡ 5 (mod 8), (−n/q) =  1: m = 52, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 11, q = 13, class m ≡ 3 (mod 8), (−n/q) = -1: m = 195, ellrank [0, 0, 2], count 2, t = 1, κ = t + count = 1
+base, d = 11, q = 13, class m ≡ 3 (mod 8), (−n/q) =  1: m = 299, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 11, q = 13, class m ≡ 7 (mod 8), (−n/q) = -1: m = 767, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 11, q = 13, class m ≡ 7 (mod 8), (−n/q) =  1: m = 39, ellrank [2, 2, 0], count 1, t = 0, κ = t + count = 1
+control, d = 11, q = 13: with κ = 0 the eight base cases fail at 8
+check, d = 11, q = 13: 6597 twists with m ≤ 2000000, 40 s; 2-Selmer rank r₂ + s = 2 at all; s = 2 exactly where κ + count is odd: True; s = 2 at 3309 twists
+classes, d = 19, q = 13: 6096 twists; −m is a square at 19 and q ∥ m at all; every one of the 4746 cell primes to 153841 is inert in L: True
+selmer, d = 19, q = 13: L(S, 2) has rank 7 (class group [], certified: True); 7 nonzero classes with square norm; trivial at 2, 19, 13 and ∞: 0; quadratic fields unramified outside S and split at 2, 19, 13 and ∞: 0
+  class 4n ≡ 1 (mod 8), (−n/q) = -1, m = 260: local images of dimension 1, 1, 1 at 2, 19, 13; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class 4n ≡ 1 (mod 8), (−n/q) =  1, m = 3172: local images of dimension 1, 1, 1 at 2, 19, 13; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class 4n ≡ 5 (mod 8), (−n/q) = -1, m = 3796: local images of dimension 1, 1, 1 at 2, 19, 13; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class 4n ≡ 5 (mod 8), (−n/q) =  1, m = 52: local images of dimension 1, 1, 1 at 2, 19, 13; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class m ≡ 3 (mod 8), (−n/q) = -1, m = 91: local images of dimension 1, 1, 1 at 2, 19, 13; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class m ≡ 3 (mod 8), (−n/q) =  1, m = 715: local images of dimension 1, 1, 1 at 2, 19, 13; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class m ≡ 7 (mod 8), (−n/q) = -1, m = 143: local images of dimension 1, 1, 1 at 2, 19, 13; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class m ≡ 7 (mod 8), (−n/q) =  1, m = 455: local images of dimension 1, 1, 1 at 2, 19, 13; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+control, d = 19, q = 13: 3 nonzero classes in H¹(G_{2,19}, V), 1 of the 3 Selmer classes among them
+alpha, d = 19, q = 13: ξ₁ is class 3 of H¹(G_S, V), the only Selmer class with L(√ξ₁) inside Q[y]/(P); P over F has factors of degrees [2, 2, 8]; F(√α)/F has conductor of norm 2704, primes [2, 13], real places [1, 1]; Q[y]/(P) ≅ F(√α): True; N_{F/L}(α) is class [4]; primes ramified in Q[y]/(P): [2, 13, 19]; primes of the index of P: [2, 919, 14407], inert in L: []
+control, d = 19, q = 13: the other Selmer classes as ξ₁ give fields inside Q[y]/(P): [False, False]; P + 1 has 0 quadratic factors over F
+base, d = 19, q = 13, class 4n ≡ 1 (mod 8), (−n/q) = -1: m = 260, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 19, q = 13, class 4n ≡ 1 (mod 8), (−n/q) =  1: m = 3172, ellrank [2, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 19, q = 13, class 4n ≡ 5 (mod 8), (−n/q) = -1: m = 3796, ellrank [0, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 19, q = 13, class 4n ≡ 5 (mod 8), (−n/q) =  1: m = 52, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 19, q = 13, class m ≡ 3 (mod 8), (−n/q) = -1: m = 91, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 19, q = 13, class m ≡ 3 (mod 8), (−n/q) =  1: m = 715, ellrank [2, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 19, q = 13, class m ≡ 7 (mod 8), (−n/q) = -1: m = 143, ellrank [2, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 19, q = 13, class m ≡ 7 (mod 8), (−n/q) =  1: m = 455, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+control, d = 19, q = 13: with κ = 0 the eight base cases fail at 8
+check, d = 19, q = 13: 6096 twists with m ≤ 2000000, 39 s; 2-Selmer rank r₂ + s = 2 at all; s = 2 exactly where κ + count is odd: True; s = 2 at 3108 twists
+classes, d = 43, q = 19: 3619 twists; −m is a square at 43 and q ∥ m at all; every one of the 3344 cell primes to 105227 is inert in L: True
+selmer, d = 43, q = 19: L(S, 2) has rank 7 (class group [], certified: True); 7 nonzero classes with square norm; trivial at 2, 43, 19 and ∞: 0; quadratic fields unramified outside S and split at 2, 43, 19 and ∞: 0
+  class 4n ≡ 1 (mod 8), (−n/q) = -1, m = 836: local images of dimension 1, 1, 1 at 2, 43, 19; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class 4n ≡ 1 (mod 8), (−n/q) =  1, m = 5092: local images of dimension 1, 1, 1 at 2, 43, 19; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class 4n ≡ 5 (mod 8), (−n/q) = -1, m = 1748: local images of dimension 1, 1, 1 at 2, 43, 19; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class 4n ≡ 5 (mod 8), (−n/q) =  1, m = 2356: local images of dimension 1, 1, 1 at 2, 43, 19; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class m ≡ 3 (mod 8), (−n/q) = -1, m = 19: local images of dimension 1, 1, 1 at 2, 43, 19; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class m ≡ 3 (mod 8), (−n/q) =  1, m = 779: local images of dimension 1, 1, 1 at 2, 43, 19; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class m ≡ 7 (mod 8), (−n/q) = -1, m = 1919: local images of dimension 1, 1, 1 at 2, 43, 19; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class m ≡ 7 (mod 8), (−n/q) =  1, m = 247: local images of dimension 1, 1, 1 at 2, 43, 19; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+control, d = 43, q = 19: 3 nonzero classes in H¹(G_{2,43}, V), 1 of the 3 Selmer classes among them
+alpha, d = 43, q = 19: ξ₁ is class 3 of H¹(G_S, V), the only Selmer class with L(√ξ₁) inside Q[y]/(P); P over F has factors of degrees [2, 2, 8]; F(√α)/F has conductor of norm 667489, primes [19, 43], real places [1, 1]; Q[y]/(P) ≅ F(√α): True; N_{F/L}(α) is class [5]; primes ramified in Q[y]/(P): [2, 19, 43]; primes of the index of P: [2, 761, 20959], inert in L: []
+control, d = 43, q = 19: the other Selmer classes as ξ₁ give fields inside Q[y]/(P): [False, False]; P + 1 has 0 quadratic factors over F
+base, d = 43, q = 19, class 4n ≡ 1 (mod 8), (−n/q) = -1: m = 836, ellrank [0, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 43, q = 19, class 4n ≡ 1 (mod 8), (−n/q) =  1: m = 5092, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 43, q = 19, class 4n ≡ 5 (mod 8), (−n/q) = -1: m = 1748, ellrank [0, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 43, q = 19, class 4n ≡ 5 (mod 8), (−n/q) =  1: m = 2356, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 43, q = 19, class m ≡ 3 (mod 8), (−n/q) = -1: m = 19, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 43, q = 19, class m ≡ 3 (mod 8), (−n/q) =  1: m = 779, ellrank [2, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 43, q = 19, class m ≡ 7 (mod 8), (−n/q) = -1: m = 1919, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 43, q = 19, class m ≡ 7 (mod 8), (−n/q) =  1: m = 247, ellrank [2, 2, 0], count 1, t = 0, κ = t + count = 1
+control, d = 43, q = 19: with κ = 0 the eight base cases fail at 8
+check, d = 43, q = 19: 3619 twists with m ≤ 2000000, 21 s; 2-Selmer rank r₂ + s = 2 at all; s = 2 exactly where κ + count is odd: True; s = 2 at 1803 twists
+classes, d = 67, q = 11: 5494 twists; −m is a square at 67 and q ∥ m at all; every one of the 5453 cell primes to 181787 is inert in L: True
+selmer, d = 67, q = 11: L(S, 2) has rank 7 (class group [], certified: True); 7 nonzero classes with square norm; trivial at 2, 67, 11 and ∞: 0; quadratic fields unramified outside S and split at 2, 67, 11 and ∞: 0
+  class 4n ≡ 1 (mod 8), (−n/q) = -1, m = 2596: local images of dimension 1, 1, 1 at 2, 67, 11; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+  class 4n ≡ 1 (mod 8), (−n/q) =  1, m = 836: local images of dimension 1, 1, 1 at 2, 67, 11; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+  class 4n ≡ 5 (mod 8), (−n/q) = -1, m = 1012: local images of dimension 1, 1, 1 at 2, 67, 11; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+  class 4n ≡ 5 (mod 8), (−n/q) =  1, m = 5588: local images of dimension 1, 1, 1 at 2, 67, 11; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+  class m ≡ 3 (mod 8), (−n/q) = -1, m = 11: local images of dimension 1, 1, 1 at 2, 67, 11; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+  class m ≡ 3 (mod 8), (−n/q) =  1, m = 187: local images of dimension 1, 1, 1 at 2, 67, 11; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+  class m ≡ 7 (mod 8), (−n/q) = -1, m = 407: local images of dimension 1, 1, 1 at 2, 67, 11; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+  class m ≡ 7 (mod 8), (−n/q) =  1, m = 319: local images of dimension 1, 1, 1 at 2, 67, 11; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+control, d = 67, q = 11: 3 nonzero classes in H¹(G_{2,67}, V), 1 of the 3 Selmer classes among them
+alpha, d = 67, q = 11: ξ₁ is class 1 of H¹(G_S, V), the only Selmer class with L(√ξ₁) inside Q[y]/(P); P over F has factors of degrees [2, 2, 8]; F(√α)/F has conductor of norm 1936, primes [2, 11], real places [0, 0]; Q[y]/(P) ≅ F(√α): True; N_{F/L}(α) is class [4]; primes ramified in Q[y]/(P): [2, 11, 67]; primes of the index of P: [11, 1193, 2557, 18859], inert in L: []
+control, d = 67, q = 11: the other Selmer classes as ξ₁ give fields inside Q[y]/(P): [False, False]; P + 1 has 0 quadratic factors over F
+base, d = 67, q = 11, class 4n ≡ 1 (mod 8), (−n/q) = -1: m = 2596, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 67, q = 11, class 4n ≡ 1 (mod 8), (−n/q) =  1: m = 836, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 67, q = 11, class 4n ≡ 5 (mod 8), (−n/q) = -1: m = 1012, ellrank [0, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 67, q = 11, class 4n ≡ 5 (mod 8), (−n/q) =  1: m = 5588, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 67, q = 11, class m ≡ 3 (mod 8), (−n/q) = -1: m = 11, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 67, q = 11, class m ≡ 3 (mod 8), (−n/q) =  1: m = 187, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 67, q = 11, class m ≡ 7 (mod 8), (−n/q) = -1: m = 407, ellrank [2, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 67, q = 11, class m ≡ 7 (mod 8), (−n/q) =  1: m = 319, ellrank [0, 2, 0], count 1, t = 0, κ = t + count = 1
+control, d = 67, q = 11: with κ = 0 the eight base cases fail at 8
+check, d = 67, q = 11: 5494 twists with m ≤ 2000000, 31 s; 2-Selmer rank r₂ + s = 2 at all; s = 2 exactly where κ + count is odd: True; s = 2 at 2801 twists
+classes, d = 163, q = 5: 9507 twists; −m is a square at 163 and q ∥ m at all; every one of the 11339 cell primes to 399989 is inert in L: True
+selmer, d = 163, q = 5: L(S, 2) has rank 7 (class group [], certified: True); 7 nonzero classes with square norm; trivial at 2, 163, 5 and ∞: 0; quadratic fields unramified outside S and split at 2, 163, 5 and ∞: 0
+  class 4n ≡ 1 (mod 8), (−n/q) = -1, m = 1060: local images of dimension 1, 1, 1 at 2, 163, 5; the Selmer group has 3 nonzero classes, indices [0, 1, 3]
+  class 4n ≡ 1 (mod 8), (−n/q) =  1, m = 1220: local images of dimension 1, 1, 1 at 2, 163, 5; the Selmer group has 3 nonzero classes, indices [0, 1, 3]
+  class 4n ≡ 5 (mod 8), (−n/q) = -1, m = 1940: local images of dimension 1, 1, 1 at 2, 163, 5; the Selmer group has 3 nonzero classes, indices [0, 1, 3]
+  class 4n ≡ 5 (mod 8), (−n/q) =  1, m = 20: local images of dimension 1, 1, 1 at 2, 163, 5; the Selmer group has 3 nonzero classes, indices [0, 1, 3]
+  class m ≡ 3 (mod 8), (−n/q) = -1, m = 235: local images of dimension 1, 1, 1 at 2, 163, 5; the Selmer group has 3 nonzero classes, indices [0, 1, 3]
+  class m ≡ 3 (mod 8), (−n/q) =  1, m = 355: local images of dimension 1, 1, 1 at 2, 163, 5; the Selmer group has 3 nonzero classes, indices [0, 1, 3]
+  class m ≡ 7 (mod 8), (−n/q) = -1, m = 215: local images of dimension 1, 1, 1 at 2, 163, 5; the Selmer group has 3 nonzero classes, indices [0, 1, 3]
+  class m ≡ 7 (mod 8), (−n/q) =  1, m = 655: local images of dimension 1, 1, 1 at 2, 163, 5; the Selmer group has 3 nonzero classes, indices [0, 1, 3]
+control, d = 163, q = 5: 3 nonzero classes in H¹(G_{2,163}, V), 1 of the 3 Selmer classes among them
+alpha, d = 163, q = 5: ξ₁ is class 0 of H¹(G_S, V), the only Selmer class with L(√ξ₁) inside Q[y]/(P); P over F has factors of degrees [2, 2, 8]; F(√α)/F has conductor of norm 27206656, primes [2, 163], real places [0, 0]; Q[y]/(P) ≅ F(√α): True; N_{F/L}(α) is class [1]; primes ramified in Q[y]/(P): [2, 5, 163]; primes of the index of P: [3, 5, 11, 59, 149, 920708144597], inert in L: []
+control, d = 163, q = 5: the other Selmer classes as ξ₁ give fields inside Q[y]/(P): [False, False]; P + 1 has 0 quadratic factors over F
+base, d = 163, q = 5, class 4n ≡ 1 (mod 8), (−n/q) = -1: m = 1060, ellrank [0, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 163, q = 5, class 4n ≡ 1 (mod 8), (−n/q) =  1: m = 1220, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+base, d = 163, q = 5, class 4n ≡ 5 (mod 8), (−n/q) = -1: m = 1940, ellrank [0, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 163, q = 5, class 4n ≡ 5 (mod 8), (−n/q) =  1: m = 20, ellrank [2, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 163, q = 5, class m ≡ 3 (mod 8), (−n/q) = -1: m = 235, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+base, d = 163, q = 5, class m ≡ 3 (mod 8), (−n/q) =  1: m = 355, ellrank [0, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 163, q = 5, class m ≡ 7 (mod 8), (−n/q) = -1: m = 215, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+base, d = 163, q = 5, class m ≡ 7 (mod 8), (−n/q) =  1: m = 655, ellrank [0, 2, 0], count 0, t = 0, κ = t + count = 0
+control, d = 163, q = 5: with κ = 1 the eight base cases fail at 8
+check, d = 163, q = 5: 9507 twists with m ≤ 2000000, 60 s; 2-Selmer rank r₂ + s = 2 at all; s = 2 exactly where κ + count is odd: True; s = 2 at 4766 twists
+group: |Γ₀| = 96; ξ₁ ∪ ξ₂ = Cor(y₁ ∪ y₂) at every pair: True; control, ξ₁ ∪ ξ₂ a coboundary on Γ₀: False
+classes, d = 11, q = 19: 2427 twists; −m is a square at 11 and q ∥ m at all; every one of the 1796 cell primes to 52583 is inert in L: True
+d = 11, q = 19: L = Q[t]/(t^3 - 9504*t + 365904), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 792 family twists with m ≤ 300000, points on 54, Selmer classes seen: [3, 4, 5]; ξ₁ = class 3, the class of a point of E^(−3819)
+  F = L(√ξ₁) = x^6 - 2*x^5 + x^4 + 6*x^3 - 17*x^2 + 22*x - 13, class group []; F(S, 2) has a basis of 11 elements, 7 products with square norm
+  the fit: 400 primes n = p of the cell with m ≤ 300000, plus the primes [] with their twists, two equations each, one per prime of F over p; symbol matrix of rank 5 (constant column included), the rank at all 759 cell primes ≤ 20000; 8 solutions, 4 distinct fields F(√α)
+    conductor of norm 5776 = [2, 19], real places [0, 0], κ = 0
+    conductor of norm 5776 = [2, 19], real places [1, 1], κ = 0
+    conductor of norm 369664 = [2, 19], real places [0, 0], κ = 0
+    conductor of norm 369664 = [2, 19], real places [1, 1], κ = 0
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [11] and at ∞ (True); κ = 0
+  4 of the 4 fields satisfy the law at all 792 twists and have no index prime inert in L; failures of the others: []
+  P_{11,19} = y^12 - 4*y^11 + 8*y^10 - 4*y^9 - 13*y^8 + 24*y^7 + 6*y^6 - 54*y^5 + 29*y^4 + 96*y^3 - 192*y^2 + 94*y - 13, conductor of norm 5776 = [2, 19], real places [0, 0]; least conductor of those
+  the 4 fields split alike at the first 300 primes of the cell: 1200 of 1200
+  the law at the 792 twists with m ≤ 300000: failures 0; composite, held out: 391, n = 1, held out: 1, prime, fit: 400
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 412 of 792 twists; time 8 s
+selmer, d = 11, q = 19: L(S, 2) has rank 7 (class group [], certified: True); 7 nonzero classes with square norm; trivial at 2, 11, 19 and ∞: 0; quadratic fields unramified outside S and split at 2, 11, 19 and ∞: 0
+  class 4n ≡ 1 (mod 8), (−n/q) = -1, m = 8740: local images of dimension 1, 1, 1 at 2, 11, 19; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class 4n ≡ 1 (mod 8), (−n/q) =  1, m = 228: local images of dimension 1, 1, 1 at 2, 11, 19; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class 4n ≡ 5 (mod 8), (−n/q) = -1, m = 1748: local images of dimension 1, 1, 1 at 2, 11, 19; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class 4n ≡ 5 (mod 8), (−n/q) =  1, m = 1140: local images of dimension 1, 1, 1 at 2, 11, 19; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class m ≡ 3 (mod 8), (−n/q) = -1, m = 19: local images of dimension 1, 1, 1 at 2, 11, 19; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class m ≡ 3 (mod 8), (−n/q) =  1, m = 1691: local images of dimension 1, 1, 1 at 2, 11, 19; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class m ≡ 7 (mod 8), (−n/q) = -1, m = 95: local images of dimension 1, 1, 1 at 2, 11, 19; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class m ≡ 7 (mod 8), (−n/q) =  1, m = 703: local images of dimension 1, 1, 1 at 2, 11, 19; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+control, d = 11, q = 19: 3 nonzero classes in H¹(G_{2,11}, V), 1 of the 3 Selmer classes among them
+alpha, d = 11, q = 19: ξ₁ is class 3 of H¹(G_S, V), the only Selmer class with L(√ξ₁) inside Q[y]/(P); P over F has factors of degrees [2, 2, 8]; F(√α)/F has conductor of norm 5776, primes [2, 19], real places [0, 0]; Q[y]/(P) ≅ F(√α): True; N_{F/L}(α) is class [4]; primes ramified in Q[y]/(P): [2, 11, 19]; primes of the index of P: [19, 41, 93407], inert in L: []
+control, d = 11, q = 19: the other Selmer classes as ξ₁ give fields inside Q[y]/(P): [False, False]; P + 1 has 0 quadratic factors over F
+base, d = 11, q = 19, class 4n ≡ 1 (mod 8), (−n/q) = -1: m = 8740, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+base, d = 11, q = 19, class 4n ≡ 1 (mod 8), (−n/q) =  1: m = 228, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+base, d = 11, q = 19, class 4n ≡ 5 (mod 8), (−n/q) = -1: m = 1748, ellrank [0, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 11, q = 19, class 4n ≡ 5 (mod 8), (−n/q) =  1: m = 1140, ellrank [0, 2, 0], count 2, t = 0, κ = t + count = 0
+base, d = 11, q = 19, class m ≡ 3 (mod 8), (−n/q) = -1: m = 19, ellrank [2, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 11, q = 19, class m ≡ 3 (mod 8), (−n/q) =  1: m = 1691, ellrank [2, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 11, q = 19, class m ≡ 7 (mod 8), (−n/q) = -1: m = 95, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+base, d = 11, q = 19, class m ≡ 7 (mod 8), (−n/q) =  1: m = 703, ellrank [0, 2, 0], count 0, t = 0, κ = t + count = 0
+control, d = 11, q = 19: with κ = 1 the eight base cases fail at 8
+check, d = 11, q = 19: 2427 twists with m ≤ 1000000, 23 s; 2-Selmer rank r₂ + s = 2 at all; s = 2 exactly where κ + count is odd: True; s = 2 at 1203 twists
+classes, d = 11, q = 29: 1627 twists; −m is a square at 11 and q ∥ m at all; every one of the 1221 cell primes to 34457 is inert in L: True
+d = 11, q = 29: L = Q[t]/(t^3 - 9504*t + 365904), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 536 family twists with m ≤ 300000, points on 47, Selmer classes seen: [0, 3, 4]; ξ₁ = class 0, the class of a point of E^(−435)
+  F = L(√ξ₁) = x^6 - x^5 - 3*x^4 - 5*x^3 + 12*x^2 + 16*x - 22, class group []; F(S, 2) has a basis of 12 elements, 9 products with square norm
+  the fit: 273 primes n = p of the cell with m ≤ 300000, plus the primes [] with their twists, two equations each, one per prime of F over p; symbol matrix of rank 6 (constant column included), the rank at all 759 cell primes ≤ 20000; 16 solutions, 8 distinct fields F(√α)
+    conductor of norm 484 = [2, 11], real places [0, 0], κ = 0
+    conductor of norm 484 = [2, 11], real places [1, 1], κ = 0
+    conductor of norm 495616 = [2, 11], real places [0, 0], κ = 0
+    conductor of norm 495616 = [2, 11], real places [1, 1], κ = 0
+    conductor of norm 342324004 = [2, 11, 29], real places [0, 0], κ = 0
+    conductor of norm 342324004 = [2, 11, 29], real places [1, 1], κ = 0
+    conductor of norm 350539780096 = [2, 11, 29], real places [0, 0], κ = 0
+    conductor of norm 350539780096 = [2, 11, 29], real places [1, 1], κ = 0
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [29] and at ∞ (True); κ = 0
+  5 of the 8 fields satisfy the law at all 536 twists and have no index prime inert in L; failures of the others: [29, 142, 142]
+  P_{11,29} = y^12 - 4*y^11 - 3*y^10 + 20*y^9 + 15*y^8 - 64*y^7 + y^6 + 42*y^5 - 38*y^4 + 48*y^3 + 22*y^2 + 2*y + 2, conductor of norm 484 = [2, 11], real places [0, 0]; least conductor of those
+  the 5 fields split alike at the first 300 primes of the cell: 1500 of 1500
+  the law at the 536 twists with m ≤ 300000: failures 0; composite, held out: 262, n = 1, held out: 1, prime, fit: 273
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 263 of 536 twists; time 6 s
+selmer, d = 11, q = 29: L(S, 2) has rank 7 (class group [], certified: True); 7 nonzero classes with square norm; trivial at 2, 11, 29 and ∞: 0; quadratic fields unramified outside S and split at 2, 11, 29 and ∞: 0
+  class 4n ≡ 1 (mod 8), (−n/q) = -1, m = 4292: local images of dimension 1, 1, 1 at 2, 11, 29; the Selmer group has 3 nonzero classes, indices [0, 3, 4]
+  class 4n ≡ 1 (mod 8), (−n/q) =  1, m = 580: local images of dimension 1, 1, 1 at 2, 11, 29; the Selmer group has 3 nonzero classes, indices [0, 3, 4]
+  class 4n ≡ 5 (mod 8), (−n/q) = -1, m = 10324: local images of dimension 1, 1, 1 at 2, 11, 29; the Selmer group has 3 nonzero classes, indices [0, 3, 4]
+  class 4n ≡ 5 (mod 8), (−n/q) =  1, m = 116: local images of dimension 1, 1, 1 at 2, 11, 29; the Selmer group has 3 nonzero classes, indices [0, 3, 4]
+  class m ≡ 3 (mod 8), (−n/q) = -1, m = 435: local images of dimension 1, 1, 1 at 2, 11, 29; the Selmer group has 3 nonzero classes, indices [0, 3, 4]
+  class m ≡ 3 (mod 8), (−n/q) =  1, m = 667: local images of dimension 1, 1, 1 at 2, 11, 29; the Selmer group has 3 nonzero classes, indices [0, 3, 4]
+  class m ≡ 7 (mod 8), (−n/q) = -1, m = 87: local images of dimension 1, 1, 1 at 2, 11, 29; the Selmer group has 3 nonzero classes, indices [0, 3, 4]
+  class m ≡ 7 (mod 8), (−n/q) =  1, m = 1711: local images of dimension 1, 1, 1 at 2, 11, 29; the Selmer group has 3 nonzero classes, indices [0, 3, 4]
+control, d = 11, q = 29: 3 nonzero classes in H¹(G_{2,11}, V), 1 of the 3 Selmer classes among them
+alpha, d = 11, q = 29: ξ₁ is class 0 of H¹(G_S, V), the only Selmer class with L(√ξ₁) inside Q[y]/(P); P over F has factors of degrees [2, 2, 8]; F(√α)/F has conductor of norm 484, primes [2, 11], real places [0, 0]; Q[y]/(P) ≅ F(√α): True; N_{F/L}(α) is class [3]; primes ramified in Q[y]/(P): [2, 11, 29]; primes of the index of P: [2, 11, 17167], inert in L: []
+control, d = 11, q = 29: the other Selmer classes as ξ₁ give fields inside Q[y]/(P): [False, False]; P + 1 has 0 quadratic factors over F
+base, d = 11, q = 29, class 4n ≡ 1 (mod 8), (−n/q) = -1: m = 4292, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+base, d = 11, q = 29, class 4n ≡ 1 (mod 8), (−n/q) =  1: m = 580, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+base, d = 11, q = 29, class 4n ≡ 5 (mod 8), (−n/q) = -1: m = 10324, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+base, d = 11, q = 29, class 4n ≡ 5 (mod 8), (−n/q) =  1: m = 116, ellrank [2, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 11, q = 29, class m ≡ 3 (mod 8), (−n/q) = -1: m = 435, ellrank [2, 2, 0], count 2, t = 0, κ = t + count = 0
+base, d = 11, q = 29, class m ≡ 3 (mod 8), (−n/q) =  1: m = 667, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+base, d = 11, q = 29, class m ≡ 7 (mod 8), (−n/q) = -1: m = 87, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+base, d = 11, q = 29, class m ≡ 7 (mod 8), (−n/q) =  1: m = 1711, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+control, d = 11, q = 29: with κ = 1 the eight base cases fail at 8
+check, d = 11, q = 29: 1627 twists with m ≤ 1000000, 16 s; 2-Selmer rank r₂ + s = 2 at all; s = 2 exactly where κ + count is odd: True; s = 2 at 829 twists
+classes, d = 19, q = 31: 1407 twists; −m is a square at 19 and q ∥ m at all; every one of the 1163 cell primes to 32233 is inert in L: True
+d = 19, q = 31: L = Q[t]/(t^3 - 49248*t + 4210704), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 457 family twists with m ≤ 300000, points on 29, Selmer classes seen: [3, 4, 5]; ξ₁ = class 3, the class of a point of E^(−155)
+  F = L(√ξ₁) = x^6 - 2*x^5 + 2*x^4 + 10*x^3 - 18*x^2 - 38*x - 38, class group []; F(S, 2) has a basis of 12 elements, 8 products with square norm
+  the fit: 257 primes n = p of the cell with m ≤ 300000, plus the primes [] with their twists, two equations each, one per prime of F over p; symbol matrix of rank 5 (constant column included), the rank at all 754 cell primes ≤ 20000; 16 solutions, 8 distinct fields F(√α)
+    conductor of norm 361 = [19], real places [0, 0], κ = 1
+    conductor of norm 361 = [19], real places [1, 1], κ = 1
+    conductor of norm 369664 = [2, 19], real places [0, 0], κ = 1
+    conductor of norm 369664 = [2, 19], real places [1, 1], κ = 1
+    conductor of norm 5550736 = [2, 19, 31], real places [0, 0], κ = 1
+    conductor of norm 5550736 = [2, 19, 31], real places [1, 1], κ = 1
+    conductor of norm 355247104 = [2, 19, 31], real places [0, 0], κ = 1
+    conductor of norm 355247104 = [2, 19, 31], real places [1, 1], κ = 1
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [2, 31] and at ∞ (True); κ = 1
+  7 of the 8 fields satisfy the law at all 457 twists and have no index prime inert in L; failures of the others: [0]
+  P_{19,31} = y^12 - 4*y^11 + 19*y^10 - 36*y^9 + 76*y^8 - 62*y^7 - 23*y^6 + 72*y^5 - 244*y^4 - 34*y^3 + 189*y^2 + 124*y + 23, conductor of norm 361 = [19], real places [0, 0]; least conductor of those
+  the 7 fields split alike at the first 300 primes of the cell: 2100 of 2100
+  the law at the 457 twists with m ≤ 300000: failures 0; composite, held out: 199, n = 1, held out: 1, prime, fit: 257
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 230 of 457 twists; time 6 s
+selmer, d = 19, q = 31: L(S, 2) has rank 7 (class group [], certified: True); 7 nonzero classes with square norm; trivial at 2, 19, 31 and ∞: 0; quadratic fields unramified outside S and split at 2, 19, 31 and ∞: 0
+  class 4n ≡ 1 (mod 8), (−n/q) = -1, m = 868: local images of dimension 1, 1, 1 at 2, 19, 31; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class 4n ≡ 1 (mod 8), (−n/q) =  1, m = 6820: local images of dimension 1, 1, 1 at 2, 19, 31; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class 4n ≡ 5 (mod 8), (−n/q) = -1, m = 4340: local images of dimension 1, 1, 1 at 2, 19, 31; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class 4n ≡ 5 (mod 8), (−n/q) =  1, m = 1364: local images of dimension 1, 1, 1 at 2, 19, 31; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class m ≡ 3 (mod 8), (−n/q) = -1, m = 155: local images of dimension 1, 1, 1 at 2, 19, 31; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class m ≡ 3 (mod 8), (−n/q) =  1, m = 1891: local images of dimension 1, 1, 1 at 2, 19, 31; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class m ≡ 7 (mod 8), (−n/q) = -1, m = 31: local images of dimension 1, 1, 1 at 2, 19, 31; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class m ≡ 7 (mod 8), (−n/q) =  1, m = 527: local images of dimension 1, 1, 1 at 2, 19, 31; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+control, d = 19, q = 31: 3 nonzero classes in H¹(G_{2,19}, V), 1 of the 3 Selmer classes among them
+alpha, d = 19, q = 31: ξ₁ is class 3 of H¹(G_S, V), the only Selmer class with L(√ξ₁) inside Q[y]/(P); P over F has factors of degrees [2, 2, 8]; F(√α)/F has conductor of norm 361, primes [19], real places [0, 0]; Q[y]/(P) ≅ F(√α): True; N_{F/L}(α) is class [5]; primes ramified in Q[y]/(P): [2, 19, 31]; primes of the index of P: [23, 5126834549], inert in L: []
+control, d = 19, q = 31: the other Selmer classes as ξ₁ give fields inside Q[y]/(P): [False, False]; P + 1 has 0 quadratic factors over F
+base, d = 19, q = 31, class 4n ≡ 1 (mod 8), (−n/q) = -1: m = 868, ellrank [0, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 19, q = 31, class 4n ≡ 1 (mod 8), (−n/q) =  1: m = 6820, ellrank [0, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 19, q = 31, class 4n ≡ 5 (mod 8), (−n/q) = -1: m = 4340, ellrank [0, 0, 2], count 2, t = 1, κ = t + count = 1
+base, d = 19, q = 31, class 4n ≡ 5 (mod 8), (−n/q) =  1: m = 1364, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 19, q = 31, class m ≡ 3 (mod 8), (−n/q) = -1: m = 155, ellrank [2, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 19, q = 31, class m ≡ 3 (mod 8), (−n/q) =  1: m = 1891, ellrank [2, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 19, q = 31, class m ≡ 7 (mod 8), (−n/q) = -1: m = 31, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 19, q = 31, class m ≡ 7 (mod 8), (−n/q) =  1: m = 527, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+control, d = 19, q = 31: with κ = 0 the eight base cases fail at 8
+check, d = 19, q = 31: 1407 twists with m ≤ 1000000, 15 s; 2-Selmer rank r₂ + s = 2 at all; s = 2 exactly where κ + count is odd: True; s = 2 at 714 twists
+classes, d = 19, q = 53: 861 twists; −m is a square at 19 and q ∥ m at all; every one of the 718 cell primes to 18859 is inert in L: True
+d = 19, q = 53: L = Q[t]/(t^3 - 49248*t + 4210704), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 280 family twists with m ≤ 300000, points on 24, Selmer classes seen: [2, 3, 6]; ξ₁ = class 2, the class of a point of E^(−2491)
+  F = L(√ξ₁) = x^6 + 11*x^4 - 24*x^3 + 65*x^2 - 166*x - 101, class group []; F(S, 2) has a basis of 11 elements, 8 products with square norm
+  the fit: 164 primes n = p of the cell with m ≤ 300000, plus the primes [] with their twists, two equations each, one per prime of F over p; symbol matrix of rank 5 (constant column included), the rank at all 754 cell primes ≤ 20000; 16 solutions, 8 distinct fields F(√α)
+    conductor of norm 361 = [19], real places [0, 0], κ = 1
+    conductor of norm 361 = [19], real places [1, 1], κ = 1
+    conductor of norm 369664 = [2, 19], real places [0, 0], κ = 1
+    conductor of norm 369664 = [2, 19], real places [1, 1], κ = 1
+    conductor of norm 45575418256 = [2, 19, 53], real places [0, 0], κ = 1
+    conductor of norm 45575418256 = [2, 19, 53], real places [1, 1], κ = 1
+    conductor of norm 2916826768384 = [2, 19, 53], real places [0, 0], κ = 1
+    conductor of norm 2916826768384 = [2, 19, 53], real places [1, 1], κ = 1
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [2, 53] and at ∞ (True); κ = 1
+  6 of the 8 fields satisfy the law at all 280 twists and have no index prime inert in L; failures of the others: [0, 0]
+  P_{19,53} = y^12 - 6*y^11 + 31*y^10 - 100*y^9 + 256*y^8 - 490*y^7 + 717*y^6 - 790*y^5 + 610*y^4 - 308*y^3 + 123*y^2 - 44*y + 23, conductor of norm 361 = [19], real places [1, 1]; least conductor of those
+  the 6 fields split alike at the first 245 primes of the cell: 1470 of 1470
+  the law at the 280 twists with m ≤ 300000: failures 0; composite, held out: 115, n = 1, held out: 1, prime, fit: 164
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 148 of 280 twists; time 4 s
+selmer, d = 19, q = 53: L(S, 2) has rank 7 (class group [], certified: True); 7 nonzero classes with square norm; trivial at 2, 19, 53 and ∞: 0; quadratic fields unramified outside S and split at 2, 19, 53 and ∞: 0
+  class 4n ≡ 1 (mod 8), (−n/q) = -1, m = 1060: local images of dimension 1, 1, 1 at 2, 19, 53; the Selmer group has 3 nonzero classes, indices [2, 3, 6]
+  class 4n ≡ 1 (mod 8), (−n/q) =  1, m = 16324: local images of dimension 1, 1, 1 at 2, 19, 53; the Selmer group has 3 nonzero classes, indices [2, 3, 6]
+  class 4n ≡ 5 (mod 8), (−n/q) = -1, m = 15476: local images of dimension 1, 1, 1 at 2, 19, 53; the Selmer group has 3 nonzero classes, indices [2, 3, 6]
+  class 4n ≡ 5 (mod 8), (−n/q) =  1, m = 212: local images of dimension 1, 1, 1 at 2, 19, 53; the Selmer group has 3 nonzero classes, indices [2, 3, 6]
+  class m ≡ 3 (mod 8), (−n/q) = -1, m = 2915: local images of dimension 1, 1, 1 at 2, 19, 53; the Selmer group has 3 nonzero classes, indices [2, 3, 6]
+  class m ≡ 3 (mod 8), (−n/q) =  1, m = 371: local images of dimension 1, 1, 1 at 2, 19, 53; the Selmer group has 3 nonzero classes, indices [2, 3, 6]
+  class m ≡ 7 (mod 8), (−n/q) = -1, m = 1855: local images of dimension 1, 1, 1 at 2, 19, 53; the Selmer group has 3 nonzero classes, indices [2, 3, 6]
+  class m ≡ 7 (mod 8), (−n/q) =  1, m = 583: local images of dimension 1, 1, 1 at 2, 19, 53; the Selmer group has 3 nonzero classes, indices [2, 3, 6]
+control, d = 19, q = 53: 3 nonzero classes in H¹(G_{2,19}, V), 1 of the 3 Selmer classes among them
+alpha, d = 19, q = 53: ξ₁ is class 2 of H¹(G_S, V), the only Selmer class with L(√ξ₁) inside Q[y]/(P); P over F has factors of degrees [2, 2, 8]; F(√α)/F has conductor of norm 361, primes [19], real places [1, 1]; Q[y]/(P) ≅ F(√α): True; N_{F/L}(α) is class [3]; primes ramified in Q[y]/(P): [2, 19, 53]; primes of the index of P: [13, 19, 29], inert in L: []
+control, d = 19, q = 53: the other Selmer classes as ξ₁ give fields inside Q[y]/(P): [False, False]; P + 1 has 0 quadratic factors over F
+base, d = 19, q = 53, class 4n ≡ 1 (mod 8), (−n/q) = -1: m = 1060, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 19, q = 53, class 4n ≡ 1 (mod 8), (−n/q) =  1: m = 16324, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 19, q = 53, class 4n ≡ 5 (mod 8), (−n/q) = -1: m = 15476, ellrank [0, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 19, q = 53, class 4n ≡ 5 (mod 8), (−n/q) =  1: m = 212, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 19, q = 53, class m ≡ 3 (mod 8), (−n/q) = -1: m = 2915, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 19, q = 53, class m ≡ 3 (mod 8), (−n/q) =  1: m = 371, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 19, q = 53, class m ≡ 7 (mod 8), (−n/q) = -1: m = 1855, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 19, q = 53, class m ≡ 7 (mod 8), (−n/q) =  1: m = 583, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+control, d = 19, q = 53: with κ = 0 the eight base cases fail at 8
+check, d = 19, q = 53: 861 twists with m ≤ 1000000, 10 s; 2-Selmer rank r₂ + s = 2 at all; s = 2 exactly where κ + count is odd: True; s = 2 at 414 twists
+classes, d = 43, q = 37: 1013 twists; −m is a square at 43 and q ∥ m at all; every one of the 978 cell primes to 27017 is inert in L: True
+d = 43, q = 37: L = Q[t]/(t^3 - 1114560*t + 452901456), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 338 family twists with m ≤ 300000, points on 13, Selmer classes seen: [0, 2]; ξ₁ = class 0, the class of a point of E^(−3811)
+  F = L(√ξ₁) = x^6 - 2*x^5 - 24*x^4 - 16*x^3 + 62*x^2 + 42*x - 90, class group [2]; F(S, 2) has a basis of 12 elements, 9 products with square norm
+  the fit: 215 primes n = p of the cell with m ≤ 300000, plus the primes [] with their twists, two equations each, one per prime of F over p; symbol matrix of rank 6 (constant column included), the rank at all 745 cell primes ≤ 20000; 16 solutions, 8 distinct fields F(√α)
+    conductor of norm 1024 = [2], real places [1, 1], κ = 1
+    conductor of norm 1893376 = [2, 43], real places [0, 0], κ = 1
+    conductor of norm 1893376 = [2, 43], real places [0, 0], κ = 1
+    conductor of norm 1919140864 = [2, 37], real places [1, 1], κ = 1
+    conductor of norm 3500852224 = [2, 43], real places [1, 1], κ = 1
+    conductor of norm 3548491457536 = [2, 37, 43], real places [0, 0], κ = 1
+    conductor of norm 3548491457536 = [2, 37, 43], real places [0, 0], κ = 1
+    conductor of norm 6561160704984064 = [2, 37, 43], real places [1, 1], κ = 1
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [43, 37] and at ∞ (True); κ = 1
+  8 of the 8 fields satisfy the law at all 338 twists and have no index prime inert in L; failures of the others: []
+  P_{43,37} = y^12 + 10*y^10 + 12*y^8 - 136*y^6 - 296*y^4 + 612*y^2 + 1444, conductor of norm 1024 = [2], real places [1, 1]; least conductor of those
+  the 8 fields split alike at the first 300 primes of the cell: 2400 of 2400
+  the law at the 338 twists with m ≤ 300000: failures 0; composite, held out: 122, n = 1, held out: 1, prime, fit: 215
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 173 of 338 twists; time 5 s
+selmer, d = 43, q = 37: L(S, 2) has rank 7 (class group [], certified: True); 7 nonzero classes with square norm; trivial at 2, 43, 37 and ∞: 0; quadratic fields unramified outside S and split at 2, 43, 37 and ∞: 0
+  class 4n ≡ 1 (mod 8), (−n/q) = -1, m = 1924: local images of dimension 1, 1, 1 at 2, 43, 37; the Selmer group has 3 nonzero classes, indices [0, 2, 4]
+  class 4n ≡ 1 (mod 8), (−n/q) =  1, m = 7844: local images of dimension 1, 1, 1 at 2, 43, 37; the Selmer group has 3 nonzero classes, indices [0, 2, 4]
+  class 4n ≡ 5 (mod 8), (−n/q) = -1, m = 2516: local images of dimension 1, 1, 1 at 2, 43, 37; the Selmer group has 3 nonzero classes, indices [0, 2, 4]
+  class 4n ≡ 5 (mod 8), (−n/q) =  1, m = 148: local images of dimension 1, 1, 1 at 2, 43, 37; the Selmer group has 3 nonzero classes, indices [0, 2, 4]
+  class m ≡ 3 (mod 8), (−n/q) = -1, m = 851: local images of dimension 1, 1, 1 at 2, 43, 37; the Selmer group has 3 nonzero classes, indices [0, 2, 4]
+  class m ≡ 3 (mod 8), (−n/q) =  1, m = 4699: local images of dimension 1, 1, 1 at 2, 43, 37; the Selmer group has 3 nonzero classes, indices [0, 2, 4]
+  class m ≡ 7 (mod 8), (−n/q) = -1, m = 6919: local images of dimension 1, 1, 1 at 2, 43, 37; the Selmer group has 3 nonzero classes, indices [0, 2, 4]
+  class m ≡ 7 (mod 8), (−n/q) =  1, m = 407: local images of dimension 1, 1, 1 at 2, 43, 37; the Selmer group has 3 nonzero classes, indices [0, 2, 4]
+control, d = 43, q = 37: 3 nonzero classes in H¹(G_{2,43}, V), 1 of the 3 Selmer classes among them
+alpha, d = 43, q = 37: ξ₁ is class 0 of H¹(G_S, V), the only Selmer class with L(√ξ₁) inside Q[y]/(P); P over F has factors of degrees [2, 2, 8]; F(√α)/F has conductor of norm 1024, primes [2], real places [1, 1]; Q[y]/(P) ≅ F(√α): True; N_{F/L}(α) is class [2]; primes ramified in Q[y]/(P): [2, 37, 43]; primes of the index of P: [2, 3, 19, 113], inert in L: []
+control, d = 43, q = 37: the other Selmer classes as ξ₁ give fields inside Q[y]/(P): [False, False]; P + 1 has 0 quadratic factors over F
+base, d = 43, q = 37, class 4n ≡ 1 (mod 8), (−n/q) = -1: m = 1924, ellrank [0, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 43, q = 37, class 4n ≡ 1 (mod 8), (−n/q) =  1: m = 7844, ellrank [0, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 43, q = 37, class 4n ≡ 5 (mod 8), (−n/q) = -1: m = 2516, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 43, q = 37, class 4n ≡ 5 (mod 8), (−n/q) =  1: m = 148, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 43, q = 37, class m ≡ 3 (mod 8), (−n/q) = -1: m = 851, ellrank [0, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 43, q = 37, class m ≡ 3 (mod 8), (−n/q) =  1: m = 4699, ellrank [0, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 43, q = 37, class m ≡ 7 (mod 8), (−n/q) = -1: m = 6919, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 43, q = 37, class m ≡ 7 (mod 8), (−n/q) =  1: m = 407, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+control, d = 43, q = 37: with κ = 0 the eight base cases fail at 8
+check, d = 43, q = 37: 1013 twists with m ≤ 1000000, 12 s; 2-Selmer rank r₂ + s = 2 at all; s = 2 exactly where κ + count is odd: True; s = 2 at 502 twists
+classes, d = 43, q = 71: 547 twists; −m is a square at 43 and q ∥ m at all; every one of the 547 cell primes to 14029 is inert in L: True
+d = 43, q = 71: L = Q[t]/(t^3 - 1114560*t + 452901456), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 185 family twists with m ≤ 300000, points on 11, Selmer classes seen: [3, 4, 5]; ξ₁ = class 3, the class of a point of E^(−71)
+  F = L(√ξ₁) = x^6 - 2*x^5 + 3*x^4 - 6*x^3 + 3*x^2 - 2*x + 1, class group []; F(S, 2) has a basis of 13 elements, 9 products with square norm
+  the fit: 126 primes n = p of the cell with m ≤ 300000, plus the primes [] with their twists, two equations each, one per prime of F over p; symbol matrix of rank 6 (constant column included), the rank at all 745 cell primes ≤ 20000; 16 solutions, 8 distinct fields F(√α)
+    conductor of norm 9320809 = [43, 71], real places [0, 0], κ = 0
+    conductor of norm 9320809 = [43, 71], real places [0, 0], κ = 0
+    conductor of norm 9320809 = [43, 71], real places [1, 1], κ = 0
+    conductor of norm 9320809 = [43, 71], real places [1, 1], κ = 0
+    conductor of norm 9544508416 = [2, 43, 71], real places [0, 0], κ = 0
+    conductor of norm 9544508416 = [2, 43, 71], real places [0, 0], κ = 0
+    conductor of norm 9544508416 = [2, 43, 71], real places [1, 1], κ = 0
+    conductor of norm 9544508416 = [2, 43, 71], real places [1, 1], κ = 0
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [2] and at ∞ (True); κ = 0
+  8 of the 8 fields satisfy the law at all 185 twists and have no index prime inert in L; failures of the others: []
+  P_{43,71} = y^12 - 4*y^11 - 11*y^10 + 58*y^9 + 26*y^8 - 288*y^7 + 53*y^6 + 594*y^5 - 460*y^4 + 814*y^3 - 1263*y^2 - 1880*y + 3089, conductor of norm 9320809 = [43, 71], real places [0, 0]; least conductor of those
+  the 8 fields split alike at the first 195 primes of the cell: 1560 of 1560
+  the law at the 185 twists with m ≤ 300000: failures 0; composite, held out: 58, n = 1, held out: 1, prime, fit: 126
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 101 of 185 twists; time 3 s
+selmer, d = 43, q = 71: L(S, 2) has rank 7 (class group [], certified: True); 7 nonzero classes with square norm; trivial at 2, 43, 71 and ∞: 0; quadratic fields unramified outside S and split at 2, 43, 71 and ∞: 0
+  class 4n ≡ 1 (mod 8), (−n/q) = -1, m = 29252: local images of dimension 1, 1, 1 at 2, 43, 71; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class 4n ≡ 1 (mod 8), (−n/q) =  1, m = 6532: local images of dimension 1, 1, 1 at 2, 43, 71; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class 4n ≡ 5 (mod 8), (−n/q) = -1, m = 23572: local images of dimension 1, 1, 1 at 2, 43, 71; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class 4n ≡ 5 (mod 8), (−n/q) =  1, m = 3124: local images of dimension 1, 1, 1 at 2, 43, 71; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class m ≡ 3 (mod 8), (−n/q) = -1, m = 7171: local images of dimension 1, 1, 1 at 2, 43, 71; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class m ≡ 3 (mod 8), (−n/q) =  1, m = 923: local images of dimension 1, 1, 1 at 2, 43, 71; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class m ≡ 7 (mod 8), (−n/q) = -1, m = 71: local images of dimension 1, 1, 1 at 2, 43, 71; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+  class m ≡ 7 (mod 8), (−n/q) =  1, m = 1207: local images of dimension 1, 1, 1 at 2, 43, 71; the Selmer group has 3 nonzero classes, indices [3, 4, 5]
+control, d = 43, q = 71: 3 nonzero classes in H¹(G_{2,43}, V), 1 of the 3 Selmer classes among them
+alpha, d = 43, q = 71: ξ₁ is class 3 of H¹(G_S, V), the only Selmer class with L(√ξ₁) inside Q[y]/(P); P over F has factors of degrees [2, 2, 8]; F(√α)/F has conductor of norm 9320809, primes [43, 71], real places [0, 0]; Q[y]/(P) ≅ F(√α): True; N_{F/L}(α) is class [5]; primes ramified in Q[y]/(P): [2, 43, 71]; primes of the index of P: [3, 43, 71, 870116909], inert in L: []
+control, d = 43, q = 71: the other Selmer classes as ξ₁ give fields inside Q[y]/(P): [False, False]; P + 1 has 0 quadratic factors over F
+base, d = 43, q = 71, class 4n ≡ 1 (mod 8), (−n/q) = -1: m = 29252, ellrank [0, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 43, q = 71, class 4n ≡ 1 (mod 8), (−n/q) =  1: m = 6532, ellrank [0, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 43, q = 71, class 4n ≡ 5 (mod 8), (−n/q) = -1: m = 23572, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+base, d = 43, q = 71, class 4n ≡ 5 (mod 8), (−n/q) =  1: m = 3124, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+base, d = 43, q = 71, class m ≡ 3 (mod 8), (−n/q) = -1: m = 7171, ellrank [2, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 43, q = 71, class m ≡ 3 (mod 8), (−n/q) =  1: m = 923, ellrank [2, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 43, q = 71, class m ≡ 7 (mod 8), (−n/q) = -1: m = 71, ellrank [2, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 43, q = 71, class m ≡ 7 (mod 8), (−n/q) =  1: m = 1207, ellrank [0, 2, 0], count 0, t = 0, κ = t + count = 0
+control, d = 43, q = 71: with κ = 1 the eight base cases fail at 8
+check, d = 43, q = 71: 547 twists with m ≤ 1000000, 8 s; 2-Selmer rank r₂ + s = 2 at all; s = 2 exactly where κ + count is odd: True; s = 2 at 298 twists
+classes, d = 67, q = 41: 850 twists; −m is a square at 67 and q ∥ m at all; every one of the 904 cell primes to 24337 is inert in L: True
+d = 67, q = 41: L = Q[t]/(t^3 - 9551520*t + 11362054032), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 273 family twists with m ≤ 300000, points on 6, Selmer classes seen: [1, 4, 6]; ξ₁ = class 1, the class of a point of E^(−139892)
+  F = L(√ξ₁) = x^6 - 2*x^5 + 5*x^4 + 30*x^3 - 97*x^2 - 66*x - 113, class group []; F(S, 2) has a basis of 11 elements, 7 products with square norm
+  the fit: 205 primes n = p of the cell with m ≤ 300000, plus the primes [] with their twists, two equations each, one per prime of F over p; symbol matrix of rank 5 (constant column included), the rank at all 757 cell primes ≤ 20000; 8 solutions, 4 distinct fields F(√α)
+    conductor of norm 26896 = [2, 41], real places [0, 0], κ = 0
+    conductor of norm 26896 = [2, 41], real places [1, 1], κ = 0
+    conductor of norm 1721344 = [2, 41], real places [0, 0], κ = 0
+    conductor of norm 1721344 = [2, 41], real places [1, 1], κ = 0
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [67] and at ∞ (True); κ = 0
+  4 of the 4 fields satisfy the law at all 273 twists and have no index prime inert in L; failures of the others: []
+  P_{67,41} = y^12 - 4*y^11 - 10*y^10 + 104*y^9 - 603*y^8 + 902*y^7 - 3502*y^6 + 4776*y^5 + 23565*y^4 - 25150*y^3 - 38194*y^2 - 39240*y + 116073, conductor of norm 26896 = [2, 41], real places [0, 0]; least conductor of those
+  the 4 fields split alike at the first 300 primes of the cell: 1200 of 1200
+  the law at the 273 twists with m ≤ 300000: failures 0; composite, held out: 67, n = 1, held out: 1, prime, fit: 205
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 149 of 273 twists; time 3 s
+selmer, d = 67, q = 41: L(S, 2) has rank 7 (class group [], certified: True); 7 nonzero classes with square norm; trivial at 2, 67, 41 and ∞: 0; quadratic fields unramified outside S and split at 2, 67, 41 and ∞: 0
+  class 4n ≡ 1 (mod 8), (−n/q) = -1, m = 2788: local images of dimension 1, 1, 1 at 2, 67, 41; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+  class 4n ≡ 1 (mod 8), (−n/q) =  1, m = 164: local images of dimension 1, 1, 1 at 2, 67, 41; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+  class 4n ≡ 5 (mod 8), (−n/q) = -1, m = 4756: local images of dimension 1, 1, 1 at 2, 67, 41; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+  class 4n ≡ 5 (mod 8), (−n/q) =  1, m = 6068: local images of dimension 1, 1, 1 at 2, 67, 41; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+  class m ≡ 3 (mod 8), (−n/q) = -1, m = 779: local images of dimension 1, 1, 1 at 2, 67, 41; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+  class m ≡ 3 (mod 8), (−n/q) =  1, m = 2419: local images of dimension 1, 1, 1 at 2, 67, 41; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+  class m ≡ 7 (mod 8), (−n/q) = -1, m = 1927: local images of dimension 1, 1, 1 at 2, 67, 41; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+  class m ≡ 7 (mod 8), (−n/q) =  1, m = 943: local images of dimension 1, 1, 1 at 2, 67, 41; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+control, d = 67, q = 41: 3 nonzero classes in H¹(G_{2,67}, V), 1 of the 3 Selmer classes among them
+alpha, d = 67, q = 41: ξ₁ is class 1 of H¹(G_S, V), the only Selmer class with L(√ξ₁) inside Q[y]/(P); P over F has factors of degrees [2, 2, 8]; F(√α)/F has conductor of norm 26896, primes [2, 41], real places [0, 0]; Q[y]/(P) ≅ F(√α): True; N_{F/L}(α) is class [4]; primes ramified in Q[y]/(P): [2, 41, 67]; primes of the index of P: [3, 137, 1109, 74115247, 246403491569], inert in L: []
+control, d = 67, q = 41: the other Selmer classes as ξ₁ give fields inside Q[y]/(P): [False, False]; P + 1 has 0 quadratic factors over F
+base, d = 67, q = 41, class 4n ≡ 1 (mod 8), (−n/q) = -1: m = 2788, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+base, d = 67, q = 41, class 4n ≡ 1 (mod 8), (−n/q) =  1: m = 164, ellrank [0, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 67, q = 41, class 4n ≡ 5 (mod 8), (−n/q) = -1: m = 4756, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+base, d = 67, q = 41, class 4n ≡ 5 (mod 8), (−n/q) =  1: m = 6068, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+base, d = 67, q = 41, class m ≡ 3 (mod 8), (−n/q) = -1: m = 779, ellrank [2, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 67, q = 41, class m ≡ 3 (mod 8), (−n/q) =  1: m = 2419, ellrank [2, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 67, q = 41, class m ≡ 7 (mod 8), (−n/q) = -1: m = 1927, ellrank [0, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 67, q = 41, class m ≡ 7 (mod 8), (−n/q) =  1: m = 943, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+control, d = 67, q = 41: with κ = 1 the eight base cases fail at 8
+check, d = 67, q = 41: 850 twists with m ≤ 1000000, 9 s; 2-Selmer rank r₂ + s = 2 at all; s = 2 exactly where κ + count is odd: True; s = 2 at 439 twists
+classes, d = 67, q = 79: 455 twists; −m is a square at 67 and q ∥ m at all; every one of the 511 cell primes to 12583 is inert in L: True
+d = 67, q = 79: L = Q[t]/(t^3 - 9551520*t + 11362054032), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 161 family twists with m ≤ 300000, points on 4, Selmer classes seen: [0, 2]; ξ₁ = class 0, the class of a point of E^(−1343)
+  F = L(√ξ₁) = x^6 - 2*x^5 - 10*x^4 + 84*x^3 + 300*x^2 - 232*x - 1320, class group []; F(S, 2) has a basis of 12 elements, 8 products with square norm
+  the fit: 124 primes n = p of the cell with m ≤ 300000, plus the primes [] with their twists, two equations each, one per prime of F over p; symbol matrix of rank 5 (constant column included), the rank at all 757 cell primes ≤ 20000; 16 solutions, 8 distinct fields F(√α)
+    conductor of norm 71824 = [2, 67], real places [0, 0], κ = 0
+    conductor of norm 71824 = [2, 67], real places [1, 1], κ = 0
+    conductor of norm 4596736 = [2, 67], real places [0, 0], κ = 0
+    conductor of norm 4596736 = [2, 67], real places [1, 1], κ = 0
+    conductor of norm 28015849 = [67, 79], real places [0, 0], κ = 0
+    conductor of norm 28015849 = [67, 79], real places [1, 1], κ = 0
+    conductor of norm 28688229376 = [2, 67, 79], real places [0, 0], κ = 0
+    conductor of norm 28688229376 = [2, 67, 79], real places [1, 1], κ = 0
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [2, 79] and at ∞ (True); κ = 0
+  8 of the 8 fields satisfy the law at all 161 twists and have no index prime inert in L; failures of the others: []
+  P_{67,79} = y^12 - 2*y^11 - 12*y^10 - 160*y^9 - 65*y^8 + 2036*y^7 + 15560*y^6 + 35768*y^5 - 9177*y^4 - 292838*y^3 - 778600*y^2 - 704724*y - 202095, conductor of norm 71824 = [2, 67], real places [0, 0]; least conductor of those
+  the 8 fields split alike at the first 180 primes of the cell: 1440 of 1440
+  the law at the 161 twists with m ≤ 300000: failures 0; composite, held out: 36, n = 1, held out: 1, prime, fit: 124
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 79 of 161 twists; time 3 s
+selmer, d = 67, q = 79: L(S, 2) has rank 7 (class group [], certified: True); 7 nonzero classes with square norm; trivial at 2, 67, 79 and ∞: 0; quadratic fields unramified outside S and split at 2, 67, 79 and ∞: 0
+  class 4n ≡ 1 (mod 8), (−n/q) = -1, m = 7268: local images of dimension 1, 1, 1 at 2, 67, 79; the Selmer group has 3 nonzero classes, indices [0, 2, 4]
+  class 4n ≡ 1 (mod 8), (−n/q) =  1, m = 14852: local images of dimension 1, 1, 1 at 2, 67, 79; the Selmer group has 3 nonzero classes, indices [0, 2, 4]
+  class 4n ≡ 5 (mod 8), (−n/q) = -1, m = 6004: local images of dimension 1, 1, 1 at 2, 67, 79; the Selmer group has 3 nonzero classes, indices [0, 2, 4]
+  class 4n ≡ 5 (mod 8), (−n/q) =  1, m = 18644: local images of dimension 1, 1, 1 at 2, 67, 79; the Selmer group has 3 nonzero classes, indices [0, 2, 4]
+  class m ≡ 3 (mod 8), (−n/q) = -1, m = 14299: local images of dimension 1, 1, 1 at 2, 67, 79; the Selmer group has 3 nonzero classes, indices [0, 2, 4]
+  class m ≡ 3 (mod 8), (−n/q) =  1, m = 2291: local images of dimension 1, 1, 1 at 2, 67, 79; the Selmer group has 3 nonzero classes, indices [0, 2, 4]
+  class m ≡ 7 (mod 8), (−n/q) = -1, m = 79: local images of dimension 1, 1, 1 at 2, 67, 79; the Selmer group has 3 nonzero classes, indices [0, 2, 4]
+  class m ≡ 7 (mod 8), (−n/q) =  1, m = 1343: local images of dimension 1, 1, 1 at 2, 67, 79; the Selmer group has 3 nonzero classes, indices [0, 2, 4]
+control, d = 67, q = 79: 3 nonzero classes in H¹(G_{2,67}, V), 1 of the 3 Selmer classes among them
+alpha, d = 67, q = 79: ξ₁ is class 0 of H¹(G_S, V), the only Selmer class with L(√ξ₁) inside Q[y]/(P); P over F has factors of degrees [2, 2, 8]; F(√α)/F has conductor of norm 71824, primes [2, 67], real places [0, 0]; Q[y]/(P) ≅ F(√α): True; N_{F/L}(α) is class [2]; primes ramified in Q[y]/(P): [2, 67, 79]; primes of the index of P: [2, 3, 11, 692933, 339198200328879553], inert in L: []
+control, d = 67, q = 79: the other Selmer classes as ξ₁ give fields inside Q[y]/(P): [False, False]; P + 1 has 0 quadratic factors over F
+base, d = 67, q = 79, class 4n ≡ 1 (mod 8), (−n/q) = -1: m = 7268, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+base, d = 67, q = 79, class 4n ≡ 1 (mod 8), (−n/q) =  1: m = 14852, ellrank [0, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 67, q = 79, class 4n ≡ 5 (mod 8), (−n/q) = -1: m = 6004, ellrank [0, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 67, q = 79, class 4n ≡ 5 (mod 8), (−n/q) =  1: m = 18644, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+base, d = 67, q = 79, class m ≡ 3 (mod 8), (−n/q) = -1: m = 14299, ellrank [0, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 67, q = 79, class m ≡ 3 (mod 8), (−n/q) =  1: m = 2291, ellrank [0, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 67, q = 79, class m ≡ 7 (mod 8), (−n/q) = -1: m = 79, ellrank [2, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 67, q = 79, class m ≡ 7 (mod 8), (−n/q) =  1: m = 1343, ellrank [2, 2, 0], count 0, t = 0, κ = t + count = 0
+control, d = 67, q = 79: with κ = 1 the eight base cases fail at 8
+check, d = 67, q = 79: 455 twists with m ≤ 1000000, 8 s; 2-Selmer rank r₂ + s = 2 at all; s = 2 exactly where κ + count is odd: True; s = 2 at 231 twists
+classes, d = 163, q = 11: 2326 twists; −m is a square at 163 and q ∥ m at all; every one of the 2915 cell primes to 90887 is inert in L: True
+d = 163, q = 11: L = Q[t]/(t^3 - 2818048320*t + 57579881513616), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 754 family twists with m ≤ 300000, points on 2, Selmer classes seen: [0]; ξ₁ = class 0, the class of a point of E^(−6347)
+  F = L(√ξ₁) = x^6 - 2*x^5 + x^4 - 3*x^2 + 8*x + 5, class group []; F(S, 2) has a basis of 13 elements, 9 products with square norm
+  the fit: 643 primes n = p of the cell with m ≤ 300000, plus the primes [] with their twists, two equations each, one per prime of F over p; symbol matrix of rank 6 (constant column included), the rank at all 749 cell primes ≤ 20000; 16 solutions, 8 distinct fields F(√α)
+    conductor of norm 51437584 = [2, 11, 163], real places [0, 0], κ = 0
+    conductor of norm 51437584 = [2, 11, 163], real places [0, 0], κ = 0
+    conductor of norm 51437584 = [2, 11, 163], real places [1, 1], κ = 0
+    conductor of norm 51437584 = [2, 11, 163], real places [1, 1], κ = 0
+    conductor of norm 3292005376 = [2, 11, 163], real places [0, 0], κ = 0
+    conductor of norm 3292005376 = [2, 11, 163], real places [0, 0], κ = 0
+    conductor of norm 3292005376 = [2, 11, 163], real places [1, 1], κ = 0
+    conductor of norm 3292005376 = [2, 11, 163], real places [1, 1], κ = 0
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [] and at ∞ (True); κ = 0
+  8 of the 8 fields satisfy the law at all 754 twists and have no index prime inert in L; failures of the others: []
+  P_{163,11} = y^12 - 2*y^11 - 38*y^10 + 74*y^9 + 488*y^8 - 1132*y^7 - 2512*y^6 + 8356*y^5 + 3096*y^4 - 35860*y^3 - 9056*y^2 + 50656*y + 33724, conductor of norm 51437584 = [2, 11, 163], real places [0, 0]; least conductor of those
+  the 8 fields split alike at the first 300 primes of the cell: 2400 of 2400
+  the law at the 754 twists with m ≤ 300000: failures 0; composite, held out: 110, n = 1, held out: 1, prime, fit: 643
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 366 of 754 twists; time 8 s
+selmer, d = 163, q = 11: L(S, 2) has rank 7 (class group [], certified: True); 7 nonzero classes with square norm; trivial at 2, 163, 11 and ∞: 0; quadratic fields unramified outside S and split at 2, 163, 11 and ∞: 0
+  class 4n ≡ 1 (mod 8), (−n/q) = -1, m = 11044: local images of dimension 1, 1, 1 at 2, 163, 11; the Selmer group has 3 nonzero classes, indices [0, 5, 6]
+  class 4n ≡ 1 (mod 8), (−n/q) =  1, m = 1892: local images of dimension 1, 1, 1 at 2, 163, 11; the Selmer group has 3 nonzero classes, indices [0, 5, 6]
+  class 4n ≡ 5 (mod 8), (−n/q) = -1, m = 2068: local images of dimension 1, 1, 1 at 2, 163, 11; the Selmer group has 3 nonzero classes, indices [0, 5, 6]
+  class 4n ≡ 5 (mod 8), (−n/q) =  1, m = 6644: local images of dimension 1, 1, 1 at 2, 163, 11; the Selmer group has 3 nonzero classes, indices [0, 5, 6]
+  class m ≡ 3 (mod 8), (−n/q) = -1, m = 11: local images of dimension 1, 1, 1 at 2, 163, 11; the Selmer group has 3 nonzero classes, indices [0, 5, 6]
+  class m ≡ 3 (mod 8), (−n/q) =  1, m = 451: local images of dimension 1, 1, 1 at 2, 163, 11; the Selmer group has 3 nonzero classes, indices [0, 5, 6]
+  class m ≡ 7 (mod 8), (−n/q) = -1, m = 583: local images of dimension 1, 1, 1 at 2, 163, 11; the Selmer group has 3 nonzero classes, indices [0, 5, 6]
+  class m ≡ 7 (mod 8), (−n/q) =  1, m = 671: local images of dimension 1, 1, 1 at 2, 163, 11; the Selmer group has 3 nonzero classes, indices [0, 5, 6]
+control, d = 163, q = 11: 3 nonzero classes in H¹(G_{2,163}, V), 1 of the 3 Selmer classes among them
+alpha, d = 163, q = 11: ξ₁ is class 0 of H¹(G_S, V), the only Selmer class with L(√ξ₁) inside Q[y]/(P); P over F has factors of degrees [2, 2, 8]; F(√α)/F has conductor of norm 51437584, primes [2, 11, 163], real places [0, 0]; Q[y]/(P) ≅ F(√α): True; N_{F/L}(α) is class [6]; primes ramified in Q[y]/(P): [2, 11, 163]; primes of the index of P: [2, 5, 11, 23, 149, 9048059251859], inert in L: []
+control, d = 163, q = 11: the other Selmer classes as ξ₁ give fields inside Q[y]/(P): [False, False]; P + 1 has 0 quadratic factors over F
+base, d = 163, q = 11, class 4n ≡ 1 (mod 8), (−n/q) = -1: m = 11044, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+base, d = 163, q = 11, class 4n ≡ 1 (mod 8), (−n/q) =  1: m = 1892, ellrank [0, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 163, q = 11, class 4n ≡ 5 (mod 8), (−n/q) = -1: m = 2068, ellrank [0, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 163, q = 11, class 4n ≡ 5 (mod 8), (−n/q) =  1: m = 6644, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+base, d = 163, q = 11, class m ≡ 3 (mod 8), (−n/q) = -1: m = 11, ellrank [0, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 163, q = 11, class m ≡ 3 (mod 8), (−n/q) =  1: m = 451, ellrank [0, 2, 0], count 0, t = 0, κ = t + count = 0
+base, d = 163, q = 11, class m ≡ 7 (mod 8), (−n/q) = -1: m = 583, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+base, d = 163, q = 11, class m ≡ 7 (mod 8), (−n/q) =  1: m = 671, ellrank [0, 0, 2], count 1, t = 1, κ = t + count = 0
+control, d = 163, q = 11: with κ = 1 the eight base cases fail at 8
+check, d = 163, q = 11: 2326 twists with m ≤ 1000000, 24 s; 2-Selmer rank r₂ + s = 2 at all; s = 2 exactly where κ + count is odd: True; s = 2 at 1167 twists
+classes, d = 163, q = 23: 1156 twists; −m is a square at 163 and q ∥ m at all; every one of the 1524 cell primes to 43451 is inert in L: True
+d = 163, q = 23: L = Q[t]/(t^3 - 2818048320*t + 57579881513616), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 374 family twists with m ≤ 300000, points on 0, Selmer classes seen: [1, 4, 6]; ξ₁ = class 1, the first Selmer class by the local images, as no twist to the bound has a point
+  F = L(√ξ₁) = x^6 - 2*x^5 + x^4 - 3*x^2 + 8*x + 5, class group []; F(S, 2) has a basis of 13 elements, 9 products with square norm
+  the fit: 330 primes n = p of the cell with m ≤ 300000, plus the primes [] with their twists, two equations each, one per prime of F over p; symbol matrix of rank 6 (constant column included), the rank at all 749 cell primes ≤ 20000; 16 solutions, 8 distinct fields F(√α)
+    conductor of norm 224880016 = [2, 23, 163], real places [0, 0], κ = 1
+    conductor of norm 224880016 = [2, 23, 163], real places [0, 0], κ = 1
+    conductor of norm 224880016 = [2, 23, 163], real places [1, 1], κ = 1
+    conductor of norm 224880016 = [2, 23, 163], real places [1, 1], κ = 1
+    conductor of norm 14392321024 = [2, 23, 163], real places [0, 0], κ = 1
+    conductor of norm 14392321024 = [2, 23, 163], real places [0, 0], κ = 1
+    conductor of norm 14392321024 = [2, 23, 163], real places [1, 1], κ = 1
+    conductor of norm 14392321024 = [2, 23, 163], real places [1, 1], κ = 1
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [] and at ∞ (True); κ = 1
+  8 of the 8 fields satisfy the law at all 374 twists and have no index prime inert in L; failures of the others: []
+  P_{163,23} = y^12 - 2*y^11 - 40*y^10 + 96*y^9 + 930*y^8 - 1192*y^7 - 11332*y^6 + 9792*y^5 + 87660*y^4 - 98096*y^3 - 263856*y^2 + 369360*y - 15800, conductor of norm 224880016 = [2, 23, 163], real places [0, 0]; least conductor of those
+  the 8 fields split alike at the first 300 primes of the cell: 2400 of 2400
+  the law at the 374 twists with m ≤ 300000: failures 0; composite, held out: 43, n = 1, held out: 1, prime, fit: 330
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 192 of 374 twists; time 5 s
+selmer, d = 163, q = 23: L(S, 2) has rank 7 (class group [], certified: True); 7 nonzero classes with square norm; trivial at 2, 163, 23 and ∞: 0; quadratic fields unramified outside S and split at 2, 163, 23 and ∞: 0
+  class 4n ≡ 1 (mod 8), (−n/q) = -1, m = 4324: local images of dimension 1, 1, 1 at 2, 163, 23; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+  class 4n ≡ 1 (mod 8), (−n/q) =  1, m = 33764: local images of dimension 1, 1, 1 at 2, 163, 23; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+  class 4n ≡ 5 (mod 8), (−n/q) = -1, m = 12052: local images of dimension 1, 1, 1 at 2, 163, 23; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+  class 4n ≡ 5 (mod 8), (−n/q) =  1, m = 3956: local images of dimension 1, 1, 1 at 2, 163, 23; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+  class m ≡ 3 (mod 8), (−n/q) = -1, m = 3979: local images of dimension 1, 1, 1 at 2, 163, 23; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+  class m ≡ 3 (mod 8), (−n/q) =  1, m = 1219: local images of dimension 1, 1, 1 at 2, 163, 23; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+  class m ≡ 7 (mod 8), (−n/q) = -1, m = 23: local images of dimension 1, 1, 1 at 2, 163, 23; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+  class m ≡ 7 (mod 8), (−n/q) =  1, m = 2231: local images of dimension 1, 1, 1 at 2, 163, 23; the Selmer group has 3 nonzero classes, indices [1, 4, 6]
+control, d = 163, q = 23: 3 nonzero classes in H¹(G_{2,163}, V), 1 of the 3 Selmer classes among them
+alpha, d = 163, q = 23: ξ₁ is class 1 of H¹(G_S, V), the only Selmer class with L(√ξ₁) inside Q[y]/(P); P over F has factors of degrees [2, 2, 8]; F(√α)/F has conductor of norm 224880016, primes [2, 23, 163], real places [0, 0]; Q[y]/(P) ≅ F(√α): True; N_{F/L}(α) is class [4]; primes ramified in Q[y]/(P): [2, 23, 163]; primes of the index of P: [2, 5, 11, 1871, 96953, 10784543250623], inert in L: []
+control, d = 163, q = 23: the other Selmer classes as ξ₁ give fields inside Q[y]/(P): [False, False]; P + 1 has 0 quadratic factors over F
+base, d = 163, q = 23, class 4n ≡ 1 (mod 8), (−n/q) = -1: m = 4324, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 163, q = 23, class 4n ≡ 1 (mod 8), (−n/q) =  1: m = 33764, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 163, q = 23, class 4n ≡ 5 (mod 8), (−n/q) = -1: m = 12052, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 163, q = 23, class 4n ≡ 5 (mod 8), (−n/q) =  1: m = 3956, ellrank [0, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 163, q = 23, class m ≡ 3 (mod 8), (−n/q) = -1: m = 3979, ellrank [0, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 163, q = 23, class m ≡ 3 (mod 8), (−n/q) =  1: m = 1219, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 163, q = 23, class m ≡ 7 (mod 8), (−n/q) = -1: m = 23, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 163, q = 23, class m ≡ 7 (mod 8), (−n/q) =  1: m = 2231, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+control, d = 163, q = 23: with κ = 0 the eight base cases fail at 8
+check, d = 163, q = 23: 1156 twists with m ≤ 1000000, 13 s; 2-Selmer rank r₂ + s = 2 at all; s = 2 exactly where κ + count is odd: True; s = 2 at 591 twists
