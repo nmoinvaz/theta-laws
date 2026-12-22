@@ -35,3 +35,4 @@
 - D_0 = Dq' ~ -n p1: class at 2 = class of D (q' = 1 mod 8). All four classes at 2 have lambda_2 = lambda_2(E) (inert_257 base step).
 - Plan: inert_258.py = finite steps per q in workers (phi_q, S^(q), x^(q) symbols), pairs vs ellrank, n-test, v0 pairs to q<=500 at 43,163, controls.
 ## 20:36 UTC inert_258.py written & works at d=11,163 small; fixing control for a=2 (dE control gives 0 failures?)
+## 20:47 UTC inert_258.py full run started -> work/run258b/all.txt (then copy to results/inert_258.txt). small-range runs all passed (work/run258/*.txt). Next: proof page work/inert-258.md, then 259 data (s).

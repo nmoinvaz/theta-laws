@@ -45,7 +45,7 @@ from inert_257 import CLASSES, arith_step, inert_primes, kummer_class, local_ste
 from inert_weighted import CURVES
 
 DS = (11, 19, 43, 67, 163)
-BOUNDS = {11: (400, 0), 19: (400, 0), 67: (400, 0), 43: (400, 3000), 163: (400, 3000)}
+BOUNDS = {11: (400, 0), 19: (400, 0), 67: (400, 0), 43: (300, 1000), 163: (300, 1000)}
 QN = 100
 _st = {}
 
@@ -264,7 +264,11 @@ def run_d(d, workers, t0):
               flush=True)
         assert not bad
         r4 = [p for p in pairs if got[fund(p[0] * p[1])][1] + got[fund(p[0] * p[1])][2] == 4]
-        print(f"rank 4, d = {d}: {len(r4)} pairs, s = {[(p, got[fund(p[0] * p[1])][2]) for p in r4]}", flush=True)
+        hs = {}
+        for p in r4:
+            hs[got[fund(p[0] * p[1])][2]] = hs.get(got[fund(p[0] * p[1])][2], 0) + 1
+        print(f"rank 4, d = {d}: {len(r4)} pairs, all with φ = 0 at both primes; by s: {sorted(hs.items())}; those with "
+              f"q2 ≤ 300, (q1, q2, s): {[(*p, got[fund(p[0] * p[1])][2]) for p in r4 if p[1] <= 300]}", flush=True)
         sym_bad = [p for p in pairs if pred[p][1] == 0 and pred[p][2] is None]
         assert not sym_bad
         npairs = [p for p in pairs if p[1] <= QN] + r4
