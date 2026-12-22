@@ -47,6 +47,8 @@ $`4n^2fz + n^2e = n^2e + 2f(\beta + i)`$ has norm $`(n^2e + 2f\beta)^2 + 4f^2 = 
 
 Mod $`\pi_p`$, $`\beta \equiv i`$ and $`n \equiv 0`$, so $`\pm\bar\pi_n^2 \equiv 4fi`$. $`\bar\pi_n`$ is prime to $`\pi_p`$, and $`-1 = i^2`$, so $`(4fi/\pi_p)_2 = 1`$ for the quadratic symbol mod $`\pi_p`$. As $`\mathbb Z[i]/\pi_p = \mathbb F_p`$, $`(f/p) = (i/\pi_p)_2 = (-1)^{(p-1)/4} = (2/p)`$. ∎
 
+[TwistPhase.lean](../lean/ThetaLaws/Congruent/TwistPhase.lean) formalizes Lemma M at every $`\beta`$ with $`\nu\bar\pi_n^2 = \beta + i`$: $`N(\nu)n^2 = \beta^2 + 1`$, $`\det M = n^2`$, $`Mz = -\bar z`$, $`4n^2fz + n^2e = \pm\bar\pi_n^2`$, and at each prime divisor of $`\pi_n`$ the two symbols $`(f/p) = (2/p)`$ and $`(2f/p) = 1`$. It also formalizes the sign step of Corollary F, $`\prod_{p \mid n_1} (-\chi_p(-1))\, ((n/p)/p) = (-1)^{\omega(n_1)} (n_2/n_1)`$, by reciprocity in pairs. The laws of the Jacobi symbol are a hypothesis, as in the other modules of [Congruent.lean](../lean/ThetaLaws/Congruent.lean), with models at $`n = 5`$, 13 and 65.
+
 ## Lemma A
 
 At every even primitive $`\varphi`$ mod $`n`$ and every $`\tau`$ in the upper half plane,

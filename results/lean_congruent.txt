@@ -2,7 +2,7 @@
 
 Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Each module elaborated on its own,
 `cd lean && lake env lean ThetaLaws/Congruent/<Module>.lean`, one at a time, on an M5 with 10 cores, at load
-average 7.61 4.77 3.97, Law16 at 5.14 4.46 4.03, Symbols and Law3Sym at 2.50 2.39 2.59, Law34 at 1.89 2.40 2.59, Law910 at 1.84 2.17 2.39, and Law7 at 6.12 4.21 3.26:
+average 7.61 4.77 3.97, Law16 at 5.14 4.46 4.03, Symbols and Law3Sym at 2.50 2.39 2.59, Law34 at 1.89 2.40 2.59, Law910 at 1.84 2.17 2.39, Law7 at 6.12 4.21 3.26, and TwistPhase at 37.50 64.61 81.54:
 
 | Module | Content | Wall | CPU |
 |---|---|---|---|
@@ -16,7 +16,8 @@ average 7.61 4.77 3.97, Law16 at 5.14 4.46 4.03, Symbols and Law3Sym at 2.50 2.3
 | Law34 | (3) ⇔ (4) at primes: the quartic-symbol identities, odd and even | 0.6 s | 1.0 s |
 | Law910 | (9), (10): the phases over Z[ω], (2f/p) ≡ (-12)^{(p-1)/4}; the third-line identities | 0.9 s | 2.3 s |
 | Law7 | (7): Π_{αβ}/(αβ) from c_{αβ}, odd products, the two-prime sign of Q_n | 0.7 s | 1.2 s |
-| total | | 71 s | 134 s |
+| TwistPhase | (185), (24), (25): Lemma M at every β, (f/n) = (2/n), (2f/n) = 1, the sign (-1)^ω (n_2/n_1) | 13.9 s | 6.2 s |
+| total | | 85 s | 140 s |
 
 No `decide +kernel` checks: the time is in case splits over signs and residues mod 8 and 12. Mutants that flip
 Shimura's sign, the branch of the root, or (-2/p) to (2/p) or (-1/p), that change the sign of δ in γ' of (8),
@@ -26,7 +27,7 @@ the sign of β or of 2bxy in γ of (16), take n ≡ 3 (mod 4), or drop (-1)^m fr
 take (2i/π)₄ for (2i/π)₂, i^{(p-1)/2} for i^{(p-1)/4}, or (2/π)₄ for (-2/π)₄, and mutants of (9) and (10) that
 claim (f/p) = 1, take q² for q̄², (f/p) for (2f/p), q*/q for q/q*, or e for e², and mutants of (7) that take
 P_β^{N(β)} for P_β^{N(α)}, drop (-1)^m or s_β, or take s for s^{(p-1)/2}. `lake build ThetaLaws.Congruent`
-builds all ten modules and the aggregator.
+builds all eleven modules and the aggregator.
 
 #print axioms (lake env lean ThetaLaws/Congruent.lean):
 
@@ -67,3 +68,9 @@ builds all ten modules and the aggregator.
 'ThetaLaws.Congruent.law16_dn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruent.law16_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Congruent.law16_quartic_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruent.twist_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruent.twist_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruent.twist_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Congruent.cross_sym' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Congruent.twist_sign' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Congruent.twist_models' depends on axioms: [propext]
