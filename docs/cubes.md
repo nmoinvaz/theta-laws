@@ -18,7 +18,7 @@ Let $`p \equiv 1 \pmod 9`$ be prime and $`\pi_1 = -(a + b\omega)`$ primary of no
 \end{aligned}
 ```
 
-$`g^2`$ replaces Rosu's $`\pi^{2/3}`$, and $`\omega^{(a+1)/3}`$ replaces her chosen cube root of unity. $`S_p < p/2`$, so (15) fixes the sign of $`t_p`$.
+$`g^2`$ replaces Rosu's $`\pi^{2/3}`$, and $`\omega^{(a+1)/3}`$ replaces her chosen cube root of unity. $`S_p \lt p/2`$, so (15) fixes the sign of $`t_p`$.
 
 - In (21), $`R'_p = \sum_r (r/\pi_1)_3\, \theta_r/\theta_0`$ takes the conjugate character, and $`S'_p`$ is the analytic order of Ш of $`x^3 + y^3 = p^2`$. $`t'_p`$ is RVZ's integer $`R_{\mathcal{A}}`$ at an ideal of norm $`p^2`$ (their Remark 2).
 - $`\varepsilon = \pm 1`$ with $`\varepsilon\, \pi_1 \equiv \omega^k`$ or $`\omega^k (1 + 2\omega) \pmod 4`$ for some $`k`$.
@@ -133,10 +133,10 @@ and $`T_{\psi^5} = x - y\sqrt3`$.
 
 ## Every order
 
-(184) and (194) are cases of one law at every order. Let $`n`$, $`\bar\pi_p`$, $`b'`$, $`U_\psi`$ and $`c`$ be as there. At each $`p \mid n`$ let $`g_p`$ be a primitive root with $`g_p^{(p-1)/6} \equiv -w_1^2 \pmod p`$ and $`\chi_p(g_p) = e^{2\pi i/(p-1)}`$, so that $`\chi_p^{(p-1)/6} = (\cdot/\pi_p)_6`$. Let $`\psi = \prod_p \psi_p`$ with $`\psi_p = \chi_p^{(p-1)a_p/m_p}`$ of order $`m_p > 1`$, and $`m = \mathrm{lcm}(m_p) \nmid 6`$. Let $`G`$ be the $`h \bmod m`$ prime to $`m`$, with $`h \equiv 1 \pmod 3`$ when $`3 \mid m`$. The $`\psi^h`$, $`h \in G`$, are the conjugates of $`\psi`$ over $`\mathbb Q(\omega)`$, and:
+(184) and (194) are cases of one law at every order. Let $`n`$, $`\bar\pi_p`$, $`b'`$, $`U_\psi`$ and $`c`$ be as there. At each $`p \mid n`$ let $`g_p`$ be a primitive root with $`g_p^{(p-1)/6} \equiv -w_1^2 \pmod p`$ and $`\chi_p(g_p) = e^{2\pi i/(p-1)}`$, so that $`\chi_p^{(p-1)/6} = (\cdot/\pi_p)_6`$. Let $`\psi = \prod_p \psi_p`$ with $`\psi_p = \chi_p^{(p-1)a_p/m_p}`$ of order $`m_p \gt 1`$, and $`m = \mathrm{lcm}(m_p) \nmid 6`$. Let $`G`$ be the $`h \bmod m`$ prime to $`m`$, with $`h \equiv 1 \pmod 3`$ when $`3 \mid m`$. The $`\psi^h`$, $`h \in G`$, are the conjugates of $`\psi`$ over $`\mathbb Q(\omega)`$, and:
 
 ```math
-\text{(196)}\quad \prod_{h \in G} U_{\psi^h}^6 = \varepsilon_\psi\, c^{3\lvert G \rvert} S^3 \prod_{p \mid n} \bar\pi_p^{f_p}, \qquad f_p = 6 \sum_{h \in G} \Bigl\langle \frac{a_p h}{m_p} \Bigr\rangle, \qquad S \in \mathbb Z_{>0}
+\text{(196)}\quad \prod_{h \in G} U_{\psi^h}^6 = \varepsilon_\psi\, c^{3\lvert G \rvert} S^3 \prod_{p \mid n} \bar\pi_p^{f_p}, \qquad f_p = 6 \sum_{h \in G} \Bigl\langle \frac{a_p h}{m_p} \Bigr\rangle, \qquad S \in \mathbb Z_{\gt 0}
 ```
 
 with $`\langle \cdot \rangle`$ the fractional part.
@@ -145,11 +145,11 @@ with $`\langle \cdot \rangle`$ the fractional part.
 - $`\lvert G \rvert`$ is odd exactly when $`m`$ is $`3^k`$ or $`2 \cdot 3^k`$. There $`\varepsilon_\psi`$ is that of (184), with $`n_1`$ the product of the $`p`$ where $`\psi_p`$ has even order, and $`n_2 = n/n_1`$. At a prime it is $`-1`$ at order $`9, 27, 81, \ldots`$, and $`\lambda_p`$ at order $`18, 54, 162, \ldots`$.
 - At $`m \mid 6`$, $`\lvert G \rvert = 1`$ and this is (184). At $`m = 4`$ and 12 it is (194).
 - $`f_p`$ is a Stickelberger sum, and $`\pi_p`$ never enters.
-- [hexorbits.py](../laws/hexorbits.py) checks it at every prime $`\equiv 1 \pmod 6`$ below 1500 at all 321 orders that occur, up to 1488, and at the 359 $`n < 12{,}000`$ with two primes and four with three at every $`m \le 54`$. That is 16,167 nonzero products, with $`S`$ an integer wherever it is below $`10^9`$ at odd $`\lvert G \rvert`$, and $`B`$ wherever it is below $`10^7`$ at even $`\lvert G \rvert`$: 15,380 in all.
+- [hexorbits.py](../laws/hexorbits.py) checks it at every prime $`\equiv 1 \pmod 6`$ below 1500 at all 321 orders that occur, up to 1488, and at the 359 $`n \lt 12{,}000`$ with two primes and four with three at every $`m \le 54`$. That is 16,167 nonzero products, with $`S`$ an integer wherever it is below $`10^9`$ at odd $`\lvert G \rvert`$, and $`B`$ wherever it is below $`10^7`$ at even $`\lvert G \rvert`$: 15,380 in all.
 - It holds at none with $`\pi_p`$ for $`\bar\pi_p`$, or with the $`f_p`$ of $`\bar\chi_p`$. At odd $`\lvert G \rvert`$ it holds at none with $`\varepsilon_\psi = 1`$, with the symbol turned, or with $`n_1`$ the primes where $`\psi_p`$ has order $`m`$.
 - The $`L`$-values are those of (183) at each $`\psi^h`$. (196) is checked only, and no source found gives it.
 
-The product over all of $`(\mathbb Z/m)^\times`$ is fixed itself, up to sign. At $`3 \nmid m`$ that is the orbit $`G`$, and at $`3 \mid m`$ the two orbits over $`\mathbb Q(\omega)`$ together. With $`\bar\Pi = \prod_p \bar\pi_p`$, at every $`m > 2`$, $`m = 3`$ and 6 included:
+The product over all of $`(\mathbb Z/m)^\times`$ is fixed itself, up to sign. At $`3 \nmid m`$ that is the orbit $`G`$, and at $`3 \mid m`$ the two orbits over $`\mathbb Q(\omega)`$ together. With $`\bar\Pi = \prod_p \bar\pi_p`$, at every $`m \gt 2`$, $`m = 3`$ and 6 included:
 
 ```math
 \text{(198)}\quad \prod_{h \in (\mathbb Z/m)^\times} U_{\psi^h} = T\, (c\, \bar\Pi)^{\varphi(m)/2}, \qquad T \in \mathbb Z
@@ -157,6 +157,6 @@ The product over all of $`(\mathbb Z/m)^\times`$ is fixed itself, up to sign. At
 
 - At $`3 \nmid m`$, every $`f_p = 3\lvert G \rvert`$ and $`T^2`$ is the $`S`$ of (196). At $`m = 4`$, $`T`$ is the $`T_\psi`$ of (194). The sign of $`T`$ is $`+`$ at about half the values.
 - At $`3 \mid m`$ the product over one orbit is a real number times a cube root of unity. No cubic residue symbol of a small element, of $`w_1`$, or of the coordinates of $`\pi_p`$ fixes which root.
-- [hexorbits.py](../laws/hexorbits.py) checks it on the range of (196), at $`m = 3`$ and 6 too: 8,007 products, 5,395 of them at $`3 \mid m`$, with $`T`$ an integer at the 7,142 where $`\lvert T \rvert < 10^7`$. With $`\Pi`$ for $`\bar\Pi`$ the quotient is never real.
+- [hexorbits.py](../laws/hexorbits.py) checks it on the range of (196), at $`m = 3`$ and 6 too: 8,007 products, 5,395 of them at $`3 \mid m`$, with $`T`$ an integer at the 7,142 where $`\lvert T \rvert \lt 10^7`$. With $`\Pi`$ for $`\bar\Pi`$ the quotient is never real.
 - (198) is checked only, and no source found gives it. It is the analog of (197) over $`\mathbb Q(\sqrt{-3})`$, with no root of unity. (201) on [pairs.md](pairs.md) puts each pair $`U_\psi U_{\bar\psi}/(c \bar\Pi)`$ in $`\mathbb Z[\zeta_m]^+`$, with $`T`$ its norm.
 

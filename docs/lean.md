@@ -223,7 +223,7 @@ Where the formal statements are weaker:
 
 | Law | Step | Status | Hypotheses |
 |---|---|---|---|
-| (59)–(61) at inert $`p`$ | the arithmetic of [inert-p.md](../proofs/inert-p.md): the weights $`r_e = k_{e'}`$, $`e \mapsto -pe`$ without fixed points, $`\sum_e (r_e - 1) = (p^2 - 1)f/2`$, coverage exactly at $`p > 2n`$ and, for Rubin's Theorem 4 alone, $`p > 3n`$, the estimates of Lemma R and the exponents of Theorem R | formalized, at every prime $`p \ge 5`$ and every $`n`$ | none; Rubin's theorems are not formalized |
+| (59)–(61) at inert $`p`$ | the arithmetic of [inert-p.md](../proofs/inert-p.md): the weights $`r_e = k_{e'}`$, $`e \mapsto -pe`$ without fixed points, $`\sum_e (r_e - 1) = (p^2 - 1)f/2`$, coverage exactly at $`p \gt 2n`$ and, for Rubin's Theorem 4 alone, $`p \gt 3n`$, the estimates of Lemma R and the exponents of Theorem R | formalized, at every prime $`p \ge 5`$ and every $`n`$ | none; Rubin's theorems are not formalized |
 | (134), (135), (137) | Lemma 2 and Theorem 1 of [weights-2-adic.md](../proofs/weights-2-adic.md) | formalized with hypotheses | Hida–Tilouine Theorem 5.1, (5.6a) and Lemmas 0 and 1, as the inclusion–exclusion they give |
 | (137) | Lemmas 0, 3 and E, and the units $`\bar\alpha(1 - \alpha) \bmod 8`$ | formalized | the table of (123), entered |
 | (137), each $`F_j`$ reached | Proposition R of [weights-2-adic.md](../proofs/weights-2-adic.md): one prime per class with $`\rho = 0`$ and $`m = 0`$, checked by computation, and Theorem 1 at an exact level | formalized with hypotheses | Lemma 11's matrix of local conditions at every unit, the cited theorems of (123), the trace of a quadratic twist at 2, Lemma 3, and Hida–Tilouine as above |

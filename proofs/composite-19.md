@@ -55,7 +55,7 @@ T_u = \sum_{k \equiv ul\ (n)} e^{\pi i (k^2 \tau - l^2 \bar\tau)}, \qquad S(v) =
 
 The last equality holds as $`\mathbb Z[\sqrt{-3}] = 2O_K \cup (1 + 2O_K)`$, with $`a + c`$ even on $`2O_K`$ and odd on $`1 + 2O_K`$. The terms that share a prime with $`n`$ cancel as above, so $`L(E^{(-1)} \otimes \varphi, 1) = \sum_u \varphi(u)\, E^{(-1)}(\mathfrak b_u)`$ and $`|\theta_\varphi(\tau/2)|^2 = \sum_u \varphi(u)\, T_u`$.
 
-**Expansion.** $`\beta = A + B\omega`$ with $`A = mj + kn'x`$ and $`B = kn'`$. As $`m \equiv n' \equiv 1 \pmod 6`$ and $`x \equiv 2 \pmod 3`$, $`\beta`$ is primary exactly when $`k`$ is even and $`j \equiv 1 \pmod 6`$. Then $`N\beta \equiv 1 - B \pmod 4`$, so the weight is $`(-1)^{k/2}`$. Put $`k = 2\kappa`$, so $`\beta = m(j + 2\kappa z)`$. Pairing $`\kappa`$ with $`-\kappa`$, Lipschitz's formula gives, for $`\kappa > 0`$,
+**Expansion.** $`\beta = A + B\omega`$ with $`A = mj + kn'x`$ and $`B = kn'`$. As $`m \equiv n' \equiv 1 \pmod 6`$ and $`x \equiv 2 \pmod 3`$, $`\beta`$ is primary exactly when $`k`$ is even and $`j \equiv 1 \pmod 6`$. Then $`N\beta \equiv 1 - B \pmod 4`$, so the weight is $`(-1)^{k/2}`$. Put $`k = 2\kappa`$, so $`\beta = m(j + 2\kappa z)`$. Pairing $`\kappa`$ with $`-\kappa`$, Lipschitz's formula gives, for $`\kappa \gt 0`$,
 
 ```math
 \sum_{j \equiv 1\ (6)} \Bigl(\frac{1}{j + 2\kappa z} + \frac{1}{j - 2\kappa z}\Bigr) = \frac{\pi}{\sqrt3} \sum_{r \ge 1} \psi(r)\, e^{2\pi i r\kappa z/3}, \qquad \psi(r) = \frac{2}{\sqrt3} \sin\frac{\pi r}{3} = (-1)^{r+1} \chi_{-3}(r).
@@ -97,7 +97,7 @@ With lines cut by $`\gcd(u - 1, N)`$, the same proof gives (181) at every odd co
 
 **$`\varphi = (\cdot/n)`$.** As above, $`\varphi(\bar\beta/\beta \bmod q) = (N\beta/n)`$. At $`n \equiv 1 \pmod 4`$ this is the character of $`\mathbb Q(\sqrt n)`$, so $`E^{(-1)} \otimes \varphi = E^{(-n)}`$, which is $`y^2 = x^3 - n^3`$. At $`n \equiv 3 \pmod 4`$, $`\varphi`$ is odd, and both sides vanish at $`E^{(-1)} \otimes \varphi`$, which is $`y^2 = x^3 + n^3`$.
 
-[hextwist4.py](../laws/hextwist4.py) checks the line at every $`\varphi`$ of 12 values of $`n`$ against PARI, at both classes of $`b`$. It checks each step at every line of 12 values of $`n`$, among them $`n = 1729`$ and 4123 with 774 mixed lines, and $`\varphi = (\cdot/n)`$ against $`L(1)`$ of $`y^2 = x^3 \mp n^3`$ at the 155 squarefree $`n < 1500`$ with every prime $`\equiv 1 \pmod 3`$. Its output is [hextwist4.txt](../results/hextwist4.txt). The finite steps are formalized in [Hex181.lean](../lean/ThetaLaws/Hex181.lean).
+[hextwist4.py](../laws/hextwist4.py) checks the line at every $`\varphi`$ of 12 values of $`n`$ against PARI, at both classes of $`b`$. It checks each step at every line of 12 values of $`n`$, among them $`n = 1729`$ and 4123 with 774 mixed lines, and $`\varphi = (\cdot/n)`$ against $`L(1)`$ of $`y^2 = x^3 \mp n^3`$ at the 155 squarefree $`n \lt 1500`$ with every prime $`\equiv 1 \pmod 3`$. Its output is [hextwist4.txt](../results/hextwist4.txt). The finite steps are formalized in [Hex181.lean](../lean/ThetaLaws/Hex181.lean).
 
 ## Law (182)
 
@@ -165,7 +165,7 @@ With lines cut by $`\gcd(u - 1, N)`$, the same proof gives (182) at every odd co
 
 **$`\varphi = (\cdot/n)`$.** As above, $`\varphi(\bar\beta/\beta \bmod q) = (N\beta/n)`$, and $`\varphi(w) = 1`$. At $`n \equiv 1 \pmod 4`$, $`E^{(4)} \otimes \varphi`$ is $`y^2 = x^3 + 4n^3`$, and at $`n \equiv 3 \pmod 4`$ it is $`y^2 = x^3 - 4n^3`$.
 
-[hexcube4.py](../laws/hexcube4.py) checks the line at every $`\varphi`$ of 12 values of $`n`$ against PARI, $`\vartheta_\varphi(\tau') = 0`$ at $`\varphi(w) = \omega`$, $`L(E^{(16)} \otimes \varphi, 1) = 0`$ at $`\varphi(w) \ne 1`$, and the relation at six primes. It checks each step at every line of 12 values of $`n`$, among them $`n = 1729`$ and 4123 with 774 mixed lines, and $`\varphi = (\cdot/n)`$ against $`L(1)`$ of $`y^2 = x^3 \pm 4n^3`$ at the 155 squarefree $`n < 1500`$ with every prime $`\equiv 1 \pmod 3`$. Its output is [hexcube4.txt](../results/hexcube4.txt). The finite steps are formalized in [Hex182.lean](../lean/ThetaLaws/Hex182.lean).
+[hexcube4.py](../laws/hexcube4.py) checks the line at every $`\varphi`$ of 12 values of $`n`$ against PARI, $`\vartheta_\varphi(\tau') = 0`$ at $`\varphi(w) = \omega`$, $`L(E^{(16)} \otimes \varphi, 1) = 0`$ at $`\varphi(w) \ne 1`$, and the relation at six primes. It checks each step at every line of 12 values of $`n`$, among them $`n = 1729`$ and 4123 with 774 mixed lines, and $`\varphi = (\cdot/n)`$ against $`L(1)`$ of $`y^2 = x^3 \pm 4n^3`$ at the 155 squarefree $`n \lt 1500`$ with every prime $`\equiv 1 \pmod 3`$. Its output is [hexcube4.txt](../results/hexcube4.txt). The finite steps are formalized in [Hex182.lean](../lean/ThetaLaws/Hex182.lean).
 
 ## Law (183)
 
@@ -191,7 +191,7 @@ So $`X_u = 3^{-1/4} (n/m)\, \overline{B(z/3)}`$ and $`Y_u = 3^{-3/4} (n/m)\, \ov
 X_u = \frac{3^{5/4}\, n}{4\pi}\, G_5(\mathfrak b_u), \qquad Y_u = \frac{n}{4\pi \cdot 3^{1/4}} \bigl[H(\mathfrak b_u) - H(\mathfrak b_{-u})\bigr].
 ```
 
-**Summing against $`\varphi`$.** In $`X_u`$ and $`Y_u`$, a $`k`$ with $`g = \gcd(k, n) > 1`$ gives a term that depends on $`u`$ only mod $`n/g`$, and $`\varphi`$ is nontrivial on the kernel. So $`|\theta_\varphi|^2 = \sum_u \varphi(u)\, X_u`$ and $`|\vartheta_\varphi|^2 = \sum_u \varphi(u)\, Y_u`$, and the three cases go as in (20). The sign is that of (20): writing $`x = ny + 3z`$, the sum over $`z \bmod n`$ is $`\varphi(-1)\, g(\varphi)\, g(\bar\varphi) = n`$ by CRT, so $`W = -1`$ at $`\varphi(w_1) = \omega^2`$ and $`W = -\varphi(-1)`$ at $`\varphi(w_1) = \omega`$. ∎
+**Summing against $`\varphi`$.** In $`X_u`$ and $`Y_u`$, a $`k`$ with $`g = \gcd(k, n) \gt 1`$ gives a term that depends on $`u`$ only mod $`n/g`$, and $`\varphi`$ is nontrivial on the kernel. So $`|\theta_\varphi|^2 = \sum_u \varphi(u)\, X_u`$ and $`|\vartheta_\varphi|^2 = \sum_u \varphi(u)\, Y_u`$, and the three cases go as in (20). The sign is that of (20): writing $`x = ny + 3z`$, the sum over $`z \bmod n`$ is $`\varphi(-1)\, g(\varphi)\, g(\bar\varphi) = n`$ by CRT, so $`W = -1`$ at $`\varphi(w_1) = \omega^2`$ and $`W = -\varphi(-1)`$ at $`\varphi(w_1) = \omega`$. ∎
 
 **The relation.** It needs $`\vartheta_\varphi = 0`$ at every $`\varphi`$ with $`\varphi(w_1) = \omega^2`$, imprimitive ones included. $`\vartheta_{r(gk)}`$ at level $`n`$ is $`\vartheta_{r(k)}`$ at level $`n/g`$, at the same $`\tau_R`$, as $`b'`$ meets the conditions mod $`(n/g)^2`$. So by Möbius over $`g \mid n`$, $`\sum_{s \in (\mathbb Z/n)^\times} \vartheta_{us}\, \overline{\vartheta_s}`$ is $`\sum_g \mu(g)\, Y_u`$ at level $`n/g`$. Each level has its per-line identity, and its rotation kills the sum against $`\varphi`$ at $`\varphi(w_1) = \omega^2`$. So $`\sum_r \varphi(r)\, (\vartheta_r + \omega^2 \vartheta_{w_1 r} + \omega\, \vartheta_{w_1^2 r})`$, which is $`3\vartheta_\varphi`$ at $`\varphi(w_1) = \omega^2`$ and 0 otherwise, vanishes for every character, and the relation holds at every $`r`$ prime to $`n`$. ∎
 

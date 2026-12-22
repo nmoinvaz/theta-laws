@@ -43,7 +43,7 @@ over $`\mathbb Q(i)`$, $`\mathbb Q(\sqrt{-2})`$, $`\mathbb Q(\sqrt{-3})`$ and th
 - The $`L`$-values of (24) and (25) are (178) at a quartic $`\varphi`$, and those of (22) and (23) are (20) at a sextic $`\varphi`$.
 - Rodriguez Villegas and Yang's Theorem 3.2 is (176) at $`\varphi = (\cdot/n)`$, and Guo, Ye and Yin's formulas are (178) there.
 - (183) contains (20). At $`\Phi(w_1) = \omega^k`$, $`F \otimes \Phi`$ is $`y^2 = x^3 + 16`$, $`x^3 + 1`$, $`x^3 + 4`$ away from 2, so its first line is that of $`y^2 = x^3 + 16`$ at $`\Phi(w) = 1`$, and its second gives (19) at $`\Phi(w) = \omega^2`$.
-- (179) contains (176), and (180) contains the $`L`$ lines of (19), (158), (177), (178), (181), (182) and (183). (179) holds at 2-power conductors too: as 2 splits in $`\mathbb Q(\sqrt{-7})`$, the twists by characters of 2-power conductor need no new curve, and at $`\Phi = (D/\cdot)`$ it gives $`L(E^{(D)}, 1)`$ at every $`D > 0`$ built from split primes.
+- (179) contains (176), and (180) contains the $`L`$ lines of (19), (158), (177), (178), (181), (182) and (183). (179) holds at 2-power conductors too: as 2 splits in $`\mathbb Q(\sqrt{-7})`$, the twists by characters of 2-power conductor need no new curve, and at $`\Phi = (D/\cdot)`$ it gives $`L(E^{(D)}, 1)`$ at every $`D \gt 0`$ built from split primes.
 - At even $`\varphi`$ in (177), and at odd $`\varphi`$ in the line of $`y^2 = x^3 + x`$, both sides vanish. $`y^2 = x^3 - 2x`$, of rank 1, has every line 0.
 
 ## 2. θ itself, sign included

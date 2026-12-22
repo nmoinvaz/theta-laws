@@ -2,7 +2,7 @@
 
 The statement is on [several-primes.md](../docs/several-primes.md#two-primes), and the notation is on [notation.md](../docs/notation.md). The proof is Hilbert's reciprocity law, which turns (232) into an identity between two bimultiplicative forms at 2, and a finite check of that identity.
 
-Let $`d \in \{7, 11, 19, 43, 67, 163\}`$, $`K = \mathbb Q(\sqrt{-d})`$, and $`E = A(d)`$, whose Grössencharakter is $`\psi((\alpha)) = (2a/d)\, \alpha`$ for $`\alpha = (a + c\sqrt{-d})/2`$ prime to $`2d`$ ([Gross](https://link.springer.com/book/10.1007/BFb0096754)). For a split prime $`p > 3`$, $`\psi(\mathfrak p)`$ is the generator of $`\mathfrak p`$ with $`(2a/d) = 1`$. As $`\alpha \equiv a/2 \pmod{\sqrt{-d}}`$ and $`(4/d) = 1`$, $`(2a/d) = (\alpha/\sqrt{-d})`$, so $`\psi(\mathfrak p)`$ is a square mod $`\sqrt{-d}`$.
+Let $`d \in \{7, 11, 19, 43, 67, 163\}`$, $`K = \mathbb Q(\sqrt{-d})`$, and $`E = A(d)`$, whose Grössencharakter is $`\psi((\alpha)) = (2a/d)\, \alpha`$ for $`\alpha = (a + c\sqrt{-d})/2`$ prime to $`2d`$ ([Gross](https://link.springer.com/book/10.1007/BFb0096754)). For a split prime $`p \gt 3`$, $`\psi(\mathfrak p)`$ is the generator of $`\mathfrak p`$ with $`(2a/d) = 1`$. As $`\alpha \equiv a/2 \pmod{\sqrt{-d}}`$ and $`(4/d) = 1`$, $`(2a/d) = (\alpha/\sqrt{-d})`$, so $`\psi(\mathfrak p)`$ is a square mod $`\sqrt{-d}`$.
 
 **Step 1, the global step.** Let $`\alpha = \psi(\mathfrak p)`$ and $`\beta = \psi(\mathfrak q)`$ for split primes $`p \ne q`$. Write $`(x, y)_v`$ for the quadratic Hilbert symbol of $`K_v`$. At an odd place $`v`$ where $`x`$ is a unit and $`y`$ a uniformizer, $`(x, y)_v = (x/v)`$. At an odd place where both are units it is 1. $`K`$ has no real place. So $`\prod_v (\alpha, \beta)_v = 1`$ gives
 

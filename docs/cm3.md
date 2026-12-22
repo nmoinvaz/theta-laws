@@ -6,7 +6,7 @@ Notation is on [notation.md](notation.md), the setting on [cm.md](cm.md), and $`
 
 ## Twists over Q(√−2)
 
-Let $`K = \mathbb Q(\sqrt{-2})`$, $`\mathcal O = \mathbb Z[\sqrt{-2}]`$, and $`\mathfrak n = \mathfrak p_1 \cdots \mathfrak p_k`$ for distinct split $`p_i > 3`$, $`\mathfrak p_i = (p_i, \sqrt{-2} - r_i) = (\lambda_i)`$, $`\lambda_i = a_i + b_i \sqrt{-2}`$. Let $`k_1`$ and $`k_3`$ count the $`p_i \equiv 1`$ and $`\equiv 3 \pmod 8`$.
+Let $`K = \mathbb Q(\sqrt{-2})`$, $`\mathcal O = \mathbb Z[\sqrt{-2}]`$, and $`\mathfrak n = \mathfrak p_1 \cdots \mathfrak p_k`$ for distinct split $`p_i \gt 3`$, $`\mathfrak p_i = (p_i, \sqrt{-2} - r_i) = (\lambda_i)`$, $`\lambda_i = a_i + b_i \sqrt{-2}`$. Let $`k_1`$ and $`k_3`$ count the $`p_i \equiv 1`$ and $`\equiv 3 \pmod 8`$.
 
 Let $`\varepsilon_E`$ be the character of $`E: y^2 = x^3 + x^2 - 3x + 1`$, so that $`\varepsilon_E(\beta)\beta`$ is its Hecke character, odd, of conductor $`(\sqrt{-2})^5`$. For $`u = 1, -1, \sqrt{-2}, -\sqrt{-2}`$, let $`\varepsilon_u`$ be the even quadratic character mod $`4\sqrt{-2}`$ with $`\varepsilon_u(\lambda) = (u/\mathfrak p)`$ at every split $`\mathfrak p = (\lambda)`$. Let $`\varepsilon = \varepsilon_u`$ where $`k_3`$ is odd and $`\varepsilon = \varepsilon_E \varepsilon_u`$ where it is even. Then $`\varphi_u((\beta)) = \varepsilon(\beta)(\beta/\mathfrak n)\, \beta`$ is a Hecke character of conductor $`(\sqrt{-2})^t \mathfrak n`$, and
 

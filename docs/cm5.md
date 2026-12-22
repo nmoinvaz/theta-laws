@@ -38,7 +38,7 @@ at every $`D`$ checked, $`L(\psi_D, 1) = 0`$ included in (127).
 
 - $`2^{t_j}`$ is the Tamagawa number at $`\pi_j`$, so $`f`$ is the 2-part of $`\prod c_v / \lvert E_D(K)_{\mathrm{tors}} \rvert^2`$ with $`k`$ for the model. (126) says $`\lvert Ш(E_D/K)[2^\infty] \rvert = 2^{v-f}`$ is a square, at least $`2^{2\lfloor \sigma/2 \rfloor}`$, and 1 exactly where $`\sigma = 1`$, the least $`\sigma`$.
 - $`\sigma`$ is even at many nonzero values. $`Ш[(1+i)^\infty]`$ can be $`\mathcal O/(1+i)^{2s}`$, of square order with $`\dim Ш[1+i] = 1`$, so the bound is $`2\lfloor \sigma/2 \rfloor`$ and not $`\sigma - 1`$.
-- With $`v \equiv f`$, (127) reads $`-\bar D\, (V_D/(1+i)^v)^4 > 0`$ where $`L(\psi_D, 1) \ne 0`$: the unit part of $`V_D`$ is a fourth root of $`-D/\lvert D \rvert`$, times a real number.
+- With $`v \equiv f`$, (127) reads $`-\bar D\, (V_D/(1+i)^v)^4 \gt 0`$ where $`L(\psi_D, 1) \ne 0`$: the unit part of $`V_D`$ is a fourth root of $`-D/\lvert D \rvert`$, times a real number.
 - $`\mathrm{Sel}_{1+i}`$ is the group of $`d \in \langle i, 1+i, \pi_j \rangle`$ mod squares with $`N^2 = dM^4 + (D/d)e^4`$ solvable everywhere locally, as $`[1+i]`$ is the isogeny with kernel $`(0,0)`$ followed by $`E_{-4D} \cong E_D`$. At $`\pi_j`$ the image is spanned by $`D`$ where $`t_j = 1`$, and by $`\pi_j\sqrt{-D/\pi_j^2}`$ where $`t_j = 2`$. At $`1 + i`$ it is found by a search for points for each of the 2,048 classes of $`D`$ mod fourth powers, and checked to be a group of order 4.
 - $`\psi_D`$ is $`i^{x(\beta)} \prod (\beta/\pi_j)_4^{-e_j}\, \beta`$ at odd $`\beta`$, with $`x(\beta)`$ mod 4 from quartic reciprocity and its supplements, a function of $`\beta`$ mod 32. $`L(\psi_D, 1)`$ and $`W`$ come from the functional equation with two cuts, and $`\psi_D`$ is checked against point counts.
 
@@ -78,5 +78,5 @@ at every $`D`$ checked, $`L(\psi_D, 1) = 0`$ included in (130).
 
 - (128) and (129) are the 3-part and 2-part of BSD, a shape repeat of (126). They give no equality: that needs $`\mathrm{Sel}_{\sqrt{-3}}`$, in $`K(\sqrt D)^*`$ mod cubes, and $`\mathrm{Sel}_2`$, over the cubic field $`K(\sqrt[3]{D})`$. Every class of $`(k, a, b, e)`$ at one prime reaches both floors.
 - $`\lvert V_D \rvert^2 T^2`$ is $`2^{v_2} 3^{v_3}`$ times a square integer prime to 6. $`T`$ is 7 at two values.
-- With $`v_3 \equiv f_3`$, (130) reads $`\bar D\, (V_D/\sqrt{-3}^{\,v_3})^6 > 0`$ where $`L(\psi_D, 1) \ne 0`$. The sign is that of $`f_3`$, not $`f_2`$.
+- With $`v_3 \equiv f_3`$, (130) reads $`\bar D\, (V_D/\sqrt{-3}^{\,v_3})^6 \gt 0`$ where $`L(\psi_D, 1) \ne 0`$. The sign is that of $`f_3`$, not $`f_2`$.
 - $`\psi_D`$ is $`X(\beta) \prod (\beta/\pi_j)_6^{-e_j}\, \beta`$ at $`\beta`$ prime to 6, with $`X`$ a character of $`(\mathcal O/216)^*`$. It is found from three prime representatives of each class, which must agree, and checked against point counts. $`X`$ has conductor $`2^{n_2}\sqrt{-3}^{\,n_3}`$ with $`n_2 \le 3`$, $`n_3 \le 6`$.

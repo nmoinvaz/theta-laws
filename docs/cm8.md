@@ -8,7 +8,7 @@ Notation is on [notation.md](notation.md). What is checked, the controls and the
 
 ## p = 2 at d = 7
 
-With $`d = 7`$ and $`X_j(u)`$, $`f_u`$ and $`e`$ of (134), let $`F_0 = k + f_u`$, $`F_j = k + j + 1 + e`$ for $`j \ge 1`$, and $`\delta_j(u) = v_2(X_j(u)) - F_j`$, with $`\delta = \infty`$ at a zero. Let $`\mathfrak q`$ run over the primes $`z_7`$, $`\bar z_7`$ where $`\varepsilon_u`$ is unramified, so where $`E_D`$ has good reduction. There $`N_{\mathfrak q} = 3 - a_{\mathfrak q}`$ is 2 or 4. Let $`m`$ be the number of $`\mathfrak q`$ with $`N_{\mathfrak q} = 4`$. For $`0 \le j < j' \le 4`$ let $`b = v_2(j' - j) + 1`$ and $`u' = (-1)^{j'-j} u`$. Then at all 16 units and both parities
+With $`d = 7`$ and $`X_j(u)`$, $`f_u`$ and $`e`$ of (134), let $`F_0 = k + f_u`$, $`F_j = k + j + 1 + e`$ for $`j \ge 1`$, and $`\delta_j(u) = v_2(X_j(u)) - F_j`$, with $`\delta = \infty`$ at a zero. Let $`\mathfrak q`$ run over the primes $`z_7`$, $`\bar z_7`$ where $`\varepsilon_u`$ is unramified, so where $`E_D`$ has good reduction. There $`N_{\mathfrak q} = 3 - a_{\mathfrak q}`$ is 2 or 4. Let $`m`$ be the number of $`\mathfrak q`$ with $`N_{\mathfrak q} = 4`$. For $`0 \le j \lt j' \le 4`$ let $`b = v_2(j' - j) + 1`$ and $`u' = (-1)^{j'-j} u`$. Then at all 16 units and both parities
 
 ```math
 \text{(137)}\quad \delta_j(u) \ge 0, \qquad \min(\delta_{j'}(u'), b) = \min(\delta_j(u) + [j = 0]\, m,\ b)
@@ -24,7 +24,7 @@ a congruence mod 2 between weights $`2j + 2`$ and $`2j' + 2`$, mod 4 when $`j' -
 
 - (134) is (137) at $`j \le 2`$ without $`m`$, and (135) is (137) at $`(j, j') = (0, 1)`$ at the nine units of (135), where $`m = 0`$.
 - At the other seven units $`u = 1`$ has two good primes and six units one. Where $`N_{\mathfrak q} = 4`$, $`X_1(-u)`$ is above its floor whatever $`X_0(u)`$ is, which is why (135) failed there.
-- $`m > 0`$ at 2,306 of the 9,824 values checked. One bit more than $`b`$ fails at every pair, and so does $`m`$ left out wherever $`j = 0`$.
+- $`m \gt 0`$ at 2,306 of the 9,824 values checked. One bit more than $`b`$ fails at every pair, and so does $`m`$ left out wherever $`j = 0`$.
 
 The congruences hold at every order. Let $`\mathfrak q = (\pi)`$ run over the good primes over 2 as above, with $`\varphi_u(\mathfrak q) = \pm\pi`$ read in $`K_{\mathfrak q} = \mathbb Q_2`$, let $`E_j(u)`$ be the $`\mathfrak q`$-Euler factors at $`s = j + 1`$ as in (142), $`u_j = (-1)^j u`$, and
 
@@ -75,7 +75,7 @@ which is $`\#\tilde E_D(\mathbb F_{\mathfrak q})`$ where $`\varphi_u`$ is the ch
 \text{(139)}\quad v_p(X_{p-1}(u)) \ge a
 ```
 
-checked at $`j = 0`$, and at $`j = 1`$ for $`p = 3`$ and 5. $`a_{\mathfrak q}^2`$ is the same at both $`\mathfrak q`$. So $`p \mid X_{p-1}`$ where $`a > 0`$, and $`p \mid X_0 \iff p \mid X_{p-1}`$ where $`a = 0`$.
+checked at $`j = 0`$, and at $`j = 1`$ for $`p = 3`$ and 5. $`a_{\mathfrak q}^2`$ is the same at both $`\mathfrak q`$. So $`p \mid X_{p-1}`$ where $`a \gt 0`$, and $`p \mid X_0 \iff p \mid X_{p-1}`$ where $`a = 0`$.
 
 - $`N_{\mathfrak q}`$ is 4 or 8 over $`\mathbb Q(i)`$, 2 or 6 at $`d = 2`$, 3 or 5 at $`d = 11`$, and 5 or 7 at $`d = 19`$ for $`p = 5`$ and 5 or 11 for $`p = 7`$. So $`a = 0`$ everywhere over $`\mathbb Q(i)`$ and at $`p = 7`$, and there (138) is $`p \mid X_0 \iff p \mid X_{p-1}`$ with $`E_0`$ fixing the sign.
 - With one prime below 2,500 and products of two below 6,000, (138) holds at all 10,312 values at $`j = 0`$ and all 6,120 at $`j = 1`$. Without $`E_0`$ 5,279 pass, and mod $`p^2`$ 4,908 and 2,254.
@@ -104,7 +104,7 @@ checked at $`j = 0`$ and 1. As $`(p - 1)p = 6`$, this is the second level of the
 
 ## Every order at split p
 
-Let $`d`$ be 7, 11, 19 or 43, with $`X_j(u)`$ normalized by $`\Omega = \lvert \eta(\omega) \rvert^2`$ at the 16 or 8 units, and $`p = \mathfrak q \bar{\mathfrak q}`$ split and prime to $`\mathfrak n`$. Let $`E_j`$ be the Euler factors of (142) with $`p`$ for 3, and $`[a_{\mathfrak q}^2]`$ the Teichmüller lift of $`a_{\mathfrak q}^2 \bmod p`$. In each class $`j = j_0 + (p - 1)t`$, $`0 \le j_0 < p - 1`$, where $`p \nmid E_{j_0} X_{j_0}(u)`$, let
+Let $`d`$ be 7, 11, 19 or 43, with $`X_j(u)`$ normalized by $`\Omega = \lvert \eta(\omega) \rvert^2`$ at the 16 or 8 units, and $`p = \mathfrak q \bar{\mathfrak q}`$ split and prime to $`\mathfrak n`$. Let $`E_j`$ be the Euler factors of (142) with $`p`$ for 3, and $`[a_{\mathfrak q}^2]`$ the Teichmüller lift of $`a_{\mathfrak q}^2 \bmod p`$. In each class $`j = j_0 + (p - 1)t`$, $`0 \le j_0 \lt p - 1`$, where $`p \nmid E_{j_0} X_{j_0}(u)`$, let
 
 ```math
 Z_j(u) = \pm [a_{\mathfrak q}^2]^{-t} E_j X_j(u)
@@ -139,7 +139,7 @@ At inert $`p`$ in general $`\bar\beta \equiv \beta^p`$, so $`(\beta/\bar\beta)^j
 \kappa_j = \max\bigl(0,\ v_p(j!) - r\bigr)
 ```
 
-so $`\kappa_j = 0`$ for $`j < p`$. At $`p = 3`$ and 5, at each of $`d = 7, 19, 43, 67, 163`$ where $`p`$ is inert, at every unit, parity and $`j \le 11`$,
+so $`\kappa_j = 0`$ for $`j \lt p`$. At $`p = 3`$ and 5, at each of $`d = 7, 19, 43, 67, 163`$ where $`p`$ is inert, at every unit, parity and $`j \le 11`$,
 
 ```math
 \text{(145)}\quad v_p(X_j(u)) \ge \kappa_j, \qquad X_{j+p+1}(u) \equiv \pm (N\mathfrak f\, N\mathfrak n)^{(p+1)/2} X_j(u) \pmod p \ \text{ where } \kappa_j = \kappa_{j+p+1} = 0
@@ -177,9 +177,9 @@ Let $`d`$ be one of the five fields 11, 19, 43, 67, 163 where 2 is inert, with $
 
 $`-u`$ has the same $`a`$ and $`b`$ as $`u`$, and $`-u`$ is the $`u'`$ of (137) at $`j' - j = 3`$. By (125) the right side is $`\rho = 0`$, so the value at weight 8 detects the 2-Selmer group at weight 2.
 
-- With one prime below 1,500 and products of two below 4,000, (140) holds at all 16,200 values at $`j = 0`$ and all 10,560 at $`j = 1`$, the latter where $`N\mathfrak n < 2000`$. Mod 9, 6,440 and 4,091 pass. $`3 \mid X_3`$ at every value, as $`\kappa_3 = 1`$ in (145).
+- With one prime below 1,500 and products of two below 4,000, (140) holds at all 16,200 values at $`j = 0`$ and all 10,560 at $`j = 1`$, the latter where $`N\mathfrak n \lt 2000`$. Mod 9, 6,440 and 4,091 pass. $`3 \mid X_3`$ at every value, as $`\kappa_3 = 1`$ in (145).
 - (141) holds at all 13,208 values at the five fields, 7,534 at the floor, with no zeros. With $`X_3(u)`$ for $`X_3(-u)`$ 7,645 pass, with $`s_u = 7`$ at $`u = -1`$ 12,268, and with $`n`$ dropped from the floor at weight 8, 10,689.
-- With one prime below 300 and products of two below 800, $`j \le 7`$ at all of them and $`j \le 11`$ where $`N\mathfrak n < 400`$, the floor of (145) holds at all 25,536 values at $`p = 3`$ and all 20,256 at $`p = 5`$, and is reached at every weight. The shift holds at all 6,384 and 6,400. One power of $`p`$ more than the floor holds at 9,589 and 4,928, the shift mod 9 at 2,472 at $`p = 3`$, and the shift without $`(N\mathfrak f\, N\mathfrak n)^3`$ at 3,819 at $`p = 5`$.
+- With one prime below 300 and products of two below 800, $`j \le 7`$ at all of them and $`j \le 11`$ where $`N\mathfrak n \lt 400`$, the floor of (145) holds at all 25,536 values at $`p = 3`$ and all 20,256 at $`p = 5`$, and is reached at every weight. The shift holds at all 6,384 and 6,400. One power of $`p`$ more than the floor holds at 9,589 and 4,928, the shift mod 9 at 2,472 at $`p = 3`$, and the shift without $`(N\mathfrak f\, N\mathfrak n)^3`$ at 3,819 at $`p = 5`$.
 - Where a floor is positive the shift is not claimed. There 6,823 of 9,744 values pass at $`p = 3`$ and 1,577 of 2,672 at $`p = 5`$. At $`p = 3`$, $`j = 2`$, $`9 \mid X_6`$ at every value though $`3 \nmid X_2`$ at most, and (140) fails there.
 - Weights 4 and 10 ($`j = 1`$ and 4) also meet mod 2. At $`d = 19`$, $`v_2(X_4(-u)) - v_2(X_1(u))`$ is 9 at most values, the least ones included, but not at all of them, and no law is claimed there.
 - With one prime below 200 and products of two below 600, $`j \le 15`$ at $`d = 7`$, 11 and 19 and $`j \le 13`$ at 43, 67 and 163, (150) holds at all 96,768 values, at $`p = 3`$, 5, 7, 11 and 13 where inert, and the least is as stated at every $`j`$. With the 15 primes below 150 at $`d = 7`$ and $`j \le 31`$, it holds at all 7,680 values at each of $`p = 3`$, 5, 13, 17, 19 and 31. The least is as stated at every $`j`$ but $`j = 31`$ at $`p = 3`$, where it is 10, against 9.
@@ -251,7 +251,7 @@ at every $`j`$. This is the reflection $`(\beta/\bar\beta)^j \mapsto (\beta/\bar
 | 163 | 699,724,134,585,068 | $`163^7`$ |
 
 - With $`\Lambda_j = X_j / \bigl(j!\, (N\mathfrak f\, N\mathfrak n)^{j/2}\bigr)`$, (143) is $`\Lambda_j \equiv \pm \gamma_d^j \Lambda_0 \pmod{\mathfrak p}`$. (144) is $`\Lambda_j \equiv \pm \gamma_d^j\, \mu_j \Lambda_0`$ with $`\mu_j = \binom{j}{j/2}/2^j`$, the mean of $`\cos^j \theta`$, and $`\mu_j = 0`$ at odd $`j`$. So $`p \mid X_j`$ for $`j \ge p`$.
-- With one prime below 800 and products of two below 2,000, $`j \le 4`$ at all of them and higher $`j`$ where $`N\mathfrak n < 600`$, (143) holds at all 23,120 values, and (144) at all 11,560 at even $`j`$ and all 11,560 at odd $`j`$. With $`\gamma_d = 1`$ or $`2\gamma_d`$ in (143) 3,399 pass, and without $`j!`$ 7,731. Without $`\binom{j}{j/2}`$ in (144) 2,588 pass, with $`\gamma_d`$ for $`\gamma_d/2`$ 1,464, and with one power of $`p`$ more at odd $`j`$ 1,230.
+- With one prime below 800 and products of two below 2,000, $`j \le 4`$ at all of them and higher $`j`$ where $`N\mathfrak n \lt 600`$, (143) holds at all 23,120 values, and (144) at all 11,560 at even $`j`$ and all 11,560 at odd $`j`$. With $`\gamma_d = 1`$ or $`2\gamma_d`$ in (143) 3,399 pass, and without $`j!`$ 7,731. Without $`\binom{j}{j/2}`$ in (144) 2,588 pass, with $`\gamma_d`$ for $`\gamma_d/2`$ 1,464, and with one power of $`p`$ more at odd $`j`$ 1,230.
 - At $`d = 7`$, 11 and 19 each class first gave its own constant. Over the classes these were $`(\gamma_d \cdot 2^{h/2})^j`$ with one $`\gamma_d`$ for each field. Among the monomials in 2, 3, $`c_4/d`$ and $`c_6/d^2`$ with exponents up to 12 in 2 and 3 and up to 4 in the others, three fit $`\pm\gamma_d^2`$ at all six fields. They are one formula, $`(c_4^2/2c_6)^2`$, as $`\Delta = -d^3`$ gives $`(c_4/d)^3 \equiv -1728 \pmod d`$.
 - Mod $`p^2`$ no constant works in (143): at $`d = 7`$, $`X_1 / (\sigma X_0)`$ takes all seven lifts of $`\pm 3`$ mod 49, each at 219 to 260 values. The next digits are those of (147), quadratic in $`j`$ mod $`p^2`$.
 - With one prime below 200 and products of two below 600, $`j \le 15`$ at $`d = 7`$, 11 and 19 and $`j \le 13`$ at 43, 67 and 163, (146) holds at all 7,216 values at odd $`j \ge 3`$. With the 15 primes below 150 at $`d = 7`$ and $`j \le 31`$, it holds at all 1,800. Of 6,296 values, without the factor $`j`$ 382 pass, with $`X_0`$ for $`X_1/p`$ 777, and with $`\binom{j}{(j-1)/2}`$ for $`j \binom{j-1}{(j-1)/2}`$ 596.

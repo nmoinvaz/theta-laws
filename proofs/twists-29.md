@@ -4,8 +4,8 @@ The statement is (29) on [hexagonal.md](../docs/hexagonal.md). The finite checks
 
 | Part of (29) | Status | Rests on |
 |---|---|---|
-| First line, $`d > 0`$, $`d \equiv 1 \pmod 4`$ | proved, citing Waldspurger | Steps 1, 3, 4 |
-| Second line, $`d < 0`$, $`d \not\equiv 1 \pmod 4`$, odd and even $`\lvert d \rvert`$ | proved, citing Waldspurger | Steps 2, 3, 4 |
+| First line, $`d \gt 0`$, $`d \equiv 1 \pmod 4`$ | proved, citing Waldspurger | Steps 1, 3, 4 |
+| Second line, $`d \lt 0`$, $`d \not\equiv 1 \pmod 4`$, odd and even $`\lvert d \rvert`$ | proved, citing Waldspurger | Steps 2, 3, 4 |
 | $`L(E^{(d)}, 1) = 0`$ at the other $`d`$ prime to 3 | proved, citing Rohrlich | Step 5 |
 | $`L(E^{(3d)}, 1) = L(E^{(-d)}, 1)`$ | proved | Step 6 |
 
@@ -13,7 +13,7 @@ The proof is Tunnell's: the generating functions of the counts are forms of weig
 
 ## Setting
 
-$`E: y^2 = x^3 + 1`$ has conductor 36, newform $`\varphi`$ (36a). $`E' = E^{(-1)}: y^2 = x^3 - 1`$ has conductor 144 and newform $`\varphi' = \varphi \otimes (-4/\cdot)`$. For squarefree $`n > 0`$, $`L(E^{(-n)}, s) = L(\varphi \otimes \chi_{-n}, s)`$ and $`L(E^{(n)}, s) = L(\varphi' \otimes \chi_{-n}, s)`$, with $`\chi_{-n}`$ the character of $`\mathbb Q(\sqrt{-n})`$. $`I`$, $`J`$, $`K`$ are as on [notation.md](../docs/notation.md).
+$`E: y^2 = x^3 + 1`$ has conductor 36, newform $`\varphi`$ (36a). $`E' = E^{(-1)}: y^2 = x^3 - 1`$ has conductor 144 and newform $`\varphi' = \varphi \otimes (-4/\cdot)`$. For squarefree $`n \gt 0`$, $`L(E^{(-n)}, s) = L(\varphi \otimes \chi_{-n}, s)`$ and $`L(E^{(n)}, s) = L(\varphi' \otimes \chi_{-n}, s)`$, with $`\chi_{-n}`$ the character of $`\mathbb Q(\sqrt{-n})`$. $`I`$, $`J`$, $`K`$ are as on [notation.md](../docs/notation.md).
 
 $`\Omega^+`$ is the real period of $`E`$ and $`i\Omega^-`$ the imaginary one, as PARI's `msfromell` defines them.
 
@@ -31,7 +31,7 @@ L(E^{(d)}, 1)\, \sqrt d = \frac{\Omega^+}{4} \cdot \frac{c_2\, \bigl(J(d) - 2K(d
 
 - $`\varphi`$ is a newform of weight 2, level $`M_\varphi`$ and trivial character. By Vignéras (Purkait's Theorem 6) it satisfies Flicker's condition (H1).
 - $`g = \sum a(n) q^n \in S_{3/2}(N, \varphi)`$, with $`M_\varphi \mid N/2`$. Here $`S_{3/2}(N, \varphi)`$ is the space of cusp forms with $`T(p^2) g = \lambda_p(\varphi)\, g`$ at all $`p \nmid N`$.
-- $`n_1, n_2 > 0`$ are squarefree with $`n_1/n_2 \in \mathbb Q_p^{\times 2}`$ for every $`p \mid N`$.
+- $`n_1, n_2 \gt 0`$ are squarefree with $`n_1/n_2 \in \mathbb Q_p^{\times 2}`$ for every $`p \mid N`$.
 
 Then $`a(n_1)^2\, L(\varphi \otimes \chi_{-n_2}, 1) \sqrt{n_2} = a(n_2)^2\, L(\varphi \otimes \chi_{-n_1}, 1) \sqrt{n_1}`$.
 
@@ -47,7 +47,7 @@ On $`M_{3/2}(576)`$, of dimension 72, the minimal polynomials of $`T(25)`$ and $
 - The newforms of weight 2 and level dividing 288 have $`(a_5, a_7)`$ as listed in part 3 of the output. $`\varphi'`$ (level 144) has $`(0, 4)`$, and no other has. By Purkait's Theorem 2, $`w \in S_{3/2}(576, \varphi')`$.
 - The odd part of $`R`$ is $`-\frac83 U_1 - 12\, U_9`$, with $`U_t = \sum_m (-4/m)\, m\, q^{tm^2} = \eta(8t\tau)^3`$. Conjugation by $`\bigl(\begin{smallmatrix} 1 & 1/2 \\ 0 & 1 \end{smallmatrix}\bigr)`$ preserves $`\Gamma_0(576)`$ and the theta multiplier, so the odd part $`\frac12 (R(\tau) - R(\tau + \frac12))`$ has level 576. The identity holds to $`q^{600}`$, past the Sturm bound 144.
 
-So $`R`$ vanishes at odd $`n`$ that are not squares, and $`w(d) = J(d) - 2K(d)`$ at every odd squarefree $`d > 1`$. At $`d = 1`$, $`w(1) = \frac23`$, while $`J(1) - 2K(1) = -2`$. This is why the first line fails at $`d = 1`$: there it holds with $`w(1)`$ in place of the count.
+So $`R`$ vanishes at odd $`n`$ that are not squares, and $`w(d) = J(d) - 2K(d)`$ at every odd squarefree $`d \gt 1`$. At $`d = 1`$, $`w(1) = \frac23`$, while $`J(1) - 2K(1) = -2`$. This is why the first line fails at $`d = 1`$: there it holds with $`w(1)`$ in place of the count.
 
 ## Step 2: the form of the second line
 
@@ -66,7 +66,7 @@ The constant of each class is fixed by one $`n_2`$ in it with $`a(n_2) \ne 0`$. 
 
 ## Step 4: one $`d`$ per class
 
-For a fundamental discriminant $`D`$ of sign $`\varepsilon`$, Birch's formula gives $`r = L(E^{(D)}, 1)\sqrt{\lvert D \rvert}/\Omega^{\varepsilon} = \sum_{0 \le a < \lvert D \rvert} (D/a)\, x^{\varepsilon}(\{\infty, a/\lvert D \rvert\})`$, with $`x^\pm`$ the modular symbols of $`E`$. PARI computes $`r`$ exactly. Part 4 of the output also checks $`r`$ against `lfun` to 60 digits, which confirms the normalization.
+For a fundamental discriminant $`D`$ of sign $`\varepsilon`$, Birch's formula gives $`r = L(E^{(D)}, 1)\sqrt{\lvert D \rvert}/\Omega^{\varepsilon} = \sum_{0 \le a \lt \lvert D \rvert} (D/a)\, x^{\varepsilon}(\{\infty, a/\lvert D \rvert\})`$, with $`x^\pm`$ the modular symbols of $`E`$. PARI computes $`r`$ exactly. Part 4 of the output also checks $`r`$ against `lfun` to 60 digits, which confirms the normalization.
 
 First line, $`D = d`$: the law is $`4r\,(3 - (d/3)) = c_2\, w(d)^2`$.
 
@@ -98,7 +98,7 @@ Each is an exact equality of rationals. $`n = 74`$ and $`n = 2`$ are Purkait's e
 
 ## Step 5: the zeros
 
-The other $`d`$ prime to 3 are $`d < 0`$ with $`d \equiv 1`$, and $`d > 0`$ with $`d \equiv 2, 3 \pmod 4`$. The root number of $`E^{(d)}`$ is $`w_\infty w_2 w_3 \prod_{p \mid d,\, p \ge 5} w_p`$, with $`w_\infty = -1`$.
+The other $`d`$ prime to 3 are $`d \lt 0`$ with $`d \equiv 1`$, and $`d \gt 0`$ with $`d \equiv 2, 3 \pmod 4`$. The root number of $`E^{(d)}`$ is $`w_\infty w_2 w_3 \prod_{p \mid d,\, p \ge 5} w_p`$, with $`w_\infty = -1`$.
 
 - At $`p \ge 5`$ dividing $`d`$, $`E^{(d)}`$ has reduction type $`I_0^*`$, as $`E`$ has good reduction there. Rohrlich (Compositio Math. 87 (1993), Proposition 2) gives $`w_p = (-1/p)`$. The product is $`(-1/d')`$, with $`d'`$ the odd part of $`\lvert d \rvert`$.
 - $`w_2`$ and $`w_3`$ depend only on $`E^{(d)}`$ over $`\mathbb Q_2`$ and $`\mathbb Q_3`$, so only on the class of $`d`$ in $`\mathbb Q_p^\times/\square`$.

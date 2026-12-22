@@ -28,8 +28,8 @@ Let $`\pi_n = x + yi`$, with $`x`$ odd and $`x + y \equiv 1 \pmod 4`$, and let $
 
 maps $`i/2`$ to $`\tau_n`$, with $`c\tau + d = s\pi_n^2`$. So $`\theta_0(\tau_n) = j(\gamma)\, \theta_3(i)`$, with Shimura's multiplier $`j(\gamma) = (c/d)\, \varepsilon_d^{-1} \sqrt{s\pi_n^2}`$. By reciprocity:
 
-- if $`|x| > |y|`$: $`d \equiv 1 \pmod 4`$, $`(c/d) = \mathrm{sign} x`$ and $`\sqrt{\pi_n^2} = \mathrm{sign}(x)\, \pi_n`$;
-- if $`|x| < |y|`$: $`d \equiv 3 \pmod 4`$, $`\varepsilon_d = i`$, $`(c/d) = -\mathrm{sign} y`$ and $`\sqrt{-\pi_n^2} = -\mathrm{sign}(y)\, i\pi_n`$.
+- if $`|x| \gt |y|`$: $`d \equiv 1 \pmod 4`$, $`(c/d) = \mathrm{sign} x`$ and $`\sqrt{\pi_n^2} = \mathrm{sign}(x)\, \pi_n`$;
+- if $`|x| \lt |y|`$: $`d \equiv 3 \pmod 4`$, $`\varepsilon_d = i`$, $`(c/d) = -\mathrm{sign} y`$ and $`\sqrt{-\pi_n^2} = -\mathrm{sign}(y)\, i\pi_n`$.
 
 Both give $`j(\gamma) = \pi_n`$. ∎
 
@@ -80,7 +80,7 @@ maps $`w`$ to $`-\bar w`$. As $`\gcd(f, n) = 1`$, Poisson summation over $`k \bm
 At $`\tau = w`$, $`\theta(-\bar w)`$ is the conjugate of $`\theta(w)`$, and $`\theta_0(n^2 w) = \theta_0(\tfrac{1+i}{2}) = \theta_4(i)`$.
 
 - $`4n^2 f w + n^2 e = n^2 e + 2f(b' + i)`$ has norm $`n^2`$ and is divisible by $`\bar\pi_n^2`$, so it is $`u\bar\pi_n^2`$ for a unit $`u`$. Its imaginary part is even and $`\bar\pi_n^2`$ has odd real part, so $`u = \pm 1`$. Mod $`\pi_n`$ it is $`4fi`$, so $`(f/n) = (i/\pi_n)_2 = (2/n)`$.
-- $`\theta_0(w) = (2/n)\, \pi_n\, \theta_4(i)`$. Conjugating the matrix $`\gamma`$ of (2) by $`\tau \mapsto \tau + \tfrac12`$ gives $`\gamma' \in \Gamma_0(4)`$ that maps $`\tfrac{1+i}{2}`$ to $`w`$, with $`d' = d - c/2`$ and the same $`c\tau + d`$. Shimura's $`(c/d')`$ is $`(c/d)`$ times $`-1`$ exactly when $`d' \equiv d + 4 \pmod 8`$, that is, when $`n \equiv 5 \pmod 8`$. Reciprocity gives the same when $`d' < 0`$, where $`c > 0`$.
+- $`\theta_0(w) = (2/n)\, \pi_n\, \theta_4(i)`$. Conjugating the matrix $`\gamma`$ of (2) by $`\tau \mapsto \tau + \tfrac12`$ gives $`\gamma' \in \Gamma_0(4)`$ that maps $`\tfrac{1+i}{2}`$ to $`w`$, with $`d' = d - c/2`$ and the same $`c\tau + d`$. Shimura's $`(c/d')`$ is $`(c/d)`$ times $`-1`$ exactly when $`d' \equiv d + 4 \pmod 8`$, that is, when $`n \equiv 5 \pmod 8`$. Reciprocity gives the same when $`d' \lt 0`$, where $`c \gt 0`$.
 
 With $`\chi(2) = (2/n)`$:
 
@@ -96,7 +96,7 @@ Guo–Ye–Yin's $`L(E_{2n}, 1) = \pi |\theta(w)|^2/(2\sqrt2\, n)`$ and Tunnell'
 
 So the even law of (3) holds up to sign. ∎
 
-[phase.py](../laws/phase.py) checks each step at all 77 pairs $`(n, b)`$ with $`n < 400`$.
+[phase.py](../laws/phase.py) checks each step at all 77 pairs $`(n, b)`$ with $`n \lt 400`$.
 
 [Congruent/Law3Sym.lean](../lean/ThetaLaws/Congruent/Law3Sym.lean) proves the first bullet with $`\det M = n^2`$, $`Mw = -\bar w`$ and $`\chi(2f) = 1`$, and [Congruent/Law3.lean](../lean/ThetaLaws/Congruent/Law3.lean) proves the second bullet at every primary $`\pi_n`$ with $`y \ne 0`$: $`\gamma'`$, $`(c/d') = (c/d)\,(2/n)`$ and $`j(\gamma') = (2/n)\, \pi_n`$. Both take the laws of the Jacobi symbol, and Law3Sym those of the quadratic symbol mod $`\pi_n`$, as hypotheses.
 
@@ -108,7 +108,7 @@ Matthews proved
 G_4(\pi) = -\beta\, (2i/\pi)_4\, \zeta_8^{(p-1)/2}\, p^{1/4} \prod_{r=1}^{(p-1)/2} \mathrm{sl}\bigl((1-i) r\varpi/\pi\bigr).
 ```
 
-Gauss's lemma, with $`(1-i)r \equiv c_r \pmod \pi`$ and $`|c_r| < p/2`$, turns his product into $`((1-i)/\pi)_2\, (2/p)\, P_p`$. With $`\beta^2 = -1`$, (4) $`\Leftrightarrow`$ (3) becomes
+Gauss's lemma, with $`(1-i)r \equiv c_r \pmod \pi`$ and $`|c_r| \lt p/2`$, turns his product into $`((1-i)/\pi)_2\, (2/p)\, P_p`$. With $`\beta^2 = -1`$, (4) $`\Leftrightarrow`$ (3) becomes
 
 ```math
 \begin{aligned}
@@ -160,12 +160,12 @@ Since $`f`$ is odd, $`\Pi_{\pi_n} = (-1)^{(n-1)/2}\, Q_n^2`$. At primes, (7) giv
 
 ## The sign of Q_n
 
-Let $`g = -2X/Y`$ and $`c = \kappa'/\lambda`$, so $`\kappa' f = c\, g`$, and let $`s_m = (-\sqrt{-3}/\pi_m)_2`$. For $`e \mid n`$ with $`e > 1`$, let $`V_e = \prod c\, g(k/\pi_e)`$ over $`1 \le k \le (e-1)/2`$ prime to $`e`$. So $`V_p = Q_p`$.
+Let $`g = -2X/Y`$ and $`c = \kappa'/\lambda`$, so $`\kappa' f = c\, g`$, and let $`s_m = (-\sqrt{-3}/\pi_m)_2`$. For $`e \mid n`$ with $`e \gt 1`$, let $`V_e = \prod c\, g(k/\pi_e)`$ over $`1 \le k \le (e-1)/2`$ prime to $`e`$. So $`V_p = Q_p`$.
 
-- **Split.** Group the $`k`$ in $`Q_n`$ by $`d = \gcd(k, n)`$ and let $`e = n/d`$. Then $`d k'/\pi_n = \bar\pi_d\, k'/\pi_e`$, and $`\bar\pi_d \bmod \pi_e`$ is an integer mod $`e`$. By Gauss's lemma it moves the half system of $`(\mathbb{Z}/e)^\times`$ to itself up to the sign $`a^{\varphi(e)/2}`$. That sign is $`(\bar\pi_d/\pi_e)_2`$ at a prime and 1 otherwise. So $`Q_n = \prod_p (\bar\pi_{n/p}/\pi_p)_2 \prod_{e \mid n,\, e > 1} V_e`$.
+- **Split.** Group the $`k`$ in $`Q_n`$ by $`d = \gcd(k, n)`$ and let $`e = n/d`$. Then $`d k'/\pi_n = \bar\pi_d\, k'/\pi_e`$, and $`\bar\pi_d \bmod \pi_e`$ is an integer mod $`e`$. By Gauss's lemma it moves the half system of $`(\mathbb{Z}/e)^\times`$ to itself up to the sign $`a^{\varphi(e)/2}`$. That sign is $`(\bar\pi_d/\pi_e)_2`$ at a prime and 1 otherwise. So $`Q_n = \prod_p (\bar\pi_{n/p}/\pi_p)_2 \prod_{e \mid n,\, e \gt 1} V_e`$.
 - **$`V_e = \pm 1`$ when $`e`$ has two or more primes.** The product of $`c\, g(t/\pi_d)`$ over all nonzero $`t \bmod \pi_d`$ is $`(\sqrt{-3}/\pi_d)_2\, \pi_d`$ by the proof above, multiplicative in $`d`$. Möbius inversion over $`d \mid e`$ makes the product over $`t`$ prime to $`e`$ equal 1. As $`g`$ is odd and $`\varphi(e)/2`$ is even, $`V_e^2 = 1`$.
 - **Reduction.** Let $`p \mid e`$, $`m = e/p`$, and $`\mathfrak{P}`$ a prime over $`\pi_p`$. The Frobenius at $`\pi_p`$ is a unit times $`\pi_p`$, so $`E[\pi_p]`$ reduces to 0 mod $`\mathfrak{P}`$. Take $`y \in \mathbb{Z}`$ with $`y \pi_p \equiv 1 \pmod{\pi_m}`$. Then $`k/\pi_e - yk/\pi_m`$ lies in $`E[\pi_p]`$. The point $`yk/\pi_m`$ has order prime to $`6p`$, so $`Y`$ is a $`\mathfrak{P}`$-unit there and $`g(k/\pi_e) \equiv g(yk/\pi_m) \pmod{\mathfrak{P}}`$. $`c`$ is a $`\mathfrak{P}`$-unit, as $`c^6 = -(\sqrt{-3})^9/2^6`$.
-- **Count.** Each $`u \in (\mathbb{Z}/m)^\times`$ is $`k \bmod m`$ for $`N(u)`$ of the $`k`$, with $`N(u) + N(-u) = p - 1`$. As $`g`$ is odd and $`\varphi(e) = (p-1)\varphi(m)`$, $`V_e \equiv (-1)^N\, V_m^{p-1} \pmod{\mathfrak{P}}`$: the sign by which $`y`$ moves the half system goes in the even power. Here $`N`$ counts the $`k`$ with $`k \bmod m > m/2`$. The $`k \le (e-1)/2`$ fill $`(p-1)/2`$ blocks of length $`m`$, then half a block below $`m/2`$. So $`N = (p-1)\varphi(m)/4 - \mu`$, where $`\mu`$ counts the $`j \le (m-1)/2`$ prime to $`m`$ with $`pj \bmod m > m/2`$. By Gauss's lemma, $`(-1)^\mu = p^{\varphi(m)/2} \bmod m`$.
+- **Count.** Each $`u \in (\mathbb{Z}/m)^\times`$ is $`k \bmod m`$ for $`N(u)`$ of the $`k`$, with $`N(u) + N(-u) = p - 1`$. As $`g`$ is odd and $`\varphi(e) = (p-1)\varphi(m)`$, $`V_e \equiv (-1)^N\, V_m^{p-1} \pmod{\mathfrak{P}}`$: the sign by which $`y`$ moves the half system goes in the even power. Here $`N`$ counts the $`k`$ with $`k \bmod m \gt m/2`$. The $`k \le (e-1)/2`$ fill $`(p-1)/2`$ blocks of length $`m`$, then half a block below $`m/2`$. So $`N = (p-1)\varphi(m)/4 - \mu`$, where $`\mu`$ counts the $`j \le (m-1)/2`$ prime to $`m`$ with $`pj \bmod m \gt m/2`$. By Gauss's lemma, $`(-1)^\mu = p^{\varphi(m)/2} \bmod m`$.
 - **Three or more primes.** Then $`4 \mid \varphi(m)`$, $`(-1)^\mu = 1`$ and $`V_m = \pm 1`$, so $`V_e \equiv 1`$. Both sides are $`\pm 1`$ and $`\mathfrak{P} \nmid 2`$, so $`V_e = 1`$.
 - **Two primes.** At $`m = q`$, $`Q_q^{p-1} = (s_q \pi_q)^{(p-1)/2} \equiv (s_q \pi_q/\pi_p)_2`$ by Euler's criterion, and $`(-1)^\mu = (p/q)`$. So $`V_{pq} = (-1)^{(p-1)(q-1)/4}\, (p/q)\, (s_q \pi_q/\pi_p)_2`$.
 
@@ -186,7 +186,7 @@ Let $`q^* = s + t\omega`$, with $`s`$ odd, $`t`$ even and $`s + t \equiv 1 \pmod
 - $`\nu = (b + \sqrt{-3})/(2\bar q^{*2}) \in \mathbb{Z}[\omega]`$. Write $`\nu = \alpha\tau_0 + \delta`$ and $`q^{*2} = c\tau_0 + d`$. Then $`\alpha d - \delta c = 1`$, and $`\gamma = \left(\begin{smallmatrix} \alpha & \delta \\ c & d \end{smallmatrix}\right)`$ maps $`\tau_0`$ to $`\tau`$.
 - $`c = t(2s - t) \equiv 0`$ and $`d = s(s - 2t) \equiv 1 \pmod 4`$, so $`\gamma \in \Gamma_0(4)`$ and $`\varepsilon_d = 1`$.
 - Reciprocity gives $`(c/|d|) = \mathrm{sign}(s)`$. It uses $`2s - t \equiv -t \pmod s`$, $`2s - t \equiv 3t \pmod{s - 2t}`$ and $`s - 2t \equiv 1 \pmod 3`$.
-- Let $`r = t/s`$. Shimura's sign applies exactly when $`r > 2`$, and $`\sqrt{q^{*2}} = \mathrm{sign}(2s - t)\, q^*`$. As $`\mathrm{sign}(s)\mathrm{sign}(2s - t) = \mathrm{sign}(2 - r)`$, the multiplier is $`q^*`$.
+- Let $`r = t/s`$. Shimura's sign applies exactly when $`r \gt 2`$, and $`\sqrt{q^{*2}} = \mathrm{sign}(2s - t)\, q^*`$. As $`\mathrm{sign}(s)\mathrm{sign}(2s - t) = \mathrm{sign}(2 - r)`$, the multiplier is $`q^*`$.
 
 For $`\tau + \tfrac12`$, let $`q^* = a + t_1\sqrt{-3}`$ and $`z_1 = \sqrt{-3}/2`$, so $`\theta_0(z_1) = \theta_3(\sqrt{-3})`$. The matrix
 
@@ -294,9 +294,9 @@ The scripts in [proofs/np](np) check each step, output in [proofs_np.txt](../res
 |---|---|---|---|
 | 1, level | 600, $`n \le 145`$, $`p \le 61`$, every $`b`$ | 600 | $`\pi_p^2`$ for $`\bar\pi_p^2`$: 0 |
 | 3, $`\gamma`$ and the multiplier | 80; nonzero values 76 and 152 | all | $`\bar\pi_p`$, $`-\pi_p`$, $`\pi_p^{4m}`$: 0 |
-| 4, period | 176, $`n \le 85`$, $`p < 90`$ | 176 | $`-\delta_p`$: 0 |
+| 4, period | 176, $`n \le 85`$, $`p \lt 90`$ | 176 | $`-\delta_p`$: 0 |
 | 4, $`Q_{np} \equiv 1 \pmod{\mathfrak P}`$ | $`(n, p) = (13, 5), (17, 5), (5, 13)`$, every $`b`$ | 12 | the other prime: 0 |
-| 5, lemma | 1,132, $`n \le 221`$, $`p < 130`$ | 1,132 | $`(\pi_n/\pi_p)_2`$: 560 |
+| 5, lemma | 1,132, $`n \le 221`$, $`p \lt 130`$ | 1,132 | $`(\pi_n/\pi_p)_2`$: 560 |
 | 6, (16) from theta values | 196 and 148 per line | all | without the symbol, where it is $`-1`$: 0 |
 
 $`a_N = +(A-2B)_N`$ and $`a'_N = +(C-2D)_N`$ at all 344 cases.
@@ -367,8 +367,8 @@ The scripts in [proofs/lift](lift) check the inputs, output in [proofs_lift.txt]
 | Lemma 2 mod $`\mathfrak P^2`$, from $`q`$-expansions | 64, discriminants $`-7`$ to $`-19`$, $`p \le 43`$ | 64 | all five wrong variants fail at 54; at the other 10 one coincides with the model mod $`p^2`$ |
 | corollary, $`\vartheta^\ell`$ against $`\xi^{-(w+2\ell)}\partial^\ell`$, $`\ell \le 5`$ | 232, at $`(1+i)/4`$ and $`i/2`$ | 232 | without the Frobenius term: passes only where $`\partial/\partial P`$ of the polynomial vanishes mod $`p`$ |
 | $`q`$-expansion congruences of the model, $`p \le 19`$ | 24 | 24 | 0 |
-| $`2^{pm}\delta_p \equiv (-1)^{m/2}`$ and the constant of (6) mod $`p^2`$, $`p < 700`$ | 28 and 59 | all | 0 |
+| $`2^{pm}\delta_p \equiv (-1)^{m/2}`$ and the constant of (6) mod $`p^2`$, $`p \lt 700`$ | 28 and 59 | all | 0 |
 | $`\Theta^{24} = \Delta(2\tau)^5/(\Delta(\tau)^2\Delta(4\tau)^2)`$ | | holds | $`\Delta(2\tau)^4`$ for the right side fails |
-| $`\Gamma_p(\tfrac23)^3\rho`$ a root of unity mod $`p^2`$, $`7 \le p < 460`$ | 42 | 42 | $`\rho^{-1}`$, no $`\rho`$, $`\Gamma_p^2`$: 2 each, where $`\rho^{p-1} \equiv 1 \pmod{p^2}`$ |
+| $`\Gamma_p(\tfrac23)^3\rho`$ a root of unity mod $`p^2`$, $`7 \le p \lt 460`$ | 42 | 42 | $`\rho^{-1}`$, no $`\rho`$, $`\Gamma_p^2`$: 2 each, where $`\rho^{p-1} \equiv 1 \pmod{p^2}`$ |
 
 [lift.txt](../results/lift.txt) checks each line of (18) end to end.

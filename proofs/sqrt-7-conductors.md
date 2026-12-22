@@ -57,13 +57,13 @@ T_u = \frac{7^{1/4}}{\sqrt2}\, \frac N\pi\, E(\mathfrak b_u).
 
 Summing against $`\Phi`$ gives $`L = \tfrac12 (\sqrt2/7^{1/4})(\pi/N)\, |\theta_\Phi(\tau)|^2`$, the claim. ∎
 
-**Real characters.** Let $`D`$ be a fundamental discriminant with $`|D| = N`$, and $`\Phi = (D/\cdot)`$. As $`\Phi`$ is real and $`\iota(\beta)\iota(\bar\beta) = N\beta \bmod N`$, $`\Phi(\bar\beta/\beta) = (D/N\beta)`$, so $`E \otimes \Phi = E^{(D)}`$. At $`D > 0`$ the claim is
+**Real characters.** Let $`D`$ be a fundamental discriminant with $`|D| = N`$, and $`\Phi = (D/\cdot)`$. As $`\Phi`$ is real and $`\iota(\beta)\iota(\bar\beta) = N\beta \bmod N`$, $`\Phi(\bar\beta/\beta) = (D/N\beta)`$, so $`E \otimes \Phi = E^{(D)}`$. At $`D \gt 0`$ the claim is
 
 ```math
 L(E^{(D)}, 1) = \frac{\pi\, |\theta_D(\tau)|^2}{28^{1/4}\, D}, \qquad \theta_D(\tau) = \sum_k (D/k)\, e^{2\pi i k^2 \tau},
 ```
 
-at every $`D`$ built from split primes. At $`D \equiv 1 \pmod 4`$ this is (176) and Theorem 3.2 of [Rodriguez Villegas and Yang](https://people.math.wisc.edu/~tonghaiyang/center.pdf), which needs $`d \equiv 1 \pmod 4`$. At $`D = 4d`$, $`d \equiv 3 \pmod 4`$, and at $`D = 8d'`$, it is new: the twists of 49a1 by $`-4`$, 8 and $`-8`$ times $`(\cdot/n)`$. At $`D < 0`$, $`\Phi`$ is odd and both sides vanish.
+at every $`D`$ built from split primes. At $`D \equiv 1 \pmod 4`$ this is (176) and Theorem 3.2 of [Rodriguez Villegas and Yang](https://people.math.wisc.edu/~tonghaiyang/center.pdf), which needs $`d \equiv 1 \pmod 4`$. At $`D = 4d`$, $`d \equiv 3 \pmod 4`$, and at $`D = 8d'`$, it is new: the twists of 49a1 by $`-4`$, 8 and $`-8`$ times $`(\cdot/n)`$. At $`D \lt 0`$, $`\Phi`$ is odd and both sides vanish.
 
 ## Checks
 
@@ -71,7 +71,7 @@ at every $`D`$ built from split primes. At $`D \equiv 1 \pmod 4`$ this is (176) 
 
 - The line set against the lattice over a period of $`N\mathcal O_K`$, and the expansion, the Poisson sum and the per-line identity, at all 11,380 lines of 22 $`N`$, at both classes of $`b \bmod 4`$. Of those lines, 6,050 are mixed and 480 have an odd prime in $`\gcd(m, n')`$. The $`N`$ include $`2^3`$ to $`2^6`$, $`11^2`$, $`11^3`$, $`23^2`$, $`29^2`$, $`2^2 \cdot 11^2`$ and $`2024 = 2^3 \cdot 11 \cdot 23`$.
 - The line against PARI at all 950 primitive $`\Phi`$ of 13 $`N`$, and the Hecke step at all. Both sides are 0 at 475: the 474 odd $`\Phi`$, where $`\theta_\Phi = 0`$, and one even $`\Phi`$ at $`N = 44`$.
-- At $`\Phi = (D/\cdot)`$, against $`L(E^{(D)}, 1)`$ of PARI's twist of 49a1, at all 42 even $`D < 1600`$ built from split primes: 42 of 42, 10 of them with $`L = 0`$.
+- At $`\Phi = (D/\cdot)`$, against $`L(E^{(D)}, 1)`$ of PARI's twist of 49a1, at all 42 even $`D \lt 1600`$ built from split primes: 42 of 42, 10 of them with $`L = 0`$.
 
 Controls, counted where they predict a different value: $`A_0 + 2m`$ for $`A_0`$ in the expansion, $`\Theta`$ for $`\overline\Theta`$ in the Poisson sum, $`\varepsilon = 1`$ in the per-line identity, $`\theta_{\bar\Phi}`$ for $`\theta_\Phi`$ against PARI, and $`-b`$ for $`b`$ at 2, which changes $`\tau`$ at $`2^4 \mid N`$. Each holds at none. At the 480 lines with an odd prime in $`\gcd(m, n')`$, the lattice of (176), $`m\mathbb Z + n'(x + \sqrt{-7})/2\, \mathbb Z`$, holds at none.
 

@@ -4,7 +4,7 @@ The statements are on [sqrt-2.md](../docs/sqrt-2.md), and the notation is on [no
 
 ## Law (157)
 
-Let $`\lambda = x + y\sqrt{-2}`$ with $`x`$ odd, $`y \ne 0`$ and $`\gcd(x, y) = 1`$, so $`n = x^2 + 2y^2 > 1`$. Each $`p \mid n`$ is $`\pi\bar\pi`$, and $`\pi`$ and $`\bar\pi`$ cannot both divide $`b - \sqrt{-2}`$. As $`n^2 \mid b^2 + 2`$, $`\lambda^2 \mid b - \sqrt{-2}`$, so $`\nu = (b + \sqrt{-2})/\bar\lambda^2 \in \mathbb Z[\sqrt{-2}]`$. From $`\nu\bar\lambda^2 = b + \sqrt{-2}`$, $`\mathrm{Re}\,\nu \equiv b \pmod 2`$ and $`\mathrm{Im}\,\nu`$ is odd. Let $`Q = x^2 - 2y^2`$ at even $`b`$ and $`Q = x^2 - 2xy - 2y^2`$ at odd $`b`$, $`s = \mathrm{sign}\, Q`$ and $`d = |Q|`$. The matrices
+Let $`\lambda = x + y\sqrt{-2}`$ with $`x`$ odd, $`y \ne 0`$ and $`\gcd(x, y) = 1`$, so $`n = x^2 + 2y^2 \gt 1`$. Each $`p \mid n`$ is $`\pi\bar\pi`$, and $`\pi`$ and $`\bar\pi`$ cannot both divide $`b - \sqrt{-2}`$. As $`n^2 \mid b^2 + 2`$, $`\lambda^2 \mid b - \sqrt{-2}`$, so $`\nu = (b + \sqrt{-2})/\bar\lambda^2 \in \mathbb Z[\sqrt{-2}]`$. From $`\nu\bar\lambda^2 = b + \sqrt{-2}`$, $`\mathrm{Re}\,\nu \equiv b \pmod 2`$ and $`\mathrm{Im}\,\nu`$ is odd. Let $`Q = x^2 - 2y^2`$ at even $`b`$ and $`Q = x^2 - 2xy - 2y^2`$ at odd $`b`$, $`s = \mathrm{sign}\, Q`$ and $`d = |Q|`$. The matrices
 
 ```math
 \gamma = s \begin{pmatrix} \mathrm{Im}\,\nu & \tfrac12 \mathrm{Re}\,\nu \\ 4xy & Q \end{pmatrix}, \quad z_0 = \tfrac{\sqrt{-2}}{2}; \qquad \gamma = s \begin{pmatrix} \mathrm{Im}\,\nu & \tfrac12 (\mathrm{Re}\,\nu - \mathrm{Im}\,\nu) \\ 4xy & Q \end{pmatrix}, \quad z_0 = \tfrac{1 + \sqrt{-2}}{2}
@@ -66,7 +66,7 @@ So $`\overline{\theta(\tau)}/\theta(\tau) = \chi_8(x)\, (-1)^{y/2}\, \bar\lambda
 \theta(\tau)^2 = (-1)^{(n-1)/8}\, \frac{\lambda}{\sqrt n}\, |\theta(\tau)|^2, \qquad n \equiv 1 \pmod 8.
 ```
 
-This is the phase of (158), whose second line is $`\theta(\tau)^2 = \sigma_n\, c_n\, Ш\, \theta_4(\sqrt{-2})^2\, \lambda`$ with $`c_n Ш > 0`$. It is also the sign-free form $`\theta(\tau)^2 = \chi_8(x)\, \theta_0(\tau)\, |\theta(\tau)|^2/(\sqrt n\, \theta_4(\sqrt{-2}))`$. ∎
+This is the phase of (158), whose second line is $`\theta(\tau)^2 = \sigma_n\, c_n\, Ш\, \theta_4(\sqrt{-2})^2\, \lambda`$ with $`c_n Ш \gt 0`$. It is also the sign-free form $`\theta(\tau)^2 = \chi_8(x)\, \theta_0(\tau)\, |\theta(\tau)|^2/(\sqrt n\, \theta_4(\sqrt{-2}))`$. ∎
 
 The magnitude and the $`L`$ line are checked, not proved. No $`D = -8`$ analogue of Guo–Ye–Yin's $`L(E_n, 1) = \pi |\theta|^2/(4\sqrt2\, n)`$ is known to us.
 
@@ -132,7 +132,7 @@ At $`z = \tau`$, $`T(-\bar\tau) = \overline{T(\tau)}`$, $`\theta_0(n^2\tau) = \t
 T(\tau)^2 = i\chi_{-4}(y)\, \frac{\lambda^3}{n^{3/2}}\, |T(\tau)|^2, \qquad n \equiv 3 \pmod 8.
 ```
 
-This is the phase of (159), whose first line is $`T_n^2 = i\chi_{-4}(y)\, m_n^2\, \theta_4(\sqrt{-2})^6\, \lambda^3/4`$ with $`m_n^2 > 0`$, at primes and composite $`n`$. ∎
+This is the phase of (159), whose first line is $`T_n^2 = i\chi_{-4}(y)\, m_n^2\, \theta_4(\sqrt{-2})^6\, \lambda^3/4`$ with $`m_n^2 \gt 0`$, at primes and composite $`n`$. ∎
 
 That $`m_n`$ is an integer, odd at primes, and the $`L`$ line were checked here; the $`L`$ line is proved on [sqrt-2-lines.md](sqrt-2-lines.md), and $`m_n`$ is an integer up to a power of $`\sqrt2`$ where $`L(E^{(-n)}, 1) \ne 0`$ by [sqrt-2-integrality.md](sqrt-2-integrality.md).
 
@@ -148,7 +148,7 @@ Let $`n \equiv 1 \pmod 8`$ be squarefree and $`b \equiv 0 \pmod 8`$, so $`y`$ is
 F_1(z) = \sum_k k\, \chi(k)\, i^k\, \mathbf e(k^2 z/4), \qquad G(z) = \sum_k i^k\, \mathbf e(k^2 z/4) = \theta_0(z + \tfrac12).
 ```
 
-The terms at even $`k`$ cancel in $`F_1`$, and at odd $`k > 0`$, $`k\chi(k)(i^k - i^{-k}) = 2i\, k\, \chi_{-4}(k)\, (n/k)`$ by reciprocity. So $`F_1(\tau) = i\, T'_n(w)`$.
+The terms at even $`k`$ cancel in $`F_1`$, and at odd $`k \gt 0`$, $`k\chi(k)(i^k - i^{-k}) = 2i\, k\, \chi_{-4}(k)\, (n/k)`$ by reciprocity. So $`F_1(\tau) = i\, T'_n(w)`$.
 
 Poisson summation over $`k \bmod 8fn`$ runs as in (158) at $`n \equiv 3 \pmod 8`$, with the factor $`(Cz + A)/n`$ of (159) from the weight 3/2.
 
@@ -175,7 +175,7 @@ So $`j = \zeta\bar\lambda`$, $`j^3 = \zeta\bar\lambda^3`$, and $`\overline{F_1}/
 T'_n(w)^2 = (-1)^{(n-1)/8}\, \frac{\lambda^3}{n^{3/2}}\, |T'_n(w)|^2, \qquad n \equiv 1 \pmod 8.
 ```
 
-This is the phase of (163), whose first line is $`T_n'^2 = \sigma_n\, 2m_n^2\, \theta_4(\sqrt{-2})^6\, \lambda^3`$ with $`m_n^2 > 0`$, at primes and composite $`n`$. ∎
+This is the phase of (163), whose first line is $`T_n'^2 = \sigma_n\, 2m_n^2\, \theta_4(\sqrt{-2})^6\, \lambda^3`$ with $`m_n^2 \gt 0`$, at primes and composite $`n`$. ∎
 
 That $`m_n`$ is an integer and the $`L`$ line were checked here; the $`L`$ line is proved on [sqrt-2-lines.md](sqrt-2-lines.md), and $`m_n`$ is an integer up to a power of $`\sqrt2`$ where $`L(E^{(-n)}, 1) \ne 0`$ by [sqrt-2-integrality.md](sqrt-2-integrality.md).
 
@@ -207,7 +207,7 @@ At $`z = \tau`$, $`(\partial\vartheta)(-\bar\tau)`$ is $`\overline{(\partial\var
 (\partial\vartheta_n)^2 = \sigma_n\, \frac{\lambda^5}{n^{5/2}}\, |\partial\vartheta_n|^2,
 ```
 
-with $`\sigma_n = (-1)^{(n-1)/8}`$ at $`n \equiv 1`$ and $`-i\chi_{-4}(y)`$ at $`n \equiv 3 \pmod 8`$. This is the phase of (164), whose first line is $`(\partial\vartheta_n)^2 = \sigma_n\, c_n\, m_n^2\, \theta_4(\sqrt{-2})^{10}\, \lambda^5/512`$ with $`c_n m_n^2 > 0`$. ∎
+with $`\sigma_n = (-1)^{(n-1)/8}`$ at $`n \equiv 1`$ and $`-i\chi_{-4}(y)`$ at $`n \equiv 3 \pmod 8`$. This is the phase of (164), whose first line is $`(\partial\vartheta_n)^2 = \sigma_n\, c_n\, m_n^2\, \theta_4(\sqrt{-2})^{10}\, \lambda^5/512`$ with $`c_n m_n^2 \gt 0`$. ∎
 
 The same argument gives the phase of (165) at every $`j`$. The $`r`$-fold raising operator $`\partial^r = \partial_{\kappa + 2r - 2} \cdots \partial_\kappa`$ turns the factor $`J^{2\kappa}`$ into $`J^{2\kappa + 4r}`$. At even $`j = 2r`$ the base is $`\vartheta_n`$ with $`\kappa = 1/2`$ and the unit of (158). At odd $`j = 2r + 1`$ it is $`T_n`$ of (159) or $`T'_n`$ of (163), with $`\kappa = 3/2`$, $`T(Mz) = \kappa_T\, J^3\, T(z)`$ from their proofs, and their units. In both cases $`j(\tau) = \zeta\bar\lambda`$ with $`\zeta = \pm1`$, so $`j(\tau)^2 = C\tau + A`$ by law164_j at any $`y`$, and
 

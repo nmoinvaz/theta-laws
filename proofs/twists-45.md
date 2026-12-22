@@ -20,7 +20,7 @@ The proof of the first line is Tunnell's, as in [twists-29.md](twists-29.md). Do
 
 $`E`$ is 49a1, $`y^2 + xy = x^3 - x^2 - 2x - 1`$, with newform $`\varphi`$ of level 49. It has CM by $`\mathbb Z[(1 + \sqrt{-7})/2]`$, so $`a_n(\varphi) = 0`$ unless $`(-7/n) = 1`$ or $`7 \mid n`$, and $`a_{7^j} = 0`$. Hence $`\varphi \otimes (-7/\cdot) = \varphi`$, and the automorphic representation of $`\varphi`$ is fixed by the twist by $`\chi_{-7}`$.
 
-For squarefree $`d > 0`$ prime to 7, let
+For squarefree $`d \gt 0`$ prime to 7, let
 
 ```math
 \Lambda(d) = \frac{\sqrt{7d}\, L(E^{(d)}, 1)}{2\pi\Omega}, \qquad \Omega = \frac{\Gamma(\tfrac17)\, \Gamma(\tfrac27)\, \Gamma(\tfrac47)}{4\pi^2},
@@ -28,7 +28,7 @@ For squarefree $`d > 0`$ prime to 7, let
 
 so that the first line of (45) reads $`\Lambda(p) = \tfrac12 (3 - (p/7))\, \Theta(p)^2`$ and $`\Lambda(2p) = \tfrac12 (3 - (p/7))\, \Theta(2p)^2`$.
 
-**Periods.** Rodriguez Villegas and Zagier, (1) and (2) of *Square roots of central values of Hecke L-series* (1993), with $`B(1) = 1/2`$, give $`L(E, 1) = \pi\Omega/\sqrt7`$ at $`k = 1`$. Modular symbols give $`L(E, 1)/\Omega^+ = 1/2`$ (part 4), so $`\Omega^+ = 2\pi\Omega/\sqrt7`$, as in [p-adic-triage.md](p-adic-triage.md). For a fundamental discriminant $`D > 0`$, Birch's formula gives $`r = L(E^{(D)}, 1)\sqrt D/\Omega^+ = \sum_{0 \le a < D} (D/a)\, x^+(\{\infty, a/D\})`$ exactly, and
+**Periods.** Rodriguez Villegas and Zagier, (1) and (2) of *Square roots of central values of Hecke L-series* (1993), with $`B(1) = 1/2`$, give $`L(E, 1) = \pi\Omega/\sqrt7`$ at $`k = 1`$. Modular symbols give $`L(E, 1)/\Omega^+ = 1/2`$ (part 4), so $`\Omega^+ = 2\pi\Omega/\sqrt7`$, as in [p-adic-triage.md](p-adic-triage.md). For a fundamental discriminant $`D \gt 0`$, Birch's formula gives $`r = L(E^{(D)}, 1)\sqrt D/\Omega^+ = \sum_{0 \le a \lt D} (D/a)\, x^+(\{\infty, a/D\})`$ exactly, and
 
 ```math
 \Lambda(d) = \frac{r}{2 r_0} \sqrt{\frac dD}, \qquad r_0 = \frac{L(E, 1)}{\Omega^+} = \frac12 .
@@ -40,7 +40,7 @@ so that the first line of (45) reads $`\Lambda(p) = \tfrac12 (3 - (p/7))\, \Thet
 
 - $`\varphi`$ is a newform of weight 2, level $`M_\varphi = 49`$ and trivial character $`\chi^2`$. By Vignéras (Purkait's Theorem 6) it satisfies (H1). As $`M_\varphi`$ is odd, $`\rho_2`$ is unramified, so (H2) holds as well.
 - $`g = \sum a(n) q^n \in S_{3/2}(N, \chi, \varphi)`$ with $`N = 196`$, so $`M_\varphi \mid N/2 = 98`$. This space is the set of $`g`$ in $`S'_{3/2}(N, \chi)`$, the orthogonal complement of the unary theta series, with $`T(p^2) g = a_p(\varphi)\, g`$ at all $`p \nmid N`$.
-- $`n_1, n_2 > 0`$ are squarefree with $`n_1/n_2 \in \mathbb Q_p^{\times 2}`$ at $`p = 2`$ and $`p = 7`$.
+- $`n_1, n_2 \gt 0`$ are squarefree with $`n_1/n_2 \in \mathbb Q_p^{\times 2}`$ at $`p = 2`$ and $`p = 7`$.
 
 Then $`a(n_1)^2\, L(\varphi \chi_0^{-1} \chi_{n_2}, 1)\, \chi(n_2/n_1) \sqrt{n_2} = a(n_2)^2\, L(\varphi \chi_0^{-1} \chi_{n_1}, 1) \sqrt{n_1}`$, with $`\chi_0 = \chi \cdot (-4/\cdot)`$.
 
@@ -68,7 +68,7 @@ $`S_{3/2}(196, (28/\cdot))`$ has dimension 9, and PARI places $`\Theta_s`$ and $
 
 ## Step 3: classes
 
-For squarefree $`d > 0`$ prime to 7, the class in $`\mathbb Q_2^\times/\square \times \mathbb Q_7^\times/\square`$ is fixed by $`d \bmod 8`$ at odd $`d`$, by $`d/2 \bmod 8`$ at even $`d`$, and by $`(d/7)`$. That makes 16 classes. On the 8 with $`(d/7) = 1`$ the form is $`\Theta_s`$, and on the other 8 it is $`\Theta_i`$.
+For squarefree $`d \gt 0`$ prime to 7, the class in $`\mathbb Q_2^\times/\square \times \mathbb Q_7^\times/\square`$ is fixed by $`d \bmod 8`$ at odd $`d`$, by $`d/2 \bmod 8`$ at even $`d`$, and by $`(d/7)`$. That makes 16 classes. On the 8 with $`(d/7) = 1`$ the form is $`\Theta_s`$, and on the other 8 it is $`\Theta_i`$.
 
 The first line of (45) lives on 8 of them: $`d = p`$ with $`p \equiv 3, 7 \pmod 8`$ and $`d = 2p`$ with $`p \equiv 3, 7 \pmod 8`$, each with $`(p/7) = \pm 1`$. Here $`(2p/7) = (p/7)`$, as $`(2/7) = 1`$, so $`\Theta(2p)`$ is taken from the form of $`p`$.
 
@@ -89,14 +89,14 @@ Part 5 of the output computes $`r`$ exactly by modular symbols, and checks it ag
 | 6 | $`d/2 \equiv 3 \pmod 8`$ | $`-1`$ | $`-1`$ | 4 | 2 | 2 | 2 |
 | 94 | $`d/2 \equiv 7 \pmod 8`$ | $`-1`$ | 2 | 16 | 8 | 2 | 2 |
 
-The last column is $`\tfrac12 (3 - (d/7))`$. Each row is an exact equality of rationals. With Steps 1–3 this proves the first line of (45) at every squarefree $`d > 0`$ in these classes, so at $`d = p`$ and $`d = 2p`$ for every prime $`p \equiv 3 \pmod 4`$ other than 7, including $`p = 3`$. ∎
+The last column is $`\tfrac12 (3 - (d/7))`$. Each row is an exact equality of rationals. With Steps 1–3 this proves the first line of (45) at every squarefree $`d \gt 0`$ in these classes, so at $`d = p`$ and $`d = 2p`$ for every prime $`p \equiv 3 \pmod 4`$ other than 7, including $`p = 3`$. ∎
 
 The other 8 classes give, at $`d = 1, 5, 17, 29`$ and $`d = 2, 26, 34, 58`$:
 
 - $`\kappa = \tfrac12 (3 - (d/7))`$ at even $`d`$ with $`d/2 \equiv 1, 5 \pmod 8`$, as in the second equality of (45). So it holds at $`2p`$ for every prime $`p \ne 7`$.
 - $`\kappa = \tfrac14 (3 - (d/7))`$ at $`d \equiv 1 \pmod 8`$, and $`\tfrac1{16} (3 - (d/7))`$ at $`d \equiv 5 \pmod 8`$.
 
-So $`\Lambda(d) = \kappa\, \Theta(d)^2`$ at every squarefree $`d > 0`$ prime to 7. At $`d < 0`$ prime to 7, $`E^{(d)}`$ has root number $`-1`$ (Dombrowsky, Lemma 4.2), and $`L(E^{(-7d)}, s) = L(E^{(d)}, s)`$ covers $`7 \mid d`$.
+So $`\Lambda(d) = \kappa\, \Theta(d)^2`$ at every squarefree $`d \gt 0`$ prime to 7. At $`d \lt 0`$ prime to 7, $`E^{(d)}`$ has root number $`-1`$ (Dombrowsky, Lemma 4.2), and $`L(E^{(-7d)}, s) = L(E^{(d)}, s)`$ covers $`7 \mid d`$.
 
 ## Step 5: the second line
 

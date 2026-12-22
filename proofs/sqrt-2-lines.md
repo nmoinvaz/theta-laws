@@ -32,7 +32,7 @@ with $`w = \varepsilon\, (-1)^y`$ on the first line and $`w = \varepsilon`$ on t
 G_1(z) = \Theta(z/8) - 2\Theta(z/4) + 2\Theta(z/2), \qquad G_2(z) = 2\Theta(z/2) - \Theta(z/8).
 ```
 
-- For $`\mathrm{Im}\, w > 0`$, $`\pi\cot`$ and the Gauss sum $`\sum_{r \bmod 8} \chi_{-8}(r)\, e^{2\pi i \nu r/8} = 2\sqrt2\, i\, \chi_{-8}(\nu)`$ give $`\sum_j \chi_{-8}(j)/(j + w) = (\pi/\sqrt2) \sum_{\nu \ge 1} \chi_{-8}(\nu)\, e^{2\pi i \nu w/8}`$. The $`k = 0`$ term is $`2L(1, \chi_{-8}) = \pi/\sqrt2`$, and $`\pm k`$ give the same sum.
+- For $`\mathrm{Im}\, w \gt 0`$, $`\pi\cot`$ and the Gauss sum $`\sum_{r \bmod 8} \chi_{-8}(r)\, e^{2\pi i \nu r/8} = 2\sqrt2\, i\, \chi_{-8}(\nu)`$ give $`\sum_j \chi_{-8}(j)/(j + w) = (\pi/\sqrt2) \sum_{\nu \ge 1} \chi_{-8}(\nu)\, e^{2\pi i \nu w/8}`$. The $`k = 0`$ term is $`2L(1, \chi_{-8}) = \pi/\sqrt2`$, and $`\pm k`$ give the same sum.
 - Hecke's correction term of weight 1 is the same at every class of $`(j, k)`$ mod 8, and cancels as $`\sum_j \chi_{-8}(j) = 0`$.
 - So $`\sum \chi_{-8}(j)\, s(k)/(j + kz) = (\pi/\sqrt2)\bigl(1 + 2\sum_N c(N)\, e^{2\pi i N z/8}\bigr)`$ with $`c(N) = \sum_{k\nu = N} s(k)\, \chi_{-8}(\nu)`$. As $`\Theta`$ has $`r(N) = 2\sum_{d \mid N} \chi_{-8}(d)`$ terms of norm $`N`$, splitting $`s`$ into indicators makes $`2c(N)`$ the coefficient of $`G`$.
 
@@ -66,7 +66,7 @@ each with the weights of its line. Summing against $`\varphi`$ gives both lines.
 
 $`E^{(-n)}`$ is $`y^2 = x^3 - 4nx^2 + 2n^2x`$, with $`\Delta = 2^9 n^6`$ and $`c_4 = 160n^2`$, so the model is minimal.
 
-- **Period.** The roots are $`0 < n(2 - \sqrt2) < n(2 + \sqrt2)`$, so $`E^{(-n)}(\mathbb R)`$ has two components and $`\Omega = 4K(k)/\sqrt{n(2 + \sqrt2)}`$ with $`k = \sqrt2 - 1`$. This $`k`$ is the singular modulus with $`K'/K = \sqrt2`$, and Jacobi's $`\theta_4(\sqrt{-2})^2 = 2k'K/\pi`$ gives $`\Omega\sqrt n = 2^{1/4}\, \pi\, \theta_4(\sqrt{-2})^2`$.
+- **Period.** The roots are $`0 \lt n(2 - \sqrt2) \lt n(2 + \sqrt2)`$, so $`E^{(-n)}(\mathbb R)`$ has two components and $`\Omega = 4K(k)/\sqrt{n(2 + \sqrt2)}`$ with $`k = \sqrt2 - 1`$. This $`k`$ is the singular modulus with $`K'/K = \sqrt2`$, and Jacobi's $`\theta_4(\sqrt{-2})^2 = 2k'K/\pi`$ gives $`\Omega\sqrt n = 2^{1/4}\, \pi\, \theta_4(\sqrt{-2})^2`$.
 - **Torsion.** $`(0, 0)`$ has order 2. At the inert primes 5 and 7, $`a_p = 0`$, so $`\# E(\mathbb F_5) = 6`$ and $`\# E(\mathbb F_7) = 8`$, and the torsion, which injects at odd primes of good reduction, has order 2.
 - **Tamagawa numbers.** At $`p \mid n`$ the type is $`I_0^*`$, and $`c_p`$ is 1 plus the number of roots of $`x^3 - 4x^2 + 2x`$ mod $`p`$: 4 at $`p \equiv 1`$ and 2 at $`p \equiv 3 \pmod 8`$. Over $`\mathbb Q_2`$ the curve depends on $`-n`$ mod 8 only, and Tate's algorithm gives $`c_2 = 2`$ at $`n = 1`$ and $`n = 3`$.
 
@@ -126,13 +126,13 @@ with $`G_1`$ on all $`k`$ and $`G_2`$ on odd $`k`$.
 
 **(168).** At $`n = 1`$ there is one line, $`m = 1`$ and $`z = \sqrt{-2}`$, and no character. [sqrt-2-congruences.md](sqrt-2-congruences.md#law-168) gives $`\vartheta^{(j)}_1 = q_r(1)\, \theta_4(\sqrt{-2})^{2j+1}\, 2^{-(9j - 3\delta)/4}`$, so $`L(\varphi_j, j + 1) = \pi^{j+1}\, \theta_4(\sqrt{-2})^{4j+2}\, m_{1,j}^2/(2^{j + (3 - 2\delta)/4}\, j!)`$, as $`(14j - 3)/4 - (9j - 3\delta)/2 - \delta = -j - (3 - 2\delta)/4`$. (168) is proved. ∎
 
-[sqrt-2-integrality.md](sqrt-2-integrality.md) proves $`m_{n,j} = \pm a\, 2^{e/2}`$ with $`a`$ an odd integer or 0 wherever $`L(E^{(-n)}, 1) \ne 0`$. What stays open in (159) and (163)–(165) at $`n > 1`$ is that $`e`$ is even and not negative, and the odd square class of $`m_{n,j}`$ where $`L(E^{(-n)}, 1) = 0`$.
+[sqrt-2-integrality.md](sqrt-2-integrality.md) proves $`m_{n,j} = \pm a\, 2^{e/2}`$ with $`a`$ an odd integer or 0 wherever $`L(E^{(-n)}, 1) \ne 0`$. What stays open in (159) and (163)–(165) at $`n \gt 1`$ is that $`e`$ is even and not negative, and the odd square class of $`m_{n,j}`$ where $`L(E^{(-n)}, 1) = 0`$.
 
 ## Checks
 
 [sqrt2lines.py](../laws/sqrt2lines.py), output in [sqrt2lines.txt](../results/sqrt2lines.txt):
 
-- Each step at all 1,596 lines of 14 $`n`$, 372 of them mixed ($`1 < m < n`$), up to $`561 = 3 \cdot 11 \cdot 17`$ and $`697 = 17 \cdot 41`$, on the first line, on the second at $`b \equiv 0 \pmod 8`$, and on the second at odd $`b`$.
+- Each step at all 1,596 lines of 14 $`n`$, 372 of them mixed ($`1 \lt m \lt n`$), up to $`561 = 3 \cdot 11 \cdot 17`$ and $`697 = 17 \cdot 41`$, on the first line, on the second at $`b \equiv 0 \pmod 8`$, and on the second at odd $`b`$.
 - Both lines and the summed Hecke step against PARI at all 90 characters of $`n = 3, 11, 17, 19, 41, 33`$.
 - The period, the torsion and the Tamagawa numbers at all 53 $`n`$ below 400, and $`K'/K = \sqrt2`$ and Jacobi's identity in mpmath at 40 digits.
 

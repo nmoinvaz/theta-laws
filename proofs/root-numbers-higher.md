@@ -84,7 +84,7 @@ For the last claim, $`(-\bar\pi/\pi)_2 = (-a/p)`$, with $`4p = a^2 + 3b^2`$ and 
 **Proposition S.** Let $`H(x, y) = (x, y)_{2, 2}`$, the quadratic symbol at 2, and
 
 ```math
-A(u, X) = i\, e_2(\Phi_D)^3\, e_s(\Phi_D)^3\, \overline{\omega^k i^b}\, (u, X)_{2, 2}\, (u, X)_{s, 2}\, (-1)^{v_3(c_2) + v_3(c_s) + v_s(u_s)}, \qquad \Lambda = \prod_{e_j \text{ odd}} \lambda_j \prod_{\substack{j < l \\ e_j, e_l \text{ odd}}} H(\pi_j, \pi_l),
+A(u, X) = i\, e_2(\Phi_D)^3\, e_s(\Phi_D)^3\, \overline{\omega^k i^b}\, (u, X)_{2, 2}\, (u, X)_{s, 2}\, (-1)^{v_3(c_2) + v_3(c_s) + v_s(u_s)}, \qquad \Lambda = \prod_{e_j \text{ odd}} \lambda_j \prod_{\substack{j \lt l \\ e_j, e_l \text{ odd}}} H(\pi_j, \pi_l),
 ```
 
 with $`X`$ the class of $`P`$ mod 72 and $`u_s`$ the scaling to a minimal model at $`s`$. Then (130) holds at $`D`$ if and only if $`A(u, X)\, \Lambda = 1`$, and $`A`$ depends only on $`u`$ and $`X`$.

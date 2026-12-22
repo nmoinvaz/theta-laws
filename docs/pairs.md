@@ -13,7 +13,7 @@ Let $`\vartheta_\psi`$ and $`Q`$ be those of one of four laws:
 - (199) over the six fields of (189);
 - (200) over $`\mathbb Q(\sqrt{-2})`$.
 
-Let $`m > 2`$ be the order of $`\psi`$, and $`\mathbb Q(\zeta_m)`$ the field of its values. Let $`\varepsilon = 1`$, except over $`\mathbb Q(i)`$ at even $`b`$ when $`\prod_{p \equiv 1 \bmod 8} \psi_p(-1) = -1`$, where $`\varepsilon = i`$. Then:
+Let $`m \gt 2`$ be the order of $`\psi`$, and $`\mathbb Q(\zeta_m)`$ the field of its values. Let $`\varepsilon = 1`$, except over $`\mathbb Q(i)`$ at even $`b`$ when $`\prod_{p \equiv 1 \bmod 8} \psi_p(-1) = -1`$, where $`\varepsilon = i`$. Then:
 
 ```math
 \text{(201)}\quad \beta_\psi = \frac{\vartheta_\psi\, \vartheta_{\bar\psi}}{\varepsilon\, Q} \in \mathbb Z[\zeta_m + \zeta_m^{-1}], \qquad \beta_{\sigma \circ \psi} = \sigma(\beta_\psi) \quad \text{for every } \sigma \in \mathrm{Gal}(\mathbb Q(\zeta_m)/\mathbb Q)
@@ -30,7 +30,7 @@ Over $`\mathbb Q(\sqrt{-2})`$ at $`n = 11`$, $`b = 223`$, $`\lambda = 3 - \sqrt{
 
 ## Checks
 
-[cyclotomic.py](../laws/cyclotomic.py) solves $`\beta_\psi = c_0 + \sum_k c_k (\zeta_m^k + \zeta_m^{-k})`$, $`k < \varphi(m)/2`$, from the $`\varphi(m)/2`$ values $`\beta_{\psi^h}`$. The law holds when every $`c_k`$ is an integer. The scripts of (197)–(200) run it on their ranges, wherever $`\varphi(m)/2 \le 12`$ and $`\lvert \beta \rvert < 10^7`$.
+[cyclotomic.py](../laws/cyclotomic.py) solves $`\beta_\psi = c_0 + \sum_k c_k (\zeta_m^k + \zeta_m^{-k})`$, $`k \lt \varphi(m)/2`$, from the $`\varphi(m)/2`$ values $`\beta_{\psi^h}`$. The law holds when every $`c_k`$ is an integer. The scripts of (197)–(200) run it on their ranges, wherever $`\varphi(m)/2 \le 12`$ and $`\lvert \beta \rvert \lt 10^7`$.
 
 | Law | $`\beta_\psi`$ real | in $`\mathbb Z[\zeta_m]^+`$ | conjugates in an order no $`\sigma`$ gives |
 |---|---|---|---|
@@ -156,10 +156,10 @@ $`M`$ is the bound of (202), and 1 at $`d = 3`$ with $`Q/3`$. In terms of $`u`$ 
 
 - Over $`\mathbb Q(\sqrt{-2})`$, with $`\lambda = x + y\sqrt{-2}`$: $`e_1 = 0`$ at even $`y`$, and $`\pm 2\chi_{-4}(xy)`$ at odd $`y`$, with $`+`$ at $`b \equiv 1, 2 \bmod 4`$.
 - Over $`\mathbb Q(i)`$ at even $`b`$: $`e_1 = 0`$ at $`p \equiv 1 \bmod 8`$, and $`-1`$ at $`p \equiv 5 \bmod 8`$.
-- So $`e_1 = 0`$ exactly when $`\lambda \in \mathbb Z + 2\mathcal O_K`$ ($`\mathbb Z + 4\mathcal O_K`$ over $`\mathbb Q(i)`$). At the five inert $`d > 3`$, that is when $`p = x^2 + d y^2`$, which holds exactly when the class polynomial $`H_{-4d}`$ has a root mod $`p`$ (Cox, Theorem 9.2): a third of the primes. Elsewhere $`\lvert e_1 \rvert = M`$, the two thirds noted under (202).
-- $`\kappa = (\chi(\lambda) - \bar\chi(\lambda))/\sqrt{-3}`$ for the cubic character $`\chi`$ of $`(\mathcal O_K/2)^\times = \mathbb F_4^\times`$ with $`\chi(\omega) = e^{2\pi i/3}`$. At $`d > 3`$, that group is the ring class group of conductor 2.
+- So $`e_1 = 0`$ exactly when $`\lambda \in \mathbb Z + 2\mathcal O_K`$ ($`\mathbb Z + 4\mathcal O_K`$ over $`\mathbb Q(i)`$). At the five inert $`d \gt 3`$, that is when $`p = x^2 + d y^2`$, which holds exactly when the class polynomial $`H_{-4d}`$ has a root mod $`p`$ (Cox, Theorem 9.2): a third of the primes. Elsewhere $`\lvert e_1 \rvert = M`$, the two thirds noted under (202).
+- $`\kappa = (\chi(\lambda) - \bar\chi(\lambda))/\sqrt{-3}`$ for the cubic character $`\chi`$ of $`(\mathcal O_K/2)^\times = \mathbb F_4^\times`$ with $`\chi(\omega) = e^{2\pi i/3}`$. At $`d \gt 3`$, that group is the ring class group of conductor 2.
 - In (204), $`\varphi_d = M`$ only at the second $`j`$ in $`\mathbb F_d`$, and $`\varphi_d = 0`$ only at 1728. If (204) comes from a map $`g \mapsto j`$, the isogeny at $`g = 1`$ ends at 1728 when $`p = x^2 + dy^2`$ and at the second $`j`$ otherwise.
-- [cyclotomic.py](../laws/cyclotomic.py) checks (205) at every prime of the four scripts, every $`b`$: 2,332 cases at the five inert $`d > 3`$, 115 over $`\mathbb Q(\sqrt{-3})`$, $`4 \times 144`$ over $`\mathbb Q(\sqrt{-2})`$ and 210 over $`\mathbb Q(i)`$, all exact. With $`\bar\lambda`$ for $`\lambda`$, or $`+1`$ for $`-1`$ over $`\mathbb Q(i)`$, $`e_1`$ matches at none of the 2,107 cases with $`e_1 \ne 0`$.
+- [cyclotomic.py](../laws/cyclotomic.py) checks (205) at every prime of the four scripts, every $`b`$: 2,332 cases at the five inert $`d \gt 3`$, 115 over $`\mathbb Q(\sqrt{-3})`$, $`4 \times 144`$ over $`\mathbb Q(\sqrt{-2})`$ and 210 over $`\mathbb Q(i)`$, all exact. With $`\bar\lambda`$ for $`\lambda`$, or $`+1`$ for $`-1`$ over $`\mathbb Q(i)`$, $`e_1`$ matches at none of the 2,107 cases with $`e_1 \ne 0`$.
 
 ## The value at a/c
 
@@ -169,7 +169,7 @@ $`M`$ is the bound of (202), and 1 at $`d = 3`$ with $`Q/3`$. In terms of $`u`$ 
 \text{(206)}\quad e_{a/c} \text{ depends only on the class of } \lambda \text{ in } (\mathcal O_K/N)^\times/(\mathbb Z/N)^\times
 ```
 
-At $`d > 3`$, that group is the ring class group of conductor $`N`$, $`\mathrm{Pic}(\mathbb Z + N\mathcal O_K)`$.
+At $`d \gt 3`$, that group is the ring class group of conductor $`N`$, $`\mathrm{Pic}(\mathbb Z + N\mathcal O_K)`$.
 
 | Field | $`2^r`$ | Value fixed by the class |
 |---|---|---|
@@ -210,10 +210,10 @@ Let $`E`$ be $`y^2 = x^3 - x`$ over $`\mathbb F_{d^2}`$, with $`\omega = dx/2y`$
 - $`\lambda \bmod \sqrt{-d}`$ is $`u/2`$, and $`u`$ at $`d = 7`$. At a prime, with $`(2u/d) = 1`$, it is $`p^{(d+1)/4} \bmod d`$. Without $`\lambda`$ the constant changes from prime to prime.
 - Mod $`d`$, $`E_k`$ is the theta series $`\theta_K = \sum_{\alpha \in \mathcal O_K} q^{N\alpha}`$. $`h(-d) = 1`$ makes $`\theta_K = 1 + 2 \sum_n \sum_{m \mid n} \chi_{-d}(m)\, q^n`$, and $`\chi_{-d}(m) \equiv m^{(d-1)/2}`$. $`e_g`$ is the theta series of the lattice $`\{(k, l) : k \equiv g l \bmod n\}`$ of $`\mathbb Z[i]`$ at a CM point of $`K`$. (207) reduces it to the theta series of $`\mathcal O_K`$ at the curve $`E_g`$, $`n`$-isogenous to $`\mathbb C/\mathbb Z[i]`$: the two fields trade places.
 - At the inert $`d`$, $`k \equiv 2 \bmod 4`$. So $`E_k`$ vanishes at $`j = 1728`$, and $`\omega \mapsto \iota\omega`$ changes its sign, as $`g \mapsto -1/g`$ changes the sign of $`e`$. At $`d = 7`$, $`k = 4`$ and $`\psi`$ is even, and at a prime $`E_4(E_1, \omega_1) = E_4(E, \lambda^{-1}\omega)`$, the value at $`\ell_0 = \ker\lambda`$. That is (208): $`e_1 = e_0`$ at $`d = 7`$.
-- $`2\lvert e_g \rvert \le 2M < d`$, so (207) fixes $`e_g`$. It gives (204) at each $`g`$: $`\lvert e_g \rvert`$ depends only on $`j(E_g)`$, and $`\varphi_d(j)^2 \equiv C_d^2\, E_k(E_g, \omega_g)^2/p`$.
+- $`2\lvert e_g \rvert \le 2M \lt d`$, so (207) fixes $`e_g`$. It gives (204) at each $`g`$: $`\lvert e_g \rvert`$ depends only on $`j(E_g)`$, and $`\varphi_d(j)^2 \equiv C_d^2\, E_k(E_g, \omega_g)^2/p`$.
 - It gives the sign of $`T`$ in (199) at a prime $`n`$ from $`\mathbb F_{d^2}`$ alone: $`e_g`$ is the least residue of $`C_d \lambda^{-1} E_k(E_g, \omega_g)`$, $`\beta_\psi = \sum e_g \psi(g)`$ over $`(\mathbb Z/p)^\times/\pm 1`$, and $`T`$ is its norm.
 - It gives (206) at these fields. $`\lambda(c - ai)`$ kills $`\ell_{a/c}`$, so it factors through $`E_{a/c}`$ by an $`N`$-isogeny to $`E`$, $`N = a^2 + c^2`$, whose dual has kernel $`\lambda \ker(c + ai) \subset E[N]`$. So $`E_{a/c}`$, and $`\omega_{a/c}`$ up to the factor $`\lambda (c - a\iota)/N`$, depend only on $`\lambda \bmod N`$, and $`\lambda^{k-1} \equiv (2u/d) = 1`$. At $`d = 7`$ the factor $`\lambda^3 \equiv (u/7)`$ is left, so the class fixes $`(u/7)\, D_{a/c}`$.
-- [supersingular.py](../laws/supersingular.py), run by [theta_orbits.py](../laws/theta_orbits.py), finds $`\ker\lambda`$, $`\ell_g`$ and Vélu's model of $`E_g`$ over $`\mathbb F_{d^{2m}}`$, $`m`$ the order of $`-d`$ mod $`n`$, at every $`n < 300`$ and $`b`$. (207) holds at all 330 cases at primes, every $`g`$, and all 136 at two primes, with one constant at each $`d`$, and $`\lvert e_g \rvert`$ takes one value at each of the 28 supersingular $`j`$. Without $`\lambda`$, 5 to 26 constants at each $`d`$. With $`e_{2g}`$ for $`e_g`$ it holds at none of the 466, and from a base line other than $`\ker\lambda`$, fixed by a seeded random point, at 14. At every lattice of $`\mathbb P^1(\mathbb Z/n)`$ it holds with the same constant in all 466 cases, and with $`e(2L)`$ for $`e(L)`$ in none.
+- [supersingular.py](../laws/supersingular.py), run by [theta_orbits.py](../laws/theta_orbits.py), finds $`\ker\lambda`$, $`\ell_g`$ and Vélu's model of $`E_g`$ over $`\mathbb F_{d^{2m}}`$, $`m`$ the order of $`-d`$ mod $`n`$, at every $`n \lt 300`$ and $`b`$. (207) holds at all 330 cases at primes, every $`g`$, and all 136 at two primes, with one constant at each $`d`$, and $`\lvert e_g \rvert`$ takes one value at each of the 28 supersingular $`j`$. Without $`\lambda`$, 5 to 26 constants at each $`d`$. With $`e_{2g}`$ for $`e_g`$ it holds at none of the 466, and from a base line other than $`\ker\lambda`$, fixed by a seeded random point, at 14. At every lattice of $`\mathbb P^1(\mathbb Z/n)`$ it holds with the same constant in all 466 cases, and with $`e(2L)`$ for $`e(L)`$ in none.
 
 ## The line at zero
 
@@ -266,7 +266,7 @@ with $`F`$ the form of (203) and (208), $`a_n(F) = c\, \sigma_1(n) + \sum_f \mat
 - Over $`\mathbb Q(i)`$, $`Q`$ depends on the parity of $`\psi`$ at each prime, as in (197). There $`e(L)`$ sums the parts of the theta sums even or odd at each prime power, each over its own $`Q`$. At $`p^e`$, $`\pi^e`$ stands in $`Q`$ for a prime of norm $`p^e`$: the factors of (197) read $`p^e \bmod 8`$ and the imaginary part of $`\pi^e`$. With $`p`$ and $`e`$ times that of $`\pi`$, $`e(L) - e(L_0)`$ is an integer at only 20 of the 56 cases with a square factor.
 - At $`p^e`$ over the other fields, $`\lambda = \pi^e`$, primitive of norm $`p^e`$, and $`b^2 \equiv -d \bmod 4n^2`$ as at squarefree $`n`$.
 - At the five fields $`d \ne 7`$ of (204), (209) is (204) at every lattice, as (203) is at primes. There $`\lvert e(L) - e(L_0) \rvert = \varphi_d(j(E/\ell_L))`$ at every $`L`$ of $`\mathbb P^1(\mathbb Z/n)`$, and Eichler's Brandt matrix of $`T_n`$ counts the isogenies of degree $`n`$, cyclic or not. At $`d = 7`$ and over $`\mathbb Q(\sqrt{-3})`$, $`\mathbb Q(\sqrt{-2})`$ and $`\mathbb Q(i)`$ no such reading is known.
-- [cyclotomic.py](../laws/cyclotomic.py), run by the four scripts of (197)–(200) at every $`n < 3000`$ built from split primes, every $`b`$: $`e(L) - e(L_0)`$ is an integer at all 8,788, 442, 2,190 and 688 cases of $`n`$, $`b`$ and parity over the six fields of (199), $`\mathbb Q(\sqrt{-3})`$, $`\mathbb Q(\sqrt{-2})`$ and $`\mathbb Q(i)`$, and at none with $`\bar\lambda`$ for $`\lambda`$ in $`Q`$. $`F`$ fit at the primes holds at every composite $`n`$: 711, 212, 1,320 and 266. Over the units alone it holds at none of them, and over the cyclic $`L`$ alone at 38 of the 170 $`n`$ with a square factor over the six fields, and at 12 of 34, 36 of 408 and 14 of 56 over the other three. [supersingular.py](../laws/supersingular.py) finds $`j(E/\ell_L)`$ at every lattice at $`n < 300`$, and $`\lvert e(L) - e(L_0) \rvert`$ takes there the value of (204) at each of the 28 supersingular $`j`$.
+- [cyclotomic.py](../laws/cyclotomic.py), run by the four scripts of (197)–(200) at every $`n \lt 3000`$ built from split primes, every $`b`$: $`e(L) - e(L_0)`$ is an integer at all 8,788, 442, 2,190 and 688 cases of $`n`$, $`b`$ and parity over the six fields of (199), $`\mathbb Q(\sqrt{-3})`$, $`\mathbb Q(\sqrt{-2})`$ and $`\mathbb Q(i)`$, and at none with $`\bar\lambda`$ for $`\lambda`$ in $`Q`$. $`F`$ fit at the primes holds at every composite $`n`$: 711, 212, 1,320 and 266. Over the units alone it holds at none of them, and over the cyclic $`L`$ alone at 38 of the 170 $`n`$ with a square factor over the six fields, and at 12 of 34, 36 of 408 and 14 of 56 over the other three. [supersingular.py](../laws/supersingular.py) finds $`j(E/\ell_L)`$ at every lattice at $`n \lt 300`$, and $`\lvert e(L) - e(L_0) \rvert`$ takes there the value of (204) at each of the 28 supersingular $`j`$.
 
 ## A few values
 
@@ -282,7 +282,7 @@ At every lattice of every $`n`$, $`e(L) - e(L_0)`$ takes a few values, the same 
 Let $`N_v(n)`$ count the lattices of index $`n`$ with $`\lvert e(L) - e(L_0) \rvert = v`$. At every $`n`$:
 
 ```math
-\text{(210)}\quad N_v(n) = a_n(F_v), \qquad F = \sum_{v > 0} v^2 F_v
+\text{(210)}\quad N_v(n) = a_n(F_v), \qquad F = \sum_{v \gt 0} v^2 F_v
 ```
 
 with $`F_v`$ a weight-2 form of the level of $`F`$, the form of (209).
@@ -292,7 +292,7 @@ with $`F_v`$ a weight-2 form of the level of $`F`$, the form of (209).
 - The parities agree lattice by lattice. Over $`\mathbb Q(\sqrt{-3})`$ the even $`e(L) - e(L_0)`$ is minus the square of the odd. Over $`\mathbb Q(\sqrt{-2})`$ each $`\vartheta`$ line is $`\theta`$ mod 4. Over $`\mathbb Q(i)`$ the even is the odd mod 2 where every $`p^e \mid n`$ lies in one class mod 8, and not where $`n`$ has $`p^e \equiv 1`$ and $`p^e \equiv 5 \bmod 8`$. (212) on [ramified.md](ramified.md) explains all three: over $`\mathbb Q(\sqrt{-3})`$ the odd $`e`$ is $`y`$ and the even $`\frac23 - y^2`$, and over $`\mathbb Q(\sqrt{-2})`$ $`F = \pm 2`$, with the $`\theta`$ and $`\vartheta`$ lines on complementary classes.
 - At the five fields $`d \ne 7`$, (210) is (204) at every lattice: each level set of $`\varphi_d`$ gives one of Eichler's Brandt series. Over $`\mathbb Q(\sqrt{-3})`$, $`\mathbb Q(\sqrt{-2})`$, $`\mathbb Q(i)`$ and at $`d = 7`$, the few values and the modular level sets point to such a set of classes, at level 27, 64 or 256, or 49. (211) finds them, on [brandt.md](brandt.md).
 - The signed level sets, where both signs of a value occur, fit at no $`n`$ over $`\mathbb Q(i)`$ at even $`\psi`$ or on the $`\theta`$ line over $`\mathbb Q(\sqrt{-2})`$. At each $`n`$, $`e(L) - e(L_0)`$ has the sign of $`-e(L_0)`$ or is 0. Over $`\mathbb Q(i)`$, $`e(L_0) = \chi_8(n)`$, and the signed level sets are forms with the Eisenstein series $`\chi_8(n)\, \sigma_1(n)`$, outside the basis above. On the $`\theta`$ line the sign of $`e(L_0)`$ is no character; [brandt.md](brandt.md) has both.
-- [cyclotomic.py](../laws/cyclotomic.py), run by the four scripts of (197)–(200) at every $`n < 3000`$ built from split primes: the values above at every lattice, at all 8,788, 442, 2,190 and 688 cases of (209). Each $`F_v`$ fit at the primes holds at every composite $`n`$: 711 over the six fields, 106 for each parity over $`\mathbb Q(\sqrt{-3})`$, 220 in each setting over $`\mathbb Q(\sqrt{-2})`$ and 133 for each parity over $`\mathbb Q(i)`$. The parities agree at all 221 $`n`$ over $`\mathbb Q(\sqrt{-3})`$, all 365 in each $`\vartheta`$ setting over $`\mathbb Q(\sqrt{-2})`$, and over $`\mathbb Q(i)`$ at all 282 $`n`$ in one class mod 8 and none of the 62 in both.
+- [cyclotomic.py](../laws/cyclotomic.py), run by the four scripts of (197)–(200) at every $`n \lt 3000`$ built from split primes: the values above at every lattice, at all 8,788, 442, 2,190 and 688 cases of (209). Each $`F_v`$ fit at the primes holds at every composite $`n`$: 711 over the six fields, 106 for each parity over $`\mathbb Q(\sqrt{-3})`$, 220 in each setting over $`\mathbb Q(\sqrt{-2})`$ and 133 for each parity over $`\mathbb Q(i)`$. The parities agree at all 221 $`n`$ over $`\mathbb Q(\sqrt{-3})`$, all 365 in each $`\vartheta`$ setting over $`\mathbb Q(\sqrt{-2})`$, and over $`\mathbb Q(i)`$ at all 282 $`n`$ in one class mod 8 and none of the 62 in both.
 
 ## Sources
 

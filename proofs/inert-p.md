@@ -2,21 +2,21 @@
 
 The statements are on [cm.md](../docs/cm.md): (48), and the inert lines of (59), (60) and (61). The consequences of (48) at inert $`p`$ are (39), the first line of (40) and the squares of (46), which [hexagonal-congruences.md](hexagonal-congruences.md) reduces to it. The check is [inert-p/rubin.py](inert-p/rubin.py), with output in [proofs_inert-p.txt](../results/proofs_inert-p.txt).
 
-Rubin proves congruences mod $`p`$ at inert $`p`$ among the values $`L(\bar\psi^k \varepsilon^k \chi, k)`$, $`k \ge 0`$, of a CM curve. This is one variable: these values are Eisenstein sums $`\sum' \chi(\beta) \beta^{-k}`$ at the lattice. The inert lines of (59)–(61) compare $`L(\varphi_e, 1)`$ with such sums, and Rubin's congruence reaches them where $`p > 2n`$. (48) compares the central value $`L(\psi^p, (p+1)/2)`$ with $`L(E^{(p^*)}, 1)`$. The first is a value of two variables, and no result at inert $`p`$ reaches it.
+Rubin proves congruences mod $`p`$ at inert $`p`$ among the values $`L(\bar\psi^k \varepsilon^k \chi, k)`$, $`k \ge 0`$, of a CM curve. This is one variable: these values are Eisenstein sums $`\sum' \chi(\beta) \beta^{-k}`$ at the lattice. The inert lines of (59)–(61) compare $`L(\varphi_e, 1)`$ with such sums, and Rubin's congruence reaches them where $`p \gt 2n`$. (48) compares the central value $`L(\psi^p, (p+1)/2)`$ with $`L(E^{(p^*)}, 1)`$. The first is a value of two variables, and no result at inert $`p`$ reaches it.
 
 | Law | Status | Rests on |
 |---|---|---|
-| (59), (60), (61) at inert $`p`$, the congruence with its sign, where $`p > 2n`$ | proved, citing Rubin | Theorem R, Proposition P′, Lemma C; rubin.py |
-| (59): $`e_{k_e}`$ is $`p`$-integral, where $`p > 2^{w+1}`$ | proved, citing Rubin | Theorem R |
+| (59), (60), (61) at inert $`p`$, the congruence with its sign, where $`p \gt 2n`$ | proved, citing Rubin | Theorem R, Proposition P′, Lemma C; rubin.py |
+| (59): $`e_{k_e}`$ is $`p`$-integral, where $`p \gt 2^{w+1}`$ | proved, citing Rubin | Theorem R |
 | $`\prod_e V_e \ge 0`$, so $`\tilde N = (-1)^{f/4} N`$, at every inert $`p`$ | proved | Lemma C |
-| (59)–(61) at inert $`p < 2n`$ | no route found: some weight $`r`$ is $`\equiv 1`$ or $`2 \pmod p`$, where Rubin's congruence holds only up to a factor $`p`$ or leaves a term of order 0 | last section |
+| (59)–(61) at inert $`p \lt 2n`$ | no route found: some weight $`r`$ is $`\equiv 1`$ or $`2 \pmod p`$, where Rubin's congruence holds only up to a factor $`p`$ or leaves a term of order 0 | last section |
 | $`N, \tilde N \in \mathbb Z`$ at inert $`p`$ | no route found: not addressed | |
 | (48) at inert $`p`$ | no route found: its left side is a central value, of two variables, and every congruence at inert $`p`$ in the literature is in one | the (48) section |
 | (39) at $`p \equiv 2 \pmod 3`$, (40) first line at $`p \equiv 11 \pmod{12}`$, (46) squared at $`p \equiv 5 \pmod{12}`$ | no route found: they wait on (48) at inert $`p`$ | hexagonal-congruences.md |
 | (140), (141), (145), (150), (151) | no route found: central values on the diagonal, as in (48) | the $`X_j`$ section |
 | (139) at $`a = 2`$ | no route found: split $`p`$, and the measure gives only mod $`p`$ | the $`X_j`$ section |
 
-$`n`$ is the order of $`\chi`$, so $`n = 2^w`$ in (59). Over the laws' ranges, rubin.py finds $`p > 2n`$ at 143 of the 166 $`(d, p)`$ of (59) with $`11 \le p < 250`$ and $`w \le 6`$, at 67 of the 126 $`(d, p, n)`$ of (60), and at 151 of the 235 of (61). At $`n = 8`$ that is every inert $`p \ge 19`$ with $`8 \,\|\, p^2 - 1`$.
+$`n`$ is the order of $`\chi`$, so $`n = 2^w`$ in (59). Over the laws' ranges, rubin.py finds $`p \gt 2n`$ at 143 of the 166 $`(d, p)`$ of (59) with $`11 \le p \lt 250`$ and $`w \le 6`$, at 67 of the 126 $`(d, p, n)`$ of (60), and at 151 of the 235 of (61). At $`n = 8`$ that is every inert $`p \ge 19`$ with $`8 \,\|\, p^2 - 1`$.
 
 References:
 
@@ -34,7 +34,7 @@ Let $`d`$, $`K`$, $`\mathcal O`$, $`E`$, $`c_E`$, $`e_k`$ and $`\chi_E`$ be as i
 
 Fix an embedding $`i_p`$ of $`\bar{\mathbb Q}`$ into $`\bar{\mathbb Q}_p`$, and let $`\mathfrak D`$ be the integers of $`\bar{\mathbb Q}_p`$. As in [Rubin] §1, $`\omega`$ is the Teichmüller character of $`(\mathcal O/p)^\times`$ through $`i_p`$, and $`\varepsilon`$ is the character of $`\mathrm{Gal}(\bar K/K)`$ on $`E[p]`$. By [Rubin], Lemma 21(ii), $`\varepsilon((\beta)) \equiv \psi_E((\beta)) \pmod p`$ for $`(\beta)`$ prime to $`p\mathfrak f_E`$. As $`\varepsilon`$ takes values in $`\mu_{p^2-1}`$, $`\varepsilon((\beta)) = \omega(\chi_E(\beta)\beta) = \chi_E(\beta)\, \omega(\beta)`$.
 
-Let $`n \mid p^2 - 1`$ with $`n < p^2 - 1`$ and $`(p^2 - 1)/n`$ odd, $`\chi`$ a character of $`\mathbb F_{p^2}^\times`$ of order $`n`$, $`M = (p^2 - 1)/n`$ and $`f = \varphi(n)`$. Then $`v_2(n) = v_2(p^2 - 1) \ge 3`$, so $`\chi(-1) = -1`$ and $`4 \mid f`$. Number the powers of $`\chi`$ so that $`i_p \circ \chi = \omega^M`$. For $`e`$ prime to $`n`$, $`\varphi_e((\beta)) = \chi(\beta)^e \beta`$ has conductor $`(p)`$, and the laws' weights are $`k_e = eM + 1`$.
+Let $`n \mid p^2 - 1`$ with $`n \lt p^2 - 1`$ and $`(p^2 - 1)/n`$ odd, $`\chi`$ a character of $`\mathbb F_{p^2}^\times`$ of order $`n`$, $`M = (p^2 - 1)/n`$ and $`f = \varphi(n)`$. Then $`v_2(n) = v_2(p^2 - 1) \ge 3`$, so $`\chi(-1) = -1`$ and $`4 \mid f`$. Number the powers of $`\chi`$ so that $`i_p \circ \chi = \omega^M`$. For $`e`$ prime to $`n`$, $`\varphi_e((\beta)) = \chi(\beta)^e \beta`$ has conductor $`(p)`$, and the laws' weights are $`k_e = eM + 1`$.
 
 Rubin uses a model $`y^2 = x^3 + a_2 x^2 + a_4 x + a_6`$ whose discriminant has only bad primes and primes over 2. From the minimal model of $`E`$, put $`X = 4x`$ and $`Y = 4(2y + a_1 x + a_3)`$. Then $`Y^2 = X^3 + b_2 X^2 + 8b_4 X + 16 b_6`$, with discriminant $`2^{12}\Delta_E`$, and $`dX/2Y`$ is half the Néron differential. So its lattice is $`\Omega_R \mathcal O`$ with $`\Omega_R = c_E/2`$. Write $`e_k(\Omega_R) = \sum'_\beta (\Omega_R \beta)^{-k} = 2^k e_k`$.
 
@@ -62,11 +62,11 @@ Here $`m(r, 1) = m(r, r) = 0`$, $`\iota(r) = 0`$, $`r(\varepsilon\chi') = r - 1`
 d(1) = \frac1r \sum_{l \ge 0} a^{(1)}_{r-1+l(q-1)} (-\pi)^l, \qquad d(r) = \frac{1}{r!} \sum_{l \ge 0} a^{(r)}_{l(q-1)} (-\pi)^l .
 ```
 
-By (13), $`a^{(1)}_{r-1} = r\, a^{(0)}_r`$ and $`a^{(r)}_0 = r!\, a^{(0)}_r`$, so both sums start with $`a_r^{(0)}`$. Lemma 13(i) gives $`a_n^{(k)} \in \pi^{j(n,k)} A`$ with $`j(n, k) = \lfloor p(n' + k - 2)/(q-1) \rfloor`$, $`n' \equiv n \pmod p`$, $`0 \le n' < p`$.
+By (13), $`a^{(1)}_{r-1} = r\, a^{(0)}_r`$ and $`a^{(r)}_0 = r!\, a^{(0)}_r`$, so both sums start with $`a_r^{(0)}`$. Lemma 13(i) gives $`a_n^{(k)} \in \pi^{j(n,k)} A`$ with $`j(n, k) = \lfloor p(n' + k - 2)/(q-1) \rfloor`$, $`n' \equiv n \pmod p`$, $`0 \le n' \lt p`$.
 
 - $`a_r^{(0)}`$ is integral, as $`j(r, 0) = -\iota(r) = 0`$.
 - In $`d(1)`$, $`r`$ is a unit, as $`r \not\equiv 0`$. $`j(n, 1) \ge -1`$, with equality only at $`n' = 0`$. At $`l = 1`$, $`n = r + q - 2 \equiv r - 2 \pmod p`$, so $`n' \ne 0`$ as $`r \not\equiv 2`$. So the term at $`l`$ lies in $`\pi A`$ at $`l = 1`$ and in $`\pi^{l-1} A`$ at $`l \ge 2`$.
-- In $`d(r)`$, write $`r = ap + b`$ with $`2 \le b \le p - 1`$. As $`r < p^2`$, $`v_p(r!) = a`$, and $`a = j(0, r)`$ as $`0 \le p(b - 2) + a < p^2 - 1`$. Also $`j(l(q-1), r) \ge j(0, r)`$, as $`j`$ grows with $`n' \ge 0`$. So the term at $`l`$ lies in $`\pi^l A`$.
+- In $`d(r)`$, write $`r = ap + b`$ with $`2 \le b \le p - 1`$. As $`r \lt p^2`$, $`v_p(r!) = a`$, and $`a = j(0, r)`$ as $`0 \le p(b - 2) + a \lt p^2 - 1`$. Also $`j(l(q-1), r) \ge j(0, r)`$, as $`j`$ grows with $`n' \ge 0`$. So the term at $`l`$ lies in $`\pi^l A`$.
 
 So $`d(1) \equiv a_r^{(0)} \equiv d(r) \pmod \pi`$, and all three are integral. ∎
 
@@ -85,7 +85,7 @@ Let $`\chi`$ be a character of $`\mathbb F_{p^2}^\times`$ with $`\chi(-1) = -1`$
 - $`\bar\psi^r \varepsilon^r \chi' = \bar\psi^r`$ is $`(\beta) \mapsto \bar\beta^r`$, of conductor 1. So $`L(\bar\psi^r, r) = \sum_{(\beta)} \bar\beta^r (\beta\bar\beta)^{-r} = \tfrac12 \sum'_\beta \beta^{-r} = \tfrac12\, \Omega_R^r\, e_r(\Omega_R)`$.
 - The hypotheses of Theorem 4 other than $`r \notin S`$ hold. $`\chi' = 1`$ would need $`ps \equiv 1`$, so $`s = p`$. If $`\chi' = \omega_K^{-1}\rho`$, then $`\rho = \chi'\omega_K`$ has order prime to $`p`$, so $`\rho = 1`$, and $`ps - 1 \equiv -(p+1)`$ gives $`s = p^2 - 2`$. And $`r`$ is even and not $`\equiv 2 \pmod p`$, so $`r \ge 4`$.
 
-Let $`\iota = \iota(r)`$, which is 1 if $`r \equiv 0`$ and 0 otherwise. As $`0 < r < p^2`$, $`v_p(r) = \iota`$. With $`\Pi(\chi', 1) = r\, \bar\pi^{-\iota} u^{r-1}`$ and $`g(\chi', 1) = \pi`$, as $`r \not\equiv 1 \pmod{q - 1}`$,
+Let $`\iota = \iota(r)`$, which is 1 if $`r \equiv 0`$ and 0 otherwise. As $`0 \lt r \lt p^2`$, $`v_p(r) = \iota`$. With $`\Pi(\chi', 1) = r\, \bar\pi^{-\iota} u^{r-1}`$ and $`g(\chi', 1) = \pi`$, as $`r \not\equiv 1 \pmod{q - 1}`$,
 
 ```math
 L^*(\bar\psi\varepsilon\chi', 1) = \frac{\bar\pi^{\iota}}{r} \cdot \frac{\pi\, L(\varphi, 1)}{u^{r-1}\, \Omega_R} .
@@ -101,15 +101,15 @@ If $`r \not\equiv 0`$, Lemma R makes both integral and congruent mod $`p\mathfra
 
 ## Proposition P′
 
-In the Setting, if $`p > 2n`$, then every $`e_{k_e}`$ is $`p`$-integral, and
+In the Setting, if $`p \gt 2n`$, then every $`e_{k_e}`$ is $`p`$-integral, and
 
 ```math
 p^{f/2} \prod_e \frac{L(\varphi_e, 1)}{c_E} \equiv 2^{-f} \prod_e e_{k_e} \pmod{p\mathfrak D}. \tag{†′}
 ```
 
-*Proof.* For $`e`$ prime to $`n`$, $`i_p \circ \chi^e = \omega^{eM}`$. Since $`1 < M`$ and $`M \mid p^2 - 1`$, $`M`$ divides neither $`p`$ nor $`p^2 - 2`$, so $`s = eM`$ is allowed. Its $`r_e \equiv 1 - peM`$ is $`1 + e'M`$ with $`e' \equiv -pe \pmod n`$, so $`r_e = k_{e'}`$. As $`e \mapsto e'`$ permutes $`(\mathbb Z/n)^\times`$, the $`r_e`$ are the $`k_e`$ in another order.
+*Proof.* For $`e`$ prime to $`n`$, $`i_p \circ \chi^e = \omega^{eM}`$. Since $`1 \lt M`$ and $`M \mid p^2 - 1`$, $`M`$ divides neither $`p`$ nor $`p^2 - 2`$, so $`s = eM`$ is allowed. Its $`r_e \equiv 1 - peM`$ is $`1 + e'M`$ with $`e' \equiv -pe \pmod n`$, so $`r_e = k_{e'}`$. As $`e \mapsto e'`$ permutes $`(\mathbb Z/n)^\times`$, the $`r_e`$ are the $`k_e`$ in another order.
 
-No $`k_e`$ is $`\equiv 1`$ or $`2 \pmod p`$. Indeed $`nM = p^2 - 1 \equiv -1`$, so $`k_e - 1 = eM \equiv -e/n \pmod p`$, and $`k_e \equiv 1, 2`$ means $`e \equiv 0, -n \pmod p`$. With $`1 \le e < n < p/2`$, neither holds. So Theorem R applies at every $`e`$. Multiply the congruences, all between integral numbers:
+No $`k_e`$ is $`\equiv 1`$ or $`2 \pmod p`$. Indeed $`nM = p^2 - 1 \equiv -1`$, so $`k_e - 1 = eM \equiv -e/n \pmod p`$, and $`k_e \equiv 1, 2`$ means $`e \equiv 0, -n \pmod p`$. With $`1 \le e \lt n \lt p/2`$, neither holds. So Theorem R applies at every $`e`$. Multiply the congruences, all between integral numbers:
 
 ```math
 \pi^f\, u^{-\sum_e (r_e - 1)} \prod_e \frac{L(\varphi_e, 1)}{\Omega_R} \equiv 2^{-f} \prod_e e_{k_e}(\Omega_R) .
@@ -117,19 +117,19 @@ No $`k_e`$ is $`\equiv 1`$ or $`2 \pmod p`$. Indeed $`nM = p^2 - 1 \equiv -1`$, 
 
 $`\sum_e (r_e - 1) = \sum_e eM = M n f/2 = (p^2 - 1) f/2`$, pairing $`e`$ with $`n - e`$. So $`u^{\sum} = (-\pi)^{f/2} = \pi^{f/2}`$, as $`f/2`$ is even, and $`\pi^f/\pi^{f/2} = p^{f/2}`$. With $`\Omega_R = c_E/2`$ the left side gains $`2^f`$ and the right side $`2^{\sum_e k_e} = 2^{(p^2-1)f/2 + f}`$, and $`2^{p^2 - 1} \equiv 1 \pmod p`$. ∎
 
-Where $`p > 3n`$, no $`k_e`$ is $`\equiv 3 \pmod p`$ either, since that would need $`e \equiv -2n`$, and Theorem 4 applies alone. For $`2n < p < 3n`$, $`e = p - 2n`$ is prime to $`n`$ and has $`k_e \in S`$, and Lemma R is needed. Where $`p < 2n`$, $`e = p - n`$ or $`e = p`$ is prime to $`n`$ and has $`k_e \equiv 2`$ or $`1`$. So the cases covered are exactly $`p > 2n`$, and those of Theorem 4 alone exactly $`p > 3n`$, as rubin.py confirms.
+Where $`p \gt 3n`$, no $`k_e`$ is $`\equiv 3 \pmod p`$ either, since that would need $`e \equiv -2n`$, and Theorem 4 applies alone. For $`2n \lt p \lt 3n`$, $`e = p - 2n`$ is prime to $`n`$ and has $`k_e \in S`$, and Lemma R is needed. Where $`p \lt 2n`$, $`e = p - n`$ or $`e = p`$ is prime to $`n`$ and has $`k_e \equiv 2`$ or $`1`$. So the cases covered are exactly $`p \gt 2n`$, and those of Theorem 4 alone exactly $`p \gt 3n`$, as rubin.py confirms.
 
 ## Lemma C: conjugate pairs
 
 Let $`V_e = q^{1/4} L(\varphi_e, 1)/(\pi \lvert \eta(z_d) \rvert^2)`$, times $`\sqrt 2`$ at $`d = 2`$, as in (61). Then $`\overline{V_e} = V_{-pe}`$, and $`e \mapsto -pe`$ has no fixed point in $`(\mathbb Z/n)^\times`$. So $`\prod_e V_e = \prod \lvert V_e \rvert^2 \ge 0`$ over the pairs, $`N = \prod_e U_e = \prod_e V_e`$, and $`\tilde N = (-1)^{f/4} N`$ in (61).
 
-*Proof.* $`\overline{L(\varphi_e, 1)} = L(\bar\varphi_e, 1)`$ with $`\bar\varphi_e((\beta)) = \chi(\beta)^{-e}\bar\beta`$. Summing over conjugate ideals, this is $`L(\bar\varphi_e \circ c, 1)`$, and $`\bar\varphi_e \circ c((\beta)) = \chi(\bar\beta)^{-e}\beta = \chi(\beta)^{-pe}\beta = \varphi_{-pe}((\beta))`$. A fixed point needs $`(p + 1)e \equiv 0 \pmod n`$, so $`n \mid p + 1`$. But $`v_2(n) = v_2(p - 1) + v_2(p + 1) > v_2(p + 1)`$. At inert $`p`$, $`\pi_{\mathfrak p} = \pm p`$, so $`\bar\pi_{\mathfrak p}/\pi_{\mathfrak p} = 1`$ in the definition of $`\tilde N`$. ∎
+*Proof.* $`\overline{L(\varphi_e, 1)} = L(\bar\varphi_e, 1)`$ with $`\bar\varphi_e((\beta)) = \chi(\beta)^{-e}\bar\beta`$. Summing over conjugate ideals, this is $`L(\bar\varphi_e \circ c, 1)`$, and $`\bar\varphi_e \circ c((\beta)) = \chi(\bar\beta)^{-e}\beta = \chi(\beta)^{-pe}\beta = \varphi_{-pe}((\beta))`$. A fixed point needs $`(p + 1)e \equiv 0 \pmod n`$, so $`n \mid p + 1`$. But $`v_2(n) = v_2(p - 1) + v_2(p + 1) \gt v_2(p + 1)`$. At inert $`p`$, $`\pi_{\mathfrak p} = \pm p`$, so $`\bar\pi_{\mathfrak p}/\pi_{\mathfrak p} = 1`$ in the definition of $`\tilde N`$. ∎
 
-So $`\prod_e V_e > 0`$ wherever $`N \ne 0`$, at every inert $`p`$, as cm.md records for (61).
+So $`\prod_e V_e \gt 0`$ wherever $`N \ne 0`$, at every inert $`p`$, as cm.md records for (61).
 
 ## The laws at inert p
 
-As in "The laws of Proposition P" of congruences.md, with $`q^{1/4} = p^{1/2}`$ for $`p^{1/4}`$, Lemma A there gives $`V_e = c\, p^{1/2} \zeta_E L(\varphi_e, 1)/(r c_E)`$, with $`c = 2`$ at $`d = 2`$ and 1 otherwise, $`c^f r^{-f} = 2^f d^{-f/4}`$, and $`\zeta_E^f = 1`$ as $`4 \mid f`$. So (†′) gives, where $`p > 2n`$,
+As in "The laws of Proposition P" of congruences.md, with $`q^{1/4} = p^{1/2}`$ for $`p^{1/4}`$, Lemma A there gives $`V_e = c\, p^{1/2} \zeta_E L(\varphi_e, 1)/(r c_E)`$, with $`c = 2`$ at $`d = 2`$ and 1 otherwise, $`c^f r^{-f} = 2^f d^{-f/4}`$, and $`\zeta_E^f = 1`$ as $`4 \mid f`$. So (†′) gives, where $`p \gt 2n`$,
 
 ```math
 \prod_e V_e \equiv d^{-f/4} \prod_e e_{k_e} \pmod{p\mathfrak D}. \tag{‡′}
@@ -162,7 +162,7 @@ So $`\lambda_A/\lambda_B \equiv \beta^{p-1} \equiv \bar\beta/\beta`$, not 1. Wha
 - [Katz75], Theorem: $`BH_{k+p-1}/(k+p-1) \equiv A \cdot BH_k/k`$ with $`A`$ the Hasse invariant, which is 0 at supersingular $`p`$. These are the values $`G_k`$ at the lattice, $`j = 0`$.
 - [Katz81], Main Theorem 3.11 and §IV: $`L(n) \equiv L(n + p^a(p^2 - 1)) \pmod{p^a}`$, and $`L(n) \equiv L(n + p^2 - 1) \pmod p`$ for $`n \not\equiv 0, p, \ldots, (p-1)p`$, for the Bernoulli–Hurwitz numbers of a CM curve at an inert prime, through the Lubin–Tate group of height 2. Again $`j = 0`$, one variable.
 - [Rubin], Theorem 4: the values $`L(\bar\psi^k\varepsilon^k\chi, k)`$, one variable, used above.
-- [BK] §4: at supersingular $`p`$ the two-variable generating function $`\hat\Theta(s, t)`$ of the Eisenstein–Kronecker numbers is not integral, and has radius of convergence $`p^{-p/(p^2-1)} < 1`$. The denominators of its diagonal coefficients, which carry the central values, grow without bound. Their sequel on inert $`p`$, announced there, was not found. The earlier results at inert $`p`$ that they cite are one-variable congruences or lower bounds on valuations.
+- [BK] §4: at supersingular $`p`$ the two-variable generating function $`\hat\Theta(s, t)`$ of the Eisenstein–Kronecker numbers is not integral, and has radius of convergence $`p^{-p/(p^2-1)} \lt 1`$. The denominators of its diagonal coefficients, which carry the central values, grow without bound. Their sequel on inert $`p`$, announced there, was not found. The earlier results at inert $`p`$ that they cite are one-variable congruences or lower bounds on valuations.
 - [AI] and Kriz: as in [p-adic-triage.md](p-adic-triage.md), only characters ramified at $`p`$, which leaves out $`\lambda_A`$.
 - Pollack–Rubin and Kobayashi: their $`\pm`$ $`p`$-adic $`L`$-functions interpolate $`L(E, \chi, 1)`$ at characters $`\chi`$ of $`p`$-power order. The weight stays 2, so $`\psi^p`$ is out of reach.
 - [BKO]: the $`p`$-adic valuation of $`L`$-values of finite-order anticyclotomic twists at inert $`p`$, not residues, and not at characters unramified at $`p`$ of nonzero weight.
@@ -176,12 +176,12 @@ So (48) at inert $`p`$ has no route, and with it (39) at $`p \equiv 2 \pmod 3`$,
 
 ## What the proof does not cover
 
-- (59)–(61) where $`p < 2n`$. There some $`k_e`$ is $`\equiv 1`$ or $`2 \pmod p`$: $`e = p`$ if $`p < n`$, and $`e = p - n`$ if $`n < p < 2n`$. At $`r \equiv 1`$, $`\iota(r) = 1`$ while $`r`$ is a unit, so Theorem 4 compares $`\bar\pi`$ times the two sides of Theorem R: it shows only that their difference is integral. At $`r \equiv 2`$, $`r \in S`$. In Lemma R the term $`l = 1`$ of $`d(1)`$ is $`a^{(1)}_{r+q-2}(-\pi)/r`$, and Lemma 13(i) allows $`a^{(1)}_{r+q-2}`$ a pole, as $`n' = 0`$ there, so the term may be a unit. The laws' checks include such cases, so the gap is in the method.
+- (59)–(61) where $`p \lt 2n`$. There some $`k_e`$ is $`\equiv 1`$ or $`2 \pmod p`$: $`e = p`$ if $`p \lt n`$, and $`e = p - n`$ if $`n \lt p \lt 2n`$. At $`r \equiv 1`$, $`\iota(r) = 1`$ while $`r`$ is a unit, so Theorem 4 compares $`\bar\pi`$ times the two sides of Theorem R: it shows only that their difference is integral. At $`r \equiv 2`$, $`r \in S`$. In Lemma R the term $`l = 1`$ of $`d(1)`$ is $`a^{(1)}_{r+q-2}(-\pi)/r`$, and Lemma 13(i) allows $`a^{(1)}_{r+q-2}`$ a pole, as $`n' = 0`$ there, so the term may be a unit. The laws' checks include such cases, so the gap is in the method.
 - $`N, \tilde N \in \mathbb Z`$, as at split $`p`$.
 - (48) at inert $`p`$, above.
 
 ## Checks
 
-rubin.py checks, at every case of the laws' ranges and at 4,264 further $`(p, n)`$ with $`p < 3000`$ and $`n < 4p`$: $`r_e = k_{e'}`$ with $`e' \equiv -pe`$, each $`r_e`$ even and at least 4; $`\sum_e (r_e - 1) = (p^2 - 1)f/2`$ and $`4 \mid f`$; $`e \mapsto -pe`$ without fixed points; $`\chi' \ne \omega_K^{-1}`$; that no $`r_e`$ is $`\equiv 1, 2 \pmod p`$ exactly when $`p > 2n`$, and none is $`\equiv 1, 2, 3`$ exactly when $`p > 3n`$; and that an $`r_e \equiv 0`$ occurs only where $`p < n`$, beside an $`r_e \equiv 1`$. It lists the covered primes of each law.
+rubin.py checks, at every case of the laws' ranges and at 4,264 further $`(p, n)`$ with $`p \lt 3000`$ and $`n \lt 4p`$: $`r_e = k_{e'}`$ with $`e' \equiv -pe`$, each $`r_e`$ even and at least 4; $`\sum_e (r_e - 1) = (p^2 - 1)f/2`$ and $`4 \mid f`$; $`e \mapsto -pe`$ without fixed points; $`\chi' \ne \omega_K^{-1}`$; that no $`r_e`$ is $`\equiv 1, 2 \pmod p`$ exactly when $`p \gt 2n`$, and none is $`\equiv 1, 2, 3`$ exactly when $`p \gt 3n`$; and that an $`r_e \equiv 0`$ occurs only where $`p \lt n`$, beside an $`r_e \equiv 1`$. It lists the covered primes of each law.
 
 The proof reproduces each law's exact form, its sign $`(-1)^{f/4}`$ included, and the laws' own checks pass at every covered case. That is a check on the normalizations taken from [Rubin].

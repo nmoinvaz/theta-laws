@@ -61,9 +61,9 @@ The signs $`\delta`$ and $`\delta'`$ are not reached: the squared laws determine
 
 ## Step 3: the first line of (26)
 
-Let $`p = a^2 + b^2`$ with $`a`$ odd, $`b`$ even, and $`a, b > 0`$. As $`p \equiv 1 \pmod 3`$, exactly one of $`a`$, $`b`$ is divisible by 3.
+Let $`p = a^2 + b^2`$ with $`a`$ odd, $`b`$ even, and $`a, b \gt 0`$. As $`p \equiv 1 \pmod 3`$, exactly one of $`a`$, $`b`$ is divisible by 3.
 
-**Counts mod 8.** Sign changes of $`x, y, z`$ act on the solutions of $`p = x^2 + 4y^2 + 9z^2`$. An orbit has 8 points if no coordinate is 0 and 4 if one is. Two zero coordinates would make $`p`$ a square times 1, 4 or 9. So $`J \equiv 4\,(N_x + N_y + N_z) \pmod 8`$, with $`N_x`$ the number of solutions with $`x = 0`$ and $`y, z > 0`$, and so on.
+**Counts mod 8.** Sign changes of $`x, y, z`$ act on the solutions of $`p = x^2 + 4y^2 + 9z^2`$. An orbit has 8 points if no coordinate is 0 and 4 if one is. Two zero coordinates would make $`p`$ a square times 1, 4 or 9. So $`J \equiv 4\,(N_x + N_y + N_z) \pmod 8`$, with $`N_x`$ the number of solutions with $`x = 0`$ and $`y, z \gt 0`$, and so on.
 
 - $`N_z = \#\{x^2 + (2y)^2 = p\} = 1`$, with $`x = a`$, $`2y = b`$.
 - $`N_y = \#\{x^2 + (3z)^2 = p\} = 1`$: $`3z`$ is whichever of $`a, b`$ is divisible by 3.
@@ -107,7 +107,7 @@ with $`\varphi: E' \to E''`$ of kernel $`\langle T \rangle`$ and dual $`\hat\var
 
 **Lemma.** $`\mathrm{Sel}^{\varphi}(E') = \langle -3 \rangle`$ and $`\mathrm{Sel}^{\hat\varphi}(E'') = \langle 3 \rangle`$ where $`\tau = -1`$; both gain $`p`$ where $`\tau = 1`$.
 
-*Proof.* At $`\infty`$: for $`d < 0`$ the second quartic is negative definite, its discriminant being $`-12p^2`$, and the first is positive at $`(M, e) = (0, 1)`$.
+*Proof.* At $`\infty`$: for $`d \lt 0`$ the second quartic is negative definite, its discriminant being $`-12p^2`$, and the first is positive at $`(M, e) = (0, 1)`$.
 
 At $`p`$, for a unit $`d`$: with $`p \nmid M`$ the quartic is $`dM^4 \bmod p`$, and with $`p \mid M`$ it is $`p^2`$ times $`\mp 12 e^4/d \equiv d`$ modulo squares, as $`(-1/p) = (3/p) = 1`$. So $`d`$ is in the image exactly where $`(d/p) = 1`$. For $`d = pd_0`$ the quartic is $`p\, g(M, e)`$, with $`g = d_0 M^4 - 12 M^2 e^2 - (12/d_0) e^4`$ or $`d_0 M^4 + 6 M^2 e^2 + (12/d_0) e^4`$, and it needs $`v_p(g)`$ odd. As $`g(t, 1) = d_0 (t^2 - r_1)(t^2 - r_2)`$ with distinct roots $`r_i \in \mathbb Z_p^\times`$, this happens exactly where $`r_1`$ is a square, and then $`g/p`$ takes every unit class. $`r_1 r_2 = \mp 12/d_0^2`$ is a square, so $`r_2`$ gives nothing new. For the first, $`r_1 = (6 + 4\sqrt3)/d_0 = \sqrt3 (1 + \sqrt3)^2/d_0`$. For the second, $`r_1 = (-3 + \sqrt{-3})/d_0 = 2\sqrt{-3}\, \zeta/d_0`$ with $`\zeta = (1 + \sqrt{-3})/2`$ of order 6, a square as $`12 \mid p - 1`$. With $`(\sqrt3/p) = \tau`$, $`(\sqrt{-3}/p) = (-1)^{(p-1)/4} \tau`$ and $`(2/p) = (-1)^{(p-1)/4}`$, both give: $`pd_0`$ is in the image exactly where $`(d_0/p) = \tau`$.
 
@@ -118,7 +118,7 @@ At 2 and 3, [descent27.py](twists-28/descent27.py) finds the images at every cla
 | $`\mathrm{Sel}^{\varphi}(E')`$ | $`1, -3, p, -3p`$ | $`1, -3, -2, 6`$ and their products with $`p`$ |
 | $`\mathrm{Sel}^{\hat\varphi}(E'')`$ | $`\pm 1, \pm 3`$ and their products with $`p`$ | $`1, 3, -2, -6`$ and their products with $`p`$ |
 
-The intersections are $`\langle -3, p \rangle`$ and, with $`d > 0`$, $`\langle 3, p \rangle`$. At $`p`$, $`-3`$ and $`3`$ pass, and $`p`$, $`-3p`$ and $`3p`$ pass exactly where $`\tau = 1`$. ∎
+The intersections are $`\langle -3, p \rangle`$ and, with $`d \gt 0`$, $`\langle 3, p \rangle`$. At $`p`$, $`-3`$ and $`3`$ pass, and $`p`$, $`-3p`$ and $`3p`$ pass exactly where $`\tau = 1`$. ∎
 
 **Theorem.** $`M'_p`$ is odd exactly where $`(3/p)_4 = -1`$.
 

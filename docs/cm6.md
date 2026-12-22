@@ -34,14 +34,14 @@ with $`(-d/2)`$ the Kronecker symbol, $`+1`$ at $`d = 7`$ and $`-1`$ at the iner
 With $`\mathfrak n`$, $`k_3`$, $`u`$, $`\varphi_u`$ and its conductor $`(\sqrt{-2})^t \mathfrak n`$ of (77)–(80), let $`\lambda_i`$ be the generator of $`\mathfrak p_i`$ with $`\varepsilon_E(\lambda_i) = 1`$, so that $`\lambda_i`$ is the Frobenius of $`E`$ at $`\mathfrak p_i`$. Let $`D = u \sqrt{-2}^{\,[k_3 \text{ odd}]} \lambda_1 \cdots \lambda_k`$ and $`W`$ the root number of $`\varphi_u`$. Then
 
 ```math
-\text{(132)}\quad W\, \frac{\bar D}{\lvert D \rvert} = -(-1)^{[t > 0]\, v_{\sqrt{-2}}(D)} \left(\frac{\sqrt{-2}}{\mathfrak n}\right)
+\text{(132)}\quad W\, \frac{\bar D}{\lvert D \rvert} = -(-1)^{[t \gt 0]\, v_{\sqrt{-2}}(D)} \left(\frac{\sqrt{-2}}{\mathfrak n}\right)
 ```
 
 $`t = 0`$ only at $`u = 1`$ with $`k_3`$ odd, the one character unramified at $`\sqrt{-2}`$. So the constant is $`-1`$ at $`u = \pm 1`$ with $`k_3`$ even and at $`u = 1, \pm\sqrt{-2}`$ with $`k_3`$ odd, and $`+1`$ at $`u = \pm\sqrt{-2}`$ with $`k_3`$ even and $`u = -1`$ with $`k_3`$ odd.
 
 - $`\mathfrak n`$ runs over one prime below 100,000 and products of two, three and four below 100,000, 300,000 and 2,000,000, with all choices of conjugates but the first. $`\lvert W \rvert`$ is within $`2.4 \cdot 10^{-12}`$ of 1.
 - Checked at 15,442 $`\mathfrak n`$: all 61,768 values of the 4 units at both parities pass, 3,760 of them 0.
-- Controls: without $`(\sqrt{-2}/\mathfrak n)`$ passes at 30,872. Without $`[t > 0]`$ fails at all 7,692 values of $`u = 1`$, $`k_3`$ odd. $`D`$ for $`\bar D`$ passes at none.
+- Controls: without $`(\sqrt{-2}/\mathfrak n)`$ passes at 30,872. Without $`[t \gt 0]`$ fails at all 7,692 values of $`u = 1`$, $`k_3`$ odd. $`D`$ for $`\bar D`$ passes at none.
 
 ## S-unit twists over Q(i) and Q(√−3)
 

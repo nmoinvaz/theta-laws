@@ -75,7 +75,7 @@ with values 0 and $`\pm 1`$. [ramified.py](../laws/ramified.py) reads them off t
 
 ## Checks
 
-[ramified.py](../laws/ramified.py) runs [hexorbits.py](../laws/hexorbits.py) at every $`n < 1000`$ built from primes $`\equiv 1 \bmod 3`$, 111 of them:
+[ramified.py](../laws/ramified.py) runs [hexorbits.py](../laws/hexorbits.py) at every $`n \lt 1000`$ built from primes $`\equiv 1 \bmod 3`$, 111 of them:
 
 | | Lattices | Cyclic | $`\bar\lambda`$ for $`\lambda`$ | $`(2k, l)`$ for $`(k, l)`$ |
 |---|---|---|---|---|

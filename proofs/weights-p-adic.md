@@ -72,11 +72,11 @@ In the convention of Hida and Tilouine (0.3), with the CM type $`\Sigma = \{c\}`
 
 We cite [Hida–Tilouine, Anti-cyclotomic Katz p-adic L-functions and congruence modules, Ann. Sci. ÉNS 26 (1993), Theorem II](https://www.numdam.org/article/ASENS_1993_4_26_2_189_0.pdf). Take $`M = K`$ and $`F = \mathbb Q`$. The hypotheses hold as follows.
 
-- (0.1): $`p`$ splits in $`K`$. Theorem II has no condition on $`p`$ beyond (0.1); only Theorem I asks $`p > 2`$.
+- (0.1): $`p`$ splits in $`K`$. Theorem II has no condition on $`p`$ beyond (0.1); only Theorem I asks $`p \gt 2`$.
 - (0.2a, b): $`\Sigma = \{c\}`$ is a $`p`$-adic CM type. Its prime $`\mathfrak P`$, induced by $`i_p \circ c`$, is $`\bar{\mathfrak q}`$, so $`\mathfrak P^c = \mathfrak q`$.
 - The conductor: take $`\mathfrak C = \mathfrak c`$, prime to $`p`$. Its split part is $`\mathfrak F \mathfrak F_c`$ with conditions (4.3a). For each pair of conjugate split primes, put the higher power in $`\mathfrak F`$ and the other in $`\mathfrak F_c`$.
 - (i): every prime of $`\mathfrak F`$ divides the conductor of $`\lambda_j`$, which is $`\mathfrak c`$.
-- (ii): $`m_0 = 1 > 0`$ and $`d = j \ge 0`$, by Step 1.
+- (ii): $`m_0 = 1 \gt 0`$ and $`d = j \ge 0`$, by Step 1.
 - (0.9a, b): $`\delta`$ with $`\delta^c = -\delta`$ and $`\mathrm{Im}(\delta^\sigma) = \sqrt{\lvert D_K \rvert}/2`$. The pairing $`\mathrm{Tr}(x \bar y / 2\delta)`$ takes $`(1, \tau_K)`$ to $`\pm 1`$, so it induces $`\mathcal O_K \wedge \mathcal O_K \cong \mathbb Z`$.
 
 Theorem II gives a $`\mathfrak D`$-valued measure $`\mu`$ on the ray class group $`G = G_\infty(\mathfrak C)`$ mod $`\mathfrak C p^\infty`$. For every $`j \ge 0`$,
@@ -225,7 +225,7 @@ Let $`Y_t = \int_G \psi^t \, d\nu`$. As $`\psi \equiv 1 \pmod p`$ and $`\nu`$ is
 
 ### (148)
 
-The statement: $`d \in \{7, 11, 19, 43\}`$, $`p`$ odd, split and prime to $`\mathfrak n`$. In a class $`j = j_0 + (p - 1)t`$, $`0 \le j_0 < p - 1`$, with $`p \nmid E_{j_0} X_{j_0}`$, let $`Z_j = \pm [a_{\mathfrak q}^2]^{-t} E_j X_j`$ with the signs that make $`Z_j \equiv Z_{j_0} \pmod p`$. Then $`\nabla^\ell Z_j \equiv 0 \pmod{p^\ell}`$ for every $`\ell`$, with $`(\nabla Z)_j = Z_{j+p-1} - Z_j`$.
+The statement: $`d \in \{7, 11, 19, 43\}`$, $`p`$ odd, split and prime to $`\mathfrak n`$. In a class $`j = j_0 + (p - 1)t`$, $`0 \le j_0 \lt p - 1`$, with $`p \nmid E_{j_0} X_{j_0}`$, let $`Z_j = \pm [a_{\mathfrak q}^2]^{-t} E_j X_j`$ with the signs that make $`Z_j \equiv Z_{j_0} \pmod p`$. Then $`\nabla^\ell Z_j \equiv 0 \pmod{p^\ell}`$ for every $`\ell`$, with $`(\nabla Z)_j = Z_{j+p-1} - Z_j`$.
 
 Theorem W gives $`Y_0 = \sigma_0 K_1 E_{j_0} X_{j_0}`$, a unit, and $`Y_t \equiv Y_0 \pmod p`$ for every $`t`$.
 
@@ -261,7 +261,7 @@ Step 4 gives $`a_{\bar{\mathfrak q}} = \pm a_{\mathfrak q}`$ at the five $`(p, d
 V^2 = 4 \prod_v N(v)^{f_v/4 - \delta_v/12} \cdot \frac{\lvert Ш(E_D/K) \rvert \prod_v c_v}{\lvert E_D(K)_{\mathrm{tors}} \rvert^2}.
 ```
 
-Its families are those of (138). cm8.md takes $`\mathfrak n`$, $`u`$, the parity and $`\varphi_u^{(0)}`$ from (108) over $`\mathbb Q(i)`$, from (77)–(80) at $`d = 2`$ and from (103)–(107) at $`d = 11`$ and 19, the scripts heegner24.py, heegner18.py and heegner23.py. These are rows 4, 5 and 2 of the table of two-adic.md, and its Lemma 1 covers every unit and parity in them. Its $`\mathfrak n`$ has $`k \ge 1`$ primes $`p_i > 3`$, which holds for (138)'s data: one prime or a product of two, with $`p_i > 5`$ over $`\mathbb Q(i)`$ and $`p_i > 7`$ elsewhere.
+Its families are those of (138). cm8.md takes $`\mathfrak n`$, $`u`$, the parity and $`\varphi_u^{(0)}`$ from (108) over $`\mathbb Q(i)`$, from (77)–(80) at $`d = 2`$ and from (103)–(107) at $`d = 11`$ and 19, the scripts heegner24.py, heegner18.py and heegner23.py. These are rows 4, 5 and 2 of the table of two-adic.md, and its Lemma 1 covers every unit and parity in them. Its $`\mathfrak n`$ has $`k \ge 1`$ primes $`p_i \gt 3`$, which holds for (138)'s data: one prime or a product of two, with $`p_i \gt 5`$ over $`\mathbb Q(i)`$ and $`p_i \gt 7`$ elsewhere.
 
 Its normalization is that of (138) up to a power of $`2^{1/4}`$. Two-adic.md has $`V = (N\mathfrak f\, N\mathfrak n)^{1/4} \lvert L(\varphi_u, 1) \rvert/(\pi \lvert \eta(\omega_K) \rvert^2)`$. At $`j = 0`$ the definition of $`X_j`$ above gives $`X_0 = 2^{s/4} V`$ over $`\mathbb Q(i)`$, $`X_0 = V/\sqrt 2`$ at $`d = 2`$ and $`X_0 = V`$ at $`d = 11`$ and 19.
 
@@ -345,5 +345,5 @@ Part A of [sign.py](weights-p-adic/sign.py) recomputes $`P`$ from PARI's periods
 
 ## What the proof does not cover
 
-- $`p = 2`$, laws (137) and (152). Hida–Tilouine state Theorem II without $`p > 2`$, but at $`p = 2`$ the square root in Step 6 can be ramified. (152) at odd $`\ell`$ also claims one power more than the measure gives.
+- $`p = 2`$, laws (137) and (152). Hida–Tilouine state Theorem II without $`p \gt 2`$, but at $`p = 2`$ the square root in Step 6 can be ramified. (152) at odd $`\ell`$ also claims one power more than the measure gives.
 - Inert and ramified $`p`$, where there is no Katz measure of this kind.

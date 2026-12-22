@@ -7,8 +7,8 @@ This page continues [congruences.md](congruences.md) and keeps its setting, nota
 | (56), the squared line $`X_j^2 \equiv 64^j a_p^{2j} (-d)^{-k/2} (\delta^j G_k)^2`$, at $`d \ge 7`$, also where $`U = 0`$ | proved, citing Hida–Tilouine, Betina–Hsieh, Tate and Hecke | Corollary S: Theorem D, Lemma R, Corollary Q |
 | the same line at $`d = 2`$ | proved as $`2X_j^2 \equiv 64^j a_p^{2j} (-2)^{-k/2} (\delta^j G_k)^2`$; with $`X_j^2`$ as written it fails at all 59 primes $`p \equiv 3 \pmod 8`$ below 1,500 | Corollary S; xsq.py |
 | (53) where $`\mathrm{Tr}\, \pi_{\mathfrak p} = \pm 1`$ | proved, citing Hida–Tilouine, Betina–Hsieh, Tate, Gross and Katz | Theorem C\*, Corollary Q; trivial.py |
-| (56) at every $`p > 3`$ with $`U \ne 0`$, any trace | proved, citing the same and Hecke | Theorem C\*, Theorem D; (56) revised; Lemma U |
-| $`p \mid U(p)`$ only where $`U(p) = 0`$, at $`p > 3`$ in (53) and (55) | proved, citing Hecke's functional equation, with exact arithmetic at 77 primes | Lemma U; [ubound.py](congruences/ubound.py) |
+| (56) at every $`p \gt 3`$ with $`U \ne 0`$, any trace | proved, citing the same and Hecke | Theorem C\*, Theorem D; (56) revised; Lemma U |
+| $`p \mid U(p)`$ only where $`U(p) = 0`$, at $`p \gt 3`$ in (53) and (55) | proved, citing Hecke's functional equation, with exact arithmetic at 77 primes | Lemma U; [ubound.py](congruences/ubound.py) |
 | (57), (60) at split $`p`$, (61) at split $`p`$, (62): the congruences where an Euler factor vanishes | proved, citing Hida–Tilouine, Betina–Hsieh, Tate, Gross and Katz | Theorem C\*, Proposition P |
 | (63) where an Euler factor vanishes | proved, citing Hida–Tilouine, Betina–Hsieh, Tate and Katz | Theorem C\*, with (V) proved as Theorem V of [congruences-5.md](congruences-5.md) |
 | $`\tilde N \in \mathbb Z`$ in (61) at split $`p`$ and (62); $`N \in \mathbb Z`$ in (57), and (60) at split $`p`$ | proved, citing Rubin, Serre–Tate, Silverman, Betina–Hsieh, Gross, Katz and Tate | Theorem I; torsion.py, integral.py |
@@ -130,7 +130,7 @@ So $`v(R_n) = -v(\mathcal G) - v(P)`$. Now $`\nu'(\xi - 1) = \langle \eta', \mu_
 **Consequences.**
 
 - **(53) and (55).** Corollary Q uses Theorem C only. With Theorem C\* its proof holds at every split $`p \equiv 3 \pmod 4`$, so (53) holds where $`\mathrm{Tr}\, \pi_{\mathfrak p} = \pm 1`$ too.
-- **(57), (60), (61), (62) at split $`p`$.** For odd $`\chi`$, Proposition P uses Theorem C once per $`e`$, with $`\varepsilon = 1`$ and $`s = e(p-1)/n \ge 2`$ as $`n < p - 1`$. So (†) holds without condition on the Euler factors, and the proofs of these laws in congruences.md carry over.
+- **(57), (60), (61), (62) at split $`p`$.** For odd $`\chi`$, Proposition P uses Theorem C once per $`e`$, with $`\varepsilon = 1`$ and $`s = e(p-1)/n \ge 2`$ as $`n \lt p - 1`$. So (†) holds without condition on the Euler factors, and the proofs of these laws in congruences.md carry over.
 - **(63).** Here $`\varepsilon = \chi_E`$, and the zeros sit at characters of conductor $`(\sqrt{-d})\, \mathfrak p^f`$. Gross's formula covers only conductors dividing $`p^\infty`$. The proof goes through, with $`\mu`$ the measure of (4.13) for $`\mathfrak C = (\sqrt{-d})`$ and branch $`\chi_E`$, given
 
   (V) that measure vanishes at every finite-order character $`\eta`$ of conductor $`(\sqrt{-d})\, \mathfrak p^f`$ with $`\eta(\bar{\mathfrak p}) = 1`$.
@@ -151,9 +151,9 @@ So $`v(R_n) = -v(\mathcal G) - v(P)`$. Now $`\nu'(\xi - 1) = \langle \eta', \mu_
 
 so $`Q_j G_k \equiv (-4)^j (2\zeta_E^2 a_p)^j \delta^j G_k`$, and $`\zeta_E^2 = \varepsilon`$. Where $`p \nmid U`$, $`B_0^2 = F_0 X_0^2`$ is a unit, so $`Q_j = B_j/(\kappa_j B_0) \in \mathfrak D`$. ∎
 
-Where $`U = 0`$, $`Q_j`$ is not defined, and Corollary S is the statement. By Lemma U, $`p \nmid U`$ wherever $`U \ne 0`$, so (56) holds at every $`p > 3`$ with $`U \ne 0`$.
+Where $`U = 0`$, $`Q_j`$ is not defined, and Corollary S is the statement. By Lemma U, $`p \nmid U`$ wherever $`U \ne 0`$, so (56) holds at every $`p \gt 3`$ with $`U \ne 0`$.
 
-**Lemma U.** Let $`p > 3`$. Then $`p \mid U(p)`$ only where $`U(p) = 0`$, in (53), and in (55) with $`n(p)`$ for $`U(p)`$.
+**Lemma U.** Let $`p \gt 3`$. Then $`p \mid U(p)`$ only where $`U(p) = 0`$, in (53), and in (55) with $`n(p)`$ for $`U(p)`$.
 
 *Proof.* Let $`D = \lvert d_K \rvert`$, $`A = \sqrt{Dp}/2\pi`$, and $`\delta`$ the covering radius of $`\mathcal O_K`$: $`(1 + d)/(4\sqrt d)`$, the circumradius of the triangle $`0, 1, z_d`$, and $`\sqrt 3/2`$ at $`d = 2`$. $`L(\varphi, s)`$ has conductor $`Dp`$ and weight 2 [Neukirch, VII §8], so splitting its Mellin integral at 1 gives
 
@@ -161,15 +161,15 @@ Where $`U = 0`$, $`Q_j`$ is not defined, and Corollary S is the statement. By Le
 L(\varphi, 1) = \sum_{n \ge 1} \frac{a_n + W \bar a_n}{n}\, e^{-n/A}, \qquad \lvert W \rvert = 1 .
 ```
 
-$`\lvert a_n \rvert`$ is at most $`\sqrt n`$ times the number of ideals of norm $`n`$. The Voronoi cell of a point of $`\mathcal O_K`$ has area $`\sqrt D/2`$ and lies within $`\delta`$ of it, so at most $`(\pi/\sqrt D)(\sqrt x + \delta)^2`$ ideals have norm $`\le x`$. Partial summation against $`x^{-1/2} e^{-x/A}`$, with $`\Gamma(s, 1/A) \le \Gamma(s)`$, $`E_1(1/A) < \ln(1 + A)`$ [AS 5.1.20] and $`\int_1^\infty x^{-3/2}\, dx = 2`$, gives
+$`\lvert a_n \rvert`$ is at most $`\sqrt n`$ times the number of ideals of norm $`n`$. The Voronoi cell of a point of $`\mathcal O_K`$ has area $`\sqrt D/2`$ and lies within $`\delta`$ of it, so at most $`(\pi/\sqrt D)(\sqrt x + \delta)^2`$ ideals have norm $`\le x`$. Partial summation against $`x^{-1/2} e^{-x/A}`$, with $`\Gamma(s, 1/A) \le \Gamma(s)`$, $`E_1(1/A) \lt \ln(1 + A)`$ [AS 5.1.20] and $`\int_1^\infty x^{-3/2}\, dx = 2`$, gives
 
 ```math
 \lvert U(p) \rvert \le B(p) = \frac{2c\, p^{1/4}}{\sqrt D\, \lvert \eta(z_d) \rvert^2} \Bigl( \sqrt{\pi A} + \delta \bigl( \ln(1 + A) + 2 \bigr) + \delta^2 \bigl( 1 + \sqrt{\pi/A} \bigr) \Bigr),
 ```
 
-with $`c = 1`$, and $`1/\sqrt 2`$ at $`d = 2`$. Each of the three terms over $`p`$ decreases in $`p`$, so $`B(p) < p`$ from the root $`p_0`$ of $`B(p) = p`$ on, and there $`U \ne 0`$ forces $`p \nmid U`$. $`p_0`$ is 13.3, 19.0, 23.9, 36.1, 91.0, 182.0 and 1,260.0 at $`d = 2, 7, 11, 19, 43, 67, 163`$. Below it lie 77 primes $`p > 3`$ of (53) and (55), and [ubound.py](congruences/ubound.py) finds $`e_k \not\equiv 0 \pmod p`$ at all of them, in exact arithmetic. By (53), or (55) at $`d = 2`$, $`U^2`$ is a unit times $`e_k^2`$ mod $`p`$, so $`p \nmid U`$ there too. ∎
+with $`c = 1`$, and $`1/\sqrt 2`$ at $`d = 2`$. Each of the three terms over $`p`$ decreases in $`p`$, so $`B(p) \lt p`$ from the root $`p_0`$ of $`B(p) = p`$ on, and there $`U \ne 0`$ forces $`p \nmid U`$. $`p_0`$ is 13.3, 19.0, 23.9, 36.1, 91.0, 182.0 and 1,260.0 at $`d = 2, 7, 11, 19, 43, 67, 163`$. Below it lie 77 primes $`p \gt 3`$ of (53) and (55), and [ubound.py](congruences/ubound.py) finds $`e_k \not\equiv 0 \pmod p`$ at all of them, in exact arithmetic. By (53), or (55) at $`d = 2`$, $`U^2`$ is a unit times $`e_k^2`$ mod $`p`$, so $`p \nmid U`$ there too. ∎
 
-At the 102 to 112 primes below 3,000 of each field, $`\lvert U \rvert \le 0.22\, B(p)`$. As controls, $`\lvert U \rvert > \sqrt p`$ at 133 of them, so the growth is that of $`B`$, and $`\lvert U \rvert \ge p/4`$ at 24, all but one at $`d \ge 43`$. At $`p = 3`$, $`U(3) = 2/3`$ at $`d = 11`$ and $`n(3) = 1/3`$ at $`d = 2`$, so (53) and (55) need $`p > 3`$, as the proofs assume.
+At the 102 to 112 primes below 3,000 of each field, $`\lvert U \rvert \le 0.22\, B(p)`$. As controls, $`\lvert U \rvert \gt \sqrt p`$ at 133 of them, so the growth is that of $`B`$, and $`\lvert U \rvert \ge p/4`$ at 24, all but one at $`d \ge 43`$. At $`p = 3`$, $`U(3) = 2/3`$ at $`d = 11`$ and $`n(3) = 1/3`$ at $`d = 2`$, so (53) and (55) need $`p \gt 3`$, as the proofs assume.
 
 ## Theorem I: integrality
 
@@ -230,6 +230,6 @@ Write $`\tilde N`$ as its constant times $`(2N_P)^{-f} \prod_e (2N_P Y_e)`$. In 
 
 **What is left.**
 
-- At inert $`p`$, $`E[p]`$ lies in the formal group at $`p`$, and Lemma E gives no bound on $`v_p(\tilde N)`$. Where $`p > 2n`$, Theorem R of [inert-p.md](inert-p.md) gives it: there $`\prod_e V_e`$ is $`p`$-integral, so $`N`$ and $`\tilde N`$ are integers. Katz's measure does not exist there.
+- At inert $`p`$, $`E[p]`$ lies in the formal group at $`p`$, and Lemma E gives no bound on $`v_p(\tilde N)`$. Where $`p \gt 2n`$, Theorem R of [inert-p.md](inert-p.md) gives it: there $`\prod_e V_e`$ is $`p`$-integral, so $`N`$ and $`\tilde N`$ are integers. Katz's measure does not exist there.
 - In (63), $`P`$ has order $`dp`$, and its $`\sqrt{-d}`$-part lies in the formal group at $`d`$, while $`\tilde N`$ carries $`d^{-f/2}`$. Lemma L of [congruences-5.md](congruences-5.md) gives $`v_d(\tilde N) \ge 0`$: the quadratic character $`\chi_E`$ kills the pole and every power of the formal parameter below $`(d-1)/2`$.
 - $`X_j`$ in (56) would need the torsion formula for $`E_{j+1}`$ of weight $`(j+1, j)`$, the non-holomorphic Eisenstein–Kronecker values, with denominators to bound. That was not done.

@@ -127,7 +127,7 @@ By (180) the same steps hold at every conductor $`N`$ built from primes $`\equiv
 - $`a_p = \psi_\kappa(\pi) + \psi_\kappa(\bar\pi)`$ for PARI's $`y^2 = x^3 - Dx`$ at all 94 odd primes below 500, and the conductors, at each $`\kappa`$.
 - The expansion at the four $`\kappa`$, the Poisson sums and the per-line identities at all 748 lines of 12 $`n`$, 126 of them mixed. The largest are $`n = 185`$ and $`221 = 13 \cdot 17`$.
 - The line against PARI at every character of six $`n`$, 134 at each curve, and the Hecke step at all. Both sides are 0 at 73, 134, 72 and 6 of them.
-- At $`\varphi = (\cdot/n)`$, against $`L(E_\kappa^{(n)}, 1)`$ of PARI's twist, at all 47 squarefree $`n < 400`$ with every prime $`\equiv 1 \pmod 4`$, at each curve.
+- At $`\varphi = (\cdot/n)`$, against $`L(E_\kappa^{(n)}, 1)`$ of PARI's twist, at all 47 squarefree $`n \lt 400`$ with every prime $`\equiv 1 \pmod 4`$, at each curve.
 - At the two quartic $`\varphi`$ mod each prime $`p \equiv 1 \pmod 4`$ below 400, the pair of values at $`\kappa = 0`$ against $`L(1)`$ of $`y^2 = x^3 - px`$ and $`y^2 = x^3 - p^3x`$, and at $`\kappa = 2`$ against $`y^2 = x^3 + px`$ and $`y^2 = x^3 + p^3x`$: 37 of 37 at each.
 - At the 66 even $`\varphi`$ of those six $`n`$, $`L(E_0 \otimes \varphi, 1) = \pi\, |\theta_\varphi(\tau_n)|^2/(4\sqrt2\, n)`$ with $`\tau_n`$ of (3).
 

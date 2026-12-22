@@ -181,7 +181,7 @@ The same chain with $`\bar\chi`$ gives the phase in the first line of (21). For 
   - $`E'`$ is the cubic twist of $`F`$ by $`p^2`$, so its Hecke character is $`\lambda \mapsto (p^2/\lambda)_3^{\pm 1}\, \lambda`$ at primary $`\lambda`$, with one sign for every $`p`$. Cubic reciprocity gives $`(p/\lambda)_3 = \varphi(\lambda/\bar\lambda \bmod \pi_1)`$. Both L-series have Euler factor 1 at 3 and $`p`$, so $`L(E', s) = L(F \otimes \varphi^{\pm 1}, s)`$. One prime fixes the sign as $`+`$.
   - Here $`\theta_0`$ is the $`\theta_r`$ of (20) at $`r = 0`$, which is $`\eta(\tau_R/3)`$ by Euler's pentagonal theorem. $`\tau_R/3`$ has discriminant $`-3`$, so $`|\theta_0|^2 = \sqrt3\, |\eta(\omega)|^2 = 3^{3/4}\, \Gamma(\tfrac13)^3/(4\pi^2)`$ by Chowla–Selberg.
   - The first line of (20) then reads $`L(E', 1) = 9\, \Omega_{p^2}\, S'_p`$.
-- If $`L(E', 1) \ne 0`$, Burungale–Flach (Cor. 2) prove the BSD formula for $`E'`$. Its torsion is trivial, as for every cube-free $`x^3 + y^3 = D`$ with $`D > 2`$. $`p^4`$ is a sixth power in $`\mathbb{Q}_2`$ and $`\mathbb{Q}_3`$, so $`c_2 = 1`$ and $`c_3 = 3`$ as for $`F`$. At $`p`$ the type is IV$`^*`$, and $`c_p = 3`$ as $`-432`$ is a square mod $`p`$. So $`S'_p`$ is the order of Ш, an integer.
+- If $`L(E', 1) \ne 0`$, Burungale–Flach (Cor. 2) prove the BSD formula for $`E'`$. Its torsion is trivial, as for every cube-free $`x^3 + y^3 = D`$ with $`D \gt 2`$. $`p^4`$ is a sixth power in $`\mathbb{Q}_2`$ and $`\mathbb{Q}_3`$, so $`c_2 = 1`$ and $`c_3 = 3`$ as for $`F`$. At $`p`$ the type is IV$`^*`$, and $`c_p = 3`$ as $`-432`$ is a square mod $`p`$. So $`S'_p`$ is the order of Ш, an integer.
 - By Rosu's Proposition 5.6, $`R'^3_p \in \mathbb{Q}(\omega)`$. So the real number $`x' = R'_p\, p^{1/3}/(g\sqrt{-3}\,\omega^{-(a+1)/3})`$ has rational square $`9S'_p`$ and rational cube. It is rational, and $`t'_p = x'/3 \in \mathbb{Z}`$. ∎
 
 - Rosu's text read with her $`\pi`$ as $`\bar\pi_1`$ fits every number. Her Lemma 4.13(ii) and (24) need $`\bar\chi(n_a)`$ for $`\chi(n_a)`$, as her Proposition 5.6 gives. Her Lemma 4.13(i) holds only after summing against $`\chi`$, and $`f_r`$ has period $`3p^2`$.
@@ -219,7 +219,7 @@ No root of $`p`$ is left in them.
 t_p^3 \equiv \frac{\ell!^3\, B_{(p-1)/9}^3}{81\sigma} = \xi^3, \qquad t'^3_p \equiv \frac{\bar\pi_1\, B_{(p-1)/18}^3}{81\sigma} = \Bigl(\frac\sigma p\Bigr) \xi'^3, \qquad 27\, t_p t'_p \equiv B_{(p-1)/9}\, B_{(p-1)/18} = 27 \Bigl(\frac\sigma p\Bigr) \xi\, \xi'.
 ```
 
-RVZ prove $`t_p^2 = S_p \equiv \xi^2`$. If $`\xi \not\equiv 0`$, then $`t_p = t_p^3/t_p^2 \equiv \xi`$, and if $`\xi \equiv 0`$, then $`t_p^3 \equiv 0`$. That is (15). If $`S_p \ne 0`$, then $`p \nmid t_p`$, as $`S_p < p/2`$, and the product gives $`t'_p \equiv (\sigma/p)\, \xi'`$. With $`\varepsilon = (\sigma/p)`$, below, that is the second line of (21). ∎
+RVZ prove $`t_p^2 = S_p \equiv \xi^2`$. If $`\xi \not\equiv 0`$, then $`t_p = t_p^3/t_p^2 \equiv \xi`$, and if $`\xi \equiv 0`$, then $`t_p^3 \equiv 0`$. That is (15). If $`S_p \ne 0`$, then $`p \nmid t_p`$, as $`S_p \lt p/2`$, and the product gives $`t'_p \equiv (\sigma/p)\, \xi'`$. With $`\varepsilon = (\sigma/p)`$, below, that is the second line of (21). ∎
 
 **The sign ε.** $`(\sigma/p) = ((2\omega + 1)/\bar\pi_1)_2`$. By the product formula, this is the Hilbert symbol $`(2\omega + 1, \bar\pi_1)`$ at 2 times that at $`\sqrt{-3}`$. At $`\sqrt{-3}`$ it is $`(\bar\pi_1 \bmod \sqrt{-3} \,/\, 3) = 1`$, as $`\bar\pi_1 \equiv 1 \pmod 3`$. At 2, $`\mathbb{Z}[\omega]`$ is unramified and both are units. A unit $`1 + 4c`$ has an unramified square root, so units are norms from it, and the symbol depends only on $`\bar\pi_1 \bmod 4`$. On each of the 12 classes of $`(\mathbb{Z}[\omega]/4)^\times`$ it equals the $`\varepsilon`$ of (21) at the conjugate class. ∎
 
@@ -330,7 +330,7 @@ The same steps for $`F_b`$ alone give $`\partial^n\eta^3/\eta^3(\omega) = (G(\rh
 This proof uses (47). Let $`p \equiv 19 \pmod{36}`$, $`\varphi = (\cdot/\pi_1)_6`$ and $`e = (p-1)/6`$, which is odd, so $`\varphi(-1) = -1`$. Let $`\mathfrak P`$ be a prime over $`\pi_1`$ and $`s_3 = 1 + 2w_1`$, the image of $`\sqrt{-3}`$. With $`b' \equiv 9 \pmod{36}`$, put $`w_R = \tau_R/3`$ and $`z_V = 3\tau_R/p^2`$. Let
 
 ```math
-g(\tau) = \eta(8\tau)^3 = \sum_{m > 0} \Bigl(\frac{-4}{m}\Bigr) m\, q^{m^2}, \qquad f_\varphi(\tau) = \sum_{m > 0} \varphi(m) \Bigl(\frac{-4}{m}\Bigr) q^{m^2},
+g(\tau) = \eta(8\tau)^3 = \sum_{m \gt 0} \Bigl(\frac{-4}{m}\Bigr) m\, q^{m^2}, \qquad f_\varphi(\tau) = \sum_{m \gt 0} \varphi(m) \Bigl(\frac{-4}{m}\Bigr) q^{m^2},
 ```
 
 of weights $`\tfrac32`$ and $`\tfrac12`$ and levels 64 and $`64p^2`$.

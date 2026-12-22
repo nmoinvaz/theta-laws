@@ -18,16 +18,16 @@ The statements are on [cm.md](../docs/cm.md) and, for (52), [sqrt-7.md](../docs/
 | (57), the congruence | proved, citing Hida–Tilouine, Betina–Hsieh and Tate, and Gross and Katz where an Euler factor vanishes | Corollary Q at $`v = 1`$; the square of (61) or (62), with Lemma W |
 | (57), the second form | proved from the first, citing Serre and Washington | Remark E |
 | (58), the congruence | proved, citing Hida–Tilouine, Betina–Hsieh and Tate | Corollary Q; signs.py |
-| (59), and (60), (61) at inert $`p`$ | proved where $`p > 2n`$ in [inert-p.md](inert-p.md), citing Rubin | |
+| (59), and (60), (61) at inert $`p`$ | proved where $`p \gt 2n`$ in [inert-p.md](inert-p.md), citing Rubin | |
 | (60) at split $`p`$ | proved, citing the same | as (57) |
 | (61) at split $`p`$, the congruence | proved, citing the same | Proposition P, with Theorem C\* where an Euler factor vanishes |
 | (62), the congruence | proved, citing the same | Proposition P, with Theorem C\* where an Euler factor vanishes; signs.py |
 | (63), the congruence | proved, citing the same, and Katz where an Euler factor vanishes | Proposition P, with Theorem C\* and Theorem V of [congruences-5.md](congruences-5.md) where an Euler factor vanishes; signs.py |
-| $`N, \tilde N \in \mathbb Z`$ in (57), (59)–(63) | proved at split $`p`$ in (57), (60), (61), (62), citing Rubin, Serre–Tate and Silverman; in (63), citing also Hida–Tilouine, Betina–Hsieh, Katz and Tate; at inert $`p`$ reduced to $`v_p(\tilde N) \ge 0`$, which [inert-p.md](inert-p.md) gives where $`p > 2n`$ | Theorem I of [congruences-4.md](congruences-4.md), Theorem I′ of [congruences-5.md](congruences-5.md) |
+| $`N, \tilde N \in \mathbb Z`$ in (57), (59)–(63) | proved at split $`p`$ in (57), (60), (61), (62), citing Rubin, Serre–Tate and Silverman; in (63), citing also Hida–Tilouine, Betina–Hsieh, Katz and Tate; at inert $`p`$ reduced to $`v_p(\tilde N) \ge 0`$, which [inert-p.md](inert-p.md) gives where $`p \gt 2n`$ | Theorem I of [congruences-4.md](congruences-4.md), Theorem I′ of [congruences-5.md](congruences-5.md) |
 
 The integrality of $`U`$, $`H`$, $`n`$ and $`W`$ in (52), (53), (55) and (58) is proved elsewhere, as [status.md](../docs/status.md) records. Each congruence below holds in $`\mathfrak D`$ through $`i_p`$, for the algebraic values. Where the values are rational, as the laws assert, it is the congruence mod $`p`$ of the law.
 
-The Euler factors fail to be units at a thin set of primes. signs.py lists them below 50,000 for $`n = 2`$, and below 3,000 for $`3 \le n \le 48`$. $`\mathrm{Tr}\, \pi_{\mathfrak p} = \pm 1`$ never holds at $`d = 2`$, where the trace is even, nor at $`d = 7`$, where $`4p = 1 + 7b^2`$ would make $`p`$ even. For $`3 \le n \le 48`$ and $`p < 3000`$ there are 123 cases over the seven fields, such as $`(d, p, n) = (7, 11, 5)`$, where $`\mathrm{Tr}\, \pi_{\mathfrak p} = 4`$ and $`4^5 \equiv 1 \pmod{11}`$. At $`n = p - 1`$ the Teichmüller character always gives a vanishing factor. The laws' scripts skip that case.
+The Euler factors fail to be units at a thin set of primes. signs.py lists them below 50,000 for $`n = 2`$, and below 3,000 for $`3 \le n \le 48`$. $`\mathrm{Tr}\, \pi_{\mathfrak p} = \pm 1`$ never holds at $`d = 2`$, where the trace is even, nor at $`d = 7`$, where $`4p = 1 + 7b^2`$ would make $`p`$ even. For $`3 \le n \le 48`$ and $`p \lt 3000`$ there are 123 cases over the seven fields, such as $`(d, p, n) = (7, 11, 5)`$, where $`\mathrm{Tr}\, \pi_{\mathfrak p} = 4`$ and $`4^5 \equiv 1 \pmod{11}`$. At $`n = p - 1`$ the Teichmüller character always gives a vanishing factor. The laws' scripts skip that case.
 
 References:
 
@@ -53,9 +53,9 @@ Let $`d \in \{2, 7, 11, 19, 43, 67, 163\}`$, $`K = \mathbb Q(\sqrt{-d})`$ with $
 
 As $`\Lambda_E = c_E(\mathbb Z + z_d \mathbb Z)`$, $`\Delta_E = (2\pi/c_E)^{12} \eta(z_d)^{24}`$, so $`r^{12} = \lvert \Delta_E \rvert / 2^{12}`$, times $`2^6`$ at $`d = 2`$. With $`\lvert \Delta_E \rvert = d^3`$, or $`2^9`$ at $`d = 2`$, this is the value of $`r^4`$. signs.py confirms it.
 
-$`\chi_E`$ is a quadratic character of $`(\mathcal O/\mathfrak f)^*`$, with $`\mathfrak f`$ supported on the primes over $`d`$, and $`\chi_E(-1) = -1`$. At $`d \ge 7`$ the kernel of $`(\mathcal O/(\sqrt{-d})^j)^* \to \mathbb F_d^*`$ has odd order, so $`\chi_E`$ factors through $`\mathbb F_d^*`$, where the Legendre symbol is the only odd quadratic character. At $`d = 2`$, $`1 + 4\sqrt{-2}\,\mathcal O_v`$ consists of squares by Hensel's lemma, so $`\chi_E`$ factors through $`(\mathcal O/4\sqrt{-2})^*`$. signs.py finds four odd quadratic characters there. $`\chi_E`$ must give $`a_p(E) = \chi_E(\pi)\, \mathrm{Tr}\, \pi`$, and exactly one of the four does at all 35 split $`p < 400`$. At $`d \ge 7`$ signs.py checks the same identity as a test. ∎
+$`\chi_E`$ is a quadratic character of $`(\mathcal O/\mathfrak f)^*`$, with $`\mathfrak f`$ supported on the primes over $`d`$, and $`\chi_E(-1) = -1`$. At $`d \ge 7`$ the kernel of $`(\mathcal O/(\sqrt{-d})^j)^* \to \mathbb F_d^*`$ has odd order, so $`\chi_E`$ factors through $`\mathbb F_d^*`$, where the Legendre symbol is the only odd quadratic character. At $`d = 2`$, $`1 + 4\sqrt{-2}\,\mathcal O_v`$ consists of squares by Hensel's lemma, so $`\chi_E`$ factors through $`(\mathcal O/4\sqrt{-2})^*`$. signs.py finds four odd quadratic characters there. $`\chi_E`$ must give $`a_p(E) = \chi_E(\pi)\, \mathrm{Tr}\, \pi`$, and exactly one of the four does at all 35 split $`p \lt 400`$. At $`d \ge 7`$ signs.py checks the same identity as a test. ∎
 
-Let $`p \ge 5`$ be split in $`K`$ and prime to $`d`$, $`\mathfrak p = (\pi)`$ a prime over $`p`$, and $`a = \mathrm{Tr}\, \pi`$. Below, $`\pi`$ is this generator, except in $`\pi\Omega`$, $`\pi \lvert\eta(z_d)\rvert^2`$ and $`\pi/\mathrm{Im}\,\vartheta`$, where it is the real number. Then $`0 < \lvert a \rvert < p`$. Fix an embedding $`i_p`$ that induces $`\bar{\mathfrak p}`$, and let $`\mathfrak D`$, $`\Omega_p`$ and $`\Omega_\infty = c_E`$ be as in Steps 3 and 4 of weights-p-adic.md. Their proofs hold for every $`d`$ here.
+Let $`p \ge 5`$ be split in $`K`$ and prime to $`d`$, $`\mathfrak p = (\pi)`$ a prime over $`p`$, and $`a = \mathrm{Tr}\, \pi`$. Below, $`\pi`$ is this generator, except in $`\pi\Omega`$, $`\pi \lvert\eta(z_d)\rvert^2`$ and $`\pi/\mathrm{Im}\,\vartheta`$, where it is the real number. Then $`0 \lt \lvert a \rvert \lt p`$. Fix an embedding $`i_p`$ that induces $`\bar{\mathfrak p}`$, and let $`\mathfrak D`$, $`\Omega_p`$ and $`\Omega_\infty = c_E`$ be as in Steps 3 and 4 of weights-p-adic.md. Their proofs hold for every $`d`$ here.
 
 - As $`\pi \equiv a \pmod{\bar{\mathfrak p}}`$, $`i_p(\pi) \equiv a`$, and $`i_p(\bar\beta) \equiv \beta \bmod \mathfrak p`$ for $`\beta \in \mathcal O`$. Let $`\sigma \equiv \sqrt{-d} \pmod{\mathfrak p}`$, the root of the laws. Then $`i_p(\sqrt{-d}) \equiv -\sigma`$.
 - By Lemma H there, $`\Omega_p \in \mathfrak D^\times`$ and $`\Omega_p^{p-1} \equiv a_p(E)^{-1}`$, with $`a_p(E) = \chi_E(\pi)\, a`$ by Lemma A.
@@ -100,7 +100,7 @@ The local constant is explicit. With $`c = p`$, (3.2.6.2) of [Tate] gives $`\var
 
 ## Proposition P: orbits
 
-Let $`n \ge 3`$ divide $`p - 1`$ with $`n < p - 1`$, $`\chi`$ a character of $`\mathbb F_p^*`$ of order $`n`$, and $`\varepsilon = 1`$ if $`\chi`$ is odd, $`\varepsilon = \chi_E`$ if $`\chi`$ is even, with $`d \ge 7`$ there. Let $`\varphi_e = \varepsilon\chi^e\beta`$ for $`e \in (\mathbb Z/n)^*`$, $`f = \varphi(n)`$ and $`k_e = e(p-1)/n + 1`$. If the Euler factors $`E_{\varphi_e}`$ are units,
+Let $`n \ge 3`$ divide $`p - 1`$ with $`n \lt p - 1`$, $`\chi`$ a character of $`\mathbb F_p^*`$ of order $`n`$, and $`\varepsilon = 1`$ if $`\chi`$ is odd, $`\varepsilon = \chi_E`$ if $`\chi`$ is even, with $`d \ge 7`$ there. Let $`\varphi_e = \varepsilon\chi^e\beta`$ for $`e \in (\mathbb Z/n)^*`$, $`f = \varphi(n)`$ and $`k_e = e(p-1)/n + 1`$. If the Euler factors $`E_{\varphi_e}`$ are units,
 
 ```math
 \bar\pi^{f/2} \prod_e \frac{L(\varphi_e, 1)}{c_E} \equiv \bigl(-\chi_E(\pi)\bigr)^{f/2}\, 2^{-f} \prod_e R_{k_e} \pmod{p\mathfrak D}. \tag{†}
@@ -193,7 +193,7 @@ So (53) and (55) squared hold where $`a \ne \pm 1`$, and (58) at every split $`p
 
 **Remark E: the second forms of (53) and (57).** By [Serre, VII §4], $`G_k(\mathbb Z + \tau\mathbb Z) = 2\zeta(k) E_k(\tau)`$. For $`\Lambda = \omega(\mathbb Z + \tau\mathbb Z)`$ the lattice of $`(E, \omega_E)`$, $`c_4 = (2\pi/\omega)^4 E_4(\tau)`$ and $`c_6 = (2\pi/\omega)^6 E_6(\tau)`$. With $`2\zeta(k) = (-1)^{k/2+1}(2\pi)^k B_k/k!`$ this gives $`e_k = (-1)^{k/2+1}(B_k/k!)\, E_k(c_4, c_6)`$.
 
-Let $`F`$ be the imaginary subfield of $`\mathbb Q(\zeta_p)`$ of degree $`n = 2^v < p - 1`$, with odd characters $`\chi^e`$, and $`h^-`$ its relative class number. $`F`$ has $`w = 2`$, as $`\zeta_p \notin F`$. It has $`Q = 1`$: a unit with $`\bar u = -u`$ would make $`F = F^+(\sqrt{u^2})`$ unramified over $`F^+`$ at $`p`$, while $`F/\mathbb Q`$ is totally ramified at $`p`$. So [Washington, Theorem 4.17] gives $`h^- = 2 \prod_e (-B_{1,\chi^e}/2)`$, which is $`h(-p) = -B_{1,\chi}`$ at $`v = 1`$.
+Let $`F`$ be the imaginary subfield of $`\mathbb Q(\zeta_p)`$ of degree $`n = 2^v \lt p - 1`$, with odd characters $`\chi^e`$, and $`h^-`$ its relative class number. $`F`$ has $`w = 2`$, as $`\zeta_p \notin F`$. It has $`Q = 1`$: a unit with $`\bar u = -u`$ would make $`F = F^+(\sqrt{u^2})`$ unramified over $`F^+`$ at $`p`$, while $`F/\mathbb Q`$ is totally ramified at $`p`$. So [Washington, Theorem 4.17] gives $`h^- = 2 \prod_e (-B_{1,\chi^e}/2)`$, which is $`h(-p) = -B_{1,\chi}`$ at $`v = 1`$.
 
 [Washington, Corollary 5.15] gives $`B_{1,\omega^{k-1}} \equiv B_k/k`$ for even $`k`$ with $`p - 1 \nmid k`$, and $`i_p \circ \chi^e = \omega^{k_e - 1}`$ for a suitable $`\chi`$. With $`k! = k\,(k-1)!`$ and $`\prod_e (k_e - 1)! \equiv 1`$ from Proposition P, this gives $`\prod_e e_{k_e}^2 \equiv 4^{2^{v-1} - 1} (h^-)^2 \prod_e E_{k_e}(c_4, c_6)^2`$. At $`v = 1`$ this is (53)'s $`e_k^2 \equiv h(-p)^2 E_k(c_4, c_6)^2`$, as $`((p-1)/2)!^2 \equiv 1`$ at $`p \equiv 3 \pmod 4`$. ∎
 
@@ -203,7 +203,7 @@ Keep the setting of (53), or of (55) at $`d = 2`$, with $`\chi = (\cdot/\mathfra
 
 **Lemma K.** $`G_2^*(\Lambda_E) = \kappa_d G_6/G_4`$, with $`\kappa_d`$ of the table of (56).
 
-*Proof.* By Hecke's trick [Zagier, §2.3], $`G_2^*(\Lambda) = \lim_{s \to 0^+} \sum'_{\lambda} \lambda^{-2} \lvert\lambda\rvert^{-2s}`$, which is $`\omega^{-2}((\pi^2/3) E_2(\tau) - \pi/y)`$ for $`\Lambda = \omega(\mathbb Z + \tau\mathbb Z)`$. Let $`\Lambda \subset \Lambda'`$ have index $`N`$, and $`f_s(z) = z^{-2}\lvert z \rvert^{-2s}`$, $`f_s(0) = 0`$. For $`s > 0`$, summing over representatives $`t`$ of $`\Lambda'/\Lambda`$,
+*Proof.* By Hecke's trick [Zagier, §2.3], $`G_2^*(\Lambda) = \lim_{s \to 0^+} \sum'_{\lambda} \lambda^{-2} \lvert\lambda\rvert^{-2s}`$, which is $`\omega^{-2}((\pi^2/3) E_2(\tau) - \pi/y)`$ for $`\Lambda = \omega(\mathbb Z + \tau\mathbb Z)`$. Let $`\Lambda \subset \Lambda'`$ have index $`N`$, and $`f_s(z) = z^{-2}\lvert z \rvert^{-2s}`$, $`f_s(0) = 0`$. For $`s \gt 0`$, summing over representatives $`t`$ of $`\Lambda'/\Lambda`$,
 
 ```math
 G_{2,s}(\Lambda') - N\, G_{2,s}(\Lambda) = \sum_{t \ne 0} \sum_{\lambda \in \Lambda} \bigl(f_s(t + \lambda) - f_s(\lambda)\bigr).
@@ -240,7 +240,7 @@ Theorem D needs no condition on the Euler factors. With the root numbers at weig
 ## What is not covered
 
 - **The Euler factors.** Where $`E_\varphi \equiv 0 \pmod p`$ both sides of Theorem C vanish mod $`p`$, and it says nothing about $`L(\varphi, 1)`$. Theorem C\* of [congruences-4.md](congruences-4.md) removes the condition for $`\varepsilon = 1`$, and reduces $`\varepsilon = \chi_E`$ to a vanishing statement (V).
-- **Inert $`p`$**, (59), and (60), (61) there. Katz's measure needs $`p`$ split. [inert-p.md](inert-p.md) proves them where $`p > 2n`$ from Rubin's congruences; at $`p < 2n`$ no route was found.
+- **Inert $`p`$**, (59), and (60), (61) there. Katz's measure needs $`p`$ split. [inert-p.md](inert-p.md) proves them where $`p \gt 2n`$ from Rubin's congruences; at $`p \lt 2n`$ no route was found.
 - **The signs of (52) and (55).** Unsquared, Theorem C gives $`L(\varphi, 1)/c_E`$ against $`((p-1)/2)!\, \Omega_p^{(p-1)/2} e_k/2`$. Lemma H fixes $`\Omega_p^{p-1}`$ mod $`p`$, the inverse Hasse invariant, but not the sign of $`\Omega_p^{(p-1)/2}`$. That sign is tied to the trivialization of the formal group behind the measure, and it was not computed. The laws fix their sign by $`H^* \equiv 1 \pmod 4`$, a 2-adic condition. In (61)–(63) the period enters as $`\Omega_p^{(p-1)f/2}`$, which Lemma H fixes. That is why the signed products are proved and the signed $`n = 2`$ lines are not. In (56) the period cancels in the ratio of Theorems D and C.
 - **Betina–Hsieh and the signs.** [BH] has no result on the sign of a square root. Its use here is the local factor of (4.13) at $`\mathfrak P`$. In the (48) section it fixed the sign of a congruence between two $`L`$-values, against (0.10) of [HT]. In (61)–(63) the sign is that of a product over a Galois orbit. There that factor and the period's sign both cancel, so the sign follows from Theorem C at split $`p`$ for either reading of the factor. At inert $`p`$, as in (59), it does not apply.
 - **Integrality.** The measure shows that the values are $`p`$-integral, not that $`N`$ or $`\tilde N`$ is an integer. Theorem I of [congruences-4.md](congruences-4.md) adds the other primes, by a torsion formula for $`L(\varphi_e, 1)`$.

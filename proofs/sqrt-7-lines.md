@@ -30,7 +30,7 @@ In the last sum the $`(k, l)`$ with $`p \mid l`$ have $`p \mid k`$, sit in the l
 
 **Expansion.** Let $`\Theta(w) = \sum_{\gamma \in \mathcal O_K} e^{2\pi i N(\gamma) w}`$. As $`7 \mid x`$, $`a \equiv 2mj \pmod 7`$, and $`(2m/7) = 1`$, so $`\varepsilon(\beta) = (j/7)`$.
 
-- For $`\mathrm{Im}\, w > 0`$, $`\pi\cot`$ and the Gauss sum $`\sum_{r \bmod 7} (r/7)\, e^{2\pi i \nu r/7} = i\sqrt7\, (\nu/7)`$ give $`\sum_j (j/7)/(j + w) = (2\pi/\sqrt7) \sum_{\nu \ge 1} (\nu/7)\, e^{2\pi i \nu w/7}`$.
+- For $`\mathrm{Im}\, w \gt 0`$, $`\pi\cot`$ and the Gauss sum $`\sum_{r \bmod 7} (r/7)\, e^{2\pi i \nu r/7} = i\sqrt7\, (\nu/7)`$ give $`\sum_j (j/7)/(j + w) = (2\pi/\sqrt7) \sum_{\nu \ge 1} (\nu/7)\, e^{2\pi i \nu w/7}`$.
 - The $`k = 0`$ term is $`2L(1, \chi_{-7}) = 2\pi/\sqrt7`$, and $`\pm k`$ give the same sum, as $`(\cdot/7)`$ is odd.
 - Hecke's correction term of weight 1 is the same at every class of $`(j, k)`$ mod 7, and cancels as $`\sum_j (j/7) = 0`$.
 - So $`\sum (j/7)/(j + kz) = (2\pi/\sqrt7)\bigl(1 + 2\sum_N c(N)\, e^{2\pi i N z/7}\bigr)`$ with $`c(N) = \sum_{d \mid N} (d/7)`$. As $`\Theta`$ has $`r(N) = 2c(N)`$ terms of norm $`N`$, this is $`(2\pi/\sqrt7)\, \Theta(z/7)`$.

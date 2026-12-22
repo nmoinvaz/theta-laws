@@ -7,9 +7,9 @@ This page continues [congruences.md](congruences.md) and [congruences-4.md](cong
 | (V) of congruences-4.md | proved, citing Hida–Tilouine, Betina–Hsieh and Katz | Theorem V |
 | (63) where an Euler factor vanishes | proved, citing Hida–Tilouine, Betina–Hsieh, Tate and Katz | Theorem V, Theorem C\*, Proposition P; vanish63.py |
 | $`\tilde N \in \mathbb Z`$ in (63), and so $`N \in \mathbb Z`$ | proved, citing Rubin, Serre–Tate, Silverman, Hida–Tilouine, Betina–Hsieh, Katz and Tate | Theorem I, Lemma L, Theorem V; integral.py, dpart.py, vanish63.py |
-| (56) where $`p \mid U \ne 0`$ and $`v_p(Q_j) < 0`$ | empty: $`p \nmid U`$ wherever $`U \ne 0`$, by Lemma U of [congruences-4.md](congruences-4.md) | |
+| (56) where $`p \mid U \ne 0`$ and $`v_p(Q_j) \lt 0`$ | empty: $`p \nmid U`$ wherever $`U \ne 0`$, by Lemma U of [congruences-4.md](congruences-4.md) | |
 
-No law is false. vanish63.py checks (63) at all 51 cases $`(d, p, n)`$ with $`p < 3000`$ where an Euler factor vanishes, most of them beyond the double precision of laws/heegner10.py.
+No law is false. vanish63.py checks (63) at all 51 cases $`(d, p, n)`$ with $`p \lt 3000`$ where an Euler factor vanishes, most of them beyond the double precision of laws/heegner10.py.
 
 References, beyond those of congruences.md and congruences-4.md:
 
@@ -26,7 +26,7 @@ Let $`\mathcal M`$ be the measure of [HT, Theorem II] on $`G = \mathrm{Gal}(K(\m
 
 **Theorem V.** Let $`\eta`$ be a character of $`G`$ of finite order and conductor $`\mathfrak C \mathfrak p^f`$, $`f \ge 1`$, with $`\eta(\bar{\mathfrak p}) = 1`$. Then $`\int_G \hat\eta\, d\mathcal M = 0`$.
 
-This is (V). In Theorem C\* for $`\varepsilon = \chi_E`$, the characters at the zeros $`\xi - 1`$ of $`F`$ are such $`\eta`$, with $`\eta(\bar{\mathfrak p}) = \zeta\xi^c = 1`$. Their tame part at $`\mathfrak p`$ is $`\theta = \omega^{s-1}`$, nontrivial as $`2 \le s = e(p-1)/n < p - 1`$, so $`f \ge 1`$.
+This is (V). In Theorem C\* for $`\varepsilon = \chi_E`$, the characters at the zeros $`\xi - 1`$ of $`F`$ are such $`\eta`$, with $`\eta(\bar{\mathfrak p}) = \zeta\xi^c = 1`$. Their tame part at $`\mathfrak p`$ is $`\theta = \omega^{s-1}`$, nontrivial as $`2 \le s = e(p-1)/n \lt p - 1`$, so $`f \ge 1`$.
 
 *Proof.* **The family.** Let $`w_n = (p-1)p^n`$ and $`\lambda_n((\beta)) = \eta((\beta))\, \bar\beta^{-w_n}`$, well defined as $`w_n`$ is even. It has weight $`w_n \Sigma`$ and conductor $`\mathfrak C \mathfrak p^f`$, like $`\lambda_A`$ of Theorem C. Its avatar is $`\hat\eta`$ times $`x^{-w_n}`$, with $`x`$ the component of the idele at a prime above $`p`$, a unit of $`\mathbb Z_p`$ on the support, and $`x^{w_n} \in 1 + p^{n+1}\mathbb Z_p`$. So $`\hat\lambda_n \to \hat\eta`$ uniformly, and
 
@@ -80,7 +80,7 @@ The same argument at $`N_0 = 1`$ is the route of Theorem C\* through [Gross], wh
 
 - **(63) at vanishing factors.** Theorem C\* holds for $`\varepsilon = \chi_E`$: its claim $`\nu(\xi - 1) = 0`$ is Theorem V, and the rest of its proof is unchanged. So (†) of Proposition P holds for even $`\chi`$ without condition on the Euler factors, and the proof of (63) in congruences.md carries over.
 - **$`p`$-integrality in (63).** Part 3 of Theorem I now holds at every split $`p`$: where $`F(T_1)`$ is not a unit, $`-\Omega_p \lambda_{e,\mathfrak p}(2\vartheta)\, \varepsilon(0, \lambda_{e,\mathfrak p})^{-1} L(\varphi_e, 1)/c_E = L^*(T_1) \in \mathfrak D`$, as $`F(T_1) \ne 0`$.
-- vanish63.py lists the 51 cases $`(d, p, n)`$ of (63) with $`p < 3000`$ and an Euler factor $`\equiv 0 \pmod p`$. They are those of trivial.py. At each it computes $`L(\varphi_e, 1)`$ by Lemma E with PARI, at the precision $`\lvert \tilde N \rvert`$ needs, and checks it against laws/heegner10.py. $`\tilde N`$ is an integer and $`\tilde N \equiv R \pmod{\mathfrak p}`$ at all 51. heegner10.py itself resolves 16 of them, with the same result.
+- vanish63.py lists the 51 cases $`(d, p, n)`$ of (63) with $`p \lt 3000`$ and an Euler factor $`\equiv 0 \pmod p`$. They are those of trivial.py. At each it computes $`L(\varphi_e, 1)`$ by Lemma E with PARI, at the precision $`\lvert \tilde N \rvert`$ needs, and checks it against laws/heegner10.py. $`\tilde N`$ is an integer and $`\tilde N \equiv R \pmod{\mathfrak p}`$ at all 51. heegner10.py itself resolves 16 of them, with the same result.
 
 ## Lemma L: the $`\sqrt{-d}`$-part
 

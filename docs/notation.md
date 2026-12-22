@@ -20,7 +20,7 @@ The congruent number curves, $`E_n: y^2 = x^3 - n^2x`$:
 | $`A,\ B`$ | the numbers of solutions of $`n = 2x^2+y^2+8z^2`$ and $`n = 2x^2+y^2+32z^2`$; by Tunnell, $`L(E_n,1) \propto (A-2B)^2/\sqrt{n}`$ |
 | $`C,\ D`$ | the same for $`4x^2+y^2+8z^2`$ and $`4x^2+y^2+32z^2`$; $`L(E_{2n},1) \propto (C-2D)^2/\sqrt{n}`$ |
 | $`G_4(\pi_n)`$ | $`\sum_{r \bmod n} (r/\pi_n)_4\, e^{2\pi i r/n}`$ |
-| $`\beta_n`$ | $`\prod_p \beta_p \prod_{p<q} (p/q)`$, with $`\beta_p \equiv \bigl(\tfrac{p-1}{2}\bigr)! \pmod{\pi_p}`$ and $`\beta_p = \pm i`$ |
+| $`\beta_n`$ | $`\prod_p \beta_p \prod_{p\lt q} (p/q)`$, with $`\beta_p \equiv \bigl(\tfrac{p-1}{2}\bigr)! \pmod{\pi_p}`$ and $`\beta_p = \pm i`$ |
 
 The twists of $`y^2 = x^3+1`$:
 

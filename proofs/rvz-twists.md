@@ -26,7 +26,7 @@ For a lattice $`\Lambda \subset K`$ and a function $`c`$ on $`\Lambda`$ that is 
 S_s(\Lambda, c) = \sum_{\lambda \in \Lambda \setminus 0} c(\lambda)\, f_s(\lambda), \qquad f_s(\lambda) = \frac{\bar\lambda^{2p+1}}{\lvert \lambda \rvert^{2p+2+2s}}.
 ```
 
-It converges absolutely for $`\mathrm{Re}\, s > 1/2`$. As $`\bar\lambda^{2p+1}`$ is a nonconstant harmonic polynomial, it continues to an entire function of $`s`$ (Hecke). Write $`S(\Lambda, c)`$ for its value at $`s = 0`$. Each ideal has $`w`$ generators and the L-series has real coefficients, so
+It converges absolutely for $`\mathrm{Re}\, s \gt 1/2`$. As $`\bar\lambda^{2p+1}`$ is a nonconstant harmonic polynomial, it continues to an entire function of $`s`$ (Hecke). Write $`S(\Lambda, c)`$ for its value at $`s = 0`$. Each ideal has $`w`$ generators and the L-series has real coefficients, so
 
 ```math
 L(\psi^{2k-1} \otimes \chi, k) = S\bigl(\mathcal O_K, W_L\bigr), \qquad W_L(\alpha) = \tfrac1w\, \bar\psi_f(\alpha)^{2k-1}\, \chi(N\alpha).
@@ -140,9 +140,9 @@ Let $`\pi^e`$ be $`\lambda^i \bar\lambda^j`$ over $`\mathbb Q(\sqrt{-7})`$, $`(1
 
 - $`P_s(ur) = \varepsilon_K(u) f_s(u)\, P_s(r)`$ for units $`u`$.
 - At real $`s`$, $`P_s(\bar r)`$ is the conjugate of $`P_s(r)`$, and both sides of Lemma B are real: $`\Lambda_t`$ is stable under conjugation, and $`W_L(\bar\alpha) = \overline{W_L(\alpha)}`$.
-- $`z_e(s)`$ is analytic for $`\mathrm{Re}\, s > -1/2`$, where $`\lvert f_s(\pi) \rvert < 1`$, and each $`P_s(r)`$ continues to an entire function.
+- $`z_e(s)`$ is analytic for $`\mathrm{Re}\, s \gt -1/2`$, where $`\lvert f_s(\pi) \rvert \lt 1`$, and each $`P_s(r)`$ continues to an entire function.
 
-So for real $`s > 1/2`$ each side equals $`\sum_r \tilde C(r; s) P_s(r)`$, where $`\tilde C`$ is the average of $`\sum_e z_e W(\pi^e r)`$ over the units and conjugation. Both sides continue analytically, and at $`s = 0`$ it suffices that $`\tilde C_\theta(r; 0) = \kappa\, \tilde C_L(r; 0)`$ at every odd $`r`$. Over $`\mathbb Q(\sqrt{-7})`$, $`z_{(i,j)} = 2^{-n} z_e`$ with $`n = \min(i, j)`$ and $`e = i - j`$. The phases $`z_e`$ do not repeat, so the weights are compared at each $`e`$ separately, which is again sufficient.
+So for real $`s \gt 1/2`$ each side equals $`\sum_r \tilde C(r; s) P_s(r)`$, where $`\tilde C`$ is the average of $`\sum_e z_e W(\pi^e r)`$ over the units and conjugation. Both sides continue analytically, and at $`s = 0`$ it suffices that $`\tilde C_\theta(r; 0) = \kappa\, \tilde C_L(r; 0)`$ at every odd $`r`$. Over $`\mathbb Q(\sqrt{-7})`$, $`z_{(i,j)} = 2^{-n} z_e`$ with $`n = \min(i, j)`$ and $`e = i - j`$. The phases $`z_e`$ do not repeat, so the weights are compared at each $`e`$ separately, which is again sufficient.
 
 **Finiteness.** $`W`$ depends on $`\alpha`$ mod $`2^A`$, with $`A = 5`$ (count) or 6 (value). Once $`\pi^e \in 2^A\mathcal O_K`$, $`W(\pi^e r) = W(0)`$, and the tail is a geometric series in $`f_0(2)`$ or $`f_0(1+i)`$. Over $`\mathbb Q(\sqrt{-7})`$, $`\lambda \mapsto (2u, v)`$ in $`\mathbb Z_2 \times \mathbb Z_2`$, so for $`i \ge A`$, $`\lambda^i r \equiv (0, v^i r_2)`$ is periodic in $`i`$ with period $`2^{A-2}`$. cases.py runs $`e`$ through one period past $`A`$. ∎
 

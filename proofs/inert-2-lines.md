@@ -62,7 +62,7 @@ At even $`\varphi`$, $`(-4/k)\, \varphi(k)`$ is odd in $`k`$, so both sides vani
 - $`E`$ is PARI's minimal twist of the curve with $`j = j(\mathcal O_K)`$, of conductor $`d^2`$, and $`a_p = \psi(\pi) + \psi(\bar\pi)`$ at all 93 primes below 500, at each $`d`$.
 - The expansion, the Poisson sum and the per-line identity at all 2,608 lines of 25 $`n`$, 202 of them mixed. The largest $`n`$ are $`115 = 5 \cdot 23`$, 55, 143, 323 and $`1{,}763 = 41 \cdot 43`$ at the five fields.
 - The line against PARI at every character of ten $`n`$, 172 in all, 87 of them with both sides 0; the Hecke step at all.
-- At $`\varphi = (\cdot/n)`$, against $`L(E^{(n^*)}, 1)`$ of PARI's twist of $`E`$, at all 232 split squarefree $`n < 400`$ over the five fields, 117 with $`L = 0`$.
+- At $`\varphi = (\cdot/n)`$, against $`L(E^{(n^*)}, 1)`$ of PARI's twist of $`E`$, at all 232 split squarefree $`n \lt 400`$ over the five fields, 117 with $`L = 0`$.
 
 Controls, counted where they predict a different value: $`x + 2m`$ for $`x`$ in the expansion, $`\Theta`$ for $`\overline\Theta`$ in the Poisson sum, $`T_u`$ with weight 1 for the weights $`(-4/k)`$, $`\varepsilon = 1`$ in the per-line identity, and $`\vartheta_{\bar\varphi}`$ and $`\theta_\varphi`$ for $`\vartheta_\varphi`$ against PARI. Each holds at none.
 
