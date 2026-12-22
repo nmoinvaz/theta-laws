@@ -17,3 +17,7 @@
 - 2026-12-22 22:50:49 INSIGHT: dim Sel_2 = corank of alternating (a+k)x(a+k) bordered matrix B=[[0,Phi],[Phi^T,C]] (C any alt extension of C|_N); for a=1 equals uniform-alt (k+1)x(k+1) model exactly. Add to theorem+script (patch3). A,B check runs pass.
 - 2026-12-22 22:56:09 final batch A,B,C,D done (A: k1-6 q<=100 all d, 0 failures; B: k=3 q<=300 0 failures), E app running d=43+. Found c^+ = c^- on all common pairs (d=11,19,67,43,163): parity-independent symbol. Next: apply patch2 (zonly), patch3 (bordered matrix), add parity check to stretch, rerun A,B,F(zonly, k=2 big Q at 43/163), D; assemble results; fill doc; REPORT
 - 2026-12-22 22:59:01 patches 2,3 + app conductor limit applied; relaunched /tmp/final2.sh (E app, D stretch, A, B, F zonly/k=2 big Q, C stats) -> /tmp/fin2/. then assemble results/inert_261.txt, fill doc, REPORT
+- 2026-12-22 23:05:14 app: PARI stack overflow at 7e8 for d|D|>3e6 (jobs need 0.7-1.6 GB): now d|D|<=2.8e6, stack 1.1e9, 2 workers. final2.sh running D,A,B,F,C; E to be rerun after.
+- 2026-12-22 23:05:43 earlier chained patch had skipped app-limit/parity/model asserts: applied now; relaunched /tmp/final2.sh from scratch (E,D,A,B,F,C)
+- 2026-12-22 23:06:29 PROVED c^+=c^- (W_2 = A_+ + A_-, finite check in stretch step); patch4 applied; relaunched final2.sh (E,D,A,B,F,C) ~30 min
+- 2026-12-22 23:08:54 doc: added Step 8 (sign of D, parity independence of c, proved via W_2 = A_+ + A_-), both-signs check in script (passes d=11,43 k=1-3). waiting final2 (E,D,A,B,F,C)

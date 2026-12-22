@@ -56,6 +56,10 @@ def fund(m):
     return m if m % 4 == 3 else 4 * m
 
 
+def fund_plus(m):
+    return m if m % 4 == 1 else 4 * m
+
+
 def f2_rank(rows):
     rows = [r for r in rows if r]
     rk = 0
@@ -248,7 +252,7 @@ class Engine:
                 e = (1 if n < 0 else 0) if r == -1 else self.val(n, r)
                 row |= (e & 1) << j
             rows.append(row)
-        for key in ("k2", "d+" if s == 1 else "d-"):
+        for key in ("k2",) if s == 0 else ("k2", "d+" if s == 1 else "d-"):
             nb = max([t[key].bit_length() for t in tb] + [0])
             for b in range(nb):
                 rows.append(sum((t[key] >> b & 1) << j for j, t in enumerate(tb)))
@@ -472,7 +476,11 @@ def check_k(en, pool, k, sets, cell, a_of, workers_pool, rng, Q, zonly=False):
     for T in sets:
         for n in n_list(cell, T, rng):
             jobs[(T, n)] = fund(prod(T) * n)
-    got, fb1 = ranks(workers_pool, list(ms.values()) + list(jobs.values()))
+    plus = {T: -fund_plus(prod(T)) for T in sets[:400]}
+    got, fb1 = ranks(workers_pool, list(ms.values()) + list(jobs.values()) + list(plus.values()))
+    law_plus = {T: en.law(T, -s)["dim"] for T in plus}
+    bad_plus = [T for T in plus if law_plus[T] != got[plus[T]]]
+    assert not bad_plus, bad_plus
     bad = [(T, laws[T]["dim"], got[ms[T]]) for T in sets if laws[T]["dim"] != got[ms[T]]]
     badn = [(T, n, laws[T]["dim"], got[m]) for (T, n), m in jobs.items() if laws[T]["dim"] != got[m]]
     hist = {}
@@ -505,6 +513,8 @@ def check_k(en, pool, k, sets, cell, a_of, workers_pool, rng, Q, zonly=False):
           f"used have |σ| ≤ {big}; the corank of the alternating matrix (0 Φ; Φᵀ C) of size a + k is the dimension at "
           f"all of them; {len(jobs)} twists by n ≠ 1 (n a prime or a product of two primes of the cell), "
           f"failures {len(badn)}; ellrank fallbacks {fb1}", flush=True)
+    print(f"both signs, d = {en.d}, k = {k}: the twists by D = +m (m or 4m, D fundamental) of {len(plus)} of these "
+          f"sets have the dimension of the law at the other parity (−s): failures {len(bad_plus)}", flush=True)
     print(f"controls, d = {en.d}, k = {k}, failures of {len(sets)} sets: one entry of M flipped {ctl['flip']}, "
           f"diagonal set to 1 {ctl['diag']}, (258) applied to the first two primes {pair_only}", flush=True)
     assert not bad and not badn and ctl["flip"] > 0 and ctl["diag"] > 0
@@ -672,6 +682,8 @@ def stats_d(d, Qs, nsample, mc, ks):
     pool = inert_primes(pari, d, Qs)
     en = Engine(pari, d, pool)
     rng = random.Random(d)
+    assert all(model_dist(1, k) == {j: Fraction(x, 2 ** (k * (k + 1) // 2)) for j, x in alt_counts(k + 1).items()}
+               for k in (1, 3, 5))
     print(f"stats, d = {d}: pool of {len(pool)} inert q ≤ {Qs}", flush=True)
     for k in ks:
         s = 1 if k % 2 else -1
@@ -732,6 +744,8 @@ def app_value(m):
 
 
 def application(d, Q, per, workers, bound=10 ** 5):
+    """twists with |D| ≤ min(10⁵, 2.8·10⁶ / d): beyond that ellL1 needs a PARI stack above 1.1 GB"""
+    bound = min(bound, 28 * 10 ** 5 // d)
     pari = cypari2.Pari()
     pari.allocatemem(10 ** 9)
     pool = inert_primes(pari, d, Q)
@@ -765,7 +779,7 @@ def application(d, Q, per, workers, bound=10 ** 5):
                 if m <= bound:
                     picks[m] = (k, dm, T, n)
     t0 = time.time()
-    with get_context("spawn").Pool(workers, initializer=app_init, initargs=(d, 7 * 10 ** 8)) as wp:
+    with get_context("spawn").Pool(workers, initializer=app_init, initargs=(d, 11 * 10 ** 8)) as wp:
         res = wp.map(app_job, [(m,) for m in sorted(picks)], chunksize=1)
     rows = {}
     errs = [x for x in res if x[1] is None]
@@ -816,6 +830,11 @@ def stretch(d, Q, perms=200, seed=3):
     pari.allocatemem(10 ** 9)
     pool = inert_primes(pari, d, Q)
     en = Engine(pari, d, pool)
+    w2 = en.relaxed((), 0)
+    span = f2_rank(en.relaxed((), 1) + en.relaxed((), -1))
+    assert f2_rank(w2) == span, (len(w2), span)
+    print(f"stretch, d = {d}: the classes of W with the condition at 2 only have dimension {len(w2)}, the dimension of "
+          f"A_+ + A_- ({len(en.relaxed((), 1))} and {len(en.relaxed((), -1))})", flush=True)
     P = pari.ellrank(en.E)[3][0]
     g = {q: int(in_2e(pari, d, P, q)) for q in pool}
     rs = np.random.RandomState(seed)
@@ -827,6 +846,13 @@ def stretch(d, Q, perms=200, seed=3):
             continue
         y = np.array([c[p] for p in pairs], dtype=np.int64)
         frob_test(en, Z, c, s, rs)
+        if s == 1:
+            Zm, cm = cmatrix(en, -1)
+            common = [(q, q2) for q, q2 in pairs if q in Zm and q2 in Zm]
+            same = sum(c[p] == cm[p] for p in common)
+            print(f"stretch, d = {d}: c at parity odd and parity even on the {len(common)} pairs of primes q, q' ≤ {Q} "
+                  f"with φ = 0 at both parities: equal at {same}", flush=True)
+            assert same == len(common)
 
         def kro(a, b):
             return int(pari.kronecker(a, b))
@@ -910,7 +936,7 @@ def main():
                           + ", ".join(f"{j}: {w:.4f}" for j, w in pr_limit(par).items()), flush=True)
             stats_d(d, a.Q, a.nsample, 200, [k for k in a.k if k in (3, 4)])
         elif a.step == "app":
-            application(d, a.Q, {0: 20, 2: 6}, a.workers)
+            application(d, a.Q, {0: 20, 2: 6}, min(a.workers, 2))
         else:
             stretch(d, a.Q)
     print(f"total {time.time() - t0:.0f} s")

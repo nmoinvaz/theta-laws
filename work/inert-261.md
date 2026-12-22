@@ -171,7 +171,23 @@ the first because $`G_T = \{x \in S^T : \mathrm{loc}_T x \in \mathcal L_\ell\}`$
 
 For $`a = 1`$ ($`k`$ odd) $`B`$ is the matrix $`C`$ of (258) bordered by one row and column $`\varphi(\xi_E)`$: $`\xi_E`$ acts as a prime "at infinity". If every $`\varphi_q(\xi_E)`$ is an independent uniform bit and $`C`$ is uniform, $`B`$ is a uniform alternating matrix of size $`k + 1`$ (a uniform alternating matrix is a uniform border and a uniform block), and $`\dim \mathrm{Sel}_2`$ is the corank of a random alternating $`(k+1) \times (k+1)`$ matrix. This is the model of the statistics below.
 
-## Step 8: rank 0 and the central value
+## Step 8: the sign of $`D`$ and the symbol at both parities
+
+**The twists by $`+m`$.** Steps 1 to 7 use the sign of $`D`$ only through $`s = (D/d)`$. For $`D = \epsilon m`$ with $`\epsilon = \pm 1`$, $`(D/d) = \epsilon\,(-1)^k`$ ($`(-1/d) = -1`$, $`(m/d) = (-1)^k`$), the class of $`D`$ at 2 is again one of the four unit classes, $`D`$ is ramified at each $`q \in T`$, and the base twist is the same, $`F = \mathbb Q(\sqrt{q'})`$ with $`q' = (-1)^k p_1 q_1 \cdots q_k`$ and $`D_0 = D q' \sim s\, n\, p_1`$. So the theorem holds for $`D = +m`$ ($`m`$ or $`4m`$ fundamental) with $`s = (-1)^k`$ in place of $`(-1)^{k+1}`$: the dimension is $`a_s - v + k - \mathrm{rank}\, M`$ with the data of the parity $`s`$. The script checks it by `ellrank` at $`D = +m`$.
+
+**Proposition (the symbol does not depend on the parity).** Let $`Z_s`$ be the set of $`q`$ with $`\varphi_q = 0`$ on $`A_s`$, and $`c^{s}(q, q') = \mu_{q'}(x^{(q)}_s)`$ for $`q, q' \in Z_s`$, with $`x^{(q)}_s`$ the class of $`S^{(q)}`$ ramified at $`q`$ for the parity $`s`$. For $`q, q' \in Z_+ \cap Z_-`$, $`c^+(q, q') = c^-(q, q')`$.
+
+*Proof.* Let $`W_2 = \{x \in W : x_2 \in \lambda_2\}`$ (no condition at $`d`$). The finite step finds $`W_2 = A_+ + A_-`$ at all five $`d`$ (dimension 1 at $`d = 11, 19, 67`$ where $`A_- = 0`$, and 2 at 43 and 163 where $`A_- = W`$). $`x^{(q)}_+`$ and $`x^{(q)}_-`$ are classes of $`H^1(G_{\{2,d,q\}}, V)`$ with $`\lambda_q = 1`$ and $`x_2 \in \lambda_2`$, so $`\eta = x^{(q)}_+ + x^{(q)}_-`$ is unramified at $`q`$, lies in $`W`$, and has $`\eta_2 \in \lambda_2`$: $`\eta \in W_2`$, $`\eta = \alpha_+ + \alpha_-`$ with $`\alpha_s \in A_s`$. For $`q' \in Z_+ \cap Z_-`$, $`\mu_{q'}(\alpha_s) = \varphi_{q'}(\alpha_s) = 0`$. So $`\mu_{q'}(x^{(q)}_+) = \mu_{q'}(x^{(q)}_-)`$. $`\square`$
+
+*Consequence.* For $`T \subset Z_+ \cap Z_-`$, $`v = 0`$ at both parities and the matrix $`C_T`$ is the same. So
+
+```math
+\dim \mathrm{Sel}_2(E^{(-m)}) = a_s + \mathrm{corank}\, C_T, \qquad \dim \mathrm{Sel}_2(E^{(+m)}) = a_{-s} + \mathrm{corank}\, C_T ,
+```
+
+and the two differ by $`a_{-s} - a_s`$: for $`k`$ odd, $`-1`$ at $`d = 11, 19, 67`$ and $`+1`$ at 43 and 163, and the opposite for $`k`$ even. The script checks the equality of $`c^+`$ and $`c^-`$ at every pair of $`Z_+ \cap Z_-`$ with $`q, q' \le 800`$ or 1500.
+
+## Step 9: rank 0 and the central value
 
 **Corollary.** If $`\dim \mathrm{Sel}_2(E^{(-m)}) = 0`$ then $`L(E^{(-m)}, 1) \ne 0`$. By the theorem this holds exactly when $`v = a`$ and $`C`$ is nondegenerate on $`N`$.
 
