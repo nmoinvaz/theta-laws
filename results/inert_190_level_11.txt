@@ -1,0 +1,15 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+weil: d = 11, q = 7: 2 forms of the proof's combinations
+  2 forms: level of K₀ = 3388 = 7·484, 484 | 484; det K₀ = 2^5 7^3 11^5; Σ e(Q/q) = √343 e(6/8); v_q fixed by ρ(S) and ρ(T)
+  controls on the first form, v_q = cone indicator, ω with one sign changed, (⟨u, x⟩/7) on the cone, u not isotropic: fixed by ρ(S): (False, False, False)
+  all 20 classes of the genus of level 4d² and rank 1 mod d, with their own μ and an isotropic v: the same conditions hold; levels of K₀: {3388: 20}; controls fixed at 0
+  [weil: 0 s, peak memory 46 MB]
+numeric: d = 11, q = 7, γ = (323 2; 484 3), z = -6.198e-03+2.066e-03j, γz = 6.674e-01+2.066e-03j, series to m = 2516, 134162 lattice points, G = [[8, 0, -4], [0, 66, -22], [-4, -22, 90]]
+  ω: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.000000000000+0.000000000000j   (|F(z)| = 11.31)
+  (⟨u, x⟩/q) on the cone: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.256825154010-0.034106321608j   (|F(z)| = 12.23)
+  ω, one sign changed: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.366632443170+0.103643740016j   (|F(z)| = 6.883)
+numeric: d = 11, q = 7, γ = (323 2; 484 3), z = -6.198e-03+2.066e-03j, γz = 6.674e-01+2.066e-03j, series to m = 2516, 134134 lattice points, G = [[26, -6, -4], [-6, 42, -16], [-4, -16, 48]]
+  ω: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.000000000000-0.000000000000j   (|F(z)| = 6.685)
+  (⟨u, x⟩/q) on the cone: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = -0.710571320529-1.256178584107j   (|F(z)| = 5.837)
+  ω, one sign changed: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.507462922900-0.622079098899j   (|F(z)| = 5.446)
+  [numeric: 0 s, peak memory 82 MB]

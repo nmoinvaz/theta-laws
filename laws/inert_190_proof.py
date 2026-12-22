@@ -388,6 +388,14 @@ def step_counts_fixed(pari, d, q):
               "coefficient raised by 1, and "
               "T(p²) = (a_p + 2) g, hold at " + ", ".join(f"p = {p}: {b}, {a}" for p, (_, b, a) in res.items()),
               flush=True)
+        g4 = fixed_g(d, q, rows, 4 * X)[0][::4]
+        u4 = {p: all(h == int(pari.ellap(E, p)) * int(g4[n]) for n, h in enumerate(hecke(g4, p, X // (p * p))))
+              for p in ps}
+        u4_bad = {p: all(h == (int(pari.ellap(E, p)) + 2) * int(g4[n]) for n, h in enumerate(hecke(g4, p, top)))
+                  for p in ps}
+        assert all(u4.values()) and not any(u4_bad.values())
+        print(f"    g|U(4) (n ↦ g(4n)) has T(p²) = a_p at p = {', '.join(map(str, ps))} to the same bounds: "
+              f"{all(u4.values())}; control, (a_p + 2): {any(u4_bad.values())}", flush=True)
         print(f"    coefficients {[str(c) for *_, c in rows]}", flush=True)
         a7, lim7 = int(pari.ellap(E, 7)), X // 49
         ev = all(h == a7 * int(g[n]) for n, h in enumerate(hecke(g, 7, lim7)))

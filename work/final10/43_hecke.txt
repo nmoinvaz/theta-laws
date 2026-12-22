@@ -1,3 +1,11 @@
 PARI stack size set to 4000000000 bytes, maximum size set to 4000002048
 hecke: M_2(3698), Eisenstein series included, has dimension 517
   T(p) = a_p(E) at p in [3]: dimension 2; with a_p + 2: dimension 2
+  T(p) = a_p(E) at p in [3, 5]: dimension 2; with a_p + 2: dimension 0
+  f(z) and f(2z) lie in that part, to m = 709, past the Sturm bound of Γ0(3698): rank 2, so it is their span, on which T(p) = a_p(E) at every p ∤ 86
+  [weight 2 by mfinit: 474 s, peak memory 1275 MB]
+  plus modular symbols of Γ0(3698), dimension 475: common eigenspace T(p) = a_p(E) at p in [3, 5]: dimension at most 2; with a_p + 2: at most 0
+  E_2(Γ0(3698)) has dimension 87, the number of cusps less 1, and T(3) is invertible on it, as a₃ = 0; control, T(3) − 4 is singular: True. So M_2 = S_2 ⊕ E_2 has the same eigenspace as S_2
+  [weight 2 by modular symbols: 8 s, peak memory 1275 MB]
+  S_3/2(7396) is not computed (step mftime). By inert_190_level.py, G± lie in S_3/2(Γ0(7396)); with T(9) = a₃ and T(25) = a₅ on G± (step counts) and the eigenspace above, the eigenform argument of proofs/inert-190.md puts G± in Waldspurger's space
+  [hecke, weight 2: 482 s, peak memory 1275 MB]

@@ -1,16 +1,21 @@
 counts: d = 67, auxiliary prime q = 7, L(E^(−7), 1) = 0.389506
-  g± of inert_weighted.py to m = 1000, from all the classes of the genus: 244 s
-  class +1: g = combination of 43 classes, equal to g± of inert_weighted.py to m = 1000: True; each form's split counts equal its direct counts to m = 300: True; N₀ = 879844 = [2, 2; 7, 2; 67, 2]; character trivial at every residue: True; supported on the class to m = 4783825
-    T(p²) g = a_p g to m = 531536 at p = 3, 191353 at p = 5, past the Sturm bound 191352; controls, T(p²) = a_p g with one coefficient raised by 1, and T(p²) = (a_p + 2) g, hold at p = 3: False, False, p = 5: False, False
+  g± of inert_weighted.py to m = 1000, from all the classes of the genus: 242 s
+  class +1: g = combination of 43 classes, equal to g± of inert_weighted.py to m = 1000: True; each form's split counts equal its direct counts to m = 300: True; N₀ = 879844 = [2, 2; 7, 2; 67, 2]; character trivial at every residue: True; supported on the class to m = 85450
+    T(p²) g = a_p g to m = 9494 at p = 3, 3418 at p = 5, past the Sturm bound 3417 of Γ0(17956); controls, T(p²) = a_p g with one coefficient raised by 1, and T(p²) = (a_p + 2) g, hold at p = 3: False, False, p = 5: False, False
+    g|U(4) (n ↦ g(4n)) has T(p²) = a_p at p = 3, 5 to the same bounds: True; control, (a_p + 2): False
     coefficients ['1', '-1/2', '1/2', '-3/2', '-1/2', '1', '-1', '1', '-3/2', '1/2', '3/2', '-1', '-1/2', '-3/2', '-1', '-3/2', '-1/2', '1/2', '-1', '1', '-1/2', '-1', '-1', '1/2', '-1', '1/2', '3/2', '3/2', '1/2', '-1', '-3/2', '1/2', '1/2', '1', '-1', '-1/2', '1', '-1', '-1/2', '-1', '1/2', '1/2', '-3/4']
-  class -1: g = combination of 85 classes, equal to g± of inert_weighted.py to m = 1000: True; each form's split counts equal its direct counts to m = 300: True; N₀ = 879844 = [2, 2; 7, 2; 67, 2]; character trivial at every residue: True; supported on the class to m = 4783825
-    T(p²) g = a_p g to m = 531536 at p = 3, 191353 at p = 5, past the Sturm bound 191352; controls, T(p²) = a_p g with one coefficient raised by 1, and T(p²) = (a_p + 2) g, hold at p = 3: False, False, p = 5: False, False
+    consequence of the level 4d², where T(7²) is an operator: g(49n) + (−n/7) g(n) + 7 g(n/49) = a₇ g(n) at every n ≤ 1743: True
+  class -1: g = combination of 85 classes, equal to g± of inert_weighted.py to m = 1000: True; each form's split counts equal its direct counts to m = 300: True; N₀ = 879844 = [2, 2; 7, 2; 67, 2]; character trivial at every residue: True; supported on the class to m = 85450
+    T(p²) g = a_p g to m = 9494 at p = 3, 3418 at p = 5, past the Sturm bound 3417 of Γ0(17956); controls, T(p²) = a_p g with one coefficient raised by 1, and T(p²) = (a_p + 2) g, hold at p = 3: False, False, p = 5: False, False
+    g|U(4) (n ↦ g(4n)) has T(p²) = a_p at p = 3, 5 to the same bounds: True; control, (a_p + 2): False
     coefficients ['1', '-1', '-3/2', '1', '-1/2', '1/2', '-3/2', '1/2', '-1/2', '1', '-1/2', '1/2', '-1', '-3/2', '-3/2', '1/2', '1', '-1', '-1/2', '-3/2', '1', '1', '1', '-1', '-1/2', '1/2', '-1', '-1/2', '-1/2', '-3/2', '1', '-1/2', '-1', '1', '-1/2', '-1', '3/2', '-1', '1', '-3/2', '-1/2', '-1/2', '1/2', '-1', '-1', '-1/2', '1/2', '-3/2', '1', '-1', '1', '3/2', '-1/2', '-3/2', '1', '1/2', '-1', '-3/2', '-1/2', '-3/2', '-1', '-1/2', '-3/2', '1', '1/2', '1/2', '-1/2', '-1', '1/2', '-3/2', '-1/2', '3/2', '1/2', '-1/2', '1', '1', '-1', '1/2', '-1', '1/2', '1/2', '1/2', '1', '-3/2', '1']
-  [counts: 1754 s, peak memory 802 MB]
+    consequence of the level 4d², where T(7²) is an operator: g(49n) + (−n/7) g(n) + 7 g(n/49) = a₇ g(n) at every n ≤ 1743: True
+  [counts: 277 s, peak memory 630 MB]
   plus modular symbols of Γ0(8978), dimension 1141: common eigenspace T(p) = a_p(E) at p in [3, 5]: dimension at most 2; with a_p + 2: at most 0
-  [weight 2 by modular symbols: 62 s, peak memory 1776 MB]
-  S_3/2(17956): not done. PARI's mfinit([17956, 3/2], 1) is out of reach, see step mftime; g± in S_3/2(17956) is not proved
-  [hecke, weight 2: 62 s, peak memory 1776 MB]
+  E_2(Γ0(8978)) has dimension 135, the number of cusps less 1, and T(3) is invertible on it, as a₃ = 0; control, T(3) − 4 is singular: True. So M_2 = S_2 ⊕ E_2 has the same eigenspace as S_2
+  [weight 2 by modular symbols: 74 s, peak memory 1776 MB]
+  S_3/2(17956) is not computed (step mftime). By inert_190_level.py, G± lie in S_3/2(Γ0(17956)); with T(9) = a₃ and T(25) = a₅ on G± (step counts) and the eigenspace above, the eigenform argument of proofs/inert-190.md puts G± in Waldspurger's space
+  [hecke, weight 2: 74 s, peak memory 1776 MB]
 classes: ω₂/ω₁ − (d − √−d)/(2d) = 0.0e+00; L(E^(D), 1) √|D| / (s(D) Im ω₂) = {2.0}
   class (('4n', 1), -1): m = 4, √(dm) L/Ω = 2, g(m) = 1, constant 2
   class (('4n', 1), 1): m = 164, √(dm) L/Ω = 64, g(m) = 4, constant 4
