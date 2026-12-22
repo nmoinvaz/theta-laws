@@ -109,8 +109,14 @@ def group_step():
     assert ok and not ctl
 
 
+_NF = {}
+
+
 def inert_in_l(pari, Lpol, p):
-    return [int(pari.poldegree(f)) for f in pari.factormod(Lpol, p)[0]] == [3]
+    key = str(Lpol)
+    if key not in _NF:
+        _NF[key] = pari.nfinit(Lpol)
+    return [(int(pr[2]), int(pr[3])) for pr in pari.idealprimedec(_NF[key], p)] == [(1, 3)]
 
 
 def loc_sq(pari, L, u, v):
