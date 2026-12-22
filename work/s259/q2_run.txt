@@ -1,0 +1,4 @@
+family size 909 m <= 1e5: 909
+fallbacks 838
+Selmer ranks {2} s hist {0: 462, 2: 447, 4: 0}
+done
