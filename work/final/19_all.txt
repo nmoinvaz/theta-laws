@@ -1,0 +1,15 @@
+PARI stack size set to 4000000000 bytes, maximum size set to 4000002048
+counts: d = 19, auxiliary prime q = 3, L(E^(−3), 1) = 2.220208
+  44 classes, 20 with nonzero counts to m = 304
+  class +1: g = combination of 3 classes; N₀ = 12996 = [2, 2; 3, 2; 19, 2]; character trivial at every residue: True; equal to g at every m ≤ 3421, past the Sturm bound 3420: True
+    coefficients ['1/2', '1/2', '-1/4']
+  class -1: g = combination of 5 classes; N₀ = 12996 = [2, 2; 3, 2; 19, 2]; character trivial at every residue: True; equal to g at every m ≤ 3421, past the Sturm bound 3420: True
+    coefficients ['-1/2', '1/2', '1/2', '1/2', '1/2']
+  [counts: 2608 s, peak memory 1381 MB]
+hecke: S_3/2(1444) has dimension 72; T(p²) = a_p(E) at p in [3, 5, 7, 11, 13]: dimension 4; M_2(722), Eisenstein series included, where T(p) = a_p(E) at those p: dimension 2, so only f(z) and f(2z)
+  g of class +1, to m = 4564, in that part: True
+  g|U(4) of class +1, to m = 1141, in that part: True
+  g of class -1, to m = 4564, in that part: True
+  g|U(4) of class -1, to m = 1141, in that part: True
+  [hecke: 1784 s, peak memory 1390 MB]
+classes: ω₂/ω₁ − (d − √−d)/(2d) = 0.0e+00; L(E^(D), 1) √|D| / (s(D) Im ω₂) = {2.0}

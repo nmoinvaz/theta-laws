@@ -1,0 +1,21 @@
+PARI stack size set to 4000000000 bytes, maximum size set to 4000002048
+classes: ω₂/ω₁ − (d − √−d)/(2d) = 0.0e+00; L(E^(D), 1) √|D| / (s(D) Im ω₂) = {2.0}
+  class (('4n', 1), -1): m = 4, √(dm) L/Ω = 8, g(m) = 1, constant 8
+  class (('4n', 1), 1): m = 68, √(dm) L/Ω = 36, g(m) = 3, constant 4
+  class (('4n', 2), -1): m = 136, √(dm) L/Ω = 128, g(m) = 4, constant 8
+  class (('4n', 2), 1): m = 8, √(dm) L/Ω = 36, g(m) = 3, constant 4
+  class (('4n', 5), -1): m = 84, √(dm) L/Ω = 8, g(m) = 1, constant 8
+  class (('4n', 5), 1): m = 52, √(dm) L/Ω = 36, g(m) = -3, constant 4
+  class (('4n', 6), -1): m = 24, √(dm) L/Ω = 32, g(m) = 2, constant 8
+  class (('4n', 6), 1): m = 280, √(dm) L/Ω = 256, g(m) = 8, constant 4
+  class (('4n', 10), -1): m = 40, √(dm) L/Ω = 288, g(m) = -6, constant 8
+  class (('4n', 10), 1): m = 168, √(dm) L/Ω = 784, g(m) = 14, constant 4
+  class (('4n', 14), -1): m = 56, √(dm) L/Ω = 8, g(m) = 1, constant 8
+  class (('4n', 14), 1): m = 120, √(dm) L/Ω = 144, g(m) = 6, constant 4
+  class (('n', 3), -1): m = 35, √(dm) L/Ω = 32, g(m) = 2, constant 8
+  class (('n', 3), 1): m = 3, √(dm) L/Ω = 4, g(m) = 1, constant 4
+  class (('n', 7), -1): m = 15, √(dm) L/Ω = 32, g(m) = 2, constant 8
+  class (('n', 7), 1): m = 7, √(dm) L/Ω = 36, g(m) = -3, constant 4
+  16 classes, the constant c± of (190) at 16
+  control, c± doubled: at 0 of the 16
+  [classes: 985 s, peak memory 5958 MB]

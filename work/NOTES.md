@@ -1,0 +1,27 @@
+# NOTES (task 6: law (190) at d = 43)
+- 16:48 UTC start. Read README, proofs/inert-190.md, laws/inert_190_proof.py, laws/inert_weighted.py, inert_sha.py.
+- 16:50 UTC: genus(43) = 180 classes in 1 s (work/genus_43.json). work/mftime.py times mfinit([4d²,3/2],1) -> work/mftime_small.log: N=484 2s/86MB, N=1444 55s/828MB, heckemat(9) 5.4s. Waiting on 2116.
+- 16:50 UTC: work/s1_combo.py + s1_solve.py (pickled counts, top=200, T(9),T(25) kernel): d=43 gives g+ from 17 forms, g- from 33 forms directly (work/gcomb_43.pkl, counts_43.pkl). First terms agree with results/inert_weighted.txt. Memory: ~6 GB available only.
+- 16:58 UTC mfinit([N,3/2],1) timing: N=484 dim 20 2.0 s 86 MB; 1444 dim 72 55 s 828 MB (heckemat 9: 5.4 s); 2116 dim 110 188 s 2.14 GB (heckemat 9: 17.7 s). Fit: time ~ dim^2.9, mem ~ dim^2.25. N=7396 dim ~440: ~2.9 h and ~48 GB. NOT feasible (box has ~6 GB free). Killed the d=29,31 runs.
+- 16:58 UTC weight-2 side at 43: mfinit([3698,2],4) dim 517, 38.8 s, 1.27 GB (work/s3_weight2.py -> s3_weight2_43.log, running through primes).
+- Plan/insight: hecke at 43 only needs (A) G± in S_3/2(Γ0(7396)) [level reduction of the q=7 weighted counts; MRVT §3.3 asserts level 4p² w/o proof; at 11,19 got from PARI plus-space equality], (B1) T(p²)G=a_p G at 4 primes p∤2·7·43 to the Sturm bound of N0 = 362404 (79464) (results/inert_sha.txt already shows p=3,5 to 222222, 80000), (B2) weight-2 eigenspace of dim 2 at the same primes. (B1)+(B2) give all p via V' (commuting self-adjoint T(p²) on S(7396)) + Shimura lift. (A) cannot be proved here -> report 'not done'.
+- 17:02 UTC: STEP 1 DONE. work/s1_ref.py: the 17-form (g+) and 33-form (g-) combinations (work/combos43.txt, now COMBOS in laws/inert_190_proof.py) equal inert_weighted.py's g± (genus_forms top=1000) at every m ≤ 1000, both classes.
+- 17:02 UTC: weight-2 side at 43 (scratch s3_weight2.py): M_2(3698) dim 517 (39 s, 1.27 GB); T(3)=a_3: dim 2 (124 s); +T(5)=a_5: dim 2 (289 s). Scratch run stopped; now in step_hecke_weight2 of inert_190_proof.py.
+- 17:03 UTC: edited laws/inert_190_proof.py: COMBOS[43], step_counts_fixed, step_hecke_weight2, step_mftime, classes via fixed_g. ruff clean. Next: run each step as its own process into work/parts/, assemble results/inert_190_proof_43.txt. (Do not use pkill -f with a pattern that matches the shell command.)
+- 17:03 UTC: `--d 43 --step classes` PASSES: 16 classes, c± = 4 (+), 8 (−) at all 16, 1 s, 88 MB (work/parts/43_classes.txt). Running counts, hecke (weight 2), mftime in background -> work/parts/43_*.txt.
+- 17:05 UTC: genus(67)=412 classes (10 s), counts 36 s, kernel gives g+ 43 forms, g- 85 forms (work/gcomb_67.pkl) matching inert_sha. Waiting for 43 counts/hecke/mftime.
+- 17:09 UTC: 43 counts class +1 passes (N0=362404, char trivial, T(9) to 220736, T(25) to 79465 > Sturm 79464, controls fail). Weight 2 by modular symbols (work/ms_test.py): msinit(3698,2,1) dim 475, 3 s; mshecke(3) 1.2 s (mfheckemat took 124 s); kernel T(3)=a_3 dim 2, agrees with mfinit. Use ms for d=67, 163 weight 2 side. mscuspidal 32 s/2.3 GB: skip.
+- 17:09 UTC: work/t7.py: the T(p²) formula at p=7 (a_7=0; not an operator at level N0 since 7|N0) holds for both G± at all n ≤ 3000 (G(49n)+(-n/7)G(n)+7G(n/49)=0): evidence for the level reduction (A), not a proof.
+- 17:10 UTC: 43 counts passed (329 s, 662 MB). mftime: 1444: 57 s, 2116: 192 s/2147 MB => 4·43² ≈ 1.9 h, 30 GB. Script now has ms weight-2 route (weight2_symbols), COMBOS[67] literal, combos_for for 163 at runtime. Testing ms at 67.
+- 17:12 UTC: ms weight 2: d=43 (p=3,5) dim 2 / a_p+2: 0, 6 s 333 MB; d=67 ms dim 1141, eigenspace 2, 63 s 1.8 GB. 67 classes PASS (4 s). Started 67 counts, 163 ms test (work/parts/163_ms_test.txt).
+- 17:13 UTC: 163: msinit(53138,2,1) overflows a 3e9-byte PARI stack (work/parts/163_ms_test.txt). Started 163 classes (runtime genus_combination, GTOP 1600) and 67 counts.
+- 17:14 UTC: waiting on 67 counts and 163 classes (163 parent RSS 3.3 GB, available mem ~3.2 GB: watching). Next: final runs of 43 steps (counts, hecke, mftime, classes) after code freeze; then md.
+- 17:14 UTC: md draft for d=43 in work/md_43_section.md (not merged yet; numbers for hecke/mftime from the final runs).
+- 17:25 UTC: 67 counts: genus ref to m=1000 took 244 s; now fast counts. 163 classes: genus_combination running (3.4 GB RSS). Note: time only advances while a tool call runs; wait with foreground until-loops.
+- 17:29 UTC: 163 classes PASS (985 s, 5958 MB; genus_combination at runtime). 67 counts class +1 passes.
+- 17:30 UTC: final 43 runs started -> work/final/43_*.txt (with 67 counts still running).
+- 17:42 UTC: 43 final runs done (counts 343 s/663 MB, hecke 490 s/1276 MB, mftime 287 s/2155 MB -> 2.0 h, 33 GB, classes 1 s). 67 counts done (1754 s, 802 MB; that run predates the evidence line). 67 hecke started.
+- 17:43 UTC: 67 hecke (ms) PASS: dim 1141, eigenspace ≤2, a_p+2: 0, 62 s, 1776 MB. 163 hecke (msinit(53138,2,1), stack 4e9) started -> work/final/163_hecke.txt.
+- 17:54 UTC: results/inert_190_proof_{43,67,163}.txt assembled from work/final/*. 163 weight 2: msinit(53138,2,1) overflows 4e9 stack after 22 s (3860 MB). d=19 regression run in progress (work/final/19_all.txt).
+- 18:13 UTC: REPORT.md written (~out6). d=19 regression still running; finish: lint, check regression, update report if differs.
+- 19:02 UTC: d=19 regression: counts identical; hecke/classes killed (slow). Final: REPORT written, lint clean.

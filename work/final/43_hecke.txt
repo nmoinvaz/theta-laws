@@ -1,0 +1,10 @@
+PARI stack size set to 4000000000 bytes, maximum size set to 4000002048
+hecke: M_2(3698), Eisenstein series included, has dimension 517
+  T(p) = a_p(E) at p in [3]: dimension 2; with a_p + 2: dimension 2
+  T(p) = a_p(E) at p in [3, 5]: dimension 2; with a_p + 2: dimension 0
+  f(z) and f(2z) lie in that part, to m = 709, past the Sturm bound of Γ0(3698): rank 2, so it is their span, on which T(p) = a_p(E) at every p ∤ 86
+  [weight 2 by mfinit: 485 s, peak memory 1276 MB]
+  plus modular symbols of Γ0(3698), dimension 475: common eigenspace T(p) = a_p(E) at p in [3, 5]: dimension at most 2; with a_p + 2: at most 0
+  [weight 2 by modular symbols: 6 s, peak memory 1276 MB]
+  S_3/2(7396): not done. PARI's mfinit([7396, 3/2], 1) is out of reach, see step mftime; g± in S_3/2(7396) is not proved
+  [hecke, weight 2: 490 s, peak memory 1276 MB]
