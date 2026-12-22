@@ -14,3 +14,4 @@
 - 2026-12-22T22:20:13Z kappa script works (d=11 test). Launched full runs chained: inert_256_q.py -> work/q_run2.txt, inert_256_kappa.py -> work/kappa_run.txt
 - 2026-12-22T22:27:14Z results/inert_256_q.txt written (281 s, 48 pairs, 21876 twists, 15 compare lines). kappa run in progress. explore2.py ready (dictionary test b vs valuations/signs) run after kappa.
 - 2026-12-22T22:28:43Z kappa run done (204 s): results/inert_256_kappa.txt; all 48 pairs: 64 solutions affine, b3=parity of val at deg-1 primes, four-base-case alpha* works. Next explore2 (dictionary b vs valuations), explore3 (item 3).
+- 2026-12-22T22:35:21Z explore4 locality: b2 fn of 2-adic class of alpha (0 viol), b3 fn of q-adic class (0), b1 fn of (2,d,inf) classes (0 viol; (d,inf) alone not enough) at (11,13),(163,5),(43,19). explore2: b2 NOT linear in valuations/signs (2 totally ramified in F, F_w/L ramified). Running explore3 (item 3) qmax 1500.

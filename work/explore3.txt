@@ -1,0 +1,76 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+d=11: 63 rank-2 inert q <= 1500, kappa=1 at 31, 1s
+  (q mod 8, P in 4E(F_q), kappa): {(1, 1, 0): 10, (1, 1, 1): 9, (3, 0, 0): 6, (3, 0, 1): 3, (3, 1, 0): 3, (3, 1, 1): 5, (5, 1, 0): 8, (5, 1, 1): 6, (7, 0, 0): 2, (7, 0, 1): 4, (7, 1, 0): 3, (7, 1, 1): 4}
+  ray class of L, modulus 11*inf: 2 features (classes of the primes over q), rank 1, 63 equations, kappa = linear + const solvable: False
+  ray class of L, modulus 8*inf: 6 features (classes of the primes over q), rank 4, 63 equations, kappa = linear + const solvable: False
+  ray class of L, modulus 88*inf: 10 features (classes of the primes over q), rank 4, 63 equations, kappa = linear + const solvable: False
+  ray class of L, modulus 176*inf: 10 features (classes of the primes over q), rank 4, 63 equations, kappa = linear + const solvable: False
+  ray class of L, modulus 968*inf: 10 features (classes of the primes over q), rank 4, 63 equations, kappa = linear + const solvable: False
+  ray class of F, modulus 11*inf: 4 features (classes of the primes over q), rank 1, 63 equations, kappa = linear + const solvable: False
+  ray class of F, modulus 8*inf: 20 features (classes of the primes over q), rank 6, 63 equations, kappa = linear + const solvable: False
+  ray class of F, modulus 88*inf: 28 features (classes of the primes over q), rank 9, 63 equations, kappa = linear + const solvable: False
+  ray class of F, modulus 176*inf: 28 features (classes of the primes over q), rank 9, 63 equations, kappa = linear + const solvable: False
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+d=19: 60 rank-2 inert q <= 1500, kappa=1 at 33, 1s
+  (q mod 8, P in 4E(F_q), kappa): {(1, 1, 0): 7, (1, 1, 1): 9, (3, 0, 0): 2, (3, 0, 1): 2, (3, 1, 0): 6, (3, 1, 1): 6, (5, 1, 0): 6, (5, 1, 1): 8, (7, 0, 0): 3, (7, 0, 1): 6, (7, 1, 0): 3, (7, 1, 1): 2}
+  ray class of L, modulus 19*inf: 4 features (classes of the primes over q), rank 1, 60 equations, kappa = linear + const solvable: False
+  ray class of L, modulus 8*inf: 6 features (classes of the primes over q), rank 4, 60 equations, kappa = linear + const solvable: False
+  ray class of L, modulus 152*inf: 10 features (classes of the primes over q), rank 4, 60 equations, kappa = linear + const solvable: False
+  ray class of L, modulus 304*inf: 10 features (classes of the primes over q), rank 4, 60 equations, kappa = linear + const solvable: False
+  ray class of L, modulus 2888*inf: 10 features (classes of the primes over q), rank 4, 60 equations, kappa = linear + const solvable: False
+  ray class of F, modulus 19*inf: 8 features (classes of the primes over q), rank 2, 60 equations, kappa = linear + const solvable: False
+  ray class of F, modulus 8*inf: 24 features (classes of the primes over q), rank 8, 60 equations, kappa = linear + const solvable: False
+  ray class of F, modulus 152*inf: 32 features (classes of the primes over q), rank 11, 60 equations, kappa = linear + const solvable: False
+  ray class of F, modulus 304*inf: 32 features (classes of the primes over q), rank 11, 60 equations, kappa = linear + const solvable: False
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+d=43: 61 rank-2 inert q <= 1500, kappa=1 at 32, 1s
+  (q mod 8, P in 4E(F_q), kappa): {(1, 1, 0): 5, (1, 1, 1): 10, (3, 0, 0): 5, (3, 0, 1): 2, (3, 1, 0): 2, (3, 1, 1): 3, (5, 1, 0): 7, (5, 1, 1): 10, (7, 0, 0): 4, (7, 0, 1): 5, (7, 1, 0): 6, (7, 1, 1): 2}
+  ray class of L, modulus 43*inf: 4 features (classes of the primes over q), rank 2, 61 equations, kappa = linear + const solvable: False
+  ray class of L, modulus 8*inf: 6 features (classes of the primes over q), rank 3, 61 equations, kappa = linear + const solvable: False
+  ray class of L, modulus 344*inf: 10 features (classes of the primes over q), rank 4, 61 equations, kappa = linear + const solvable: False
+  ray class of L, modulus 688*inf: 10 features (classes of the primes over q), rank 4, 61 equations, kappa = linear + const solvable: False
+  ray class of L, modulus 14792*inf: 10 features (classes of the primes over q), rank 4, 61 equations, kappa = linear + const solvable: False
+  ray class of F, modulus 43*inf: 8 features (classes of the primes over q), rank 2, 61 equations, kappa = linear + const solvable: False
+  ray class of F, modulus 8*inf: 20 features (classes of the primes over q), rank 8, 61 equations, kappa = linear + const solvable: False
+  ray class of F, modulus 344*inf: 36 features (classes of the primes over q), rank 12, 61 equations, kappa = linear + const solvable: False
+  ray class of F, modulus 688*inf: 36 features (classes of the primes over q), rank 12, 61 equations, kappa = linear + const solvable: False
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+d=67: 55 rank-2 inert q <= 1500, kappa=1 at 27, 1s
+  (q mod 8, P in 4E(F_q), kappa): {(1, 1, 0): 7, (1, 1, 1): 7, (3, 0, 0): 3, (3, 0, 1): 4, (3, 1, 0): 1, (3, 1, 1): 6, (5, 1, 0): 7, (5, 1, 1): 5, (7, 0, 0): 4, (7, 0, 1): 4, (7, 1, 0): 6, (7, 1, 1): 1}
+  ray class of L, modulus 67*inf: 2 features (classes of the primes over q), rank 1, 55 equations, kappa = linear + const solvable: False
+  ray class of L, modulus 8*inf: 6 features (classes of the primes over q), rank 4, 55 equations, kappa = linear + const solvable: False
+  ray class of L, modulus 536*inf: 10 features (classes of the primes over q), rank 4, 55 equations, kappa = linear + const solvable: False
+  ray class of L, modulus 1072*inf: 10 features (classes of the primes over q), rank 4, 55 equations, kappa = linear + const solvable: False
+  ray class of L, modulus 35912*inf: 10 features (classes of the primes over q), rank 4, 55 equations, kappa = linear + const solvable: False
+  ray class of F, modulus 67*inf: 4 features (classes of the primes over q), rank 1, 55 equations, kappa = linear + const solvable: False
+  ray class of F, modulus 8*inf: 20 features (classes of the primes over q), rank 6, 55 equations, kappa = linear + const solvable: False
+  ray class of F, modulus 536*inf: 28 features (classes of the primes over q), rank 9, 55 equations, kappa = linear + const solvable: False
+  ray class of F, modulus 1072*inf: 28 features (classes of the primes over q), rank 9, 55 equations, kappa = linear + const solvable: False
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+d=163: 59 rank-2 inert q <= 1500, kappa=1 at 29, 1s
+  (q mod 8, P in 4E(F_q), kappa): {(1, 1, 0): 9, (1, 1, 1): 7, (3, 0, 0): 3, (3, 0, 1): 5, (3, 1, 0): 4, (3, 1, 1): 3, (5, 1, 0): 7, (5, 1, 1): 7, (7, 0, 0): 5, (7, 0, 1): 4, (7, 1, 0): 2, (7, 1, 1): 3}
+  ray class of L, modulus 163*inf: 4 features (classes of the primes over q), rank 2, 59 equations, kappa = linear + const solvable: False
+  ray class of L, modulus 8*inf: 6 features (classes of the primes over q), rank 3, 59 equations, kappa = linear + const solvable: False
+  ray class of L, modulus 1304*inf: 10 features (classes of the primes over q), rank 4, 59 equations, kappa = linear + const solvable: False
+  ray class of L, modulus 2608*inf: 10 features (classes of the primes over q), rank 4, 59 equations, kappa = linear + const solvable: False
+  ray class of L, modulus 212552*inf: 10 features (classes of the primes over q), rank 4, 59 equations, kappa = linear + const solvable: False
+  ray class of F, modulus 163*inf: 12 features (classes of the primes over q), rank 4, 59 equations, kappa = linear + const solvable: False
+  ray class of F, modulus 8*inf: 20 features (classes of the primes over q), rank 8, 59 equations, kappa = linear + const solvable: False
+  ray class of F, modulus 1304*inf: 36 features (classes of the primes over q), rank 12, 59 equations, kappa = linear + const solvable: False
+  ray class of F, modulus 2608*inf: 36 features (classes of the primes over q), rank 12, 59 equations, kappa = linear + const solvable: False

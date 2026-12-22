@@ -44,8 +44,8 @@ def consistent(feats, y):
 
 
 def classes_mod2(pari, bnr, pr):
-    v = pari.bnrisprincipal(bnr, pr, 0)[0]
-    cyc = [int(c) for c in bnr.bnr_get_cyc()]
+    v = pari.bnrisprincipal(bnr, pr, 0)
+    cyc = [int(c) for c in bnr[4][1]]
     return [int(x) % 2 for x, c in zip(v, cyc) if c % 2 == 0]
 
 
@@ -73,7 +73,7 @@ def main():
         L = D["L"]; F = D["F"]; Lnf = D["Lnf"]
         y = [kap[q] for q in qs]
         for name, K_, mods in (("L", L, (d, 8, 8 * d, 16 * d, 8 * d * d)), ("F", F, (d, 8, 8 * d, 16 * d))):
-            nreal = int(K_.nf_get_r1()) if hasattr(K_, "nf_get_r1") else 1
+            nreal = int(K_.nf_get_sign()[0])
             for m0 in mods:
                 bnr = pari.bnrinit(K_, [m0, [1] * nreal], 0)
                 feats = []
