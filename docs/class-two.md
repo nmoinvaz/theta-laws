@@ -101,13 +101,20 @@ with $`u = \sqrt k`$ at $`D = -4k`$ with $`k`$ a prime $`\equiv 1 \pmod 4`$ and 
 The terms of (247) pair up. If $`XY[\mathfrak N] = 1`$ in $`\mathrm{Cl}(D)`$, then
 
 ```math
-\text{(248)}\quad \theta_Q(\tau_Y) = F\, \overline{\theta_Q(\tau_X)}, \qquad \lvert F \rvert^2 = a_Y/a_X,
+\text{(248)}\quad \theta_Q(\tau_Y) = F\, \overline{\theta_Q(\tau_X)}, \qquad F = \frac{\lambda}{a_X \sqrt{-N}}, \quad (\lambda) = \overline{\mathfrak a_X \mathfrak a_Y \mathfrak N},
 ```
 
-with $`F`$ the same for every class $`Q`$ of discriminant $`-N`$. The proof, by the Fricke involution as for the real ratios at class number 1, is on [theta-ratios.md](../proofs/theta-ratios.md#at-every-class-number).
+with $`F`$ the same for every class $`Q`$ of discriminant $`-N`$, $`\lambda \in \mathcal O_K`$ and $`\mathfrak a_X = [a_X, (-b_X + \sqrt D)/2]`$. So $`\lvert F \rvert^2 = a_Y/a_X`$, and the generator $`\lambda`$ is fixed up to sign. Where $`X = Y`$ and $`\lvert D \rvert = q`$ is prime, the sign is
+
+```math
+\text{(250)}\quad \Bigl(\frac{2\lambda}{\sqrt D}\Bigr) = \Bigl(\frac{\sqrt D}{\mathfrak N}\Bigr),
+```
+
+with the quadratic residue symbols of $`K`$. As $`-1`$ is not a square mod $`q`$, this fixes $`\lambda`$. At $`h = 1`$ it fixes the sign of $`F`$ that (236) gives at $`m = N`$, without the constant $`\kappa`$. Where $`X \ne Y`$, no product of up to three of $`(\lambda/\mathfrak N)`$, $`(\lambda/\bar{\mathfrak N})`$, $`(a_X/N)`$, $`(a_Y/N)`$, $`(2/N)`$ and $`(N/a_X a_Y)`$ gives the sign at more than 67% of 1,706 cases. The proof, by the Fricke involution as for the real ratios at class number 1, is on [theta-ratios.md](../proofs/theta-ratios.md#at-every-class-number).
 
 - At $`h = 2`$, $`Y = X[\mathfrak N]`$, so (245) is the modulus of (248) where $`\mathfrak N`$ is not principal. Where it is principal, the ratios at each point are real.
-- [hopkins_norm.py](../laws/hopkins_norm.py) checks (248) at every class $`X`$ and every class $`Q`$, up to inversion, with $`\theta_Q(\tau_X) \ne 0`$, in the run of (247): 351,563 pairs at 120 fields with $`h \le 5`$. With $`Y = X^{-1}`$, the control, the ratio is the same at every $`Q`$ at 18 of 13,662 points.
+- [hopkins_norm.py](../laws/hopkins_norm.py) checks (248) at every class $`X`$ and every class $`Q`$, up to inversion, with $`\theta_Q(\tau_X) \ne 0`$, in the run of (247): 351,563 pairs at 120 fields with $`h \le 5`$, and that $`a_X \sqrt{-N}\, F`$ generates $`\overline{\mathfrak a_X \mathfrak a_Y \mathfrak N}`$ at all 41,301 classes $`X`$ where some $`\theta_Q(\tau_X) \ne 0`$. With $`Y = X^{-1}`$, the control, the ratio is the same at every $`Q`$ at 18 of 13,662 points.
+- The same run checks (250) at all 4,763 classes with $`X = Y`$ at the 47 fields of prime $`\lvert D \rvert`$. With $`(2\lambda/\sqrt D) = 1`$, the control, it holds at 2,401.
 
 ## The other conductors
 

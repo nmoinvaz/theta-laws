@@ -17,12 +17,17 @@ values under (214), at h = 2 it is (244).
 The fit was at h ≤ 3 and one prime below 400. Control, at h ≥ 2: θ_Q(τ_A)^h, the principal point alone, for the
 product.
 
-    (248) θ_Q(τ_Y) = F · conj θ_Q(τ_X) whenever XY[𝔑] = 1, with F the same at every Q and |F|² = a_Y/a_X.
+    (248) θ_Q(τ_Y) = F · conj θ_Q(τ_X) whenever XY[𝔑] = 1, with F the same at every Q, F a_X √−N = γ in O_K, and
+          (γ) the conjugate of 𝔞_X 𝔞_Y 𝔑, 𝔞_X = [a_X, (−b_X + √D)/2]; so |F|² = a_Y/a_X.
 
 Proof: as for the real ratios at class number 1, by τ → −τ̄, the Fricke involution θ_Q(−1/(Nτ)) = −i√N τ θ_Q(τ)
 and Γ0(N); the point W_N(−τ̄_X) has the root b of τ_X and the class (X[𝔑])⁻¹ = Y. Control: Y = X⁻¹, at the X with
 X⁻¹ ≠ X and X⁻¹ ≠ Y, one count for each X with two classes Q where θ_Q(τ_X) ≠ 0; it fails if the ratio differs at
 one Q. (248) is checked at the Q up to inversion, as θ_[a,−b,c] = θ_[a,b,c].
+
+    (250) at X = Y and |D| = q prime, (2γ/q) = ∏ (b_i/p_i), the symbol (√D/𝔑).
+
+Control: (2γ/q) = 1.
 
 For a prime m | N let 𝔪 be the prime of 𝔑 above m, 𝔑_m = 𝔑 𝔪̄/𝔪, τ'_X the points of 𝔑_m, A_m = [m, m, (m + N/m)/4]
 and χ_m(Q) = (Q(x, y)/m) at a value prime to m. Then, with X' = X[𝔪]⁻¹,
@@ -108,6 +113,23 @@ def atkin_lehner(D, cm, N, ps, bs, qs, T, comp, inv, o):
                     o[key] += all(ok)
 
 
+def gamma(D, cm, ps, bs, x, y, r):
+    """(γ in O_K with the ideal of (248), (2γ/q) at prime q = −D or 0) for the ratio r = F at the classes x, y"""
+    pari = PARI[0]
+    N = math.prod(ps)
+    g = r * cm[x][0] * 1j * math.sqrt(N)
+    u, v = round(2 * g.real), round(2 * g.imag / math.sqrt(-D))
+    if abs(2 * g.real - u) > 1e-6 or abs(2 * g.imag / math.sqrt(-D) - v) > 1e-6 or (u - v * D) % 2:
+        return False, 0
+    nf = pari.nfinit(pari(f"y^2 - ({D})"))
+    w = pari(f"Mod(y, y^2 - ({D}))")
+    want = pari.idealhnf(nf, 1)
+    for a, b in [cm[x][:2], cm[y][:2]] + list(zip(ps, bs)):
+        want = pari.idealmul(nf, want, pari.idealhnf(nf, a, (b + w) / 2))
+    ok = pari.idealhnf(nf, (u + v * w) / 2) == want
+    return ok, leg(u, -D) if isprime(-D) else 0
+
+
 def near_int(x):
     return abs(x - round(x)) < 1e-5
 
@@ -176,7 +198,16 @@ def job(args):
                 o["control"] += near_int(ths[0] ** h / (scale * math.prod(etas) * u))
             if ok:
                 vals.add(round(m))
+        sym = math.prod(leg(b, p) for b, p in zip(bs, ps))
         for x in range(h):
+            if ratios[x]:
+                ideal, sq = gamma(D, cm, ps, bs, x, pair[x], ratios[x][0])
+                o["(248) γ n"] += 1
+                o["(248) γ"] += ideal
+                if pair[x] == x and sq:
+                    o["(250) n"] += 1
+                    o["(250)"] += sq == sym
+                    o["(250) control"] += sq == 1
             for r in ratios[x]:
                 o["(248) n"] += 1
                 o["(248)"] += abs(r - ratios[x][0]) < 1e-8 and abs(abs(r) ** 2 - cm[pair[x]][0] / cm[x][0]) < 1e-8
@@ -230,7 +261,9 @@ def main():
               f"{o['(247)']:,} of {o['nonzero']:,}, {o['held out']:,} of {o['held out n']:,} held out; with "
               f"θ_Q(τ_A)^h (control) at {o['control']:,} of {o['control n']:,}; m in "
               f"{{{', '.join(map(str, sorted(vals[h, D])))}}}; primes {ps}, none split and all below |D|/4: {rule}; "
-              f"(248) at {o['(248)']:,} of {o['(248) n']:,} classes, with Y = X⁻¹ (control) at {o['(248) control']:,} "
+              f"(248) at {o['(248)']:,} of {o['(248) n']:,} classes and γ at {o['(248) γ']:,} of {o['(248) γ n']:,}, "
+              f"(250) at {o['(250)']:,} of {o['(250) n']:,} with (2γ/q) = 1 (control) at {o['(250) control']:,}; "
+              f"with Y = X⁻¹ (control) at {o['(248) control']:,} "
               f"of {o['(248) control n']:,} points; (249) at {o['(249)']:,} of {o['(249) n']:,} classes, with X[𝔪] "
               f"(control) at {o['(249) control']:,} of {o['(249) control n']:,} points; (247) at 𝔑_m and Q A_m at "
               f"{o['(247) at 𝔑_m']:,} of {o['(247) at 𝔑_m n']:,}")
@@ -238,7 +271,9 @@ def main():
         print(f"h = {h}: {o['fields']} fields, {o['cases']:,} cases, {o['classes']:,} classes, {o['zeros']:,} zeros; "
               f"(247) at {o['(247)']:,} of {o['nonzero']:,}, {o['held out']:,} of {o['held out n']:,} held out; "
               f"control at {o['control']:,} of {o['control n']:,}; the rule on the primes at {o['rule']} of "
-              f"{o['fields']} fields; (248) at {o['(248)']:,} of {o['(248) n']:,} classes, control at "
+              f"{o['fields']} fields; (248) at {o['(248)']:,} of {o['(248) n']:,} classes and γ at {o['(248) γ']:,} of "
+              f"{o['(248) γ n']:,}, (250) at {o['(250)']:,} of {o['(250) n']:,}, control at {o['(250) control']:,}; "
+              f"(248) control at "
               f"{o['(248) control']:,} of {o['(248) control n']:,} points; (249) at {o['(249)']:,} of "
               f"{o['(249) n']:,} classes, control at {o['(249) control']:,} of {o['(249) control n']:,} points; (247) "
               f"at 𝔑_m and Q A_m at {o['(247) at 𝔑_m']:,} of {o['(247) at 𝔑_m n']:,}")
