@@ -1,0 +1,7 @@
+# NOTES (task 6: law (190) at d = 43)
+- 16:48 UTC start. Read README, proofs/inert-190.md, laws/inert_190_proof.py, laws/inert_weighted.py, inert_sha.py.
+- 16:50 UTC: genus(43) = 180 classes in 1 s (work/genus_43.json). work/mftime.py times mfinit([4d²,3/2],1) -> work/mftime_small.log: N=484 2s/86MB, N=1444 55s/828MB, heckemat(9) 5.4s. Waiting on 2116.
+- 16:50 UTC: work/s1_combo.py + s1_solve.py (pickled counts, top=200, T(9),T(25) kernel): d=43 gives g+ from 17 forms, g- from 33 forms directly (work/gcomb_43.pkl, counts_43.pkl). First terms agree with results/inert_weighted.txt. Memory: ~6 GB available only.
+- 16:58 UTC mfinit([N,3/2],1) timing: N=484 dim 20 2.0 s 86 MB; 1444 dim 72 55 s 828 MB (heckemat 9: 5.4 s); 2116 dim 110 188 s 2.14 GB (heckemat 9: 17.7 s). Fit: time ~ dim^2.9, mem ~ dim^2.25. N=7396 dim ~440: ~2.9 h and ~48 GB. NOT feasible (box has ~6 GB free). Killed the d=29,31 runs.
+- 16:58 UTC weight-2 side at 43: mfinit([3698,2],4) dim 517, 38.8 s, 1.27 GB (work/s3_weight2.py -> s3_weight2_43.log, running through primes).
+- Plan/insight: hecke at 43 only needs (A) G± in S_3/2(Γ0(7396)) [level reduction of the q=7 weighted counts; MRVT §3.3 asserts level 4p² w/o proof; at 11,19 got from PARI plus-space equality], (B1) T(p²)G=a_p G at 4 primes p∤2·7·43 to the Sturm bound of N0 = 362404 (79464) (results/inert_sha.txt already shows p=3,5 to 222222, 80000), (B2) weight-2 eigenspace of dim 2 at the same primes. (B1)+(B2) give all p via V' (commuting self-adjoint T(p²) on S(7396)) + Shimura lift. (A) cannot be proved here -> report 'not done'.

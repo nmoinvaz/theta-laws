@@ -1,0 +1,4 @@
+PARI stack size set to 3000000000 bytes, maximum size set to 3000000512
+N=484 dim=20 mfinit=2.0s heckemat9=0.2s maxrss=86MB
+N=1444 dim=72 mfinit=55.0s heckemat9=5.4s maxrss=828MB
+N=2116 dim=110 mfinit=188.3s heckemat9=17.7s maxrss=2141MB
