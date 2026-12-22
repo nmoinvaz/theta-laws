@@ -217,6 +217,7 @@ uv run -q --with numpy --with cypari2 python laws/hopkins_height.py > results/ho
 uv run -q --with numpy --with sympy --with cypari2 python laws/inert_sha.py 2>&1 | grep -v "Warn\|stack" > results/inert_sha.txt
 uv run -q --with numpy --with sympy --with cypari2 python laws/inert_cassels.py 2>&1 | grep -v "Warn\|stack" > results/inert_cassels.txt
 uv run -q --with numpy --with sympy --with cypari2 python laws/inert_255_proof.py 2>&1 | grep -v "Warn\|stack" > results/inert_255_proof.txt
+uv run -q --with numpy --with sympy --with cypari2 python laws/inert_256.py 2>&1 | grep -v "Warn\|stack" > results/inert_256.txt
 uv run -q --with numpy --with sympy --with cypari2 --with mpmath python proofs/sqrt-2/integrality165.py 2>&1 | grep -v "PARI stack" > results/proofs_sqrt-2-integrality.txt
 uv run -q --with numpy --with sympy --with cypari2 python laws/inert_190_proof.py --d 11 2>&1 | grep -v "Warn\|stack" > results/inert_190_proof.txt
 uv run -q --with numpy --with sympy --with cypari2 python laws/inert_190_proof.py --d 19 --q 3 2>&1 | grep -v "Warn\|stack" > results/inert_190_proof_19.txt

@@ -140,7 +140,7 @@ With BSD, (190) gives the order of Ш at every imaginary twist with $`L \ne 0`$.
 
 ## The 4-part of Ш
 
-(255), the Cassels–Tate pairing on the 2-Selmer groups of rank 2 among these twists, is on [sha-inert.md](sha-inert.md).
+(255) and (256), the Cassels–Tate pairing on the 2-Selmer groups of rank 2 among these twists, are on [sha-inert.md](sha-inert.md).
 
 ## Heegner points
 

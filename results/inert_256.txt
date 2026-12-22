@@ -1,0 +1,57 @@
+ranks, d = 11: the 2-Selmer rank of the family is 2 at q = [13, 19, 29, 41] and 0 at the other inert q < 60, [7, 17, 43]
+ranks, d = 19: the 2-Selmer rank of the family is 2 at q = [13, 31, 53] and 0 at the other inert q < 60, [3, 29, 37, 41, 59]
+ranks, d = 43: the 2-Selmer rank of the family is 2 at q = [19, 37] and 0 at the other inert q < 60, [3, 5, 7, 29]
+ranks, d = 67: the 2-Selmer rank of the family is 2 at q = [11, 41] and 0 at the other inert q < 60, [3, 5, 7, 13, 31, 43, 53]
+ranks, d = 163: the 2-Selmer rank of the family is 2 at q = [5, 11, 23] and 0 at the other inert q < 60, [3, 7, 13, 17, 19, 29, 31, 37, 59]
+field, d = 11, q = 13: P irreducible: True; 1 sextic subfields, 1 holding L: ['x^6 - 2*x^5 - 3*x^4 + 13*x^2 - 11']
+check, d = 11, q = 13: 6597 twists with m ≤ 2000000, 46 s; r₂ + s: {2: 6597}; 8 classes at 2 and q, κ = 1 in each: True; [s = 2] ≡ κ + n(m) at every twist: True
+  κ + n(m) even, ellrank [0, 0, 2]: 3309
+  κ + n(m) odd, ellrank [0, 2, 0]: 3033
+  κ + n(m) odd, ellrank [2, 2, 0]: 255
+sha, d = 11, q = 13: 54 twists with m ≤ 10000; v₂(#Ш) = 2 at 22 of the 22 with s = 2; L = 0 or v₂(#Ш) ≥ 4 at 32 of the 32 with s = 0, L = 0 at 14
+control, d = 11, q = 13: the count with the polynomial of (19, 13): 3292 of 6597
+control, d = 11, q = 13: the count with the polynomial of (43, 19): 3324 of 6597
+control, d = 11, q = 13: the count with the polynomial of (67, 11): 3321 of 6597
+control, d = 11, q = 13: the count with the polynomial of (163, 5): 3348 of 6597
+field, d = 19, q = 13: P irreducible: True; 1 sextic subfields, 1 holding L: ['x^6 - x^5 - 5*x^4 + 9*x^3 + 4*x^2 - 20*x + 4']
+check, d = 19, q = 13: 6096 twists with m ≤ 2000000, 41 s; r₂ + s: {2: 6096}; 8 classes at 2 and q, κ = 1 in each: True; [s = 2] ≡ κ + n(m) at every twist: True
+  κ + n(m) even, ellrank [0, 0, 2]: 3108
+  κ + n(m) odd, ellrank [0, 2, 0]: 2816
+  κ + n(m) odd, ellrank [2, 2, 0]: 172
+sha, d = 19, q = 13: 49 twists with m ≤ 10000; v₂(#Ш) = 2 at 19 of the 19 with s = 2; L = 0 or v₂(#Ш) ≥ 4 at 30 of the 30 with s = 0, L = 0 at 16
+control, d = 19, q = 13: the count with the polynomial of (11, 13): 3092 of 6096
+control, d = 19, q = 13: the count with the polynomial of (43, 19): 3105 of 6096
+control, d = 19, q = 13: the count with the polynomial of (67, 11): 3039 of 6096
+control, d = 19, q = 13: the count with the polynomial of (163, 5): 3082 of 6096
+field, d = 43, q = 19: P irreducible: True; 1 sextic subfields, 1 holding L: ['x^6 - 2*x^5 + 3*x^4 - 6*x^3 + 3*x^2 - 2*x + 1']
+check, d = 43, q = 19: 3619 twists with m ≤ 2000000, 23 s; r₂ + s: {2: 3619}; 8 classes at 2 and q, κ = 1 in each: True; [s = 2] ≡ κ + n(m) at every twist: True
+  κ + n(m) even, ellrank [0, 0, 2]: 1803
+  κ + n(m) odd, ellrank [0, 2, 0]: 1769
+  κ + n(m) odd, ellrank [2, 2, 0]: 47
+sha, d = 43, q = 19: 27 twists with m ≤ 10000; v₂(#Ш) = 2 at 13 of the 13 with s = 2; L = 0 or v₂(#Ш) ≥ 4 at 14 of the 14 with s = 0, L = 0 at 5
+control, d = 43, q = 19: the count with the polynomial of (11, 13): 1789 of 3619
+control, d = 43, q = 19: the count with the polynomial of (19, 13): 1789 of 3619
+control, d = 43, q = 19: the count with the polynomial of (67, 11): 1830 of 3619
+control, d = 43, q = 19: the count with the polynomial of (163, 5): 1791 of 3619
+control, d = 43, q = 19: the count with the polynomial of P_43 of (255): 1795 of 3619
+field, d = 67, q = 11: P irreducible: True; 1 sextic subfields, 1 holding L: ['x^6 - 2*x^5 + 5*x^4 + 30*x^3 - 97*x^2 - 66*x - 113']
+check, d = 67, q = 11: 5494 twists with m ≤ 2000000, 41 s; r₂ + s: {2: 5494}; 8 classes at 2 and q, κ = 1 in each: True; [s = 2] ≡ κ + n(m) at every twist: True
+  κ + n(m) even, ellrank [0, 0, 2]: 2801
+  κ + n(m) odd, ellrank [0, 2, 0]: 2641
+  κ + n(m) odd, ellrank [2, 2, 0]: 52
+sha, d = 67, q = 11: 45 twists with m ≤ 10000; v₂(#Ш) = 2 at 20 of the 20 with s = 2; L = 0 or v₂(#Ш) ≥ 4 at 25 of the 25 with s = 0, L = 0 at 7
+control, d = 67, q = 11: the count with the polynomial of (11, 13): 2792 of 5494
+control, d = 67, q = 11: the count with the polynomial of (19, 13): 2749 of 5494
+control, d = 67, q = 11: the count with the polynomial of (43, 19): 2868 of 5494
+control, d = 67, q = 11: the count with the polynomial of (163, 5): 2793 of 5494
+field, d = 163, q = 5: P irreducible: True; 1 sextic subfields, 1 holding L: ['x^6 - 7*x^4 - 5*x^2 - 25']
+check, d = 163, q = 5: 9507 twists with m ≤ 2000000, 86 s; r₂ + s: {2: 9507}; 8 classes at 2 and q, κ = 0 in each: True; [s = 2] ≡ κ + n(m) at every twist: True
+  κ + n(m) even, ellrank [0, 0, 2]: 4766
+  κ + n(m) odd, ellrank [0, 2, 0]: 4725
+  κ + n(m) odd, ellrank [2, 2, 0]: 16
+sha, d = 163, q = 5: 65 twists with m ≤ 10000; v₂(#Ш) = 2 at 33 of the 33 with s = 2; L = 0 or v₂(#Ш) ≥ 4 at 32 of the 32 with s = 0, L = 0 at 2
+control, d = 163, q = 5: the count with the polynomial of (11, 13): 4709 of 9507
+control, d = 163, q = 5: the count with the polynomial of (19, 13): 4768 of 9507
+control, d = 163, q = 5: the count with the polynomial of (43, 19): 4820 of 9507
+control, d = 163, q = 5: the count with the polynomial of (67, 11): 4705 of 9507
+control, d = 163, q = 5: the count with the polynomial of P_163 of (255): 4758 of 9507
