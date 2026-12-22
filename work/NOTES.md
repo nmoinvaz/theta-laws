@@ -22,3 +22,6 @@
 - 2026-12-22 23:06:29 PROVED c^+=c^- (W_2 = A_+ + A_-, finite check in stretch step); patch4 applied; relaunched final2.sh (E,D,A,B,F,C) ~30 min
 - 2026-12-22 23:08:54 doc: added Step 8 (sign of D, parity independence of c, proved via W_2 = A_+ + A_-), both-signs check in script (passes d=11,43 k=1-3). waiting final2 (E,D,A,B,F,C)
 - 2026-12-22 23:16:25 final2: E done for d=11,19,43,67 (163 running); D,A,B,F,C follow (~30 min). Draft doc complete except RESULTS_PLACEHOLDER; REPORT to write from /tmp/fin2
+- 2026-12-22 23:20:09 final2: E (app) and D (stretch) done; A,B,F,C pending (~20 min). Results so far: app 335 rank-0 twists all L!=0, odd BSD quotient, v2=k+1; 115 rank-2 twists none odd. stretch: all features null, c^+=c^- at all common pairs (proved), splitting test 0 exceptions.
+- 2026-12-22 23:25:30 A done (13916 sets, 40654 n!=1 twists, 0 failures, 344 s). B,F,C running. Writing report/doc generators in /tmp/fill_doc.py, /tmp/assemble.sh
+- 2026-12-22 23:29:27 B done (12500 sets, 0 failures, 373 s). F (v=0 sets, pairs up to 1000) and C (stats) running. report generator /tmp/make_report.py ready

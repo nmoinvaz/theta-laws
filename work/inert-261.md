@@ -193,7 +193,9 @@ and the two differ by $`a_{-s} - a_s`$: for $`k`$ odd, $`-1`$ at $`d = 11, 19, 6
 
 *Proof.* $`E(\mathbb Q)/2 \subset \mathrm{Sel}_2 = 0`$ gives rank 0, and $`Ш[2] = 0`$ gives $`Ш[2^\infty] = 0`$ (a nonzero 2-primary torsion group has an element of order 2). In $`0 \to E(\mathbb Q) \otimes \mathbb Q_2 / \mathbb Z_2 \to \mathrm{Sel}_{2^\infty} \to Ш[2^\infty] \to 0`$ both ends vanish, so $`\mathrm{corank}_{\mathbb Z_2} \mathrm{Sel}_{2^\infty}(E^{(-m)}/\mathbb Q) = 0`$. $`E^{(-m)}`$ has CM by an order of $`K`$. BT Theorem 1.1 with $`p = 2`$ gives $`\mathrm{ord}_{s=1} L(s, E^{(-m)}) = 0`$. $`\square`$
 
-*Not claimed:* the BSD quotient of the corollary. Its oddness is data (see the check).
+**The family.** The condition "$`v = a`$ and $`C`$ nondegenerate on $`N`$" depends on $`(d, T)`$ only (Step 1). So for each such $`T`$, $`L(E^{(-m)}, 1) \ne 0`$ for every $`m = q_1 \cdots q_k n`$ or $`4 q_1 \cdots q_k n`$ with $`n`$ odd squarefree and every prime of $`n`$ inert in $`L`$: an infinite family. The same holds for $`D = +m`$ with the parity $`-s`$ (Step 8; $`E^{(+m)}`$ has CM and BT applies).
+
+*Not claimed:* the BSD quotient of the corollary. Its oddness, and the 2-adic valuation of $`\sqrt{dm}\, L / \Omega`$, are data (see the check).
 
 ## The check
 
