@@ -1,0 +1,8 @@
+(a) 1/p² of order p² with annihilator 𝔭̄², λ ∈ 𝔭, n < 400, every b and p | n: 206 of 206; 𝔭² (control): 0
+(b) p = 3, 800 coefficients in q^(1/8): (E₂ − g)/24 3-integral at 3 of 3 forms g (twists166.py (e))
+(c) φ_j(n) = φ_j(1) χ∘N with χ even, primitive mod n or 4n, Gauss sum √(cond χ), n < 400, j = 0, 1: 52 of 52 n; (·/n) alone at n ≡ 3 mod 4 (control): 76312 of 152512 (β, n, j); ε' multiplicative mod 4√−2 at 512 of 512 pairs, conductor (√−2)⁵ True, ε'(β̄) = ε'(β) at 32 of 32, −ε'(β) (control) at 0
+(d) Σ φ_j(𝔞) q^(N𝔞) in S_(2j+2)^new(Γ₀(256)), integral, j ≤ 3, both ε': 8 of 8; level 128 (control): 0
+(e) m_(1,j) ≡ 1 mod 3 at j = 0 and odd j, ≡ −1 at even j ≥ 2, j ≤ 2000: True, 0 zeros mod 3; the same rule mod 5 (control): False
+(f) B/(A G²) and D/(C G²) invariant under Γ₀(64n²), d ≡ 1 mod 64: 28 of 28; A/G, C/G at (d/n) = −1 (control): 0 of 13
+(g) z₀ = (b + √−2)/(8n²), b odd, and 64n² z₀ of conductor 8, n < 400: 138 of 138; b + 2 (control), conductor prime to n: 0
+(h) m_(n,1)/m_(n,0) = 2^(k/2) ζ₁₆^s λ R(z₀), n < 60, m_(n,0) ≠ 0: 24 of 24; λ̄ (control): 0

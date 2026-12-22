@@ -103,7 +103,7 @@ For $`d_n \mid n`$, take $`R' = F_{[r]}/G^{2j+1}`$. The same argument without th
 
 ## Checks
 
-[integrality165.py](sqrt-2/integrality165.py) checks the finite steps:
+[integrality165.py](sqrt-2/integrality165.py), output in [proofs_sqrt-2-integrality.txt](../results/proofs_sqrt-2-integrality.txt), checks the finite steps:
 
 | Part | Step | Cases | Control |
 |---|---|---|---|

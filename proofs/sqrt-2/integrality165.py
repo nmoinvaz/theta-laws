@@ -23,7 +23,7 @@
 The thetas, in q = e(z), z = w/8 = τ/4: A = Σ (k/n) q^(4k²) is θ(τ), B = Σ_(k odd) k χ₋₄(k) (n/|k|) q^(k²) is T'_n(w),
 C = Σ_(k odd) (n/|k|) q^(k²) is Θ_n(w), D = Σ k (k/n) q^(4k²) is T_n(τ), and G = Σ q^(4k²) is θ₀(τ).
 
-usage: uv run --with numpy --with cypari2 --with mpmath python proofs/sqrt-2/integrality165.py
+usage: uv run --with numpy --with sympy --with cypari2 --with mpmath python proofs/sqrt-2/integrality165.py
 """
 
 import cmath
