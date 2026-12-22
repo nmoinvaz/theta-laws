@@ -1,0 +1,31 @@
+PARI stack size set to 4000000000 bytes, maximum size set to 4000002048
+group: |Γ₀| = 96; ξ₁ ∪ ξ₂ = Cor(y₁ ∪ y₂) at every pair: True; control, ξ₁ ∪ ξ₂ a coboundary on Γ₀: False
+selmer, d = 43: L(S, 2) has rank 5 (class group [], certified: True); 3 nonzero classes with square norm; trivial at 2, 43 and ∞: 0; quadratic fields unramified outside S and split at 2, 43 and ∞: 0
+  class 4n ≡ 1 (mod 8), m = 4: local images of dimension 1 at 2 and 1 at 43; they hold all 3 classes: True
+  class 4n ≡ 5 (mod 8), m = 52: local images of dimension 1 at 2 and 1 at 43; they hold all 3 classes: True
+  class m ≡ 3 (mod 8), m = 11: local images of dimension 1 at 2 and 1 at 43; they hold all 3 classes: True
+  class m ≡ 7 (mod 8), m = 23: local images of dimension 1 at 2 and 1 at 43; they hold all 3 classes: True
+d = 43: E^(−11) has ellrank [2, 2, 0] with 2 point(s); L = Q[t]/(t^3 - 1114560*t + 452901456) of discriminant -172; F = L(√ξ) is x^6 - 2*x^5 + x^4 - 22*x^3 + 151*x^2 - 258*x + 35 of discriminant [2, 6; 43, 4], class group [2]
+alpha, d = 43: ξ₁ is Selmer class [0]; α = 2β has N(α) ≡ Selmer class [1]; F(√α)/F has conductor of norm 16, primes [2], real places [1, 1]; (α) has odd valuation only over []; Q[y]/(P_43) ≅ F(√α): True; primes of the index of P_43: [5, 47, 59, 247242557], inert in L: []
+control, d = 43: α' from rnfisnorm with N(α') = N(α) (quotient 1) has F(√α')/F ramified at [2]; its symbol is that of 𝒮_43 at 808 of 808 primes ≡ 1, 0 of 797 primes ≡ 3, 0 of 791 primes ≡ 5, 801 of 801 primes ≡ 7 (mod 8) of the cell to 10^5
+control, d = 43: α' from rnfisnorm with N(α') = the second point (quotient 1) has F(√α')/F ramified at [2, 3]; its symbol is that of 𝒮_43 at 394 of 808 primes ≡ 1, 405 of 797 primes ≡ 3, 392 of 791 primes ≡ 5, 399 of 801 primes ≡ 7 (mod 8) of the cell to 10^5
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+base, d = 43, class 4n ≡ 1 (mod 8): m = 4, ellrank [0, 0, 2], count 0; s = 2 exactly where the count is even: True
+base, d = 43, class 4n ≡ 5 (mod 8): m = 52, ellrank [2, 2, 0], count 1; s = 2 exactly where the count is even: True
+base, d = 43, class m ≡ 3 (mod 8): m = 11, ellrank [2, 2, 0], count 1; s = 2 exactly where the count is even: True
+base, d = 43, class m ≡ 7 (mod 8): m = 23, ellrank [0, 0, 2], count 0; s = 2 exactly where the count is even: True
+check, d = 43: 6655 twists with I + s = 0 and m ≤ 200000, 185 s; count 0, ellrank [0, 0, 2]: 3294; count 1, ellrank [0, 2, 0]: 3211; count 1, ellrank [2, 2, 0]: 150; s = 2 exactly where the count is even: True
+selmer, d = 163: L(S, 2) has rank 5 (class group [], certified: True); 3 nonzero classes with square norm; trivial at 2, 163 and ∞: 0; quadratic fields unramified outside S and split at 2, 163 and ∞: 0
+  class 4n ≡ 1 (mod 8), m = 4: local images of dimension 1 at 2 and 1 at 163; they hold all 3 classes: True
+  class 4n ≡ 5 (mod 8), m = 212: local images of dimension 1 at 2 and 1 at 163; they hold all 3 classes: True
+  class m ≡ 3 (mod 8), m = 43: local images of dimension 1 at 2 and 1 at 163; they hold all 3 classes: True
+  class m ≡ 7 (mod 8), m = 47: local images of dimension 1 at 2 and 1 at 163; they hold all 3 classes: True
+d = 163: E^(−43) has ellrank [2, 2, 0] with 1 point(s); L = Q[t]/(t^3 - 2818048320*t + 57579881513616) of discriminant -652; F = L(√ξ) is x^6 - 2*x^5 + 2*x^4 + 84*x^3 - 370*x^2 + 450*x - 1250 of discriminant [2, 6; 163, 4], class group [4]
+alpha, d = 163: ξ₁ is Selmer class [1]; α = -2β has N(α) ≡ Selmer class [0]; F(√α)/F has conductor of norm 1024, primes [2], real places [0, 0]; (α) has odd valuation only over []; Q[y]/(P_163) ≅ F(√α): True; primes of the index of P_163: [2, 5, 443561], inert in L: []
+control, d = 163: α' from rnfisnorm with N(α') = N(α) (quotient 1) has F(√α')/F ramified at [2]; its symbol is that of 𝒮_163 at 793 of 793 primes ≡ 1, 800 of 800 primes ≡ 3, 0 of 801 primes ≡ 5, 0 of 802 primes ≡ 7 (mod 8) of the cell to 10^5
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+base, d = 163, class 4n ≡ 1 (mod 8): m = 4, ellrank [0, 0, 2], count 0; s = 2 exactly where the count is even: True
+base, d = 163, class 4n ≡ 5 (mod 8): m = 212, ellrank [0, 0, 2], count 0; s = 2 exactly where the count is even: True
+base, d = 163, class m ≡ 3 (mod 8): m = 43, ellrank [2, 2, 0], count 1; s = 2 exactly where the count is even: True
+base, d = 163, class m ≡ 7 (mod 8): m = 47, ellrank [0, 2, 0], count 1; s = 2 exactly where the count is even: True
+check, d = 163: 4933 twists with I + s = 0 and m ≤ 200000, 166 s; count 0, ellrank [0, 0, 2]: 2448; count 1, ellrank [0, 2, 0]: 2470; count 1, ellrank [2, 2, 0]: 15; s = 2 exactly where the count is even: True

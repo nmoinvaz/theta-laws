@@ -33,3 +33,19 @@ Corollary: Ш[2]∩2Ш=0 => Ш[2^inf]=Ш[2] needs also Ш_div[2]=0 (true: Ш_div
 - t_step6.py (own code, only P_d from docs): d=43: F=L(sqrt xi_1) (xi_1=class of 1st point on E^(-11)) is a sextic subfield of Q[x]/P_43, the other two Selmer classes are not.
   Over F, P_43 = 2+2+8, alpha = disc of a quadratic factor: (alpha) square ideal, rel. disc of F(sqrt alpha)/F has norm 2^4, alpha<0 at both real places,
   N_{F/L}(alpha) is Selmer class #1 != xi_1 (#0). 1000 cell primes (to 27733): P_d pattern == F(sqrt alpha) pattern at all 1000 (501 [6,6], 499 [3,3,3,3]).
+
+## 17:00 UTC (real clock 16:58-17:03; earlier header "17:05" was a typo)  more numerics
+- t_step6.py at d=163: F=L(sqrt sel[1]) (xi_1 = class of the 1 point of E^(-43)) is a subfield of Q[x]/P_163; the other two are not.
+  P_163 over F = 2+2+8; (alpha) square ideal; rel. disc of F(sqrt alpha)/F norm 2^10 (=1024 as stated); alpha>0 at both real places;
+  N(alpha) is Selmer class #0 != xi_1 (#1); 1000 cell primes (to 27109): P_d pattern == F(sqrt alpha) pattern at all 1000 (507 [6,6], 493 [3^4]).
+  Note P_d over F has TWO quadratic factors (alpha and its conjugate over L): consistent, Gal(F/L) acts.
+- t_cor.py (PARI lfun on twist, Om = E.omega()[0]; R = sqrt(dm) L/Om is an integer to 1e-35): d=43, 200 twists with I+s=0 and even count: v2(R)=3 at 200/200.
+  200 with odd count: R=0 at 51, v2=5 at 95, 7 at 46, 9 at 8; none below 5. (cor43_0.txt cor43_1.txt, sumcor.py)
+- Lean not installed here (no lean/lake): Inert255.lean NOT re-run. It takes Twist255 (Steps 3-6), Classes255, Base43/163 as hypotheses; it proves only
+  group identity cup=cor on Gamma_0 and class-at-2 arithmetic. So Lean does not check Steps 3,4,6 at all.
+
+## 17:10 UTC  mutations (copies in work/mut/m*, run with --X 20000 --workers 1; baseline m0 at X=200000 passes: 6655 / 4933 twists)
+- m1 chi sign flipped (43: -2, 163: +2): alpha_step still finds alpha with conductor 2^4, (alpha) square, N(alpha) another Selmer class; ONLY the `same` check
+  (Q[y]/P_43 ≅ F(sqrt alpha)) fails -> AssertionError in alpha_step. So the sign of chi is detected only through the identification with the stored P_d, not through any property the proof uses.
+  Reason: beta is solved against rhs containing (chi/p), so alpha=chi*beta has the same symbols whatever chi is; alpha differs only by an element of the kernel of the symbol map.
+- m2 other Selmer class as xi_1 (d=43, point list reversed): alpha_step: F(sqrt alpha)/F ramified at 43 (conductor norm 29584), (alpha) has odd valuation at 43; same=False -> AssertionError.
