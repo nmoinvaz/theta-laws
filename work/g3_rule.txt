@@ -1,0 +1,21 @@
+d = 11: dim of the cell Selmer group a = 0; 14 inert q <= 120, 91 pairs; rule failures 0; (v, predicted, ellrank r2+s) counts [((None, 0, 0), 48), ((None, 2, 2), 43)]
+d = 19: dim of the cell Selmer group a = 0; 17 inert q <= 120, 136 pairs; rule failures 0; (v, predicted, ellrank r2+s) counts [((None, 0, 0), 81), ((None, 2, 2), 55)]
+d = 67: dim of the cell Selmer group a = 0; 15 inert q <= 120, 105 pairs; rule failures 0; (v, predicted, ellrank r2+s) counts [((None, 0, 0), 57), ((None, 2, 2), 48)]
+Traceback (most recent call last):
+  File "/home/sprite/w9/work/g3_rule.py", line 94, in <module>
+    main(int(sys.argv[1]), int(sys.argv[2]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w9/work/g3_rule.py", line 74, in main
+    assert zero12 == zero21
+           ^^^^^^^^^^^^^^^^
+AssertionError
+Traceback (most recent call last):
+  File "/home/sprite/w9/work/g3_rule.py", line 94, in <module>
+    main(int(sys.argv[1]), int(sys.argv[2]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w9/work/g3_rule.py", line 74, in main
+    assert zero12 == zero21
+           ^^^^^^^^^^^^^^^^
+AssertionError
+d = 43: dim of the cell Selmer group a = 2; 16 inert q <= 160, 120 pairs; rule failures 0; (v, predicted, ellrank r2+s) counts [((0, 2, 2), 3), ((0, 4, 4), 3), ((1, 2, 2), 66), ((2, 0, 0), 48)]
+d = 163: dim of the cell Selmer group a = 2; 25 inert q <= 160, 300 pairs; rule failures 0; (v, predicted, ellrank r2+s) counts [((0, 2, 2), 7), ((0, 4, 4), 3), ((1, 2, 2), 157), ((2, 0, 0), 133)]

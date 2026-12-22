@@ -202,7 +202,7 @@ def frobenius_step(pari, d, a4, a6, in2e):
     g = pari.denominator(pari.content(G)) * G
     gal = [int(x) for x in pari.polgalois(g)[:2]]
     assert gal == [24, -1]
-    disc = int(pari.poldisc(g)) * int(pari.polcoeff(g, 4))
+    disc = int(pari.poldisc(g)) * int(pari.polcoef(g, 4))
     first = {}
     bad, used = [], 0
     for q, yes in sorted(in2e.items()):

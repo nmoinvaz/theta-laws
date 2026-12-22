@@ -1,1 +1,1 @@
-nice -n 10 uv run --with numpy --with sympy --with cypari2 python  --X 500000  321.34s user 34.42s system 353% cpu 1:40.71 total
+nice -n 10 uv run --with numpy --with sympy --with cypari2 python  --X 500000  604.06s user 68.01s system 293% cpu 3:49.24 total

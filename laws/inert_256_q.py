@@ -13,8 +13,9 @@ alone. The steps:
 
   group    G_q from the local images at 2, d, q, and a class ξ₂ ∈ G_q other than ξ_E.
   alpha    the α ∈ F({2, d, q}, 2) with N_{F/Q}(α) a square, N_{F/L}(α) ≡ ξ₂ mod L^×², and even valuation at the two
-           primes of degree 1 over q; α_q is the one of least conductor of F(√α)/F. All of least conductor give one
-           symbol vector.
+           primes of degree 1 over q. Their symbol vectors differ by (−1/p), (2/p) and the like; α_q is one of the
+           vector whose κ_c is the same in the eight classes of the family (the base cases), and κ is that value,
+           which is [s = 2] at n = 1.
   shape    F(√α_q)/F is unramified outside 2 and one prime of degree 2 over q, and α_q has odd valuation at exactly
            one of 𝔔, 𝔔'. So α_q = π_q u_q with u_q in the 7-dimensional F({2, d}, 2), and the A_q seen at all q
            of a d lie in a few classes of Frobenius conditions at p.
@@ -35,8 +36,8 @@ from collections import Counter
 import cypari2
 
 from inert_255_proof import in_span, loc_sq
-from inert_256_fit import (cell_prime_table, combine, f2_space, family, h1_classes, local_image, norm_square_basis,
-                           ranks, same_class, setup)
+from inert_256_fit import (cell_prime_table, combine, eight_classes, f2_space, family, h1_classes, local_image,
+                           norm_square_basis, ranks, same_class, setup)
 from inert_257 import inert_primes, kummer_class
 from inert_weighted import CURVES
 
@@ -110,21 +111,39 @@ def norm_solutions(pari, D, d, q, xi2):
     return sols, prs
 
 
-def derive_alpha(pari, D, d, q, cells):
+def derive_alpha(pari, D, d, q, cells, fam, res):
+    """the solutions of the norm condition, grouped by symbol vector, and the group whose κ_c is the same in the eight
+    classes of the family (the base cases); of that group, one of least conductor"""
     xi2 = selmer_class(pari, D, d, q)
     sols, prs = norm_solutions(pari, D, d, q, xi2)
-    conds = [(cond_norm(pari, D, al), al) for al in sols]
-    least = min(c[0][0] for c in conds)
-    best = [(c, al) for c, al in conds if c[0] == least]
     F = D["F"]
-    vec = [tuple(symbol(pari, F, al, p) for p in cells[:300]) for _, al in best]
-    assert len(set(vec)) == 1
-    al = best[0][1]
+    classes = eight_classes(pari, d, q, fam)
+    assert len(classes) == 8
+    groups = {}
+    for al in sols:
+        vec = tuple(symbol(pari, F, al, p) for p in cells[:300])
+        groups.setdefault(vec, []).append(al)
+    good = []
+    for vec, als in groups.items():
+        al = als[0]
+        ks = set()
+        for m in classes.values():
+            k = sum(symbol(pari, F, al, int(p)) for p in pari.factor(fam[m])[0])
+            ks.add(((res[m][2] == 2) + k) % 2)
+        if len(ks) == 1:
+            good.append((als, ks.pop()))
+    assert len(good) == 1
+    als, kappa = good[0]
+    conds = sorted(((cond_norm(pari, D, a), i) for i, a in enumerate(als)), key=lambda t: t[0][0])
+    cond, al = conds[0][0], als[conds[0][1]]
+    least_all = min(cond_norm(pari, D, a)[0] for a in sols)
     odd = [int(pari.nfeltval(F, al, pr)) % 2 for pr in prs]
     degs = [int(pr[3]) for pr in prs]
     assert sorted(degs) == [1, 1, 2, 2] and sum(o for o, g in zip(odd, degs) if g == 2) == 1
     assert not any(o for o, g in zip(odd, degs) if g == 1)
-    return dict(alpha=al, cond=best[0][0], nbest=len(best), nsol=len(sols), sols=sols, conds=conds, prs=prs, odd=odd)
+    others = [a for vec, bs in groups.items() for a in bs if a not in als]
+    return dict(alpha=al, cond=cond, ngroups=len(groups), nsol=len(sols), nsame=len(als), least=least_all, odd=odd,
+                prs=prs, kappa=kappa, others=others)
 
 
 def generator(pari, F, prs, odd):
@@ -184,10 +203,11 @@ def main():
               f"{time.time() - t0:.0f} s", flush=True)
         alphas = {}
         for q in qs:
-            alphas[q] = derive_alpha(pari, D, d, q, cells)
+            alphas[q] = derive_alpha(pari, D, d, q, cells, fams[q], res)
         for q in qs:
             A = alphas[q]
             kappa = kappa_of(res, q)
+            assert kappa == A["kappa"]
             tot, bad, kinds = law_check(pari, D, fams[q], res, q, kappa, A["alpha"], {})
             pi_q = generator(pari, D["F"], A["prs"], A["odd"])
             u_q = pari.lift(pari.Mod(A["alpha"] / pi_q, D["F"].nf_get_pol()))
@@ -201,17 +221,16 @@ def main():
             ctrl["no B (u_q only)"] = law_check(pari, D, fams[q], res, q, kappa, u_q, {})[1]
             qo = qs[(qs.index(q) + 1) % len(qs)]
             ctrl["α of the next q"] = law_check(pari, D, fams[q], res, q, kappa, alphas[qo]["alpha"], {})[1]
-            ref = [symbol(pari, D["F"], A["alpha"], p) for p in ps[:100]]
-            others = [al for c, al in A["conds"] if [symbol(pari, D["F"], al, p) for p in ps[:100]] != ref]
-            ctrl["other norm solutions"] = law_check(pari, D, fams[q], res, q, kappa, others[0], {})[1]
+            ctrl["other symbol vectors"] = law_check(pari, D, fams[q], res, q, kappa, A["others"][0], {})[1]
             ctrl["κ + 1"] = law_check(pari, D, fams[q], res, q, kappa + 1, A["alpha"], {})[1]
             total += tot
             totalbad += bad
             for k, v in ctrl.items():
                 ctl[k] += int(v > 0)
-            print(f"  q = {q:3d}: κ = {kappa}, {A['nsol']} solutions of the norm condition, {A['nbest']} of least "
-                  f"conductor {A['cond'][0]} = {A['cond'][1]}; α_q = π_q u_q (π_q generates a prime of degree 2, "
-                  f"α_q odd at exactly it): {sym_ok}; law at {tot} twists "
+            print(f"  q = {q:3d}: κ = {kappa}, {A['nsol']} solutions of the norm condition, {A['ngroups']} symbol "
+                  f"vectors, the good one from {A['nsame']}, of conductor {A['cond'][0]} = {A['cond'][1]} (least of "
+                  f"all: {A['least'] == A['cond'][0]}); α_q = π_q u_q "
+                  f"(π_q generates a prime of degree 2, α_q odd at exactly it): {sym_ok}; law at {tot} twists "
                   f"({dict((k[0], v) for k, v in kinds.items() if k[1])}), "
                   f"failures {bad}; controls fail at {ctrl}", flush=True)
             assert bad == 0 and sym_ok and all(v > 0 for v in ctrl.values())
