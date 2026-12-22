@@ -19,12 +19,13 @@ N = F₂^k, σ runs over the singletons, M = C is the symmetric k × k matrix wi
   base     W from L({2, d}, 2), the class group of L certified trivial; the lines at 2 (the four classes of D) and at d
            (E and E^(−1)); A for both parities, a, ξ_E.
   gens     the classes ±1, ε, and generators π of the primes of L over 2, d and each q, give coordinates on
-           L(S, 2) = F₂^g. The functionals are the norm, the image mod the line at 2 and at d (by membership in the line),
-           and at each q the pair (valuation at the degree-2 prime, symbol at the degree-1 prime).
+           L(S, 2) = F₂^g. The functionals are the norm, the image mod the line at 2 and at d (by membership in
+           the line), and at each q the pair (valuation at the degree-2 prime, symbol at the degree-1 prime).
   local    the line ℓ_q = ⟨(m_q + 1)-class⟩: at every q the image of E^(q)(Q_q)/2 is spanned by a class of valuation 1
            at the degree-2 prime and symbol m_q at the degree-1 prime.
   law      Sel_2 as the kernel on the relaxed group (direct), and as a − v + k − rank M from the sub-sets σ (law).
-  check    ellrank at the twist by −m, r₂ + s, for every set of k primes q ≤ Q at the parity of k, at n = 1 and at n ≠ 1.
+  check    ellrank at the twist by −m, r₂ + s, for every set of k primes q ≤ Q at the parity of k, at n = 1 and
+           at n ≠ 1.
 controls: M with one entry flipped, with the diagonal set to 1, and the rank of (258) applied to the first two primes.
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_261.py [--d 11 ...] [--k 3] [--workers 4]
@@ -275,6 +276,27 @@ class Engine:
     def lam(self, x, T, qs):
         return [self.at(x, T, q)[2] for q in qs]
 
+    def ramified(self, sig, s):
+        """x_σ: a class of S^σ with λ_q = 1 at every q of σ, as a mask over idx(σ); unique modulo A"""
+        sig = sorted(sig)
+        R = self.relaxed(sig, s)
+        lam = [[self.at(r, sig, q)[2] for r in R] for q in sig]
+        sol = f2_solve([sum(b << j for j, b in enumerate(row)) for row in lam], [1] * len(sig), len(R))
+        assert sol is not None and len(sol[1]) == len(self.relaxed((), s))
+        x = 0
+        for b in range(len(R)):
+            if sol[0] >> b & 1:
+                x ^= R[b]
+        return x
+
+    def element(self, x, T):
+        """the element of L^× of the mask x over idx(T)"""
+        u = self.pari(1)
+        for j, g in enumerate(self.idx(T)):
+            if x >> j & 1:
+                u = self.pari.lift(self.pari.Mod(u * self.gens[g], self.Lpol))
+        return u
+
     def law(self, T, s):
         """a, v, M and the data of the classes x_σ: the dimension of Sel_2 as a − v + k − rank M"""
         T = sorted(T)
@@ -295,15 +317,7 @@ class Engine:
         xrows, sizes, supports = [], [], []
         for y in basis:
             sig = [q for i, q in enumerate(T) if y >> i & 1]
-            R = self.relaxed(sig, s)
-            lam = [[self.at(r, sig, q)[2] for q in sig] for r in R]
-            rows = [sum(l[i] << j for j, l in enumerate(lam)) for i in range(len(sig))]
-            sol = f2_solve([sum(lam[b][i] << b for b in range(len(R))) for i in range(len(sig))], [1] * len(sig), len(R))
-            assert sol is not None and len(sol[1]) == a
-            x = 0
-            for b in range(len(R)):
-                if sol[0] >> b & 1:
-                    x ^= R[b]
+            x = self.ramified(sig, s)
             u = self.ur(x, sig, T)
             xrows.append(sum(b << i for i, b in enumerate(u)))
             sizes.append(len(sig))
@@ -339,11 +353,7 @@ def base_step(en):
     assert a[1] == 1 and a[-1] == (2 if d in (43, 163) else 0)
     xi, P = kummer_class(pari, d, en.Lpol)
     Lnf = pari.nfinit(en.Lpol)
-    x = A[1][0]
-    u = pari(1)
-    for j, i in enumerate(en.idx(())):
-        if x >> j & 1:
-            u = pari.lift(pari.Mod(u * en.gens[i], en.Lpol))
+    u = en.element(A[1][0], ())
     assert same_class(pari, Lnf, xi, u)
     rng = random.Random(2)
     for q in en.pool:
@@ -361,7 +371,7 @@ def base_step(en):
     bad = [q for q in en.pool if (en.law((q,), 1)["v"] == 0) != in2e[q]]
     assert not bad
     print(f"base, d = {d}: a = {a[1]} for k odd (A = ⟨ξ_E⟩, ξ_E = class of the generator) and a = {a[-1]} for k even "
-          f"(A = A⁻); at the {len(en.pool)} inert q ≤ 100: ℓ_q is spanned by a class of valuation 1 at the "
+          f"(A = A⁻); at the {len(en.pool)} inert q ≤ {en.Q}: ℓ_q is spanned by a class of valuation 1 at the "
           f"degree-2 prime and symbol m_q at the degree-1 prime, for D = q and q ε, the unramified line has symbol 1; "
           f"m_q = 1 at {sum(en.m.values())}; φ_q(ξ_E) = 0 exactly where P_E ∈ 2E(F_q), exceptions {bad}", flush=True)
     return a, in2e
@@ -402,7 +412,7 @@ def dim_from(a, v, k, rows):
 
 def controls(L, k):
     """the predictions of the three controls from the data of law(T)"""
-    a, v, phi, X, T = L["a"], L["v"], L["phi"], L["X"], L["T"]
+    a, v, phi, X = L["a"], L["v"], L["phi"], L["X"]
     flip = list(phi) + list(X)
     j = len(phi) if X else 0
     flip[j] ^= 1 << (1 if k > 1 and X else 0)
@@ -440,6 +450,18 @@ def check_k(en, pool, k, sets, cell, a_of, workers_pool, rng, Q):
         f, g = controls(laws[T], k)
         ctl["flip"] += f != got[ms[T]]
         ctl["diag"] += g != got[ms[T]]
+    if k == 1:
+        assert all(laws[T]["dim"] == (2 if laws[T]["v"] == 0 else 0) for T in sets)
+        print(f"(257), d = {en.d}: k = 1 gives rank 2 exactly where φ_q(ξ_E) = 0 (P_E ∈ 2E(F_q)), 0 elsewhere, at all "
+              f"{len(sets)} primes q ≤ {Q}", flush=True)
+    if k == 2:
+        for T in sets:
+            L = laws[T]
+            c = L["C"][0][1] if L["v"] == 0 else None
+            want = (2 if c == 0 else 0) if L["a"] == 0 else {2: 0, 1: 2}.get(L["v"], 4 if c == 0 else 2)
+            assert L["dim"] == want, (T, L["a"], L["v"], c, L["dim"])
+        print(f"(258), d = {en.d}: k = 2 reproduces the table of (258) (a, v, c) at all {len(sets)} pairs q ≤ {Q}",
+              flush=True)
     print(f"check, d = {en.d}, k = {k}: {len(sets)} sets of primes q ≤ {Q}, parity {'odd' if s == 1 else 'even'}: "
           f"law = kernel on S^T = r₂ + s at all but {len(bad)}; (v, dimension): {sorted(hist.items())}; classes x_σ "
           f"used have |σ| ≤ {big}; {len(jobs)} twists by n ≠ 1 (n a prime or a product of two primes of the cell), "
@@ -463,6 +485,7 @@ def run_d(d, ks, Q, workers, t0, nsample):
     pari.setrand(1)
     pool = inert_primes(pari, d, Q)
     en = Engine(pari, d, pool)
+    en.Q = Q
     arith_step(pari, d, en.Lpol, max(Q, 1000))
     a, in2e = base_step(en)
     from inert_256_fit import cell_prime_table
@@ -525,19 +548,26 @@ def pr_limit(parity):
     return {j: x / tot for j, x in enumerate(a) if j % 2 == parity and x / tot > 1e-6}
 
 
+def pr_finite(n):
+    """PR Proposition 2.6(c): dim(Z ∩ W) for uniform maximal isotropic Z in a hyperbolic space of dimension 2n is a
+    sum of independent Bernoulli variables B_i, Pr(B_i = 1) = 1 / (2^{i−1} + 1); the law conditioned on the parity"""
+    dist = {0: Fraction(1)}
+    for i in range(1, n + 1):
+        p = Fraction(1, 2 ** (i - 1) + 1)
+        new = {}
+        for j, w in dist.items():
+            new[j] = new.get(j, 0) + w * (1 - p)
+            new[j + 1] = new.get(j + 1, 0) + w * p
+        dist = new
+    return dist
+
+
 def cmatrix(en, s):
     """Z = the q with φ_q = 0 and the symmetric matrix c(q, q') on Z at parity s, from the class x^(q) of S^(q)"""
     Z = [q for q in en.pool if en.law((q,), s)["v"] == 0]
     c = {}
     for q in Z:
-        R = en.relaxed((q,), s)
-        lam = [en.at(r, (q,), q)[2] for r in R]
-        sol = f2_solve([sum(l << b for b, l in enumerate(lam))], [1], len(R))
-        assert sol is not None
-        x = 0
-        for b in range(len(R)):
-            if sol[0] >> b & 1:
-                x ^= R[b]
+        x = en.ramified((q,), s)
         assert en.ur(x, (q,), [q]) == [0]
         for q2 in Z:
             if q2 != q:
@@ -622,7 +652,8 @@ def stats_d(d, Qs, nsample, mc, ks):
             mean = sum(th) / len(th)
             jack[j] = (((len(th) - 1) / len(th)) * sum((x - mean) ** 2 for x in th)) ** 0.5
         cells = [f"{j}: {obs[j]:.3f} ± {jack[j]:.3f} (model {float(mod.get(j, 0)):.3f})" for j in keys]
-        print(f"stats, d = {d}, k = {k}, a = {a}: {len(sets)} sets, dim Sel_2 (observed ± jackknife over primes, model): "
+        print(f"stats, d = {d}, k = {k}, a = {a}: {len(sets)} sets, dim Sel_2 (observed ± jackknife over primes, "
+              f"model): "
               + "; ".join(cells), flush=True)
     for s in (-1, 1):
         lines, Z, c = stats_c(en, s, (2, 3, 4), mc)
@@ -640,6 +671,13 @@ def app_init(d, mem):
 def app_job(args):
     """L(E^(−m), 1), the quotient L / bsd, and √(dm) L / Ω as a rational"""
     m, = args
+    try:
+        return app_value(m)
+    except cypari2.PariError as e:
+        return m, None, None, False, None, False, f"PARI error: {str(e)[:80]}"
+
+
+def app_value(m):
     pari, E, d = _st["pari"], _st["E"], _st["d"]
     Em = pari.ellminimalmodel(pari.ellinit(pari.elltwist(E, -m)))
     L = pari.ellL1(Em, 0)
@@ -648,8 +686,8 @@ def app_job(args):
     r = pari.bestappr(R, 10 ** 8)
     ok = abs(float(R - r)) < 1e-12 * max(1.0, abs(float(R)))
     qi = int(pari.round(q))
-    return m, float(L), qi, abs(float(q - qi)) < 1e-8 * max(1.0, abs(float(q))), int(pari.valuation(r, 2)) if r else None, \
-        ok, str(r)
+    isint = abs(float(q - qi)) < 1e-8 * max(1.0, abs(float(q)))
+    return m, float(L), qi, isint, int(pari.valuation(r, 2)) if r else None, ok, str(r)
 
 
 def application(d, Q, per, workers, bound=10 ** 5):
@@ -662,30 +700,35 @@ def application(d, Q, per, workers, bound=10 ** 5):
     cell = sorted(cell)
     rng = random.Random(d + 7)
     picks = {}
+    small = bound
     for k in (1, 2, 3, 4):
         s = 1 if k % 2 else -1
         by = {0: [], 2: []}
         for T in itertools.combinations(pool, k):
-            if prod(T) > bound:
+            if fund(prod(T)) > bound:
                 continue
             dm = len(en.sel(T, s))
             if dm in by:
                 by[dm].append(T)
         for dm, lst in by.items():
             rng.shuffle(lst)
-            for T in lst[:per[dm]]:
+            low = [T for T in lst if fund(prod(T)) <= small]
+            high = [T for T in lst if fund(prod(T)) > small]
+            for T in low[:per[dm]] + high[:2]:
                 n = 1
                 if rng.random() < 0.4:
-                    ps = [p for p in cell if p not in T and fund(prod(T) * p) <= bound]
+                    ps = [p for p in cell if p not in T and fund(prod(T) * p) <= small]
                     if ps:
                         n = rng.choice(ps)
                 m = fund(prod(T) * n)
                 if m <= bound:
                     picks[m] = (k, dm, T, n)
     t0 = time.time()
-    with get_context("spawn").Pool(workers, initializer=app_init, initargs=(d, 5 * 10 ** 8)) as wp:
+    with get_context("spawn").Pool(workers, initializer=app_init, initargs=(d, 7 * 10 ** 8)) as wp:
         res = wp.map(app_job, [(m,) for m in sorted(picks)], chunksize=1)
     rows = {}
+    errs = [x for x in res if x[1] is None]
+    assert not errs, errs
     for m, L, qi, isint, v2, ok, r in res:
         k, dm, T, n = picks[m]
         rows.setdefault((k, dm), []).append((m, L, qi, isint, v2, ok, r))
@@ -709,6 +752,23 @@ def application(d, Q, per, workers, bound=10 ** 5):
     return out
 
 
+def frob_test(en, Z, c, s, rs, count=120):
+    """c(q, q') = 0 exactly when the degree-1 prime over q' splits in L(√x^(q)): checked with the relative extension"""
+    pari = en.pari
+    done = bad = 0
+    pairs = [(q, q2) for q in Z for q2 in Z if q != q2]
+    for i in rs.choice(len(pairs), min(count, len(pairs)), replace=False):
+        q, q2 = pairs[i]
+        u = en.element(en.ramified((q,), s), (q,))
+        rnf = pari.rnfinit(en.L, pari("y") ** 2 - u)
+        n = len(pari.rnfidealprimedec(rnf, en.prime_pair(q2)[0]))
+        done += 1
+        bad += (n == 2) != (c[q, q2] == 0)
+    print(f"stretch, d = {en.d}, parity {'odd' if s == 1 else 'even'}: the degree-1 prime over q' splits in the sextic "
+          f"L(√x^(q)) exactly where c(q, q') = 0, at {done} pairs of Z, exceptions {bad}", flush=True)
+    assert not bad
+
+
 def stretch(d, Q, perms=200, seed=3):
     """c(q, q') against symmetric features of (q, q') and against its residue classes"""
     pari = cypari2.Pari()
@@ -725,7 +785,11 @@ def stretch(d, Q, perms=200, seed=3):
             print(f"stretch, d = {d}, parity {'odd' if s == 1 else 'even'}: only {len(pairs)} pairs", flush=True)
             continue
         y = np.array([c[p] for p in pairs], dtype=np.int64)
-        kro = lambda a, b: int(pari.kronecker(a, b))
+        frob_test(en, Z, c, s, rs)
+
+        def kro(a, b):
+            return int(pari.kronecker(a, b))
+
         bits = {"m": lambda q: en.m[q], "q%4": lambda q: int(q % 4 == 3), "(2/q)": lambda q: int(kro(2, q) == -1),
                 "(3/q)": lambda q: int(kro(3, q) == -1), "(5/q)": lambda q: int(kro(5, q) == -1),
                 "g": lambda q: g[q]}
@@ -751,7 +815,8 @@ def stretch(d, Q, perms=200, seed=3):
         single = {n: max(np.mean(feats[n] == y), np.mean(feats[n] != y)) for n in names}
         top = sorted(single.items(), key=lambda kv: -kv[1])[:3]
         print(f"stretch, d = {d}, parity {'odd' if s == 1 else 'even'}: {len(pairs)} pairs of Z, c = 1 at "
-              f"{y.mean():.3f}; best F₂-combination of {len(names)} symmetric features agrees at {best[0]:.3f} ({used}), "
+              f"{y.mean():.3f}; best F₂-combination of {len(names)} symmetric features agrees at {best[0]:.3f} "
+              f"({used}), "
               f"permuted labels {np.mean(null):.3f} ± {np.std(null):.3f}; "
               f"best single features " + ", ".join(f"{n} {v:.3f}" for n, v in top), flush=True)
         for mu in (3, 4, 5, 7, 8, 12, 16, 24, 32, d, 4 * d, 8 * d):
@@ -769,8 +834,9 @@ def stretch(d, Q, perms=200, seed=3):
                 nul.append(sum(max(v) for v in gg.values()) / len(pairs))
             z = (pur - np.mean(nul)) / max(np.std(nul), 1e-9)
             if mu in (4, 8, 24, d, 8 * d):
-                print(f"stretch, d = {d}, parity {'odd' if s == 1 else 'even'}: classes of (q, q') mod {mu}: {len(grp)} "
-                      f"classes, purity {pur:.3f}, permuted {np.mean(nul):.3f} ± {np.std(nul):.3f}, z = {z:+.1f}",
+                print(f"stretch, d = {d}, parity {'odd' if s == 1 else 'even'}: classes of (q, q') mod {mu}: "
+                      f"{len(grp)} classes, purity {pur:.3f}, permuted {np.mean(nul):.3f} ± {np.std(nul):.3f}, "
+                      f"z = {z:+.1f}",
                       flush=True)
 
 
@@ -788,6 +854,18 @@ def main():
         if a.step == "check":
             run_d(d, a.k, a.Q, a.workers, t0, a.nsample)
         elif a.step == "stats":
+            if d == a.d[0]:
+                for k in (3, 4):
+                    fin = pr_finite(k)
+                    par = sum(w for j, w in fin.items() if j % 2 == k % 2)
+                    print(f"stats PR, k = {k}: Poonen–Rains Prop. 2.6(c) finite law of dim(Z ∩ W), conditioned on "
+                          f"parity {k % 2}: " + ", ".join(f"{j}: {float(w / par):.4f}" for j, w in sorted(fin.items())
+                                                    if j % 2 == k % 2) + "; random alternating matrix, corank: "
+                          + ", ".join(f"{j}: {float(w / 2 ** (k * (k - 1) // 2)):.4f}"
+                                      for j, w in sorted(alt_counts(k).items())), flush=True)
+                for par in (0, 1):
+                    print(f"stats PR, limit k → ∞, parity {par} (Prop. 2.6(f) conditioned): "
+                          + ", ".join(f"{j}: {w:.4f}" for j, w in pr_limit(par).items()), flush=True)
             stats_d(d, a.Q, a.nsample, 200, [k for k in a.k if k in (3, 4)])
         elif a.step == "app":
             application(d, a.Q, {0: 20, 2: 6}, a.workers)
