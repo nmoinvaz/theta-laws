@@ -128,6 +128,7 @@ The congruences of (53), (58), (228), (230) and (231) are one law, at every cond
 - With $`dq \le 50{,}000`$ in place of 3,000 it takes in $`d = 67`$ and 163 at every $`q \le 300`$, in [hopkins_congruence_dn_67_163.txt](../results/hopkins_congruence_dn_67_163.txt). That is 560 and 212 pairs, and 438 and 118 congruences. (235) holds at all 430 and 117 with $`\ell \nmid W(N)`$, 270 and 82 of them held out, and both controls hold at none.
 - At three primes it checks every $`N = \ell q_1 q_2 \equiv 1 \pmod 4`$ below 300,000 with $`q_1 q_2 \le 1{,}500`$ and $`dq_1q_2 \le 12{,}000`$, which leaves out $`d = 67`$ and 163, with the points in degree at most 700 over $`\mathbb F_\ell`$. That is 2,321 cases and 1,169 congruences. 1,450 are skipped where a line is not cut out, 1,083 of them at $`d = 11`$, where the line of $`E[\mathfrak q]`$ at $`q = 3`$ never is, and 105 lie over the degree.
 - There $`W(N)`$ is an integer at all 2,321, and $`\ell \mid W(N)`$ exactly where $`\ell \mid S_k(\mathfrak n)`$, at 64 cases. (235) holds at all 1,105 others, all held out. With $`+(\sqrt{-d}/\mathfrak N)`$ it holds at 0, and with $`\psi(\bar{\mathfrak n})`$ at 4. No source found gives the second line.
+- With $`dq_1q_2 \le 100{,}000`$ it takes in $`d = 67`$, but not 163, whose split primes start at 41. That is 379 cases and 252 congruences. (235) holds at all 246 with $`\ell \nmid W(N)`$, all held out, and both controls hold at none.
 
 ## The Atkin–Lehner involutions
 
