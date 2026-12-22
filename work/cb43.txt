@@ -1,0 +1,4 @@
+N_{F/L}(beta) class among sel (index): [5] (xi1 index 3 ); trivial? False
+primes of F with odd v(beta): norms [43, 361]
+rel disc F(sqrt beta)/F: norm [19, 2; 43, 2]
+degree-12 polynomial of F(sqrt beta): x^12 - 4*x^11 + 21*x^10 - 54*x^9 + 145*x^8 - 252*x^7 + 463*x^6 - 512*x^5 + 850*x^4 - 404*x^3 + 940*x^2 - 48*x + 472

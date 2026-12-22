@@ -69,3 +69,16 @@ Twists scanned (m<=60000, 100000 at d=43): d=11 q=13: 257 twists, d=19 q=13: 241
   check_beta.py: N_{F/L}(beta) = Selmer class #1 != xi_1; F(sqrt beta)/F ramified only at 2 and 163 (rel disc norm 2^10 163^2), unramified at 5.
   test_P.py with the degree-12 polynomial of F(sqrt beta) (polredabs): P_{163,5} = x^12 - 2x^11 - 24x^10 - 2x^9 - 11x^8 + 44x^7 + 2240x^6 - 2668x^5 - 5527x^4 + 5906x^3 + 1586x^2 - 274x + 81:
   [s=2] == #{p | n : P mod p = two sextics} (mod 2) at 348/348 twists, all 4 classes at 2 (kappa = 0 here).
+
+## 17:40 UTC  Step 1 independent, stretch at all five d, controls
+- step1_indep.py (own sampler of local images, own L(S,2)): d=43: 24 twists (6 per class at 2, incl. composite m up to 2971): 3 of 3 nonzero classes are Selmer at every one; ellrank C=r2+s=2 at all 24. d=163 same (24 twists, 3 of 3). 
+- explore.py tables (I=s=0 rows) agree: C=2 in all four classes at 43 (192 twists to 4000) and 163.
+- Stretch families (m = q n or 4 q n, n in cell I=s=0, q fixed prime inert in K), Sel_2 rank 2 constant (own local images at 2,d,q: same subgroup of L^x/sq in all 8 classes (class at 2 x (-n/q))), s in {0,2}:
+    d=11 q=13: 257 twists | d=19 q=13: 241 | d=43 q=19: 223 | d=67 q=11: 209 | d=163 q=5: 1582 (to m<=3e5)
+  fit F=L(sqrt xi_1), beta in F(S,2), S={2,d,q}: solvable at all five, symbol rank 5-6, 135-157 prime fits, 51-121 composites held out all right.
+  Degree-12 field F(sqrt beta) (polredabs) gives P_{d,q}; [s=2] == kappa + #{p|n: P mod p two sextics} mod 2 on ALL twists, all 4 classes at 2:
+    d=163 q=5 kappa=0 (1582/1582, 1234 held out of the fit range m>60000); d=11 q=13, d=19 q=13, d=43 q=19, d=67 q=11: kappa=1.
+  Control: random y in an2-style system: 51-63 inconsistent equations, so the test has power.
+- Next: write ~/out7/REPORT.md.
+
+## 17:45 UTC  REPORT.md written (~/out7/REPORT.md). Done.

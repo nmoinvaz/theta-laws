@@ -1,0 +1,8 @@
+PARI stack size set to 4000000000 bytes, maximum size set to 4000002048
+F class group [] S-class group [] |S| = 9 S primes [2, 19, 43]
+basis size 13
+products with square norm: 9
+prime data: 144  same symbol at both primes: 144
+fit on 144 primes: symbol matrix rank 6 solvable: True
+composites checked: 78, predicted y = kappa + sum of symbols correct: 78; bad []
+beta = 589/2*x^5 - 343/2*x^4 - 1655/2*x^3 + 925/2*x^2 + 1840*x - 946

@@ -1,0 +1,25 @@
+PARI stack size set to 3000000000 bytes, maximum size set to 3000000512
+('4n', 1) m = 4 nonzero Selmer classes 3 of 3 ; ellrank [0, 0, 2] C = 2
+('4n', 1) m = 68 nonzero Selmer classes 3 of 3 ; ellrank [0, 2, 0] C = 2
+('4n', 1) m = 164 nonzero Selmer classes 3 of 3 ; ellrank [0, 2, 0] C = 2
+('4n', 1) m = 388 nonzero Selmer classes 3 of 3 ; ellrank [2, 2, 0] C = 2
+('4n', 1) m = 2852 nonzero Selmer classes 3 of 3 ; ellrank [0, 0, 2] C = 2
+('4n', 1) m = 2948 nonzero Selmer classes 3 of 3 ; ellrank [0, 0, 2] C = 2
+('4n', 5) m = 52 nonzero Selmer classes 3 of 3 ; ellrank [2, 2, 0] C = 2
+('4n', 5) m = 212 nonzero Selmer classes 3 of 3 ; ellrank [2, 2, 0] C = 2
+('4n', 5) m = 404 nonzero Selmer classes 3 of 3 ; ellrank [2, 2, 0] C = 2
+('4n', 5) m = 436 nonzero Selmer classes 3 of 3 ; ellrank [0, 0, 2] C = 2
+('4n', 5) m = 2644 nonzero Selmer classes 3 of 3 ; ellrank [0, 0, 2] C = 2
+('4n', 5) m = 2836 nonzero Selmer classes 3 of 3 ; ellrank [0, 2, 0] C = 2
+('m', 3) m = 11 nonzero Selmer classes 3 of 3 ; ellrank [2, 2, 0] C = 2
+('m', 3) m = 67 nonzero Selmer classes 3 of 3 ; ellrank [0, 2, 0] C = 2
+('m', 3) m = 83 nonzero Selmer classes 3 of 3 ; ellrank [0, 0, 2] C = 2
+('m', 3) m = 139 nonzero Selmer classes 3 of 3 ; ellrank [2, 2, 0] C = 2
+('m', 3) m = 2939 nonzero Selmer classes 3 of 3 ; ellrank [0, 2, 0] C = 2
+('m', 3) m = 2971 nonzero Selmer classes 3 of 3 ; ellrank [0, 0, 2] C = 2
+('m', 7) m = 23 nonzero Selmer classes 3 of 3 ; ellrank [0, 0, 2] C = 2
+('m', 7) m = 31 nonzero Selmer classes 3 of 3 ; ellrank [0, 0, 2] C = 2
+('m', 7) m = 103 nonzero Selmer classes 3 of 3 ; ellrank [0, 2, 0] C = 2
+('m', 7) m = 127 nonzero Selmer classes 3 of 3 ; ellrank [2, 2, 0] C = 2
+('m', 7) m = 2879 nonzero Selmer classes 3 of 3 ; ellrank [0, 0, 2] C = 2
+('m', 7) m = 2959 nonzero Selmer classes 3 of 3 ; ellrank [0, 2, 0] C = 2
