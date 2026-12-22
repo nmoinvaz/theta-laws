@@ -24,3 +24,4 @@
 - 17:43 UTC: 67 hecke (ms) PASS: dim 1141, eigenspace ≤2, a_p+2: 0, 62 s, 1776 MB. 163 hecke (msinit(53138,2,1), stack 4e9) started -> work/final/163_hecke.txt.
 - 17:54 UTC: results/inert_190_proof_{43,67,163}.txt assembled from work/final/*. 163 weight 2: msinit(53138,2,1) overflows 4e9 stack after 22 s (3860 MB). d=19 regression run in progress (work/final/19_all.txt).
 - 18:13 UTC: REPORT.md written (~out6). d=19 regression still running; finish: lint, check regression, update report if differs.
+- 19:02 UTC: d=19 regression: counts identical; hecke/classes killed (slow). Final: REPORT written, lint clean.
