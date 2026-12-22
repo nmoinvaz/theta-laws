@@ -26,31 +26,35 @@ def all_solutions(pari, D, d, q, xi2, valcond):
             sols.append((c, al))
     return sols, len(els)
 
-d = int(sys.argv[1]); qs_want = [int(x) for x in sys.argv[2:]]
-pari = cypari2.Pari(); pari.allocatemem(3 * 10 ** 9)
-D = fixed_field(pari, d)
-qs = [q for q in inert_primes(pari, d, 200) if rank2(pari, D, d, q)]
-qs = [q for q in qs if q in qs_want]
-cells = sorted(cell_prime_table(pari, D["E"], d, 100000)[1])
-for q in qs:
-    fam, _ = family(pari, D["E"], d, q, 100000)
-    res = ranks(d, sorted(fam), 4)
-    classes = eight_classes(pari, d, q, fam)
-    xi2 = selmer_class(pari, D, d, q)
-    sols, ne = all_solutions(pari, D, d, q, xi2, False)
-    print(f"d={d} q={q}: {ne} generators with square norm, {len(sols)} solutions w/o valuation condition", flush=True)
-    cache = {}
-    def sy(al, p):
-        k = (id(al), p)
-        return symbol(pari, D["F"], al, p)
-    out = []
-    for c, al in sols:
-        kc = {}
-        for key, m in sorted(classes.items(), key=str):
-            n = fam[m]
-            k = sum(symbol(pari, D["F"], al, int(p)) for p in pari.factor(n)[0])
-            kc[key] = ((res[m][2] == 2) + k) % 2
-        out.append((c, kc))
-    for c, kc in out:
-        vals = tuple(kc[k] for k in sorted(kc, key=str))
-        print(c, vals, "const" if len(set(vals)) == 1 else "")
+def main():
+    d = int(sys.argv[1]); qs_want = [int(x) for x in sys.argv[2:]]
+    pari = cypari2.Pari(); pari.allocatemem(3 * 10 ** 9)
+    D = fixed_field(pari, d)
+    qs = [q for q in inert_primes(pari, d, 200) if rank2(pari, D, d, q)]
+    qs = [q for q in qs if q in qs_want]
+    cells = sorted(cell_prime_table(pari, D["E"], d, 100000)[1])
+    for q in qs:
+        fam, _ = family(pari, D["E"], d, q, 100000)
+        res = ranks(d, sorted(fam), 4)
+        classes = eight_classes(pari, d, q, fam)
+        xi2 = selmer_class(pari, D, d, q)
+        sols, ne = all_solutions(pari, D, d, q, xi2, False)
+        print(f"d={d} q={q}: {ne} generators with square norm, {len(sols)} solutions w/o valuation condition", flush=True)
+        cache = {}
+        def sy(al, p):
+            k = (id(al), p)
+            return symbol(pari, D["F"], al, p)
+        out = []
+        for c, al in sols:
+            kc = {}
+            for key, m in sorted(classes.items(), key=str):
+                n = fam[m]
+                k = sum(symbol(pari, D["F"], al, int(p)) for p in pari.factor(n)[0])
+                kc[key] = ((res[m][2] == 2) + k) % 2
+            out.append((c, kc))
+        for c, kc in out:
+            vals = tuple(kc[k] for k in sorted(kc, key=str))
+            print(c, vals, "const" if len(set(vals)) == 1 else "")
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,427 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+group: |Γ₀| = 96; ξ₁ ∪ ξ₂ = Cor(y₁ ∪ y₂) at every pair: True; ξ₁ ∪ ξ₂ a coboundary on Γ₀: False; mutant, ω without the action of g: identity holds: False
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+d = 11: F = L(√ξ_E) of class number 1, signature [2, 2]; rank-2 inert q ≤ 200: [13, 19, 29, 41, 61, 73, 127, 167, 193]; 5907 twists with m ≤ 500000, ellrank direct at 0, 43 s
+classes, d = 11, q = 13: 1807 twists; −m a square at 11, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92849 inert in L: True
+selmer, d = 11, q = 13: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 11, 13 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [1, 2, 3], ξ_E is [3]
+sha, d = 11, q = 13: classes trivial at 2, 11, 13, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 11, q = 13: ξ₂ is class 1; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 2704, primes [2, 13], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 11, q = 13: at all 1807 twists t + count takes one value in each of the eight classes: True
+base, d = 11, q = 13: eight base cases m = [39, 52, 195, 260, 299, 767, 3588, 4628], ellrank s = [0, 2, 2, 0, 2, 2, 0, 0], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 52): True
+law, d = 11, q =  13: κ = 1; 1807 twists ({'n = 1': 1, 'prime': 875, 'composite': 931}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 909
+mutants, d = 11, q = 13: 15 fail the step they break; not failing: []
+classes, d = 11, q = 19: 1267 twists; −m a square at 11, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92849 inert in L: True
+selmer, d = 11, q = 19: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 11, 19 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [3, 4, 5], ξ_E is [3]
+sha, d = 11, q = 19: classes trivial at 2, 11, 19, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 11, q = 19: ξ₂ is class 4; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 5776, primes [2, 19], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 11, q = 19: at all 1267 twists t + count takes one value in each of the eight classes: True
+base, d = 11, q = 19: eight base cases m = [19, 95, 228, 703, 1140, 1691, 1748, 8740], ellrank s = [0, 2, 2, 0, 0, 0, 0, 2], κ_c = [0], κ = 0 = [s = 2] at n = 1 (m = 19): True
+law, d = 11, q =  19: κ = 0; 1267 twists ({'n = 1': 1, 'prime': 622, 'composite': 644}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 656
+mutants, d = 11, q = 19: 15 fail the step they break; not failing: []
+classes, d = 11, q = 29: 860 twists; −m a square at 11, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92849 inert in L: True
+selmer, d = 11, q = 29: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 11, 29 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [0, 3, 4], ξ_E is [3]
+sha, d = 11, q = 29: classes trivial at 2, 11, 29, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 11, q = 29: ξ₂ is class 0; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 841, primes [29], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 11, q = 29: at all 860 twists t + count takes one value in each of the eight classes: True
+base, d = 11, q = 29: eight base cases m = [87, 116, 435, 580, 667, 1711, 4292, 10324], ellrank s = [2, 0, 0, 2, 2, 2, 2, 2], κ_c = [0], κ = 0 = [s = 2] at n = 1 (m = 116): True
+law, d = 11, q =  29: κ = 0; 860 twists ({'n = 1': 1, 'prime': 434, 'composite': 425}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 433
+mutants, d = 11, q = 29: 15 fail the step they break; not failing: []
+classes, d = 11, q = 41: 624 twists; −m a square at 11, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92849 inert in L: True
+selmer, d = 11, q = 41: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 11, 41 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [3, 4, 5], ξ_E is [3]
+sha, d = 11, q = 41: classes trivial at 2, 11, 41, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 11, q = 41: ξ₂ is class 4; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 26896, primes [2, 41], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 11, q = 41: at all 624 twists t + count takes one value in each of the eight classes: True
+base, d = 11, q = 41: eight base cases m = [123, 164, 615, 820, 943, 2419, 11316, 14596], ellrank s = [2, 2, 0, 0, 2, 2, 2, 0], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 164): True
+law, d = 11, q =  41: κ = 1; 624 twists ({'n = 1': 1, 'prime': 317, 'composite': 306}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 318
+mutants, d = 11, q = 41: 15 fail the step they break; not failing: []
+classes, d = 11, q = 61: 435 twists; −m a square at 11, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92849 inert in L: True
+selmer, d = 11, q = 61: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 11, 61 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [1, 2, 3], ξ_E is [3]
+sha, d = 11, q = 61: classes trivial at 2, 11, 61, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 11, q = 61: ξ₂ is class 1; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 3721, primes [61], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 11, q = 61: at all 435 twists t + count takes one value in each of the eight classes: True
+base, d = 11, q = 61: eight base cases m = [183, 244, 915, 1220, 1403, 3599, 9028, 21716], ellrank s = [0, 2, 0, 2, 0, 2, 0, 0], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 244): True
+law, d = 11, q =  61: κ = 1; 435 twists ({'n = 1': 1, 'prime': 224, 'composite': 210}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 224
+mutants, d = 11, q = 61: 15 fail the step they break; not failing: []
+classes, d = 11, q = 73: 367 twists; −m a square at 11, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92849 inert in L: True
+selmer, d = 11, q = 73: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 11, 73 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [2, 3, 6], ξ_E is [3]
+sha, d = 11, q = 73: classes trivial at 2, 11, 73, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 11, q = 73: ξ₂ is class 2; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 85264, primes [2, 73], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 11, q = 73: at all 367 twists t + count takes one value in each of the eight classes: True
+base, d = 11, q = 73: eight base cases m = [219, 292, 1095, 1460, 1679, 4307, 10804, 32996], ellrank s = [2, 2, 2, 2, 2, 2, 0, 2], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 292): True
+law, d = 11, q =  73: κ = 1; 367 twists ({'n = 1': 1, 'prime': 192, 'composite': 174}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 161
+mutants, d = 11, q = 73: 15 fail the step they break; not failing: []
+classes, d = 11, q = 127: 221 twists; −m a square at 11, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92849 inert in L: True
+selmer, d = 11, q = 127: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 11, 127 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [3, 4, 5], ξ_E is [3]
+sha, d = 11, q = 127: classes trivial at 2, 11, 127, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 11, q = 127: ξ₂ is class 4; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 258064, primes [2, 127], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 11, q = 127: at all 221 twists t + count takes one value in each of the eight classes: True
+base, d = 11, q = 127: eight base cases m = [127, 635, 1524, 4699, 7620, 11303, 11684, 58420], ellrank s = [2, 2, 0, 2, 0, 0, 0, 0], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 127): True
+law, d = 11, q = 127: κ = 1; 221 twists ({'n = 1': 1, 'prime': 121, 'composite': 99}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 105
+mutants, d = 11, q = 127: 15 fail the step they break; not failing: []
+classes, d = 11, q = 167: 173 twists; −m a square at 11, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92849 inert in L: True
+selmer, d = 11, q = 167: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 11, 167 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [2, 3, 6], ξ_E is [3]
+sha, d = 11, q = 167: classes trivial at 2, 11, 167, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 11, q = 167: ξ₂ is class 2; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 446224, primes [2, 167], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 11, q = 167: at all 173 twists t + count takes one value in each of the eight classes: True
+base, d = 11, q = 167: eight base cases m = [167, 835, 2004, 10020, 15531, 18871, 20708, 39412], ellrank s = [0, 2, 0, 2, 2, 0, 2, 0], κ_c = [0], κ = 0 = [s = 2] at n = 1 (m = 167): True
+law, d = 11, q = 167: κ = 0; 173 twists ({'n = 1': 1, 'prime': 94, 'composite': 78}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 88
+mutants, d = 11, q = 167: 15 fail the step they break; not failing: []
+classes, d = 11, q = 193: 153 twists; −m a square at 11, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92849 inert in L: True
+selmer, d = 11, q = 193: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 11, 193 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [2, 3, 6], ξ_E is [3]
+sha, d = 11, q = 193: classes trivial at 2, 11, 193, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 11, q = 193: ξ₂ is class 2; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 37249, primes [193], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 11, q = 193: at all 153 twists t + count takes one value in each of the eight classes: True
+base, d = 11, q = 193: eight base cases m = [579, 772, 2895, 3860, 4439, 22195, 53268, 68708], ellrank s = [2, 0, 0, 2, 2, 0, 0, 2], κ_c = [0], κ = 0 = [s = 2] at n = 1 (m = 772): True
+law, d = 11, q = 193: κ = 0; 153 twists ({'n = 1': 1, 'prime': 85, 'composite': 67}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 77
+mutants, d = 11, q = 193: 15 fail the step they break; not failing: []
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+d = 19: F = L(√ξ_E) of class number 1, signature [2, 2]; rank-2 inert q ≤ 200: [13, 31, 53, 67, 79, 89, 97, 109, 193]; 4418 twists with m ≤ 500000, ellrank direct at 0, 83 s
+classes, d = 19, q = 13: 1652 twists; −m a square at 19, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92857 inert in L: True
+selmer, d = 19, q = 13: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 19, 13 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [3, 4, 5], ξ_E is [3]
+sha, d = 19, q = 13: classes trivial at 2, 19, 13, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 19, q = 13: ξ₂ is class 4; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 2704, primes [2, 13], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 19, q = 13: at all 1652 twists t + count takes one value in each of the eight classes: True
+base, d = 19, q = 13: eight base cases m = [52, 91, 143, 260, 455, 715, 3172, 3796], ellrank s = [2, 2, 0, 2, 2, 0, 0, 0], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 52): True
+law, d = 19, q =  13: κ = 1; 1652 twists ({'n = 1': 1, 'prime': 871, 'composite': 780}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 855
+mutants, d = 19, q = 13: 15 fail the step they break; not failing: []
+classes, d = 19, q = 31: 742 twists; −m a square at 19, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92857 inert in L: True
+selmer, d = 19, q = 31: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 19, 31 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [3, 4, 5], ξ_E is [5]
+sha, d = 19, q = 31: classes trivial at 2, 19, 31, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 19, q = 31: ξ₂ is class 3; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 3844, primes [2, 31], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 19, q = 31: at all 742 twists t + count takes one value in each of the eight classes: True
+base, d = 19, q = 31: eight base cases m = [31, 155, 527, 868, 1364, 1891, 4340, 6820], ellrank s = [2, 0, 2, 0, 2, 0, 2, 0], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 31): True
+law, d = 19, q =  31: κ = 1; 742 twists ({'n = 1': 1, 'prime': 402, 'composite': 339}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 368
+mutants, d = 19, q = 31: 15 fail the step they break; not failing: []
+classes, d = 19, q = 53: 448 twists; −m a square at 19, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92857 inert in L: True
+selmer, d = 19, q = 53: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 19, 53 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [2, 3, 6], ξ_E is [3]
+sha, d = 19, q = 53: classes trivial at 2, 19, 53, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 19, q = 53: ξ₂ is class 2; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 11236, primes [2, 53], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 19, q = 53: at all 448 twists t + count takes one value in each of the eight classes: True
+base, d = 19, q = 53: eight base cases m = [212, 371, 583, 1060, 1855, 2915, 15476, 16324], ellrank s = [2, 2, 2, 2, 2, 2, 0, 2], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 212): True
+law, d = 19, q =  53: κ = 1; 448 twists ({'n = 1': 1, 'prime': 253, 'composite': 194}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 208
+mutants, d = 19, q = 53: 15 fail the step they break; not failing: []
+classes, d = 19, q = 67: 355 twists; −m a square at 19, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92857 inert in L: True
+selmer, d = 19, q = 67: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 19, 67 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [3, 4, 5], ξ_E is [3]
+sha, d = 19, q = 67: classes trivial at 2, 19, 67, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 19, q = 67: ξ₂ is class 4; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 17956, primes [2, 67], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 19, q = 67: at all 355 twists t + count takes one value in each of the eight classes: True
+base, d = 19, q = 67: eight base cases m = [67, 335, 1876, 2948, 5159, 9179, 9380, 12596], ellrank s = [0, 0, 2, 2, 0, 2, 2, 2], κ_c = [0], κ = 0 = [s = 2] at n = 1 (m = 67): True
+law, d = 19, q =  67: κ = 0; 355 twists ({'n = 1': 1, 'prime': 200, 'composite': 154}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 175
+mutants, d = 19, q = 67: 15 fail the step they break; not failing: []
+classes, d = 19, q = 79: 306 twists; −m a square at 19, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92857 inert in L: True
+selmer, d = 19, q = 79: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 19, 79 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [0, 5, 6], ξ_E is [5]
+sha, d = 19, q = 79: classes trivial at 2, 19, 79, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 19, q = 79: ξ₂ is class 0; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 24964, primes [2, 79], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 19, q = 79: at all 306 twists t + count takes one value in each of the eight classes: True
+base, d = 19, q = 79: eight base cases m = [79, 395, 1343, 2212, 3476, 4819, 11060, 17380], ellrank s = [0, 2, 0, 2, 0, 2, 0, 2], κ_c = [0], κ = 0 = [s = 2] at n = 1 (m = 79): True
+law, d = 19, q =  79: κ = 0; 306 twists ({'n = 1': 1, 'prime': 173, 'composite': 132}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 150
+mutants, d = 19, q = 79: 15 fail the step they break; not failing: []
+classes, d = 19, q = 89: 280 twists; −m a square at 19, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92857 inert in L: True
+selmer, d = 19, q = 89: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 19, 89 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [0, 5, 6], ξ_E is [5]
+sha, d = 19, q = 89: classes trivial at 2, 19, 89, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 19, q = 89: ξ₂ is class 0; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 31684, primes [2, 89], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 19, q = 89: at all 280 twists t + count takes one value in each of the eight classes: True
+base, d = 19, q = 89: eight base cases m = [356, 623, 979, 1780, 3115, 4183, 21716, 48772], ellrank s = [2, 0, 0, 0, 2, 0, 0, 0], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 356): True
+law, d = 19, q =  89: κ = 1; 280 twists ({'n = 1': 1, 'prime': 164, 'composite': 115}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 151
+mutants, d = 19, q = 89: 15 fail the step they break; not failing: []
+classes, d = 19, q = 97: 258 twists; −m a square at 19, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92857 inert in L: True
+selmer, d = 19, q = 97: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 19, 97 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [3, 4, 5], ξ_E is [5]
+sha, d = 19, q = 97: classes trivial at 2, 19, 97, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 19, q = 97: ξ₂ is class 3; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 150544, primes [2, 97], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 19, q = 97: at all 258 twists t + count takes one value in each of the eight classes: True
+base, d = 19, q = 97: eight base cases m = [388, 679, 1067, 1940, 4559, 6596, 12707, 23668], ellrank s = [0, 0, 2, 2, 0, 0, 2, 0], κ_c = [0], κ = 0 = [s = 2] at n = 1 (m = 388): True
+law, d = 19, q =  97: κ = 0; 258 twists ({'n = 1': 1, 'prime': 153, 'composite': 104}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 123
+mutants, d = 19, q = 97: 15 fail the step they break; not failing: []
+classes, d = 19, q = 109: 241 twists; −m a square at 19, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92857 inert in L: True
+selmer, d = 19, q = 109: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 19, 109 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [2, 3, 6], ξ_E is [3]
+sha, d = 19, q = 109: classes trivial at 2, 19, 109, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 19, q = 109: ξ₂ is class 2; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 47524, primes [2, 109], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 19, q = 109: at all 241 twists t + count takes one value in each of the eight classes: True
+base, d = 19, q = 109: eight base cases m = [436, 763, 1199, 2180, 3815, 5123, 7412, 33572], ellrank s = [0, 2, 2, 0, 2, 0, 2, 0], κ_c = [0], κ = 0 = [s = 2] at n = 1 (m = 436): True
+law, d = 19, q = 109: κ = 0; 241 twists ({'n = 1': 1, 'prime': 142, 'composite': 98}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 116
+mutants, d = 19, q = 109: 15 fail the step they break; not failing: []
+classes, d = 19, q = 193: 136 twists; −m a square at 19, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92857 inert in L: True
+selmer, d = 19, q = 193: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 19, 193 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [3, 4, 5], ξ_E is [3]
+sha, d = 19, q = 193: classes trivial at 2, 19, 193, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 19, q = 193: ξ₂ is class 4; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 148996, primes [2, 193], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 19, q = 193: at all 136 twists t + count takes one value in each of the eight classes: True
+base, d = 19, q = 193: eight base cases m = [772, 1351, 2123, 3860, 8299, 9071, 13124, 65620], ellrank s = [0, 2, 0, 0, 0, 2, 0, 0], κ_c = [0], κ = 0 = [s = 2] at n = 1 (m = 772): True
+law, d = 19, q = 193: κ = 0; 136 twists ({'n = 1': 1, 'prime': 83, 'composite': 52}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 66
+mutants, d = 19, q = 193: 15 fail the step they break; not failing: []
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+d = 43: F = L(√ξ_E) of class number 1, signature [2, 2]; rank-2 inert q ≤ 200: [19, 37, 71, 113, 131, 137, 149, 157, 191, 199]; 2875 twists with m ≤ 500000, ellrank direct at 0, 115 s
+classes, d = 43, q = 19: 984 twists; −m a square at 43, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92647 inert in L: True
+selmer, d = 43, q = 19: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 43, 19 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [3, 4, 5], ξ_E is [3]
+sha, d = 43, q = 19: classes trivial at 2, 43, 19, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 43, q = 19: ξ₂ is class 4; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 683508736, primes [2, 19, 43], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 43, q = 19: at all 984 twists t + count takes one value in each of the eight classes: True
+base, d = 43, q = 19: eight base cases m = [19, 247, 779, 836, 1748, 1919, 2356, 5092], ellrank s = [2, 0, 0, 0, 0, 2, 2, 2], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 19): True
+law, d = 43, q =  19: κ = 1; 984 twists ({'n = 1': 1, 'prime': 613, 'composite': 370}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 501
+mutants, d = 43, q = 19: 15 fail the step they break; not failing: []
+classes, d = 43, q = 37: 535 twists; −m a square at 43, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92647 inert in L: True
+selmer, d = 43, q = 37: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 43, 37 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [0, 2, 4], ξ_E is [2]
+sha, d = 43, q = 37: classes trivial at 2, 43, 37, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 43, q = 37: ξ₂ is class 0; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 1401856, primes [2, 37], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 43, q = 37: at all 535 twists t + count takes one value in each of the eight classes: True
+base, d = 43, q = 37: eight base cases m = [148, 407, 851, 1924, 2516, 4699, 6919, 7844], ellrank s = [2, 2, 0, 0, 2, 0, 2, 0], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 148): True
+law, d = 43, q =  37: κ = 1; 535 twists ({'n = 1': 1, 'prime': 343, 'composite': 191}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 267
+mutants, d = 43, q = 37: 15 fail the step they break; not failing: []
+classes, d = 43, q = 71: 296 twists; −m a square at 43, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92647 inert in L: True
+selmer, d = 43, q = 71: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 43, 71 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [3, 4, 5], ξ_E is [3]
+sha, d = 43, q = 71: classes trivial at 2, 43, 71, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 43, q = 71: ξ₂ is class 4; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 9544508416, primes [2, 43, 71], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 43, q = 71: at all 296 twists t + count takes one value in each of the eight classes: True
+base, d = 43, q = 71: eight base cases m = [71, 923, 1207, 3124, 6532, 7171, 23572, 29252], ellrank s = [0, 0, 0, 2, 0, 0, 2, 0], κ_c = [0], κ = 0 = [s = 2] at n = 1 (m = 71): True
+law, d = 43, q =  71: κ = 0; 296 twists ({'n = 1': 1, 'prime': 194, 'composite': 101}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 173
+mutants, d = 43, q = 71: 15 fail the step they break; not failing: []
+classes, d = 43, q = 113: 193 twists; −m a square at 43, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92647 inert in L: True
+selmer, d = 43, q = 113: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 43, 113 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [1, 2, 3], ξ_E is [3]
+sha, d = 43, q = 113: classes trivial at 2, 43, 113, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 43, q = 113: ξ₂ is class 1; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 13075456, primes [2, 113], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 43, q = 113: at all 193 twists t + count takes one value in each of the eight classes: True
+base, d = 43, q = 113: eight base cases m = [452, 1243, 2599, 3503, 5876, 7571, 7684, 45652], ellrank s = [2, 0, 0, 0, 2, 0, 0, 0], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 452): True
+law, d = 43, q = 113: κ = 1; 193 twists ({'n = 1': 1, 'prime': 129, 'composite': 63}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 98
+mutants, d = 43, q = 113: 15 fail the step they break; not failing: []
+classes, d = 43, q = 131: 165 twists; −m a square at 43, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92647 inert in L: True
+selmer, d = 43, q = 131: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 43, 131 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [1, 2, 3], ξ_E is [3]
+sha, d = 43, q = 131: classes trivial at 2, 43, 131, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 43, q = 131: ξ₂ is class 1; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 17572864, primes [2, 131], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 43, q = 131: at all 165 twists t + count takes one value in each of the eight classes: True
+base, d = 43, q = 131: eight base cases m = [131, 1703, 2227, 5764, 12052, 28951, 35108, 74932], ellrank s = [2, 0, 2, 2, 0, 0, 0, 0], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 131): True
+law, d = 43, q = 131: κ = 1; 165 twists ({'n = 1': 1, 'prime': 114, 'composite': 50}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 80
+mutants, d = 43, q = 131: 15 fail the step they break; not failing: []
+classes, d = 43, q = 137: 167 twists; −m a square at 43, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92647 inert in L: True
+selmer, d = 43, q = 137: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 43, 137 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [2, 3, 6], ξ_E is [2]
+sha, d = 43, q = 137: classes trivial at 2, 43, 137, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 43, q = 137: ξ₂ is class 3; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 555262096, primes [2, 43, 137], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 43, q = 137: at all 167 twists t + count takes one value in each of the eight classes: True
+base, d = 43, q = 137: eight base cases m = [548, 1507, 3151, 7124, 9179, 14111, 22468, 55348], ellrank s = [2, 2, 0, 2, 0, 0, 2, 2], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 548): True
+law, d = 43, q = 137: κ = 1; 167 twists ({'n = 1': 1, 'prime': 113, 'composite': 53}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 92
+mutants, d = 43, q = 137: 15 fail the step they break; not failing: []
+classes, d = 43, q = 149: 152 twists; −m a square at 43, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92647 inert in L: True
+selmer, d = 43, q = 149: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 43, 149 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [1, 2, 3], ξ_E is [3]
+sha, d = 43, q = 149: classes trivial at 2, 43, 149, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 43, q = 149: ξ₂ is class 1; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 355216, primes [2, 149], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 43, q = 149: at all 152 twists t + count takes one value in each of the eight classes: True
+base, d = 43, q = 149: eight base cases m = [596, 1639, 3427, 4619, 7748, 9983, 24436, 31588], ellrank s = [2, 2, 2, 2, 0, 0, 0, 0], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 596): True
+law, d = 43, q = 149: κ = 1; 152 twists ({'n = 1': 1, 'prime': 104, 'composite': 47}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 68
+mutants, d = 43, q = 149: 15 fail the step they break; not failing: []
+classes, d = 43, q = 157: 147 twists; −m a square at 43, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92647 inert in L: True
+selmer, d = 43, q = 157: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 43, 157 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [2, 3, 6], ξ_E is [2]
+sha, d = 43, q = 157: classes trivial at 2, 43, 157, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 43, q = 157: ξ₂ is class 3; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 729216016, primes [2, 43, 157], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 43, q = 157: at all 147 twists t + count takes one value in each of the eight classes: True
+base, d = 43, q = 157: eight base cases m = [628, 1727, 3611, 4867, 8164, 13031, 25748, 33284], ellrank s = [2, 2, 0, 2, 2, 2, 2, 2], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 628): True
+law, d = 43, q = 157: κ = 1; 147 twists ({'n = 1': 1, 'prime': 100, 'composite': 46}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 78
+mutants, d = 43, q = 157: 15 fail the step they break; not failing: []
+classes, d = 43, q = 191: 119 twists; −m a square at 43, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92647 inert in L: True
+selmer, d = 43, q = 191: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 43, 191 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [1, 2, 3], ξ_E is [3]
+sha, d = 43, q = 191: classes trivial at 2, 43, 191, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 43, q = 191: ξ₂ is class 1; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 37356544, primes [2, 191], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 43, q = 191: at all 119 twists t + count takes one value in each of the eight classes: True
+base, d = 43, q = 191: eight base cases m = [191, 2483, 7831, 8404, 10123, 17572, 23684, 51188], ellrank s = [2, 0, 0, 2, 0, 2, 2, 2], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 191): True
+law, d = 43, q = 191: κ = 1; 119 twists ({'n = 1': 1, 'prime': 83, 'composite': 35}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 63
+mutants, d = 43, q = 191: 15 fail the step they break; not failing: []
+classes, d = 43, q = 199: 117 twists; −m a square at 43, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 92647 inert in L: True
+selmer, d = 43, q = 199: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 43, 199 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [2, 3, 6], ξ_E is [2]
+sha, d = 43, q = 199: classes trivial at 2, 43, 199, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 43, q = 199: ξ₂ is class 3; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 74979582976, primes [2, 43, 199], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 43, q = 199: at all 117 twists t + count takes one value in each of the eight classes: True
+base, d = 43, q = 199: eight base cases m = [199, 2587, 3383, 8756, 18308, 20099, 101092, 110644], ellrank s = [0, 2, 0, 2, 0, 2, 2, 2], κ_c = [0], κ = 0 = [s = 2] at n = 1 (m = 199): True
+law, d = 43, q = 199: κ = 0; 117 twists ({'n = 1': 1, 'prime': 82, 'composite': 34}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 61
+mutants, d = 43, q = 199: 15 fail the step they break; not failing: []
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+d = 67: F = L(√ξ_E) of class number 1, signature [2, 2]; rank-2 inert q ≤ 200: [11, 41, 79, 97, 113, 137, 179]; 2871 twists with m ≤ 500000, ellrank direct at 0, 150 s
+classes, d = 67, q = 11: 1509 twists; −m a square at 67, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 93553 inert in L: True
+selmer, d = 67, q = 11: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 67, 11 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [1, 4, 6], ξ_E is [1]
+sha, d = 67, q = 11: classes trivial at 2, 67, 11, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 67, q = 11: ξ₂ is class 4; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 1936, primes [2, 11], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 67, q = 11: at all 1509 twists t + count takes one value in each of the eight classes: True
+base, d = 67, q = 11: eight base cases m = [11, 187, 319, 407, 836, 1012, 2596, 5588], ellrank s = [2, 2, 0, 0, 2, 0, 2, 2], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 11): True
+law, d = 67, q =  11: κ = 1; 1509 twists ({'n = 1': 1, 'prime': 1013, 'composite': 495}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 765
+mutants, d = 67, q = 11: 15 fail the step they break; not failing: []
+classes, d = 67, q = 41: 458 twists; −m a square at 67, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 93553 inert in L: True
+selmer, d = 67, q = 41: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 67, 41 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [1, 4, 6], ξ_E is [1]
+sha, d = 67, q = 41: classes trivial at 2, 67, 41, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 67, q = 41: ξ₂ is class 4; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 26896, primes [2, 41], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 67, q = 41: at all 458 twists t + count takes one value in each of the eight classes: True
+base, d = 67, q = 41: eight base cases m = [164, 779, 943, 1927, 2419, 2788, 4756, 6068], ellrank s = [0, 0, 2, 0, 0, 2, 2, 2], κ_c = [0], κ = 0 = [s = 2] at n = 1 (m = 164): True
+law, d = 67, q =  41: κ = 0; 458 twists ({'n = 1': 1, 'prime': 325, 'composite': 132}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 243
+mutants, d = 67, q = 41: 15 fail the step they break; not failing: []
+classes, d = 67, q = 79: 241 twists; −m a square at 67, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 93553 inert in L: True
+selmer, d = 67, q = 79: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 67, 79 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [0, 2, 4], ξ_E is [2]
+sha, d = 67, q = 79: classes trivial at 2, 67, 79, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 67, q = 79: ξ₂ is class 0; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 99856, primes [2, 79], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 67, q = 79: at all 241 twists t + count takes one value in each of the eight classes: True
+base, d = 67, q = 79: eight base cases m = [79, 1343, 2291, 6004, 7268, 14299, 14852, 18644], ellrank s = [0, 0, 0, 0, 2, 0, 0, 2], κ_c = [0], κ = 0 = [s = 2] at n = 1 (m = 79): True
+law, d = 67, q =  79: κ = 0; 241 twists ({'n = 1': 1, 'prime': 182, 'composite': 58}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 126
+mutants, d = 67, q = 79: 15 fail the step they break; not failing: []
+classes, d = 67, q = 97: 212 twists; −m a square at 67, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 93553 inert in L: True
+selmer, d = 67, q = 97: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 67, 97 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [1, 4, 6], ξ_E is [1]
+sha, d = 67, q = 97: classes trivial at 2, 67, 97, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 67, q = 97: ξ₂ is class 4; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 150544, primes [2, 97], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 67, q = 97: at all 212 twists t + count takes one value in each of the eight classes: True
+base, d = 67, q = 97: eight base cases m = [388, 1843, 2231, 4559, 6596, 11252, 15811, 154036], ellrank s = [0, 2, 2, 0, 0, 0, 2, 2], κ_c = [0], κ = 0 = [s = 2] at n = 1 (m = 388): True
+law, d = 67, q =  97: κ = 0; 212 twists ({'n = 1': 1, 'prime': 158, 'composite': 53}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 127
+mutants, d = 67, q = 97: 15 fail the step they break; not failing: []
+classes, d = 67, q = 113: 186 twists; −m a square at 67, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 93553 inert in L: True
+selmer, d = 67, q = 113: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 67, 113 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [1, 2, 5], ξ_E is [1]
+sha, d = 67, q = 113: classes trivial at 2, 67, 113, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 67, q = 113: ξ₂ is class 2; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 204304, primes [2, 113], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 67, q = 113: at all 186 twists t + count takes one value in each of the eight classes: True
+base, d = 67, q = 113: eight base cases m = [452, 2147, 2599, 7684, 13108, 14351, 18419, 67348], ellrank s = [2, 0, 2, 2, 0, 0, 2, 2], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 452): True
+law, d = 67, q = 113: κ = 1; 186 twists ({'n = 1': 1, 'prime': 140, 'composite': 45}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 88
+mutants, d = 67, q = 113: 15 fail the step they break; not failing: []
+classes, d = 67, q = 137: 151 twists; −m a square at 67, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 93553 inert in L: True
+selmer, d = 67, q = 137: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 67, 137 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [1, 2, 5], ξ_E is [1]
+sha, d = 67, q = 137: classes trivial at 2, 67, 137, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 67, q = 137: ξ₂ is class 2; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 300304, primes [2, 137], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 67, q = 137: at all 151 twists t + count takes one value in each of the eight classes: True
+base, d = 67, q = 137: eight base cases m = [548, 2603, 3151, 15892, 20276, 20687, 22331, 48772], ellrank s = [2, 0, 0, 0, 2, 0, 2, 0], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 548): True
+law, d = 67, q = 137: κ = 1; 151 twists ({'n = 1': 1, 'prime': 117, 'composite': 33}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 90
+mutants, d = 67, q = 137: 15 fail the step they break; not failing: []
+classes, d = 67, q = 179: 114 twists; −m a square at 67, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 93553 inert in L: True
+selmer, d = 67, q = 179: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 67, 179 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [1, 2, 5], ξ_E is [1]
+sha, d = 67, q = 179: classes trivial at 2, 67, 179, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 67, q = 179: ξ₂ is class 2; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 512656, primes [2, 179], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 67, q = 179: at all 114 twists t + count takes one value in each of the eight classes: True
+base, d = 67, q = 179: eight base cases m = [179, 5191, 6623, 13067, 13604, 16468, 33652, 116708], ellrank s = [2, 0, 2, 2, 2, 2, 2, 2], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 179): True
+law, d = 67, q = 179: κ = 1; 114 twists ({'n = 1': 1, 'prime': 90, 'composite': 23}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 57
+mutants, d = 67, q = 179: 15 fail the step they break; not failing: []
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+d = 163: F = L(√ξ_E) of class number 1, signature [2, 2]; rank-2 inert q ≤ 200: [5, 11, 23, 67, 79, 89, 103, 107, 127, 139, 149, 157, 181]; 5805 twists with m ≤ 500000, ellrank direct at 0, 196 s
+classes, d = 163, q = 5: 2558 twists; −m a square at 163, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 93563 inert in L: True
+selmer, d = 163, q = 5: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 163, 5 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [0, 1, 3], ξ_E is [1]
+sha, d = 163, q = 5: classes trivial at 2, 163, 5, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 163, q = 5: ξ₂ is class 0; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 25600, primes [2, 5], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 163, q = 5: at all 2558 twists t + count takes one value in each of the eight classes: True
+base, d = 163, q = 5: eight base cases m = [20, 215, 235, 355, 655, 1060, 1220, 1940], ellrank s = [0, 2, 2, 0, 0, 0, 2, 0], κ_c = [0], κ = 0 = [s = 2] at n = 1 (m = 20): True
+law, d = 163, q =   5: κ = 0; 2558 twists ({'n = 1': 1, 'prime': 2060, 'composite': 497}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 1305
+mutants, d = 163, q = 5: 15 fail the step they break; not failing: []
+classes, d = 163, q = 11: 1208 twists; −m a square at 163, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 93563 inert in L: True
+selmer, d = 163, q = 11: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 163, 11 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [0, 5, 6], ξ_E is [0]
+sha, d = 163, q = 11: classes trivial at 2, 163, 11, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 163, q = 11: ξ₂ is class 5; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 3292005376, primes [2, 11, 163], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 163, q = 11: at all 1208 twists t + count takes one value in each of the eight classes: True
+base, d = 163, q = 11: eight base cases m = [11, 451, 583, 671, 1892, 2068, 6644, 11044], ellrank s = [0, 0, 2, 2, 0, 0, 2, 2], κ_c = [0], κ = 0 = [s = 2] at n = 1 (m = 11): True
+law, d = 163, q =  11: κ = 0; 1208 twists ({'n = 1': 1, 'prime': 1009, 'composite': 198}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 591
+mutants, d = 163, q = 11: 15 fail the step they break; not failing: []
+classes, d = 163, q = 23: 612 twists; −m a square at 163, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 93563 inert in L: True
+selmer, d = 163, q = 23: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 163, 23 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [1, 4, 6], ξ_E is [1]
+sha, d = 163, q = 23: classes trivial at 2, 163, 23, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 163, q = 23: ξ₂ is class 4; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 224880016, primes [2, 23, 163], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 163, q = 23: at all 612 twists t + count takes one value in each of the eight classes: True
+base, d = 163, q = 23: eight base cases m = [23, 1219, 2231, 3956, 3979, 4324, 12052, 33764], ellrank s = [2, 2, 2, 0, 0, 2, 2, 2], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 23): True
+law, d = 163, q =  23: κ = 1; 612 twists ({'n = 1': 1, 'prime': 525, 'composite': 86}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 309
+mutants, d = 163, q = 23: 15 fail the step they break; not failing: []
+classes, d = 163, q = 67: 228 twists; −m a square at 163, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 93563 inert in L: True
+selmer, d = 163, q = 67: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 163, 67 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [1, 4, 6], ξ_E is [1]
+sha, d = 163, q = 67: classes trivial at 2, 163, 67, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 163, q = 67: ξ₂ is class 4; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 122130678784, primes [2, 67, 163], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 163, q = 67: at all 228 twists t + count takes one value in each of the eight classes: True
+base, d = 163, q = 67: eight base cases m = [67, 2747, 3551, 11524, 11591, 12596, 22244, 98356], ellrank s = [2, 0, 0, 0, 2, 2, 2, 0], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 67): True
+law, d = 163, q =  67: κ = 1; 228 twists ({'n = 1': 1, 'prime': 206, 'composite': 21}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 121
+mutants, d = 163, q = 67: 15 fail the step they break; not failing: []
+classes, d = 163, q = 79: 192 twists; −m a square at 163, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 93563 inert in L: True
+selmer, d = 163, q = 79: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 163, 79 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [0, 2, 4], ξ_E is [0]
+sha, d = 163, q = 79: classes trivial at 2, 163, 79, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 163, q = 79: ξ₂ is class 2; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 6241, primes [79], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 163, q = 79: at all 192 twists t + count takes one value in each of the eight classes: True
+base, d = 163, q = 79: eight base cases m = [79, 3239, 4187, 13588, 14852, 26228, 31363, 47716], ellrank s = [0, 0, 0, 2, 0, 2, 0, 0], κ_c = [0], κ = 0 = [s = 2] at n = 1 (m = 79): True
+law, d = 163, q =  79: κ = 0; 192 twists ({'n = 1': 1, 'prime': 175, 'composite': 16}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 84
+mutants, d = 163, q = 79: 15 fail the step they break; not failing: []
+classes, d = 163, q = 89: 182 twists; −m a square at 163, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 93563 inert in L: True
+selmer, d = 163, q = 89: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 163, 89 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [1, 4, 6], ξ_E is [1]
+sha, d = 163, q = 89: classes trivial at 2, 163, 89, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 163, q = 89: ξ₂ is class 4; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 215503922176, primes [2, 89, 163], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 163, q = 89: at all 182 twists t + count takes one value in each of the eight classes: True
+base, d = 163, q = 89: eight base cases m = [356, 3827, 4183, 11659, 13439, 14596, 18868, 21716], ellrank s = [2, 0, 0, 2, 2, 2, 2, 0], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 356): True
+law, d = 163, q =  89: κ = 1; 182 twists ({'n = 1': 1, 'prime': 164, 'composite': 17}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 91
+mutants, d = 163, q = 89: 15 fail the step they break; not failing: []
+classes, d = 163, q = 103: 147 twists; −m a square at 163, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 93563 inert in L: True
+selmer, d = 163, q = 103: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 163, 103 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [0, 2, 4], ξ_E is [0]
+sha, d = 163, q = 103: classes trivial at 2, 163, 103, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 163, q = 103: ξ₂ is class 2; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 10863616, primes [2, 103], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 163, q = 103: at all 147 twists t + count takes one value in each of the eight classes: True
+base, d = 163, q = 103: eight base cases m = [103, 5459, 6283, 11639, 17716, 19364, 34196, 91876], ellrank s = [2, 0, 2, 0, 0, 2, 0, 0], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 103): True
+law, d = 163, q = 103: κ = 1; 147 twists ({'n = 1': 1, 'prime': 136, 'composite': 10}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 71
+mutants, d = 163, q = 103: 15 fail the step they break; not failing: []
+classes, d = 163, q = 107: 144 twists; −m a square at 163, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 93563 inert in L: True
+selmer, d = 163, q = 107: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 163, 107 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [0, 5, 6], ξ_E is [0]
+sha, d = 163, q = 107: classes trivial at 2, 163, 107, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 163, q = 107: ξ₂ is class 5; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 304188481, primes [107, 163], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 163, q = 107: at all 144 twists t + count takes one value in each of the eight classes: True
+base, d = 163, q = 107: eight base cases m = [107, 5671, 10379, 18404, 18511, 20116, 30388, 35524], ellrank s = [0, 0, 0, 2, 0, 2, 0, 0], κ_c = [0], κ = 0 = [s = 2] at n = 1 (m = 107): True
+law, d = 163, q = 107: κ = 0; 144 twists ({'n = 1': 1, 'prime': 133, 'composite': 10}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 65
+mutants, d = 163, q = 107: 15 fail the step they break; not failing: []
+classes, d = 163, q = 127: 122 twists; −m a square at 163, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 93563 inert in L: True
+selmer, d = 163, q = 127: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 163, 127 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [0, 1, 3], ξ_E is [1]
+sha, d = 163, q = 127: classes trivial at 2, 163, 127, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 163, q = 127: ξ₂ is class 0; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 16129, primes [127], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 163, q = 127: at all 122 twists t + count takes one value in each of the eight classes: True
+base, d = 163, q = 127: eight base cases m = [127, 6731, 7747, 12319, 21844, 23876, 66548, 76708], ellrank s = [2, 0, 0, 2, 2, 0, 0, 2], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 127): True
+law, d = 163, q = 127: κ = 1; 122 twists ({'n = 1': 1, 'prime': 113, 'composite': 8}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 60
+mutants, d = 163, q = 127: 15 fail the step they break; not failing: []
+classes, d = 163, q = 139: 111 twists; −m a square at 163, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 93563 inert in L: True
+selmer, d = 163, q = 139: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 163, 139 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [0, 2, 4], ξ_E is [0]
+sha, d = 163, q = 139: classes trivial at 2, 163, 139, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 163, q = 139: ξ₂ is class 2; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 309136, primes [2, 139], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 163, q = 139: at all 111 twists t + count takes one value in each of the eight classes: True
+base, d = 163, q = 139: eight base cases m = [139, 7367, 13483, 23908, 24047, 26132, 46148, 83956], ellrank s = [0, 2, 2, 0, 0, 0, 0, 2], κ_c = [0], κ = 0 = [s = 2] at n = 1 (m = 139): True
+law, d = 163, q = 139: κ = 0; 111 twists ({'n = 1': 1, 'prime': 103, 'composite': 7}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 55
+mutants, d = 163, q = 139: 15 fail the step they break; not failing: []
+classes, d = 163, q = 149: 108 twists; −m a square at 163, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 93563 inert in L: True
+selmer, d = 163, q = 149: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 163, 149 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [0, 5, 6], ξ_E is [0]
+sha, d = 163, q = 149: classes trivial at 2, 163, 149, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 163, q = 149: ξ₂ is class 5; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 604014969856, primes [2, 149, 163], real places ramified [1, 1]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 163, q = 149: at all 108 twists t + count takes one value in each of the eight classes: True
+base, d = 163, q = 149: eight base cases m = [596, 6407, 7003, 10579, 24436, 31588, 37399, 117412], ellrank s = [2, 2, 2, 0, 0, 0, 2, 2], κ_c = [1], κ = 1 = [s = 2] at n = 1 (m = 596): True
+law, d = 163, q = 149: κ = 1; 108 twists ({'n = 1': 1, 'prime': 100, 'composite': 7}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 57
+mutants, d = 163, q = 149: 15 fail the step they break; not failing: []
+classes, d = 163, q = 157: 101 twists; −m a square at 163, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 93563 inert in L: True
+selmer, d = 163, q = 157: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 163, 157 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [1, 4, 6], ξ_E is [1]
+sha, d = 163, q = 157: classes trivial at 2, 163, 157, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 163, q = 157: ξ₂ is class 4; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 10478388496, primes [2, 157, 163], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 163, q = 157: at all 101 twists t + count takes one value in each of the eight classes: True
+base, d = 163, q = 157: eight base cases m = [628, 6751, 7379, 23707, 25748, 33284, 54479, 108644], ellrank s = [0, 2, 0, 2, 0, 0, 2, 0], κ_c = [0], κ = 0 = [s = 2] at n = 1 (m = 628): True
+law, d = 163, q = 157: κ = 0; 101 twists ({'n = 1': 1, 'prime': 93, 'composite': 7}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 49
+mutants, d = 163, q = 157: 15 fail the step they break; not failing: []
+classes, d = 163, q = 181: 92 twists; −m a square at 163, q ∥ m, 8 ∤ m at all: True; every one of 3000 cell primes to 93563 inert in L: True
+selmer, d = 163, q = 181: L(S, 2) has rank 7, 7 nonzero classes with square norm; images at 2, 163, 181 of full dimension in the eight classes: True; the same 3 classes cut out in all eight, indices [0, 5, 6], ξ_E is [0]
+sha, d = 163, q = 181: classes trivial at 2, 163, 181, ∞: 0; u ≠ 1 with Q(√u) split there: 0
+alpha, d = 163, q = 181: ξ₂ is class 5; 32 solutions of the norm condition in 4 symbol vectors, the good one from 8; α_q has F(√α_q)/F of conductor norm 870427009, primes [163, 181], real places ramified [0, 0]; outside S: []; N_{F/L}(α_q) is a class of G_q other than ξ_E: True; the two primes of degree 3 give the same symbol at 200 cell primes: True; odd valuation at 1 prime of degree 2 over q
+identity, d = 163, q = 181: at all 92 twists t + count takes one value in each of the eight classes: True
+base, d = 163, q = 181: eight base cases m = [724, 7783, 8507, 15023, 29684, 38372, 40363, 142628], ellrank s = [0, 2, 2, 0, 0, 2, 0, 2], κ_c = [0], κ = 0 = [s = 2] at n = 1 (m = 724): True
+law, d = 163, q = 181: κ = 0; 92 twists ({'n = 1': 1, 'prime': 86, 'composite': 5}), 2-Selmer rank r₂ + s = 2 at all, failures 0; s = 2 at 49
+mutants, d = 163, q = 181: 15 fail the step they break; not failing: []
+total: 48 pairs, 21876 twists, failures 0; ellrank called directly at 0 twists (none skipped); every one of the 15 mutants fails at [48] pairs; 216 s
+  mutant: arithmetic: a twist that is a nonsquare at d
+  mutant: arithmetic: a prime of n not inert in L
+  mutant: selmer/sha: image of dimension one more than dim E(Q_2)[2] + 1
+  mutant: selmer/sha: S = {2, d}: G_q inside L({2, d}, 2)
+  mutant: selmer/sha: D a nonsquare at d: the group is the same
+  mutant: selmer/sha: the unramified line of E at q: the group is the same
+  mutant: selmer/sha: classes trivial at q and ∞ only
+  mutant: selmer/sha: quadratic fields split at q only
+  mutant: alpha: α times a prime r outside S: ramified at r
+  mutant: alpha: α times a prime element: the two primes over p differ
+  mutant: alpha: α with N_{F/L}(α) a square: no class of G_q
+  mutant: base: κ + 1
+  mutant: base: α times −1, 2 or q: κ_c not constant
+  mutant: identity: α_q replaced by u_q = α_q/π_q
+  mutant: law: κ + 1
