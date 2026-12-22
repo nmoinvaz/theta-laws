@@ -7,3 +7,6 @@
 - 2026-12-22 22:03:27 main harness works (d=11 k=1..3 pass). Launching full run all d k=1..5 -> /tmp/run261_main.txt
 - 2026-12-22 22:05:19 main run d=11,19,43 k=1..5 q<=100: all law=direct=ellrank, n!=1 0 failures, controls fail. d=43 k=4 uses |sigma|<=3. Next: stats (c-matrix on larger pool, MC null, model dist), application (BSD), stretch, proofs doc
 - 2026-12-22 22:08:11 full main run (all d, k=1..5, q<=100) passes, 202s. Application timing OK (ellL1 5s at N=4e12). Writing stats/app/stretch steps now
+- 2026-12-22 22:09:18 stats step (model_dist, PR limit, c-matrix MC null, jackknife) works at d=11. Next: application step, stretch step, main() flags, full reruns, proof doc
+- 2026-12-22 22:15:24 added app/stretch/main flags (earlier pool hang was my t6 test lacking __main__ guard). Running stats/app/stretch tests
+- 2026-12-22 22:17:38 launched /tmp/runrest.sh (stats->stretch->app, outputs /tmp/stats.txt /tmp/stretch.txt /tmp/app.txt). Meanwhile: writing work/inert-261.md. Key simplification: S^T = A + <x_sigma>, lambda(S^T)=N by reciprocity+Lemma3.2; dim Sel = dim S^T - rank(u|S^T); Kramer parity only for zero diagonal

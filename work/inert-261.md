@@ -1,0 +1,201 @@
+# The 2-Selmer group of the twists by $`k`$ inert primes, law (261)
+
+Draft. The finite steps are in [inert_261.py](../laws/inert_261.py), output in [inert_261.txt](../results/inert_261.txt). The notation is that of [inert-257.md](inert-257.md) and [inert-258.md](inert-258.md). MR is Mazur and Rubin, "Ranks of twists of elliptic curves and Hilbert's tenth problem", Invent. Math. 181 (2010), [arXiv:0904.3709](https://arxiv.org/abs/0904.3709), numbered as in the arXiv version (§2 and §3 read). PR is Poonen and Rains, "Random maximal isotropic subspaces and Selmer groups", [arXiv:1009.0287](https://arxiv.org/abs/1009.0287) (§1, §2.2, §4 read). BT is Burungale and Tian, "A rank zero $`p`$-converse to a theorem of Gross–Zagier, Kolyvagin and Rubin", [arXiv:2506.03465](https://arxiv.org/abs/2506.03465) (Theorem 1.1 read).
+
+Let $`d \in \{11, 19, 43, 67, 163\}`$, $`K = \mathbb Q(\sqrt{-d})`$, $`E`$ the curve of conductor $`d^2`$ with CM by $`\mathcal O_K`$, $`L = \mathbb Q(\theta) = \mathbb Q(E[2])`$ of discriminant $`-4d`$, $`V = E[2]`$, $`f`$ the cubic $`x^3 + a_4 x + a_6`$ of $`E`$ with roots $`\theta_1, \theta_2, \theta_3`$, and $`M`$ the Galois closure of $`L`$. Let $`T = \{q_1, \dots, q_k\}`$ be $`k \ge 1`$ distinct odd primes inert in $`K`$. The **$`T`$-family** is the set of $`D = -m`$ with $`m = q_1 \cdots q_k n`$ or $`4 q_1 \cdots q_k n`$, $`n`$ odd and squarefree, every prime $`p \mid n`$ inert in $`L`$ (the primes $`p \nmid 2d`$ that split in $`K`$ with $`a_p`$ odd). Exactly one of the two gives a fundamental $`-m`$, and $`n = 1`$ is allowed. Put $`s = (-1)^{k+1}`$ and $`S = \{2, d\} \cup T`$.
+
+## Statement
+
+Let $`W = H^1(G_{\{2,d\}}, V)`$, the three nonzero classes of $`L(\{2,d\}, 2)`$ with square norm. Let $`\lambda_2 = H^1_f(\mathbb Q_2, E)`$, and $`\lambda_d^{+} = H^1_f(\mathbb Q_d, E)`$, $`\lambda_d^{-} = H^1_f(\mathbb Q_d, E^{(-1)})`$. Put
+
+```math
+A_s = \{x \in W : x_2 \in \lambda_2,\ x_d \in \lambda_d^{s}\}, \qquad a = \dim A_s ,
+```
+
+so $`A_+ = \langle \xi_E \rangle`$ ($`\xi_E`$ the Kummer class of $`P_E \in E(\mathbb Q) \setminus 2E(\mathbb Q)`$) for $`k`$ odd, and $`A_- = A^-`$ of (258) for $`k`$ even. At a prime $`q`$ inert in $`K`$, $`q = \mathfrak q_1 \mathfrak q_2`$ in $`L`$ with degrees 1 and 2, and $`H^1(\mathbb Q_q, V) \subset L_q^\times / L_q^{\times 2} = (\mathbb Q_q^\times / \square) \times (\mathbb Q_{q^2}^\times / \square)$ is the group of classes $`(x_1, x_2)`$ with $`x_1 N(x_2)`$ a square. For such a class put
+
+```math
+\lambda_q(x) = \mathrm{ord}_{\mathfrak q_2}(x) \bmod 2, \qquad \mu_q(x) = [x_1 \text{ is a nonsquare unit at } \mathfrak q_1], \qquad u_q(x) = \mu_q(x) + m_q \lambda_q(x),
+```
+
+with $`m_q = [f'(\theta_1) \text{ is a nonsquare mod } q]`$ for the root $`\theta_1`$ of $`f`$ mod $`q`$. Let $`\varphi_q = \mu_q|_{A_s}`$ (the map of (258)), $`\varphi = (\varphi_q)_{q \in T} \colon A_s \to \mathbb F_2^k`$, $`v = \mathrm{rank}\, \varphi`$, $`N = \varphi(A_s)^\perp \subset \mathbb F_2^k`$ for the standard dot product, so $`\dim N = k - v`$. For $`y \in N`$ with support $`\sigma`$, $`x_y`$ is a class of $`H^1(G_{\{2,d\} \cup \sigma}, V)`$ with the conditions of $`A_s`$ at 2 and $`d`$, none at $`\sigma`$, and $`\lambda_q(x_y) = y_q`$. Let $`\Phi`$ have the rows $`\varphi(a_j)`$ for a basis $`a_j`$ of $`A_s`$, and $`X`$ the rows $`u(x_y) = (u_q(x_y))_{q \in T}`$ for $`y`$ in a basis of $`N`$.
+
+**Theorem (261).** For every $`k \ge 1`$, every $`T`$ and every $`D`$ of the $`T`$-family:
+
+1. $`\mathrm{Sel}_2(E^{(D)})`$ is one subgroup $`G_T \subset H^1(\mathbb Q, V)`$ that depends on $`(d, T)`$ only.
+2. $`x_y`$ exists, and is unique modulo $`A_s`$, for every $`y \in N`$.
+3. With $`M = \binom{\Phi}{X}`$,
+
+```math
+\dim \mathrm{Sel}_2(E^{(D)}) = a - v + k - \mathrm{rank}_{\mathbb F_2} M .
+```
+
+4. Modulo the row space of $`\Phi`$ the rows of $`X`$ are the Gram matrix $`C(y, y') = \sum_{q \in \mathrm{supp}\, y'} u_q(x_y)`$ of a symmetric form on $`N`$, which is alternating. So $`\mathrm{rank}\, M = v + \mathrm{rank}\, C`$, $`\mathrm{rank}\, C`$ is even, and
+
+```math
+\dim \mathrm{Sel}_2(E^{(D)}) = a - v + \mathrm{corank}\, C \equiv a + k \pmod 2 .
+```
+
+5. $`a = 1`$ for $`k`$ odd. For $`k`$ even, $`a = 0`$ at $`d = 11, 19, 67`$ and $`a = 2`$ at $`d = 43, 163`$.
+
+**Where $`v = 0`$:** $`N = \mathbb F_2^k`$, $`x_y`$ for $`y = e_i`$ is the class $`x^{(q_i)}`$ of (258) (ramified at $`q_i`$ only), and $`C = (c(q_i, q_j))`$ is the symmetric $`k \times k`$ matrix with zero diagonal of (258): $`\dim \mathrm{Sel}_2 = a + \mathrm{corank}\, C`$.
+
+**Where $`v \gt 0`$:** the primes with $`\varphi_q = 0`$ give $`y = e_q`$. The other vectors of a basis of $`N`$ are supported on circuits: sets $`\sigma`$ of primes with $`\varphi_\sigma`$ of rank $`|\sigma| - 1`$ (RREF of $`\Phi`$ gives one per free column). For $`a = 1`$ these are the pairs $`\{q, q'\}`$ with $`\varphi_q = \varphi_{q'} = 1`$, and for $`a = 2`$ they are pairs with $`\varphi_q = \varphi_{q'} \ne 0` and triples with $`\varphi_q + \varphi_{q'} + \varphi_{q''} = 0`$, all three nonzero. The entries are the symbols $`u_{q''}(x_\sigma)`$ of the class $`x_\sigma`$ at the other primes, and its diagonal terms $`u_q(x_\sigma)`$ at $`q \in \sigma`$.
+
+**Cases.**
+
+| | $`k = 1`$ (257) | $`k = 2`$ (258) |
+|---|---|---|
+| $`a`$ | 1 | 0 at 11, 19, 67; 2 at 43, 163 |
+| $`v = k`$ | $`1 - 1 + 1 - 1 = 0`$ ($`\varphi_q(\xi_E) = 1`$) | $`a = 2`$: $`N = 0`$, $`M = \Phi`$ of rank 2, dimension $`0`$ |
+| $`v = k - 1`$ | | $`a = 2`$: $`N`$ a line, $`C = 0`$ (alternating), dimension $`2 - 1 + 1 = 2`$ |
+| $`v = 0`$ | $`C = (0)`$, dimension $`1 + 1 = 2`$ ($`\varphi_q(\xi_E) = 0`$) | $`C = \bigl(\begin{smallmatrix} 0 & c \\ c & 0 \end{smallmatrix}\bigr)`$: dimension $`a + 2`$ if $`c = 0`$, $`a`$ if $`c = 1`$ |
+
+These are the statements of (257) and the table of (258). The case $`k = 3`$ has $`a = 1`$ and $`v \le 1`$: $`v = 0`$ gives $`1 + \mathrm{corank}\, C \in \{2, 4\}`$ with $`C`$ a $`3 \times 3`$ alternating matrix, $`v = 1`$ gives $`\mathrm{corank}\, C \in \{0, 2\}`$ with $`C`$ on the plane $`N = \varphi(\xi_E)^\perp`$, which is the single bit $`C(y_1, y_2)`$.
+
+## Step 1: the Selmer group is a subgroup of $`H^1(G_S, V)`$
+
+As in Step 1 of [inert-257.md](inert-257.md): at $`p \mid n`$, $`V^{G_p} = 0`$, so $`H^1(\mathbb Q_p, V) = 0`$; at $`p \notin S`$, $`p \nmid n`$, $`H^1_f = H^1_{\mathrm{ur}}`$ (MR Lemma 2.2(ii)); at $`\infty`$, $`H^1(\mathbb R, V) = 0`$. So
+
+```math
+\mathrm{Sel}_2(E^{(D)}) = \{x \in H^1(G_S, V) : x_2 \in \lambda_2(D),\ x_d \in \lambda_d(D),\ x_{q} \in \ell_{q}(D)\ (q \in T)\}.
+```
+
+- **At $`d`$.** $`(-1/d) = -1`$, $`(q/d) = -1`$ for $`q \in T`$ (inert in $`K`$, and $`(q/d) = (-d/q)`$ as $`d \equiv 3 \pmod 4`$), $`(p/d) = 1`$ for $`p \mid n`$. So $`(D/d) = (-1)(-1)^k = (-1)^{k+1} = s`$: $`D`$ is a square at $`d`$ for $`k`$ odd and a nonsquare for $`k`$ even, and $`\lambda_d(D) = \lambda_d^{s}`$.
+- **At 2.** $`D`$ lies in one of the four unit classes of $`\mathbb Q_2^\times / \square`$ (for $`D = -m`$ odd, $`m \equiv 3, 7 \pmod 8`$, and for $`D = -4m'`$, $`m' \equiv 1, 5 \pmod 8`$). The script finds $`\lambda_2(D) = \lambda_2`$ in all four ($`D = -3, -7, -4, -20`$), as in Step 2 of (257).
+- **At $`q \in T`$.** $`q \,\|\, D`$, and by Step 3 of (257) $`\ell_q(D)`$ is one line $`\ell_q`$, the same for both ramified classes of $`D`$ at $`q`$.
+
+So $`\mathrm{Sel}_2(E^{(D)}) = G_T := \{x \in H^1(G_S, V) : x_2 \in \lambda_2,\ x_d \in \lambda_d^s,\ x_q \in \ell_q\ (q \in T)\}`$ depends on $`(d, T)`$ only. This is claim 1.
+
+## Step 2: the base group (finite)
+
+The script finds, with the class group of $`L`$ trivial and certified by `bnfcertify`, $`|W| = 8`$, the lines $`\lambda_2`$ (the image of $`E^{(D)}(\mathbb Q_2)/2`$ is the line of $`E`$ for the four classes of $`D`$), $`\lambda_d^{\pm}`$ (dimension 1, from $`\dim E(\mathbb Q_d)[2] = 1`$, MR Lemma 2.2(i)), and
+
+| $`d`$ | 11 | 19 | 43 | 67 | 163 |
+|---|---|---|---|---|---|
+| $`a`$, $`k`$ odd, $`A_+ = \langle \xi_E \rangle`$ | 1 | 1 | 1 | 1 | 1 |
+| $`a`$, $`k`$ even, $`A_- = A^-`$ | 0 | 0 | 2 | 0 | 2 |
+
+This is claim 5. The sampled points give the images exactly, as the dimensions are known (Step 2 of (257)).
+
+## Step 3: the lines at $`q`$ in coordinates
+
+Let $`q \in T`$. $`\mathrm{Frob}_q`$ is a transposition of $`V`$, so $`H^1(\mathbb Q_q, V)`$ has dimension $`h^0 + h^2 = 1 + 1 = 2`$ (Euler characteristic, local duality). The map $`(\lambda_q, \mu_q) \colon H^1(\mathbb Q_q, V) \to \mathbb F_2^2`$ is an isomorphism: if both vanish then $`x_1`$ has even valuation and is a square unit, and as $`x_1 N(x_2)`$ is a square, $`N(x_2)`$ is a square, so the unit part of $`x_2`$ is a square in $`\mathbb F_{q^2}`$ ($`N \colon \mathbb F_{q^2}^\times \to \mathbb F_q^\times`$ is $`u \mapsto u^{q+1}`$, a square exactly for squares), and the valuation of $`x_2`$ is even by $`\lambda_q = 0`$. So the map is injective, hence bijective. Then:
+
+- $`H^1_{\mathrm{ur}}(\mathbb Q_q, V) = \{\lambda_q = 0\} = \{0, u_q\}`$ with $`\mu_q(u_q) = 1`$.
+- $`\ell_q = \{0, e_q\}`$ with $`\lambda_q(e_q) = 1`$ and $`\mu_q(e_q) = m_q`$. By Step 3(b) and (c) of (257), $`\ell_q = \langle \delta_D(T_0) \rangle`$ for the point $`T_0 = (D\theta_1, 0)`$ of order 2 over $`\mathbb Q_q`$, with $`\delta_D(T_0) = x - D\theta = D(\theta_1 - \theta_2) \in \mathbb Q_{q^2}^\times`$ at $`\mathfrak q_2`$. With $`D = q w`$, $`w \in \mathbb Z_q^\times`$, and $`\beta = \theta_1 - \theta_2`$ a $`q`$-unit up to a square ($`E`$ has good reduction at $`q`$, the roots of the cubic of a model good at $`q`$ are distinct mod $`q`$, and the short model differs by a square), $`\lambda_q = 1`$ and $`\mu_q = \chi_{\mathbb F_{q^2}}(w \beta) = \chi_{\mathbb F_{q^2}}(\beta)`$, as $`w \in \mathbb F_q^\times`$ is a square in $`\mathbb F_{q^2}`$. And $`\chi_{\mathbb F_{q^2}}(\beta) = \chi_{\mathbb F_q}(N(\beta)) = \chi_{\mathbb F_q}(f'(\theta_1))`$, since $`N(\beta) = (\theta_1 - \theta_2)(\theta_1 - \theta_3) = f'(\theta_1)`$. So $`\mu_q(e_q) = m_q`$ for every $`D`$.
+
+In these coordinates $`x \in H^1(\mathbb Q_q, V)`$ is $`\lambda_q(x)\, e_q + u_q(x)\, u_q`$, where $`u_q(x) = \mu_q(x) + m_q \lambda_q(x)`$ is the coordinate in the unramified line along $`\ell_q`$ (the notation $`u_q`$ for both the vector and the coordinate is kept). Hence
+
+```math
+x_q \in \ell_q \iff u_q(x) = 0, \qquad x_q \in H^1_{\mathrm{ur}} \iff \lambda_q(x) = 0 .
+```
+
+The script checks, at every inert $`q \le 100`$ and the five $`d`$, that the image of $`E^{(D)}(\mathbb Q_q)/2`$ for $`D = q`$ and $`q \varepsilon`$ is one line with $`\lambda_q = 1`$, $`\mu_q = m_q`$, and that the image for $`D = 1`$ and $`\varepsilon`$ has $`\lambda_q = 0`$, $`\mu_q = 1`$. It also checks that $`\varphi_q(\xi_E) = 0`$ exactly where $`P_E \in 2E(\mathbb F_q)`$ (Step 3(d) of (257)).
+
+## Step 4: the comparison and the relaxed group
+
+Let $`p_1`$ be a prime inert in $`L`$ with $`p_1 \equiv (-1)^k q_1 \cdots q_k \pmod 8`$ and $`p_1 \nmid 2 d n \prod q_i`$. It exists by Chebotarev, as $`M \cap \mathbb Q(\zeta_8) = \mathbb Q`$ (Step 4 of (257)). Put
+
+```math
+q' = (-1)^k p_1 q_1 \cdots q_k, \qquad F = \mathbb Q(\sqrt{q'}), \qquad D_0 = D q' \sim s\, n\, p_1, \qquad E_0 = E^{(D_0)}, \qquad E_0^F \cong E^{(D)} .
+```
+
+$`D_0`$ and $`D`$ have the same class at 2 and at $`d`$. Where each place stands in MR Lemmas 2.10 and 2.11, for $`E_0`$ and $`F`$:
+
+| place $`v`$ | $`k`$ odd ($`q' \lt 0`$, $`F`$ imaginary) | $`k`$ even ($`q' \gt 0`$, $`F`$ real) | $`\delta_v`$ |
+|---|---|---|---|
+| 2 | $`q' \equiv 1 \pmod 8`$, splits: 2.10(i) | same | 0 |
+| $`d`$ | $`(q'/d) = (-1)^k \prod (q_i/d)\,(p_1/d) = (-1)^k (-1)^k \cdot 1 = 1`$, splits: (i) | same | 0 |
+| $`\infty`$ | ramified, $`\Delta_{E_0} \lt 0`$ ($`L`$ has one real place): (iv) | splits: (i) | 0 |
+| $`p_1`$ | ramified, $`E_0(\mathbb Q_{p_1})[2] = V^{G_{p_1}} = 0`$: (ii) | same | 0 |
+| $`p \mid n`$ | unramified, $`E_0(\mathbb Q_p)[2] = 0`$: (ii) | same | 0 |
+| $`q \in T`$ | good reduction, $`F`$ ramified: 2.11, $`H^1_f(E_0) \cap H^1_f(E_0^F) = 0`$ | same | $`\dim E_0(\mathbb Q_q)[2] = 1`$ |
+| any other $`v`$ | good reduction, $`F`$ unramified: (v) | same | 0 |
+
+($`(p_1/d) = (-d/p_1) = 1`$ as $`p_1`$ splits in $`K`$.) The set of MR Proposition 3.3 is $`T`$, and $`t = k`$. The hypotheses of Proposition 3.3 fail at $`p_1`$ (additive reduction, $`F`$ ramified), but its proof uses them only through 2.10 off $`T`$ and 2.11 on $`T`$, which the table gives. $`\mathrm{Sel}_2(E_0)`$: a class is unramified at $`T`$, trivial at $`p \mid n p_1`$, and has the conditions of $`E_0`$ at 2 and $`d`$, which are those of $`A_s`$. So $`\mathrm{Sel}_2(E_0) = A_s`$.
+
+Let $`S^T`$, $`S_T`$ be the relaxed and strict groups of $`E_0`$ at $`T`$ (MR Definition 3.1). Then $`S^T = \{x \in H^1(G_S, V) : x_2 \in \lambda_2,\ x_d \in \lambda_d^s\}`$, $`G_T \subset S^T`$, and $`S_T = \ker \varphi \subset A_s`$: a class with $`x_q = 0`$ at every $`q \in T`$ is unramified there and lies in $`A_s`$, with $`\mu_q = \varphi_q = 0`$. By MR Lemma 3.2,
+
+```math
+\dim S^T = \dim S_T + \sum_{q \in T} \dim H^1_f(\mathbb Q_q, E_0) = (a - v) + k .
+```
+
+Kramer's theorem (MR Theorem 2.7) with the table gives $`d_2(E^{(D)}) \equiv d_2(E_0) + k = a + k \pmod 2`$, and Proposition 3.3 gives $`d_2(E^{(D)}) = a - v + d'`$, $`0 \le d' \le k - v`$, $`d' \equiv k - v \pmod 2`$.
+
+**The same for a subset.** For $`\sigma \subseteq T`$ and the same parity $`s`$, the whole step holds with $`\sigma`$ in place of $`T`$: take $`q' = (-1)^{|\sigma|} p_1 \prod_{q \in \sigma} q`$ with $`p_1 \equiv (-1)^{|\sigma|} \prod_\sigma q \pmod 8`$, $`D_0 = s\, n\, p_1`$, and the target twist $`E^{(D_\sigma)}`$, $`D_\sigma = s (-1)^{|\sigma|} n \prod_\sigma q`$ (odd, so one of the four unit classes at 2), a nonsquare or square at $`d`$ as $`s`$ says since $`(D_\sigma/d) = s (-1)^{|\sigma|} (-1)^{|\sigma|} = s`$. The table is the same with $`\sigma`$ for $`T`$. So $`\dim S^\sigma = a - v_\sigma + |\sigma|`$ and $`d_2(E^{(D_\sigma)}) \equiv a + |\sigma| \pmod 2`$ where $`v_\sigma = \mathrm{rank}\, \varphi_\sigma`$, and $`\mathrm{Sel}_2(E^{(D_\sigma)}) = \{x \in S^\sigma : u_q(x) = 0\ (q \in \sigma)\}`$.
+
+## Step 5: reciprocity
+
+Let $`\langle\ ,\ \rangle_v`$ be the pairing on $`H^1(\mathbb Q_v, V)`$ from the cup product and the Weil pairing $`V \times V \to \mu_2`$ (the unique nondegenerate alternating form on $`V`$, the same for every twist), with values in $`H^2(\mathbb Q_v, \mu_2) = \frac12 \mathbb Z / \mathbb Z`$. It is symmetric and nondegenerate (Tate local duality). For every elliptic curve $`E'/\mathbb Q`$ with $`E'[2] = V`$ the group $`H^1_f(\mathbb Q_v, E')`$ is its own annihilator for it (PR Proposition 4.10, with $`A = E'`$ and $`\lambda = [2]`$, Example 4.17; the proof is Tate local duality).
+
+- At $`q \in T`$ the lines $`H^1_{\mathrm{ur}} = H^1_f(\mathbb Q_q, E_0)`$ and $`\ell_q = H^1_f(\mathbb Q_q, E^{(D)})`$ are isotropic and distinct (Step 3), so $`H^1(\mathbb Q_q, V) = \ell_q \oplus H^1_{\mathrm{ur}}`$ is a hyperbolic plane with $`\langle e_q, u_q \rangle = 1`$: if $`\langle e_q, u_q \rangle = 0`$ then $`e_q`$ would be in $`(H^1_{\mathrm{ur}})^\perp = H^1_{\mathrm{ur}}`$. In coordinates, for $`x = \lambda e_q + u\, u_q`$ and $`x' = \lambda' e_q + u'\, u_q`$,
+
+```math
+\langle x, x' \rangle_q = \lambda u' + u \lambda' .
+```
+
+- Global classes $`x, x' \in S^T`$ satisfy $`\sum_v \langle x_v, x'_v \rangle_v = 0`$ (the exact sequence $`0 \to \mathrm{Br}(\mathbb Q) \to \oplus_v \mathrm{Br}(\mathbb Q_v) \to \mathbb Q / \mathbb Z \to 0`$, as in the proof of PR Theorem 4.13(a)). At $`v \notin T`$ both classes lie in $`H^1_f(\mathbb Q_v, E_0)`$ (at 2 and $`d`$ by the definition of $`S^T`$, at $`p \mid n p_1`$ both vanish, at other $`v`$ both are unramified, at $`\infty`$ the group is 0), and the term is 0. So
+
+```math
+\sum_{q \in T} \bigl( \lambda_q(x)\, u_q(x') + u_q(x)\, \lambda_q(x') \bigr) = 0 \quad (x, x' \in S^T). \tag{R}
+```
+
+**Claim 2.** The map $`\lambda = (\lambda_q)_{q \in T} \colon S^T \to \mathbb F_2^k`$ has kernel $`A_s`$ (a class unramified at $`T`$ lies in $`W`$ with the conditions at 2 and $`d`$) and image $`N`$. Indeed, for $`a \in A_s`$, $`u_q(a) = \varphi_q(a)`$, and (R) with $`x' = a`$ gives $`\varphi(a) \cdot \lambda(x) = 0`$. So the image lies in $`N`$, and its dimension is $`\dim S^T - a = k - v = \dim N`$ (Step 4). So $`\lambda(S^T) = N`$: $`x_y`$ exists for every $`y \in N`$ and is unique modulo $`\ker \lambda = A_s`$, and $`S^T = A_s \oplus \langle x_{y_1}, \dots, x_{y_{k-v}} \rangle`$ for a basis $`y_b`$ of $`N`$.
+
+## Step 6: the dimension
+
+$`G_T = \{x \in S^T : u(x) = 0\}`$ (Step 3, and $`G_T \subset S^T`$). So $`\dim G_T = \dim S^T - \mathrm{rank}(u|_{S^T})`$. The map $`u`$ on the basis $`a_j`$, $`x_{y_b}`$ of $`S^T`$ has the rows of $`M`$ (for $`a_j`$, $`u(a_j) = \varphi(a_j)`$). Hence
+
+```math
+\dim G_T = (a - v + k) - \mathrm{rank}\, M . \qquad \text{(claim 3)}
+```
+
+## Step 7: the matrix is the Gram matrix of an alternating form
+
+Let $`\Lambda = \mathrm{loc}_T(S^T) \subset \mathcal H = \oplus_{q \in T} H^1(\mathbb Q_q, V)`$, with $`\mathcal L_\ell = \oplus \ell_q`$ and $`\mathcal L_{\mathrm{ur}} = \oplus H^1_{\mathrm{ur}}`$. $`\mathcal H`$ has dimension $`2k`$ with the nondegenerate sum of the local pairings, and $`\mathcal L_\ell`$, $`\mathcal L_{\mathrm{ur}}`$ are transverse maximal isotropic subspaces. $`\Lambda \cong S^T / S_T`$ has dimension $`k`$ (Step 4) and is isotropic by (R). So **$`\Lambda`$ is a maximal isotropic subspace, and**
+
+```math
+\mathrm{Sel}_2(E^{(D)}) / S_T \cong \Lambda \cap \mathcal L_\ell, \qquad \mathrm{Sel}_2(E_0) / S_T \cong \Lambda \cap \mathcal L_{\mathrm{ur}} \quad (\dim = v),
+```
+
+the first because $`G_T = \{x \in S^T : \mathrm{loc}_T x \in \mathcal L_\ell\}`$ and the second because a class of $`S^T`$ with $`\mathrm{loc}_T x \in \mathcal L_{\mathrm{ur}}`$ is in $`A_s`$. This is the form of PR Theorem 4.13 and Remark 4.14 at the places of $`T`$: the Selmer group is the intersection of two maximal isotropic subspaces of a hyperbolic space of dimension $`2k`$, with the other places absorbed into $`\Lambda`$. (PR's quadratic form is not used below.)
+
+**Symmetry.** For $`y, y' \in N`$, $`C(y, y') = \sum_{q \in \mathrm{supp}\, y'} u_q(x_y) = \sum_q u_q(x_y) \lambda_q(x_{y'})`$. By (R), $`C(y, y') + C(y', y) = 0`$. A change of $`x_y`$ by $`a \in A_s`$ changes $`C(y, \cdot)`$ by $`\varphi(a) \cdot y' = 0`$. So $`C`$ is a well-defined symmetric form on $`N`$, and the rows of $`X`$, taken modulo the row space of $`\Phi`$ ($`= \varphi(A_s) = N^\perp`$), are its Gram matrix: the row space of $`M`$ is $`N^\perp + \{C(y, \cdot)\}`$, and $`\mathrm{rank}\, M = v + \mathrm{rank}\, C`$.
+
+**Zero diagonal.** Take $`y`$ supported on a circuit $`\sigma`$ ($`v_\sigma = |\sigma| - 1`$, so $`N_\sigma = \varphi_\sigma(A_s)^\perp = \langle 1_\sigma \rangle`$). By Step 4 for the subset $`\sigma`$, $`d_2(E^{(D_\sigma)}) = a - v_\sigma + \dim \ker C_\sigma \equiv a + |\sigma| \pmod 2`$, where $`C_\sigma`$ is the form of Step 7 for $`\sigma`$ on the line $`N_\sigma`$, and $`C_\sigma(1_\sigma, 1_\sigma) = C(y, y) = \sum_{q \in \sigma} u_q(x_y)`$. So $`\dim \ker C_\sigma \equiv |\sigma| - v_\sigma = 1`$: $`C_\sigma = 0`$ and $`C(y, y) = 0`$. A basis of $`N`$ from the reduced echelon form of $`\Phi`$ consists of such vectors (the vector of a free column $`f`$ is supported on $`f`$ and the pivot columns whose rows contain $`f`$, and these pivot columns are independent), and $`y \mapsto C(y, y)`$ is additive in characteristic 2 for a symmetric form. So $`C(y, y) = 0`$ for all $`y \in N`$: **$`C`$ is alternating, its rank is even, and** $`\dim G_T = a - v + \mathrm{corank}\, C \equiv a - v + (k - v) \equiv a + k \pmod 2`$. This is claim 4, and agrees with Kramer's parity of Step 4.
+
+**The cases.** $`v = 0`$: $`N = \mathbb F_2^k`$, $`y = e_i`$ has $`\sigma = \{q_i\}`$, $`x_{e_i} = x^{(q_i)}`$, and $`C_{ij} = u_{q_j}(x^{(q_i)}) = \mu_{q_j}(x^{(q_i)}) = c(q_i, q_j)`$ for $`i \ne j`$ (the class is unramified at $`q_j`$), the symbol of (258). $`C_{ii} = 0`$ is the statement that all of $`S^{(q_i)}`$ lies in $`\ell_{q_i}`$ (Step 4 of (258)). The table of Statement follows by evaluating $`a - v + k - \mathrm{rank}\, M`$. $`\square`$
+
+## Step 8: rank 0 and the central value
+
+**Corollary.** If $`\dim \mathrm{Sel}_2(E^{(-m)}) = 0`$ (by the theorem: $`a = v`$ and $`C = 0`$ on $`N = 0`$, that is $`v = k`$ and $`a = k`$, or $`\mathrm{corank}\, C = 0`$ with $`a = v`$), then $`L(E^{(-m)}, 1) \ne 0`$.
+
+*Proof.* $`E(\mathbb Q)/2 \subset \mathrm{Sel}_2 = 0`$ gives rank 0, and $`Ш[2] = 0`$ gives $`Ш[2^\infty] = 0`$ (a nonzero 2-primary torsion group has an element of order 2). In $`0 \to E(\mathbb Q) \otimes \mathbb Q_2 / \mathbb Z_2 \to \mathrm{Sel}_{2^\infty} \to Ш[2^\infty] \to 0`$ both ends vanish, so $`\mathrm{corank}_{\mathbb Z_2} \mathrm{Sel}_{2^\infty}(E^{(-m)}/\mathbb Q) = 0`$. $`E^{(-m)}`$ has CM by an order of $`K`$. BT Theorem 1.1 with $`p = 2`$ gives $`\mathrm{ord}_{s=1} L(s, E^{(-m)}) = 0`$. $`\square`$
+
+By the theorem, $`\dim \mathrm{Sel}_2 = 0`$ needs $`a - v = 0`$ and $`C = 0`$-corank 0, so $`v = a`$ and $`C`$ invertible on $`N`$: for $`k`$ odd, $`a = v = 1`$ and $`C`$ invertible on the $`(k-1)`$-dimensional $`N`$; for $`k`$ even at $`d = 11, 19, 67`$, $`C`$ invertible of size $`k`$; at $`d = 43, 163`$, $`v = 2`$ and $`C`$ invertible on $`N`$ of dimension $`k - 2`$.
+
+*Not claimed:* the BSD quotient of the corollary. Its oddness is data (see the check).
+
+## The check
+
+[inert_261.py](../laws/inert_261.py) (output [inert_261.txt](../results/inert_261.txt)):
+
+| step | what it computes |
+|---|---|
+| arith | the class group of $`L`$ (trivial, certified), $`\mathrm{Gal}(M/\mathbb Q) = S_3`$, every inert $`q`$ is $`\mathfrak q_1 \mathfrak q_2`$ (degrees 1, 2), the least prime inert in $`L`$ in each class mod 8 |
+| base | $`a`$ for both parities, $`\xi_E`$; the lines at $`q`$ in the coordinates $`(\lambda_q, \mu_q)`$ for $`D = q, q\varepsilon, 1, \varepsilon`$; $`\varphi_q(\xi_E) = 0 \iff P_E \in 2E(\mathbb F_q)`$ |
+| gens | $`L(S, 2) = \mathbb F_2^g`$ from $`-1`$, the fundamental unit and a generator of each prime of $`L`$ over 2, $`d`$ and each $`q`$; the norm, the image modulo the lines at 2 and $`d`$, and $`(\lambda_q, \mu_q)`$ are linear functionals |
+| law | $`G_T`$ as the kernel of $`u`$ on $`S^T`$ ("direct"), and $`a - v + k - \mathrm{rank}\, M`$ from the classes $`x_\sigma`$ of the subsets $`\sigma`$ ("law"); asserts that $`C`$ is symmetric with zero diagonal |
+| check | `ellrank`, $`r_2 + s`$, at the twist by $`-m`$ for the sets of $`k`$ primes $`q \le 100`$, at $`n = 1`$ and at $`n \ne 1`$ |
+
+RESULTS_PLACEHOLDER
+
+## What the proof rests on
+
+- MR Theorem 2.7 (Kramer), Lemmas 2.2, 2.10, 2.11 and 3.2 and the argument of Proposition 3.3, read. Kramer's theorem and Mazur's Corollaries 4.4 and 4.6 (under 2.10(v) and 2.11) are cited through MR and not read.
+- PR Proposition 4.10 (the images of local Kummer maps are maximal isotropic) and the reciprocity of the Brauer group as used in the proof of PR Theorem 4.13(a), read. Local duality and the Euler characteristic formula (Steps 3 and 5), and Chebotarev (Step 4): standard, not re-read.
+- BT Theorem 1.1 for the Corollary of Step 8.
+- Steps 1 and 3 of [inert-257.md](inert-257.md) for the lines at 2 and $`q`$.
+- The finite steps of the script: the class group of $`L`$, $`W`$, the lines at 2 and $`d`$, $`a`$, $`m_q`$ and $`\varphi_q`$ per $`q`$; the linear algebra over $`\mathbb F_2`$.
+- Data only: the comparisons with `ellrank` (ranges above), the statistics and the BSD quotients.

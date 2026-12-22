@@ -628,3 +628,173 @@ def stats_d(d, Qs, nsample, mc, ks):
         lines, Z, c = stats_c(en, s, (2, 3, 4), mc)
         for ln in lines:
             print(f"stats c, d = {d}, {ln}", flush=True)
+
+
+def app_init(d, mem):
+    pari = cypari2.Pari()
+    pari.allocatemem(mem)
+    E = pari.ellinit(CURVES[d])
+    _st.update(pari=pari, E=E, d=d)
+
+
+def app_job(args):
+    """L(E^(−m), 1), the quotient L / bsd, and √(dm) L / Ω as a rational"""
+    m, = args
+    pari, E, d = _st["pari"], _st["E"], _st["d"]
+    Em = pari.ellminimalmodel(pari.ellinit(pari.elltwist(E, -m)))
+    L = pari.ellL1(Em, 0)
+    q = L / pari.ellbsd(Em)
+    R = pari.sqrt(d * m) * L / E.omega()[0]
+    r = pari.bestappr(R, 10 ** 8)
+    ok = abs(float(R - r)) < 1e-12 * max(1.0, abs(float(R)))
+    qi = int(pari.round(q))
+    return m, float(L), qi, abs(float(q - qi)) < 1e-8 * max(1.0, abs(float(q))), int(pari.valuation(r, 2)) if r else None, \
+        ok, str(r)
+
+
+def application(d, Q, per, workers, bound=10 ** 5):
+    pari = cypari2.Pari()
+    pari.allocatemem(10 ** 9)
+    pool = inert_primes(pari, d, Q)
+    en = Engine(pari, d, pool)
+    from inert_256_fit import cell_prime_table
+    _, cell = cell_prime_table(pari, en.E, d, 400)
+    cell = sorted(cell)
+    rng = random.Random(d + 7)
+    picks = {}
+    for k in (1, 2, 3, 4):
+        s = 1 if k % 2 else -1
+        by = {0: [], 2: []}
+        for T in itertools.combinations(pool, k):
+            if prod(T) > bound:
+                continue
+            dm = len(en.sel(T, s))
+            if dm in by:
+                by[dm].append(T)
+        for dm, lst in by.items():
+            rng.shuffle(lst)
+            for T in lst[:per[dm]]:
+                n = 1
+                if rng.random() < 0.4:
+                    ps = [p for p in cell if p not in T and fund(prod(T) * p) <= bound]
+                    if ps:
+                        n = rng.choice(ps)
+                m = fund(prod(T) * n)
+                if m <= bound:
+                    picks[m] = (k, dm, T, n)
+    t0 = time.time()
+    with get_context("spawn").Pool(workers, initializer=app_init, initargs=(d, 5 * 10 ** 8)) as wp:
+        res = wp.map(app_job, [(m,) for m in sorted(picks)], chunksize=1)
+    rows = {}
+    for m, L, qi, isint, v2, ok, r in res:
+        k, dm, T, n = picks[m]
+        rows.setdefault((k, dm), []).append((m, L, qi, isint, v2, ok, r))
+    out = {}
+    for (k, dm), lst in sorted(rows.items()):
+        odd = sum(1 for x in lst if x[3] and x[2] % 2 == 1)
+        nz = sum(1 for x in lst if x[1] > 1e-20)
+        vals = {}
+        for x in lst:
+            vals[x[4]] = vals.get(x[4], 0) + 1
+        out[k, dm] = (len(lst), nz, odd, vals, all(x[5] for x in lst))
+        print(f"application, d = {d}, k = {k}, dim Sel_2 = {dm}: {len(lst)} twists with m ≤ {bound}, "
+              f"largest m {max(x[0] for x in lst)}; L(E^(−m), 1) ≠ 0 at {nz}; L / bsd an odd integer at {odd}; "
+              f"v₂(√(dm) L / Ω) counts {sorted(vals.items(), key=str)}; √(dm) L / Ω rational at "
+              f"{sum(1 for x in lst if x[5])} of {len(lst)}", flush=True)
+        if dm == 0:
+            assert nz == len(lst) and odd == len(lst) and len(vals) >= 1
+        else:
+            assert odd < len(lst)
+    print(f"application, d = {d}: {len(picks)} twists, {time.time() - t0:.0f} s", flush=True)
+    return out
+
+
+def stretch(d, Q, perms=200, seed=3):
+    """c(q, q') against symmetric features of (q, q') and against its residue classes"""
+    pari = cypari2.Pari()
+    pari.allocatemem(10 ** 9)
+    pool = inert_primes(pari, d, Q)
+    en = Engine(pari, d, pool)
+    P = pari.ellrank(en.E)[3][0]
+    g = {q: int(in_2e(pari, d, P, q)) for q in pool}
+    rs = np.random.RandomState(seed)
+    for s in (-1, 1):
+        Z, c = cmatrix(en, s)
+        pairs = [(q, q2) for q, q2 in itertools.combinations(Z, 2)]
+        if len(pairs) < 60:
+            print(f"stretch, d = {d}, parity {'odd' if s == 1 else 'even'}: only {len(pairs)} pairs", flush=True)
+            continue
+        y = np.array([c[p] for p in pairs], dtype=np.int64)
+        kro = lambda a, b: int(pari.kronecker(a, b))
+        bits = {"m": lambda q: en.m[q], "q%4": lambda q: int(q % 4 == 3), "(2/q)": lambda q: int(kro(2, q) == -1),
+                "(3/q)": lambda q: int(kro(3, q) == -1), "(5/q)": lambda q: int(kro(5, q) == -1),
+                "g": lambda q: g[q]}
+        feats = {"(q*/q')": np.array([int(kro((-1) ** ((q - 1) // 2) * q, q2) == -1) for q, q2 in pairs])}
+        for nm, f in bits.items():
+            feats[f"{nm}+{nm}'"] = np.array([f(q) ^ f(q2) for q, q2 in pairs])
+            feats[f"{nm}·{nm}'"] = np.array([f(q) & f(q2) for q, q2 in pairs])
+        names = list(feats)
+        mat = np.array([feats[n] for n in names] + [np.ones(len(pairs), dtype=np.int64)], dtype=bool)
+        combos = np.zeros((1, len(pairs)), dtype=bool)
+        for f in mat:
+            combos = np.vstack([combos, combos ^ f])
+
+        def best_agree(yy):
+            ag = (combos == yy.astype(bool)).mean(axis=1)
+            ag = np.maximum(ag, 1 - ag)
+            return float(ag.max()), int(ag.argmax())
+
+        best = best_agree(y)
+        null = [best_agree(rs.permutation(y))[0] for _ in range(20)]
+        best = (best[0], best[1])
+        used = [(names + ["1"])[j] for j in range(len(mat)) if best[1] >> j & 1]
+        single = {n: max(np.mean(feats[n] == y), np.mean(feats[n] != y)) for n in names}
+        top = sorted(single.items(), key=lambda kv: -kv[1])[:3]
+        print(f"stretch, d = {d}, parity {'odd' if s == 1 else 'even'}: {len(pairs)} pairs of Z, c = 1 at "
+              f"{y.mean():.3f}; best F₂-combination of {len(names)} symmetric features agrees at {best[0]:.3f} ({used}), "
+              f"permuted labels {np.mean(null):.3f} ± {np.std(null):.3f}; "
+              f"best single features " + ", ".join(f"{n} {v:.3f}" for n, v in top), flush=True)
+        for mu in (3, 4, 5, 7, 8, 12, 16, 24, 32, d, 4 * d, 8 * d):
+            grp = {}
+            for (q, q2), yy in zip(pairs, y):
+                key = tuple(sorted((q % mu, q2 % mu)))
+                grp.setdefault(key, [0, 0])[yy] += 1
+            pur = sum(max(v) for v in grp.values()) / len(pairs)
+            nul = []
+            for _ in range(perms):
+                yp = rs.permutation(y)
+                gg = {}
+                for (q, q2), yy in zip(pairs, yp):
+                    gg.setdefault(tuple(sorted((q % mu, q2 % mu))), [0, 0])[yy] += 1
+                nul.append(sum(max(v) for v in gg.values()) / len(pairs))
+            z = (pur - np.mean(nul)) / max(np.std(nul), 1e-9)
+            if mu in (4, 8, 24, d, 8 * d):
+                print(f"stretch, d = {d}, parity {'odd' if s == 1 else 'even'}: classes of (q, q') mod {mu}: {len(grp)} "
+                      f"classes, purity {pur:.3f}, permuted {np.mean(nul):.3f} ± {np.std(nul):.3f}, z = {z:+.1f}",
+                      flush=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--step", choices=("check", "stats", "app", "stretch"), default="check")
+    ap.add_argument("--d", type=int, nargs="*", default=list(DS))
+    ap.add_argument("--k", type=int, nargs="*", default=[1, 2, 3, 4, 5, 6])
+    ap.add_argument("--Q", type=int, default=100)
+    ap.add_argument("--nsample", type=int, default=1500)
+    ap.add_argument("--workers", type=int, default=4)
+    a = ap.parse_args()
+    t0 = time.time()
+    for d in a.d:
+        if a.step == "check":
+            run_d(d, a.k, a.Q, a.workers, t0, a.nsample)
+        elif a.step == "stats":
+            stats_d(d, a.Q, a.nsample, 200, [k for k in a.k if k in (3, 4)])
+        elif a.step == "app":
+            application(d, a.Q, {0: 20, 2: 6}, a.workers)
+        else:
+            stretch(d, a.Q)
+    print(f"total {time.time() - t0:.0f} s")
+
+
+if __name__ == "__main__":
+    main()
