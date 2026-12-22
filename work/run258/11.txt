@@ -1,0 +1,10 @@
+arith, d = 11: disc L = -44, Gal = S₃; every inert q in [3, 1000] is 𝔮₁𝔮₂ in L with degrees 1, 2 (83 primes); K is none of Q(i), Q(√2), Q(√−2); least prime inert in L by class mod 8: {1: 89, 3: 3, 5: 5, 7: 23}
+base, d = 11: W has 3 nonzero classes, image at 2 is the line of E in all four classes of D at 2, E(R) connected; A⁻ = classes [], a = 0; ξ_E is class 1; control: D a square at d gives A = [1]
+phi, d = 11: 14 inert q ≤ 109; φ_q = 0 at 14; S^(q) computed at 14: dim S^(q) = dim ker φ_q + 1, and all of S^(q) in ℓ_q where φ_q = 0, at all of them
+257, d = 11: φ_q(ξ_E) = 0 exactly where P_E ∈ 2E(F_q) at all 14 q, exceptions []
+check, d = 11: a = 0; 91 pairs q1 < q2, q ≤ 120; failures 0; (v, c, predicted, r₂ + s): [((0, 0, 2, 2), 43), ((0, 1, 0, 0), 48)]; ellrank fallbacks 0
+rank 4, d = 11: 0 pairs, s = []
+n, d = 11: 126 twists by m = q1 q2 n at 21 pairs, n a prime or a product of two primes of the cell: same rank as the table, failures 0; ellrank fallbacks 0
+controls, d = 11, failures: v on W 44 of 91 pairs, v from φ_q1 only 0 of 91, c ignored 48 of 91 pairs with v = 0, line of E at d 38 of 91
+d = 11 done, 2 s
+total 2 s

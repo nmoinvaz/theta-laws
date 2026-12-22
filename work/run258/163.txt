@@ -1,0 +1,11 @@
+arith, d = 163: disc L = -652, Gal = S₃; every inert q in [3, 1000] is 𝔮₁𝔮₂ in L with degrees 1, 2 (95 primes); K is none of Q(i), Q(√2), Q(√−2); least prime inert in L by class mod 8: {1: 41, 3: 43, 5: 53, 7: 47}
+base, d = 163: W has 3 nonzero classes, image at 2 is the line of E in all four classes of D at 2, E(R) connected; A⁻ = classes [0, 1, 2], a = 2; ξ_E is class 0; control: D a square at d gives A = [0]
+phi, d = 163: 55 inert q ≤ 491; φ_q = 0 at 11; S^(q) computed at 31: dim S^(q) = dim ker φ_q + 1, and all of S^(q) in ℓ_q where φ_q = 0, at all of them
+257, d = 163: φ_q(ξ_E) = 0 exactly where P_E ∈ 2E(F_q) at all 55 q, exceptions []
+d = 163: φ_3 = φ_13 = (1, 1, 0), φ_5 = (0, 0, 0), φ_7 = (1, 0, 1), φ_11 = (0, 1, 1) on the classes of W
+check, d = 163: a = 2; 345 pairs q1 < q2, q ≤ 160 and φ = 0 to 500; failures 0; (v, c, predicted, r₂ + s): [((0, 0, 4, 4), 26), ((0, 1, 2, 2), 29), ((1, None, 2, 2), 157), ((2, None, 0, 0), 133)]; ellrank fallbacks 0
+rank 4, d = 163: 26 pairs, s = [((5, 233), 2), ((5, 257), 4), ((79, 241), 4), ((79, 271), 4), ((79, 467), 4), ((103, 127), 2), ((103, 139), 4), ((103, 233), 4), ((103, 271), 2), ((127, 139), 2), ((127, 233), 2), ((127, 241), 2), ((127, 271), 2), ((127, 337), 2), ((127, 467), 2), ((139, 233), 2), ((139, 467), 2), ((233, 271), 2), ((233, 337), 4), ((233, 467), 4), ((241, 257), 4), ((241, 467), 4), ((257, 337), 2), ((257, 467), 2), ((271, 467), 0), ((337, 467), 4)]
+n, d = 163: 486 twists by m = q1 q2 n at 81 pairs, n a prime or a product of two primes of the cell: same rank as the table, failures 0; ellrank fallbacks 0
+controls, d = 163, failures: v on W 0 of 345 pairs, v from φ_q1 only 133 of 345, c ignored 29 of 55 pairs with v = 0, line of E at d 0 of 55
+d = 163 done, 21 s
+total 21 s
