@@ -24,14 +24,16 @@ import ThetaLaws.Ternary.Descent27
 import ThetaLaws.Ternary.Models
 import ThetaLaws.Ternary.Inert190
 import ThetaLaws.Ternary.Inert190At19
+import ThetaLaws.Ternary.Inert255
 
 /-!
 # The finite arithmetic of the ternary-form proofs
 
 Core Lean only, no Mathlib. `proofs/twists-28.md`, `proofs/twists-29.md` and `proofs/twists-45.md` prove laws on
 `hexagonal.md` and `sqrt-7.md` through Waldspurger's theorem and reciprocity laws, and `proofs/rvz-twists.md`
-proves (41)–(44) through Rodriguez Villegas–Zagier's method, and `proofs/inert-190.md` proves (190) at
-`d = 11` and 19 through Waldspurger's corollary. Those cited theorems stay
+proves (41)–(44) through Rodriguez Villegas–Zagier's method, `proofs/inert-190.md` proves (190) at
+`d = 11` and 19 through Waldspurger's corollary, and `proofs/inert-255.md` proves (255) in its Cassels–Tate
+form at `d = 43` and 163. Those cited theorems stay
 hypotheses: arguments named after their source, with the paper and theorem number in their docstrings. This
 library proves the parts that are the proofs' own: the counts, the class tables and the algebra that joins the
 cited results.
@@ -241,6 +243,21 @@ Steps 1–3 of `inert-190.md`) and `ModSym190` (the 16 values of `Λ` from PARI'
 Hypotheses: `Waldspurger19` (Waldspurger's Corollaire 2 with Steps 1–3 of `inert-190.md` at `d = 19`) and
 `ModSym19` (the 16 values of `Λ` from PARI's modular symbols).
 
+**`inert-255.md`, Steps 5 and 7, law (255) at `d = 43` and 163** (`ThetaLaws/Ternary/Inert255.lean`):
+
+* `group_ok`, `hcos_stab`: `Γ₀ = (V ⊕ V) ⋊ S₃` as 96 numbers, with identity, inverses and closure, and each
+  `hᵢ(g)` in the stabilizer of the coordinate 0.
+* `cup_eq_cor`: Step 5, `ξ₁ ∪ ξ₂ = Cor(y₁ ∪ y₂)` at all 9,216 pairs of `Γ₀`, by `decide +kernel`.
+  `cup_control`: both sides take the value 1.
+* `twist_square`: two members of the family in one class at 2 have `mm₀` a square in `ℚ₂`.
+* `step7`, `law255_43`, `law255_163`: the twisting formula and one base case per class give `t ≡ 1 + n` at every
+  member of the family.
+* `law255_consistent`: the hypotheses at each `d` hold together.
+
+Hypotheses: `Twist255` (Steps 3–6 of `inert-255.md`: Poonen–Stoll's definition of the pairing, Poitou–Tate
+duality, reciprocity, and the field `P_d` from PARI), `Base43` and `Base163` (`ellrank`'s `s` and the count at the
+base cases, from PARI).
+
 ## Not formalized
 
 * The cited theorems of Step 2 of `twists-28.md`: Waldspurger's theorem through (9), (10) and (29).
@@ -416,5 +433,14 @@ end Rvz
 #print axioms table19_ok
 #print axioms law190_19
 #print axioms law190_19_consistent
+#print axioms Inert255.group_ok
+#print axioms Inert255.hcos_stab
+#print axioms Inert255.cup_eq_cor
+#print axioms Inert255.cup_control
+#print axioms Inert255.twist_square
+#print axioms Inert255.step7
+#print axioms Inert255.law255_43
+#print axioms Inert255.law255_163
+#print axioms Inert255.law255_consistent
 
 end ThetaLaws.Ternary

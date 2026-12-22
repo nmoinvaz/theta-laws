@@ -155,3 +155,4 @@ It also explains a control of [inert_cassels.py](../laws/inert_cassels.py). An $
 - For the corollary, Theorem 1.1 of Burungale and Tian and the BSD formula of Burungale and Flach.
 - PARI, in exact steps: the class group and units of $`L`$, certified by `bnfcertify`; local squares by `nfislocalpower`; the norm and the valuations of $`\alpha`$, and `nfisisom`.
 - `ellrank`'s $`s`$ at the base cases with $`r_1 = 0`$: $`m = 4`$ and 23 at 43, and 4, 47 and 212 at 163. PARI computes $`s`$ unconditionally.
+- The identity $`\xi_1 \cup \xi_2 = \mathrm{Cor}(y_1 \cup y_2)`$ on $`\Gamma_0`$, and the assembly of Step 7, checked in core Lean in [Inert255.lean](../lean/ThetaLaws/Ternary/Inert255.lean).

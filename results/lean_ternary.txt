@@ -4,7 +4,8 @@ Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Each mod
 `cd lean && lake env lean ThetaLaws/Ternary/<Module>.lean`, one at a time, on an M5 with 10 cores shared with
 other jobs. The first eleven were timed at load average 85.05 95.17 99.34, the next eight at 10.14 37.16 33.55,
 Models at 1.51 1.87 2.14, Descent27Data and Descent27 at 11.45 14.98 10.50, and RvzQ3, RvzH, RvzP, RvzLaws
-and Models again at 2.47 2.59 2.65, Inert190 at 91.14 64.67 59.17, and Inert190At19 at 4.40 4.88 6.11:
+and Models again at 2.47 2.59 2.65, Inert190 at 91.14 64.67 59.17, Inert190At19 at 4.40 4.88 6.11, and
+Inert255 at 13.35 14.04 11.96:
 
 | Module | Content | Wall | CPU |
 |---|---|---|---|
@@ -35,6 +36,7 @@ and Models again at 2.47 2.59 2.65, Inert190 at 91.14 64.67 59.17, and Inert190A
 | Models | the hypotheses hold together | 2.4 s | 2.7 s |
 | Inert190 | (190) at d = 11: box bounds, the 16 classes | 23.3 s | 16.2 s |
 | Inert190At19 | (190) at d = 19: box bounds of eight forms, the 16 classes | 4.4 s | 4.1 s |
+| Inert255 | (255) at d = 43 and 163: the identity on Γ₀, Step 7 | 89.7 s | 83.1 s |
 | total | | 602 s | 316 s |
 
 Wall times of the first eleven are long because the load stayed near 100; CPU time is the better measure. The
@@ -182,6 +184,15 @@ representatives of (45)), Twists29 (the counts of (29)) and Biquadratic (`law26_
 'ThetaLaws.Ternary.table19_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Ternary.law190_19' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThetaLaws.Ternary.law190_19_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Inert255.group_ok' does not depend on any axioms
+'ThetaLaws.Ternary.Inert255.hcos_stab' does not depend on any axioms
+'ThetaLaws.Ternary.Inert255.cup_eq_cor' does not depend on any axioms
+'ThetaLaws.Ternary.Inert255.cup_control' does not depend on any axioms
+'ThetaLaws.Ternary.Inert255.twist_square' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert255.step7' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert255.law255_43' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert255.law255_163' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert255.law255_consistent' depends on axioms: [propext, Quot.sound]
 
 Inert190 mutants, each in a copy of the module, all fail to build: a value of Λ in table190; a count S in
 table190; c₊ = 1/2 for 1/4; μ₊ = 2x + z for 2x - z; the weight without ω where ⟨v, x⟩ ≡ 0 (mod 7); v₋ for v₊;
@@ -194,3 +205,6 @@ in the second form of g₊; a row missing; a coefficient of a form; a coefficien
 All twelve fail to build. ω flipped where x ≡ kv in the first form of g₊ builds: that term is nonzero only at
 m = 3 among the rows, where it turns g = −1 into 1 and leaves Λ = 4g² unchanged, so Step 5 cannot see it.
 Steps 1–2, which check g against Kohnen's form to the Sturm bound with the sign, do.
+
+Inert255 mutants, each in a copy of the module, both fail to build: the transfer with h₀(g) for h_{h(i)}(g);
+the cup product with ξ₂(h) for g ξ₂(h).
