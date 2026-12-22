@@ -47,3 +47,16 @@
 - Extras to run after: 11:19 11:29 19:31 19:53 43:37 43:71 67:41 67:79 163:11 163:23 (proof script handles via field_for).
 
 ## 18:16 UTC lint clean (E,F,W, 120). Final runs started: work/run_final.sh -> results/inert_256_fit.txt (5 + 10 extra pairs + --which), results/inert_256_proof_main.txt (X=2e6), results/inert_256_proof_extra.txt (X=1e6); to be concatenated into results/inert_256_proof.txt.
+
+## 18:20 UTC final run in progress (fit done -> proof main X=2e6 -> proof extra X=1e6). Earlier X=2e6 run of the same code (before lint edits): all 5 passed: twists 6597/6096/3619/5494/9507 (total 31313), 2-Selmer rank 2 at all, law holds at all.
+- Findings log: 4 rows added to ~/.claude/findings/log.csv.
+- Left: fill BASE_TABLE/CHECK_TABLE in work/proof_256.md; assemble results/inert_256_proof.txt (main+extra, partials moved to work/); REPORT.md at ~/out8; verify mutation controls (optional).
+
+## 18:25 UTC bug found in extras: (11,29) failed 'all candidate fields give same pattern at first 300 cell primes' because the fit data (m<=60000, p<=517 for 4qp) had lower symbol rank than the full cell. Fix: derive() now computes symbols for all prime n with m<=scan; field_for doubles `fit` until rank(A_fit)==rank(A_scan), and asserts the whole system consistent. Edited atomically while main proof run in progress (only workers import it).
+- TODO after run_final finishes: rerun fit part (5+10 pairs + --which) to regenerate results/inert_256_fit.txt, and rerun proof extras (they ran with new code? check).
+
+## 18:18 UTC waiting on run_final (proof main -> proof extra). After: rerun fit part with fixed field_for; assemble results; fill docs; REPORT.
+
+## 18:30 UTC fixed (11,29): candidate fields differ at p=3,23 only because those primes divide the index of the other candidates' polynomials (factormod of a polynomial is not the splitting then); comparison now skips primes dividing the discriminants; pick = least conductor among candidates with no inert index prime. Rerunning run_final.sh (fit 15 pairs + which; proof main X=2e6; proof extras X=1e6).
+
+## 18:35 UTC restarted run_final.sh again (threshold fix ntot>200*len(cand); (19,53) has 245 squarefree primes per candidate of 300). NB: pkill -f on a script name kills the invoking shell (logged).

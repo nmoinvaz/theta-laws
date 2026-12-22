@@ -1,1 +1,27 @@
-work/run_final.sh:8: command not found: nice -n 10 uv run --with numpy --with sympy --with cypari2 python -W ignore
+group: |Γ₀| = 96; ξ₁ ∪ ξ₂ = Cor(y₁ ∪ y₂) at every pair: True; control, ξ₁ ∪ ξ₂ a coboundary on Γ₀: False
+classes, d = 11, q = 13: 6597 twists; −m is a square at 11 and q ∥ m at all; every one of the 4729 cell primes to 153739 is inert in L: True
+selmer, d = 11, q = 13: L(S, 2) has rank 7 (class group [], certified: True); 7 nonzero classes with square norm; trivial at 2, 11, 13 and ∞: 0; quadratic fields unramified outside S and split at 2, 11, 13 and ∞: 0
+  class 4n ≡ 1 (mod 8), (−n/q) = -1, m = 260: local images of dimension 1, 1, 1 at 2, 11, 13; the Selmer group has 3 nonzero classes, indices [1, 2, 3]
+  class 4n ≡ 1 (mod 8), (−n/q) =  1, m = 3588: local images of dimension 1, 1, 1 at 2, 11, 13; the Selmer group has 3 nonzero classes, indices [1, 2, 3]
+  class 4n ≡ 5 (mod 8), (−n/q) = -1, m = 4628: local images of dimension 1, 1, 1 at 2, 11, 13; the Selmer group has 3 nonzero classes, indices [1, 2, 3]
+  class 4n ≡ 5 (mod 8), (−n/q) =  1, m = 52: local images of dimension 1, 1, 1 at 2, 11, 13; the Selmer group has 3 nonzero classes, indices [1, 2, 3]
+  class m ≡ 3 (mod 8), (−n/q) = -1, m = 195: local images of dimension 1, 1, 1 at 2, 11, 13; the Selmer group has 3 nonzero classes, indices [1, 2, 3]
+  class m ≡ 3 (mod 8), (−n/q) =  1, m = 299: local images of dimension 1, 1, 1 at 2, 11, 13; the Selmer group has 3 nonzero classes, indices [1, 2, 3]
+  class m ≡ 7 (mod 8), (−n/q) = -1, m = 767: local images of dimension 1, 1, 1 at 2, 11, 13; the Selmer group has 3 nonzero classes, indices [1, 2, 3]
+  class m ≡ 7 (mod 8), (−n/q) =  1, m = 39: local images of dimension 1, 1, 1 at 2, 11, 13; the Selmer group has 3 nonzero classes, indices [1, 2, 3]
+control, d = 11, q = 13: 3 nonzero classes in H¹(G_{2,11}, V), 1 of the 3 Selmer classes among them
+alpha, d = 11, q = 13: ξ₁ is class 1 of H¹(G_S, V), the only Selmer class with L(√ξ₁) inside Q[y]/(P); P over F has factors of degrees [2, 2, 8]; F(√α)/F has conductor of norm 3455881, primes [11, 13], real places [0, 0]; Q[y]/(P) ≅ F(√α): True; N_{F/L}(α) is class [2]; primes ramified in Q[y]/(P): [2, 11, 13]; primes of the index of P: [2, 11, 13], inert in L: []
+control, d = 11, q = 13: the other Selmer classes as ξ₁ give fields inside Q[y]/(P): [False, False]; P + 1 has 0 quadratic factors over F
+base, d = 11, q = 13, class 4n ≡ 1 (mod 8), (−n/q) = -1: m = 260, ellrank [2, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 11, q = 13, class 4n ≡ 1 (mod 8), (−n/q) =  1: m = 3588, ellrank [0, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 11, q = 13, class 4n ≡ 5 (mod 8), (−n/q) = -1: m = 4628, ellrank [2, 2, 0], count 1, t = 0, κ = t + count = 1
+base, d = 11, q = 13, class 4n ≡ 5 (mod 8), (−n/q) =  1: m = 52, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 11, q = 13, class m ≡ 3 (mod 8), (−n/q) = -1: m = 195, ellrank [0, 0, 2], count 2, t = 1, κ = t + count = 1
+base, d = 11, q = 13, class m ≡ 3 (mod 8), (−n/q) =  1: m = 299, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 11, q = 13, class m ≡ 7 (mod 8), (−n/q) = -1: m = 767, ellrank [0, 0, 2], count 0, t = 1, κ = t + count = 1
+base, d = 11, q = 13, class m ≡ 7 (mod 8), (−n/q) =  1: m = 39, ellrank [2, 2, 0], count 1, t = 0, κ = t + count = 1
+control, d = 11, q = 13: with κ = 0 the eight base cases fail at 8
+check, d = 11, q = 13: 6597 twists with m ≤ 2000000, 41 s; 2-Selmer rank r₂ + s = 2 at all; s = 2 exactly where κ + count is odd: True; s = 2 at 3309 twists
+classes, d = 19, q = 13: 6096 twists; −m is a square at 19 and q ∥ m at all; every one of the 4746 cell primes to 153841 is inert in L: True
+selmer, d = 19, q = 13: L(S, 2) has rank 7 (class group [], certified: True); 7 nonzero classes with square norm; trivial at 2, 19, 13 and ∞: 0; quadratic fields unramified outside S and split at 2, 19, 13 and ∞: 0
+  class 4n ≡ 1 (mod 8), (−n/q) = -1, m = 260: local images of dimension 1, 1, 1 at 2, 19, 13; the Selmer group has 3 nonzero classes, indices 

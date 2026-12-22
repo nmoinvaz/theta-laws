@@ -1,0 +1,240 @@
+d = 11, q = 13: L = Q[t]/(t^3 - 9504*t + 365904), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 1117 family twists with m ≤ 300000, points on 78, classes of the points seen: [1, 2, 3]; ξ₁ = class 1, the class of a point of E^(−39)
+  F = L(√ξ₁) = x^6 - 2*x^5 - 3*x^4 + 13*x^2 - 11, class group []; F(S, 2) has a basis of 11 elements, 8 products with square norm
+  the fit: 135 primes n = p with m ≤ 60000, symbol matrix of rank 5 (constant column included), the same as at all 557 primes n = p with m ≤ 300000, where the system is consistent; 16 solutions, 8 distinct fields F(√α)
+    conductor of norm 1936 = [2, 11], real places [0, 0], κ = 1
+    conductor of norm 1936 = [2, 11], real places [1, 1], κ = 1
+    conductor of norm 123904 = [2, 11], real places [0, 0], κ = 1
+    conductor of norm 123904 = [2, 11], real places [1, 1], κ = 1
+    conductor of norm 3455881 = [11, 13], real places [0, 0], κ = 1
+    conductor of norm 3455881 = [11, 13], real places [1, 1], κ = 1
+    conductor of norm 3538822144 = [2, 11, 13], real places [0, 0], κ = 1
+    conductor of norm 3538822144 = [2, 11, 13], real places [1, 1], κ = 1
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [2, 13] and at ∞ (True); κ = 1
+  P_{11,13} = y^12 - 6*y^11 - 3*y^10 + 70*y^9 - 17*y^8 - 418*y^7 + 103*y^6 + 1514*y^5 + 2512*y^4 - 8208*y^3 - 13620*y^2 + 18072*y - 3964, conductor of norm 3455881 = [11, 13], real places [0, 0]; the same field as the stored polynomial
+  all 8 fields give the same pattern at the first 300 primes of the cell, where the polynomials are squarefree mod p: 2400 of 2400
+  the law at the 1117 twists with m ≤ 300000: failures 0; composite, held out: 438, composite, fit: 121, n = 1, fit: 1, prime, held out: 422, prime, fit: 135
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 556 of 1117 twists; time 10 s
+d = 19, q = 13: L = Q[t]/(t^3 - 49248*t + 4210704), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 1040 family twists with m ≤ 300000, points on 58, classes of the points seen: [3, 4, 5]; ξ₁ = class 3, the class of a point of E^(−143)
+  F = L(√ξ₁) = x^6 - x^5 - 5*x^4 + 9*x^3 + 4*x^2 - 20*x + 4, class group []; F(S, 2) has a basis of 12 elements, 8 products with square norm
+  the fit: 142 primes n = p with m ≤ 60000, symbol matrix of rank 6 (constant column included), the same as at all 556 primes n = p with m ≤ 300000, where the system is consistent; 8 solutions, 4 distinct fields F(√α)
+    conductor of norm 2704 = [2, 13], real places [0, 0], κ = 1
+    conductor of norm 2704 = [2, 13], real places [1, 1], κ = 1
+    conductor of norm 692224 = [2, 13], real places [0, 0], κ = 1
+    conductor of norm 692224 = [2, 13], real places [1, 1], κ = 1
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [19] and at ∞ (True); κ = 1
+  P_{19,13} = y^12 - 4*y^11 + 7*y^10 - 18*y^9 + 33*y^8 - 40*y^7 + 81*y^6 - 70*y^5 + 42*y^4 - 92*y^3 + 68*y^2 + 136*y + 104, conductor of norm 2704 = [2, 13], real places [1, 1]; the same field as the stored polynomial
+  all 4 fields give the same pattern at the first 300 primes of the cell, where the polynomials are squarefree mod p: 1200 of 1200
+  the law at the 1040 twists with m ≤ 300000: failures 0; composite, held out: 385, composite, fit: 98, n = 1, fit: 1, prime, held out: 414, prime, fit: 142
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 505 of 1040 twists; time 8 s
+d = 43, q = 19: L = Q[t]/(t^3 - 1114560*t + 452901456), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 617 family twists with m ≤ 300000, points on 23, classes of the points seen: [3, 4, 5]; ξ₁ = class 3, the class of a point of E^(−13243)
+  F = L(√ξ₁) = x^6 - 2*x^5 + 3*x^4 - 6*x^3 + 3*x^2 - 2*x + 1, class group []; F(S, 2) has a basis of 13 elements, 9 products with square norm
+  the fit: 94 primes n = p with m ≤ 60000, symbol matrix of rank 6 (constant column included), the same as at all 394 primes n = p with m ≤ 300000, where the system is consistent; 16 solutions, 8 distinct fields F(√α)
+    conductor of norm 667489 = [19, 43], real places [0, 0], κ = 1
+    conductor of norm 667489 = [19, 43], real places [0, 0], κ = 1
+    conductor of norm 667489 = [19, 43], real places [1, 1], κ = 1
+    conductor of norm 667489 = [19, 43], real places [1, 1], κ = 1
+    conductor of norm 683508736 = [2, 19, 43], real places [0, 0], κ = 1
+    conductor of norm 683508736 = [2, 19, 43], real places [0, 0], κ = 1
+    conductor of norm 683508736 = [2, 19, 43], real places [1, 1], κ = 1
+    conductor of norm 683508736 = [2, 19, 43], real places [1, 1], κ = 1
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [2] and at ∞ (True); κ = 1
+  P_{43,19} = y^12 - 4*y^11 + 21*y^10 - 54*y^9 + 145*y^8 - 252*y^7 + 463*y^6 - 512*y^5 + 850*y^4 - 404*y^3 + 940*y^2 - 48*y + 472, conductor of norm 667489 = [19, 43], real places [1, 1]; the same field as the stored polynomial
+  all 8 fields give the same pattern at the first 300 primes of the cell, where the polynomials are squarefree mod p: 2400 of 2400
+  the law at the 617 twists with m ≤ 300000: failures 0; composite, held out: 182, composite, fit: 40, n = 1, fit: 1, prime, held out: 300, prime, fit: 94
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 283 of 617 twists; time 6 s
+d = 67, q = 11: L = Q[t]/(t^3 - 9551520*t + 11362054032), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 933 family twists with m ≤ 300000, points on 25, classes of the points seen: [1, 4]; ξ₁ = class 1, the class of a point of E^(−407)
+  F = L(√ξ₁) = x^6 - 2*x^5 + 5*x^4 + 30*x^3 - 97*x^2 - 66*x - 113, class group []; F(S, 2) has a basis of 11 elements, 7 products with square norm
+  the fit: 157 primes n = p with m ≤ 60000, symbol matrix of rank 5 (constant column included), the same as at all 644 primes n = p with m ≤ 300000, where the system is consistent; 8 solutions, 4 distinct fields F(√α)
+    conductor of norm 1936 = [2, 11], real places [0, 0], κ = 1
+    conductor of norm 1936 = [2, 11], real places [1, 1], κ = 1
+    conductor of norm 123904 = [2, 11], real places [0, 0], κ = 1
+    conductor of norm 123904 = [2, 11], real places [1, 1], κ = 1
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [67] and at ∞ (True); κ = 1
+  P_{67,11} = y^12 - 4*y^11 - 2*y^10 - 2*y^9 + 9*y^8 - 22*y^7 + 174*y^6 + 552*y^5 + 561*y^4 + 326*y^3 - 46*y^2 + 14*y + 1, conductor of norm 1936 = [2, 11], real places [0, 0]; the same field as the stored polynomial
+  all 4 fields give the same pattern at the first 300 primes of the cell, where the polynomials are squarefree mod p: 1200 of 1200
+  the law at the 933 twists with m ≤ 300000: failures 0; composite, held out: 237, composite, fit: 51, n = 1, fit: 1, prime, held out: 487, prime, fit: 157
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 458 of 933 twists; time 7 s
+d = 163, q = 5: L = Q[t]/(t^3 - 2818048320*t + 57579881513616), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 1582 family twists with m ≤ 300000, points on 5, classes of the points seen: [0, 1]; ξ₁ = class 0, the class of a point of E^(−98935)
+  F = L(√ξ₁) = x^6 - 7*x^4 - 5*x^2 - 25, class group [2]; F(S, 2) has a basis of 12 elements, 9 products with square norm
+  the fit: 311 primes n = p with m ≤ 60000, symbol matrix of rank 6 (constant column included), the same as at all 1302 primes n = p with m ≤ 300000, where the system is consistent; 16 solutions, 8 distinct fields F(√α)
+    conductor of norm 1024 = [2], real places [1, 1], κ = 0
+    conductor of norm 640000 = [2, 5], real places [1, 1], κ = 0
+    conductor of norm 27206656 = [2, 163], real places [0, 0], κ = 0
+    conductor of norm 27206656 = [2, 163], real places [0, 0], κ = 0
+    conductor of norm 17004160000 = [2, 5, 163], real places [0, 0], κ = 0
+    conductor of norm 17004160000 = [2, 5, 163], real places [0, 0], κ = 0
+    conductor of norm 722853643264 = [2, 163], real places [1, 1], κ = 0
+    conductor of norm 451783527040000 = [2, 5, 163], real places [1, 1], κ = 0
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [163, 5] and at ∞ (True); κ = 0
+  P_{163,5} = y^12 - 2*y^11 - 24*y^10 - 2*y^9 - 11*y^8 + 44*y^7 + 2240*y^6 - 2668*y^5 - 5527*y^4 + 5906*y^3 + 1586*y^2 - 274*y + 81, conductor of norm 27206656 = [2, 163], real places [0, 0]; the same field as the stored polynomial
+  all 8 fields give the same pattern at the first 300 primes of the cell, where the polynomials are squarefree mod p: 2400 of 2400
+  the law at the 1582 twists with m ≤ 300000: failures 0; composite, held out: 243, composite, fit: 36, n = 1, fit: 1, prime, held out: 991, prime, fit: 311
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 808 of 1582 twists; time 12 s
+d = 11, q = 19: L = Q[t]/(t^3 - 9504*t + 365904), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 792 family twists with m ≤ 300000, points on 54, classes of the points seen: [3, 4, 5]; ξ₁ = class 3, the class of a point of E^(−3819)
+  F = L(√ξ₁) = x^6 - 2*x^5 + x^4 + 6*x^3 - 17*x^2 + 22*x - 13, class group []; F(S, 2) has a basis of 11 elements, 7 products with square norm
+  the fit: 99 primes n = p with m ≤ 60000, symbol matrix of rank 5 (constant column included), the same as at all 400 primes n = p with m ≤ 300000, where the system is consistent; 8 solutions, 4 distinct fields F(√α)
+    conductor of norm 5776 = [2, 19], real places [0, 0], κ = 0
+    conductor of norm 5776 = [2, 19], real places [1, 1], κ = 0
+    conductor of norm 369664 = [2, 19], real places [0, 0], κ = 0
+    conductor of norm 369664 = [2, 19], real places [1, 1], κ = 0
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [11] and at ∞ (True); κ = 0
+  P_{11,19} = y^12 - 4*y^11 + 8*y^10 - 4*y^9 - 13*y^8 + 24*y^7 + 6*y^6 - 54*y^5 + 29*y^4 + 96*y^3 - 192*y^2 + 94*y - 13, conductor of norm 5776 = [2, 19], real places [0, 0]; least conductor of the fields
+  all 4 fields give the same pattern at the first 300 primes of the cell, where the polynomials are squarefree mod p: 1200 of 1200
+  the law at the 792 twists with m ≤ 300000: failures 0; composite, held out: 312, composite, fit: 79, n = 1, fit: 1, prime, held out: 301, prime, fit: 99
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 412 of 792 twists; time 7 s
+d = 11, q = 29: L = Q[t]/(t^3 - 9504*t + 365904), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 536 family twists with m ≤ 300000, points on 47, classes of the points seen: [0, 3, 4]; ξ₁ = class 0, the class of a point of E^(−435)
+  F = L(√ξ₁) = x^6 - x^5 - 3*x^4 - 5*x^3 + 12*x^2 + 16*x - 22, class group []; F(S, 2) has a basis of 12 elements, 9 products with square norm
+  the fit: 69 primes n = p with m ≤ 60000, symbol matrix of rank 6 (constant column included), the same as at all 273 primes n = p with m ≤ 300000, where the system is consistent; 16 solutions, 8 distinct fields F(√α)
+    conductor of norm 484 = [2, 11], real places [0, 0], κ = 0
+    conductor of norm 484 = [2, 11], real places [1, 1], κ = 0
+    conductor of norm 495616 = [2, 11], real places [0, 0], κ = 0
+    conductor of norm 495616 = [2, 11], real places [1, 1], κ = 0
+    conductor of norm 342324004 = [2, 11, 29], real places [0, 0], κ = 0
+    conductor of norm 342324004 = [2, 11, 29], real places [1, 1], κ = 0
+    conductor of norm 350539780096 = [2, 11, 29], real places [0, 0], κ = 0
+    conductor of norm 350539780096 = [2, 11, 29], real places [1, 1], κ = 0
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [29] and at ∞ (True); κ = 0
+  P_{11,29} = y^12 - 4*y^11 - 3*y^10 + 20*y^9 + 15*y^8 - 64*y^7 + y^6 + 42*y^5 - 38*y^4 + 48*y^3 + 22*y^2 + 2*y + 2, conductor of norm 484 = [2, 11], real places [0, 0]; least conductor of the fields
+  all 8 fields give the same pattern at the first 300 primes of the cell, where the polynomials are squarefree mod p: 2397 of 2397
+  the law at the 536 twists with m ≤ 300000: failures 0; composite, held out: 210, composite, fit: 52, n = 1, fit: 1, prime, held out: 204, prime, fit: 69
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 263 of 536 twists; time 5 s
+d = 19, q = 31: L = Q[t]/(t^3 - 49248*t + 4210704), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 457 family twists with m ≤ 300000, points on 29, classes of the points seen: [3, 4, 5]; ξ₁ = class 3, the class of a point of E^(−155)
+  F = L(√ξ₁) = x^6 - 2*x^5 + 2*x^4 + 10*x^3 - 18*x^2 - 38*x - 38, class group []; F(S, 2) has a basis of 12 elements, 8 products with square norm
+  the fit: 68 primes n = p with m ≤ 60000, symbol matrix of rank 5 (constant column included), the same as at all 257 primes n = p with m ≤ 300000, where the system is consistent; 16 solutions, 8 distinct fields F(√α)
+    conductor of norm 361 = [19], real places [0, 0], κ = 1
+    conductor of norm 361 = [19], real places [1, 1], κ = 1
+    conductor of norm 369664 = [2, 19], real places [0, 0], κ = 1
+    conductor of norm 369664 = [2, 19], real places [1, 1], κ = 1
+    conductor of norm 5550736 = [2, 19, 31], real places [0, 0], κ = 1
+    conductor of norm 5550736 = [2, 19, 31], real places [1, 1], κ = 1
+    conductor of norm 355247104 = [2, 19, 31], real places [0, 0], κ = 1
+    conductor of norm 355247104 = [2, 19, 31], real places [1, 1], κ = 1
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [2, 31] and at ∞ (True); κ = 1
+  P_{19,31} = y^12 - 4*y^11 + 19*y^10 - 36*y^9 + 76*y^8 - 62*y^7 - 23*y^6 + 72*y^5 - 244*y^4 - 34*y^3 + 189*y^2 + 124*y + 23, conductor of norm 361 = [19], real places [0, 0]; least conductor of the fields
+  all 8 fields give the same pattern at the first 300 primes of the cell, where the polynomials are squarefree mod p: 2399 of 2399
+  the law at the 457 twists with m ≤ 300000: failures 0; composite, held out: 163, composite, fit: 36, n = 1, fit: 1, prime, held out: 189, prime, fit: 68
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 230 of 457 twists; time 4 s
+d = 19, q = 53: L = Q[t]/(t^3 - 49248*t + 4210704), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 280 family twists with m ≤ 300000, points on 24, classes of the points seen: [2, 3, 6]; ξ₁ = class 2, the class of a point of E^(−2491)
+  F = L(√ξ₁) = x^6 + 11*x^4 - 24*x^3 + 65*x^2 - 166*x - 101, class group []; F(S, 2) has a basis of 11 elements, 8 products with square norm
+  the fit: 41 primes n = p with m ≤ 60000, symbol matrix of rank 5 (constant column included), the same as at all 164 primes n = p with m ≤ 300000, where the system is consistent; 16 solutions, 8 distinct fields F(√α)
+    conductor of norm 361 = [19], real places [0, 0], κ = 1
+    conductor of norm 361 = [19], real places [1, 1], κ = 1
+    conductor of norm 369664 = [2, 19], real places [0, 0], κ = 1
+    conductor of norm 369664 = [2, 19], real places [1, 1], κ = 1
+    conductor of norm 45575418256 = [2, 19, 53], real places [0, 0], κ = 1
+    conductor of norm 45575418256 = [2, 19, 53], real places [1, 1], κ = 1
+    conductor of norm 2916826768384 = [2, 19, 53], real places [0, 0], κ = 1
+    conductor of norm 2916826768384 = [2, 19, 53], real places [1, 1], κ = 1
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [2, 53] and at ∞ (True); κ = 1
+  P_{19,53} = y^12 - 6*y^11 + 31*y^10 - 100*y^9 + 256*y^8 - 490*y^7 + 717*y^6 - 790*y^5 + 610*y^4 - 308*y^3 + 123*y^2 - 44*y + 23, conductor of norm 361 = [19], real places [1, 1]; least conductor of the fields
+  all 8 fields give the same pattern at the first 300 primes of the cell, where the polynomials are squarefree mod p: 1958 of 1958
+  the law at the 280 twists with m ≤ 300000: failures 0; composite, held out: 93, composite, fit: 22, n = 1, fit: 1, prime, held out: 123, prime, fit: 41
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 148 of 280 twists; time 4 s
+d = 43, q = 37: L = Q[t]/(t^3 - 1114560*t + 452901456), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 338 family twists with m ≤ 300000, points on 13, classes of the points seen: [0, 2]; ξ₁ = class 0, the class of a point of E^(−3811)
+  F = L(√ξ₁) = x^6 - 2*x^5 - 24*x^4 - 16*x^3 + 62*x^2 + 42*x - 90, class group [2]; F(S, 2) has a basis of 12 elements, 9 products with square norm
+  the fit: 59 primes n = p with m ≤ 60000, symbol matrix of rank 6 (constant column included), the same as at all 215 primes n = p with m ≤ 300000, where the system is consistent; 16 solutions, 8 distinct fields F(√α)
+    conductor of norm 1024 = [2], real places [1, 1], κ = 1
+    conductor of norm 1893376 = [2, 43], real places [0, 0], κ = 1
+    conductor of norm 1893376 = [2, 43], real places [0, 0], κ = 1
+    conductor of norm 1919140864 = [2, 37], real places [1, 1], κ = 1
+    conductor of norm 3500852224 = [2, 43], real places [1, 1], κ = 1
+    conductor of norm 3548491457536 = [2, 37, 43], real places [0, 0], κ = 1
+    conductor of norm 3548491457536 = [2, 37, 43], real places [0, 0], κ = 1
+    conductor of norm 6561160704984064 = [2, 37, 43], real places [1, 1], κ = 1
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [43, 37] and at ∞ (True); κ = 1
+  P_{43,37} = y^12 + 10*y^10 + 12*y^8 - 136*y^6 - 296*y^4 + 612*y^2 + 1444, conductor of norm 1024 = [2], real places [1, 1]; least conductor of the fields
+  all 8 fields give the same pattern at the first 300 primes of the cell, where the polynomials are squarefree mod p: 2400 of 2400
+  the law at the 338 twists with m ≤ 300000: failures 0; composite, held out: 100, composite, fit: 22, n = 1, fit: 1, prime, held out: 156, prime, fit: 59
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 173 of 338 twists; time 4 s
+d = 43, q = 71: L = Q[t]/(t^3 - 1114560*t + 452901456), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 185 family twists with m ≤ 300000, points on 11, classes of the points seen: [3, 4, 5]; ξ₁ = class 3, the class of a point of E^(−71)
+  F = L(√ξ₁) = x^6 - 2*x^5 + 3*x^4 - 6*x^3 + 3*x^2 - 2*x + 1, class group []; F(S, 2) has a basis of 13 elements, 9 products with square norm
+  the fit: 32 primes n = p with m ≤ 60000, symbol matrix of rank 6 (constant column included), the same as at all 126 primes n = p with m ≤ 300000, where the system is consistent; 16 solutions, 8 distinct fields F(√α)
+    conductor of norm 9320809 = [43, 71], real places [0, 0], κ = 0
+    conductor of norm 9320809 = [43, 71], real places [0, 0], κ = 0
+    conductor of norm 9320809 = [43, 71], real places [1, 1], κ = 0
+    conductor of norm 9320809 = [43, 71], real places [1, 1], κ = 0
+    conductor of norm 9544508416 = [2, 43, 71], real places [0, 0], κ = 0
+    conductor of norm 9544508416 = [2, 43, 71], real places [0, 0], κ = 0
+    conductor of norm 9544508416 = [2, 43, 71], real places [1, 1], κ = 0
+    conductor of norm 9544508416 = [2, 43, 71], real places [1, 1], κ = 0
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [2] and at ∞ (True); κ = 0
+  P_{43,71} = y^12 - 4*y^11 - 11*y^10 + 58*y^9 + 26*y^8 - 288*y^7 + 53*y^6 + 594*y^5 - 460*y^4 + 814*y^3 - 1263*y^2 - 1880*y + 3089, conductor of norm 9320809 = [43, 71], real places [0, 0]; least conductor of the fields
+Traceback (most recent call last):
+  File "/home/sprite/w8/laws/inert_256_fit.py", line 549, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/w8/laws/inert_256_fit.py", line 545, in main
+    field_for(pari, d, q, a.fit, a.scan, a.workers)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w8/laws/inert_256_fit.py", line 458, in field_for
+    assert ncell == ntot and ntot > 200 * len(cand)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+which q, d = 11: the inert q ≤ 100 with the same Selmer group of rank 2 in all eight classes: [13, 19, 29, 41, 61, 73]; all other q: Selmer group 0 in all eight classes: True
+  q =  7 (mod 8: 7): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 13 (mod 8: 5): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 17 (mod 8: 1): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 19 (mod 8: 3): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 29 (mod 8: 5): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 41 (mod 8: 1): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 43 (mod 8: 3): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 61 (mod 8: 5): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 73 (mod 8: 1): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 79 (mod 8: 7): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 83 (mod 8: 3): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+which q, d = 19: the inert q ≤ 100 with the same Selmer group of rank 2 in all eight classes: [13, 31, 53, 67, 79, 89, 97]; all other q: Selmer group 0 in all eight classes: True
+  q =  3 (mod 8: 3): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 13 (mod 8: 5): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 29 (mod 8: 5): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 31 (mod 8: 7): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 37 (mod 8: 5): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 41 (mod 8: 1): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 53 (mod 8: 5): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 59 (mod 8: 3): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 67 (mod 8: 3): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 71 (mod 8: 7): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 79 (mod 8: 7): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 89 (mod 8: 1): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 97 (mod 8: 1): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+which q, d = 43: the inert q ≤ 100 with the same Selmer group of rank 2 in all eight classes: [19, 37, 71]; all other q: Selmer group 0 in all eight classes: True
+  q =  3 (mod 8: 3): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q =  5 (mod 8: 5): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q =  7 (mod 8: 7): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 19 (mod 8: 3): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 29 (mod 8: 5): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 37 (mod 8: 5): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 61 (mod 8: 5): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 71 (mod 8: 7): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 73 (mod 8: 1): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 89 (mod 8: 1): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+which q, d = 67: the inert q ≤ 100 with the same Selmer group of rank 2 in all eight classes: [11, 41, 79, 97]; all other q: Selmer group 0 in all eight classes: True
+  q =  3 (mod 8: 3): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q =  5 (mod 8: 5): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q =  7 (mod 8: 7): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 11 (mod 8: 3): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 13 (mod 8: 5): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 31 (mod 8: 7): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 41 (mod 8: 1): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 43 (mod 8: 3): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 53 (mod 8: 5): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 61 (mod 8: 5): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 79 (mod 8: 7): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 97 (mod 8: 1): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+which q, d = 163: the inert q ≤ 100 with the same Selmer group of rank 2 in all eight classes: [5, 11, 23, 67, 79, 89]; all other q: Selmer group 0 in all eight classes: True
+  q =  3 (mod 8: 3): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q =  5 (mod 8: 5): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q =  7 (mod 8: 7): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 11 (mod 8: 3): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 13 (mod 8: 5): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 17 (mod 8: 1): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 19 (mod 8: 3): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 23 (mod 8: 7): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 29 (mod 8: 5): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 31 (mod 8: 7): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 37 (mod 8: 5): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 59 (mod 8: 3): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 67 (mod 8: 3): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 73 (mod 8: 1): classes 8, nonzero Selmer classes [0], same group True; ellrank r₂ + s at 12 twists: {0: 12}; P_E ∈ 2E(F_q): False
+  q = 79 (mod 8: 7): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+  q = 89 (mod 8: 1): classes 8, nonzero Selmer classes [3], same group True; ellrank r₂ + s at 12 twists: {2: 12}; P_E ∈ 2E(F_q): True
+rule: q qualifies exactly when the generator of E(Q) lies in 2E(F_q): 62 of 62 (d, q)

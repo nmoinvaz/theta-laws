@@ -296,7 +296,7 @@ def ranks(d, ms, workers):
 
 
 def derive(pari, d, q, fit, scan, workers):
-    """L, the classes, ξ₁ from a point, F, and the symbol data of the primes n = p of the family with m ≤ fit"""
+    """L, the classes, ξ₁ from a point, F, and the symbols of the primes n = p of the family with m ≤ scan"""
     E, a4, a6, Lpol = setup(pari, d)
     fam, cell = family(pari, E, d, q, max(fit, scan))
     pari.setrand(1)
@@ -319,7 +319,7 @@ def derive(pari, d, q, fit, scan, workers):
     els = norm_square_basis(pari, F, basis)
     print(f"  F = L(√ξ₁) = {pari.polredabs(rnf[0])}, class group {F.bnf_get_cyc()}; F(S, 2) has a basis of "
           f"{len(basis)} elements, {len(els)} products with square norm", flush=True)
-    ms = sorted(m for m in fam if m <= fit and fam[m] in cell)
+    ms = sorted(m for m in fam if m <= scan and fam[m] in cell)
     rows, ys = [], []
     for m in ms:
         sy = symbols(pari, F, els, fam[m])
@@ -327,6 +327,14 @@ def derive(pari, d, q, fit, scan, workers):
         rows.append(sy[0])
         ys.append(int(res[m][2] == 2))
     return dict(E=E, fam=fam, cell=cell, res=res, F=F, els=els, rows=rows, ys=ys, ms=ms, i1=i1, m0=m0)
+
+
+def restrict(D, fit):
+    """the data of the primes n = p of the family with m ≤ fit"""
+    keep = [i for i, m in enumerate(D["ms"]) if m <= fit]
+    out = dict(D)
+    out.update(fit=fit, ms=[D["ms"][i] for i in keep], rows=[D["rows"][i] for i in keep], ys=[D["ys"][i] for i in keep])
+    return out
 
 
 def coset(pari, D):
@@ -347,6 +355,17 @@ def coset(pari, D):
         nm, pr, real, pol = conductor(pari, F, alpha)
         out.setdefault(str(pol), dict(pol=pol, nm=nm, primes=pr, real=real, kappa=x[0], alpha=alpha))
     return A, x0, ker, out
+
+
+def index_inert(pari, Lnf, P):
+    """the odd primes of the index of P that are inert in L"""
+    disc, fd = pari.poldisc(P), pari.nfdisc(P)
+    index = [int(p) for p in pari.factor(disc)[0] if pari.valuation(disc, p) > pari.valuation(fd, p)]
+    return [p for p in index if p % 2 and inert_in_l(pari, Lnf, p)]
+
+
+def splitting(pari, nf, p):
+    return sorted((int(pr[2]), int(pr[3])) for pr in pari.idealprimedec(nf, p))
 
 
 def pattern(pari, P, p):
@@ -398,11 +417,18 @@ def control_random(A, seed=1):
 def field_for(pari, d, q, fit=FIT, scan=300000, workers=4):
     """derive P_{d,q} and κ, print the steps, run the law and the controls; P is the stored field where there is one"""
     t0 = time.time()
-    D = derive(pari, d, q, fit, scan, workers)
-    D["fit"] = fit
+    D0 = derive(pari, d, q, fit, scan, workers)
+    full = f2_rank([[1] + r for r in D0["rows"]])
+    while True:
+        D = restrict(D0, fit)
+        if f2_rank([[1] + r for r in D["rows"]]) == full or fit >= scan:
+            break
+        fit = min(2 * fit, scan)
+    assert f2_solve([[1] + r for r in D0["rows"]], D0["ys"]) is not None
     A, x0, ker, cand = coset(pari, D)
     print(f"  the fit: {len(D['ms'])} primes n = p with m ≤ {fit}, symbol matrix of rank {f2_rank(A)} (constant "
-          f"column included); {2 ** len(ker)} solutions, {len(cand)} distinct fields F(√α)", flush=True)
+          f"column included), the same as at all {len(D0['ms'])} primes n = p with m ≤ {scan}, where the system is "
+          f"consistent; {2 ** len(ker)} solutions, {len(cand)} distinct fields F(√α)", flush=True)
     for v in sorted(cand.values(), key=lambda v: (v["nm"], str(v["real"]))):
         print(f"    conductor of norm {v['nm']} = {v['primes']}, real places {v['real']}, κ = {v['kappa']}", flush=True)
     kappas = {v["kappa"] for v in cand.values()}
@@ -416,7 +442,9 @@ def field_for(pari, d, q, fit=FIT, scan=300000, workers=4):
         assert len(hit) == 1 and kappa == KAPPA[d]
         pick = hit[0]
     else:
-        pick = min(cand.values(), key=lambda v: (v["nm"], len(v["primes"]), str(v["real"]), str(v["pol"])))
+        Lnf = pari.nfinit(setup(pari, d)[3])
+        ok = [v for v in cand.values() if not index_inert(pari, Lnf, v["pol"])]
+        pick = min(ok, key=lambda v: (v["nm"], len(v["primes"]), str(v["real"]), str(v["pol"])))
     P = pick["pol"]
     print(f"  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at "
           f"{[p for p in free if free[p]]} and at ∞ ({any(not any(v['real']) for v in cand.values())}); κ = {kappa}",
@@ -424,12 +452,14 @@ def field_for(pari, d, q, fit=FIT, scan=300000, workers=4):
     print(f"  P_{{{d},{q}}} = {P}, conductor of norm {pick['nm']} = {pick['primes']}, real places {pick['real']}; "
           + ("the same field as the stored polynomial" if stored is not None else "least conductor of the fields"),
           flush=True)
+    nfP = pari.nfinit(P)
     ncell = 0
     for v in cand.values():
-        for p in sorted(D["cell"])[:300]:
-            ncell += pattern(pari, v["pol"], p) == pattern(pari, P, p)
-    assert ncell == len(cand) * min(300, len(D["cell"]))
-    print(f"  all {len(cand)} fields give the same pattern of P mod p at the first 300 primes of the cell", flush=True)
+        nfv = pari.nfinit(v["pol"])
+        ncell += sum(splitting(pari, nfv, p) == splitting(pari, nfP, p) for p in sorted(D["cell"])[:300])
+    assert ncell == 300 * len(cand)
+    print(f"  all {len(cand)} fields split alike at the first 300 primes of the cell: {ncell} of {300 * len(cand)}",
+          flush=True)
     tab = law(pari, D, P, kappa)
     bad = sum(v for (kind, inrange, ok), v in tab.items() if not ok)
     parts = [f"{kind}, {'fit' if inr else 'held out'}: {v}" for (kind, inr, ok), v in sorted(tab.items()) if ok]
