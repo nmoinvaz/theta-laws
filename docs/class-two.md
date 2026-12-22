@@ -1,0 +1,62 @@
+# Hopkins's sum at class number 2
+
+Notation is on [notation.md](notation.md), and what is proved, what is checked, the controls and the scripts are on [status3.md](status3.md). Hopkins's sum, (226) on [several-primes.md](several-primes.md), takes one Heegner point because the class number is 1. At class number 2 there is a point in each class. (243) is the sum over both. (244) gives the product of the two values at each class as an integer times one period, as (240) gives the single modulus.
+
+## The sum
+
+Let $`D`$ be one of the 18 discriminants of class number 2 and $`K = \mathbb Q(\sqrt D)`$, with the principal class $`A`$ and the other class $`B = [a_B, \cdot, \cdot]`$. Let $`N = p_1 \cdots p_n \equiv 3 \pmod 4`$ be a product of distinct primes split in $`K`$ and prime to $`a_B`$, with $`b_i^2 \equiv D \pmod{4p_i}`$, $`\mathfrak p_i = (p_i, (\sqrt D - b_i)/2)`$ and $`\mathfrak N = \prod \mathfrak p_i`$. For $`X = A, B`$ let $`\tau_X = (-b_X + \sqrt D)/(2a_X N)`$, with $`a_A = 1`$, $`b_X \equiv b_i \pmod{p_i}`$ and $`b_X^2 \equiv D \pmod{4a_X N}`$. These are the Heegner points over $`\mathfrak N`$ in the two classes.
+
+Let $`\mathfrak a = [a_B, (b_B + \sqrt D)/2]`$, a prime of norm $`a_B`$ in $`B`$, with $`\mathfrak a^2 = (\alpha)`$. On principal ideals let $`\varphi((\beta)) = (\beta/\mathfrak N)\, \beta`$, and extend it to $`K`$ by either root $`\varphi(\mathfrak a) = \pm\sqrt{(\alpha/\mathfrak N)\, \alpha}`$. With $`S_X = \sum_Q \theta_Q(\tau_X)`$ over the classes of discriminant $`-N`$, and $`[1, 1, 1]`$ counted $`\tfrac13`$ at $`N = 3`$,
+
+```math
+\text{(243)}\quad L(\varphi, 1) = \frac{\pi}{\sqrt N} \Bigl(\overline{S_A} + \frac{\varphi(\mathfrak a)}{a_B}\, \overline{S_B}\Bigr).
+```
+
+- (243) is Hecke's formula, as for (219), with a lattice for each class. $`\omega = (-b_A + \sqrt D)/2`$ lies in $`\mathfrak N`$ and $`\mathbb Z + \mathbb Z\omega = \mathcal O`$, so the character at $`a + c\,\omega`$ is $`\chi_{-N}(a)`$, which gives $`\overline{S_A}`$. The ideals of $`B`$ are $`(\beta)\, \mathfrak a^{-1}`$ for $`\beta \in \mathfrak a`$, with $`\varphi = \varphi((\beta))/\varphi(\mathfrak a)`$ and norm $`|\beta|^2/a_B`$. They give $`\overline{S_B}`$ with the factor $`1/\overline{\varphi(\mathfrak a)} = \varphi(\mathfrak a)/a_B`$.
+- At $`D = -4k`$, $`\mathfrak a`$ is the prime above 2, $`\alpha = 2`$ and $`\varphi(\mathfrak a) = \pm\sqrt{2\chi(2)}`$, with $`\chi(2) = (2/N)`$.
+- [hopkins_class2.py](../laws/hopkins_class2.py) checks (243) at both roots, at every $`N`$ of one prime below 6,000 or two primes below 30,000. That is 10,905 cases at the 18 discriminants, and (243) holds at both roots at all of them. With $`-\varphi(\mathfrak a)/a_B`$, the control, it holds at none of the 21,734 where $`S_B \ne 0`$.
+
+## The products
+
+With $`\eta_A`$ and $`\eta_B`$ the values of $`\eta`$ at the CM points of $`A`$ and $`B`$, at every class $`Q`$ of discriminant $`-N`$
+
+```math
+\text{(244)}\quad |\theta_Q(\tau_A)\, \theta_Q(\tau_B)| = 2\sqrt N\, |\eta_A \eta_B|^2\, u_D\, m(Q), \qquad m(Q) \in \mathbb Z,
+```
+
+where $`u_D = 2^{-(D/2)}`$, with the Kronecker symbol, times $`\sqrt k`$ at $`D = -4k`$ with $`k \equiv 1 \pmod 4`$ and $`\chi(2) = -1`$. So $`u_D`$ is 2 where 2 is inert in $`K`$, as at $`D \equiv 5 \pmod 8`$, and $`\tfrac12`$ where it splits, as only at $`D = -15`$. Every prime factor of $`m(Q)`$ is inert or ramified in $`K`$ and below $`\lvert D \rvert/4`$. Where $`\mathfrak N`$ is not principal,
+
+```math
+\text{(245)}\quad |\theta_Q(\tau_B)|^2\, \mathrm{Im}\, \tau_B = |\theta_Q(\tau_A)|^2\, \mathrm{Im}\, \tau_A.
+```
+
+- At class number 1, $`\tau_A = \tau_B`$, and the modulus of (240) is (244) with $`m = 1`$. The product $`|\eta_A \eta_B|^2`$, which the formula of Chowla and Selberg gives in values of $`\Gamma`$, takes the place of $`|\eta(\sqrt{-2})|^4`$.
+- At $`D = -4k`$ the class of $`\mathfrak N`$ is fixed by $`\chi(2)`$, as $`N \equiv 3 \pmod 4`$. $`\mathfrak N`$ is principal where $`\chi(2) = 1`$ at $`k = 6`$ and 22, where $`\chi(2) = -1`$ at $`k = 10`$ and 58, and never at $`k = 5`$, 13 and 37.
+- $`m(Q)`$ takes these values other than 0, the same at $`N`$ below 1,500 as below 30,000:
+
+| $`D`$ | $`\mathfrak N`$ principal | $`\mathfrak N`$ not principal |
+|---|---|---|
+| $`-15`$ | 1 | 1, 3 |
+| $`-20`$ | none | 1 where $`\chi(2) = 1`$; 1 where $`\chi(2) = -1`$ |
+| $`-24`$ | 1 | 1, 3 |
+| $`-35`$ | 1 | 1, 2 |
+| $`-40`$ | 1 | 1, 3 |
+| $`-51`$ | 2 | 1, 3 |
+| $`-52`$ | none | 1, 5 where $`\chi(2) = 1`$; 1 where $`\chi(2) = -1`$ |
+| $`-88`$ | 1, 7 | 1, 9, 11 |
+| $`-91`$ | 1, 3 | 1, 2, 4 |
+| $`-115`$ | 1, 5 | 1, 4, 6 |
+| $`-123`$ | 2, 5 | 1, 3, 4, 7, 12 |
+| $`-148`$ | none | 1, 5, 13, 17, 29 where $`\chi(2) = 1`$; 1, 5 where $`\chi(2) = -1`$ |
+| $`-187`$ | 1, 2, 4, 8 | 1, 3, 5, 11, 15 |
+| $`-232`$ | 1, 7, 23 | 1, 9, 11, 19, 33, 43, 57, 99 |
+| $`-235`$ | 1, 4, 5, 11 | 1, 4, 9, 12, 14, 16 |
+| $`-267`$ | 4, 5, 22, 36 | 1, 3, 4, 7, 12, 13, 25, 28, 39, 75 |
+| $`-403`$ | 1, 3, 4, 13, 17, 23, 51 | 1, 4, 10, 14, 20, 25, 38, 40, 49, 76 |
+| $`-427`$ | 1, 3, 5, 19, 20, 39, 65, 75 | 1, 4, 7, 8, 9, 22, 44, 46, 56, 121 |
+
+- As with the differences of singular moduli of Gross and Zagier, the primes are never split and are bounded by the discriminant. Which class takes which value is open.
+- Where a cell has one value and $`\mathfrak N`$ is not principal, (244) and (245) fix every modulus. So at $`D = -20`$, every class has $`|\theta_Q(\tau_A)|^2 = \sqrt{2N}\, |\eta_A \eta_B|^2\, 5^{(1 - \chi(2))/4}`$.
+- $`m(Q) = 0`$ at 35,390 of the 511,127 classes, all at odd $`D`$.
+- (244) and the rule on its primes hold at all 511,127 classes. Of the 475,737 with $`m \ne 0`$, 462,815 are held out, the fit being at one prime below 1,500. With $`|\eta_A|^4`$ for $`|\eta_A \eta_B|^2`$, the control, (244) holds at none of them. (245) holds at all 296,930 classes where $`\mathfrak N`$ is not principal, and where it is principal, the control, at none of the 178,807.
+- Hecke's method is classical. [Hopkins](https://arxiv.org/abs/1005.1240) and [Pacetti](https://arxiv.org/abs/math/0309023) take $`-d`$ prime, and [Stoll and Yang](https://www.mathe2.uni-bayreuth.de/stoll/papers/StollYang-2002-09-18.pdf) work over $`\mathbb Q(\zeta_5)`$. No source found gives (243) at class number 2 in this form, or (244) and (245).
