@@ -1,0 +1,112 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+11 13 kappa P 1 kappa alpha 1 cells 759 diff 0 [] 12s
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+11 19 kappa P 0 kappa alpha 0 cells 759 diff 0 [] 15s
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+11 29 kappa P 0 kappa alpha 0 cells 759 diff 0 [] 12s
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+19 13 kappa P 1 kappa alpha 1 cells 754 diff 0 [] 10s
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+19 31 kappa P 1 kappa alpha 1 cells 754 diff 0 [] 11s
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+19 53 kappa P 1 kappa alpha 1 cells 754 diff 0 [] 8s
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+43 19 kappa P 1 kappa alpha 1 cells 745 diff 0 [] 6s
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+43 37 kappa P 1 kappa alpha 1 cells 745 diff 0 [] 9s
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+43 71 kappa P 0 kappa alpha 0 cells 745 diff 0 [] 7s
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+67 11 kappa P 1 kappa alpha 1 cells 757 diff 0 [] 9s
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+67 41 kappa P 0 kappa alpha 0 cells 757 diff 0 [] 7s
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+67 79 kappa P 0 kappa alpha 0 cells 757 diff 0 [] 6s
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+163 5 kappa P 0 kappa alpha 0 cells 749 diff 0 [] 17s
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+163 11 kappa P 0 kappa alpha 0 cells 749 diff 0 [] 16s
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+163 23 kappa P 1 kappa alpha 1 cells 749 diff 0 [] 10s

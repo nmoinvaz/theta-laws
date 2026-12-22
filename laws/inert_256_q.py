@@ -28,14 +28,19 @@ steps, each followed by a mutant that fails it:
             of Steps 3 to 5 for D, D_0 in one class.
   base      s of ellrank at the least m of each class: κ_c = t + count is the same in all eight, equal to κ.
   law       s = 2 exactly where κ + count is odd, and the 2-Selmer rank r₂ + s is 2, at every twist with m ≤ X.
+  compare   at the 15 pairs of the earlier form, the primes at which P_{d,q} mod p is two sextics (inert_256_fit.py)
+            are those at which α_q is a nonsquare mod 𝔓_p, at every cell prime to 20000, with the same κ.
 
 ellrank is called with ellrankinit(E) and, where PARI 2.19.1 raises "bug in ellrank", directly on the twist; the
 number of such twists is printed and none is skipped.
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_q.py [--X 500000] [--qmax 200] [--d 11 ...]
+       [--no-compare]
 """
 
 import argparse
+import contextlib
+import io
 import itertools
 import math
 import random
@@ -46,8 +51,8 @@ from multiprocessing import get_context
 import cypari2
 
 from inert_255_proof import ID, S3, V, act, f2_consistent, gmul, in_span, loc_sq
-from inert_256_fit import (cell_prime_table, combine, eight_classes, f2_space, family, h1_classes, inert_in_l,
-                           norm_square_basis, same_class, setup, two_class)
+from inert_256_fit import (KAPPA, P_DQ, cell_prime_table, combine, eight_classes, f2_space, family, field_for,
+                           h1_classes, inert_in_l, norm_square_basis, pattern, same_class, setup, two_class)
 from inert_257 import inert_primes, kummer_class
 from inert_weighted import CURVES
 
@@ -215,18 +220,18 @@ def selmer_mutants(pari, d, q, D, Lq, sel, first, W, reps):
     rng = random.Random(2)
     key, m = next(iter(sorted(reps.items(), key=str)))
     gens, want = span_image(pari, Lq, D["a4"], D["a6"], -m, 2, rng, extra=1, tries=3000)
-    out["image of dimension one more than dim E(Q_2)[2] + 1"] = len(gens) < want
+    out["local image at 2 sampled to one dimension above its bound"] = len(gens) < want
     _, _, small = h1_classes(pari, D["Lpol"], (2, d))
     inside = [i for i in first if any(same_class(pari, D["Lnf"], sel[i], u) for u in small)]
-    out["S = {2, d}: G_q inside L({2, d}, 2)"] = len(inside) < len(first)
+    out["S = {2, d} in place of {2, d, q}"] = len(inside) < len(first)
     nu = next(a for a in range(2, d) if int(pari.kronecker(a, d)) == -1)
     gd, _ = span_image(pari, Lq, D["a4"], D["a6"], -m * nu, d, rng)
-    out[f"D a nonsquare at d: the group is the same"] = cut(pari, Lq, sel, {**W[key], d: gd}, (2, d, q)) != first
+    out["D a nonsquare at d"] = cut(pari, Lq, sel, {**W[key], d: gd}, (2, d, q)) != first
     gq, _ = span_image(pari, Lq, D["a4"], D["a6"], 1, q, rng)
-    out["the unramified line of E at q: the group is the same"] = cut(pari, Lq, sel, {**W[key], q: gq},
+    out["the unramified line of E at q in place of the line of E^(D)"] = cut(pari, Lq, sel, {**W[key], q: gq},
                                                                          (2, d, q)) != first
-    out["classes trivial at q and ∞ only"] = len(trivial_at(pari, Lq, sel, (q, 0))) > 0
-    out["quadratic fields split at q only"] = len(split_at(pari, d, q, (q,))) > 0
+    out["Ш¹: classes trivial at q and ∞ only"] = len(trivial_at(pari, Lq, sel, (q, 0))) > 0
+    out["Ш¹: quadratic fields split at q only"] = len(split_at(pari, d, q, (q,))) > 0
     return out
 
 
@@ -247,9 +252,9 @@ def cond_norm(pari, D, alpha):
     return nm, [int(p) for p in pari.factor(nm)[0]], [int(r) for r in cond[0][1]]
 
 
-def norm_solutions(pari, D, d, q, xi2):
-    """all α in F(S, 2) with square norm to Q, N_{F/L}(α) ≡ ξ₂ and even valuation at the degree-1 primes over q, and
-    the products of the basis whose norm is trivial in L"""
+def norm_solutions(pari, D, d, q, xi2, even=True):
+    """all α in F(S, 2) with square norm to Q and N_{F/L}(α) ≡ ξ₂, with even valuation at the degree-1 primes over q
+    where `even`, and the products of the basis whose norm is trivial in L"""
     F = D["F"]
     pari.setrand(1)
     els = norm_square_basis(pari, F, f2_space(pari, F, sorted((2, d, q))))
@@ -261,7 +266,7 @@ def norm_solutions(pari, D, d, q, xi2):
         if not any(c):
             continue
         al = combine(pari, F, els, c)
-        if any(int(pari.nfeltval(F, al, pr)) % 2 for pr in deg1):
+        if even and any(int(pari.nfeltval(F, al, pr)) % 2 for pr in deg1):
             continue
         nrm = pari.lift(pari.rnfeltnorm(D["R"], pari.rnfeltabstorel(D["R"], al)))
         if same_class(pari, D["Lnf"], nrm, xi2):
@@ -283,7 +288,6 @@ def count_s(pari, D, al, n, cache):
 
 def alpha_step(pari, d, q, D, sel, G, fam, res, classes, cells):
     """ξ₂, the solutions grouped by symbol vector, and α_q"""
-    Lq = D["L"]
     xe = [i for i in G if same_class(pari, D["Lnf"], sel[i], D["xi"])]
     i2 = [i for i in G if i not in xe][0]
     sols, kernel, prs = norm_solutions(pari, D, d, q, sel[i2])
@@ -319,15 +323,15 @@ def alpha_mutants(pari, d, q, D, sel, G, A, cells):
     al = A["alpha"]
     out = {}
     r = next(int(p) for p in pari.primes(20) if int(p) not in (2, d, q) and int(p) % 2)
-    out["α times a prime r outside S: ramified at r"] = bool(alpha_facts(pari, d, q, D, sel, G,
+    out["α times a rational prime outside S"] = bool(alpha_facts(pari, d, q, D, sel, G,
         pari.lift(pari.Mod(al * r, F.nf_get_pol())), cells)["outside"])
     pr = next(x for r in pari.primes([cells[199] + 100, cells[199] + 3000]) for x in pari.idealprimedec(F, int(r))
               if int(x[3]) == 1)
     pi_r = pari.nfbasistoalg(F, pari.bnfisprincipal(F, pr, 1)[1])
     bad = alpha_facts(pari, d, q, D, sel, G, pari.lift(pari.Mod(al * pi_r, F.nf_get_pol())), cells)
-    out["α times a prime element: the two primes over p differ"] = not bad["alike"]
+    out["α times a generator of a prime of F outside S"] = not bad["alike"]
     beta = A["kernel"][0]
-    out["α with N_{F/L}(α) a square: no class of G_q"] = not alpha_facts(pari, d, q, D, sel, G, beta, cells)["norm_in_G"]
+    out["α with N_{F/L}(α) a square in place of ξ₂"] = not alpha_facts(pari, d, q, D, sel, G, beta, cells)["norm_in_G"]
     return out
 
 
@@ -357,6 +361,23 @@ def law_failures(pari, D, fam, res, kappa, alpha):
     return bad
 
 
+OLD = {11: (13, 19, 29), 19: (13, 31, 53), 43: (19, 37, 71), 67: (11, 41, 79), 163: (5, 11, 23)}
+
+
+def compare_old(pari, d, q, D, alpha, kappa, cells, workers):
+    """the primes at which P_{d,q} mod p is two sextics, against those with α_q a nonsquare mod 𝔓_p"""
+    if (d, q) in P_DQ:
+        P, k = pari(P_DQ[(d, q)]), KAPPA[d]
+    else:
+        with contextlib.redirect_stdout(io.StringIO()):
+            got = field_for(pari, d, q, 300000, workers)
+        P, k = got["P"], got["kappa"]
+    top = [p for p in cells if p != q and p % 2]
+    diff = [p for p in top if (pattern(pari, P, p) == [6, 6]) != bool(symbol(pari, D, alpha, p)[0])]
+    wrong = [p for p in top if (pattern(pari, P + 1, p) == [6, 6]) != bool(symbol(pari, D, alpha, p)[0])]
+    return k == kappa, len(top), diff, len(wrong)
+
+
 def generator(pari, F, prs, alpha):
     """a generator of the degree-2 prime over q where α has odd valuation (class number 1)"""
     odd = [pr for pr in prs if int(pr[3]) == 2 and int(pari.nfeltval(F, alpha, pr)) % 2]
@@ -369,6 +390,7 @@ def main():
     ap.add_argument("--qmax", type=int, default=200)
     ap.add_argument("--d", type=int, nargs="*", default=list(DS))
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--no-compare", dest="compare", action="store_false")
     a = ap.parse_args()
     pari = cypari2.Pari()
     pari.allocatemem(2 * 10 ** 9)
@@ -386,6 +408,7 @@ def main():
         qs = [q for q in inert_primes(pari, d, a.qmax) if rank2(pari, D, d, q)]
         _, cellbig = cell_prime_table(pari, D["E"], d, a.X // 5 + 1)
         cells = sorted(cellbig)
+        cells_old = [p for p in cells if p <= 20000]
         fams = {q: family(pari, D["E"], d, q, a.X)[0] for q in qs}
         res = ranks(d, sorted({m for f in fams.values() for m in f}), a.workers)
         print(f"d = {d}: F = L(√ξ_E) of class number 1, signature {list(D['F'].nf_get_sign())}; rank-2 inert "
@@ -402,9 +425,9 @@ def main():
                          and int(pari.kronecker(-q * r, d)) != 1)
             p_bad = next(int(p) for p in pari.primes(40) if int(p) % 2 and int(p) not in (d, q)
                          and not inert_in_l(pari, D["Lnf"], int(p)))
-            mu = {"arithmetic: a twist that is a nonsquare at d": not arithmetic(pari, d, q, D["Lnf"], {m_bad: 1},
+            mu = {"a twist that is a nonsquare at d": not arithmetic(pari, d, q, D["Lnf"], {m_bad: 1},
                                                                                   cells[:5])[0],
-                  "arithmetic: a prime of n not inert in L": not arithmetic(pari, d, q, D["Lnf"], fam,
+                  "a prime of n not inert in L": not arithmetic(pari, d, q, D["Lnf"], fam,
                                                                                cells[:5] + [p_bad])[1]}
             print(f"classes, d = {d}, q = {q}: {len(fam)} twists; −m a square at {d}, q ∥ m, 8 ∤ m at all: {sq}; "
                   f"every one of {len(cc)} cell primes to {cc[-1]} inert in L: {inert}", flush=True)
@@ -417,9 +440,10 @@ def main():
                   f"{f['size']} classes cut out in all eight, indices {G}, ξ_E is {f['xe']}", flush=True)
             print(f"sha, d = {d}, q = {q}: classes trivial at 2, {d}, {q}, ∞: {len(f['triv'])}; u ≠ 1 with Q(√u) "
                   f"split there: {len(f['split'])}", flush=True)
-            assert f["rank"] == 7 and f["nsel"] == 7 and f["full"] and f["same"] and f["size"] == 3 and len(f["xe"]) == 1
+            assert f["rank"] == 7 and f["nsel"] == 7 and f["full"] and f["same"]
+            assert f["size"] == 3 and len(f["xe"]) == 1
             assert not f["triv"] and not f["split"]
-            mu.update({"selmer/sha: " + k: v for k, v in selmer_mutants(pari, d, q, D, Lq, sel, G, W, reps).items()})
+            mu.update(selmer_mutants(pari, d, q, D, Lq, sel, G, W, reps))
             A = alpha_step(pari, d, q, D, sel, G, fam, res, reps, cells)
             af = alpha_facts(pari, d, q, D, sel, G, A["alpha"], cells)
             pi_q, nodd = generator(pari, D["F"], A["prs"], A["alpha"])
@@ -430,7 +454,7 @@ def main():
                   f"primes of degree 3 give the same symbol at 200 cell primes: {af['alike']}; odd valuation at "
                   f"{nodd} prime of degree 2 over q", flush=True)
             assert not af["outside"] and af["norm_in_G"] and af["alike"]
-            mu.update({"alpha: " + k: v for k, v in alpha_mutants(pari, d, q, D, sel, G, A, cells).items()})
+            mu.update(alpha_mutants(pari, d, q, D, sel, G, A, cells))
             vals, sel_rank = identity_step(pari, D, fam, res, A["alpha"], cof)
             within = all(len(c) == 1 for c in vals.values())
             ks = {k for c in vals.values() for k in c}
@@ -445,18 +469,23 @@ def main():
                   f"[s = 2] at n = 1 (m = {n1}): {kappa == int(res[n1][2] == 2)}", flush=True)
             assert within and len(ks) == 1 and ks == {kappa} and kappa == int(res[n1][2] == 2) and sel_rank
             assert set(base.values()) == {kappa}
-            mu["base: κ + 1"] = all(((int(res[m][2] == 2) + count_s(pari, D, A["alpha"], fam[m], {})) % 2) != 1 - kappa
-                                    for m in reps.values())
+            mu["κ + 1 at the eight base cases"] = all(k != 1 - kappa for k in base.values())
             kshift = {}
             for chi in (-1, 2, q):
                 ac = pari.lift(pari.Mod(A["alpha"] * chi, D["F"].nf_get_pol()))
                 kshift[chi] = {(int(res[m][2] == 2) + count_s(pari, D, ac, fam[m], {})) % 2 for m in reps.values()}
-            mu["base: α times −1, 2 or q: κ_c not constant"] = all(len(v) == 2 for v in kshift.values())
-            mu["identity: α_q replaced by u_q = α_q/π_q"] = not all(len(c) == 1 for c in identity_step(
+            mu["α times −1, 2 or q at the eight base cases"] = all(len(v) == 2 for v in kshift.values())
+            mu["α_q replaced by α_q/π_q in the identity"] = not all(len(c) == 1 for c in identity_step(
                 pari, D, fam, res, pari.lift(pari.Mod(A["alpha"] / pi_q, D["F"].nf_get_pol())), cof)[0].values())
+            if a.compare and q in OLD.get(d, ()):
+                same_k, ntop, diff, nwrong = compare_old(pari, d, q, D, A["alpha"], kappa, cells_old, a.workers)
+                print(f"compare, d = {d}, q = {q}: κ of P_{{d,q}} is κ: {same_k}; at the {ntop} cell primes to "
+                      f"{cells_old[-1]} the set of P_{{d,q}} (two sextics) and that of α_q differ at {len(diff)}; "
+                      f"mutant, P + 1 in place of P: differ at {nwrong}", flush=True)
+                assert same_k and not diff and nwrong > 0
             tot = len(fam)
             bad = law_failures(pari, D, fam, res, kappa, A["alpha"])
-            mu["law: κ + 1"] = law_failures(pari, D, fam, res, kappa + 1, A["alpha"]) == tot
+            mu["κ + 1 in the law"] = law_failures(pari, D, fam, res, kappa + 1, A["alpha"]) == tot
             total += tot
             totalbad += bad
             npairs += 1
@@ -464,13 +493,14 @@ def main():
             print(f"law, d = {d}, q = {q:3d}: κ = {kappa}; {tot} twists ({dict(kinds)}), 2-Selmer rank r₂ + s = 2 at "
                   f"all, failures {bad}; s = 2 at {sum(res[m][2] == 2 for m in fam)}", flush=True)
             failed = [k for k, v in mu.items() if not v]
-            print(f"mutants, d = {d}, q = {q}: {len(mu)} fail the step they break; not failing: {failed}", flush=True)
+            print(f"mutants, d = {d}, q = {q}: {len(mu)} changed inputs, each fails its step; not failing: {failed}",
+                  flush=True)
             assert bad == 0 and not failed
             for k in mu:
                 muts[k] += 1
-    print(f"total: {npairs} pairs, {total} twists, failures {totalbad}; ellrank called directly at {sum(FALLBACK.values())} "
-          f"twists (none skipped); every one of the {len(muts)} mutants fails at {sorted(set(muts.values()))} pairs; "
-          f"{time.time() - t0:.0f} s")
+    print(f"total: {npairs} pairs, {total} twists, failures {totalbad}; ellrank called directly at "
+          f"{sum(FALLBACK.values())} twists (none skipped); each of the {len(muts)} mutants fails at "
+          f"{sorted(set(muts.values()))} pairs; {time.time() - t0:.0f} s")
     for k in muts:
         print(f"  mutant: {k}")
     assert totalbad == 0 and set(muts.values()) == {npairs}
