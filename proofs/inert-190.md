@@ -122,6 +122,8 @@ The same steps prove (190) at $`d = 19`$, for $`E = [0, 0, 1, -38, 90]`$ of cond
 
 So $`\kappa = c_\pm`$ on every class, which proves (190) at $`d = 19`$.
 
+[Inert190At19.lean](../lean/ThetaLaws/Ternary/Inert190At19.lean) checks this step in core Lean, as at $`d = 11`$. Sums of squares bound each coordinate of a point of each of the eight forms, so the counts are complete over their boxes. The 16 rows give $`g_\pm(m_0)`$ from the counts and $`\kappa = c_\pm`$, and the law follows from Waldspurger's corollary and the 16 values $`\Lambda`$, both stated as hypotheses. Twelve mutants fail, in [lean_ternary.txt](../results/lean_ternary.txt).
+
 ## What the proof rests on
 
 - Shimura's Proposition 2.1 and Main Theorem, Niwa's level, Sturm's theorem and Waldspurger's Corollaire 2, all published.
