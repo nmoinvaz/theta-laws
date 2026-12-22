@@ -271,7 +271,7 @@ def derive(pari, d, q, fit, scan, workers):
     xi1 = sel[i1]
     rnf = pari.rnfequation(L, pari("x") ** 2 - xi1, 1)
     F = pari.bnfinit(rnf[0], 1)
-    basis = f2_space(pari, F, (2, d, q))
+    basis = f2_space(pari, F, sorted((2, d, q)))
     els = norm_square_basis(pari, F, basis)
     print(f"  F = L(√ξ₁) = {pari.polredabs(rnf[0])}, class group {F.bnf_get_cyc()}; F(S, 2) has a basis of "
           f"{len(basis)} elements, {len(els)} products with square norm", flush=True)

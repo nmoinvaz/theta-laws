@@ -10,3 +10,9 @@
 - beta is only determined mod the kernel of the symbol map (3-dim), and F(sqrt(chi beta)) depends on the pivot choice; to hit stretch_polys, replicate fit.py: qs=10^5+977i (80 primes), kernel basis via f2_kernel, pivot solution (free vars 0).
 - Plan: laws/inert_256_fit.py holds shared code (family sieve, H^1(G_S,V) classes, F, fit, P_DQ); proof script imports it.
 - Theory for q: at q, L x Q_q = Q_q x Q_q2; H^1_ur(Q_q,V) is 1-dim; local image 1-dim.
+
+## 17:58 UTC fit derivation status
+- inert_256_fit.py (laws/) derives F, els; P at chi=1 matches stored at d=11,43,67 (pivot sol), needs sorted S for F(S,2) (S order matters for basis -> els; sorted((2,d,q)) reproduces w7 els exactly).
+- Stored field is NOT canonical: beta defined mod kernel of symbol map (dim 3-4 incl. images of H^1(G_S,V)); 4 chi x 2^k candidates, all have N_{F/L}(alpha) in Sel\{xi1}; stored is not min conductor (d=11: 1936 exists vs stored 3455881; d=163: 1024 vs 27206656). Need a deterministic rule; investigating at d=19 (chi=1 pivot != stored, chi=-1 pivot = stored) and 163.
+- d=163: xi_1 must be class #0 = point class at m_0=98935 (first points only give class #1 at m=20); scan family to 3e5.
+- spawn Pool needs __main__ guard in every driver script (lost time twice).

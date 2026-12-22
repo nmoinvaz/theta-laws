@@ -1,0 +1,35 @@
+d = 19, q = 13: L = Q[t]/(t^3 - 49248*t + 4210704), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 1109 family twists with m ≤ 300000, points on 127, classe
+  F = L(√ξ₁) = x^6 - x^5 - 5*x^4 + 9*x^3 + 4*x^2 - 20*x + 4, class group []; F(S, 2) has a basis of 12 elements, 8 products with square norm
+kernel dim 3
+1 (0, 0, 0) kappa 1 cond 692224 [2, 13] [1, 1] 
+1 (0, 0, 1) kappa 1 cond 2704 [2, 13] [1, 1] SAME
+1 (0, 1, 0) kappa 1 cond 692224 [2, 13] [0, 0] 
+1 (0, 1, 1) kappa 1 cond 2704 [2, 13] [0, 0] 
+1 (1, 0, 0) kappa 1 cond 692224 [2, 13] [1, 1] 
+1 (1, 0, 1) kappa 1 cond 2704 [2, 13] [1, 1] SAME
+1 (1, 1, 0) kappa 1 cond 692224 [2, 13] [0, 0] 
+1 (1, 1, 1) kappa 1 cond 2704 [2, 13] [0, 0] 
+-1 (0, 0, 0) kappa 1 cond 2704 [2, 13] [1, 1] SAME
+-1 (0, 0, 1) kappa 1 cond 692224 [2, 13] [1, 1] 
+-1 (0, 1, 0) kappa 1 cond 2704 [2, 13] [0, 0] 
+-1 (0, 1, 1) kappa 1 cond 692224 [2, 13] [0, 0] 
+-1 (1, 0, 0) kappa 1 cond 2704 [2, 13] [1, 1] SAME
+-1 (1, 0, 1) kappa 1 cond 692224 [2, 13] [1, 1] 
+-1 (1, 1, 0) kappa 1 cond 2704 [2, 13] [0, 0] 
+-1 (1, 1, 1) kappa 1 cond 692224 [2, 13] [0, 0] 
+2 (0, 0, 0) kappa 1 cond 2704 [2, 13] [1, 1] SAME
+2 (0, 0, 1) kappa 1 cond 692224 [2, 13] [1, 1] 
+2 (0, 1, 0) kappa 1 cond 2704 [2, 13] [0, 0] 
+2 (0, 1, 1) kappa 1 cond 692224 [2, 13] [0, 0] 
+2 (1, 0, 0) kappa 1 cond 2704 [2, 13] [1, 1] SAME
+2 (1, 0, 1) kappa 1 cond 692224 [2, 13] [1, 1] 
+2 (1, 1, 0) kappa 1 cond 2704 [2, 13] [0, 0] 
+2 (1, 1, 1) kappa 1 cond 692224 [2, 13] [0, 0] 
+-2 (0, 0, 0) kappa 1 cond 692224 [2, 13] [1, 1] 
+-2 (0, 0, 1) kappa 1 cond 2704 [2, 13] [1, 1] SAME
+-2 (0, 1, 0) kappa 1 cond 692224 [2, 13] [0, 0] 
+-2 (0, 1, 1) kappa 1 cond 2704 [2, 13] [0, 0] 
+-2 (1, 0, 0) kappa 1 cond 692224 [2, 13] [1, 1] 
+-2 (1, 0, 1) kappa 1 cond 2704 [2, 13] [1, 1] SAME
+-2 (1, 1, 0) kappa 1 cond 692224 [2, 13] [0, 0] 
+-2 (1, 1, 1) kappa 1 cond 2704 [2, 13] [0, 0] 
