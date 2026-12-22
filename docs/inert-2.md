@@ -133,6 +133,20 @@ With BSD, (190) gives the order of Ш at every imaginary twist with $`L \ne 0`$.
 | $`2^{(I + 2s - 1)/2}`$ | 1.41 | 2.00 | 1.41 | 2.00 | 2.83 | 4.00 |
 
 - At $`I + s = 0`$ no twist vanishes, by the 2-Selmer group below. Over the densities 1/2, 1/6 and 1/3 of the three kinds of primes, the model gives $`N(X) \sim c X^{3/4} (\log X)^b`$ zeros to $`X`$, with $`b = 3/8 + 1/\sqrt2 - 1/3 \approx 0.749`$. The count's local power is 1.323 to 1.328 from $`10^4`$ to $`10^7`$, so that power is not reached at this range.
+- At odd $`m`$, [Radziwiłł and Soundararajan](https://arxiv.org/abs/1403.7067), Conjecture 1, predict $`\log(\#Ш/\sqrt m)`$ Gaussian with mean $`-(1/2 + (5/6)\log 2) \log\log m`$ and variance $`(1 + (7/6)(\log 2)^2) \log\log m`$, as the 2-division field has degree 6. For $`\log L`$, Keating and Snaith predict mean $`-\tfrac12 \log\log m`$ and variance $`\log\log m`$. Their Theorem 3 proves the upper bound in that law assuming BSD; with Burungale and Flach that bound holds here outright. At $`d = 11`$, from decade to decade up to $`10^7`$, the median of $`\log L`$ falls at −0.40, −0.54, −0.54 per unit of $`\log\log m`$, against $`-\tfrac12`$. The median of $`\log(\#Ш/\sqrt m)`$, with zeros as $`-\infty`$, falls at −0.70, −0.99, −1.04, against $`-1.078`$.
+- Where $`L \ne 0`$, the mean of $`\log L`$ falls at −1.12 to −0.98 instead, and its variance grows at 2.90 to 3.65, from the bottom of the range. Near 0, $`\pm\sqrt{\#Ш}`$ has a flat density, which is $`P(L \le \varepsilon) \propto \varepsilon^{1/2}`$, so the count at 0 is half the others. The least nonzero value sits about $`\tfrac12 \log m`$ below the center of $`\log L`$. The counts of $`\sqrt{\#Ш} = 0`$ to 4 over the count at 1, at odd $`m \ge 10^6`$:
+
+| $`(I, s)`$ | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| (1, 0) | 0.57 | 1.00 | 0.92 | 1.03 | 0.86 |
+| (2, 0) | 0.57 | 1.00 | 0.91 | 0.99 | 0.80 |
+| (3, 0) | 0.63 | 1.00 | 1.02 | 0.94 | 0.84 |
+| (0, 1) | 0.61 | 1.00 | 0.95 | 0.98 | 0.85 |
+| (1, 1) | 0.68 | 1.00 | 1.05 | 0.93 | 0.88 |
+| (0, 0) | 0.00 | 1.00 | 0.00 | 1.03 | 0.00 |
+| flat | 0.50 | 1 | 1 | 1 | 1 |
+
+- At $`I + s = 0`$ only odd values occur, by the 2-Selmer group below, and they stay flat.
 - Ш is odd at every twist with $`I(m) + s(m) = 0`$, where $`8 \nmid m`$ and each prime of $`m`$ splits in $`K`$ with $`a_p`$ odd: at 349,613 at $`d = 11`$ and $`m \le 10^7`$, and 35,597 at 19 and $`m \le 10^6`$, all with $`L \ne 0`$. At those primes $`E(\mathbb Q_p)[2] = 0`$, so $`H^1(\mathbb Q_p, E[2]) = 0`$, and the 2-Selmer group of $`E^{(-m)}`$ depends only on the class of $`-m`$ in $`\mathbb Q_2^\times/\square \times \mathbb Q_d^\times/\square`$. It is 0 at the least $`m`$ of each of the four classes, by (254): 3, 15, 4 and 20 at $`d = 11`$, and 11, 7, 4 and 20 at 19. So it is 0 at every such $`m`$. With $`I = 0`$ alone, the control, Ш is odd at 467,483 of 588,095.
 - Over all the twists at $`d = 11`$, Ш is odd at 57.8%, and at 54.6%, 49.8% and 48.2% where $`I + s = 1`$, 2 and 3. Poonen and Rains predict 41.9% at even parity, and [Smith](https://arxiv.org/abs/2207.05143) proves it in the limit for the twists of a curve with no rational 2-torsion, with an error that decays like $`\exp(-c\sqrt{\log\log\log H})`$.
 - The share of twists with $`p \mid \#Ш`$ does not depend on how $`p`$ splits in $`K`$, though Ш over $`K`$ is a module over $`\mathcal O_K`$. At $`m \le 10^6`$:

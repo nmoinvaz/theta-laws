@@ -18,6 +18,9 @@ also: #Ш odd by I + s, odd at every twist with I + s = 0, where the 2-Selmer gr
 class (control: I = 0 alone); and the share with p | #Ш at split and inert p against Delaunay's heuristic.
 The rate of L = 0 by (I, s) against 2^((I + 2s)/2), the least nonzero value that (254) forces, and the count of
 L = 0 to X against c X^(3/4) (log X)^b of Conrey, Keating, Rubinstein and Snaith with that discretization.
+At odd m, the medians of log L and log(#Ш/√m) against the means −(1/2) log log m of Keating and Snaith and
+−(1/2 + (5/6) log 2) log log m of Radziwiłł and Soundararajan (Conjecture 1, 2-division field of degree 6), and the
+counts of the least values of √#Ш against a flat density at 0.
 
 usage: uv run --with numpy --with cypari2 python laws/inert_sha.py [--d 11 19] [--X 10000000] [--T 4000]
 """
@@ -239,6 +242,7 @@ def main():
             f"k = {t}: {int(zero[kk == t].sum())} of {int((kk == t).sum())}" for t in range(5) if (kk == t).any()))
         selmer(d, idx, val, cls, ni, s)
         vanishing(idx, val, ni, s)
+        distribution(d, idx, val, cls, ni, s)
         ms = [int(m) for m in idx[idx <= T]]
         against_bsd(pari, d, E, ms, lambda m: int(val[m]), lambda m: int(ni[m]), lambda m: int(s[m]),
                     lambda m: int(w[m]))
@@ -280,6 +284,44 @@ def vanishing(idx, val, ni, s):
         prev = (X, r)
     print(f"  N(X) = #{{m ≤ X: L = 0}}, against c X^(3/4) (log X)^b with b = 3/8 + 1/√2 − 1/3 = {b:.4f}:",
           "; ".join(out), flush=True)
+
+
+def distribution(d, idx, val, cls, ni, s):
+    """log L and log(#Ш/√m) at odd m by decade against Keating–Snaith and Radziwiłł–Soundararajan; √#Ш near 0"""
+    k = idx % 2 == 1
+    m, g = idx[k], val[idx[k]]
+    c = np.where(cls[m] == 1, C[d][1], C[d][-1])
+    e = 1 + ni[m] + 2 * s[m]
+    lam = c * g * g
+    sha = lam // 2 ** e
+    root = np.rint(np.sqrt(sha.astype(float))).astype(np.int64)
+    assert np.all(root * root == sha) and np.all(sha * 2 ** e == lam)
+    lm = np.log(m.astype(float))
+    with np.errstate(divide="ignore"):
+        A = np.log(lam.astype(float)) - lm / 2
+        X = np.log(sha.astype(float)) - lm / 2
+    mu = -0.5 - 5 / 6 * math.log(2)
+    tops = [10 ** t for t in range(3, 9) if 10 ** t < m[-1]] + [int(m[-1]) + 1]
+    prev, out = None, []
+    for lo, hi in zip(tops, tops[1:]):
+        q = (m >= lo) & (m < hi)
+        nz = q & (g != 0)
+        r = (float(np.mean(np.log(lm[q]))), float(np.median(A[q])), float(np.median(X[q])),
+             float(np.mean(A[nz])), float(np.var(A[nz])))
+        if prev:
+            t = [(r[i] - prev[i]) / (r[0] - prev[0]) for i in range(1, 5)]
+            out.append(f"to {lo}–{hi}: median {t[0]:.2f} and {t[1]:.2f}, mean {t[2]:.2f}, variance {t[3]:.2f}")
+        prev = r
+    print(f"  odd m, slopes against log log m from decade to decade of the median of log L and of log(#Ш/√m) "
+          f"(zeros as −∞), and of the mean and variance of log L where L ≠ 0; predicted −1/2 and −{-mu:.3f}, "
+          f"−1/2 and 1:", "; ".join(out), flush=True)
+    q = m >= tops[-2]
+    cells = []
+    for i, t in ((1, 0), (2, 0), (3, 0), (0, 1), (1, 1), (0, 0)):
+        n = np.bincount(root[q & (ni[m] == i) & (s[m] == t)], minlength=5)[:5]
+        cells.append(f"({i}, {t}) " + " ".join(f"{x / n[1]:.2f}" for x in n))
+    print(f"  odd m ≥ {tops[-2]}, the counts of √#Ш = 0, 1, 2, 3, 4 over the count at 1 by (I, s), "
+          f"against 1/2, 1, 1, 1, 1 for a flat density at 0:", ", ".join(cells), flush=True)
 
 
 def delaunay(p):
