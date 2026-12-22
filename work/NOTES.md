@@ -22,3 +22,4 @@
 - 17:30 UTC: final 43 runs started -> work/final/43_*.txt (with 67 counts still running).
 - 17:42 UTC: 43 final runs done (counts 343 s/663 MB, hecke 490 s/1276 MB, mftime 287 s/2155 MB -> 2.0 h, 33 GB, classes 1 s). 67 counts done (1754 s, 802 MB; that run predates the evidence line). 67 hecke started.
 - 17:43 UTC: 67 hecke (ms) PASS: dim 1141, eigenspace ≤2, a_p+2: 0, 62 s, 1776 MB. 163 hecke (msinit(53138,2,1), stack 4e9) started -> work/final/163_hecke.txt.
+- 17:54 UTC: results/inert_190_proof_{43,67,163}.txt assembled from work/final/*. 163 weight 2: msinit(53138,2,1) overflows 4e9 stack after 22 s (3860 MB). d=19 regression run in progress (work/final/19_all.txt).
