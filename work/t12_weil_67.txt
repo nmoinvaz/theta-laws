@@ -1,0 +1,35 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+form [[186, -68, -6], [-68, 192, 80], [-6, 80, 346]] (52, 66, 61) (1, 1, 4)
+ det K0 = 2^5 * 463092911701; Jordan exponents at d [1, 2, 2]; line [0, 469, 0]
+  A = (11971, 2, 17956, 3): psi = 1.000000000+0.000000000j  passes: True
+  A = (14365, 4, 17956, 5): psi = 1.000000000-0.000000000j  passes: True
+  A = (15391, 3, 35912, 7): psi = 1.000000000+0.000000000j  passes: True
+  A = (32321, 3, 53868, 5): psi = 1.000000000+0.000000000j  passes: True
+  A = (15391, -6, -17956, 7): psi = 1.000000000-0.000000000j  passes: True
+  A = (69829, 5, 125692, 9): psi = 1.000000000+0.000000000j  passes: True
+  A = (48971, 6, 89780, 11): psi = 1.000000000+0.000000000j  passes: True
+  A = (5525, 4, 17956, 13): psi = 1.000000000+0.000000000j  passes: True
+ controls at A = (11971, 2, 17956, 3) (delta = 3, nonresidue mod d):
+  v_q = cone indicator: psi = -0.000000+0.053995j, q_resid = 2.59: passes: False
+  v_q with one sign changed: psi = 0.916667+0.004500j, q_resid = 1.92: passes: False
+  v_q = linear character on the cone: psi = -0.142857-0.000000j, q_resid = 0.857: passes: False
+  dual representation: psi = -1.000000+0.000000j, q_resid = 3.49e-16: passes: False
+  weight (k/d) replaced by 1: psi = -1.000000-0.000000j, q_resid = 3.49e-16: passes: False
+  A in Gamma0(2d^2), not Gamma0(4d^2), A = (2993, 1, 8978, 3): two_resid = 0.5, passes: False
+form [[178, -72, -58], [-72, 264, -100], [-58, -100, 314]] (44, 62, 9) (1, 0, 5)
+ det K0 = 2^5 * 463092911701; Jordan exponents at d [1, 2, 2]; line [0, 469, 0]
+  A = (11971, 2, 17956, 3): psi = 1.000000000+0.000000000j  passes: True
+  A = (14365, 4, 17956, 5): psi = 1.000000000-0.000000000j  passes: True
+  A = (15391, 3, 35912, 7): psi = 1.000000000+0.000000000j  passes: True
+  A = (32321, 3, 53868, 5): psi = 1.000000000+0.000000000j  passes: True
+  A = (15391, -6, -17956, 7): psi = 1.000000000-0.000000000j  passes: True
+  A = (69829, 5, 125692, 9): psi = 1.000000000+0.000000000j  passes: True
+  A = (48971, 6, 89780, 11): psi = 1.000000000+0.000000000j  passes: True
+  A = (5525, 4, 17956, 13): psi = 1.000000000+0.000000000j  passes: True
+ controls at A = (11971, 2, 17956, 3) (delta = 3, nonresidue mod d):
+  v_q = cone indicator: psi = -0.000000+0.053995j, q_resid = 2.59: passes: False
+  v_q with one sign changed: psi = 0.916667+0.004500j, q_resid = 1.92: passes: False
+  v_q = linear character on the cone: psi = -0.142857-0.000000j, q_resid = 0.857: passes: False
+  dual representation: psi = -1.000000+0.000000j, q_resid = 3.43e-16: passes: False
+  weight (k/d) replaced by 1: psi = -1.000000-0.000000j, q_resid = 3.43e-16: passes: False
+  A in Gamma0(2d^2), not Gamma0(4d^2), A = (2993, 1, 8978, 3): two_resid = 0.5, passes: False

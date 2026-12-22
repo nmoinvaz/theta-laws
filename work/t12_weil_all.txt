@@ -1,0 +1,2 @@
+d = 43, q = 7: classes by (2-exponent of det K0, Jordan exponents at d, all matrices pass): {(5, (1, 2, 2), True): 90, (1, (1, 2, 2), True): 90}
+nice -n 10 uv run --with numpy --with sympy --with cypari2 python  --d $d  2>  217.67s user 7.26s system 777% cpu 28.913 total

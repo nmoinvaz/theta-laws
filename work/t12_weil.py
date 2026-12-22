@@ -93,7 +93,7 @@ class Piece:
     """cyclic Z/m with q(k) = a k^2 / (2m) mod 1 (a unit mod m, m odd) or an explicit table"""
 
     def __init__(self, B, Q, sigma=None):
-        self.B, self.Q = B, Q
+        self.Q = Q
         n = len(Q)
         self.n = n
         self.T = e(Q)
@@ -109,11 +109,23 @@ class Piece:
         return S @ V
 
 
-def cyclic_piece(m, w):
-    k = np.arange(m, dtype=np.int64)
-    B = ((np.outer(k, k) % m) * w % m) / m
-    Q = (((k * k) % m) * w * pow(2, -1, m) % m) / m
-    return Piece(B, Q)
+class CyclicPiece:
+    """Z/m with B(k, k') = w k k'/m and q(k) = w k^2/(2m), the Fourier transform done by FFT"""
+
+    def __init__(self, m, w):
+        k = np.arange(m, dtype=np.int64)
+        self.m, self.w = m, w
+        self.Q = (((k * k) % m) * w * pow(2, -1, m) % m) / m
+        self.sigma = np.exp(-2j * np.pi * self.Q).sum() / math.sqrt(m)
+        self.perm = (w * k) % m
+
+    def apply(self, V, letter, dual=False):
+        if letter[0] == "T":
+            ph = np.exp(2j * np.pi * letter[1] * self.Q * (-1 if dual else 1))
+            return V * ph[:, None]
+        sg = self.sigma.conjugate() if dual else self.sigma
+        F = np.fft.fft(V, axis=0) if not dual else np.fft.ifft(V, axis=0) * self.m
+        return sg / math.sqrt(self.m) * F[self.perm]
 
 
 def word(A):
@@ -190,7 +202,7 @@ class Setup:
         self.comp = []
         t = [0, 0, 0]
         kk = next(i for i in range(3) if mu[i] % d)
-        t[kk] = pow(mu[kk], -1, d)
+        t[kk] = pow(q * mu[kk], -1, d)
         t = np.array(t)
         for i, ei in enumerate(es):
             if ei == 0:
@@ -198,12 +210,15 @@ class Setup:
             m = d ** ei
             u = Fraction(g[i]) / Fraction(d) ** ei
             w_ = modp(1 / u, m)
-            self.pieces.append(cyclic_piece(m, w_))
+            self.pieces.append(CyclicPiece(m, w_))
             fi = matmul(B, [[C[r][i]] for r in range(3)])
             fi = [fi[r][0] for r in range(3)]
             y0 = q * t
             pair = sum(Fraction(int(y0[r])) * sum(Fraction(G[r][s]) * fi[s] for s in range(3)) for r in range(3)) / q
             self.comp.append(modp(pair, m))
+            for j in range(3):
+                xj = sum(Fraction(G[j][s]) * fi[s] for s in range(3)) / q
+                assert modp(xj - mu[j] * pair, m) == 0, "class of e_j at d is not mu_j times the generator"
         # check Q(g) = 0 and order d
         qs = sum(pc.Q[k] for pc, k in zip(self.pieces, self.comp)) % 1
         assert min(qs, 1 - qs) < 1e-9, qs
@@ -250,7 +265,7 @@ class Setup:
         self.zero2 = els.index(red((0, 0, 0)))
         return pc
 
-    def run(self, A, dual=False, vd=None):
+    def run(self, A, dual=False, chi=None):
         """lambda_q, lambda_2, lambda_d (None if not an eigenvector), residual info"""
         w = word(A)
         assert word_matrix(w) == [[A[0], A[1]], [A[2], A[3]]]
@@ -280,6 +295,7 @@ class Setup:
             res.append((m, gk, V))
         mono = max(np.abs(np.sort(np.abs(V), axis=0)[:-1]).max() for _, _, V in res)
         info["mono_resid"] = mono
+        chi = chi or (lambda k: legendre(int(k), d))
         delta = A[3]
         dinv = pow(delta, -1, d)
         lam = []
@@ -291,7 +307,7 @@ class Setup:
                 pos = int(np.abs(V[:, col]).argmax())
                 tot *= V[pos, col]
                 ok &= pos == (j * gk) % m
-            lam.append((tot * legendre(k, d) / legendre(j, d), ok))
+            lam.append((tot * chi(k) / chi(j), ok))
         arr = np.array([x for x, _ in lam])
         info["pos_ok"] = all(o for _, o in lam)
         info["d_spread"] = np.abs(arr - arr[0]).max()
@@ -321,28 +337,62 @@ def make_A(c, dl):
     return (a, b, c, dl)
 
 
+def verdict(S, A, **kw):
+    ps, lam, info, parts, sp, phi = psi(S, A, **kw)
+    ok_eig = info["q_resid"] < 1e-8 and info["two_resid"] < 1e-8 and info["mono_resid"] < 1e-8 and info["pos_ok"] \
+        and info["d_spread"] < 1e-8
+    return ok_eig and abs(ps - 1) < 1e-8, ps, info
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--d", type=int, default=11)
     ap.add_argument("--forms", type=int, default=1)
+    ap.add_argument("--all", action="store_true", help="every class of the genus, three matrices each")
     a = ap.parse_args()
     d = a.d
     pari = cypari2.Pari()
     pari.allocatemem(10 ** 9)
     q = {11: 7, 19: 3, 43: 7, 67: 7, 163: 7}[d]
     rows = proof_rows(pari, d, q)[: a.forms]
+    N = 4 * d * d
+    if a.all:
+        from inert_190_level import classes
+        from inert_weighted import gram, isotropic, unit_form
+        seen = {}
+        for G in classes(pari, d):
+            if int(pari.matdet(gram(pari, G))) % q == 0:
+                continue
+            mu, v = unit_form(G, d), isotropic(G, q)
+            S = Setup(pari, d, q, G, mu, v)
+            res = [verdict(S, make_A(c, t))[0] for c, t in ((N, 3), (2 * N, 5), (3 * N, 7)) if math.gcd(c, t) == 1]
+            key = (S.a2, tuple(S.es), all(res))
+            seen[key] = seen.get(key, 0) + 1
+        print(f"d = {d}, q = {q}: classes by (2-exponent of det K0, Jordan exponents at d, all matrices pass): {seen}")
+        return
+    good = [(N, 3), (N, 5), (2 * N, 7), (3 * N, 5), (-N, 7), (N * q, 9), (5 * N, 11), (N, 13)]
+    good = [make_A(c, t) for c, t in good if math.gcd(c, t) == 1]
     for G, mu, v in rows:
         print("form", G, mu, v, flush=True)
         S = Setup(pari, d, q, G, mu, v)
-        print(" det K0 = 2^%d * %d, Jordan exponents at d: %s, comp %s" % (S.a2, S.facts[1], S.es, S.comp), flush=True)
-        for c, dl in [(4 * d * d, 3), (4 * d * d, 5), (4 * d * d * 2, 7), (4 * d * d * 3, 5), (-4 * d * d, 7), (4 * d * d * q, 9)]:
-            if math.gcd(c, dl) != 1:
-                continue
-            A = make_A(c, dl)
-            ps, lam, info, parts, sp, phi = psi(S, A)
-            print(f" A={A}: psi={ps:.10f} lam={lam:.6f} parts q={parts[0]:.4f} 2={parts[1]:.4f} d={parts[2]:.4f} "
-                  f"phi/sqrt={phi / sp:.0f} resid={ {k: (round(float(x), 9) if not isinstance(x, bool) else x) for k, x in info.items()} }",
-                  flush=True)
+        print(f" det K0 = 2^{S.a2} * {S.facts[1]}; Jordan exponents at d {S.es}; line {S.comp}", flush=True)
+        for A in good:
+            ok, ps, info = verdict(S, A)
+            print(f"  A = {A}: psi = {ps:.9f}  passes: {ok}", flush=True)
+        nonres = next(t for t in range(3, 60, 2) if legendre(t, d) == -1 and math.gcd(t, N) == 1)
+        A = make_A(N, nonres)
+        print(f" controls at A = {A} (delta = {nonres}, nonresidue mod d):")
+        for name, kw, SS in (
+                ("v_q = cone indicator", {}, Setup(pari, d, q, G, mu, v, kind="cone")),
+                ("v_q with one sign changed", {}, Setup(pari, d, q, G, mu, v, flip=0)),
+                ("v_q = linear character on the cone", {}, Setup(pari, d, q, G, mu, v, kind="linear")),
+                ("dual representation", {"dual": True}, S),
+                ("weight (k/d) replaced by 1", {"chi": lambda k: 1}, S)):
+            ok, ps, info = verdict(SS, A, **kw)
+            print(f"  {name}: psi = {ps:.6f}, q_resid = {info['q_resid']:.3g}: passes: {ok}", flush=True)
+        A = make_A(2 * d * d, 3)
+        ok, ps, info = verdict(S, A)
+        print(f"  A in Gamma0(2d^2), not Gamma0(4d^2), A = {A}: two_resid = {info['two_resid']:.3g}, passes: {ok}")
 
 
 if __name__ == "__main__":
