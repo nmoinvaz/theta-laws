@@ -1,7 +1,7 @@
 import ThetaLaws.Congruent.Jacobi
 
 /-!
-# The Atkin–Lehner involutions: laws (236), (249), (250) and the pairing of (233)
+# The Atkin–Lehner involutions: laws (236), (242), (249), (250) and the pairing of (233)
 
 `proofs/atkin-lehner.md`. Theorem AL, Poisson summation for `θ_Q` under `W_m`, is analytic and stays on the page,
 with the transformation law of `θ_Q` on `Γ₀(n)` (Iwaniec, *Topics in Classical Automorphic Forms*, Theorem 10.9),
@@ -21,6 +21,9 @@ residue, with `√-d ↦ b`. The laws of the Jacobi symbol are the hypothesis `J
 - The pairing of (233): `pairing_matrix` and `pairing_symbol`.
 - (249): `form249`, the form of `W_m τ` and the lattice `⟨m, Nτ⟩`.
 - (250): `gamma250`, the matrix and `λ₀ (Nkτ - B) = -aNτ̄`, and `sign250` with `sym_qN`.
+- (242), over `ℚ(√-2)`: Lemmas H and S at `d = 8`, Lemma P′ as `lemmaP8_1` with `sym_y` and `lemmaP8_3`, `product`
+  at `κ = 1`, `prod_mod8`, and `law242` for `ε_m`. (232) over `ℚ(√-2)` is a hypothesis of `cross_of_232`, and
+  the normalization of Hashimoto, Long and Yang, `x ≡ 5, 7 (mod 8)` at `y` odd, one of `lemmaP8_3`.
 -/
 
 namespace ThetaLaws.AtkinLehner
@@ -544,15 +547,104 @@ theorem law236 (S : Jacobi) {m : Nat} {ε A jb X κ : Int} (hm : m % 2 = 1)
   rw [hS, hX, S.neg_one m hm]
   by_cases h : m % 4 = 1 <;> simp only [h, ↓reduceIte] <;> grind
 
+/-! ## Over `ℚ(√-2)`: law (242)
+
+`ψ(𝔭) = x + y√-2`, which is `(u + v√-8)/2` with `u = 2x`, `v = y`, so Lemmas H and S hold at `d = 8`. -/
+
+/-- `(y/p) = 1` at `x² + 2y² = p ≡ 1 (mod 8)`, for `y = 2^f y'` with `y'` odd and prime to `x` and `p`: the odd
+part by reciprocity from `p ≡ x² (mod y')`, the power of 2 as `(2/p) = 1`. -/
+theorem sym_y (S : Jacobi) {p f : Nat} {x y y' : Int} (hp : p % 8 = 1) (h : x * x + 2 * (y * y) = p)
+    (hy : y = 2 ^ f * y') (hy' : y' % 2 = 1) (hc1 : Nat.Coprime y'.natAbs p) (hc2 : Nat.Coprime x.natAbs y'.natAbs) :
+    S.J y p = 1 := by
+  have hp2 : p % 2 = 1 := by omega
+  have hn2 : y'.natAbs % 2 = 1 := by omega
+  have hA : S.J y' p = 1 := by
+    have hr : (p : Int) = x * x + (2 * 2 ^ f * 2 ^ f * y'.natAbs) * y'.natAbs := by
+      have hsq := Int.natAbs_mul_self' y'
+      rw [hy] at h; grind
+    have h1 : S.J (p : Int) y'.natAbs = 1 := by rw [hr, S.period _ _ _ hn2, S.sq hn2 hc2]
+    have hrec := S.recip y'.natAbs p hn2 hp2 hc1
+    simp only [show ¬(y'.natAbs % 4 = 3 ∧ p % 4 = 3) by omega, ↓reduceIte] at hrec
+    rw [h1, Int.mul_one] at hrec
+    rw [S.split_sgn y' hp2, S.sgn_val y' hp2, hrec]
+    simp [show p % 4 = 1 by omega]
+  rw [hy, S.two_pow_mul f y' hp2, hA, Int.mul_one, S.two p hp2]
+  simp only [hp, true_or, ↓reduceIte]
+  exact one_pow' _
+
+/-- **Lemma P′, `p ≡ 1 (mod 8)`.** `ψ(𝔭̄) ≡ 2x (mod 𝔭)`, and `(2x/p) = (r/p) = σ_p` with `r ≡ √-2 (mod 𝔭)`, from
+`x + yr ≡ 0 (mod p)` and `(y/p) = 1`. -/
+theorem lemmaP8_1 (S : Jacobi) {p : Nat} {x y r K : Int} (hp : p % 8 = 1) (hxr : x + y * r = K * p)
+    (hy : S.J y p = 1) : S.J (2 * x) p = S.J r p := by
+  have hp2 : p % 2 = 1 := by omega
+  rw [S.mul _ _ _ hp2, S.two p hp2, lemmaP1 S (by omega) hxr hy]
+  simp [hp]
+
+/-- **Lemma P′, `p ≡ 3 (mod 8)`.** At `x² + 2y² = p` with `x ≡ 5, 7 (mod 8)`, the normalization of Hashimoto, Long
+and Yang at `y` odd: `(|x|/p) = (-2/|x|)` by reciprocity, so `(x/p) = -1` and `(2x/p) = 1`. -/
+theorem lemmaP8_3 (S : Jacobi) {p : Nat} {x y : Int} (hp : p % 8 = 3) (h : x * x + 2 * (y * y) = p)
+    (hx : x % 8 = 5 ∨ x % 8 = 7) (hc : Nat.Coprime x.natAbs p) (hcy : Nat.Coprime y.natAbs x.natAbs) :
+    S.J (2 * x) p = 1 := by
+  have hp2 : p % 2 = 1 := by omega
+  have hx2 : x.natAbs % 2 = 1 := by omega
+  have hr : (p : Int) = 2 * (y * y) + (x.natAbs : Int) * x.natAbs := by
+    have hsq := Int.natAbs_mul_self' x
+    grind
+  have h1 : S.J (p : Int) x.natAbs = S.J 2 x.natAbs := by
+    rw [hr, S.period _ _ _ hx2, S.mul _ _ _ hx2, S.sq hx2 hcy, Int.mul_one]
+  have hrec := S.recip x.natAbs p hx2 hp2 hc
+  rw [h1, S.two x.natAbs hx2] at hrec
+  rw [S.mul _ _ _ hp2, S.two p hp2, S.split_sgn x hp2, S.sgn_val x hp2]
+  have hcase : (0 < x ∧ (x.natAbs % 8 = 5 ∨ x.natAbs % 8 = 7)) ∨
+      (¬ 0 < x ∧ (x.natAbs % 8 = 3 ∨ x.natAbs % 8 = 1)) := by omega
+  rcases hcase with ⟨hpos, h5 | h7⟩ | ⟨hneg, h3 | h1'⟩
+  · simp only [h5, hp, hpos, show ¬(x.natAbs % 4 = 3 ∧ p % 4 = 3) by omega] at hrec ⊢
+    simp at hrec ⊢; omega
+  · simp only [h7, hp, hpos, show x.natAbs % 4 = 3 ∧ p % 4 = 3 by omega] at hrec ⊢
+    simp at hrec ⊢; omega
+  · simp only [h3, hp, hneg, show x.natAbs % 4 = 3 ∧ p % 4 = 3 by omega] at hrec ⊢
+    simp at hrec ⊢; omega
+  · simp only [h1', hp, hneg, show ¬(x.natAbs % 4 = 3 ∧ p % 4 = 3) by omega, show ¬ p % 4 = 1 by omega] at hrec ⊢
+    simp at hrec ⊢; omega
+
+/-- `m ≡ 1` or `3 (mod 8)` for a product of primes `≡ 1, 3 (mod 8)`, the split primes of `ℚ(√-2)` -/
+theorem prod_mod8 : ∀ (l : List Nat), (∀ p ∈ l, p % 8 = 1 ∨ p % 8 = 3) →
+    (l.foldr (· * ·) 1) % 8 = 1 ∨ (l.foldr (· * ·) 1) % 8 = 3
+  | [], _ => by decide
+  | p :: l, h => by
+    have ih := prod_mod8 l (fun r hr => h r (by simp [hr]))
+    have hp := h p (by simp)
+    show (p * l.foldr (· * ·) 1) % 8 = 1 ∨ (p * l.foldr (· * ·) 1) % 8 = 3
+    rw [Nat.mul_mod]
+    rcases hp with hp | hp <;> rcases ih with hl | hl <;> rw [hp, hl] <;> decide
+
+/-- **(242).** Lemma S gives `ε = (μ/𝔫)(-1/m)(√-8/𝔪)(μ̄/𝔪)`, with `√-8 ↦ b = 2r`, and `product` at `κ = 1`, with
+Lemma P′ on the diagonal and the cross terms from (232) over `ℚ(√-2)`, gives `(μ̄/𝔪) = (√-2/𝔪)` at `m ≡ 1` and 1 at
+`m ≡ 3 (mod 4)`. As `m ≡ 1, 3 (mod 8)`, `ε = (μ/𝔫)(√-2/𝔪)^[m ≡ 3 (mod 4)]`: the `ε_m` of (242). -/
+theorem law242 (S : Jacobi) {m : Nat} {ε A b r X : Int} (hm8 : m % 8 = 1 ∨ m % 8 = 3)
+    (hS : ε = A * S.J (-1) m * S.J b m * X) (hb : b = 2 * r) (hX : X = if m % 4 = 1 then S.J r m else 1)
+    (hr : S.J r m * S.J r m = 1) : ε = A * (if m % 4 = 1 then 1 else S.J r m) := by
+  have hm2 : m % 2 = 1 := by omega
+  rw [hS, hb, S.mul _ _ _ hm2, S.neg_one m hm2, S.two m hm2, hX]
+  rcases hm8 with h | h
+  · simp only [show m % 4 = 1 by omega, h, ↓reduceIte, true_or]; grind
+  · simp only [show ¬ m % 4 = 1 by omega, h, ↓reduceIte, show ¬(3 = 1 ∨ 3 = 7) by decide]; grind
+
 /-! ## Models
 
 The hypotheses other than `Jacobi` hold together at a case of each law: Lemma H at `d = 7`, `N = 11 · 23`,
 `m = 11`; the pairing at `d = 7`, `N = 29`; (250) at `q = 7`, `N = 11`, `X = 1`, and `sym_qN` there; `lemmaP3`
-at `p = 11` and `sym_v` at `p = 29` over `ℚ(√-7)`; `product` with every symbol 1. -/
+at `p = 11` and `sym_v` at `p = 29` over `ℚ(√-7)`; `product` with every symbol 1; and over `ℚ(√-2)`, Lemma H
+at `N = 3 · 17`, `m = 3`, `lemmaP8_3` at `p = 3` and 11, and `sym_y` and `lemmaP8_1` at `p = 17`. -/
 
 example :=
   lemmaH (m := 11) (m' := 161) (n := 1771) (α := 44) (β := 3) (u := 4) (v := 2) (b := 1813) (b' := 3423)
     (c := 464) (t := -5) (t' := 238) (w := 165) (d := 7) (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide) (by decide) rfl rfl rfl rfl rfl rfl
+
+example :=
+  lemmaH (m := 3) (m' := 17) (n := 51) (α := 6) (β := 1) (u := -2) (v := 1) (b := 20) (b' := 88)
+    (c := 2) (t := -2) (t' := 18) (w := 3) (d := 8) (by decide) (by decide) (by decide) (by decide)
     (by decide) (by decide) (by decide) (by decide) rfl rfl rfl rfl rfl rfl
 
 example :=
@@ -572,6 +664,17 @@ theorem models :
     (4 : Int) * 4 + (7 : Nat) * (2 * 2) = 4 * (11 : Nat) ∧
     (2 : Int) * 2 + (7 : Nat) * (4 * 4) = 4 * (29 : Nat) ∧ (4 : Int) = 2 ^ 2 * 1 ∧
     Nat.Coprime (1 : Int).natAbs 29 ∧ Nat.Coprime (2 : Int).natAbs (1 : Int).natAbs := by
+  decide
+
+/-- the hypotheses of `lemmaP8_3` at `p = 3`, `(x, y) = (-1, 1)` and `p = 11`, `(x, y) = (-3, 1)`, and of
+`sym_y` and `lemmaP8_1` at `p = 17`, `(x, y) = (-3, 2)`, `r = 10`, other than `Jacobi` -/
+theorem models8 :
+    (-1 : Int) * -1 + 2 * (1 * 1) = (3 : Nat) ∧ (-1 : Int) % 8 = 7 ∧ Nat.Coprime (-1 : Int).natAbs 3 ∧
+    Nat.Coprime (1 : Int).natAbs (-1 : Int).natAbs ∧
+    (-3 : Int) * -3 + 2 * (1 * 1) = (11 : Nat) ∧ (-3 : Int) % 8 = 5 ∧ Nat.Coprime (-3 : Int).natAbs 11 ∧
+    Nat.Coprime (1 : Int).natAbs (-3 : Int).natAbs ∧
+    (-3 : Int) * -3 + 2 * (2 * 2) = (17 : Nat) ∧ (2 : Int) = 2 ^ 1 * 1 ∧ Nat.Coprime (1 : Int).natAbs 17 ∧
+    Nat.Coprime (-3 : Int).natAbs (1 : Int).natAbs ∧ (-3 : Int) + 2 * 10 = 1 * (17 : Nat) := by
   decide
 
 theorem models_prim : (∀ u₁ v₁ : Int, (4 : Int) = 2 * u₁ → (-2 : Int) = 2 * v₁ → (u₁ + v₁) % 2 = 1) ∧

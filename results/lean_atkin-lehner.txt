@@ -1,23 +1,26 @@
 # lean/ThetaLaws/AtkinLehner.lean: build timing and axioms
 
 Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Elaborated on its own,
-`cd lean && lake env lean ThetaLaws/AtkinLehner.lean`, on an M5 with 10 cores, at load average 60.93 78.90 88.60
+`cd lean && lake env lean ThetaLaws/AtkinLehner.lean`, on an M5 with 10 cores, at load average 50.57 54.68 62.97
 from other work:
 
 | Module | Content | Wall | CPU | Peak memory |
 |---|---|---|---|---|
-| AtkinLehner | Lemma H, Lemma S, Lemma P, the product over the primes of m and ε_m of (236), the matrix and symbol of the pairing of (233), the form of (249), the matrix and sign of (250), and models | 11.8 s | 10.5 s | 0.55 GB |
+| AtkinLehner | Lemma H, Lemma S, Lemma P, the product over the primes of m and ε_m of (236), the matrix and symbol of the pairing of (233), the form of (249), the matrix and sign of (250), Lemma P′ and ε_m of (242) over Q(√-2), and models | 17.1 s | 14.1 s | 0.58 GB |
 
 Axioms (`#print axioms`):
 
 | Theorem | Axioms |
 |---|---|
-| lemmaH, lemmaS, sym_qN, sym_v, lemmaP3, residue_mul, cross_of_232, product, law236, pairing_matrix, pairing_symbol, form249, gamma250, sign250 | propext, Classical.choice, Quot.sound |
-| lemmaP1, prod_mod4, jacobi_prod, models_prim | propext, Quot.sound |
-| models, models_product | none |
+| lemmaH, lemmaS, sym_qN, sym_v, lemmaP3, residue_mul, cross_of_232, product, law236, pairing_matrix, pairing_symbol, form249, gamma250, sign250, sym_y, lemmaP8_3, law242 | propext, Classical.choice, Quot.sound |
+| lemmaP1, lemmaP8_1, prod_mod4, jacobi_prod, models_prim | propext, Quot.sound |
+| prod_mod8 | propext |
+| models, models_product, models8 | none |
 
 Mutants, each in a copy of the module: 1 - m(...) for 1 + m(...) in the vδ identity of lemmaH; (b/m) dropped in
 lemmaS; (u/q) for (u/qN) in sym_qN; (-2/d) for (2/d) in lemmaP3; p ≡ 3 for p ≡ 1 (mod 4) in lemmaP1; κ and the
-product of the σ swapped in product; (2/d) dropped in pairing_symbol; (δ/N) dropped in sign250; κ for -κ in law236.
-All nine fail to compile: four at grind (lemmaH, lemmaS, law236, and lemmaP3 at a heartbeat timeout), two at
-unsolved goals (lemmaP1, pairing_symbol), two at a failed rewrite (sym_qN, sign250), and product at rfl.
+product of the σ swapped in product; (2/d) dropped in pairing_symbol; (δ/N) dropped in sign250; κ for -κ in law236;
+x ≡ 1, 3 for x ≡ 5, 7 (mod 8) in lemmaP8_3; 1 for (√-2/𝔪) at m ≡ 3 (mod 4) in law242; p ≡ 5 for p ≡ 1 (mod 8) in
+sym_y. All twelve fail to compile: five at grind (lemmaH, lemmaS, law236, law242, and lemmaP3 at a heartbeat
+timeout), two at unsolved goals (lemmaP1, pairing_symbol), two at a failed rewrite (sym_qN, sign250), lemmaP8_3 at
+omega, sym_y at a type mismatch, and product at rfl.

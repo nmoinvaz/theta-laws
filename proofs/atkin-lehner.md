@@ -1,6 +1,6 @@
-# Proof: the Atkin–Lehner involutions on Hopkins's sum, laws (236), (249) and (250)
+# Proof: the Atkin–Lehner involutions on Hopkins's sum, laws (236), (242), (249) and (250)
 
-The statements are on [several-primes.md](../docs/several-primes.md#the-atkinlehner-involutions) and [class-two.md](../docs/class-two.md#the-other-conductors), and the notation is on [notation.md](../docs/notation.md). The proof has three parts. Poisson summation gives $`\theta_Q`$ under $`W_m`$ for every class $`Q`$ at once (Theorem AL). An explicit matrix moves one Heegner point to the other and gives the constant as a residue symbol (Lemma H). The symbol becomes the one of (236) by Jacobi reciprocity and (232), which is proved on [psi-reciprocity.md](psi-reciprocity.md) (Lemmas S and P). The same steps give the pairing of (233), and so (220) with the 8-rank criterion of [Piccolo](https://arxiv.org/abs/2106.04309), and (249) and (250) at every class number.
+The statements are on [several-primes.md](../docs/several-primes.md#the-atkinlehner-involutions) and [class-two.md](../docs/class-two.md#the-other-conductors), and the notation is on [notation.md](../docs/notation.md). The proof has three parts. Poisson summation gives $`\theta_Q`$ under $`W_m`$ for every class $`Q`$ at once (Theorem AL). An explicit matrix moves one Heegner point to the other and gives the constant as a residue symbol (Lemma H). The symbol becomes the one of (236) by Jacobi reciprocity and (232), which is proved on [psi-reciprocity.md](psi-reciprocity.md) (Lemmas S and P). The same steps give the pairing of (233), and so (220) with the 8-rank criterion of [Piccolo](https://arxiv.org/abs/2106.04309), and (249) and (250) at every class number. Over $`\mathbb Q(\sqrt{-2})`$ they give (242), with (232) proved there in the same way.
 
 No source found states Theorem AL. It is the classical computation of $`\theta \mid W_m`$ for a lattice, done for each class with the class of the image named.
 
@@ -157,6 +157,51 @@ $`\lambda_0`$ is primitive: $`q \nmid a`$, as $`a \le \sqrt{q/3}`$, so $`\mathfr
 - At $`e = 0`$ this is 1.
 - At $`e \ge 1`$, $`v`$ is even, and $`u_1^2 + qv_1^2 = a^2N`$ with $`u = 2u_1`$, $`v = 2v_1`$ and $`u_1 \not\equiv v_1 \pmod 2`$, by primitivity. So $`a`$ is odd, $`a^2N \equiv 3 \pmod 4`$ forces $`u_1`$ even and $`v_1`$ odd, and $`u_1^2 + q \equiv N \pmod 8`$. At $`e = 2`$ the factor is a square, and at $`e \ge 3`$, $`N \equiv q \pmod 8`$, so $`(2/qN) = 1`$. ∎
 
+## Over Q(√−2): law (242)
+
+Let $`K = \mathbb Q(\sqrt{-2})`$, $`E: y^2 = x^3 + 4x^2 + 2x`$ and $`\psi`$ its Grössencharakter. By [Hashimoto, Long and Yang](https://arxiv.org/abs/1110.5815), Lemma 3, $`\psi((\lambda)) = \varepsilon(\lambda)\lambda`$ for $`\lambda = x + y\sqrt{-2}`$ prime to 2, with $`\varepsilon(\lambda) = \chi_{-8}(x)(-1)^{y/2}`$ at $`y`$ even and $`-\chi_{-8}(x)`$ at $`y`$ odd. As $`\varepsilon(-\lambda) = -\varepsilon(\lambda)`$, $`\psi(\mathfrak p)`$ is the generator with $`\varepsilon = 1`$. $`\varepsilon`$ depends on $`x \bmod 8`$ and $`y \bmod 4`$, that is on $`\lambda \bmod 4\sqrt{-2}`$, and $`\varepsilon(\bar\lambda) = \varepsilon(\lambda)`$, so $`\psi(\bar{\mathfrak p}) = \overline{\psi(\mathfrak p)}`$. Its trace is $`a_p`$, so this is the normalization of (242).
+
+Let $`N \equiv 3 \pmod 4`$ be a product of distinct split primes, $`\mathfrak p_i = (p_i, \sqrt{-2} - r_i)`$, $`\sigma_p = (\sqrt{-2}/\mathfrak p) = (r/p)`$ and $`e_p = [p \equiv 3 \pmod 4]`$. The split primes are those $`\equiv 1, 3 \pmod 8`$, so $`(-2/m) = 1`$ and $`m \equiv 1`$ or $`3 \pmod 8`$ for every $`m \mid N`$. In the coordinates of Lemma H, $`d = 8`$, $`\mu = (u + v\sqrt{-8})/2 = x + y\sqrt{-2}`$ with $`u = 2x`$, $`v = y`$, and the point of a conductor is $`(-b + \sqrt{-8})/(2N)`$ with $`b`$ even, $`b \equiv 2r_i \pmod{p_i}`$ at the primes it takes, $`b \equiv -2r_i`$ at their conjugates, and $`b^2 + 8 = 4Nc`$. Theorem AL holds at $`n = N`$, and Lemma H and its consequence
+
+```math
+\theta_Q(\tau') = \Bigl(\frac{m}{m'}\Bigr) \Bigl(\frac{\delta}{N}\Bigr) \frac{\mu}{\sqrt{m^*}}\, \chi_m(Q)\, \theta_{QA_m}(\tau)
+```
+
+hold with the same proofs, which use only $`b = m't + mt'`$, $`b^2 + d = 4nc`$ and $`u^2 + dv^2 = 4m`$. $`b`$ and $`b'`$ are even, so $`t`$ and $`t'`$ are integers. So does Lemma S, with $`n = N`$ and $`\sqrt{-8} \equiv b`$: $`(m/m')(\delta/N) = (-1/m)(\sqrt{-8}/\mathfrak m)(\bar\mu/\mathfrak m)(\mu/\mathfrak n)`$, and $`(\sqrt{-8}/\mathfrak m) = (2/m)(\sqrt{-2}/\mathfrak m)`$.
+
+**Lemma P′.** $`(\psi(\bar{\mathfrak p})/\mathfrak p) = (2x/p)`$ is $`\sigma_p`$ at $`p \equiv 1 \pmod 8`$ and 1 at $`p \equiv 3 \pmod 8`$.
+
+*Proof.* $`\overline{\psi(\mathfrak p)} = x - y\sqrt{-2} \equiv 2x \pmod{\mathfrak p}`$, as $`x + y\sqrt{-2} \equiv 0`$. From $`x^2 + 2y^2 = p`$, $`x`$ is odd and prime to $`y`$.
+
+- At $`p \equiv 1 \pmod 8`$, $`y`$ is even and $`(2/p) = (-1/p) = 1`$, so $`(2x/p) = (-yr/p) = (y/p)\sigma_p`$. Write $`y = \pm 2^f y'`$ with $`y'`$ odd. Then $`(y'/p) = (p/\lvert y' \rvert) = (x^2/\lvert y' \rvert) = 1`$, so $`(y/p) = 1`$.
+- At $`p \equiv 3 \pmod 8`$, $`y`$ is odd, so $`\varepsilon = -\chi_{-8}(x) = 1`$ gives $`x \equiv 5`$ or $`7 \pmod 8`$. By reciprocity, $`(\lvert x \rvert/p) = (p/\lvert x \rvert)(-1)^{(\lvert x \rvert - 1)/2} = (2/\lvert x \rvert)(-1)^{(\lvert x \rvert - 1)/2} = (-2/\lvert x \rvert)`$. For positive $`x`$, $`(-2/x) = -1`$ at $`x \equiv 5, 7 \pmod 8`$. For negative $`x`$, $`\lvert x \rvert \equiv 3, 1 \pmod 8`$, so $`(-2/\lvert x \rvert) = 1`$, and $`(-1/p) = -1`$. Either way $`(x/p) = -1`$, and $`(2/p) = -1`$, so $`(2x/p) = 1`$. ∎
+
+**Lemma R, (232) over $`\mathbb Q(\sqrt{-2})`$.** For split primes $`p \ne q`$ and any primes $`\mathfrak p \mid p`$, $`\mathfrak q \mid q`$,
+
+```math
+\Bigl(\frac{\psi(\mathfrak p)}{\mathfrak q}\Bigr) \Bigl(\frac{\psi(\mathfrak q)}{\mathfrak p}\Bigr) = (-1)^{e_pe_q}\, \sigma_p^{e_q}\, \sigma_q^{e_p}.
+```
+
+*Proof.* As on [psi-reciprocity.md](psi-reciprocity.md). Let $`\alpha = \psi(\mathfrak p)`$, $`\beta = \psi(\mathfrak q)`$, and $`\pi = \sqrt{-2}`$, the one place over 2. Hilbert reciprocity for $`(\alpha, \beta)`$ has the odd places $`\mathfrak p`$ and $`\mathfrak q`$, so $`(\alpha/\mathfrak q)(\beta/\mathfrak p) = (\alpha, \beta)_\pi`$. For $`(\pi, \alpha)`$ the only odd place is $`\mathfrak p`$, so $`\sigma_p = (\pi, \alpha)_\pi`$. With $`(-1)^{e_pe_q} = (p, q)_{\mathbb Q_2}`$, the lemma says $`D(\alpha, \beta) = 1`$ for
+
+```math
+D(x, y) = (x, y)_\pi\, (Nx, Ny)_{\mathbb Q_2}\, (\pi, x)_\pi^{\chi(y)}\, (\pi, y)_\pi^{\chi(x)}, \qquad \chi(x) = [Nx \equiv 3 \pmod 4].
+```
+
+$`D`$ depends only on the classes of $`x`$ and $`y`$ in $`V = \mathcal O_\pi^\times/\text{squares}`$. As $`(1 + 2\pi w)^2 = 1 + 4\pi(w + \pi w^2)`$ and $`w \mapsto w + \pi w^2`$ is onto mod $`\pi`$, Hensel's lemma puts $`1 + 4\pi\mathcal O_\pi`$ in the squares. So the class depends on $`x \bmod 4\sqrt{-2}`$. The 16 units mod $`4\sqrt{-2}`$ have squares $`1`$ and $`-1 + 2\sqrt{-2}`$, so $`V`$ has 8 classes. $`\alpha`$ and $`\beta`$ lie in the kernel of $`\varepsilon`$, 8 units mod $`4\sqrt{-2}`$ and 4 classes of $`V`$. [sqrt2.py](atkin-lehner/sqrt2.py) computes $`D`$ from PARI's Hilbert symbols at $`\pi`$ at all 16 pairs of these classes, and $`D = 1`$ at all. ∎
+
+**The product.** As for (236), with Lemma P′ on the diagonal, $`\psi(\bar{\mathfrak q}) = q/\psi(\mathfrak q)`$ and $`(p/q)(q/p) = (-1)^{e_pe_q}`$, Lemma R gives $`(\psi(\bar{\mathfrak q})/\mathfrak p)(\psi(\bar{\mathfrak p})/\mathfrak q) = \sigma_p^{e_q}\sigma_q^{e_p}`$, and each $`\sigma_p`$ occurs $`(1 - e_p) + (t - e_p) \equiv 1 + t`$ times, with $`t`$ the number of $`p \mid m`$ with $`e_p = 1`$. So $`(\bar\mu/\mathfrak m) = (\sqrt{-2}/\mathfrak m)^{1+t}`$ at $`\mu = \psi(\mathfrak m)`$.
+
+**Proof of (242).** By Lemma S and the product, with $`(-1/m)(2/m) = (-2/m) = 1`$,
+
+```math
+\Bigl(\frac{m}{m'}\Bigr)\Bigl(\frac{\delta}{N}\Bigr) = \Bigl(\frac{\psi(\mathfrak m)}{\mathfrak n}\Bigr) \Bigl(\frac{\sqrt{-2}}{\mathfrak m}\Bigr)^{2 + t},
+```
+
+and $`t \equiv [m \equiv 3 \pmod 4] \pmod 2`$. This is $`\varepsilon_m`$, and $`\mu/\sqrt{m^*} = \psi(\mathfrak m)/\sqrt{m^*}`$ is the constant. ∎
+
+At $`m = N`$, $`A_N`$ is principal, $`\chi_N = 1`$, $`\varepsilon_N = (\sqrt{-2}/\mathfrak N)`$ and $`\tau_{\bar{\mathfrak N}} = -\bar\tau`$. So $`\overline{\theta_Q(\tau)} = (\sqrt{-2}/\mathfrak N)\, \psi(\mathfrak N)\, \theta_Q(\tau)/\sqrt{-N}`$, the constant of [theta-ratios.md](theta-ratios.md) at $`d = 8`$, is proved too.
+
 ## Checks
 
 [signs.py](atkin-lehner/signs.py), output in [proofs_atkin-lehner-signs.txt](../results/proofs_atkin-lehner-signs.txt), checks the finite steps in integers at the six fields, at every $`N`$ of one or two split primes below 20,000 and three below 100,000, and every $`m \mid N`$: 40,876 pairs $`(N, m)`$.
@@ -176,4 +221,13 @@ Controls: the unflipped root $`b' = b`$ in Lemma H holds at none. $`\psi(\bar{\m
 - (236) with the constant of Lemma H at every class, at the six fields and every $`N`$ of one or two primes below 3,000: 1,908 pairs, and the pairing of (233) at 387. With $`\psi(\bar{\mathfrak m})`$, the control, it holds at none. Five $`N`$ where every term vanishes are skipped.
 - (250) as $`a\sqrt{-N}\, \theta_Q(\tau)/\overline{\theta_Q(\tau)} = (-B/N)\, \lambda_0`$ at all 314 points; with $`\lambda_0`$, the control, at 132.
 
-[AtkinLehner.lean](../lean/ThetaLaws/AtkinLehner.lean) proves the finite steps: the matrices and identities of Lemma H, of the pairing at $`m = d`$, of (249) and of (250); Lemma S; Lemma P at both residues mod 4, through $`(u/qN) = 1`$ at $`u^2 + qv^2 = 4a^2N`$, which is also the last step of (250); the product over the primes of $`m`$, with the residue map multiplicative and the cross terms from (232); the symbol of the pairing of (233); and the sign of (250). Points of $`K`$ are integer pairs, and a symbol at a prime of degree 1 is the Jacobi symbol of the residue. The hypotheses are the laws of the Jacobi symbol, as `Jacobi`, and (232). Theorem AL, the transformation law, Gauss's sum, the ideal-class steps and the bijection of Gross–Kohnen–Zagier are not formalized. [lean_atkin-lehner.txt](../results/lean_atkin-lehner.txt) has the axioms, the build time and nine mutants, each of which fails.
+[sqrt2.py](atkin-lehner/sqrt2.py), output in [proofs_atkin-lehner-sqrt2.txt](../results/proofs_atkin-lehner-sqrt2.txt), checks the (242) section.
+
+- $`\varepsilon(\psi(\mathfrak p)) = 1`$ with $`\psi(\mathfrak p) = a_p/2 + y\sqrt{-2}`$ from PARI's $`a_p`$, and Lemma P′, at all 842 primes over the 421 split primes below 6,667.
+- Lemma R at all 4,760 ordered pairs of primes over distinct split primes below 400, where the $`\psi(\mathfrak p)`$ meet all 16 pairs of classes. PARI's Hilbert symbols give $`(\alpha/\mathfrak q)(\beta/\mathfrak p) = (\alpha, \beta)_\pi`$ at all 832 pairs it tests and $`\sigma_p = (\pi, \psi(\mathfrak p))_\pi`$ at all 70 primes, and $`D = 1`$ at all 16 pairs of classes of $`\ker\varepsilon`$.
+- Lemma H, Lemma S in both steps, the product and (242) as $`(m/m')(\delta/N) = \varepsilon_m`$ at all 5,243 pairs $`(N, m)`$, at the 1,191 $`N \equiv 3 \pmod 4`$ of one or two split primes below 20,000 and three below 100,000.
+- The consequence of Lemma H, $`\theta_Q(\tau')`$ in floating point, at all 307 pairs $`(N, m)`$ with $`N`$ below 3,000, 2,817 classes.
+
+Controls: $`-\psi(\mathfrak p)`$ has $`\varepsilon = 1`$ at none; Lemma P′ with its lines swapped holds at 419 of 842; Lemma R without the $`\sigma`$ at 2,880 of 4,760; $`D = 1`$ at only 40 of the 64 pairs of all of $`V`$; the product without the diagonal at 2,829 of 5,243; $`\bar\mu`$ in the symbol of (242) at 3,165, and $`(\sqrt{-8}/\mathfrak m)`$ for $`(\sqrt{-2}/\mathfrak m)`$ at 2,026; $`\theta_Q(\tau')`$ with $`\bar\mu`$ at none of 307. The unflipped root $`b' = b`$ in Lemma H holds at none.
+
+[AtkinLehner.lean](../lean/ThetaLaws/AtkinLehner.lean) proves the finite steps: the matrices and identities of Lemma H, of the pairing at $`m = d`$, of (249) and of (250); Lemma S; Lemma P at both residues mod 4, through $`(u/qN) = 1`$ at $`u^2 + qv^2 = 4a^2N`$, which is also the last step of (250); the product over the primes of $`m`$, with the residue map multiplicative and the cross terms from (232); the symbol of the pairing of (233); the sign of (250); and Lemma P′, the product and $`\varepsilon_m`$ of (242), with Lemma H at $`d = 8`$. Points of $`K`$ are integer pairs, and a symbol at a prime of degree 1 is the Jacobi symbol of the residue. The hypotheses are the laws of the Jacobi symbol, as `Jacobi`, (232), Lemma R, and the normalization of Hashimoto, Long and Yang. Theorem AL, the transformation law, Gauss's sum, the ideal-class steps, Hilbert reciprocity and the bijection of Gross–Kohnen–Zagier are not formalized. [lean_atkin-lehner.txt](../results/lean_atkin-lehner.txt) has the axioms, the build time and twelve mutants, each of which fails.
