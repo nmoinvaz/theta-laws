@@ -1,0 +1,73 @@
+d = 11, q = 13: L = Q[t]/(t^3 - 9504*t + 365904), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 1117 family twists with m ≤ 300000, points on 78, classes of the points seen: [1, 2, 3]; ξ₁ = class 1, the class of a point of E^(−39)
+  F = L(√ξ₁) = x^6 - 2*x^5 - 3*x^4 + 13*x^2 - 11, class group []; F(S, 2) has a basis of 11 elements, 8 products with square norm
+  the fit: 135 primes n = p with m ≤ 60000, symbol matrix of rank 5 (constant column included); 16 solutions, 8 distinct fields F(√α)
+    conductor of norm 1936 = [2, 11], real places [0, 0], κ = 1
+    conductor of norm 1936 = [2, 11], real places [1, 1], κ = 1
+    conductor of norm 123904 = [2, 11], real places [0, 0], κ = 1
+    conductor of norm 123904 = [2, 11], real places [1, 1], κ = 1
+    conductor of norm 3455881 = [11, 13], real places [0, 0], κ = 1
+    conductor of norm 3455881 = [11, 13], real places [1, 1], κ = 1
+    conductor of norm 3538822144 = [2, 11, 13], real places [0, 0], κ = 1
+    conductor of norm 3538822144 = [2, 11, 13], real places [1, 1], κ = 1
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [2, 13] and at ∞ (True); κ = 1
+  P_{11,13} = y^12 - 6*y^11 - 3*y^10 + 70*y^9 - 17*y^8 - 418*y^7 + 103*y^6 + 1514*y^5 + 2512*y^4 - 8208*y^3 - 13620*y^2 + 18072*y - 3964, conductor of norm 3455881 = [11, 13], real places [0, 0]; same field as the stored polynomial: True
+  all 8 fields give the same pattern of P mod p at the first 300 primes of the cell
+  the law at the 1117 twists with m ≤ 300000: failures 0; composite, held out: 438, composite, fit: 121, n = 1, fit: 1, prime, held out: 422, prime, fit: 135
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 556 of 1117 twists; time 10 s
+d = 19, q = 13: L = Q[t]/(t^3 - 49248*t + 4210704), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 1040 family twists with m ≤ 300000, points on 58, classes of the points seen: [3, 4, 5]; ξ₁ = class 3, the class of a point of E^(−143)
+  F = L(√ξ₁) = x^6 - x^5 - 5*x^4 + 9*x^3 + 4*x^2 - 20*x + 4, class group []; F(S, 2) has a basis of 12 elements, 8 products with square norm
+  the fit: 142 primes n = p with m ≤ 60000, symbol matrix of rank 6 (constant column included); 8 solutions, 4 distinct fields F(√α)
+    conductor of norm 2704 = [2, 13], real places [0, 0], κ = 1
+    conductor of norm 2704 = [2, 13], real places [1, 1], κ = 1
+    conductor of norm 692224 = [2, 13], real places [0, 0], κ = 1
+    conductor of norm 692224 = [2, 13], real places [1, 1], κ = 1
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [19] and at ∞ (True); κ = 1
+  P_{19,13} = y^12 - 4*y^11 + 7*y^10 - 18*y^9 + 33*y^8 - 40*y^7 + 81*y^6 - 70*y^5 + 42*y^4 - 92*y^3 + 68*y^2 + 136*y + 104, conductor of norm 2704 = [2, 13], real places [1, 1]; same field as the stored polynomial: True
+  all 4 fields give the same pattern of P mod p at the first 300 primes of the cell
+  the law at the 1040 twists with m ≤ 300000: failures 0; composite, held out: 385, composite, fit: 98, n = 1, fit: 1, prime, held out: 414, prime, fit: 142
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 505 of 1040 twists; time 8 s
+d = 43, q = 19: L = Q[t]/(t^3 - 1114560*t + 452901456), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 617 family twists with m ≤ 300000, points on 23, classes of the points seen: [3, 4, 5]; ξ₁ = class 3, the class of a point of E^(−13243)
+  F = L(√ξ₁) = x^6 - 2*x^5 + 3*x^4 - 6*x^3 + 3*x^2 - 2*x + 1, class group []; F(S, 2) has a basis of 13 elements, 9 products with square norm
+  the fit: 94 primes n = p with m ≤ 60000, symbol matrix of rank 6 (constant column included); 16 solutions, 8 distinct fields F(√α)
+    conductor of norm 667489 = [19, 43], real places [0, 0], κ = 1
+    conductor of norm 667489 = [19, 43], real places [0, 0], κ = 1
+    conductor of norm 667489 = [19, 43], real places [1, 1], κ = 1
+    conductor of norm 667489 = [19, 43], real places [1, 1], κ = 1
+    conductor of norm 683508736 = [2, 19, 43], real places [0, 0], κ = 1
+    conductor of norm 683508736 = [2, 19, 43], real places [0, 0], κ = 1
+    conductor of norm 683508736 = [2, 19, 43], real places [1, 1], κ = 1
+    conductor of norm 683508736 = [2, 19, 43], real places [1, 1], κ = 1
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [2] and at ∞ (True); κ = 1
+  P_{43,19} = y^12 - 4*y^11 + 21*y^10 - 54*y^9 + 145*y^8 - 252*y^7 + 463*y^6 - 512*y^5 + 850*y^4 - 404*y^3 + 940*y^2 - 48*y + 472, conductor of norm 667489 = [19, 43], real places [1, 1]; same field as the stored polynomial: True
+  all 8 fields give the same pattern of P mod p at the first 300 primes of the cell
+  the law at the 617 twists with m ≤ 300000: failures 0; composite, held out: 182, composite, fit: 40, n = 1, fit: 1, prime, held out: 300, prime, fit: 94
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 283 of 617 twists; time 6 s
+d = 67, q = 11: L = Q[t]/(t^3 - 9551520*t + 11362054032), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 933 family twists with m ≤ 300000, points on 25, classes of the points seen: [1, 4]; ξ₁ = class 1, the class of a point of E^(−407)
+  F = L(√ξ₁) = x^6 - 2*x^5 + 5*x^4 + 30*x^3 - 97*x^2 - 66*x - 113, class group []; F(S, 2) has a basis of 11 elements, 7 products with square norm
+  the fit: 157 primes n = p with m ≤ 60000, symbol matrix of rank 5 (constant column included); 8 solutions, 4 distinct fields F(√α)
+    conductor of norm 1936 = [2, 11], real places [0, 0], κ = 1
+    conductor of norm 1936 = [2, 11], real places [1, 1], κ = 1
+    conductor of norm 123904 = [2, 11], real places [0, 0], κ = 1
+    conductor of norm 123904 = [2, 11], real places [1, 1], κ = 1
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [67] and at ∞ (True); κ = 1
+  P_{67,11} = y^12 - 4*y^11 - 2*y^10 - 2*y^9 + 9*y^8 - 22*y^7 + 174*y^6 + 552*y^5 + 561*y^4 + 326*y^3 - 46*y^2 + 14*y + 1, conductor of norm 1936 = [2, 11], real places [0, 0]; same field as the stored polynomial: True
+  all 4 fields give the same pattern of P mod p at the first 300 primes of the cell
+  the law at the 933 twists with m ≤ 300000: failures 0; composite, held out: 237, composite, fit: 51, n = 1, fit: 1, prime, held out: 487, prime, fit: 157
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 458 of 933 twists; time 7 s
+d = 163, q = 5: L = Q[t]/(t^3 - 2818048320*t + 57579881513616), q = 𝔮₁𝔮₂ in L with degrees (1, 2); L(S, 2) has rank 7, 7 nonzero classes with square norm; 1582 family twists with m ≤ 300000, points on 5, classes of the points seen: [0, 1]; ξ₁ = class 0, the class of a point of E^(−98935)
+  F = L(√ξ₁) = x^6 - 7*x^4 - 5*x^2 - 25, class group [2]; F(S, 2) has a basis of 12 elements, 9 products with square norm
+  the fit: 311 primes n = p with m ≤ 60000, symbol matrix of rank 6 (constant column included); 16 solutions, 8 distinct fields F(√α)
+    conductor of norm 1024 = [2], real places [1, 1], κ = 0
+    conductor of norm 640000 = [2, 5], real places [1, 1], κ = 0
+    conductor of norm 27206656 = [2, 163], real places [0, 0], κ = 0
+    conductor of norm 27206656 = [2, 163], real places [0, 0], κ = 0
+    conductor of norm 17004160000 = [2, 5, 163], real places [0, 0], κ = 0
+    conductor of norm 17004160000 = [2, 5, 163], real places [0, 0], κ = 0
+    conductor of norm 722853643264 = [2, 163], real places [1, 1], κ = 0
+    conductor of norm 451783527040000 = [2, 5, 163], real places [1, 1], κ = 0
+  χ = ±1, ±2 give the same solutions, as χ ∈ F(S, 2) has square norm; F(√α) can be unramified at [163, 5] and at ∞ (True); κ = 0
+  P_{163,5} = y^12 - 2*y^11 - 24*y^10 - 2*y^9 - 11*y^8 + 44*y^7 + 2240*y^6 - 2668*y^5 - 5527*y^4 + 5906*y^3 + 1586*y^2 - 274*y + 81, conductor of norm 27206656 = [2, 163], real places [0, 0]; same field as the stored polynomial: True
+  all 8 fields give the same pattern of P mod p at the first 300 primes of the cell
+  the law at the 1582 twists with m ≤ 300000: failures 0; composite, held out: 243, composite, fit: 36, n = 1, fit: 1, prime, held out: 991, prime, fit: 311
+  controls: random right sides are inconsistent in 20 of 20; P + 1 defines the same field: False, and the law with it fails at 808 of 1582 twists; time 12 s
+Tue Dec 22 05:58:40 PM UTC 2026
