@@ -134,7 +134,7 @@ T(\tau)^2 = i\chi_{-4}(y)\, \frac{\lambda^3}{n^{3/2}}\, |T(\tau)|^2, \qquad n \e
 
 This is the phase of (159), whose first line is $`T_n^2 = i\chi_{-4}(y)\, m_n^2\, \theta_4(\sqrt{-2})^6\, \lambda^3/4`$ with $`m_n^2 > 0`$, at primes and composite $`n`$. ∎
 
-That $`m_n`$ is an integer, odd at primes, and the $`L`$ line are checked, not proved.
+That $`m_n`$ is an integer, odd at primes, and the $`L`$ line were checked here; the $`L`$ line is proved on [sqrt-2-lines.md](sqrt-2-lines.md), and $`m_n`$ is an integer up to a power of $`\sqrt2`$ where $`L(E^{(-n)}, 1) \ne 0`$ by [sqrt-2-integrality.md](sqrt-2-integrality.md).
 
 [phase159.py](sqrt-2/phase159.py) checks each step at all 36 pairs $`(n, b)`$ with $`n \equiv 3 \pmod 8`$ below 200, 24 at primes: the identity at two points off $`\tau`$, $`e \equiv 1 \pmod 4`$ and $`M`$, $`\chi(2f)`$, (157) and the phase. Its controls, $`+i\chi(2f)`$, the first power of $`j`$, and no $`i`$, fail at all 36.
 
@@ -177,7 +177,7 @@ T'_n(w)^2 = (-1)^{(n-1)/8}\, \frac{\lambda^3}{n^{3/2}}\, |T'_n(w)|^2, \qquad n \
 
 This is the phase of (163), whose first line is $`T_n'^2 = \sigma_n\, 2m_n^2\, \theta_4(\sqrt{-2})^6\, \lambda^3`$ with $`m_n^2 > 0`$, at primes and composite $`n`$. ∎
 
-That $`m_n`$ is an integer and the $`L`$ line are checked, not proved.
+That $`m_n`$ is an integer and the $`L`$ line were checked here; the $`L`$ line is proved on [sqrt-2-lines.md](sqrt-2-lines.md), and $`m_n`$ is an integer up to a power of $`\sqrt2`$ where $`L(E^{(-n)}, 1) \ne 0`$ by [sqrt-2-integrality.md](sqrt-2-integrality.md).
 
 [phase163.py](sqrt-2/phase163.py) checks each step at all 32 pairs $`(n, b)`$ with $`n \equiv 1 \pmod 8`$ below 200, 16 at primes: the identity and $`j^2 = Cz + A`$ at two points off $`\tau`$, $`e`$ and $`m \bmod 4`$ and the congruences, $`S_8(\ell) = S_8(0)\, \mathbf e(-\ell/4)`$ at every $`\ell \bmod 16f`$ and $`S_8(0)^2 = 8if`$ summed exactly, $`F_1(\tau) = i\, T'_n(w)`$ and $`G(\tau)`$ with (157), the unit, and the phase. Its controls, $`-\chi(2f)`$, $`j^2 = -(Cz + A)`$ and $`\mathbf e(\ell/4)`$, fail at all 32, and $`\sigma = 1`$ at 12.
 
@@ -217,7 +217,7 @@ The same argument gives the phase of (165) at every $`j`$. The $`r`$-fold raisin
 
 with $`u_{n,j}`$ of (165). [sqrt2_weights.py](../laws/sqrt2_weights.py) checks this square line, with $`m_{n,j}`$ an integer, at every $`j \le 7`$. ∎
 
-That $`m_n`$ is an integer and the $`L`$ line are checked, not proved.
+That $`m_n`$ is an integer and the $`L`$ line were checked here; the $`L`$ line is proved on [sqrt-2-lines.md](sqrt-2-lines.md), and $`m_n`$ is an integer up to a power of $`\sqrt2`$ where $`L(E^{(-n)}, 1) \ne 0`$ by [sqrt-2-integrality.md](sqrt-2-integrality.md).
 
 [phase164.py](sqrt-2/phase164.py) checks each step at all 68 pairs $`(n, b)`$ with $`n \equiv 1`$ or $`3 \pmod 8`$ below 200, 40 at primes: the identities for $`\vartheta`$ and $`\partial\vartheta`$ and $`j^2 = Cz + A`$ at two points off $`\tau`$, $`j(\tau) = \zeta\bar\lambda`$, and the phase. Its controls, $`j^3`$ and $`j`$ for $`j^5`$ and $`-(Cz + A)`$ for $`j^2`$, fail at all 68, and $`\sigma = 1`$ fails wherever $`\sigma_n \ne 1`$.
 

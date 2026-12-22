@@ -126,7 +126,7 @@ with $`G_1`$ on all $`k`$ and $`G_2`$ on odd $`k`$.
 
 **(168).** At $`n = 1`$ there is one line, $`m = 1`$ and $`z = \sqrt{-2}`$, and no character. [sqrt-2-congruences.md](sqrt-2-congruences.md#law-168) gives $`\vartheta^{(j)}_1 = q_r(1)\, \theta_4(\sqrt{-2})^{2j+1}\, 2^{-(9j - 3\delta)/4}`$, so $`L(\varphi_j, j + 1) = \pi^{j+1}\, \theta_4(\sqrt{-2})^{4j+2}\, m_{1,j}^2/(2^{j + (3 - 2\delta)/4}\, j!)`$, as $`(14j - 3)/4 - (9j - 3\delta)/2 - \delta = -j - (3 - 2\delta)/4`$. (168) is proved. ∎
 
-What stays open in (159) and (163)–(165) is $`m_{n,j} \in \mathbb Z`$ at $`n > 1`$.
+[sqrt-2-integrality.md](sqrt-2-integrality.md) proves $`m_{n,j} = \pm a\, 2^{e/2}`$ with $`a`$ an odd integer or 0 wherever $`L(E^{(-n)}, 1) \ne 0`$. What stays open in (159) and (163)–(165) at $`n > 1`$ is that $`e`$ is even and not negative, and the odd square class of $`m_{n,j}`$ where $`L(E^{(-n)}, 1) = 0`$.
 
 ## Checks
 
