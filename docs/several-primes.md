@@ -1,6 +1,6 @@
 # Hopkins's sum at several primes
 
-Notation is on [notation.md](notation.md), and what is proved, what is checked, the controls and the scripts are on [status3.md](status3.md). The setting is that of Hopkins's sum: (53) on [cm.md](cm.md), and (215)–(225) on [inert-2.md](inert-2.md#hopkinss-sum), at the six fields $`d = 7`$, 11, 19, 43, 67 and 163. (233) and (234) carry the classes of discriminant $`-dp`$ of (219) to several primes. (235) puts the congruences of (53) and (58) at every conductor in one form. (236) gives the Atkin–Lehner involutions, which move the Heegner point between the conductors above $`N`$. (237) takes the sum to the conductors at 2 over $`\mathbb Q(\sqrt{-7})`$.
+Notation is on [notation.md](notation.md), and what is proved, what is checked, the controls and the scripts are on [status3.md](status3.md). The setting is that of Hopkins's sum: (53) on [cm.md](cm.md), and (215)–(225) on [inert-2.md](inert-2.md#hopkinss-sum), at the six fields $`d = 7`$, 11, 19, 43, 67 and 163. (233) and (234) carry the classes of discriminant $`-dp`$ of (219) to several primes. (235) puts the congruences of (53) and (58) at every conductor in one form. (236) gives the Atkin–Lehner involutions, which move the Heegner point between the conductors above $`N`$. (237) takes the sum to the conductors at 2 over $`\mathbb Q(\sqrt{-7})`$. (239) gives the congruences of (235) there.
 
 ## Two primes
 
@@ -168,3 +168,18 @@ with $`[1, 0, 1]`$ counted $`\tfrac12`$ at $`n = 4`$.
 - The sum came from the first ten cases of each family, at every Heegner point of level $`n`$. It held at those over $`\mathfrak p_2`$ and failed at those over $`\bar{\mathfrak p}_2`$. Hopkins and Pacetti take $`N`$ a prime of norm $`\equiv 3 \pmod 4`$, so neither reaches a conductor at 2. No source found gives (237).
 - [hopkins_at_2.py](../laws/hopkins_at_2.py) checks (237) at $`N = 1`$ and at every $`N`$ with one prime below 20,000, two below 50,000 and three below 150,000, in the six families: 7,707 cases and 1,867,566 classes. The sum, the moduli and the reality hold at all, $`W`$ is an integer and $`2^\omega \mid W`$ at all 7,707. At the Heegner point over $`\bar{\mathfrak p}_2`$, the control, the sum holds at 76.
 - The rule for $`4 \mid W`$ holds at all 1,679 cases with one prime, 1,114 of them above 6,000, beyond the fit. With $`(\sqrt{-7}/\mathfrak p)`$ for $`\chi_8(\psi(\mathfrak p))`$, the control, it holds at 839.
+
+## The congruences at 2
+
+(235) holds at the conductors of (237) as well, with $`\chi_2`$ for the symbol at $`\mathfrak p_2^k`$. In the setting of (237), let $`N = \ell n'`$ with $`\ell`$ prime, $`\mathfrak N = \mathfrak l \mathfrak n'`$, $`\mathfrak n = \mathfrak p_2^k \mathfrak n'`$, $`\kappa = (\ell + 1)/2`$, $`\psi(\mathfrak n) = z^k \psi(\mathfrak n')`$, and $`(\sqrt{-7}/\mathfrak N)_2 = \chi_2(\sqrt{-7})\, (\sqrt{-7}/\mathfrak N)`$, the character of $`\mathfrak p_2^k \mathfrak N`$ at $`\sqrt{-7}`$. With $`E`$ and $`\Omega`$ as in (53), $`e_\kappa(\mathfrak n) = \sum' \chi_2(\beta) (\beta/\mathfrak n') (\Omega\beta)^{-\kappa}`$ and $`S_\kappa(\mathfrak n) = \sum' \chi_2(\beta) (\beta/\sqrt{-7}) (\beta/\mathfrak n') (\Omega\beta)^{-\kappa}`$,
+
+```math
+\text{(239)}\quad \begin{cases} W(N)^2 \equiv \Bigl(\dfrac{\sqrt{-7}}{\mathfrak N}\Bigr)_2 \psi(\mathfrak n)\, \dfrac{e_\kappa(\mathfrak n)^2}{\sqrt{-7}} & e = 0 \\ W(N)^2 \equiv -\Bigl(\dfrac{\sqrt{-7}}{\mathfrak N}\Bigr)_2 \psi(\mathfrak n)\, S_\kappa(\mathfrak n)^2 & e = 1 \end{cases} \pmod{\mathfrak l}
+```
+
+- These are the lines of (235), with $`\chi_2`$ for the symbol at $`\mathfrak p_2^k`$ and $`\psi(\mathfrak p_2) = z`$. As there, the first line has no $`(\cdot/\sqrt{-7})`$ in $`\varphi`$ and the second has it. At $`N = \ell`$, $`\mathfrak n = \mathfrak p_2^k`$.
+- Mod $`\ell`$ the sums come from torsion points, as in (235), with $`R = \Omega/z^k`$ weighted by $`\chi_2`$. $`\wp(\Omega/z^2) = -\sqrt{-7}/4`$ lies in $`K`$, as the ray class field of $`\mathfrak p_2^2`$ is $`K`$. $`\wp(\Omega/z^3)`$ and $`\wp(3\Omega/z^3)`$ are the roots of $`X^2 - (\sqrt{-7}/2) X - 21/16 - 7\sqrt{-7}/8`$.
+- The constant came from one prime below 3,000. There the ratio of $`W^2`$ to the torsion sum squared was $`\pm 1/((\sqrt{-7})^{1+e} z^k)`$ mod $`\mathfrak l`$ at all 586 cases with $`\ell \nmid W`$, with the sign $`(-1)^e \chi_2(\sqrt{-7})(\sqrt{-7}/\mathfrak l)`$. Written with $`e_\kappa`$ and $`S_\kappa`$, that is (239). Two and three primes were then held out.
+- [hopkins_congruence_at_2.py](../laws/hopkins_congruence_at_2.py) checks (239) at every prime $`\ell \ge 5`$ of $`N`$ with $`N/\ell \le 600`$, in the six families. It takes one prime below 6,000, two below 20,000 with the smaller at most 150, and three below 60,000 with the two smaller multiplying to at most 600, with the points in degree at most 400 over $`\mathbb F_\ell`$. That is 2,625 cases and 3,396 congruences, with 93 skipped where Frobenius does not separate a pair of lines and 153 over the degree.
+- $`\ell \mid W(N)`$ exactly where $`\ell`$ divides the sum, at 368 cases. (239) holds at all 3,028 others, 2,442 of them held out. With the opposite sign, the control, it holds at 0, and with $`\psi(\bar{\mathfrak n})`$ at 25. Without $`\chi_2(\sqrt{-7})`$ it holds at 0 of the 2,014 at $`\chi_{-4}`$ and $`\chi_8`$, where $`\chi_2(\sqrt{-7}) = -1`$.
+- No source found gives (239).

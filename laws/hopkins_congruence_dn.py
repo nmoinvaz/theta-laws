@@ -18,7 +18,7 @@ Controls: +(√−d/𝔑) for −(√−d/𝔑); ψ(𝔫̄) for ψ(𝔫).
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/hopkins_congruence_dn.py [--max 40000]
        [--max3 300000] [--lmax 1000] [--qmax 300] [--nmax3 1500] [--dqmax 3000] [--dqmax3 12000] [--degmax 700]
-       [--jobs 8]
+       [--jobs 8] [--fields 7,11,19,43,67,163]
 """
 
 import argparse
@@ -182,11 +182,12 @@ def main():
     parser.add_argument("--dqmax3", type=int, default=12000)
     parser.add_argument("--degmax", type=int, default=700)
     parser.add_argument("--jobs", type=int, default=8)
+    parser.add_argument("--fields", default=",".join(map(str, FIELDS)))
     args = parser.parse_args()
     import cypari2
     pari = cypari2.Pari()
     tasks = []
-    for d in FIELDS:
+    for d in map(int, args.fields.split(",")):
         h = heegner5.torsion(d)[0]
         P = split_primes(pari, d, args.max3 // 15 + 1)
         primes = sorted(P)
