@@ -10,6 +10,7 @@ import ThetaLaws.Sqrt2.Law162
 import ThetaLaws.Sqrt2.Law163
 import ThetaLaws.Sqrt2.Law164
 import ThetaLaws.Sqrt2.Law166
+import ThetaLaws.Sqrt2.Law165Int
 import ThetaLaws.Sqrt2.Law168
 import ThetaLaws.Sqrt2.Law172
 
@@ -122,6 +123,14 @@ proves the rest at every `λ = x + y√-2` with `x` odd, `y ≠ 0` and `gcd(x, y
 * `base0`, `base1`: Fermat's `D^{h+1} f = ε Df` and `D^h f = ε f` give the bases through `par_zero`.
 * `shift0`, `shift1`: the congruence for every `M ≥ 1`; `two_h_add_one`: `p = 0` gives `2h + 1 = 0`.
 
+## The integrality of `m_{n,j}` (`ThetaLaws/Sqrt2/Law165Int.lean`)
+
+* `mod3_unit`: where `3 = 0`, `m(j + 2) = m(j)` for `j ≥ 1` with `m(0) = m(1) = 1`, `m(2) = -1` gives `m(j)² = 1`, so
+  `m_{1,j} ≠ 0` at every `j`.
+* `gauss_power`: `n^(2j+1) (n s²) = (n^(j+1) s)²`, the rational factor of Theorem 2.
+* `disc_point`, `disc_image`, `odd_m`: the CM point `z₀` of Theorem 3 and `64n² z₀` have forms of discriminant `-512`,
+  primitive at 2.
+
 ## Not formalized
 
 Shimura's transformation formula, Poisson summation, the sign of the Gauss sum, the laws of the Jacobi symbol (the
@@ -132,5 +141,6 @@ for (162) Vélu's formula for `x ∘ [√-2]`, for the roots of (161) and (162) 
 prime case at one prime per class, for (164) the equivariance of the Maass derivative, and for (168) and (169)
 the identities of Jacobi and Ramanujan, the values at `√−2`, and the congruences of Fermat, Lucas and Jacobi's `θ₃² =
 ₂F₁`, and for (172) and (173) the congruences of `E_{p±1}`, the division by the Hasse polynomial and Deuring's theorem, and
-for (166) and (170) the shift itself, through the `q`-expansion principle at the CM points.
+for (166) and (170) the shift itself, through the `q`-expansion principle at the CM points, and for the
+integrality of `m_{n,j}` the `q`-expansion principle, Shimura's period theorem and Shimura reciprocity.
 -/

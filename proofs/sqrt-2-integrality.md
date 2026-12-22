@@ -12,7 +12,7 @@ is real. This page proves that it is an integer up to a power of $`\sqrt2`$ wher
 
 - Theorem 1: $`m_{n,j}`$ is algebraic and integral at every prime over every odd $`p`$.
 - Theorem 2: $`m_{n,j}^2`$ is rational, so it lies in $`\mathbb Z[\tfrac12]`$.
-- Theorem 3: at fixed $`n`$, the nonzero $`m_{n,j}`$ lie in one class of $`\mathbb R^\times`$ modulo $`\mathbb Q^\times \cup \sqrt2\,\mathbb Q^\times`$, and $`m_{n,0}^2 = Ш`$.
+- Theorem 3: at fixed $`n`$, the nonzero $`m_{n,j}`$ lie in one class of $`\mathbb R^\times`$ modulo $`\mathbb Q^\times \cup \sqrt2\,\mathbb Q^\times`$, which by (158) contains $`\sqrt{Ш}`$ where $`L(E^{(-n)}, 1) \ne 0`$.
 - So where $`L(E^{(-n)}, 1) \ne 0`$, $`m_{n,j} = \pm a\, 2^{e/2}`$ with $`a`$ an odd integer or 0 and $`e \in \mathbb Z`$. That $`e`$ is even and not negative is what remains of $`m_{n,j} \in \mathbb Z`$.
 
 ## Theorem 1
