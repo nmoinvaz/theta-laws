@@ -1,0 +1,4 @@
+# NOTES12 (task 12 review)
+- 20:36 UTC: start. Read out10/REPORT.md, work/level.md, work/NOTES.md. Plan: read md + scripts, read Borcherds/Stromberg txt in ~/dl/level_sources, then tests (work/t12_*.py).
+- 20:39 UTC: read md, level.md; read Stromberg 4,5 (Def 5.1 rho(S~)=sigma_w/sqrt|D| sum e(-B), sigma_w=e(-sig/8); L5.13 rho(A)e_a=e(b d q(a))chi(A)e_da, rho(A) for A in SL2 = rho(A~) with A~=(A,sqrt(cτ+d)) principal; Remark 5.11 gives chi_Q(A) closed form). Plan test T1: build rho on D_q (343) x D_d (Jordan pieces) x D_2, apply REVERSED word of A in Gamma0(4d^2) to v, check eigen + psi=lambda*phi^3/j_theta^3=1; control wrong v / dual rep.
+- 20:43 UTC: key plan: A in Gamma0(4d^2): F(A tau)=phi^3 lam F, psi=lam*phi^3/j_theta^3 must be 1; closed form via Stromberg Rem 5.11: chi''=(delta/2^(a+sig''))(delta/d)^b * conj(v_theta) => lam=conj v_theta (a+sig'' even, b odd). Writing work/t12_weil.py (Jordan split of D_d over Z_(d), dense D_q (343), D_2 enumerated).
