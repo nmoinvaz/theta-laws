@@ -25,6 +25,7 @@ import ThetaLaws.Ternary.Models
 import ThetaLaws.Ternary.Inert190
 import ThetaLaws.Ternary.Inert190At19
 import ThetaLaws.Ternary.Inert255
+import ThetaLaws.Ternary.Inert256
 
 /-!
 # The finite arithmetic of the ternary-form proofs
@@ -258,6 +259,20 @@ Hypotheses: `Twist255` (Steps 3–6 of `inert-255.md`: Poonen–Stoll's definiti
 duality, reciprocity, and the field `P_d` from PARI), `Base43` and `Base163` (`ellrank`'s `s` and the count at the
 base cases, from PARI).
 
+**`inert-256.md`, Step 7, law (256) at 15 pairs `(d, q)`** (`ThetaLaws/Ternary/Inert256.lean`):
+
+* `cls8`: the eight classes, the class at 2 of (255) and the Euler symbol of `-n` mod `q`. `euler_mul`: the
+  symbol is multiplicative mod `q`. `euler_sq`: it is 1 or `q - 1`, from Fermat's little theorem.
+* `twist_q`: two members of the family in one class at `q` have `(nn₀)^((q-1)/2) ≡ 1 (mod q)`, so `D' = D/D₀`
+  is a square at `q` by Euler's criterion.
+* `step7`: the twisting formula and one base case per class with `t + n ≡ κ` give `t + n ≡ κ` at every member.
+* `table_d_q`: the eight base cases of each pair lie in the eight classes and give one `κ`, by `decide +kernel`.
+* `law256_d_q`: `t + n ≡ t(-q*)` at every member, with `q* = q` or `4q` a base case with `n = 0`.
+* `consistent_d_q`: the hypotheses at each pair hold together.
+
+Hypotheses: `Twist256` (Steps 3–6 of `inert-256.md`, with `q` in `S`) and `Base256` (`ellrank`'s `s` and the count
+at the base cases, from PARI). Step 5 is `Inert255.cup_eq_cor`.
+
 ## Not formalized
 
 * The cited theorems of Step 2 of `twists-28.md`: Waldspurger's theorem through (9), (10) and (29).
@@ -442,5 +457,58 @@ end Rvz
 #print axioms Inert255.law255_43
 #print axioms Inert255.law255_163
 #print axioms Inert255.law255_consistent
+#print axioms Inert256.euler_mul
+#print axioms Inert256.cls8_lt
+#print axioms Inert256.euler_sq
+#print axioms Inert256.euler_mod
+#print axioms Inert256.neg_mul_mod
+#print axioms Inert256.twist_q
+#print axioms Inert256.step7
+#print axioms Inert256.twist_model
+#print axioms Inert256.table_11_13
+#print axioms Inert256.law256_11_13
+#print axioms Inert256.consistent_11_13
+#print axioms Inert256.table_19_13
+#print axioms Inert256.law256_19_13
+#print axioms Inert256.consistent_19_13
+#print axioms Inert256.table_43_19
+#print axioms Inert256.law256_43_19
+#print axioms Inert256.consistent_43_19
+#print axioms Inert256.table_67_11
+#print axioms Inert256.law256_67_11
+#print axioms Inert256.consistent_67_11
+#print axioms Inert256.table_163_5
+#print axioms Inert256.law256_163_5
+#print axioms Inert256.consistent_163_5
+#print axioms Inert256.table_11_19
+#print axioms Inert256.law256_11_19
+#print axioms Inert256.consistent_11_19
+#print axioms Inert256.table_11_29
+#print axioms Inert256.law256_11_29
+#print axioms Inert256.consistent_11_29
+#print axioms Inert256.table_19_31
+#print axioms Inert256.law256_19_31
+#print axioms Inert256.consistent_19_31
+#print axioms Inert256.table_19_53
+#print axioms Inert256.law256_19_53
+#print axioms Inert256.consistent_19_53
+#print axioms Inert256.table_43_37
+#print axioms Inert256.law256_43_37
+#print axioms Inert256.consistent_43_37
+#print axioms Inert256.table_43_71
+#print axioms Inert256.law256_43_71
+#print axioms Inert256.consistent_43_71
+#print axioms Inert256.table_67_41
+#print axioms Inert256.law256_67_41
+#print axioms Inert256.consistent_67_41
+#print axioms Inert256.table_67_79
+#print axioms Inert256.law256_67_79
+#print axioms Inert256.consistent_67_79
+#print axioms Inert256.table_163_11
+#print axioms Inert256.law256_163_11
+#print axioms Inert256.consistent_163_11
+#print axioms Inert256.table_163_23
+#print axioms Inert256.law256_163_23
+#print axioms Inert256.consistent_163_23
 
 end ThetaLaws.Ternary

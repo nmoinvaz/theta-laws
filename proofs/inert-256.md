@@ -158,5 +158,5 @@ The first five rows are the five pairs of the theorem, to $`m \le 2 \cdot 10^6`$
 - PARI, in exact steps: the class group and units of $`L`$, certified by `bnfcertify`; local squares by `nfislocalpower`; the factorization of $`P_{d,q}`$ over $`F`$, the conductor and `nfisisom`.
 - `ellrank`'s $`s`$ at the base cases, which PARI computes unconditionally.
 - The local images at $`v \in S`$: the points found give independent classes up to the dimension $`\dim E(\mathbb Q_v)[2] + [v = 2]`$ of $`E^{(D)}(\mathbb Q_v)/2`$, which is the upper bound, so the spans are the images.
-- The identity $`\xi_1 \cup \xi_2 = \mathrm{Cor}(y_1 \cup y_2)`$ on $`\Gamma_0`$, which does not see $`q`$, is checked in core Lean in [Inert255.lean](../lean/ThetaLaws/Ternary/Inert255.lean). The assembly of Step 7 with eight base cases is not.
+- The identity $`\xi_1 \cup \xi_2 = \mathrm{Cor}(y_1 \cup y_2)`$ on $`\Gamma_0`$, which does not see $`q`$, is checked in core Lean in [Inert255.lean](../lean/ThetaLaws/Ternary/Inert255.lean). The eight classes, $`(nn_0)^{(q-1)/2} \equiv 1`$ within a class, and the assembly of Step 7 at all 15 pairs are checked in [Inert256.lean](../lean/ThetaLaws/Ternary/Inert256.lean).
 - Not covered: $`8 \mid m`$, the family of $`q = 2`$, with a different class at 2.

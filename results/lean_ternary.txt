@@ -5,7 +5,7 @@ Toolchain leanprover/lean4:v4.34.1, core Lean only, no `native_decide`. Each mod
 other jobs. The first eleven were timed at load average 85.05 95.17 99.34, the next eight at 10.14 37.16 33.55,
 Models at 1.51 1.87 2.14, Descent27Data and Descent27 at 11.45 14.98 10.50, and RvzQ3, RvzH, RvzP, RvzLaws
 and Models again at 2.47 2.59 2.65, Inert190 at 91.14 64.67 59.17, Inert190At19 at 4.40 4.88 6.11, and
-Inert255 at 13.35 14.04 11.96:
+Inert255 at 13.35 14.04 11.96, and Inert256 at 4.43 5.28 5.50:
 
 | Module | Content | Wall | CPU |
 |---|---|---|---|
@@ -37,7 +37,8 @@ Inert255 at 13.35 14.04 11.96:
 | Inert190 | (190) at d = 11: box bounds, the 16 classes | 23.3 s | 16.2 s |
 | Inert190At19 | (190) at d = 19: box bounds of eight forms, the 16 classes | 4.4 s | 4.1 s |
 | Inert255 | (255) at d = 43 and 163: the identity on Γ₀, Step 7 | 89.7 s | 83.1 s |
-| total | | 602 s | 316 s |
+| Inert256 | (256) at 15 pairs (d, q): the eight classes, the square at q, Step 7 | 0.5 s | 0.9 s |
+| total | | 602 s | 317 s |
 
 Wall times of the first eleven are long because the load stayed near 100; CPU time is the better measure. The
 `decide +kernel` checks dominate: Theta31 (the two sides and their readings to q^400), RvzQi and RvzQ3
@@ -193,6 +194,59 @@ representatives of (45)), Twists29 (the counts of (29)) and Biquadratic (`law26_
 'ThetaLaws.Ternary.Inert255.law255_43' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.Ternary.Inert255.law255_163' depends on axioms: [propext, Quot.sound]
 'ThetaLaws.Ternary.Inert255.law255_consistent' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.euler_mul' depends on axioms: [propext]
+'ThetaLaws.Ternary.Inert256.cls8_lt' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.euler_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Inert256.euler_mod' depends on axioms: [propext]
+'ThetaLaws.Ternary.Inert256.neg_mul_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Inert256.twist_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Inert256.step7' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.twist_model' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.table_11_13' does not depend on any axioms
+'ThetaLaws.Ternary.Inert256.law256_11_13' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.consistent_11_13' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.table_19_13' does not depend on any axioms
+'ThetaLaws.Ternary.Inert256.law256_19_13' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.consistent_19_13' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.table_43_19' does not depend on any axioms
+'ThetaLaws.Ternary.Inert256.law256_43_19' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.consistent_43_19' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.table_67_11' does not depend on any axioms
+'ThetaLaws.Ternary.Inert256.law256_67_11' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.consistent_67_11' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.table_163_5' does not depend on any axioms
+'ThetaLaws.Ternary.Inert256.law256_163_5' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.consistent_163_5' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.table_11_19' does not depend on any axioms
+'ThetaLaws.Ternary.Inert256.law256_11_19' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.consistent_11_19' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.table_11_29' does not depend on any axioms
+'ThetaLaws.Ternary.Inert256.law256_11_29' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.consistent_11_29' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.table_19_31' does not depend on any axioms
+'ThetaLaws.Ternary.Inert256.law256_19_31' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.consistent_19_31' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.table_19_53' does not depend on any axioms
+'ThetaLaws.Ternary.Inert256.law256_19_53' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.consistent_19_53' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.table_43_37' does not depend on any axioms
+'ThetaLaws.Ternary.Inert256.law256_43_37' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.consistent_43_37' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.table_43_71' does not depend on any axioms
+'ThetaLaws.Ternary.Inert256.law256_43_71' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.consistent_43_71' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.table_67_41' does not depend on any axioms
+'ThetaLaws.Ternary.Inert256.law256_67_41' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.consistent_67_41' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.table_67_79' does not depend on any axioms
+'ThetaLaws.Ternary.Inert256.law256_67_79' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.consistent_67_79' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.table_163_11' does not depend on any axioms
+'ThetaLaws.Ternary.Inert256.law256_163_11' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.consistent_163_11' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.table_163_23' does not depend on any axioms
+'ThetaLaws.Ternary.Inert256.law256_163_23' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256.consistent_163_23' depends on axioms: [propext, Quot.sound]
 
 Inert190 mutants, each in a copy of the module, all fail to build: a value of Λ in table190; a count S in
 table190; c₊ = 1/2 for 1/4; μ₊ = 2x + z for 2x - z; the weight without ω where ⟨v, x⟩ ≡ 0 (mod 7); v₋ for v₊;
@@ -208,3 +262,7 @@ Steps 1–2, which check g against Kohnen's form to the Sturm bound with the sig
 
 Inert255 mutants, each in a copy of the module, both fail to build: the transfer with h₀(g) for h_{h(i)}(g);
 the cup product with ξ₂(h) for g ξ₂(h).
+
+Inert256 mutants, each in a copy of the module, all four fail to build: one base t flipped at (43, 71); two
+base cases swapped between classes at (43, 71); κ = 1 for 0 at (67, 41); the class at q from (n/q) in
+place of (−n/q), which fails at exactly the eight pairs with q ≡ 3 (mod 4), and in twist_q.
