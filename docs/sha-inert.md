@@ -88,4 +88,16 @@ with one alternating matrix $`M`$ for the pair and $`N'_p`$ the $`N_p`$ correcte
 - [inert_258.py](../laws/inert_258.py) checks (258) by `ellrank` at 3,594 pairs at the five $`d`$ and at 3,234 twists with $`n \ne 1`$. With $`c`$ ignored, with $`v`$ computed on $`W`$, or with the line of $`E`$ at $`d`$, the law fails.
 - (259) is proved within each of the 16 classes of $`m`$, the class of $`n`$ mod 8 and the signs $`(-n/q_1)`$, $`(-n/q_2)`$: $`M(-m) + \sum_{p \mid n} N_p`$ is constant on a class, by the proof of (255) for each entry. That one $`M`$ serves all 16 classes is checked, at 47 pairs and 14,749 twists, by [inert_259.py](../laws/inert_259.py). At $`r = 2`$ it is the form of (256), with $`\mathcal S`$ cut out by a polynomial of degree 12. At $`r = 4`$ no set $`\mathcal S`$ serves: neither $`[s = 4]`$ nor $`s/2 \bmod 2`$ is a constant plus a count of primes, at all 10 pairs, and the distribution of $`s`$ is close to that of the rank of a random alternating $`4 \times 4`$ matrix.
 - Open: a closed form for $`c(q_1, q_2)`$, and why the 16 matrices $`M_c`$ agree.
-- [Barrera Salazar, Pacetti and Tornaría](https://arxiv.org/abs/2001.02263) treat twists by primes inert in the cubic field, as in the cell. [Klagsbrun, Mazur and Rubin](https://arxiv.org/abs/1303.6507) model how the 2-Selmer rank moves as primes are added, as a Markov chain. No source found gives (258) or (259).
+- [Barrera Salazar, Pacetti and Tornaría](https://arxiv.org/abs/2001.02263) treat twists by primes inert in the cubic field, as in the cell. [Klagsbrun, Mazur and Rubin](https://arxiv.org/abs/1303.6507) model how the 2-Selmer rank moves as primes are added, as a Markov chain. No source found gives (258), (259) or (260).
+
+## Twists by $`-8n`$
+
+Take $`-m = -8n`$ with every prime of $`n`$ in the cell. Then 2 is already a place of the Selmer conditions, and $`-8n`$ is a square at $`d`$, as $`(2/d) = -1`$:
+
+```math
+\text{(260)}\quad \mathrm{Sel}_2(E^{(-8n)}) \cong (\mathbb Z/2)^2 \text{ at } d = 19, \text{ and } 0 \text{ at } d = 11, 43, 67, 163
+```
+
+- (260) is proved for every $`n`$ on [inert-260.md](../proofs/inert-260.md), from the local images at 2 and $`d`$ alone. [inert_260.py](../laws/inert_260.py) checks it by `ellrank` at all 3,963 twists with $`m \le 10^5`$.
+- So at $`d = 11`$, 43, 67 and 163 every $`E^{(-8n)}`$ has rank 0, $`L \ne 0`$ by Burungale and Tian, and $`\#Ш`$ odd. The script checks $`\sqrt{dm}\, L/\Omega = 4\,\#Ш`$ against PARI at all 697 twists with $`m \le 20{,}000`$, and at $`d = 19`$ the control, $`L = 0`$ or $`\#Ш`$ even, at all 207.
+- At $`d = 19`$ the 4-part follows (259) with $`S = \{2, d\}`$ and the four classes of $`n`$ mod 8: $`[s = 2] \equiv \#\{p \mid n : p \in \mathcal S\}`$, checked at all 909 twists with $`m \le 10^5`$.

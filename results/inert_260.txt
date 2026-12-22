@@ -1,0 +1,17 @@
+group, d = 11: D = −8n is a square at d; W has 3 nonzero classes, of which in the lines at 2 and d, for n ≡ 1, 3, 5, 7 (mod 8): [0, 0, 0, 0], so Sel_2 has rank [0, 0, 0, 0]
+group, d = 19: D = −8n is a square at d; W has 3 nonzero classes, of which in the lines at 2 and d, for n ≡ 1, 3, 5, 7 (mod 8): [3, 3, 3, 3], so Sel_2 has rank [2, 2, 2, 2]
+group, d = 43: D = −8n is a square at d; W has 3 nonzero classes, of which in the lines at 2 and d, for n ≡ 1, 3, 5, 7 (mod 8): [0, 0, 0, 0], so Sel_2 has rank [0, 0, 0, 0]
+group, d = 67: D = −8n is a square at d; W has 3 nonzero classes, of which in the lines at 2 and d, for n ≡ 1, 3, 5, 7 (mod 8): [0, 0, 0, 0], so Sel_2 has rank [0, 0, 0, 0]
+group, d = 163: D = −8n is a square at d; W has 3 nonzero classes, of which in the lines at 2 and d, for n ≡ 1, 3, 5, 7 (mod 8): [0, 0, 0, 0], so Sel_2 has rank [0, 0, 0, 0]
+check, d = 11: 996 twists m = 8n ≤ 10^5, r₂ + s takes the values [0]; ellrank fallbacks 0 of 996
+check, d = 19: 909 twists m = 8n ≤ 10^5, r₂ + s takes the values [2]; ellrank fallbacks 838 of 909
+check, d = 43: 776 twists m = 8n ≤ 10^5, r₂ + s takes the values [0]; ellrank fallbacks 0 of 776
+check, d = 67: 715 twists m = 8n ≤ 10^5, r₂ + s takes the values [0]; ellrank fallbacks 0 of 715
+check, d = 163: 567 twists m = 8n ≤ 10^5, r₂ + s takes the values [0]; ellrank fallbacks 0 of 567
+law, d = 19: 909 twists, s hist {0: 462, 2: 447}, s constant on 0 of 4 classes (n mod 8), additive with one κ: True; classes with one M_c 4 of 4, entries affine 1 of 1, M = [0], options ['xj']; law failures 0; controls: one symbol changed fails at 452, κ + 1 fails at 909
+bsd, d = 11: 232 twists m = 8n ≤ 20000: L ≠ 0, #Ш odd and √(dm) L/Ω = 4 #Ш at 232; L = 0 or #Ш even at 0, L = 0 at 0
+bsd, d = 19: 207 twists m = 8n ≤ 20000: L ≠ 0, #Ш odd and √(dm) L/Ω = 4 #Ш at 0; L = 0 or #Ш even at 207, L = 0 at 30
+bsd, d = 43: 176 twists m = 8n ≤ 20000: L ≠ 0, #Ш odd and √(dm) L/Ω = 4 #Ш at 176; L = 0 or #Ш even at 0, L = 0 at 0
+bsd, d = 67: 161 twists m = 8n ≤ 20000: L ≠ 0, #Ш odd and √(dm) L/Ω = 4 #Ш at 161; L = 0 or #Ш even at 0, L = 0 at 0
+bsd, d = 163: 128 twists m = 8n ≤ 20000: L ≠ 0, #Ш odd and √(dm) L/Ω = 4 #Ш at 128; L = 0 or #Ш even at 0, L = 0 at 0
+total 333 s
