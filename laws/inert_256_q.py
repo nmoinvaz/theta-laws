@@ -11,7 +11,9 @@ a cell prime p, and κ(q) = [s = 2] at m = q or 4q:
 where α_q = π_q u_q, π_q is a generator of 𝔔 and u_q lies in the fixed group F({2, d}, 2). α_q is derived from (d, q)
 alone. The steps:
 
-  group    G_q from the local images at 2, d, q, and a class ξ₂ ∈ G_q other than ξ_E.
+  group    G_q from the local images at 2, d, q, and a class ξ₂ ∈ G_q other than ξ_E. L({2, d, q}, 2) has 7 nonzero
+           classes with square norm, none trivial at 2, d, q, ∞, and no u ≠ 1 in ⟨−1, 2, d, q⟩ is split there:
+           Ш¹_S(V) = Ш¹_S(Z/2) = 0.
   alpha    the α ∈ F({2, d, q}, 2) with N_{F/Q}(α) a square, N_{F/L}(α) ≡ ξ₂ mod L^×², and even valuation at the two
            primes of degree 1 over q. Their symbol vectors differ by (−1/p), (2/p) and the like; α_q is one of the
            vector whose κ_c is the same in the eight classes of the family (the base cases), and κ is that value,
@@ -29,6 +31,7 @@ usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_q.p
 
 import argparse
 import itertools
+import math
 import random
 import time
 from collections import Counter
@@ -73,6 +76,11 @@ def selmer_class(pari, D, d, q):
     G = [s for s in sel if loc_sq(pari, Lq, s, 0) and all(in_span(pari, Lq, W[v], s, v) for v in W)]
     xe = [s for s in G if same_class(pari, D["Lnf"], s, D["xi"])]
     assert len(G) == 3 and len(xe) == 1
+    triv = [s for s in sel if all(loc_sq(pari, Lq, s, v) for v in (2, d, q, 0))]
+    split = [u for r in range(1, 5) for sub in itertools.combinations((-1, 2, d, q), r)
+             for u in [math.prod(sub)] if u > 0 and all(int(pari.issquare(pari(u) + pari(f"O({v}^10)")))
+                                                              for v in (2, d, q))]
+    assert len(sel) == 7 and not triv and not split
     return [s for s in G if s not in xe][0]
 
 

@@ -14,3 +14,24 @@ frobenius, d = 19: the quartic G of the x(R), 2R = P_E, has group S₄; at the 3
 d = 19 done, 45 s
 arith, d = 43: disc L = -172, Gal = S₃; every inert q in [3, 5000] is 𝔮₁𝔮₂ in L with degrees 1, 2 (347 primes); K is none of Q(i), Q(√2), Q(√−2); least prime inert in L by class mod 8: {1: 17, 3: 11, 5: 13, 7: 23}
 base, d = 43: H¹(G_{2,43}, V) has 3 nonzero classes, class group of L certified trivial; image at 2 of dimension 1 in all four classes, the line of E in each; at 43 of dimension 1; A_c = class [1] = ξ_E in all four; control: D a nonsquare at 43 gives A = classes [0, 1, 2]
+local, d = 43: at the 10 inert q ≤ 100, the image of E^(D)(Q_q)/2 is one line for D = q and q ε, the same line, and not the unramified line of E
+check, d = 43: 347 inert q ≤ 4993, twist by −q or −4q: Selmer rank 2 at 170, all with P_E ∈ 2E(F_q), 0 at the other 177, exceptions []; 180 twists by −qn, −4qn with n a prime or product of two primes of the cell, q ≤ 100, same rank as at n = 1, exceptions []
+control, d = 43: the rule with 4E(F_q) fails at 44 of the 347 q, all ≡ 3 (mod 4): True; with 2E(F_q) it fails at 0
+frobenius, d = 43: the quartic G of the x(R), 2R = P_E, has group S₄; at the 344 inert q ≤ 4993 not dividing its discriminant, pattern 1 + 1 + 2 where P_E ∈ 2E(F_q) and 4 where not, exceptions []; least q: {(4,): 7, (1, 1, 2): 19}
+d = 43 done, 69 s
+arith, d = 67: disc L = -268, Gal = S₃; every inert q in [3, 5000] is 𝔮₁𝔮₂ in L with degrees 1, 2 (336 primes); K is none of Q(i), Q(√2), Q(√−2); least prime inert in L by class mod 8: {1: 17, 3: 19, 5: 29, 7: 23}
+base, d = 67: H¹(G_{2,67}, V) has 3 nonzero classes, class group of L certified trivial; image at 2 of dimension 1 in all four classes, the line of E in each; at 67 of dimension 1; A_c = class [1] = ξ_E in all four; control: D a nonsquare at 67 gives A = classes []
+local, d = 67: at the 12 inert q ≤ 100, the image of E^(D)(Q_q)/2 is one line for D = q and q ε, the same line, and not the unramified line of E
+check, d = 67: 336 inert q ≤ 4999, twist by −q or −4q: Selmer rank 2 at 162, all with P_E ∈ 2E(F_q), 0 at the other 174, exceptions []; 168 twists by −qn, −4qn with n a prime or product of two primes of the cell, q ≤ 100, same rank as at n = 1, exceptions []
+control, d = 67: the rule with 4E(F_q) fails at 34 of the 336 q, all ≡ 3 (mod 4): True; with 2E(F_q) it fails at 0
+frobenius, d = 67: the quartic G of the x(R), 2R = P_E, has group S₄; at the 335 inert q ≤ 4999 not dividing its discriminant, pattern 1 + 1 + 2 where P_E ∈ 2E(F_q) and 4 where not, exceptions []; least q: {(4,): 5, (1, 1, 2): 11}
+d = 67 done, 89 s
+arith, d = 163: disc L = -652, Gal = S₃; every inert q in [3, 5000] is 𝔮₁𝔮₂ in L with degrees 1, 2 (351 primes); K is none of Q(i), Q(√2), Q(√−2); least prime inert in L by class mod 8: {1: 41, 3: 43, 5: 53, 7: 47}
+base, d = 163: H¹(G_{2,163}, V) has 3 nonzero classes, class group of L certified trivial; image at 2 of dimension 1 in all four classes, the line of E in each; at 163 of dimension 1; A_c = class [0] = ξ_E in all four; control: D a nonsquare at 163 gives A = classes [0, 1, 2]
+local, d = 163: at the 16 inert q ≤ 100, the image of E^(D)(Q_q)/2 is one line for D = q and q ε, the same line, and not the unramified line of E
+check, d = 163: 351 inert q ≤ 4999, twist by −q or −4q: Selmer rank 2 at 181, all with P_E ∈ 2E(F_q), 0 at the other 170, exceptions []; 192 twists by −qn, −4qn with n a prime or product of two primes of the cell, q ≤ 100, same rank as at n = 1, exceptions []
+control, d = 163: the rule with 4E(F_q) fails at 52 of the 351 q, all ≡ 3 (mod 4): True; with 2E(F_q) it fails at 0
+frobenius, d = 163: the quartic G of the x(R), 2R = P_E, has group S₄; at the 349 inert q ≤ 4999 not dividing its discriminant, pattern 1 + 1 + 2 where P_E ∈ 2E(F_q) and 4 where not, exceptions []; least q: {(1, 1, 2): 5, (4,): 7}
+d = 163 done, 104 s
+group: at 62 pairs (d, q) with q ≤ 100, the Selmer group from the local images at 2, d, q is one group in all eight classes, with 3 nonzero classes where P_E ∈ 2E(F_q) and 0 elsewhere: exceptions []
+total 118 s

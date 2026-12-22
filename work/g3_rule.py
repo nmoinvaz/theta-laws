@@ -53,6 +53,8 @@ def main(d, QMAX):
     a = {0: 0, 3: 2}[len(Am)]
     qs = [int(q) for q in pari(f"primes([3,{QMAX}])") if int(q) != d and int(pari.kronecker(-d, int(q))) == -1]
     info = {}
+    if len(sys.argv) > 3:
+        qs = [q for q in qs if not any(sq_at_deg1(pari, Lnf, W[i], q) for i in Am)]
     for q in qs:
         phi = [sq_at_deg1(pari, Lnf, W[i], q) for i in Am]
         Lq, g2, sel = h1_classes(pari, Lpol, (2, d, q))
