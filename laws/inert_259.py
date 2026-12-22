@@ -252,7 +252,8 @@ def law_family(pari, d, Lpol, Lnf, L0, a4, a6, data, label, coord, delta, primes
         vecs2[pr] = {p: vecs[pr][p] ^ (sum(lin[pr][k] * delta(p)[k] for k in range(nco)) % 2) for p in primes}
     M = dict(Mc[base])
     return dict(xs=xs, ent=ent, raw={pr: vecs[pr] for pr in prs}, vecs=vecs2, lin=lin, M=M, classes=classes, Mc=Mc,
-                multi=multi, nok=nok, nent=nent, options=[ent[pr][1] for pr in prs], nclasses=len(classes), nsel=len(sel))
+                multi=multi, nok=nok, nent=nent, options=[ent[pr][1] for pr in prs], nclasses=len(classes),
+                nsel=len(sel))
 
 
 def poly_check(pari, res, label_chars, primes, show):

@@ -5,10 +5,11 @@ Notation of inert_259.py and of proofs/inert-259.md (the proof of Theorem B). A 
 [(−n/q2) = −1]). M_c(i, j) = ⟨ξ_i, ξ_j⟩_D + Σ_{p | n} N_p(i, j) for D in the class (Theorem A). The proof of Theorem B
 needs, at each pair, these finite facts and this data:
 
-  hyp     the hypotheses of the two claims: 2 inert in L (V^{G_2} = 0), L has one real place (V^{G_∞} = 0), d ≡ 3 mod 8
-          (O_K/2 = F_4, −d ≡ 5 mod 8), q1 and q2 inert in K ((−d/q) = −1), every Selmer class has even valuation at the
-          degree-1 prime of L over q1 and q2 (so ψ ∪ ξ = 0 in H²(Q_q, V) for ψ unramified), and D ↦ −dD takes the class
-          x to x + (0, 1, 1, 1) (n ↦ −d n).
+  hyp     the hypotheses of the two claims: the cubic has no root in Q_2 (V^{G_2} = 0, 2 is totally ramified in L),
+          L has one real place (V^{G_∞} = 0), d ≡ 3 mod 8 (O_K/2 = F_4, −d ≡ 5 mod 8),
+          q1 and q2 inert in K ((−d/q) = −1), every Selmer class has even valuation at the degree-1 prime of L over
+          q1 and q2 (so ψ ∪ ξ = 0 in H²(Q_q, V) for ψ unramified), and D ↦ −dD takes the class x to x + (0, 1, 1, 1)
+          (n ↦ −d n).
   fit     one alternating M_c per class with rank(M_c + Σ N_p) = s at all twists of the class (claim: Theorem A).
   claim 1 every entry of M_c is f(n mod 8) + g1(−n/q1) + g2(−n/q2) + const, as a sum of local terms at 2, q1, q2.
   claim 2 every entry is affine in x: f(5u) + f(u) is constant, and g1, g2 are on two points.
@@ -31,10 +32,11 @@ from multiprocessing import get_context
 import inert_258 as I
 import inert_259 as P
 from inert_256_fit import setup
-from sympy import factorint
+from sympy import factorint, primerange
 
 DS = P.DS
 GROUPS = ((0, 1), (2,), (3,))
+BASE = [(0, 0, 0, 0)] + [tuple(int(i == k) for i in range(4)) for k in range(4)]
 
 
 def kron(a, q):
@@ -45,8 +47,8 @@ def coords_of(n, q1, q2):
     return (int(n % 4 == 3), int(n % 8 in (3, 5)), int(kron(-n, q1) < 0), int(kron(-n, q2) < 0))
 
 
-def two_inert(pol, pari):
-    return len(pari.factormod(pol, 2)[0]) == 1 and int(pari.poldegree(pari.factormod(pol, 2)[0][0])) == 3
+def no_root_at_2(pol, pari):
+    return len(pari.factorpadic(pol, 2, 40)[0]) == 1
 
 
 def one_real(pol, pari):
@@ -75,18 +77,18 @@ def class_shift(d, q1, q2, sign=-1):
 
 def hypotheses(pari, d, Lpol, Lnf, xs, q1, q2, mutant=None):
     """the list of failed hypotheses; mutant names one changed input"""
-    pol = pari("t^3 + t") if mutant == "2 split in L" else Lpol
+    pol = pari("t^3 + t") if mutant == "root in Q_2" else Lpol
     pol2 = pari("t^3 - 3*t + 1") if mutant == "three real places" else Lpol
     dd = 7 if mutant == "d = 7" else d
     qs = [q for q in (q1, q2)]
     if mutant == "q split in K":
-        qs = [next(p for p in (3, 5, 7, 11, 13, 17, 19, 23) if kron(-d, p) == 1), q2]
+        qs = [next(p for p in primerange(3, 400) if kron(-d, p) == 1), q2]
     xl = list(xs)
     if mutant == "odd valuation":
         xl = [pari("t") * 0 + int(next(p for p in (q1, q2))), *xs[1:]]
     sign = 1 if mutant == "n* = d n" else -1
     bad = []
-    if not two_inert(pol, pari):
+    if not no_root_at_2(pol, pari):
         bad.append("2")
     if not one_real(pol2, pari):
         bad.append("inf")
@@ -175,7 +177,8 @@ def run_pair(pari, pool, d, a4, a6, Lpol, Lnf, L0, ns, q1, q2, r, tag):
     def delta(p):
         return tuple(x ^ y for x, y in zip(coord(label(p)), coord(label(1))))
 
-    res = P.law_family(pari, d, Lpol, Lnf, L0, a4, a6, data, label, coord, delta, [q1, q2], r, P.random.Random(1), -1, [1])
+    res = P.law_family(pari, d, Lpol, Lnf, L0, a4, a6, data, label, coord, delta, [q1, q2], r, P.random.Random(1), -1,
+                       [1])
     prs = sorted(res["M"])
     raw = res["raw"]
     Mc = res["Mc"]
@@ -183,25 +186,23 @@ def run_pair(pari, pool, d, a4, a6, Lpol, Lnf, L0, ns, q1, q2, r, tag):
     assert len(byx) == 16 and res["multi"] == 0
     hyp = hypotheses(pari, d, Lpol, Lnf, res["xs"], q1, q2)
     hyp_mut = {m: hypotheses(pari, d, Lpol, Lnf, res["xs"], q1, q2, m) for m in
-               ("2 split in L", "three real places", "d = 7", "q split in K", "odd valuation", "n* = d n")}
+               ("root in Q_2", "three real places", "d = 7", "q split in K", "odd valuation", "n* = d n")}
     sep = sum(is_sum({x: byx[x][pr] for x in byx}) for pr in prs)
     aff = sum(is_affine({x: byx[x][pr] for x in byx}) for pr in prs)
-    pred = predicted({e: byx[e] for e in (tuple(int(i == k) for i in range(4)) for k in range(4))} | {(0,) * 4: byx[(0,) * 4]},
-                     prs)
+    pred = predicted({e: byx[e] for e in BASE}, prs)
     five_ok = all(pred[x] == byx[x] for x in byx)
     cls = {}
     for n in data:
         cls.setdefault(coords_of(n, q1, q2), {})[n] = data[n]
-    base = {(0, 0, 0, 0)} | {tuple(int(i == k) for i in range(4)) for k in range(4)}
+    base = set(BASE)
     other = {n: s for x, dd in cls.items() if x not in base for n, s in dd.items()}
     law_other = sum(rank_law({n: s for n, s in cls[x].items()}, prs, raw, pred[x], r) for x in cls if x not in base)
     law_B = P.check_law(data, res["vecs"], res["M"], r)
-    m_sep = dict(byx[(1, 1, 1, 1)])
     h = {x: byx[x][prs[0]] for x in byx}
     h1 = dict(h)
     h1[(1, 1, 1, 1)] ^= 1
     h2 = {x: v ^ int(x[:2] == (0, 0)) for x, v in h.items()}
-    bb = {e: dict(byx[e]) for e in pred if e in base}
+    bb = {e: dict(byx[e]) for e in BASE}
     bb[(1, 0, 0, 0)][prs[0]] ^= 1
     pm = predicted(bb, prs)
     m_five = sum(rank_law(cls[x], prs, raw, pm[x], r) for x in cls if x not in base)
@@ -215,7 +216,6 @@ def run_pair(pari, pool, d, a4, a6, Lpol, Lnf, L0, ns, q1, q2, r, tag):
           f"classes: {five_ok}, law at their {len(other)} twists, failures {law_other}; Law B at all {len(data)}, "
           f"failures {law_B}; controls fail: {ctrl}; ellrank direct {fb}; {time.time() - t0:.0f} s", flush=True)
     assert not hyp and sep == aff == nent and five_ok and law_other == 0 and law_B == 0 and all(ctrl.values())
-    del m_sep
     return dict(twists=len(data), other=len(other), ent=nent, ctrl=ctrl, fb=fb)
 
 
