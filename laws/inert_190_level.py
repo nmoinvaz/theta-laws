@@ -13,11 +13,18 @@ w(x) = (μ(x)/d) ω(x mod q). The steps:
            and proves F ∈ M_3/2(Γ0(4d²)) with the theta multiplier (proofs/inert-190.md, "The level 4d²").
            Controls: the indicator of the cone Q ≡ 0 mod q, ω with one sign changed, and a linear character on the cone
            are not fixed.
-  numeric  without the theory: G(γz)/θ(γz)³ = G(z)/θ(z)³ at z = −δ/c + i/c for γ = (a b; c δ) with c = 4d², outside
-           Γ0(4d²q²), from the series of F and of θ. Controls: the same series with ω replaced by a linear
-           character on the cone, and by ω with one sign changed.
+  numeric  without the theory: G(γz)/θ(γz)³ = G(z)/θ(z)³ at z = −δ/c + i/c for γ = (a b; c δ) with c = 4d² (and
+           2·4d², 3·4d² at d ≤ 67, q ∤ k), outside Γ0(4d²q²), from the series of F and of θ. Controls: the same
+           series with ω replaced by a linear character on the cone, and by ω with one sign changed.
 
-usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_190_level.py --d 11 [--step weil|numeric]
+  character ρ_D(Ã)ᵀ v = λ(A) v for A ∈ Γ0(4d²), computed from a word of A in S̃, T̃ on D = D_q ⊕ D_2 ⊕ D_d (Jordan
+           pieces at d, D_d by FFT), without Lemma 5.13, and ψ(A) = λ(A) φ_A(τ)³ / (θ(Aτ)/θ(τ))³ = 1, i.e. the
+           character of F/θ³ on Γ0(4d²) is trivial. Controls: v_q = cone indicator, ω with one sign changed, a linear
+           character on the cone, the dual representation, the weight (k/d) replaced by 1, and A ∈ Γ0(2d²) ∖ Γ0(4d²).
+           Also every class of the genus at d ≤ 67. Skipped for q > 11.
+
+usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_190_level.py --d 11
+       [--step weil|numeric|character]
 """
 
 import argparse
@@ -216,7 +223,7 @@ def theta_and_series(S, z, c):
 def step_numeric(pari, d, q):
     t0 = time.time()
     rows = proof_rows(pari, d, q)
-    for k in (1, 2, 3) if d <= 67 else (1,):
+    for k in [k for k in ((1, 2, 3) if d <= 67 else (1,)) if k % q]:
         c = 4 * d * d * k
         delta = next(t for t in (3, 5, 7, 9, 11) if math.gcd(t, c) == 1)
         b = next(b for b in range(1, delta + 1) if (1 + b * c) % delta == 0)

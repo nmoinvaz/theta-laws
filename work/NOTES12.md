@@ -17,3 +17,6 @@
 - 21:02 UTC: step 'character' integrated in laws/inert_190_level.py (Weil class etc.), d=11 passes with controls; run 19,43,67,163 -> results/inert_190_level_character_*.txt
 - 21:02 UTC: numeric step now tests c = 4d^2 k, k=1,2,3 (d<=67); d=11 passes (ratio 1.000000000000 at c=484,968,1452). char runs for 11,19,43,67 going -> results/inert_190_character_{d}.txt
 - 21:04 UTC: md edited: direct-character paragraph, condition (d/q)=1, rests bullets (Waldspurger/P-T 4.12 note, ms sources read & gap), numeric c=2,3 x 4d^2 sentence.
+- 21:07 UTC: results/inert_190_character_{11,19,43}.txt done, 67 sweep running, 163 started (NPROC=2). results/inert_190_level_numeric_{11,19,43,67}.txt written (k with q|k skipped: at d=19,q=3 c=3*4d^2 is in Gamma0(4d^2 q) so controls trivially 1). Left: md numeric table text, d=163, ruff both scripts, rerun proof.py? (not changed), REPORT.
+- 21:08 UTC: lint clean (level, proof). Waiting for 67 character sweep and 163. Then REPORT.md. Findings list drafted: (1) H^4 char wrong fixed, (2) (d/q)=1 condition, (3) psi=1 directly, (4) ms 67 open, (5) Waldspurger/PT 4.12 kappa_p, (6) Shimura k=3 not reread, (7) Borcherds proof typo S=(.,i), stretch results.
+- 21:12 UTC: work/level.md addendum written; waiting 163 character run (bmun7lrtz waiter)

@@ -1,0 +1,11 @@
+character: d = 67, q = 7, G = [[186, -68, -6], [-68, 192, 80], [-6, 80, 346]]: det K₀ = 2^5 · q³ · d^5, Jordan exponents at d [1, 2, 2]; 7 matrices A ∈ Γ0(4d²) with c in [-17956, 17956, 35912, 53868, 125692]: v is an eigenvector of ρ(Ã)ᵀ in all three parts and |ψ(A) − 1| ≤ 8.8e-11
+character: d = 67, q = 7, G = [[178, -72, -58], [-72, 264, -100], [-58, -100, 314]]: det K₀ = 2^5 · q³ · d^5, Jordan exponents at d [1, 2, 2]; 7 matrices A ∈ Γ0(4d²) with c in [-17956, 17956, 35912, 53868, 125692]: v is an eigenvector of ρ(Ã)ᵀ in all three parts and |ψ(A) − 1| ≤ 8.8e-11
+  control v_q = cone indicator: eigenvector False, ψ = -0.0000+0.0540j
+  control v_q with one sign changed: eigenvector False, ψ = 0.9167+0.0045j
+  control v_q = linear character on the cone: eigenvector False, ψ = -0.1429-0.0000j
+  control dual representation: eigenvector True, ψ = -1.0000+0.0000j
+  control weight (k/d) replaced by 1: eigenvector True, ψ = -1.0000-0.0000j
+  control A ∈ Γ0(2d²) ∖ Γ0(4d²), A = (… 2d² 3): eigenvector False, ψ = 0.0000-0.0000j
+  controls at A = (11971, 2, 17956, 3), δ = 3 a non-residue mod d, unless stated
+  all classes of the genus, three matrices each, by (2-exponent of det K₀, Jordan exponents at d): {(1, (1, 2, 2)): 206, (5, (1, 2, 2)): 206}: all pass
+  [character: 424 s, peak memory 78 MB]

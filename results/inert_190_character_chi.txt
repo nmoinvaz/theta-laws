@@ -1,0 +1,14 @@
+d 11 sigma'' (-0.7071067811865472+0.7071067811865466j) sign'' 5 |D''| 5153632
+ A = (323, 2, 484, 3): measured chi'' (branch of the word) = -0.0000+1.0000j, branch sign +1, principal-branch chi'' = -0.0000+1.0000j, Stromberg Rem 5.11 = 1.0*I
+ A = (97, 1, 484, 5): measured chi'' (branch of the word) = -1.0000-0.0000j, branch sign -1, principal-branch chi'' = 1.0000+0.0000j, Stromberg Rem 5.11 = 1
+ A = (415, 3, 968, 7): measured chi'' (branch of the word) = 0.0000-1.0000j, branch sign +1, principal-branch chi'' = 0.0000-1.0000j, Stromberg Rem 5.11 = -1.0*I
+ A = (581, 2, 1452, 5): measured chi'' (branch of the word) = -1.0000-0.0000j, branch sign +1, principal-branch chi'' = -1.0000-0.0000j, Stromberg Rem 5.11 = -1
+ A = (149, 4, 484, 13): measured chi'' (branch of the word) = 1.0000+0.0000j, branch sign -1, principal-branch chi'' = -1.0000-0.0000j, Stromberg Rem 5.11 = -1
+ A = (753, 2, 3388, 9): measured chi'' (branch of the word) = 1.0000+0.0000j, branch sign +1, principal-branch chi'' = 1.0000+0.0000j, Stromberg Rem 5.11 = 1
+d 19 sigma'' (-0.7071067811865469+0.707106781186546j) sign'' 5 |D''| 79235168
+ A = (963, 2, 1444, 3): measured chi'' (branch of the word) = -0.0000-1.0000j, branch sign +1, principal-branch chi'' = -0.0000-1.0000j, Stromberg Rem 5.11 = -1.0*I
+ A = (289, 1, 1444, 5): measured chi'' (branch of the word) = -1.0000-0.0000j, branch sign -1, principal-branch chi'' = 1.0000+0.0000j, Stromberg Rem 5.11 = 1
+ A = (2063, 5, 2888, 7): measured chi'' (branch of the word) = -0.0000+1.0000j, branch sign +1, principal-branch chi'' = -0.0000+1.0000j, Stromberg Rem 5.11 = 1.0*I
+ A = (1733, 2, 4332, 5): measured chi'' (branch of the word) = -1.0000-0.0000j, branch sign +1, principal-branch chi'' = -1.0000-0.0000j, Stromberg Rem 5.11 = -1
+ A = (1333, 12, 1444, 13): measured chi'' (branch of the word) = 1.0000+0.0000j, branch sign -1, principal-branch chi'' = -1.0000-0.0000j, Stromberg Rem 5.11 = -1
+ A = (5251, 8, 7220, 11): measured chi'' (branch of the word) = -0.0000-1.0000j, branch sign -1, principal-branch chi'' = 0.0000+1.0000j, Stromberg Rem 5.11 = 1.0*I

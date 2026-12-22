@@ -116,3 +116,10 @@ If $`f \in M_{3/2}(\Gamma_0(4N), 1)`$ then $`f \vert U(4) \in M_{3/2}(\Gamma_0(4
 
 - Scheithauer's paper was not read. Strömberg's Lemma 5.13 replaces it, for the one fact used: $`\Gamma_0(l)`$ acts monomially, with a scalar independent of $`\alpha`$.
 - Lemma 5.13 is quoted, not re-proved. At $`d = 11`$ and 19 the whole chain is checked against the known level, and the series test does not use it.
+
+## Review corrections (task 12)
+
+- Condition 3 holds if and only if $`(2 \det G / q) = 1`$ (tested for odd $`q \le 23`$, random even forms, all isotropic lines). In the genus $`2 \det G = 2^{a+1} d^3`$, $`a \in \{1, 5\}`$, so it is $`(d/q) = 1`$. The statement above must carry this hypothesis; the Step 1 character is trivial without it.
+- $`\psi = 1`$ on $`\Gamma_0(4d^2)`$ also follows without Step 1: Strömberg Remark 5.11 gives $`\lambda(A) = \bar v_\theta(A) = v_\theta(A)^3`$ for odd $`a`$. Step `character` of `inert_190_level.py` checks it from words in $`\tilde S, \tilde T`$.
+- §5 (normal closure) is correct and is now a cross-check.
+- The $`H^4`$ character is trivial, not $`(-1/\cdot)`$.
