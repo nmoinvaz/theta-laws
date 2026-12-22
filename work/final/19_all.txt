@@ -1,3 +1,5 @@
 PARI stack size set to 4000000000 bytes, maximum size set to 4000002048
 counts: d = 19, auxiliary prime q = 3, L(E^(−3), 1) = 2.220208
   44 classes, 20 with nonzero counts to m = 304
+  class +1: g = combination of 3 classes; N₀ = 12996 = [2, 2; 3, 2; 19, 2]; character trivial at every residue: True; equal to g at every m ≤ 3421, past the Sturm bound 3420: True
+    coefficients ['1/2', '1/2', '-1/4']
