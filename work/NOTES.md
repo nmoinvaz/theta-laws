@@ -17,3 +17,4 @@
 - 17:13 UTC: 163: msinit(53138,2,1) overflows a 3e9-byte PARI stack (work/parts/163_ms_test.txt). Started 163 classes (runtime genus_combination, GTOP 1600) and 67 counts.
 - 17:14 UTC: waiting on 67 counts and 163 classes (163 parent RSS 3.3 GB, available mem ~3.2 GB: watching). Next: final runs of 43 steps (counts, hecke, mftime, classes) after code freeze; then md.
 - 17:14 UTC: md draft for d=43 in work/md_43_section.md (not merged yet; numbers for hecke/mftime from the final runs).
+- 17:25 UTC: 67 counts: genus ref to m=1000 took 244 s; now fast counts. 163 classes: genus_combination running (3.4 GB RSS). Note: time only advances while a tool call runs; wait with foreground until-loops.
