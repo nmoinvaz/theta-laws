@@ -18,7 +18,7 @@ so $`A_+ = \langle \xi_E \rangle`$ ($`\xi_E`$ the Kummer class of $`P_E \in E(\m
 \lambda_q(x) = \mathrm{ord}_{\mathfrak q_2}(x) \bmod 2, \qquad \mu_q(x) = [x_1 \text{ is a nonsquare unit at } \mathfrak q_1], \qquad u_q(x) = \mu_q(x) + m_q \lambda_q(x),
 ```
 
-with $`m_q = [f'(\theta_1) \text{ is a nonsquare mod } q]`$ for the root $`\theta_1`$ of $`f`$ mod $`q`$. Let $`\varphi_q = \mu_q|_{A_s}`$ (the map of (258)), $`\varphi = (\varphi_q)_{q \in T} \colon A_s \to \mathbb F_2^k`$, $`v = \mathrm{rank}\, \varphi`$, $`N = \varphi(A_s)^\perp \subset \mathbb F_2^k`$ for the standard dot product, so $`\dim N = k - v`$. For $`y \in N`$ with support $`\sigma`$, $`x_y`$ is a class of $`H^1(G_{\{2,d\} \cup \sigma}, V)`$ with the conditions of $`A_s`$ at 2 and $`d`$, none at $`\sigma`$, and $`\lambda_q(x_y) = y_q`$. Let $`\Phi`$ have the rows $`\varphi(a_j)`$ for a basis $`a_j`$ of $`A_s`$, and $`X`$ the rows $`u(x_y) = (u_q(x_y))_{q \in T}`$ for $`y`$ in a basis of $`N`$.
+with $`m_q = [f'(\theta_1) \text{ is a nonsquare in } \mathbb Q_q]`$ for the root $`\theta_1 \in \mathbb Z_q`$ of $`f`$ (its valuation is even, so this is the symbol of its unit part). Let $`\varphi_q = \mu_q|_{A_s}`$ (the map of (258)), $`\varphi = (\varphi_q)_{q \in T} \colon A_s \to \mathbb F_2^k`$, $`v = \mathrm{rank}\, \varphi`$, $`N = \varphi(A_s)^\perp \subset \mathbb F_2^k`$ for the standard dot product, so $`\dim N = k - v`$. For $`y \in N`$ with support $`\sigma`$, $`x_y`$ is a class of $`H^1(G_{\{2,d\} \cup \sigma}, V)`$ with the conditions of $`A_s`$ at 2 and $`d`$, none at $`\sigma`$, and $`\lambda_q(x_y) = y_q`$. Let $`\Phi`$ have the rows $`\varphi(a_j)`$ for a basis $`a_j`$ of $`A_s`$, and $`X`$ the rows $`u(x_y) = (u_q(x_y))_{q \in T}`$ for $`y`$ in a basis of $`N`$.
 
 **Theorem (261).** For every $`k \ge 1`$, every $`T`$ and every $`D`$ of the $`T`$-family:
 
@@ -40,18 +40,14 @@ with $`m_q = [f'(\theta_1) \text{ is a nonsquare mod } q]`$ for the root $`\thet
 
 **Where $`v = 0`$:** $`N = \mathbb F_2^k`$, $`x_y`$ for $`y = e_i`$ is the class $`x^{(q_i)}`$ of (258) (ramified at $`q_i`$ only), and $`C = (c(q_i, q_j))`$ is the symmetric $`k \times k`$ matrix with zero diagonal of (258): $`\dim \mathrm{Sel}_2 = a + \mathrm{corank}\, C`$.
 
-**Where $`v \gt 0`$:** the primes with $`\varphi_q = 0`$ give $`y = e_q`$. The other vectors of a basis of $`N`$ are supported on circuits: sets $`\sigma`$ of primes with $`\varphi_\sigma`$ of rank $`|\sigma| - 1`$ (RREF of $`\Phi`$ gives one per free column). For $`a = 1`$ these are the pairs $`\{q, q'\}`$ with $`\varphi_q = \varphi_{q'} = 1`$, and for $`a = 2`$ they are pairs with $`\varphi_q = \varphi_{q'} \ne 0` and triples with $`\varphi_q + \varphi_{q'} + \varphi_{q''} = 0`$, all three nonzero. The entries are the symbols $`u_{q''}(x_\sigma)`$ of the class $`x_\sigma`$ at the other primes, and its diagonal terms $`u_q(x_\sigma)`$ at $`q \in \sigma`$.
+**Where $`v \gt 0`$:** the primes with $`\varphi_q = 0`$ give $`y = e_q`$. The other vectors of a basis of $`N`$ are supported on circuits: sets $`\sigma`$ of primes with $`\varphi_\sigma`$ of rank $`|\sigma| - 1`$ (RREF of $`\Phi`$ gives one per free column). For $`a = 1`$ these are the pairs $`\{q, q'\}`$ with $`\varphi_q = \varphi_{q'} = 1`$, and for $`a = 2`$ they are pairs with $`\varphi_q = \varphi_{q'} \ne 0`$ and triples with $`\varphi_q + \varphi_{q'} + \varphi_{q''} = 0`$, all three nonzero. The entries are the symbols $`u_{q''}(x_\sigma)`$ of the class $`x_\sigma`$ at the other primes, and its diagonal terms $`u_q(x_\sigma)`$ at $`q \in \sigma`$.
 
 **Cases.**
 
-| | $`k = 1`$ (257) | $`k = 2`$ (258) |
-|---|---|---|
-| $`a`$ | 1 | 0 at 11, 19, 67; 2 at 43, 163 |
-| $`v = k`$ | $`1 - 1 + 1 - 1 = 0`$ ($`\varphi_q(\xi_E) = 1`$) | $`a = 2`$: $`N = 0`$, $`M = \Phi`$ of rank 2, dimension $`0`$ |
-| $`v = k - 1`$ | | $`a = 2`$: $`N`$ a line, $`C = 0`$ (alternating), dimension $`2 - 1 + 1 = 2`$ |
-| $`v = 0`$ | $`C = (0)`$, dimension $`1 + 1 = 2`$ ($`\varphi_q(\xi_E) = 0`$) | $`C = \bigl(\begin{smallmatrix} 0 & c \\ c & 0 \end{smallmatrix}\bigr)`$: dimension $`a + 2`$ if $`c = 0`$, $`a`$ if $`c = 1`$ |
-
-These are the statements of (257) and the table of (258). The case $`k = 3`$ has $`a = 1`$ and $`v \le 1`$: $`v = 0`$ gives $`1 + \mathrm{corank}\, C \in \{2, 4\}`$ with $`C`$ a $`3 \times 3`$ alternating matrix, $`v = 1`$ gives $`\mathrm{corank}\, C \in \{0, 2\}`$ with $`C`$ on the plane $`N = \varphi(\xi_E)^\perp`$, which is the single bit $`C(y_1, y_2)`$.
+- $`k = 1`$, $`a = 1`$: $`v = 1`$ ($`\varphi_q(\xi_E) = 1`$) gives $`N = 0`$, $`M = \Phi = (1)`$, dimension $`1 - 1 + 1 - 1 = 0`$. $`v = 0`$ gives $`N = \mathbb F_2`$, $`C = (0)`$, dimension $`1 + 1 = 2`$. This is (257).
+- $`k = 2`$: $`a = 0`$ has $`v = 0`$ and $`C = \bigl(\begin{smallmatrix} 0 & c \\ c & 0 \end{smallmatrix}\bigr)`$, dimension 2 if $`c = 0`$ and 0 if $`c = 1`$. $`a = 2`$: $`v = 2`$ gives $`N = 0`$, $`M = \Phi`$ of rank 2, dimension 0. $`v = 1`$ gives $`N`$ a line, $`C = 0`$ (alternating), dimension $`2 - 1 + 1 = 2`$. $`v = 0`$ gives dimension $`2 + 2 = 4`$ if $`c = 0`$ and $`2`$ if $`c = 1`$. This is the table of (258).
+- $`k = 3`$, $`a = 1`$: $`v = 0`$ gives $`1 + \mathrm{corank}\, C \in \{2, 4\}`$ with $`C`$ a $`3 \times 3`$ alternating matrix. $`v = 1`$ gives $`\mathrm{corank}\, C \in \{0, 2\}`$ with $`C`$ on the plane $`N = \varphi(\xi_E)^\perp`$, one bit $`C(y_1, y_2)`$.
+- Where $`\varphi_q(\xi_E) = 1`$ at all three primes, $`N = \langle e_1 + e_2, e_2 + e_3 \rangle`$ and the bit needs the classes $`x_{\{q_1, q_2\}}`$ and $`x_{\{q_2, q_3\}}`$: it is not a function of the symbols $`c(q_i, q_j)`$, which do not exist there.
 
 ## Step 1: the Selmer group is a subgroup of $`H^1(G_S, V)`$
 
@@ -80,12 +76,12 @@ This is claim 5. The sampled points give the images exactly, as the dimensions a
 
 ## Step 3: the lines at $`q`$ in coordinates
 
-Let $`q \in T`$. $`\mathrm{Frob}_q`$ is a transposition of $`V`$, so $`H^1(\mathbb Q_q, V)`$ has dimension $`h^0 + h^2 = 1 + 1 = 2`$ (Euler characteristic, local duality). The map $`(\lambda_q, \mu_q) \colon H^1(\mathbb Q_q, V) \to \mathbb F_2^2`$ is an isomorphism: if both vanish then $`x_1`$ has even valuation and is a square unit, and as $`x_1 N(x_2)`$ is a square, $`N(x_2)`$ is a square, so the unit part of $`x_2`$ is a square in $`\mathbb F_{q^2}`$ ($`N \colon \mathbb F_{q^2}^\times \to \mathbb F_q^\times`$ is $`u \mapsto u^{q+1}`$, a square exactly for squares), and the valuation of $`x_2`$ is even by $`\lambda_q = 0`$. So the map is injective, hence bijective. Then:
+Let $`q \in T`$. $`\mathrm{Frob}_q`$ is a transposition of $`V`$, so $`H^1(\mathbb Q_q, V)`$ has dimension $`h^0 + h^2 = 1 + 1 = 2`$ (Euler characteristic, local duality). For a class of $`H^1(\mathbb Q_q, V)`$ the norm condition gives $`\mu_q(x) = [\text{the unit part of } x_2 \text{ is a nonsquare in } \mathbb F_{q^2}]`$, as $`N \colon \mathbb F_{q^2}^\times \to \mathbb F_q^\times`$ is $`u \mapsto u^{q+1}`$, a square exactly for squares, and $`\mathrm{ord}(x_1)`$ is even. The map $`(\lambda_q, \mu_q) \colon H^1(\mathbb Q_q, V) \to \mathbb F_2^2`$ is an isomorphism: if both vanish then $`x_1`$ is a square unit, the unit part of $`x_2`$ is a square, and the valuation of $`x_2`$ is even, so $`x`$ is trivial. So the map is injective, hence bijective by dimension. Then:
 
-- $`H^1_{\mathrm{ur}}(\mathbb Q_q, V) = \{\lambda_q = 0\} = \{0, u_q\}`$ with $`\mu_q(u_q) = 1`$.
-- $`\ell_q = \{0, e_q\}`$ with $`\lambda_q(e_q) = 1`$ and $`\mu_q(e_q) = m_q`$. By Step 3(b) and (c) of (257), $`\ell_q = \langle \delta_D(T_0) \rangle`$ for the point $`T_0 = (D\theta_1, 0)`$ of order 2 over $`\mathbb Q_q`$, with $`\delta_D(T_0) = x - D\theta = D(\theta_1 - \theta_2) \in \mathbb Q_{q^2}^\times`$ at $`\mathfrak q_2`$. With $`D = q w`$, $`w \in \mathbb Z_q^\times`$, and $`\beta = \theta_1 - \theta_2`$ a $`q`$-unit up to a square ($`E`$ has good reduction at $`q`$, the roots of the cubic of a model good at $`q`$ are distinct mod $`q`$, and the short model differs by a square), $`\lambda_q = 1`$ and $`\mu_q = \chi_{\mathbb F_{q^2}}(w \beta) = \chi_{\mathbb F_{q^2}}(\beta)`$, as $`w \in \mathbb F_q^\times`$ is a square in $`\mathbb F_{q^2}`$. And $`\chi_{\mathbb F_{q^2}}(\beta) = \chi_{\mathbb F_q}(N(\beta)) = \chi_{\mathbb F_q}(f'(\theta_1))`$, since $`N(\beta) = (\theta_1 - \theta_2)(\theta_1 - \theta_3) = f'(\theta_1)`$. So $`\mu_q(e_q) = m_q`$ for every $`D`$.
+- $`H^1_{\mathrm{ur}}(\mathbb Q_q, V) = \{\lambda_q = 0\} = \{0, w_q\}`$ with $`\mu_q(w_q) = 1`$.
+- $`\ell_q = \{0, e_q\}`$ with $`\lambda_q(e_q) = 1`$ and $`\mu_q(e_q) = m_q`$. By Step 3(b) and (c) of (257), $`\ell_q = \langle \delta_D(T_0) \rangle`$ for the point $`T_0 = (D\theta_1, 0)`$ of order 2 over $`\mathbb Q_q`$, with $`\delta_D(T_0) = x - D\theta = D(\theta_1 - \theta_2) \in \mathbb Q_{q^2}^\times`$ at $`\mathfrak q_2`$. With $`D = q w`$, $`w \in \mathbb Z_q^\times`$, and $`\beta = \theta_1 - \theta_2`$ a $`q`$-unit up to a square ($`E`$ has good reduction at $`q`$, the roots of the 2-division cubic of a model good at $`q`$ are distinct mod $`q`$, and the short model $`y^2 = f(x)`$ is that model scaled by $`x \mapsto 36 x`$ and translated by an integer), $`\lambda_q = 1`$ and $`\mu_q = \chi_{\mathbb F_{q^2}}(w \beta_0) = \chi_{\mathbb F_{q^2}}(\beta_0)`$ for the unit part $`\beta_0`$ of $`\beta`$, as $`w \in \mathbb F_q^\times`$ is a square in $`\mathbb F_{q^2}`$. And $`\chi_{\mathbb F_{q^2}}(\beta_0) = \chi_{\mathbb F_q}(N(\beta_0))`$, the symbol of the unit part of $`N(\beta)`$, that is the symbol of $`f'(\theta_1)`$ in $`\mathbb Q_q`$, since $`N(\beta) = (\theta_1 - \theta_2)(\theta_1 - \theta_3) = f'(\theta_1)`$. So $`\mu_q(e_q) = m_q`$ for every $`D`$.
 
-In these coordinates $`x \in H^1(\mathbb Q_q, V)`$ is $`\lambda_q(x)\, e_q + u_q(x)\, u_q`$, where $`u_q(x) = \mu_q(x) + m_q \lambda_q(x)`$ is the coordinate in the unramified line along $`\ell_q`$ (the notation $`u_q`$ for both the vector and the coordinate is kept). Hence
+In these coordinates $`x \in H^1(\mathbb Q_q, V)`$ is $`\lambda_q(x)\, e_q + u_q(x)\, w_q`$, where $`u_q(x) = \mu_q(x) + m_q \lambda_q(x)`$ is the coordinate in the unramified line along $`\ell_q`$. Hence
 
 ```math
 x_q \in \ell_q \iff u_q(x) = 0, \qquad x_q \in H^1_{\mathrm{ur}} \iff \lambda_q(x) = 0 .
@@ -129,7 +125,7 @@ Kramer's theorem (MR Theorem 2.7) with the table gives $`d_2(E^{(D)}) \equiv d_2
 
 Let $`\langle\ ,\ \rangle_v`$ be the pairing on $`H^1(\mathbb Q_v, V)`$ from the cup product and the Weil pairing $`V \times V \to \mu_2`$ (the unique nondegenerate alternating form on $`V`$, the same for every twist), with values in $`H^2(\mathbb Q_v, \mu_2) = \frac12 \mathbb Z / \mathbb Z`$. It is symmetric and nondegenerate (Tate local duality). For every elliptic curve $`E'/\mathbb Q`$ with $`E'[2] = V`$ the group $`H^1_f(\mathbb Q_v, E')`$ is its own annihilator for it (PR Proposition 4.10, with $`A = E'`$ and $`\lambda = [2]`$, Example 4.17; the proof is Tate local duality).
 
-- At $`q \in T`$ the lines $`H^1_{\mathrm{ur}} = H^1_f(\mathbb Q_q, E_0)`$ and $`\ell_q = H^1_f(\mathbb Q_q, E^{(D)})`$ are isotropic and distinct (Step 3), so $`H^1(\mathbb Q_q, V) = \ell_q \oplus H^1_{\mathrm{ur}}`$ is a hyperbolic plane with $`\langle e_q, u_q \rangle = 1`$: if $`\langle e_q, u_q \rangle = 0`$ then $`e_q`$ would be in $`(H^1_{\mathrm{ur}})^\perp = H^1_{\mathrm{ur}}`$. In coordinates, for $`x = \lambda e_q + u\, u_q`$ and $`x' = \lambda' e_q + u'\, u_q`$,
+- At $`q \in T`$ the lines $`H^1_{\mathrm{ur}} = H^1_f(\mathbb Q_q, E_0)`$ and $`\ell_q = H^1_f(\mathbb Q_q, E^{(D)})`$ are isotropic and distinct (Step 3), so $`H^1(\mathbb Q_q, V) = \ell_q \oplus H^1_{\mathrm{ur}}`$ is a hyperbolic plane with $`\langle e_q, w_q \rangle = 1`$: if $`\langle e_q, w_q \rangle = 0`$ then $`e_q`$ would be in $`(H^1_{\mathrm{ur}})^\perp = H^1_{\mathrm{ur}}`$. In coordinates, for $`x = \lambda e_q + u\, w_q`$ and $`x' = \lambda' e_q + u'\, w_q`$,
 
 ```math
 \langle x, x' \rangle_q = \lambda u' + u \lambda' .
@@ -169,11 +165,9 @@ the first because $`G_T = \{x \in S^T : \mathrm{loc}_T x \in \mathcal L_\ell\}`$
 
 ## Step 8: rank 0 and the central value
 
-**Corollary.** If $`\dim \mathrm{Sel}_2(E^{(-m)}) = 0`$ (by the theorem: $`a = v`$ and $`C = 0`$ on $`N = 0`$, that is $`v = k`$ and $`a = k`$, or $`\mathrm{corank}\, C = 0`$ with $`a = v`$), then $`L(E^{(-m)}, 1) \ne 0`$.
+**Corollary.** If $`\dim \mathrm{Sel}_2(E^{(-m)}) = 0`$ then $`L(E^{(-m)}, 1) \ne 0`$. By the theorem this holds exactly when $`v = a`$ and $`C`$ is nondegenerate on $`N`$.
 
 *Proof.* $`E(\mathbb Q)/2 \subset \mathrm{Sel}_2 = 0`$ gives rank 0, and $`Ш[2] = 0`$ gives $`Ш[2^\infty] = 0`$ (a nonzero 2-primary torsion group has an element of order 2). In $`0 \to E(\mathbb Q) \otimes \mathbb Q_2 / \mathbb Z_2 \to \mathrm{Sel}_{2^\infty} \to Ш[2^\infty] \to 0`$ both ends vanish, so $`\mathrm{corank}_{\mathbb Z_2} \mathrm{Sel}_{2^\infty}(E^{(-m)}/\mathbb Q) = 0`$. $`E^{(-m)}`$ has CM by an order of $`K`$. BT Theorem 1.1 with $`p = 2`$ gives $`\mathrm{ord}_{s=1} L(s, E^{(-m)}) = 0`$. $`\square`$
-
-By the theorem, $`\dim \mathrm{Sel}_2 = 0`$ needs $`a - v = 0`$ and $`C = 0`$-corank 0, so $`v = a`$ and $`C`$ invertible on $`N`$: for $`k`$ odd, $`a = v = 1`$ and $`C`$ invertible on the $`(k-1)`$-dimensional $`N`$; for $`k`$ even at $`d = 11, 19, 67`$, $`C`$ invertible of size $`k`$; at $`d = 43, 163`$, $`v = 2`$ and $`C`$ invertible on $`N`$ of dimension $`k - 2`$.
 
 *Not claimed:* the BSD quotient of the corollary. Its oddness is data (see the check).
 

@@ -10,3 +10,5 @@
 - 2026-12-22 22:09:18 stats step (model_dist, PR limit, c-matrix MC null, jackknife) works at d=11. Next: application step, stretch step, main() flags, full reruns, proof doc
 - 2026-12-22 22:15:24 added app/stretch/main flags (earlier pool hang was my t6 test lacking __main__ guard). Running stats/app/stretch tests
 - 2026-12-22 22:17:38 launched /tmp/runrest.sh (stats->stretch->app, outputs /tmp/stats.txt /tmp/stretch.txt /tmp/app.txt). Meanwhile: writing work/inert-261.md. Key simplification: S^T = A + <x_sigma>, lambda(S^T)=N by reciprocity+Lemma3.2; dim Sel = dim S^T - rank(u|S^T); Kramer parity only for zero diagonal
+- 2026-12-22 22:19:45 work/inert-261.md drafted (RESULTS_PLACEHOLDER still to fill). stats done for 11,19,67,43 (match model within jackknife SE); stretch/app running via /tmp/runrest.sh. TODO: final main run -> results file, fill doc tables, REPORT
+- 2026-12-22 22:26:22 app d=11,19 done: rank-0 twists all odd BSD quotient, v2(sqrt(dm)L/Omega)=k+1; rank-2 not odd. stretch/stats done (all null). waiting app d=43,67,163; then patch script (PR finite in stats, rnf Frobenius test in stretch), final runs -> results/inert_261.txt
