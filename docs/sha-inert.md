@@ -66,3 +66,26 @@ P_{163,5} &= y^{12} - 2y^{11} - 24y^{10} - 2y^9 - 11y^8 + 44y^7 + 2240y^6 - 2668
 - (256) also holds in a form with one field for all $`q`$, checked at the 48 pairs with $`q \le 200`$ and $`P_E \in 2E(\mathbb F_q)`$, at all 21,876 twists with $`m \le 5 \cdot 10^5`$. With $`F = L(\sqrt{\xi_E})`$, $`\mathcal S_{d,q}`$ is the set of cell primes $`p`$ whose prime $`\mathfrak P_p`$ of degree 3 in $`F`$ is inert in $`F(\sqrt{\alpha_q})`$. [inert_256_q.py](../laws/inert_256_q.py) derives $`\alpha_q`$ from $`(d, q)`$ by the norm equation $`N_{F/L}(\alpha) \equiv \xi_2`$, $`\xi_2`$ a second Selmer class, and only the eight base cases use `ellrank`. $`\alpha_q = \pi_q u_q`$, with $`\pi_q`$ a generator of a prime of degree 2 of $`F`$ over $`q`$ and $`u_q`$ in the group $`F(\{2, d\}, 2)`$ of rank 7. With $`u_q`$ alone, with $`\alpha`$ of the next $`q`$, with the other solutions of the norm equation, or with $`\kappa + 1`$, the law fails at all 48 pairs.
 - Open: a rule for $`[s(q^*) = 2]`$ and for $`u_q`$, and (256) at every $`q`$, which needs $`Ш^1_S = 0`$ for $`S = \{2, d, q, \infty\}`$; the script checks that at the 48 pairs.
 - [Barrera Salazar, Pacetti and Tornaría](https://arxiv.org/abs/2001.02263) show that many twists by primes share one 2-Selmer group; their pairing is not treated there. No source found gives (256) or (257).
+
+## Twists by two inert primes
+
+Let $`q_1 \ne q_2`$ be primes inert in $`K`$, and take the fundamental $`-m`$ with $`m = q_1 q_2 n`$ or $`4 q_1 q_2 n`$ and every prime of $`n`$ in the cell. Now $`-m`$ is a nonsquare at $`d`$. Let $`A^-`$ be the classes of $`W = H^1(G_{\{2,d\}}, E[2])`$ in the line of $`E`$ at 2 and the line of $`E^{(-1)}`$ at $`d`$, and $`a = \dim A^-`$: $`a = 0`$ at $`d = 11`$, 19, 67 and $`a = 2`$ at 43, 163. Let $`\varphi_q`$ send a class of $`A^-`$ to its class in $`H^1_{\mathrm{ur}}(\mathbb Q_q, E[2]) \cong \mathbb F_2`$, $`v = \dim \langle \varphi_{q_1}, \varphi_{q_2} \rangle`$, and, where $`v = 0`$, $`c = c(q_1, q_2)`$ the class at $`q_2`$ of a class of $`\mathrm{Sel}_2(E^{(q_1)})`$ outside $`A^-`$. Then the 2-Selmer group is one group for the whole family, and
+
+```math
+\text{(258)}\quad \dim \mathrm{Sel}_2(E^{(-m)}) = \begin{cases} a + 2 - 2c & v = 0 \\ a + 2 - 2v & v \gt 0 \end{cases}
+```
+
+Where the rank $`r`$ is 2 or 4, let $`M(-m)`$ be the matrix of the Cassels–Tate pairing on a basis of this group, and $`N_p`$ the matrix of the symbols at $`p`$ of [inert-259.md](../proofs/inert-259.md), one per pair of basis classes. Then
+
+```math
+\text{(259)}\quad s(m) = \mathrm{rank}\Bigl(M + \sum_{p \mid n} N'_p\Bigr)
+```
+
+with one alternating matrix $`M`$ for the pair and $`N'_p`$ the $`N_p`$ corrected by the characters $`(-1/p)`$, $`(2/p)`$, $`(q_1^*/p)`$, $`(q_2^*/p)`$.
+
+- (258) is proved for every pair on [inert-258.md](../proofs/inert-258.md), by the comparison of Mazur and Rubin with $`T = \{q_1, q_2\}`$, and, at $`v = 0`$, by reciprocity, which gives $`c(q_1, q_2) = c(q_2, q_1)`$. At $`a = 2`$, $`\varphi_q(\xi_E) = 0`$ exactly where $`P_E \in 2E(\mathbb F_q)`$, so (257) enters. Rank 4 occurs at 43 and 163, first at the pairs $`(37, 113)`$ and $`(5, 233)`$.
+- Where the rank is 0, every twist of the family has rank 0, $`L(E^{(-m)}, 1) \ne 0`$ by Burungale and Tian, and $`\#Ш`$ odd. [inert_258.py](../laws/inert_258.py) checks $`\sqrt{dm}\, L/\Omega = 8\,\#Ш`$ against PARI at all 748 twists with $`m \le 20{,}000`$ of those pairs with $`q_2 \le 60`$, and the control, $`L = 0`$ or $`\#Ш`$ even, at all 629 of the other pairs.
+- [inert_258.py](../laws/inert_258.py) checks (258) by `ellrank` at 3,594 pairs at the five $`d`$ and at 3,234 twists with $`n \ne 1`$. With $`c`$ ignored, with $`v`$ computed on $`W`$, or with the line of $`E`$ at $`d`$, the law fails.
+- (259) is proved within each of the 16 classes of $`m`$, the class of $`n`$ mod 8 and the signs $`(-n/q_1)`$, $`(-n/q_2)`$: $`M(-m) + \sum_{p \mid n} N_p`$ is constant on a class, by the proof of (255) for each entry. That one $`M`$ serves all 16 classes is checked, at 47 pairs and 14,749 twists, by [inert_259.py](../laws/inert_259.py). At $`r = 2`$ it is the form of (256), with $`\mathcal S`$ cut out by a polynomial of degree 12. At $`r = 4`$ no set $`\mathcal S`$ serves: neither $`[s = 4]`$ nor $`s/2 \bmod 2`$ is a constant plus a count of primes, at all 10 pairs, and the distribution of $`s`$ is close to that of the rank of a random alternating $`4 \times 4`$ matrix.
+- Open: a closed form for $`c(q_1, q_2)`$, and why the 16 matrices $`M_c`$ agree.
+- [Barrera Salazar, Pacetti and Tornaría](https://arxiv.org/abs/2001.02263) treat twists by primes inert in the cubic field, as in the cell. [Klagsbrun, Mazur and Rubin](https://arxiv.org/abs/1303.6507) model how the 2-Selmer rank moves as primes are added, as a Markov chain. No source found gives (258) or (259).
