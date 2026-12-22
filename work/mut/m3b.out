@@ -7,3 +7,18 @@ selmer, d = 43: L(S, 2) has rank 5 (class group [], certified: True); 3 nonzero 
   class m ≡ 7 (mod 8), m = 23: local images of dimension 1 at 2 and 1 at 43; they hold all 3 classes: True
 d = 43: E^(−11) has ellrank [2, 2, 0] with 2 point(s); L = Q[t]/(t^3 - 1114560*t + 452901456) of discriminant -172; F = L(√ξ) is x^6 - 2*x^5 + x^4 - 22*x^3 + 151*x^2 - 258*x + 35 of discriminant [2, 6; 43, 4], class group [2]
 alpha, d = 43: ξ₁ is Selmer class [0]; α = 2β has N(α) ≡ Selmer class [1]; F(√α)/F has conductor of norm 16, primes [2], real places [1, 1]; (α) has odd valuation only over []; Q[y]/(P_43) ≅ F(√α): True; primes of the index of P_43: [5, 47, 59, 247242557], inert in L: []
+control, d = 43: α' from rnfisnorm with N(α') = N(α) (quotient 1) has F(√α')/F ramified at [2]; its symbol is that of 𝒮_43 at 808 of 808 primes ≡ 1, 0 of 797 primes ≡ 3, 0 of 791 primes ≡ 5, 801 of 801 primes ≡ 7 (mod 8) of the cell to 10^5
+control, d = 43: α' from rnfisnorm with N(α') = the second point (quotient 1) has F(√α')/F ramified at [2, 3]; its symbol is that of 𝒮_43 at 394 of 808 primes ≡ 1, 405 of 797 primes ≡ 3, 392 of 791 primes ≡ 5, 399 of 801 primes ≡ 7 (mod 8) of the cell to 10^5
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+base, d = 43, class 4n ≡ 1 (mod 8): m = 4, ellrank [0, 0, 2], count 0; s = 2 exactly where the count is even: True
+base, d = 43, class 4n ≡ 5 (mod 8): m = 52, ellrank [2, 2, 0], count 1; s = 2 exactly where the count is even: True
+base, d = 43, class m ≡ 3 (mod 8): m = 11, ellrank [2, 2, 0], count 2; s = 2 exactly where the count is even: False
+Traceback (most recent call last):
+  File "/home/sprite/w7/work/mut/m3b/inert_255_proof.py", line 339, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/w7/work/mut/m3b/inert_255_proof.py", line 330, in main
+    assert (sv == 2) == (k % 2 == 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+exit 1

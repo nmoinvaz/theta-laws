@@ -49,3 +49,23 @@ Corollary: Ш[2]∩2Ш=0 => Ш[2^inf]=Ш[2] needs also Ш_div[2]=0 (true: Ш_div
   (Q[y]/P_43 ≅ F(sqrt alpha)) fails -> AssertionError in alpha_step. So the sign of chi is detected only through the identification with the stored P_d, not through any property the proof uses.
   Reason: beta is solved against rhs containing (chi/p), so alpha=chi*beta has the same symbols whatever chi is; alpha differs only by an element of the kernel of the symbol map.
 - m2 other Selmer class as xi_1 (d=43, point list reversed): alpha_step: F(sqrt alpha)/F ramified at 43 (conductor norm 29584), (alpha) has odd valuation at 43; same=False -> AssertionError.
+
+## 17:16 UTC  mutations done, corollary done, stretch started
+- m3a (drop base case 4n=5 mod 8): runs to exit 0, NO assert fires. The script never asserts that all four classes have a base case; only the 81k-twist check (which does not need the base) still passes. (finding: base-case coverage not asserted)
+- m3b (t flipped at the m=3 mod 8 base): AssertionError in the base loop ("s = 2 exactly where count even: False"). Caught.
+- m4 (P_d constant term 262 -> 263): crash TypeError 'NoneType' not iterable in alpha_step (f2_solve returns None, no assert). Caught, but by a crash.
+- Summary: m1 and m2 are caught only by the `same` assert; m3a is not caught; m3b and m4 caught.
+- Corollary at d=163, 200 even + 200 odd (m<25000 random sample of the cell): even: v2=3 at 200/200; odd: R=0 at 16, v2=5 at 99, 7 at 52, 9 at 30, 11 at 3; none in 1..4. All |R - round(R)| < 5e-35.
+- Stretch scan (explore.py, m<4000, all five d): (C=r2+s, s) by (class at 2, I, s). Families with I=1,s=0 and one special prime q, C constant 2, s varies:
+  d=11: q=13,19,29,41,61,73 (C=0 at q=7,17); d=19: q=13,53,...; d=43: q=19,37,71,...; d=67: q=11,41,..; d=163: q=5 (all 4 classes), 11. C=0 at q=3,5,7 (d=43), q=3,5,7 (d=67), q=3,7 (d=163).
+  fam.py d q X collects m=q*n, 4*q*n with n in cell (I=s=0).
+
+## 17:25 UTC  Stretch results so far (all PARI, own code: fam.py, an2.py, fit_sel.py, fit_sel2.py, fit.py, check_beta.py, test_P.py)
+Family: m = q n or 4 q n, -m fundamental, n squarefree product of primes p with (-d/p)=1 and a_p odd (cell of (255)), q fixed prime inert in K (I=1, s=0).
+Twists scanned (m<=60000, 100000 at d=43): d=11 q=13: 257 twists, d=19 q=13: 241, d=43 q=19: 223, d=163 q=5: 348. In all of them 2-Selmer rank C = r2+s = 2 and ellrank s in {0,2}, about half each.
+  an2.py: model [s=2] = kappa + sum_{p|n} f(p) (mod 2) with ONE constant kappa and f(p) free: consistent at all four families (97-112 spare equations at d=11,19,43; 35 at d=163).
+  d=163,q=5: own local-image code: Sel_2 = the same 2-dim subgroup of L^x/sq in all 8 classes (class at 2 x (-n/5)).
+  fit.py: with F=L(sqrt xi_1), xi_1 = Selmer class #0, beta in F(S,2) with square norm, S={2,5,163}: fit [s=2] = kappa + symbol(beta at P_p) on 311 prime n=p: solvable (symbol rank 6 of 9 products), predicts all 36 composites.
+  check_beta.py: N_{F/L}(beta) = Selmer class #1 != xi_1; F(sqrt beta)/F ramified only at 2 and 163 (rel disc norm 2^10 163^2), unramified at 5.
+  test_P.py with the degree-12 polynomial of F(sqrt beta) (polredabs): P_{163,5} = x^12 - 2x^11 - 24x^10 - 2x^9 - 11x^8 + 44x^7 + 2240x^6 - 2668x^5 - 5527x^4 + 5906x^3 + 1586x^2 - 274x + 81:
+  [s=2] == #{p | n : P mod p = two sextics} (mod 2) at 348/348 twists, all 4 classes at 2 (kappa = 0 here).

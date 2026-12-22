@@ -1,0 +1,9 @@
+PARI stack size set to 3000000000 bytes, maximum size set to 3000000512
+(('4n', 1), -1) m = 260 image dims {2: 1, 11: 1, 13: 1} Selmer nonzero classes 3 indices in sel [1, 2, 3]
+(('4n', 1), 1) m = 3588 image dims {2: 1, 11: 1, 13: 1} Selmer nonzero classes 3 indices in sel [1, 2, 3]
+(('4n', 5), -1) m = 4628 image dims {2: 1, 11: 1, 13: 1} Selmer nonzero classes 3 indices in sel [1, 2, 3]
+(('4n', 5), 1) m = 52 image dims {2: 1, 11: 1, 13: 1} Selmer nonzero classes 3 indices in sel [1, 2, 3]
+(('m', 3), -1) m = 195 image dims {2: 1, 11: 1, 13: 1} Selmer nonzero classes 3 indices in sel [1, 2, 3]
+(('m', 3), 1) m = 299 image dims {2: 1, 11: 1, 13: 1} Selmer nonzero classes 3 indices in sel [1, 2, 3]
+(('m', 7), -1) m = 767 image dims {2: 1, 11: 1, 13: 1} Selmer nonzero classes 3 indices in sel [1, 2, 3]
+(('m', 7), 1) m = 39 image dims {2: 1, 11: 1, 13: 1} Selmer nonzero classes 3 indices in sel [1, 2, 3]

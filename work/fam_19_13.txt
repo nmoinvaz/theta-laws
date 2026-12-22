@@ -1,0 +1,2 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+19 13 60000 241 {(2, 2): 117, (2, 0): 124}
