@@ -25,3 +25,4 @@
 - 2026-12-22 23:20:09 final2: E (app) and D (stretch) done; A,B,F,C pending (~20 min). Results so far: app 335 rank-0 twists all L!=0, odd BSD quotient, v2=k+1; 115 rank-2 twists none odd. stretch: all features null, c^+=c^- at all common pairs (proved), splitting test 0 exceptions.
 - 2026-12-22 23:25:30 A done (13916 sets, 40654 n!=1 twists, 0 failures, 344 s). B,F,C running. Writing report/doc generators in /tmp/fill_doc.py, /tmp/assemble.sh
 - 2026-12-22 23:29:27 B done (12500 sets, 0 failures, 373 s). F (v=0 sets, pairs up to 1000) and C (stats) running. report generator /tmp/make_report.py ready
+- 2026-12-22 23:37:49 waiting on F (d=163 k=2 Q=1000, then zonly runs) and C (stats). Doc review done; generators ready (/tmp/fill_doc.py, /tmp/make_report.py, /tmp/assemble.sh)
