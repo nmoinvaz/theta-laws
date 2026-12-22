@@ -26,7 +26,7 @@ It also finds no nonzero class trivial at 2, $`d`$ and $`\infty`$, and no $`u \n
 
 ## Step 2: the pairing is one bit
 
-The Cassels–Tate pairing of an elliptic curve is alternating ([Poonen and Stoll](https://doi.org/10.2307/121064)), and on $`\mathrm{Sel}_2`$ it is pulled back from $`Ш[2]`$. On a space of dimension 2 an alternating pairing is 0 or nondegenerate, so it is given by
+The Cassels–Tate pairing of an elliptic curve is alternating, by Cassels, as the introduction of [Poonen and Stoll](https://doi.org/10.2307/121064) recalls: the polarization comes from a rational divisor. On $`\mathrm{Sel}_2`$ it is pulled back from $`Ш[2]`$. On a space of dimension 2 an alternating pairing is 0 or nondegenerate, so it is given by
 
 ```math
 t(D) = \langle \xi_1, \xi_2 \rangle_D \in \mathbb F_2,
@@ -36,7 +36,7 @@ and it is nondegenerate exactly where $`t(D) = 1`$.
 
 ## Step 3: twisting
 
-We use the Weil pairing definition of Poonen and Stoll. Lift $`\xi_1`$ to $`\rho \in H^1(\mathbb Q, E^{(D)}[4])`$. At each place take $`P_v \in E^{(D)}(\mathbb Q_v)`$ with Kummer class $`\xi_1`$, and $`\tau_v \in H^1(\mathbb Q_v, E[2])`$ with $`\iota(\tau_v) = \rho_v - \delta_4(P_v)`$, where $`\iota`$ comes from $`E[2] \subset E[4]`$. Then $`t(D) = \sum_v \langle \tau_v, \xi_2 \rangle_v`$, with $`\langle\ ,\ \rangle_v`$ the local pairing through the Weil pairing $`e`$.
+We use the Weil pairing definition of Poonen and Stoll, §12.2, with the global lift a cocycle, so that their $`\bar\epsilon`$ is 0. Lift $`\xi_1`$ to $`\rho \in H^1(\mathbb Q, E^{(D)}[4])`$. At each place take $`P_v \in E^{(D)}(\mathbb Q_v)`$ with Kummer class $`\xi_1`$, and $`\tau_v \in H^1(\mathbb Q_v, E[2])`$ with $`\iota(\tau_v) = \rho_v - \delta_4(P_v)`$, where $`\iota`$ comes from $`E[2] \subset E[4]`$. Then $`t(D) = \sum_v \langle \tau_v, \xi_2 \rangle_v`$, with $`\langle\ ,\ \rangle_v`$ the local pairing through the Weil pairing $`e`$.
 
 Take $`D, D_0 \in \mathcal F`$ in the same class at 2. Then $`D' = D/D_0`$ is a square at 2, $`d`$ and $`\infty`$. Let $`\psi`$ be the $`\mathbb F_2`$-valued character of $`\mathbb Q(\sqrt{D'})`$. As sets $`E^{(D)}[4] = E^{(D_0)}[4] = E[4]`$, and the actions differ by $`\sigma \cdot_D x = \sigma \cdot_{D_0} x + \psi(\sigma)\, \sigma(2x)`$. So for a cochain $`c`$ with values in $`E[2]`$, $`\rho_0 + c`$ is a cocycle for $`E^{(D)}[4]`$ lifting $`\xi_1`$ exactly when
 
@@ -130,7 +130,7 @@ Where $`r_1 = 2`$, $`t = 0`$ follows from the points alone, as their classes lie
 
 ## The corollary
 
-Where $`n(m)`$ is even, the pairing is nondegenerate. The classes of points lie in its kernel, so $`E^{(-m)}(\mathbb Q)/2 = 0`$ and the rank is 0. Then $`Ш[2] = \mathrm{Sel}_2`$, and $`Ш[2] \cap 2Ш`$, the kernel of the pairing on $`Ш[2]`$, is 0. So $`Ш[4] = Ш[2]`$ and $`Ш[2^\infty] = Ш[2] \cong (\mathbb Z/2)^2`$. So $`\mathrm{Sel}_{2^\infty}(E^{(-m)})`$ is finite, and [Burungale and Tian](https://arxiv.org/abs/2506.03465), Theorem 1.1, to appear in the Annals, give $`L(E^{(-m)}, 1) \ne 0`$: for a CM curve over $`\mathbb Q`$ and any prime $`p`$, corank 0 of $`\mathrm{Sel}_{p^\infty}`$ gives analytic rank 0.
+Where $`n(m)`$ is even, the pairing is nondegenerate. The classes of points lie in its kernel, so $`E^{(-m)}(\mathbb Q)/2 = 0`$ and the rank is 0. Then $`Ш[2] = \mathrm{Sel}_2`$. $`2Ш[4]`$ lies in the kernel, as $`\langle 2y, z \rangle = \langle y, 2z \rangle = 0`$ for $`z \in Ш[2]`$, so it is 0. So $`Ш[4] = Ш[2]`$ and $`Ш[2^\infty] = Ш[2] \cong (\mathbb Z/2)^2`$. So $`\mathrm{Sel}_{2^\infty}(E^{(-m)})`$ is finite, and [Burungale and Tian](https://arxiv.org/abs/2506.03465), Theorem 1.1 in its form for curves over $`\mathbb Q`$, give $`L(E^{(-m)}, 1) \ne 0`$: for a CM curve and any prime $`p`$, corank 0 of $`\mathrm{Sel}_{p^\infty}`$ gives analytic rank 0.
 
 Steps 1–4 of [inert-254.md](inert-254.md) then give the BSD side of (254) at 43 and 163 as at 11 and 19: they rest on the BSD formula of Burungale and Flach and on local terms that [inert_sha.py](../laws/inert_sha.py) checks on all 16 classes at all five fields. With $`I = s = 0`$:
 
@@ -138,7 +138,7 @@ Steps 1–4 of [inert-254.md](inert-254.md) then give the BSD side of (254) at 4
 \frac{\sqrt{dm}\, L(E^{(-m)}, 1)}{\Omega} = 2\, \#Ш(E^{(-m)}) = 8u, \qquad u \text{ odd}.
 ```
 
-Where $`n(m)`$ is odd, the pairing is 0. If $`L(E^{(-m)}, 1) \ne 0`$, then $`E^{(-m)}(\mathbb Q)`$ and $`Ш`$ are finite, $`\mathrm{Sel}_2 = Ш[2]`$ and $`Ш[2] \subset 2Ш[4]`$. So $`2 : Ш[4] \to Ш[2]`$ is onto, $`\#Ш[4] = 16`$, and $`\#Ш[2^\infty]`$, a square, is at least 16, so $`32 \mid 2\,\#Ш`$.
+Where $`n(m)`$ is odd, the pairing is 0. If $`L(E^{(-m)}, 1) \ne 0`$, then $`E^{(-m)}(\mathbb Q)`$ is finite by Coates and Wiles and $`Ш`$ is finite by Rubin, so $`\mathrm{Sel}_2 = Ш[2]`$. The pairing is nondegenerate on the finite $`Ш`$, so the orthogonal of $`Ш[2]`$ is $`2Ш`$, and $`Ш[2] \subset 2Ш[4]`$. So $`2 : Ш[4] \to Ш[2]`$ is onto and $`\#Ш[4] = 16`$. $`\#Ш[2^\infty]`$ is a square, as the pairing is alternating and nondegenerate on it, and at least 16, so $`32 \mid 2\,\#Ш`$.
 
 ## The check
 
@@ -151,8 +151,8 @@ It also explains a control of [inert_cassels.py](../laws/inert_cassels.py). An $
 
 ## What the proof rests on
 
-- The Weil pairing definition of the Cassels–Tate pairing and its alternation, from Poonen and Stoll, Poitou–Tate duality and Hilbert reciprocity.
-- For the corollary, Theorem 1.1 of Burungale and Tian and the BSD formula of Burungale and Flach.
+- The Weil pairing definition of the Cassels–Tate pairing (Poonen and Stoll, §12.2), its alternation (Cassels), Poitou–Tate duality and Hilbert reciprocity.
+- For the corollary, Theorem 1.1 of Burungale and Tian, Coates and Wiles, Rubin's finiteness of Ш, and the BSD formula of Burungale and Flach.
 - PARI, in exact steps: the class group and units of $`L`$, certified by `bnfcertify`; local squares by `nfislocalpower`; the norm and the valuations of $`\alpha`$, and `nfisisom`.
 - `ellrank`'s $`s`$ at the base cases with $`r_1 = 0`$: $`m = 4`$ and 23 at 43, and 4, 47 and 212 at 163. PARI computes $`s`$ unconditionally.
 - The identity $`\xi_1 \cup \xi_2 = \mathrm{Cor}(y_1 \cup y_2)`$ on $`\Gamma_0`$, and the assembly of Step 7, checked in core Lean in [Inert255.lean](../lean/ThetaLaws/Ternary/Inert255.lean).

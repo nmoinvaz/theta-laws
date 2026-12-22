@@ -12,7 +12,7 @@ base, d = 43, class 4n ≡ 1 (mod 8): m = 4, ellrank [0, 0, 2], count 0; s = 2 e
 base, d = 43, class 4n ≡ 5 (mod 8): m = 52, ellrank [2, 2, 0], count 1; s = 2 exactly where the count is even: True
 base, d = 43, class m ≡ 3 (mod 8): m = 11, ellrank [2, 2, 0], count 1; s = 2 exactly where the count is even: True
 base, d = 43, class m ≡ 7 (mod 8): m = 23, ellrank [0, 0, 2], count 0; s = 2 exactly where the count is even: True
-check, d = 43: 58767 twists with I + s = 0 and m ≤ 2000000, 244 s; count 0, ellrank [0, 0, 2]: 29541; count 1, ellrank [0, 2, 0]: 28759; count 1, ellrank [2, 2, 0]: 467; s = 2 exactly where the count is even: True
+check, d = 43: 58767 twists with I + s = 0 and m ≤ 2000000, 211 s; count 0, ellrank [0, 0, 2]: 29541; count 1, ellrank [0, 2, 0]: 28759; count 1, ellrank [2, 2, 0]: 467; s = 2 exactly where the count is even: True
 selmer, d = 163: L(S, 2) has rank 5 (class group [], certified: True); 3 nonzero classes with square norm; trivial at 2, 163 and ∞: 0; quadratic fields unramified outside S and split at 2, 163 and ∞: 0
   class 4n ≡ 1 (mod 8), m = 4: local images of dimension 1 at 2 and 1 at 163; they hold all 3 classes: True
   class 4n ≡ 5 (mod 8), m = 212: local images of dimension 1 at 2 and 1 at 163; they hold all 3 classes: True
@@ -25,4 +25,4 @@ base, d = 163, class 4n ≡ 1 (mod 8): m = 4, ellrank [0, 0, 2], count 0; s = 2 
 base, d = 163, class 4n ≡ 5 (mod 8): m = 212, ellrank [0, 0, 2], count 0; s = 2 exactly where the count is even: True
 base, d = 163, class m ≡ 3 (mod 8): m = 43, ellrank [2, 2, 0], count 1; s = 2 exactly where the count is even: True
 base, d = 163, class m ≡ 7 (mod 8): m = 47, ellrank [0, 2, 0], count 1; s = 2 exactly where the count is even: True
-check, d = 163: 22664 twists with I + s = 0 and m ≤ 1000000, 113 s; count 0, ellrank [0, 0, 2]: 11447; count 1, ellrank [0, 2, 0]: 11190; count 1, ellrank [2, 2, 0]: 27; s = 2 exactly where the count is even: True
+check, d = 163: 22664 twists with I + s = 0 and m ≤ 1000000, 129 s; count 0, ellrank [0, 0, 2]: 11447; count 1, ellrank [0, 2, 0]: 11190; count 1, ellrank [2, 2, 0]: 27; s = 2 exactly where the count is even: True

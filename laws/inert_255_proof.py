@@ -135,7 +135,7 @@ def in_span(pari, L, gens, u, v):
 def local_image(pari, L, a4, a6, D, v, rng):
     """a basis of the image of E_D(Q_v)/2 in ⊕_{w|v} L_w^×/□, E_D: y² = x³ + a4 D² x + a6 D³ with roots Dθ"""
     f = pari(f"x^3 + ({a4 * D * D})*x + ({a6 * D ** 3})")
-    want = len(pari.polrootspadic(f, v, 30)) + (1 if v == 2 else 0)
+    want = min(len(pari.polrootspadic(f, v, 30)), 2) + (1 if v == 2 else 0)
     gens = []
     for _ in range(200000):
         if len(gens) == want:
@@ -186,6 +186,7 @@ def selmer_step(pari, d, Lpol, cell):
     for m in cell:
         key = ("m", m % 8) if m % 2 else ("4n", m // 4 % 8)
         classes.setdefault(key, m)
+    assert len(classes) == 4
     for key, m in sorted(classes.items()):
         W = {v: local_image(pari, L, a4, a6, -m, v, rng) for v in (2, d)}
         held = all(loc_sq(pari, L, u, 0) and all(in_span(pari, L, W[v], u, v) for v in (2, d)) for u in sel)
@@ -210,6 +211,7 @@ def alpha_step(pari, d, L, sel):
         rows.append(sy[0])
         rhs.append((int(degs == [6, 6]) + (0 if int(pari.kronecker(chi, p)) == 1 else 1)) % 2)
     sol = f2_solve(rows, rhs)
+    assert sol is not None
     beta = pari(1)
     for ci, e in zip(sol, els):
         if ci:
