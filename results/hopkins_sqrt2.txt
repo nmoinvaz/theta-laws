@@ -1,5 +1,8 @@
-# K = Q(√−2), N ≡ 3 mod 4 with one prime below 20,000, two below 60,000, three below 200,000; (241) at p ≤ 12,000
+# K = Q(√−2), N ≡ 3 mod 4 with one prime below 20,000, two below 60,000, three below 200,000; (241) at ℓ ≤ 12,000 alone, and at ℓ ≤ 1,000 with n ≤ 300 or n = q₁q₂ ≤ 1,500, the points in degree at most 700 over F_ℓ
 1 prime: 571 cases, 13,307 classes; (240) at 571, over 𝔑̄ (control) at 0; |θ_Q| = √2 N^(1/4) |η(√−2)|² at 13,307 classes; ratios real at 571; W an integer at 571, W = 0 at 0
-  W odd at 571; the normalized sum ≡ h(−p) mod 4 at 571; (241): 363 primes, p | W exactly where p | e_k at 363, (241) at 363 of 363, 223 of 223 above 4,000, beyond the fit; the opposite sign (control) at 0
+  W odd at 571; the normalized sum ≡ h(−p) mod 4 at 571
+  (241): 363 congruences, 0 skipped, 0 with ℓ | W, zero rule at 363; (241) at 363 of 363, 223 of 223 held out; the opposite sign (control) at 0
 2 primes: 1335 cases, 54,208 classes; (240) at 1335, over 𝔑̄ (control) at 178; |θ_Q| = √2 N^(1/4) |η(√−2)|² at 54,208 classes; ratios real at 1335; W an integer at 1335, W = 0 at 178
+  (241): 623 congruences, 46 skipped, 91 with ℓ | W, zero rule at 623; (241) at 532 of 532, 389 of 389 held out; the opposite sign (control) at 0, ψ(𝔫̄) (control) at 0
 3 primes: 1131 cases, 83,516 classes; (240) at 1131, over 𝔑̄ (control) at 89; |θ_Q| = √2 N^(1/4) |η(√−2)|² at 83,516 classes; ratios real at 1131; W an integer at 1131, W = 0 at 89
+  (241): 276 congruences, 837 skipped, 30 with ℓ | W, zero rule at 276; (241) at 246 of 246, 246 of 246 held out; the opposite sign (control) at 0, ψ(𝔫̄) (control) at 1

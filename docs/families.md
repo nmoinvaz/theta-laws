@@ -80,7 +80,7 @@ Mod $`p`$, the integer of family 2 is a Taylor coefficient of the theta constant
 
 - (16) is (5) and (6) at $`n = 1`$, and by CRT it gives $`A - 2B`$ and $`C - 2D`$ at every $`n`$.
 - (18) carries them to $`p^2`$.
-- (235) puts (53), (58), (228), (230) and (231) in one form at every conductor, and (239) carries it to the conductors at 2 over $`\mathbb Q(\sqrt{-7})`$. (241) is its first line over $`\mathbb Q(\sqrt{-2})`$ at a prime.
+- (235) puts (53), (58), (228), (230) and (231) in one form at every conductor, and (239) carries it to the conductors at 2 over $`\mathbb Q(\sqrt{-7})`$. (241) is its first line over $`\mathbb Q(\sqrt{-2})`$.
 - (39) with (42) at $`k = (p + 1)/2`$ gives (12) squared at $`p \equiv 1 \pmod{12}`$ and (40) at $`p \equiv 3 \pmod 4`$.
 
 ## 5. Central values of higher weight as squares
