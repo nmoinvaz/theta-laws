@@ -2,31 +2,37 @@
 
 Let d = 11, 19, 43, 67, 163, K = Q(√−d), E the curve of conductor d² with CM by O_K, L = Q(E[2]), V = E[2], and
 T = {q_1, …, q_k} distinct odd primes inert in K. The family is D = −m, m = q_1 ⋯ q_k n or 4 q_1 ⋯ q_k n, n odd
-squarefree, every prime of n inert in L. D is a square at d for k odd and a nonsquare for k even. The claim, proved in
-work/inert-261.md: with W = H¹(G_{2,d}, V), A ⊂ W the classes in the line of E at 2 and in H¹_f(Q_d, E^(D)) at d,
-a = dim A, φ_q(x) = [x is a nonsquare at the degree-1 prime of L over q] on A, φ = (φ_q)_{q ∈ T} : A → F₂^k, v = rank φ,
-Sel_2(E^(D)) is one group for every D of the family, of dimension
+squarefree, every prime of n inert in L (and the same for D = +m). D is a square at d for k odd and a nonsquare for k
+even. The claim, proved in work/inert-261.md: with W = H¹(G_{2,d}, V), A ⊂ W the classes in the line of E at 2 and in
+H¹_f(Q_d, E^(D)) at d, a = dim A, φ_q(x) = [x is a nonsquare at the degree-1 prime of L over q] on A,
+φ = (φ_q)_{q ∈ T} : A → F₂^k, v = rank φ, Sel_2(E^(D)) is one group for every D of the family, of dimension
 
   a − v + k − rank M,    M = (Φ ; X) ∈ F₂^{(a + k − v) × k},
 
 where the rows of Φ are the φ(a_j) for a basis a_j of A, and the rows of X are the vectors u(x_σ) ∈ F₂^k, one for
 each y = 1_σ in a basis of N = φ(A)^⊥ ⊂ F₂^k: x_σ is a class unramified outside {2, d} ∪ σ, ramified at every prime
 of σ, with the conditions of A at 2 and d and none at σ, and u(x)_q = [x is a nonsquare at the degree-1 prime over q]
-+ m_q [x is ramified at q], m_q = [f'(θ_1) is a nonsquare mod q] for the root θ_1 of the cubic f mod q. Where v = 0,
++ m_q [x is ramified at q], m_q = [f'(θ_1) is a nonsquare in Q_q] for the root θ_1 of the cubic f in Q_q. Where v = 0,
 N = F₂^k, σ runs over the singletons, M = C is the symmetric k × k matrix with zero diagonal and entries c(q_i, q_j) of
-(258), and the dimension is a + corank C. The steps:
+(258), and the dimension is a + corank C. In general it is the corank of the alternating matrix B = (0 Φ; Φᵀ C) of
+size a + k. The steps:
 
   base     W from L({2, d}, 2), the class group of L certified trivial; the lines at 2 (the four classes of D) and at d
-           (E and E^(−1)); A for both parities, a, ξ_E.
-  gens     the classes ±1, ε, and generators π of the primes of L over 2, d and each q, give coordinates on
+           (E and E^(−1)); A for both parities, a, ξ_E; the lines at q in the coordinates (valuation at the degree-2
+           prime, symbol at the degree-1 prime): the image of E^(D)(Q_q)/2 for D = q, q ε has valuation 1 and symbol
+           m_q, the unramified line has symbol 1; φ_q(ξ_E) = 0 exactly where P_E ∈ 2E(F_q).
+  gens     the classes −1, ε, and generators π of the primes of L over 2, d and each q, give coordinates on
            L(S, 2) = F₂^g. The functionals are the norm, the image mod the line at 2 and at d (by membership in
            the line), and at each q the pair (valuation at the degree-2 prime, symbol at the degree-1 prime).
-  local    the line ℓ_q = ⟨(m_q + 1)-class⟩: at every q the image of E^(q)(Q_q)/2 is spanned by a class of valuation 1
-           at the degree-2 prime and symbol m_q at the degree-1 prime.
-  law      Sel_2 as the kernel on the relaxed group (direct), as a − v + k − rank M from the sub-sets σ (law), and as
-           the corank of the alternating matrix B = (0 Φ; Φᵀ C) of size a + k.
-  check    ellrank at the twist by −m, r₂ + s, for every set of k primes q ≤ Q at the parity of k, at n = 1 and
-           at n ≠ 1.
+  law      Sel_2 as the kernel on the relaxed group (direct), as a − v + k − rank M from the classes x_σ of the
+           subsets σ (law), and as the corank of B; C is asserted symmetric with zero diagonal.
+  check    ellrank at the twist by −m, r₂ + s, for every set of k primes q ≤ Q at the parity of k, at n = 1 and at
+           n ≠ 1; at D = +m for the other parity; (257) at k = 1 and the table of (258) at k = 2.
+  stats    the law over the sets against the model (φ_q uniform, C uniform alternating) with jackknife errors over the
+           primes, against Poonen–Rains, and the matrix c against random symmetric matrices.
+  app      L(E^(−m), 1), L / bsd and √(dm) L / Ω from PARI at sets of rank 0 and rank 2.
+  stretch  c(q, q') against symmetric features and residue classes, against the splitting of q' in L(√x^(q)), and at the
+           two parities.
 controls: M with one entry flipped, with the diagonal set to 1, and the rank of (258) applied to the first two primes.
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_261.py [--step check|stats|app|stretch]

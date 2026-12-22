@@ -21,3 +21,4 @@
 - 2026-12-22 23:05:43 earlier chained patch had skipped app-limit/parity/model asserts: applied now; relaunched /tmp/final2.sh from scratch (E,D,A,B,F,C)
 - 2026-12-22 23:06:29 PROVED c^+=c^- (W_2 = A_+ + A_-, finite check in stretch step); patch4 applied; relaunched final2.sh (E,D,A,B,F,C) ~30 min
 - 2026-12-22 23:08:54 doc: added Step 8 (sign of D, parity independence of c, proved via W_2 = A_+ + A_-), both-signs check in script (passes d=11,43 k=1-3). waiting final2 (E,D,A,B,F,C)
+- 2026-12-22 23:16:25 final2: E done for d=11,19,43,67 (163 running); D,A,B,F,C follow (~30 min). Draft doc complete except RESULTS_PLACEHOLDER; REPORT to write from /tmp/fin2
