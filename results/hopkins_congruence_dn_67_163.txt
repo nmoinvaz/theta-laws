@@ -1,0 +1,8 @@
+# hopkins_congruence_dn.py --fields 67 --dqmax 50000 --nmax3 0
+d = 67, 2 primes: 560 cases, W an integer at 560; held out (N ≥ 12,000 or ℓ > 400) at 270 of 270
+  ℓ ≡ 1 mod 4: 212 congruences, 3 skipped, 24 over the degree, 3 with ℓ | W, zero rule at 212; (235) at 209 of 209; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 0
+  ℓ ≡ 3 mod 4: 226 congruences, 3 skipped, 187 over the degree, 5 with ℓ | W, zero rule at 226; (235) at 221 of 221; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 0
+# hopkins_congruence_dn.py --fields 163 --dqmax 50000 --nmax3 0
+d = 163, 2 primes: 212 cases, W an integer at 212; held out (N ≥ 12,000 or ℓ > 400) at 82 of 82
+  ℓ ≡ 1 mod 4: 58 congruences, 1 skipped, 50 over the degree, 0 with ℓ | W, zero rule at 58; (235) at 58 of 58; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 0
+  ℓ ≡ 3 mod 4: 60 congruences, 1 skipped, 131 over the degree, 1 with ℓ | W, zero rule at 60; (235) at 59 of 59; with +(√−d/𝔑) (control) at 0, with ψ(𝔫̄) (control) at 0
