@@ -1,6 +1,6 @@
 # Hopkins's sum at several primes
 
-Notation is on [notation.md](notation.md), and what is proved, what is checked, the controls and the scripts are on [status3.md](status3.md). The setting is that of Hopkins's sum: (53) on [cm.md](cm.md), and (215)–(225) on [inert-2.md](inert-2.md#hopkinss-sum), at the six fields $`d = 7`$, 11, 19, 43, 67 and 163. (233) and (234) carry the classes of discriminant $`-dp`$ of (219) to several primes. (235) puts the congruences of (53) and (58) at every conductor in one form. (236) gives the Atkin–Lehner involutions, which move the Heegner point between the conductors above $`N`$. (237) takes the sum to the conductors at 2 over $`\mathbb Q(\sqrt{-7})`$. (238) and (239) give the involutions of (236) and the congruences of (235) there.
+Notation is on [notation.md](notation.md), and what is proved, what is checked, the controls and the scripts are on [status3.md](status3.md). The setting is that of Hopkins's sum: (53) on [cm.md](cm.md), and (215)–(225) on [inert-2.md](inert-2.md#hopkinss-sum), at the six fields $`d = 7`$, 11, 19, 43, 67 and 163. (233) and (234) carry the classes of discriminant $`-dp`$ of (219) to several primes. (235) puts the congruences of (53) and (58) at every conductor in one form. (236) gives the Atkin–Lehner involutions, which move the Heegner point between the conductors above $`N`$. (237) takes the sum to the conductors at 2 over $`\mathbb Q(\sqrt{-7})`$. (238) and (239) give the involutions of (236) and the congruences of (235) there. (240) and (241) give the sum and its congruence over $`\mathbb Q(\sqrt{-2})`$.
 
 ## Two primes
 
@@ -202,3 +202,25 @@ with $`\sqrt{m^*}`$ the principal root.
 - [hopkins_congruence_at_2.py](../laws/hopkins_congruence_at_2.py) checks (239) at every prime $`\ell \ge 5`$ of $`N`$ with $`N/\ell \le 600`$, in the six families. It takes one prime below 6,000, two below 20,000 with the smaller at most 150, and three below 60,000 with the two smaller multiplying to at most 600, with the points in degree at most 400 over $`\mathbb F_\ell`$. That is 2,625 cases and 3,396 congruences, with 93 skipped where Frobenius does not separate a pair of lines and 153 over the degree.
 - $`\ell \mid W(N)`$ exactly where $`\ell`$ divides the sum, at 368 cases. (239) holds at all 3,028 others, 2,442 of them held out. With the opposite sign, the control, it holds at 0, and with $`\psi(\bar{\mathfrak n})`$ at 25. Without $`\chi_2(\sqrt{-7})`$ it holds at 0 of the 2,014 at $`\chi_{-4}`$ and $`\chi_8`$, where $`\chi_2(\sqrt{-7}) = -1`$.
 - No source found gives (239).
+
+## Hopkins's sum over Q(√−2)
+
+The sum of (226) exists over $`K = \mathbb Q(\sqrt{-2})`$ too, where 2 ramifies. Let $`N = p_1 \cdots p_n \equiv 3 \pmod 4`$ be a product of distinct primes split in $`K`$, so $`p_i \equiv 1`$ or $`3 \pmod 8`$, with $`\mathfrak p_i = (p_i, \sqrt{-2} - r_i)`$, $`\mathfrak N = \prod \mathfrak p_i`$ and $`\varphi((\beta)) = (\beta/\mathfrak N)\, \beta`$, a Hecke character of conductor $`\mathfrak N`$ as $`(-1/N) = -1`$. Let $`b`$ be even with $`b \equiv 2r_i \pmod{p_i}`$ and $`b^2 \equiv -8 \pmod{4N}`$, and $`\tau = (-b + \sqrt{-8})/(2N)`$. Then, over the classes of discriminant $`-N`$, with $`[1, 1, 1]`$ counted $`\tfrac13`$ at $`N = 3`$,
+
+```math
+\text{(240)}\quad L(\varphi, 1) = \frac{\pi}{\sqrt N}\; \overline{\sum_Q \theta_Q(\tau)}, \qquad |\theta_Q(\tau)| = (4N)^{1/4}\, |\eta(\sqrt{-2})|^2.
+```
+
+Let $`W(N) = \lvert \sum_Q \theta_Q(\tau) \rvert/((4N)^{1/4} |\eta(\sqrt{-2})|^2)`$. At $`N = p`$, with $`\Lambda`$ the lattice of $`y^2 = x^3 + 4x^2 + 2x`$, $`k = (p + 1)/2`$ and $`e_k = \sum'_{\lambda \in \Lambda} \lambda^{-k}`$,
+
+```math
+\text{(241)}\quad W(p)^2 \equiv \Bigl(\frac{\sqrt{-2}}{\mathfrak p}\Bigr) \frac{e_k^2}{4\sqrt{-2}} \pmod{\mathfrak p}.
+```
+
+- The first equation is Hecke's, as in (219). $`\omega_b = -b/2 + \sqrt{-2}`$ lies in $`\mathfrak N`$, so on $`\beta = a + c\,\omega_b`$ the character of $`\varphi`$ is $`\chi_{-N}(a)`$. The ratios are real by [theta-ratios.md](../proofs/theta-ratios.md), as $`h(-8) = 1`$.
+- (240) needs $`N \equiv 3 \pmod 4`$. At $`N \equiv 1`$, $`\varphi`$ needs an odd character at $`\sqrt{-2}`$, whose conductor $`(2\sqrt{-2})`$ never holds $`\omega_b`$.
+- As at $`d = 7`$, every class has modulus one unit, with no zeros. So $`W(N)`$ is a sum of $`h(-N)`$ signs, odd at a prime, where $`h(-p)`$ is odd. Normalized by the principal class the sum is $`\equiv h(-p) \pmod 4`$ there, as in (217), since $`Q`$ and $`Q^{-1}`$ have equal terms. At two and three primes $`W`$ is even, and $`v_2(W) = 1`$ occurs at both.
+- (241) has the form of (53), the first line of (235) at $`n = 1`$, with $`\sqrt{-2}`$ for $`\sqrt{-d}`$. Over $`2\Lambda`$ the 4 drops, as $`e_k(2\Lambda)^2 = 2^{-2k} e_k^2 \equiv e_k^2/4`$. It came from the primes below 4,000, as the one ratio $`\pm 1/(4\sqrt{-2})`$ of the two sides, with the sign $`(\sqrt{-2}/\mathfrak p)`$.
+- [hopkins_sqrt2.py](../laws/hopkins_sqrt2.py) checks (240) at every $`N`$ with one prime below 20,000, two below 60,000 and three below 200,000: 3,037 cases and 151,031 classes. The sum, the moduli and the reality hold at all, and $`W`$ is an integer at all. At the point over $`\bar{\mathfrak N}`$, the control, the sum holds only at the 267 cases with $`W = 0`$.
+- It checks (241) at the 363 primes from 5 to 12,000. $`p \mid W(p)`$ exactly where $`p \mid e_k`$, and (241) holds at all 363 others, 223 of them above 4,000, beyond the fit. With the opposite sign, the control, it holds at 0.
+- Hopkins and Pacetti take $`-d`$ prime, so neither reaches $`d = 8`$. (158) and the square-root formulas give the twists of $`y^2 = x^3 + 4x^2 + 2x`$, not $`\varphi`$. No source found gives (240) or (241).
