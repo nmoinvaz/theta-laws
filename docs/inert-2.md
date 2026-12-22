@@ -101,6 +101,44 @@ At every $`d`$, let $`Q`$ run over the classes of even ternary forms of level $`
 - [inert-190.md](../proofs/inert-190.md) proves it at $`d = 11`$.
 - [inert_weighted.py](../laws/inert_weighted.py) checks it at every fundamental $`-m`$ with $`d \nmid m`$, to $`-2500`$ at $`d = 11`$, $`-1500`$ at 19, $`-1000`$ at 43 and 67 and $`-1200`$ at 163, zero exactly where $`E^{(-m)}`$ has analytic rank at least 2. No source found gives (190): Mao, Rodriguez Villegas and Tornaría treat prime level, and Pacetti and Tornaría levels $`p^2`$, 27, 15 and 75.
 
+## Ш of the twists
+
+With BSD, (190) gives the order of Ш at every imaginary twist with $`L \ne 0`$. For fundamental $`-m`$ with $`d \nmid m`$, let $`I(m)`$ be the number of odd primes of $`m`$ inert in $`K`$, plus 1 if $`8 \mid m`$, and $`s(m)`$ the number of primes of $`m`$ split in $`K`$ with $`a_p(E)`$ even. Where $`g_\pm(m) \ne 0`$:
+
+```math
+\text{(254)}\quad \frac{\sqrt{dm}\, L(E^{(-m)}, 1)}{\Omega} = 2^{1 + I(m) + 2s(m)}\, \#Ш(E^{(-m)}), \qquad \#Ш(E^{(-m)}) = \frac{c_\pm\, g_\pm(m)^2}{2^{1 + I(m) + 2s(m)}}
+```
+
+- $`(-m/d) = 1`$ exactly where $`I(m)`$ is odd, by reciprocity, as $`(-1/d) = (2/d) = -1`$. So at $`d = 11`$, 19 and 67, where $`c_- = 2`$, $`\#Ш = (g_\pm(m)/2^{k(m)})^2`$ with $`k(m) = \lfloor I(m)/2 \rfloor + s(m)`$. At $`d = 43`$ and 163, where $`c_- = 8`$, $`k`$ is one less on the class $`-1`$.
+- The power of 2 is BSD's other terms. $`E^{(-m)}`$ has no torsion, $`c_2 = 1`$ and $`c_d = 2`$, and $`\sqrt{dm}\, \Omega(E^{(-m)})/\Omega`$ is 2 if $`8 \mid m`$ and 1 otherwise. At odd $`p \mid m`$, $`c_p`$ is 2 where $`p`$ is inert, and where it splits 4 or 1 as $`a_p`$ is even or odd. $`E[2] \cong \mathcal O_K/2`$, so the 2-division field is an $`S_3`$ field that holds $`K`$.
+- [inert-254.md](../proofs/inert-254.md) proves (254) at $`d = 11`$ from (190), the BSD formula of [Burungale and Flach](https://arxiv.org/abs/2206.09874) and Tate's algorithm.
+- [Coates, Kim, Liang and Zhao](https://arxiv.org/abs/1303.5218) prove $`v_2 \ge r(m)`$ at $`d = 11`$, their (20), for $`m \equiv 3 \pmod 4`$ with every split prime of $`m`$ special, where $`r(m)`$ counts the primes of $`K`$ over $`m`$. From their Table II they guess $`r(m) + 1`$. At such $`m`$, $`r(m) = I(m) + 2s(m)`$, so (254) gives $`v_2 = r(m) + 1 + v_2(\#Ш)`$: their guess, exact where Ш is odd. [Zhai](https://arxiv.org/abs/2102.11798) bounds $`v_2`$ below at $`M \equiv 1 \pmod 4`$, and [Kezuka and Li](https://arxiv.org/abs/2305.08689) find it for Gross's curves where 2 splits. No source found gives (254).
+- [inert_sha.py](../laws/inert_sha.py) computes $`g_\pm(m)`$ at every $`m \le X`$ at once, from a split of each form of (190) as $`AQ = U^2 + cB(y, z)`$. At $`d = 11`$ and $`m \le 10^7`$, of conductor $`121m^2`$ up to $`1.2 \cdot 10^{16}`$, there are 2,786,324 fundamental $`-m`$, and $`L = 0`$ at 112,030. At the other 2,674,294, $`2^{1 + I + 2s}`$ divides $`c_\pm g_\pm^2`$, Ш is odd at 1,609,974, and $`\#Ш = 1`$ at 221,763. Without $`s`$, the control, the divisibility holds and is weaker. With every odd prime of $`m`$ in $`I`$, it holds at 1,320,313. At $`d = 19`$ and $`m \le 10^6`$ the divisibility holds at all 273,776 with $`L \ne 0`$.
+- Against PARI's BSD quotient at every twist with $`g_\pm \ne 0`$:
+
+| $`d`$ | $`m \le`$ | twists | (254) | without $`s`$ | every odd prime in $`I`$ |
+|---|---|---|---|---|---|
+| 11 | 4,000 | 991 | 991 | 870 | 287 |
+| 19 | 1,500 | 382 | 382 | 332 | 131 |
+| 43 | 400 | 104 | 104 | 94 | 44 |
+| 67 | 400 | 110 | 110 | 104 | 56 |
+| 163 | 1,200 | 343 | 343 | 326 | 228 |
+
+- BSD's other terms hold at every fundamental $`-m`$ with $`m \le 20{,}000`$ at $`d = 11`$, 7,500 at 19, and the ranges above at 43, 67 and 163, in all 16 classes of $`\mathbb Q_2^\times/\square \times \mathbb Q_d^\times/\square`$.
+- The share of twists with $`L = 0`$ rises with $`k`$: at $`d = 11`$ and $`m \le 10^7`$ it is 2.1%, 5.0%, 9.0% and 14.5% at $`k = 0`$ to 3. Where $`L \ne 0`$, $`c_\pm g_\pm^2 \ge 2^{1 + I + 2s}`$, so the least nonzero value of $`L`$ grows with $`k`$. In the model of [Conrey, Keating, Rubinstein and Snaith](https://arxiv.org/abs/math/0012043), $`L`$ vanishes where a continuous value falls below that least value.
+- Ш is odd at every twist with $`I(m) + s(m) = 0`$, where $`8 \nmid m`$ and each prime of $`m`$ splits in $`K`$ with $`a_p`$ odd: at 349,613 at $`d = 11`$ and $`m \le 10^7`$, and 35,597 at 19 and $`m \le 10^6`$, all with $`L \ne 0`$. At those primes $`E(\mathbb Q_p)[2] = 0`$, so $`H^1(\mathbb Q_p, E[2]) = 0`$, and the 2-Selmer group of $`E^{(-m)}`$ depends only on the class of $`-m`$ in $`\mathbb Q_2^\times/\square \times \mathbb Q_d^\times/\square`$. At $`d = 11`$ it is 0 at the least $`m`$ of each of the four classes, 3, 15, 4 and 20, by (254), so it is 0 at every such $`m`$. With $`I = 0`$ alone, the control, Ш is odd at 467,483 of 588,095.
+- Over all the twists at $`d = 11`$, Ш is odd at 57.8%, and at 54.6%, 49.8% and 48.2% where $`I + s = 1`$, 2 and 3. Poonen and Rains predict 41.9% at even parity, and [Smith](https://arxiv.org/abs/2207.05143) proves it in the limit for the twists of a curve with no rational 2-torsion, with an error that decays like $`\exp(-c\sqrt{\log\log\log H})`$.
+- The share of twists with $`p \mid \#Ш`$ does not depend on how $`p`$ splits in $`K`$, though Ш over $`K`$ is a module over $`\mathcal O_K`$. At $`m \le 10^6`$:
+
+| $`p`$ | $`d = 11`$ | $`d = 19`$ | Delaunay |
+|---|---|---|---|
+| 3 | 30.6%, split | 31.8%, inert | 36.1% |
+| 5 | 15.7%, split | 16.0%, split | 20.7% |
+| 7 | 9.4%, inert | 9.9%, split | 14.5% |
+| 13 | 3.1%, inert | 3.4%, inert | 7.7% |
+
+- $`d = 19`$ is a little higher at every $`p`$, split or inert. Both fields lie below Delaunay's $`1 - \prod_j (1 - p^{1 - 2j})`$ and rise toward it with $`m`$: at $`d = 11`$, 3 divides #Ш at 22.8% of the twists with $`m`$ below $`10^4`$ and 32.9% from $`3 \cdot 10^6`$ to $`10^7`$. [Shu](https://arxiv.org/abs/2504.21274) proves a unitary law at inert $`p`$ for the $`p`$-th twists of CM abelian varieties; for quadratic twists it would give 28.0% at 3, and $`d = 19`$ is at 32.1% from $`10^5`$ to $`10^6`$.
+
 ## Heegner points
 
 Where $`(-m/d) = 1`$, $`d`$ splits in $`\mathbb Q(\sqrt{-m})`$ and the Heegner points of discriminant $`-m`$ lie on $`X_0(d^2)`$. Let $`\varphi(\tau) = \sum a_n e^{2\pi i n\tau}/n`$ be the modular parametrization of $`E`$, and $`\beta^2 \equiv -m \pmod{4d^2}`$. Let $`y_{-m}`$ be the sum of $`\varphi(\tau_Q)/u_Q`$ over the $`\Gamma_0(d^2)`$-classes of forms $`Q = [A, B, C]`$ of discriminant $`-m`$, primitive or not, with $`d^2 \mid A`$ and $`B \equiv \beta \pmod{2d^2}`$. Here $`\tau_Q = (-B + \sqrt{-m})/(2A)`$, and $`u_Q`$ is 3 or 2 at a multiple of $`x^2 + xy + y^2`$ or $`x^2 + y^2`$, else 1. With $`g_+`$ of (190), for every $`m \equiv 0, 3 \pmod 4`$ with $`d \nmid m`$ and $`(-m/d) = 1`$:

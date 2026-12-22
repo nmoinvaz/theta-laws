@@ -1,0 +1,117 @@
+d = 11: the counts of (190) at m ≤ 10000000 in 75 s; equal to the direct counts at m ≤ 1000: True
+  2786324 fundamental −m with 11 ∤ m, m ≤ 10000000: g = 0 at 112030; 2^(1 + I + 2s) | c± g² at 2674294 of 2674294, #Ш odd at 1609974, #Ш = 1 at 221763
+  control without s: 2674294 of 2674294, so it holds and is weaker; control with every odd prime for I: 1320313
+  share with L = 0 by k = ⌊I/2⌋ + s: k = 0: 26270 of 1235496, k = 1: 68987 of 1366653, k = 2: 16375 of 181426, k = 3: 398 of 2749
+  #Ш odd, L = 0 counted even, by I + s: 0: 349613 of 349613, 1: 601441 of 1102493, 2: 478519 of 960439, 3: 158418 of 328720, 4: 21231 of 43509, 5: 750 of 1548
+  at I + s = 0 #Ш is odd at 349613 of 349613; least m of each class: (('4n', 1), -1): 4, (('4n', 5), -1): 20, (('m', 3), -1): 3, (('m', 7), -1): 15
+  control, I = 0 alone: #Ш odd at 467483 of 588095
+  p | #Ш at the 262393 twists with L ≠ 0 and m ≤ 1000000, against Delaunay's 1 − ∏(1 − p^(1 − 2j)): 3 split 0.3057 (0.3610), 5 split 0.1565 (0.2067), 7 inert 0.0942 (0.1454), 13 inert 0.0309 (0.0773), 17 inert 0.0165 (0.0590), 19 inert 0.0134 (0.0528)
+    1 ≤ m < 10000, 2488 twists: 3 | #Ш at 0.2283, 5 | #Ш at 0.0928, 7 | #Ш at 0.0390, 13 | #Ш at 0.0024
+    10000 ≤ m < 100000, 23104 twists: 3 | #Ш at 0.2849, 5 | #Ш at 0.1333, 7 | #Ш at 0.0749, 13 | #Ш at 0.0185
+    100000 ≤ m < 1000000, 236801 twists: 3 | #Ш at 0.3085, 5 | #Ш at 0.1594, 7 | #Ш at 0.0966, 13 | #Ш at 0.0324
+    1000000 ≤ m < 3000000, 532518 twists: 3 | #Ш at 0.3225, 5 | #Ш at 0.1688, 7 | #Ш at 0.1072, 13 | #Ш at 0.0411
+    3000000 ≤ m < 9999996, 1879383 twists: 3 | #Ш at 0.3294, 5 | #Ш at 0.1759, 7 | #Ш at 0.1141, 13 | #Ш at 0.0474
+  #Ш = c± g²/2^(1 + I + 2s) against PARI's BSD quotient at the 991 twists with g ≠ 0: 991 of 991; control without s: 870; control with every odd prime for I: 287
+  local terms at the 5574 fundamental −m with m ≤ 19999: R = 2^[8 | m], c₂ = 1 and c_11 = 2 at 5574; the Tamagawa numbers at odd p | m 2 at inert p, 4 at split p with a_p even and 1 at the rest at 5574; no torsion at 5574
+    class (('4n', 1), -1): first m = 4, c₂ = 1, c_11 = 2, R = 1
+    class (('4n', 1), 1): first m = 68, c₂ = 1, c_11 = 2, R = 1
+    class (('4n', 5), -1): first m = 20, c₂ = 1, c_11 = 2, R = 1
+    class (('4n', 5), 1): first m = 52, c₂ = 1, c_11 = 2, R = 1
+    class (('8n', 1), -1): first m = 136, c₂ = 1, c_11 = 2, R = 2
+    class (('8n', 1), 1): first m = 8, c₂ = 1, c_11 = 2, R = 2
+    class (('8n', 3), -1): first m = 152, c₂ = 1, c_11 = 2, R = 2
+    class (('8n', 3), 1): first m = 24, c₂ = 1, c_11 = 2, R = 2
+    class (('8n', 5), -1): first m = 104, c₂ = 1, c_11 = 2, R = 2
+    class (('8n', 5), 1): first m = 40, c₂ = 1, c_11 = 2, R = 2
+    class (('8n', 7), -1): first m = 56, c₂ = 1, c_11 = 2, R = 2
+    class (('8n', 7), 1): first m = 120, c₂ = 1, c_11 = 2, R = 2
+    class (('m', 3), -1): first m = 3, c₂ = 1, c_11 = 2, R = 1
+    class (('m', 3), 1): first m = 19, c₂ = 1, c_11 = 2, R = 1
+    class (('m', 7), -1): first m = 15, c₂ = 1, c_11 = 2, R = 1
+    class (('m', 7), 1): first m = 7, c₂ = 1, c_11 = 2, R = 1
+d = 19: the counts of (190) at m ≤ 1000000 in 9 s; equal to the direct counts at m ≤ 1000: True
+  288769 fundamental −m with 19 ∤ m, m ≤ 1000000: g = 0 at 14993; 2^(1 + I + 2s) | c± g² at 273776 of 273776, #Ш odd at 165085, #Ш = 1 at 31265
+  control without s: 273776 of 273776, so it holds and is weaker; control with every odd prime for I: 141578
+  share with L = 0 by k = ⌊I/2⌋ + s: k = 0: 3867 of 127682, k = 1: 9133 of 142938, k = 2: 1945 of 17919, k = 3: 48 of 230
+  #Ш odd, L = 0 counted even, by I + s: 0: 35597 of 35597, 1: 58720 of 113651, 2: 52708 of 101278, 3: 16035 of 34241, 4: 1999 of 3933, 5: 26 of 69
+  at I + s = 0 #Ш is odd at 35597 of 35597; least m of each class: (('4n', 1), -1): 4, (('4n', 5), -1): 20, (('m', 3), -1): 11, (('m', 7), -1): 7
+  control, I = 0 alone: #Ш odd at 47229 of 59128
+  p | #Ш at the 273776 twists with L ≠ 0 and m ≤ 999995, against Delaunay's 1 − ∏(1 − p^(1 − 2j)): 3 inert 0.3177 (0.3610), 5 split 0.1601 (0.2067), 7 split 0.0986 (0.1454), 11 split 0.0475 (0.0916), 13 inert 0.0344 (0.0773), 17 split 0.0202 (0.0590)
+    1 ≤ m < 10000, 2583 twists: 3 | #Ш at 0.2586, 5 | #Ш at 0.1119, 7 | #Ш at 0.0414, 13 | #Ш at 0.0050
+    10000 ≤ m < 100000, 24181 twists: 3 | #Ш at 0.2945, 5 | #Ш at 0.1397, 7 | #Ш at 0.0830, 13 | #Ш at 0.0206
+    100000 ≤ m < 999996, 247012 twists: 3 | #Ш at 0.3206, 5 | #Ш at 0.1626, 7 | #Ш at 0.1007, 13 | #Ш at 0.0361
+  #Ш = c± g²/2^(1 + I + 2s) against PARI's BSD quotient at the 382 twists with g ≠ 0: 382 of 382; control without s: 332; control with every odd prime for I: 131
+  local terms at the 2164 fundamental −m with m ≤ 7499: R = 2^[8 | m], c₂ = 1 and c_19 = 2 at 2164; the Tamagawa numbers at odd p | m 2 at inert p, 4 at split p with a_p even and 1 at the rest at 2164; no torsion at 2164
+    class (('4n', 1), -1): first m = 4, c₂ = 1, c_19 = 2, R = 1
+    class (('4n', 1), 1): first m = 132, c₂ = 1, c_19 = 2, R = 1
+    class (('4n', 5), -1): first m = 20, c₂ = 1, c_19 = 2, R = 1
+    class (('4n', 5), 1): first m = 52, c₂ = 1, c_19 = 2, R = 1
+    class (('8n', 1), -1): first m = 264, c₂ = 1, c_19 = 2, R = 2
+    class (('8n', 1), 1): first m = 8, c₂ = 1, c_19 = 2, R = 2
+    class (('8n', 3), -1): first m = 24, c₂ = 1, c_19 = 2, R = 2
+    class (('8n', 3), 1): first m = 88, c₂ = 1, c_19 = 2, R = 2
+    class (('8n', 5), -1): first m = 104, c₂ = 1, c_19 = 2, R = 2
+    class (('8n', 5), 1): first m = 40, c₂ = 1, c_19 = 2, R = 2
+    class (('8n', 7), -1): first m = 120, c₂ = 1, c_19 = 2, R = 2
+    class (('8n', 7), 1): first m = 56, c₂ = 1, c_19 = 2, R = 2
+    class (('m', 3), -1): first m = 11, c₂ = 1, c_19 = 2, R = 1
+    class (('m', 3), 1): first m = 3, c₂ = 1, c_19 = 2, R = 1
+    class (('m', 7), -1): first m = 7, c₂ = 1, c_19 = 2, R = 1
+    class (('m', 7), 1): first m = 15, c₂ = 1, c_19 = 2, R = 1
+d = 43: g± of (190) from the genus at m ≤ 400, 119 fundamental −m with 43 ∤ m
+  #Ш = c± g²/2^(1 + I + 2s) against PARI's BSD quotient at the 104 twists with g ≠ 0: 104 of 104; control without s: 94; control with every odd prime for I: 44
+  local terms at the 119 fundamental −m with m ≤ 399: R = 2^[8 | m], c₂ = 1 and c_43 = 2 at 119; the Tamagawa numbers at odd p | m 2 at inert p, 4 at split p with a_p even and 1 at the rest at 119; no torsion at 119
+    class (('4n', 1), -1): first m = 4, c₂ = 1, c_43 = 2, R = 1
+    class (('4n', 1), 1): first m = 132, c₂ = 1, c_43 = 2, R = 1
+    class (('4n', 5), -1): first m = 52, c₂ = 1, c_43 = 2, R = 1
+    class (('4n', 5), 1): first m = 20, c₂ = 1, c_43 = 2, R = 1
+    class (('8n', 1), -1): first m = 264, c₂ = 1, c_43 = 2, R = 2
+    class (('8n', 1), 1): first m = 8, c₂ = 1, c_43 = 2, R = 2
+    class (('8n', 3), -1): first m = 24, c₂ = 1, c_43 = 2, R = 2
+    class (('8n', 3), 1): first m = 88, c₂ = 1, c_43 = 2, R = 2
+    class (('8n', 5), -1): first m = 40, c₂ = 1, c_43 = 2, R = 2
+    class (('8n', 5), 1): first m = 104, c₂ = 1, c_43 = 2, R = 2
+    class (('8n', 7), -1): first m = 56, c₂ = 1, c_43 = 2, R = 2
+    class (('8n', 7), 1): first m = 120, c₂ = 1, c_43 = 2, R = 2
+    class (('m', 3), -1): first m = 11, c₂ = 1, c_43 = 2, R = 1
+    class (('m', 3), 1): first m = 3, c₂ = 1, c_43 = 2, R = 1
+    class (('m', 7), -1): first m = 15, c₂ = 1, c_43 = 2, R = 1
+    class (('m', 7), 1): first m = 7, c₂ = 1, c_43 = 2, R = 1
+d = 67: g± of (190) from the genus at m ≤ 400, 120 fundamental −m with 67 ∤ m
+  #Ш = c± g²/2^(1 + I + 2s) against PARI's BSD quotient at the 110 twists with g ≠ 0: 110 of 110; control without s: 104; control with every odd prime for I: 56
+  local terms at the 120 fundamental −m with m ≤ 399: R = 2^[8 | m], c₂ = 1 and c_67 = 2 at 120; the Tamagawa numbers at odd p | m 2 at inert p, 4 at split p with a_p even and 1 at the rest at 120; no torsion at 120
+    class (('4n', 1), -1): first m = 4, c₂ = 1, c_67 = 2, R = 1
+    class (('4n', 1), 1): first m = 164, c₂ = 1, c_67 = 2, R = 1
+    class (('4n', 5), -1): first m = 84, c₂ = 1, c_67 = 2, R = 1
+    class (('4n', 5), 1): first m = 20, c₂ = 1, c_67 = 2, R = 1
+    class (('8n', 1), -1): first m = 328, c₂ = 1, c_67 = 2, R = 2
+    class (('8n', 1), 1): first m = 8, c₂ = 1, c_67 = 2, R = 2
+    class (('8n', 3), -1): first m = 24, c₂ = 1, c_67 = 2, R = 2
+    class (('8n', 3), 1): first m = 152, c₂ = 1, c_67 = 2, R = 2
+    class (('8n', 5), -1): first m = 40, c₂ = 1, c_67 = 2, R = 2
+    class (('8n', 5), 1): first m = 168, c₂ = 1, c_67 = 2, R = 2
+    class (('8n', 7), -1): first m = 56, c₂ = 1, c_67 = 2, R = 2
+    class (('8n', 7), 1): first m = 120, c₂ = 1, c_67 = 2, R = 2
+    class (('m', 3), -1): first m = 19, c₂ = 1, c_67 = 2, R = 1
+    class (('m', 3), 1): first m = 3, c₂ = 1, c_67 = 2, R = 1
+    class (('m', 7), -1): first m = 15, c₂ = 1, c_67 = 2, R = 1
+    class (('m', 7), 1): first m = 7, c₂ = 1, c_67 = 2, R = 1
+d = 163: g± of (190) from the genus at m ≤ 1200, 362 fundamental −m with 163 ∤ m
+  #Ш = c± g²/2^(1 + I + 2s) against PARI's BSD quotient at the 343 twists with g ≠ 0: 343 of 343; control without s: 326; control with every odd prime for I: 228
+  local terms at the 362 fundamental −m with m ≤ 1199: R = 2^[8 | m], c₂ = 1 and c_163 = 2 at 362; the Tamagawa numbers at odd p | m 2 at inert p, 4 at split p with a_p even and 1 at the rest at 362; no torsion at 362
+    class (('4n', 1), -1): first m = 4, c₂ = 1, c_163 = 2, R = 1
+    class (('4n', 1), 1): first m = 68, c₂ = 1, c_163 = 2, R = 1
+    class (('4n', 5), -1): first m = 84, c₂ = 1, c_163 = 2, R = 1
+    class (('4n', 5), 1): first m = 20, c₂ = 1, c_163 = 2, R = 1
+    class (('8n', 1), -1): first m = 136, c₂ = 1, c_163 = 2, R = 2
+    class (('8n', 1), 1): first m = 8, c₂ = 1, c_163 = 2, R = 2
+    class (('8n', 3), -1): first m = 24, c₂ = 1, c_163 = 2, R = 2
+    class (('8n', 3), 1): first m = 280, c₂ = 1, c_163 = 2, R = 2
+    class (('8n', 5), -1): first m = 40, c₂ = 1, c_163 = 2, R = 2
+    class (('8n', 5), 1): first m = 168, c₂ = 1, c_163 = 2, R = 2
+    class (('8n', 7), -1): first m = 56, c₂ = 1, c_163 = 2, R = 2
+    class (('8n', 7), 1): first m = 120, c₂ = 1, c_163 = 2, R = 2
+    class (('m', 3), -1): first m = 35, c₂ = 1, c_163 = 2, R = 1
+    class (('m', 3), 1): first m = 3, c₂ = 1, c_163 = 2, R = 1
+    class (('m', 7), -1): first m = 15, c₂ = 1, c_163 = 2, R = 1
+    class (('m', 7), 1): first m = 7, c₂ = 1, c_163 = 2, R = 1

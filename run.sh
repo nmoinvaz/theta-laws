@@ -214,4 +214,5 @@ uv run -q --with numpy --with cypari2 python proofs/atkin-lehner/signs.py > resu
 uv run -q --with numpy --with cypari2 python proofs/atkin-lehner/theta.py > results/proofs_atkin-lehner-theta.txt 2>&1
 uv run -q --with numpy --with cypari2 python proofs/atkin-lehner/sqrt2.py > results/proofs_atkin-lehner-sqrt2.txt 2>&1
 uv run -q --with numpy --with cypari2 python laws/hopkins_height.py > results/hopkins_height.txt
+uv run -q --with numpy --with sympy --with cypari2 python laws/inert_sha.py 2>&1 | grep -v "Warn\|stack" > results/inert_sha.txt
 uv run -q --with numpy --with sympy --with cypari2 --with mpmath python proofs/sqrt-2/integrality165.py 2>&1 | grep -v "PARI stack" > results/proofs_sqrt-2-integrality.txt

@@ -1,0 +1,57 @@
+# Proof: Ш of the imaginary twists where 2 is inert, law (254) at d = 11
+
+The statement is on [inert-2.md](../docs/inert-2.md), and the notation is on [notation.md](../docs/notation.md). The finite checks are in [inert_sha.py](../laws/inert_sha.py), output in [inert_sha.txt](../results/inert_sha.txt).
+
+Let $`d = 11`$, $`K = \mathbb Q(\sqrt{-11})`$, $`E = [0, -1, 1, -7, 10]`$ with CM by $`\mathcal O_K`$, and $`\Omega`$ its real period. Let $`-m`$ be a fundamental discriminant with $`11 \nmid m`$, $`E' = E^{(-m)}`$ in its minimal model, and $`\Omega(E')`$ its real period. Let $`I(m)`$ be the number of odd primes of $`m`$ inert in $`K`$, plus 1 if $`8 \mid m`$, and $`s(m)`$ the number of primes of $`m`$ split in $`K`$ with $`a_p(E)`$ even. The claim: if $`L(E', 1) \ne 0`$, then
+
+```math
+\frac{\sqrt{11m}\, L(E', 1)}{\Omega} = 2^{1 + I(m) + 2s(m)}\, \#Ш(E'), \qquad \#Ш(E') = \Bigl(\frac{g_\pm(m)}{2^{\lfloor I(m)/2 \rfloor + s(m)}}\Bigr)^2
+```
+
+## Step 1: BSD for $`E'`$
+
+$`E'`$ has CM by $`\mathcal O_K`$. [Burungale and Flach](https://arxiv.org/abs/2206.09874), Corollary 2, give the BSD formula over $`\mathbb Q`$ at every prime, 2 included, and note after it that every CM elliptic curve over $`\mathbb Q`$ with $`L(E, 1) \ne 0`$ meets its hypotheses, with $`F = K`$ and $`F^+ = \mathbb Q`$. Their proof passes from $`E'/K`$ to $`\mathrm{Res}_{K/\mathbb Q}\, E'_K`$, isogenous to $`E' \times E'^{(-11)}`$, and uses the invariance of the BSD quotient under Weil restriction and isogeny. So where $`L(E', 1) \ne 0`$:
+
+```math
+\frac{L(E', 1)}{\Omega(E')} = \frac{\#Ш(E')}{\#E'(\mathbb Q)^2} \prod_p c_p(E')
+```
+
+## Step 2: no torsion
+
+$`E[2]`$ is a module over $`\mathcal O_K/2 = \mathbb F_4`$, free of rank 1, as 2 is inert. $`\mathrm{Gal}(\bar{\mathbb Q}/K)`$ acts $`\mathbb F_4`$-linearly, through $`\mathbb F_4^\times \cong \mathbb Z/3`$, and complex conjugation acts semilinearly, so not trivially. So the image in $`S_3`$ holds a transposition. An image of order 2 would fix a point of $`E[2]`$, and $`E(\mathbb Q)[2] = 0`$, as PARI's `elltors` gives, so the image is all of $`S_3`$. So the 2-division field is an $`S_3`$ field holding $`K`$, the fixed field of $`A_3`$. Twisting keeps it, so $`E'(\mathbb Q)[2] = 0`$.
+
+For an odd prime $`\ell`$, take a prime $`p \nmid 22\ell m`$ with $`(p/11) = -1`$ and $`p \not\equiv -1 \pmod \ell`$, as Dirichlet allows. $`p`$ is inert in $`K`$, so $`\#E'(\mathbb F_p) = p + 1`$, which $`\ell`$ does not divide. Torsion prime to $`p`$ injects into $`E'(\mathbb F_p)`$, so $`E'(\mathbb Q)[\ell] = 0`$.
+
+## Step 3: the Tamagawa numbers at odd $`p \mid m`$
+
+$`E`$ has good reduction at $`p`$, and $`E'`$ is its twist by a character ramified at $`p`$, of type $`I_0^*`$. By Tate's algorithm, $`c_p(E')`$ is 1 plus the number of roots in $`\mathbb F_p`$ of the 2-division cubic of $`E`$. By Step 2, $`\mathrm{Frob}_p`$ is a transposition where $`p`$ is inert in $`K`$, and in $`A_3`$ where $`p`$ splits. So:
+
+- at inert $`p`$, the cubic has one root and $`c_p = 2`$;
+- at split $`p`$, it has three roots or none, so $`c_p = 4`$ or 1. It has a root exactly when $`\#E(\mathbb F_p) = p + 1 - a_p`$ is even, so $`c_p = 4`$ exactly where $`a_p`$ is even.
+
+So $`\prod_{p \mid m,\ p \text{ odd}} c_p = 2^{I(m) - [8 \mid m]}\, 4^{s(m)}`$.
+
+## Step 4: the terms at 2 and 11
+
+Let $`R(m) = \sqrt{11m}\, \Omega(E')/\Omega`$. Then $`R(m) = 2`$ if $`8 \mid m`$ and 1 otherwise, $`c_2(E') = 1`$ and $`c_{11}(E') = 2`$.
+
+These depend only on the class of $`-m`$ in $`\mathbb Q_2^\times/\square`$ and in $`\mathbb Q_{11}^\times/\square`$. $`c_2`$ and $`c_{11}`$ depend only on $`E'`$ over $`\mathbb Q_2`$ and $`\mathbb Q_{11}`$, so on these classes. For $`R`$, let $`W`$ be a model of $`E`$ with $`a_1 = a_3 = 0`$, reached by a change of variables of 2-power scale, and $`W^{(D)}`$ its twist $`y^2 = x^3 + a_2 D x^2 + a_4 D^2 x + a_6 D^3`$ at $`D = -m`$. The real period of $`W^{(D)}`$ is a fixed period of $`W`$ over $`\sqrt{\lvert D \rvert}`$, as $`W^{(D)}(\mathbb R)`$ is connected. At odd $`p \mid D`$, $`v_p(\Delta)`$ is 6, and at 11 it is that of $`E`$, so $`W^{(D)}`$ is minimal at every odd prime. So $`R(m)`$ is a fixed number times the 2-power scale that makes $`W^{(D)}`$ minimal at 2. That depends only on $`D`$ up to the square of a 2-adic unit, and for fundamental $`D`$ of fixed $`v_2(D)`$ that is the class in $`\mathbb Q_2^\times/\square`$.
+
+Negative fundamental discriminants fill 8 classes at 2 and 2 at 11. inert_sha.py checks all three terms at every fundamental $`-m`$ with $`m \le 20{,}000`$, which covers the 16 classes.
+
+## Step 5: the parity
+
+$`(-m/11) = 1`$ exactly when $`I(m)`$ is odd. By reciprocity $`(-11/p) = (p/11)`$ at odd $`p \ne 11`$, so $`p`$ is inert exactly when $`(p/11) = -1`$. With $`(-1/11) = (2/11) = -1`$:
+
+- at odd $`m`$ and at $`m = 4n`$ with $`n`$ odd, $`(-m/11) = -(-1)^{I(m)}`$;
+- at $`m = 8n'`$, $`(-m/11) = (-1)(-1)^3 (n'/11) = (-1)^{I(m) - 1}`$.
+
+## Step 6: the law
+
+By Steps 1–4, $`\sqrt{11m}\, L(E', 1)/\Omega = R(m) \cdot \#Ш \cdot 1 \cdot 2 \cdot 2^{I(m) - [8 \mid m]}\, 4^{s(m)} = 2^{1 + I(m) + 2s(m)}\, \#Ш`$. By (190), proved at $`d = 11`$ on [inert-190.md](inert-190.md), the left side is $`4 g_+(m)^2`$ where $`(-m/11) = 1`$, and $`I(m)`$ is then odd by Step 5, so $`\#Ш = (g_+(m)/2^{(I(m) - 1)/2 + s(m)})^2`$. It is $`2 g_-(m)^2`$ where $`(-m/11) = -1`$, with $`I(m)`$ even, so $`\#Ш = (g_-(m)/2^{I(m)/2 + s(m)})^2`$. This proves (254) at $`d = 11`$.
+
+## What the proof rests on
+
+- The BSD formula of Burungale and Flach over $`\mathbb Q`$ and Tate's algorithm, both published.
+- (190) at $`d = 11`$.
+- PARI's minimal models, periods, Tamagawa numbers and torsion at one $`m`$ in each of the 16 classes, and the absence of rational 2-torsion on $`E`$.
