@@ -1,0 +1,29 @@
+counts: d = 19, auxiliary prime q = 3, L(E^(−3), 1) = 2.220208
+  44 classes, 20 with nonzero counts to m = 304
+  class +1: g = combination of 3 classes; N₀ = 12996 = [2, 2; 3, 2; 19, 2]; character trivial at every residue: True; equal to g at every m ≤ 3421, past the Sturm bound 3420: True
+    coefficients ['1/2', '1/2', '-1/4']
+  class -1: g = combination of 5 classes; N₀ = 12996 = [2, 2; 3, 2; 19, 2]; character trivial at every residue: True; equal to g at every m ≤ 3421, past the Sturm bound 3420: True
+    coefficients ['-1/2', '1/2', '1/2', '1/2', '1/2']
+hecke: S_3/2(1444) has dimension 72; T(p²) = a_p(E) at p in [3, 5, 7, 11, 13]: dimension 4; M_2(722), Eisenstein series included, where T(p) = a_p(E) at those p: dimension 2, so only f(z) and f(2z)
+  g of class +1, to m = 4564, in that part: True
+  g|U(4) of class +1, to m = 1141, in that part: True
+  g of class -1, to m = 4564, in that part: True
+  g|U(4) of class -1, to m = 1141, in that part: True
+classes: ω₂/ω₁ − (d − √−d)/(2d) = 0.0e+00; L(E^(D), 1) √|D| / (s(D) Im ω₂) = {2.0}
+  class (('4n', 1), -1): m = 4, √(dm) L/Ω = 2, g(m) = 1, constant 2
+  class (('4n', 1), 1): m = 132, √(dm) L/Ω = 36, g(m) = 3, constant 4
+  class (('4n', 2), -1): m = 264, √(dm) L/Ω = 8, g(m) = -2, constant 2
+  class (('4n', 2), 1): m = 136, √(dm) L/Ω = 16, g(m) = -2, constant 4
+  class (('4n', 5), -1): m = 20, √(dm) L/Ω = 18, g(m) = 3, constant 2
+  class (('4n', 5), 1): m = 52, √(dm) L/Ω = 16, g(m) = 2, constant 4
+  class (('4n', 6), -1): m = 24, √(dm) L/Ω = 8, g(m) = 2, constant 2
+  class (('4n', 6), 1): m = 88, √(dm) L/Ω = 16, g(m) = -2, constant 4
+  class (('4n', 10), -1): m = 104, √(dm) L/Ω = 32, g(m) = 4, constant 2
+  class (('4n', 10), 1): m = 40, √(dm) L/Ω = 16, g(m) = -2, constant 4
+  class (('4n', 14), -1): m = 120, √(dm) L/Ω = 8, g(m) = -2, constant 2
+  class (('4n', 14), 1): m = 56, √(dm) L/Ω = 16, g(m) = -2, constant 4
+  class (('n', 3), -1): m = 11, √(dm) L/Ω = 2, g(m) = -1, constant 2
+  class (('n', 3), 1): m = 3, √(dm) L/Ω = 4, g(m) = -1, constant 4
+  class (('n', 7), -1): m = 7, √(dm) L/Ω = 2, g(m) = 1, constant 2
+  class (('n', 7), 1): m = 15, √(dm) L/Ω = 4, g(m) = -1, constant 4
+  16 classes, the constant c± of (190) at 16

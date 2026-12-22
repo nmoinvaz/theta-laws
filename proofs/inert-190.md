@@ -1,4 +1,4 @@
-# Proof: the weighted counts where 2 is inert, law (190) at d = 11
+# Proof: the weighted counts where 2 is inert, law (190) at d = 11 and 19
 
 The statement is on [inert-2.md](../docs/inert-2.md), and the notation is on [notation.md](../docs/notation.md). The finite steps are in [inert_190_proof.py](../laws/inert_190_proof.py), output in [inert_190_proof.txt](../results/inert_190_proof.txt).
 
@@ -91,10 +91,41 @@ So $`\kappa = c_\pm`$ on every class, which proves (190) at $`d = 11`$.
 
 [Inert190.lean](../lean/ThetaLaws/Ternary/Inert190.lean) checks this step in core Lean. Sums of squares bound each coordinate of a point of $`Q_\pm = 7m`$, so the 16 counts are complete over their boxes. From the 16 values and Waldspurger's relation, both hypotheses, it derives $`\Lambda = c_\pm S_\pm^2`$ at every fundamental $`-m`$ with $`11 \nmid m`$. Twelve mutants fail to build.
 
+## At d = 19
+
+The same steps prove (190) at $`d = 19`$, for $`E = [0, 0, 1, -38, 90]`$ of conductor 361 with CM by the maximal order of $`\mathbb Q(\sqrt{-19})`$, with the auxiliary prime $`q = 3`$, where $`L(E^{(-3)}, 1) = 2.220208`$. The statement allows any such $`q`$. The table of (190) uses 31, which is checked only. The script runs them with `--d 19 --q 3`, output in [inert_190_proof_19.txt](../results/inert_190_proof_19.txt). There are 44 classes of forms, 20 with nonzero counts to $`m = 304`$.
+
+- Step 1: $`g_+`$ is the combination of three counts with coefficients $`\tfrac12`$, $`\tfrac12`$ and $`-\tfrac14`$, and $`g_-`$ of five with $`-\tfrac12`$ and four times $`\tfrac12`$. Each count has level $`N_0 = 12{,}996 = 2^2 \cdot 3^2 \cdot 19^2`$, and its character is trivial at every residue, by the reciprocity step with $`3 \equiv 19 \equiv 3 \pmod 4`$.
+- Step 2: the combinations equal $`g_\pm`$ at every $`m \le 3{,}421`$, past the Sturm bound 3,420.
+- Step 3: $`\dim S_{3/2}(\Gamma_0(1444)) = 72`$, and the part where $`T(p^2) = a_p(E)`$ at $`p = 3, 5, 7, 11, 13`$ has dimension 4. In $`M_2(\Gamma_0(722))`$, Eisenstein series included, the part with those $`a_p`$ is spanned by $`f(z)`$ and $`f(2z)`$. $`g_\pm`$ lies in that part to $`m = 4{,}564`$, past the Sturm bound 285 of $`\Gamma_0(1444)`$, and $`g_\pm \vert U(4)`$ to $`m = 1{,}141`$, past 1,140 for $`\Gamma_0(5776)`$.
+- Step 4: as at $`d = 11`$, with $`(-m/19)`$ for $`(-m/11)`$.
+- Step 5: $`\omega_2/\omega_1 = (19 - \sqrt{-19})/38`$ exactly, and the constants are:
+
+| class | $`m_0`$ | $`-s(-m_0)`$ | $`g(m_0)`$ | $`\kappa`$ |
+|---|---|---|---|---|
+| $`m \equiv 3 \pmod 8`$, + | 3 | 4 | $`-1`$ | 4 |
+| $`m \equiv 7 \pmod 8`$, + | 15 | 4 | $`-1`$ | 4 |
+| $`n \equiv 1 \pmod 8`$, + | 132 | 36 | 3 | 4 |
+| $`n \equiv 5 \pmod 8`$, + | 52 | 16 | 2 | 4 |
+| $`n/2 \equiv 1 \pmod 8`$, + | 136 | 16 | $`-2`$ | 4 |
+| $`n/2 \equiv 3 \pmod 8`$, + | 88 | 16 | $`-2`$ | 4 |
+| $`n/2 \equiv 5 \pmod 8`$, + | 40 | 16 | $`-2`$ | 4 |
+| $`n/2 \equiv 7 \pmod 8`$, + | 56 | 16 | $`-2`$ | 4 |
+| $`m \equiv 3 \pmod 8`$, − | 11 | 2 | $`-1`$ | 2 |
+| $`m \equiv 7 \pmod 8`$, − | 7 | 2 | 1 | 2 |
+| $`n \equiv 1 \pmod 8`$, − | 4 | 2 | 1 | 2 |
+| $`n \equiv 5 \pmod 8`$, − | 20 | 18 | 3 | 2 |
+| $`n/2 \equiv 1 \pmod 8`$, − | 264 | 8 | $`-2`$ | 2 |
+| $`n/2 \equiv 3 \pmod 8`$, − | 24 | 8 | 2 | 2 |
+| $`n/2 \equiv 5 \pmod 8`$, − | 104 | 32 | 4 | 2 |
+| $`n/2 \equiv 7 \pmod 8`$, − | 120 | 8 | $`-2`$ | 2 |
+
+So $`\kappa = c_\pm`$ on every class, which proves (190) at $`d = 19`$.
+
 ## What the proof rests on
 
 - Shimura's Proposition 2.1 and Main Theorem, Niwa's level, Sturm's theorem and Waldspurger's Corollaire 2, all published.
-- PARI's Hecke matrices on $`S_{3/2}(\Gamma_0(484))`$ and $`M_2(\Gamma_0(242))`$, its basis for $`g_\pm`$, and the normalization of its modular symbols, which the script confirms against $`L`$-values.
-- The proof covers the auxiliary prime 7 of the table. Step 1 needs $`q \equiv 3 \pmod 4`$, for the character; the other steps do not involve $`q`$.
+- PARI's Hecke matrices on $`S_{3/2}(\Gamma_0(4d^2))`$ and $`M_2(\Gamma_0(2d^2))`$, its basis for $`g_\pm`$, and the normalization of its modular symbols, which the script confirms against $`L`$-values.
+- The proof covers the auxiliary prime 7 of the table at $`d = 11`$, and 3 at $`d = 19`$. Step 1 needs $`q \equiv 3 \pmod 4`$, for the character; the other steps do not involve $`q`$.
 
 Mao, Rodriguez Villegas and Tornaría state the modularity of such weighted theta series at prime level and defer its proof; Step 1 proves it here from Shimura's formula.
