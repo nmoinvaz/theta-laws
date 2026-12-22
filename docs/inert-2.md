@@ -98,6 +98,7 @@ At every $`d`$, let $`Q`$ run over the classes of even ternary forms of level $`
 - So (190) gives $`L(E^{(D)}, 1)`$ at every fundamental $`D`$. As $`a_p(E) = 0`$ wherever $`(-d/p) = -1`$, the twist by $`-d`$ fixes $`L(E, s)`$, so $`L(E^{(dk)}, 1) = L(E^{(-k)}, 1)`$. At $`d \nmid D`$ the root number of $`E^{(D)}`$ is $`-\chi_D(-1)`$, so $`-1`$ at $`D > 0`$, and the twists at $`D < 0`$ with $`d \mid D`$ are those at $`D/(-d) > 0`$.
 - $`c_-`$ is 8 at $`d = 43`$ and 163 and 2 at 11, 19 and 67, the split of $`v_2(c_4)`$ and of the parity of Ш in (53) on [cm.md](cm.md).
 - Where $`g_\pm(m) \ne 0`$, $`E^{(-m)}(\mathbb Q)`$ is finite by Coates and Wiles. Where $`g_\pm(m) = 0`$, it has rank at least 2 if an [unrefereed preprint](https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture) of 19 December 2026 holds. That preprint claims that every elliptic curve over $`\mathbb Q`$ has rank equal to its analytic rank.
+- [inert-190.md](../proofs/inert-190.md) proves it at $`d = 11`$.
 - [inert_weighted.py](../laws/inert_weighted.py) checks it at every fundamental $`-m`$ with $`d \nmid m`$, to $`-2500`$ at $`d = 11`$, $`-1500`$ at 19, $`-1000`$ at 43 and 67 and $`-1200`$ at 163, zero exactly where $`E^{(-m)}`$ has analytic rank at least 2. No source found gives (190): Mao, Rodriguez Villegas and Tornaría treat prime level, and Pacetti and Tornaría levels $`p^2`$, 27, 15 and 75.
 
 ## Heegner points
