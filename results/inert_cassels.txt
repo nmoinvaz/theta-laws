@@ -1,0 +1,21 @@
+d = 43: E^(−11) has ellrank [2, 2, 0] with 2 point(s); L = Q[t]/(t^3 - 1114560*t + 452901456) of discriminant -172; F = L(√ξ) is x^6 - 2*x^5 + x^4 - 22*x^3 + 151*x^2 - 258*x + 35 of discriminant [2, 6; 43, 4], class group [2]
+d = 43: the counts of (190) at m ≤ 2000000 from the 132 classes with nonzero counts in 71 s; g₊ from 17 forms, each equal to its direct count to m = 300: True; equal to the g of the genus to m = 5000: True; zero off the class: True; T(p²) g = a_p g, p 3: to 222222 True, 5: to 80000 True, 11: to 16528 True, 13: to 11834 True; level 362404, Sturm bound 79464; g₋ from 33 forms, each equal to its direct count to m = 300: True; equal to the g of the genus to m = 5000: True; zero off the class: True; T(p²) g = a_p g, p 3: to 222222 True, 5: to 80000 True, 11: to 16528 True, 13: to 11834 True; level 362404, Sturm bound 79464
+  the fit: 797 primes m ≡ 3 (mod 8) to 100000, 7 products of the basis with N a square, symbol matrix of rank 3, the same symbol at both primes over p at 797; g₋(p) mod 2 is a sum of the symbols: True
+  F(√(2β)) = y^12 - 4*y^11 + 4*y^10 + 4*y^9 + 4*y^8 - 98*y^7 + 320*y^6 - 570*y^5 + 662*y^4 - 452*y^3 + 270*y^2 - 368*y + 262, discriminant [2, 16; 43, 8], conductor of norm 16 with real places [1, 1]; the field of P_43: True
+  the law at the 58767 twists with I + s = 0 and m ≤ 2000000: held out 57970 of 57970; 4n 1 held out: 6197, 4n 5 held out: 6243, m 3 fit: 797, m 3 held out: 22366, m 7 held out: 23164; failures: 0; L = 0 at 2361, with an odd count at 2361; 31779 primes, 15886 in 𝒮; 1 s
+  control, Rédei's symbol of α with N(α) = ξ₂ (rnfisnorm, quotient 1): equal to g₋(p) mod 2 at 405 of 797 primes
+  control, FK over K: the polynomial of F has 2 of 6 roots in FK, so FK/K is not Galois and F(√(χβ))K/K not abelian
+  control, 𝒮_43 by (a_p, ±b) mod 8, π = (a_p + b√−43)/2: 8 classes, 0 with one value, holding 0 of 31779 primes
+  control, 𝒮_43 by (a_p, ±b) mod 16, π = (a_p + b√−43)/2: 32 classes, 0 with one value, holding 0 of 31779 primes
+  control, 𝒮_43 by (a_p, ±b) mod 32, π = (a_p + b√−43)/2: 128 classes, 0 with one value, holding 0 of 31779 primes
+  control, 𝒮_43 by (a_p, ±b) mod 64, π = (a_p + b√−43)/2: 512 classes, 0 with one value, holding 0 of 31779 primes
+d = 163: E^(−43) has ellrank [2, 2, 0] with 1 point(s); L = Q[t]/(t^3 - 2818048320*t + 57579881513616) of discriminant -652; F = L(√ξ) is x^6 - 2*x^5 + 2*x^4 + 84*x^3 - 370*x^2 + 450*x - 1250 of discriminant [2, 6; 163, 4], class group [4]
+d = 163: the counts of (190) at m ≤ 1000000 from the 2132 classes with nonzero counts in 498 s; g₊ from 267 forms, each equal to its direct count to m = 300: True; equal to the g of the genus to m = 40000: True; zero off the class: True; T(p²) g = a_p g, p 3: to 111111 True, 5: to 40000 True, 11: to 8264 True, 13: to 5917 True; level 5207524, Sturm bound 1122744; g₋ from 533 forms, each equal to its direct count to m = 300: True; equal to the g of the genus to m = 40000: True; zero off the class: True; T(p²) g = a_p g, p 3: to 111111 True, 5: to 40000 True, 11: to 8264 True, 13: to 5917 True; level 5207524, Sturm bound 1122744
+  the fit: 800 primes m ≡ 3 (mod 8) to 100000, 8 products of the basis with N a square, symbol matrix of rank 3, the same symbol at both primes over p at 800; g₋(p) mod 2 is a sum of the symbols: True
+  F(√(-2β)) = y^12 - 20*y^10 + 196*y^8 - 2224*y^6 - 3312*y^4 - 688*y^2 + 400, discriminant [2, 22; 163, 8], conductor of norm 1024 with real places [0, 0]; the field of P_163: True
+  the law at the 22664 twists with I + s = 0 and m ≤ 1000000: held out 21864 of 21864; 4n 1 held out: 2398, 4n 5 held out: 2408, m 3 fit: 800, m 3 held out: 8121, m 7 held out: 8937; failures: 0; L = 0 at 453, with an odd count at 453; 16820 primes, 8348 in 𝒮; 0 s
+  control, FK over K: the polynomial of F has 2 of 6 roots in FK, so FK/K is not Galois and F(√(χβ))K/K not abelian
+  control, 𝒮_163 by (a_p, ±b) mod 8, π = (a_p + b√−163)/2: 8 classes, 0 with one value, holding 0 of 16820 primes
+  control, 𝒮_163 by (a_p, ±b) mod 16, π = (a_p + b√−163)/2: 32 classes, 0 with one value, holding 0 of 16820 primes
+  control, 𝒮_163 by (a_p, ±b) mod 32, π = (a_p + b√−163)/2: 128 classes, 0 with one value, holding 0 of 16820 primes
+  control, 𝒮_163 by (a_p, ±b) mod 64, π = (a_p + b√−163)/2: 512 classes, 0 with one value, holding 0 of 16820 primes

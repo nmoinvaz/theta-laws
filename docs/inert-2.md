@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md). What is proved, what is checked, the controls and the scripts are on [status2.md](status2.md), and from (190) on [status3.md](status3.md).
 
-(177) carries (176) to the five fields of class number 1 where 2 is inert: $`L(1)`$ of the curve of conductor $`d^2`$, twisted by any ring class character of conductor $`n`$ with $`n`$ odd and built from split primes, is $`|\vartheta|^2`$ at one CM point, with the weights $`(-4/k)`$ of the fourth line of (19). (187) gives the products of the $`\lambda`$-division values of $`\wp'^2`$ on the curve of conductor $`d^2`$, with their sign, at these fields and at $`d = 7`$. (189) gives the square of the theta value of (177) with the sign of (187). (190) gives every imaginary twist, at all five fields, from ternary counts weighted by characters. (191) gives the Heegner points of the same curves from those counts, with their signs. (192) gives, at $`d = 11`$, the CM points of the non-split Cartan curve where 11 is inert.
+(177) carries (176) to the five fields of class number 1 where 2 is inert: $`L(1)`$ of the curve of conductor $`d^2`$, twisted by any ring class character of conductor $`n`$ with $`n`$ odd and built from split primes, is $`|\vartheta|^2`$ at one CM point, with the weights $`(-4/k)`$ of the fourth line of (19). (187) gives the products of the $`\lambda`$-division values of $`\wp'^2`$ on the curve of conductor $`d^2`$, with their sign, at these fields and at $`d = 7`$. (189) gives the square of the theta value of (177) with the sign of (187). (190) gives every imaginary twist, at all five fields, from ternary counts weighted by characters. (254) gives the order of Ш of each, and (255) its 4-part where the 2-Selmer group is $`(\mathbb Z/2)^2`$. (191) gives the Heegner points of the same curves from those counts, with their signs. (192) gives, at $`d = 11`$, the CM points of the non-split Cartan curve where 11 is inert.
 
 Let $`d = 11`$, 19, 43, 67 or 163 and $`K = \mathbb Q(\sqrt{-d})`$, so $`d \equiv 3 \pmod 8`$ and 2 is inert in $`K`$. $`E`$ is the curve of conductor $`d^2`$ with complex multiplication by $`\mathcal O_K`$:
 
@@ -137,6 +137,34 @@ With BSD, (190) gives the order of Ш at every imaginary twist with $`L \ne 0`$.
 - [twist-statistics.md](twist-statistics.md) tests these orders against the models of Conrey, Keating, Rubinstein and Snaith, Radziwiłł and Soundararajan, Poonen and Rains, Bhargava, Kane, Lenstra, Poonen and Rains, and Delaunay.
 - Ш is odd at every twist with $`I(m) + s(m) = 0`$, where $`8 \nmid m`$ and each prime of $`m`$ splits in $`K`$ with $`a_p`$ odd: at 349,613 at $`d = 11`$ and $`m \le 10^7`$, and 35,597 at 19 and $`m \le 10^6`$, all with $`L \ne 0`$. At those primes $`E(\mathbb Q_p)[2] = 0`$, so $`H^1(\mathbb Q_p, E[2]) = 0`$, and the 2-Selmer group of $`E^{(-m)}`$ depends only on the class of $`-m`$ in $`\mathbb Q_2^\times/\square \times \mathbb Q_d^\times/\square`$. It is 0 at the least $`m`$ of each of the four classes, by (254): 3, 15, 4 and 20 at $`d = 11`$, and 11, 7, 4 and 20 at 19. So it is 0 at every such $`m`$. With $`I = 0`$ alone, the control, Ш is odd at 467,483 of 588,095.
 - The argument holds at every $`d`$. PARI's 2-descent, `ellrank`, whose Selmer rank is $`r_2 + s`$, gives the rank at the first three $`m`$ of each class: 0 at $`d = 11`$, 19 and 67, and 2 at 43 and 163. As $`E(\mathbb Q)[2] = 0`$, the rank of $`E^{(-m)}`$ plus that of $`Ш[2]`$ is then 2 at every twist with $`I + s = 0`$ at $`d = 43`$ and 163. Where $`L \ne 0`$ the rank is 0, so $`Ш[2] = (\mathbb Z/2)^2`$ and $`4 \mid \#Ш`$, as $`c_- = 8`$ in (254) gives: $`\#Ш = 4g_-^2`$ there. `ellrank` finds rank 2 at $`m = 11`$ and 52 at $`d = 43`$, and 43 at 163; at 11, 19 and 67 the rank there is 0.
+
+## The 4-part of Ш
+
+At $`d = 43`$ and 163, at every fundamental $`-m`$ with $`I(m) + s(m) = 0`$, the 2-Selmer group of $`E^{(-m)}`$ is $`(\mathbb Z/2)^2`$, and $`\#Ш = 4 g_-(m)^2`$ by (254) where $`L \ne 0`$. Let
+
+```math
+\begin{aligned}
+P_{43} &= y^{12} - 4y^{11} + 4y^{10} + 4y^9 + 4y^8 - 98y^7 + 320y^6 - 570y^5 + 662y^4 - 452y^3 + 270y^2 - 368y + 262 \\
+P_{163} &= y^{12} - 20y^{10} + 196y^8 - 2224y^6 - 3312y^4 - 688y^2 + 400
+\end{aligned}
+```
+
+and let $`\mathcal S_d`$ be the primes $`p`$ at which $`P_d`$ is a product of two irreducible sextics mod $`p`$. Then
+
+```math
+\text{(255)}\quad g_-(m) \equiv 1 + \#\{p \mid m : p \in \mathcal S_d\} \pmod 2
+```
+
+So $`Ш[2^\infty] = Ш[2] = (\mathbb Z/2)^2`$ where the count is even, and $`16 \mid \#Ш`$ or $`L(E^{(-m)}, 1) = 0`$ where it is odd.
+
+- Where $`L \ne 0`$, $`Ш[4] = Ш[2]`$ exactly where the Cassels–Tate pairing on $`Ш[2]`$ is nondegenerate. So (255) gives the pairing at every such twist by one Frobenius condition at each prime of $`m`$, added over the primes, as Rédei's symbols give the 4-rank of a class group.
+- Every twist with $`L = 0`$ has an odd count. So $`L(E^{(-m)}, 1) \ne 0`$ wherever the count is even, about half of these twists.
+- $`P_d`$ defines $`F(\sqrt{\chi\beta})`$. $`L = \mathbb Q(E[2])`$ is the cubic field of discriminant $`-4d`$. $`\xi \in L^\times/L^{\times 2}`$ is the class of the first point that `ellrank` finds on $`E^{(-m_0)}`$, with $`m_0 = 11`$ at 43 and 43 at 163. One $`P_d`$ serves all four classes of the cell. $`F = L(\sqrt\xi)`$ is a sextic field of discriminant $`2^6 d^4`$, with class group of order 2 at 43 and 4 at 163. $`\beta`$ is in the 2-Selmer group of $`F`$ at $`\{2, 3, d\}`$, with square norm, and $`\chi`$ is 2 at 43 and $`-2`$ at 163. $`F(\sqrt{\chi\beta})/F`$ is unramified outside 2 and the real places.
+- A prime $`p`$ of the cell is inert in $`L`$, as its Frobenius is a 3-cycle. It splits into two primes of degree 3 in $`F`$, and these split or stay prime in $`F(\sqrt{\chi\beta})`$ together, so $`P_d`$ is a product of four cubics or of two sextics. $`\mathcal S_d`$ is half the primes of the cell: 15,886 of 31,779 at 43 and 8,348 of 16,820 at 163.
+- [inert_cassels.py](../laws/inert_cassels.py) solves $`\beta`$ over $`\mathbb F_2`$ from $`g_-(p) \bmod 2`$ at the 797 and 800 primes $`p \equiv 3 \pmod 8`$ of the cell below $`10^5`$, among 7 and 8 products with square norm, where the symbols have rank 3. It then checks (255) at every twist with $`I + s = 0`$: all 58,767 with $`m \le 2 \cdot 10^6`$ at 43 and all 22,664 with $`m \le 10^6`$ at 163, held out apart from the fit. That includes composite $`m`$, $`m \equiv 7 \pmod 8`$, $`m = 4n`$ and the range above $`10^5`$.
+- Controls: Rédei's symbol of an $`\alpha`$ with $`N(\alpha) = \xi_2`$, the class of the second point, from `rnfisnorm`, equals $`g_-(p) \bmod 2`$ at 405 of 797 primes at 43. $`FK`$ is not Galois over $`K`$, as the polynomial of $`F`$ has two roots in $`FK`$. So $`F(\sqrt{\chi\beta})K`$ is not abelian over $`K`$, and $`\mathcal S_d`$ is no class of $`\pi_{\mathfrak p}`$ to any modulus: at $`k \le 6`$, every class of $`(a_p, \pm b) \bmod 2^k`$ holds both values. No symbol of the quartics $`G_d`$ of (64) decides it, as all 3-cycles are conjugate in $`S_4`$. Nor does $`\mathcal S_d`$ decide the open cell of (74) on [cm2.md](cm2.md), twists over $`K`$: at 43 and $`pq`$ below 30,000, $`U(\mathfrak n) \equiv 4 \pmod 8`$ at 152 of 274 $`\mathfrak n`$ where $`p`$ and $`q`$ together have an even count, and at 146 of 344 where it is odd.
+- The next step, whether $`64 \mid \#Ш`$ where the count is odd, is no quadratic symbol of $`M = F(\sqrt{\chi\beta})`$ at its primes of degree 6. At the 1,341 primes of $`\mathcal S_{43}`$ in the cell below $`2 \cdot 10^5`$, the symbols of the $`S`$-units of $`M`$, $`S`$ the primes to 19, span at most 7 dimensions, and no sum of them with or without 1 gives $`v_2(g_-) \ge 2`$.
+- [Smith](https://arxiv.org/abs/2207.05674) treats the higher Selmer groups of such twist families in general. No source found gives (255) or $`P_d`$.
 
 ## Heegner points
 
