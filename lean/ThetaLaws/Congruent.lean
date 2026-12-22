@@ -8,6 +8,7 @@ import ThetaLaws.Congruent.Law910
 import ThetaLaws.Congruent.Law7
 import ThetaLaws.Congruent.Law8
 import ThetaLaws.Congruent.Law16
+import ThetaLaws.Congruent.TwistPhase
 
 /-!
 # Shimura's multipliers of laws (2), (3) and (8), the Fricke steps of (3), (9) and (10), the algebra of (7), and the matrix of (16)
@@ -94,6 +95,17 @@ sign of `Q_n` it proves the algebra that follows from the cited elliptic-functio
 * `law16_constants`: `2^m δ_p ≡ r^m (mod p)` from `r² ≡ -1`, Euler's criterion for `(1 + r)/p` and
   `2^{2m} ≡ (-1)^m`, all as stated congruences.
 * `law16_quartic_i`: `(np - 1)/4 ≡ (n - 1)/4 + (p - 1)/4 (mod 4)`, so `(i/π_N)_4 = (i/π_n)_4 i^m`.
+
+**The quartic twists, Lemma M and the sign of Corollary F** (`ThetaLaws/Congruent/TwistPhase.lean`,
+`proofs/twist-phases.md`), `π_n = x + yi` primary, `ν π̄_n² = β + i` with `β` of either parity:
+
+* `twist_M`: `N(ν) n² = β² + 1`, `M = (n²e, -mf - βe; 4n²f, n²e)` has determinant `n²` and maps `z` to `-z̄`, and
+  `4n²fz + n²e = ±π̄_n²`.
+* `twist_coprime`, `twist_f`: `π̄_n` is prime to each divisor `ϖ` of `π_n`, and `(f/p) = (2/p)`, `(2f/p) = 1` at
+  `p = N(ϖ)`.
+* `cross_sym`, `twist_sign`: `∏_{p ∣ n₁} ((n/p)/p) = (n₂/n₁)` by reciprocity in pairs, and the sign of `G(φ)²` is
+  `(-1)^ω(n₁) (n₂/n₁)` where `φ(-1) = 1`.
+* `twist_models`: the hypotheses of `twist_M` hold at both parities of `β` at `n = 5`, 13 and 65.
 
 **Law (8)** (`ThetaLaws/Congruent/Law8.lean`), `q* = s + tω`, `s` odd, `t` even, `s + t ≡ 1 (mod 3)`, `t ≠ 0`:
 
@@ -192,5 +204,11 @@ namespace ThetaLaws.Congruent
 #print axioms law16_dn
 #print axioms law16_constants
 #print axioms law16_quartic_i
+#print axioms twist_M
+#print axioms twist_coprime
+#print axioms twist_f
+#print axioms cross_sym
+#print axioms twist_sign
+#print axioms twist_models
 
 end ThetaLaws.Congruent
