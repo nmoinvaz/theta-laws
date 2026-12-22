@@ -1,0 +1,2 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+d=11 q=13: pairs with alpha/alpha' a local square at 2/d/q/inf: {'2': [1920, 96], 'd': [1536, 480], 'q': [1920, 96], 'inf': [1024, 992]}; same-2 pairs 96, same-q 96, same-(2,d,inf) 32; violations: {'b2|2': 0, 'b3|q': 0, 'b1|2,d,inf': 0, 'b1|d,inf': 128, 'b2|2,d,inf': 0}

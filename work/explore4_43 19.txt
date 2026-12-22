@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/sprite/w13/work/explore4.py", line 60, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/w13/work/explore4.py", line 13, in main
+    d = int(sys.argv[1]); qsel = [int(a) for a in sys.argv[2:]]
+ValueError: invalid literal for int() with base 10: '43 19'

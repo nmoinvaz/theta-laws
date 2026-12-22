@@ -1,0 +1,9 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+d=11 q=13 cols ['v2[e6f1]', 'vd[e4f1]', 'vd[e2f1]', 'vq[f1]', 'vq[f1]', 'vq[f2]', 'vq[f2]', 'sign1', 'sign2', 'const'] rank 4
+   b1: None
+   b2: None
+   b3: {'vq[f1]': 1}
+d=11 q=19 cols ['v2[e6f1]', 'vd[e4f1]', 'vd[e2f1]', 'vq[f1]', 'vq[f1]', 'vq[f2]', 'vq[f2]', 'sign1', 'sign2', 'const'] rank 4
+   b1: None
+   b2: None
+   b3: {'vq[f1]': 1}
