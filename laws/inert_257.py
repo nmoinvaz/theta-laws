@@ -16,6 +16,9 @@ steps:
   local    at q the image of E^(D)(Q_q)/2 is one line, the same for D = q u and D = q ε u, and not the unramified line
            of E. ξ_E vanishes at q exactly when P_E ∈ 2E(F_q), which is the Legendre symbol of ξ_E at 𝔮₁.
   group    Sel_2 of the family at (d, q) from the local images at 2, d, q, ∞, in the eight classes of D, for q ≤ 100.
+  frob     Ω = {R : 2R = P_E} is a torsor under V and Gal(N/Q) = V ⋊ S₃ = S₄ for N = M(Ω), since ξ_E ≠ 0 and
+           H¹(S₃, V) = 0. Frob_q is odd: a transposition (a fixed point of Ω, P_E ∈ 2E(F_q)) or a 4-cycle. The
+           quartic of the x(R) has a root mod q exactly then.
   check    ellrank at the twist by −q or −4q for every inert q ≤ X: r₂ + s = 2 where P_E ∈ 2E(F_q), 0 elsewhere. Also
            at the twists by q p and 4 q p, p a prime of n, for q ≤ 100.
 controls: the rule with 4E(F_q) in place of 2E(F_q) fails at the q ≡ 3 (mod 4) with P_E ∈ 2E(F_q) − 4E(F_q); with D
@@ -144,7 +147,13 @@ def in_power(q, j):
 
 def selmer_rank(m):
     pari, E, er = _st["pari"], _st["E"], _st["er"]
-    r = pari.ellrank([er, pari.ellinit(pari.elltwist(E, -m))])
+    try:
+        r = pari.ellrank([er, pari.ellinit(pari.elltwist(E, -m))])
+    except cypari2.PariError:
+        try:
+            r = pari.ellrank(pari.ellinit(pari.elltwist(E, -m)))
+        except cypari2.PariError as e:
+            raise RuntimeError(f"ellrank at m = {m}: {e}") from None
     return int(r[1]) + int(r[2])
 
 
@@ -181,7 +190,32 @@ def rule_check(pari, d, qs, cell, workers):
     print(f"control, d = {d}: the rule with 4E(F_q) fails at {len(ctrl)} of the {len(qs)} q, all ≡ 3 (mod 4): "
           f"{all(q % 4 == 3 for q in ctrl)}; with 2E(F_q) it fails at {len(bad)}", flush=True)
     assert not bad and not bad2 and ctrl and all(q % 4 == 3 for q in ctrl)
-    return n2, len(ctrl)
+    return {q: a for q, (a, b, s) in r2.items()}
+
+
+def frobenius_step(pari, d, a4, a6, in2e):
+    """Gal(N/Q) = S₄ on Ω = {R : 2R = P_E}, and Frob_q is a transposition exactly where P_E ∈ 2E(F_q)"""
+    E = pari.ellinit(CURVES[d])
+    xp = 36 * pari.ellrank(E)[3][0][0] + 3 * E[5]
+    X = pari("X")
+    G = X ** 4 - 2 * a4 * X ** 2 - 8 * a6 * X + a4 ** 2 - 4 * xp * (X ** 3 + a4 * X + a6)
+    g = pari.denominator(pari.content(G)) * G
+    gal = [int(x) for x in pari.polgalois(g)[:2]]
+    assert gal == [24, -1]
+    disc = int(pari.poldisc(g)) * int(pari.polcoeff(g, 4))
+    first = {}
+    bad, used = [], 0
+    for q, yes in sorted(in2e.items()):
+        if disc % q == 0:
+            continue
+        used += 1
+        degs = sorted(int(pari.poldegree(f)) for f in pari.factormod(g, q)[0])
+        assert degs in ([1, 1, 2], [4])
+        bad.append(q) if (degs == [1, 1, 2]) != yes else first.setdefault(tuple(degs), q)
+    print(f"frobenius, d = {d}: the quartic G of the x(R), 2R = P_E, has group S₄; at the {used} inert q ≤ {max(in2e)} "
+          f"not dividing its discriminant, pattern 1 + 1 + 2 where P_E ∈ 2E(F_q) and 4 where not, exceptions {bad}; "
+          f"least q: {first}", flush=True)
+    assert not bad and len(first) == 2
 
 
 def main():
@@ -199,7 +233,8 @@ def main():
         L, small, i_e = base_step(pari, d, a4, a6, Lpol, Lnf)
         local_check(pari, d, a4, a6, L, 100)
         _, cell = cell_prime_table(pari, E, d, 200)
-        rule_check(pari, d, inert_primes(pari, d, a.X), cell, a.workers)
+        in2e = rule_check(pari, d, inert_primes(pari, d, a.X), cell, a.workers)
+        frobenius_step(pari, d, a4, a6, in2e)
         print(f"d = {d} done, {time.time() - t0:.0f} s", flush=True)
     with get_context("spawn").Pool(a.workers) as pool:
         rows = pool.map(_which_job, [(d, q) for d in DS for q in inert_primes(pari, d, 100)])
