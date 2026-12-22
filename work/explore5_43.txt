@@ -1,0 +1,11 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+d=43 q=19: kappa=1, good alphas 8, features (deg-1 symbols sorted, deg-2 even symbol): [((0, 0), 0), ((0, 0), 1), ((1, 1), 0), ((1, 1), 1)]
+d=43 q=37: kappa=1, good alphas 8, features (deg-1 symbols sorted, deg-2 even symbol): [((0, 1), 0), ((0, 1), 1)]
+d=43 q=71: kappa=0, good alphas 8, features (deg-1 symbols sorted, deg-2 even symbol): [((0, 0), 0), ((0, 0), 1), ((1, 1), 0), ((1, 1), 1)]
+d=43 q=113: kappa=1, good alphas 8, features (deg-1 symbols sorted, deg-2 even symbol): [((0, 1), 1)]
+d=43 q=131: kappa=1, good alphas 8, features (deg-1 symbols sorted, deg-2 even symbol): [((0, 0), 1), ((1, 1), 1)]
+d=43 q=137: kappa=1, good alphas 8, features (deg-1 symbols sorted, deg-2 even symbol): [((0, 1), 0), ((0, 1), 1)]
+d=43 q=149: kappa=1, good alphas 8, features (deg-1 symbols sorted, deg-2 even symbol): [((0, 1), 1)]
+d=43 q=157: kappa=1, good alphas 8, features (deg-1 symbols sorted, deg-2 even symbol): [((0, 1), 0), ((0, 1), 1)]
+d=43 q=191: kappa=1, good alphas 8, features (deg-1 symbols sorted, deg-2 even symbol): [((0, 0), 1), ((1, 1), 1)]
+d=43 q=199: kappa=0, good alphas 8, features (deg-1 symbols sorted, deg-2 even symbol): [((0, 0), 0), ((0, 0), 1), ((1, 1), 0), ((1, 1), 1)]

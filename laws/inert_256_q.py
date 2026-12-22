@@ -22,8 +22,9 @@ steps, each followed by a mutant that fails it:
   group     on Γ₀ = (V ⊕ V) ⋊ S₃ the 2-cocycle ξ₁ ∪ ξ₂ is the transfer of y₁ ∪ y₂, and no coboundary on Γ₀.
   alpha     the α ∈ F(S, 2) with N_{F/Q}(α) a square, N_{F/L}(α) ≡ ξ₂ ∈ G_q and even valuation at the two primes of
             degree 1 over q. Of their symbol vectors at the cell primes, one has the eight base cases agree; α_q is
-            that one of least conductor. F(√α_q)/F is unramified outside {2, d, q}, N_{F/L}(α_q) is a class of G_q
-            other than ξ_E, and the two primes of degree 3 over each cell prime p give α_q the same symbol.
+            that one of least conductor. (α_q) is supported on the primes over 2, d, q, so F(√α_q)/F is unramified
+            outside {2, d, q} (the conductor is also computed); N_{F/L}(α_q) is a class of G_q other than ξ_E; and
+            the two primes of degree 3 over each cell prime p give α_q the same symbol.
   identity  at every twist of the family, t + #{p | n : p ∈ 𝒮_q} depends only on the class of the eight: the identity
             of Steps 3 to 5 for D, D_0 in one class.
   base      s of ellrank at the least m of each class: κ_c = t + count is the same in all eight, equal to κ.
@@ -314,7 +315,8 @@ def alpha_facts(pari, d, q, D, sel, G, alpha, cells):
     which = [i for i in G if same_class(pari, D["Lnf"], nrm, sel[i])]
     xe = [i for i in G if same_class(pari, D["Lnf"], sel[i], D["xi"])]
     alike = all(len(set(symbol(pari, D, alpha, p))) == 1 for p in cells[:200])
-    return dict(nm=nm, primes=primes, real=real, outside=sorted(set(primes) - {2, d, q}),
+    supp = {int(pr[0]) for pr in pari.idealfactor(D["F"], alpha)[0]}
+    return dict(nm=nm, primes=primes, real=real, supp=sorted(supp), outside=sorted((set(primes) | supp) - {2, d, q}),
                 norm_in_G=bool(which) and which[0] not in xe, alike=alike)
 
 
@@ -449,7 +451,8 @@ def main():
             pi_q, nodd = generator(pari, D["F"], A["prs"], A["alpha"])
             print(f"alpha, d = {d}, q = {q}: ξ₂ is class {A['i2']}; {A['nsol']} solutions of the norm condition in "
                   f"{A['ngroups']} symbol vectors, the good one from {A['nsame']}; α_q has F(√α_q)/F of conductor "
-                  f"norm {af['nm']}, primes {af['primes']}, real places ramified {af['real']}; outside S: "
+                  f"norm {af['nm']}, primes {af['primes']}, real places ramified {af['real']}; (α) supported on "
+                  f"{af['supp']}; outside S: "
                   f"{af['outside']}; N_{{F/L}}(α_q) is a class of G_q other than ξ_E: {af['norm_in_G']}; the two "
                   f"primes of degree 3 give the same symbol at 200 cell primes: {af['alike']}; odd valuation at "
                   f"{nodd} prime of degree 2 over q", flush=True)
