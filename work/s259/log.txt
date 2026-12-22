@@ -1,0 +1,5 @@
+19 pairs: [(3, 37, 2), (3, 41, 2), (3, 59, 2), (3, 67, 2)]
+19 3 37 rank 2 twists 496 fallbacks 0 88s
+19 3 41 rank 2 twists 496 fallbacks 0 92s
+19 3 59 rank 2 twists 496 fallbacks 0 96s
+19 3 67 rank 2 twists 496 fallbacks 0 100s

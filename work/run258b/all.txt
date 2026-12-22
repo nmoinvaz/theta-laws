@@ -17,3 +17,32 @@ n, d = 19: 468 twists by m = q1 q2 n at 78 pairs, n a prime or a product of two 
 controls, d = 19, failures: v on W 379 of 741 pairs, v from φ_q1 only 0 of 741, c ignored 388 of 741 pairs with v = 0, line of E at d 282 of 741
 d = 19 done, 41 s
 arith, d = 43: disc L = -172, Gal = S₃; every inert q in [3, 1000] is 𝔮₁𝔮₂ in L with degrees 1, 2 (82 primes); K is none of Q(i), Q(√2), Q(√−2); least prime inert in L by class mod 8: {1: 17, 3: 11, 5: 13, 7: 23}
+base, d = 43: W has 3 nonzero classes, image at 2 is the line of E in all four classes of D at 2, E(R) connected; A⁻ = classes [0, 1, 2], a = 2; ξ_E is class 1; control: D a square at d gives A = [1]
+phi, d = 43: 82 inert q ≤ 997; φ_q = 0 at 19; S^(q) computed at 40: dim S^(q) = dim ker φ_q + 1, and all of S^(q) in ℓ_q where φ_q = 0, at all of them
+257, d = 43: φ_q(ξ_E) = 0 exactly where P_E ∈ 2E(F_q) at all 82 q, exceptions []
+check, d = 43: a = 2; 528 pairs q1 < q2, q ≤ 300 and φ = 0 to 1000; failures 0; (v, c, predicted, r₂ + s): [((0, 0, 4, 4), 82), ((0, 1, 2, 2), 89), ((1, None, 2, 2), 213), ((2, None, 0, 0), 144)]; ellrank fallbacks 0
+rank 4, d = 43: 82 pairs, all with φ = 0 at both primes; by s: [(0, 1), (2, 48), (4, 33)]; those with q2 ≤ 300, (q1, q2, s): [(37, 113, 4), (37, 131, 4), (37, 191, 2), (37, 241, 2), (113, 131, 2), (131, 191, 4), (131, 227, 2), (149, 241, 4), (227, 241, 4)]
+n, d = 43: 762 twists by m = q1 q2 n at 127 pairs, n a prime or a product of two primes of the cell: same rank as the table, failures 0; ellrank fallbacks 0
+controls, d = 43, failures: v on W 0 of 528 pairs, v from φ_q1 only 144 of 528, c ignored 89 of 171 pairs with v = 0, line of E at d 0 of 171
+d = 43 done, 100 s
+arith, d = 67: disc L = -268, Gal = S₃; every inert q in [3, 1000] is 𝔮₁𝔮₂ in L with degrees 1, 2 (77 primes); K is none of Q(i), Q(√2), Q(√−2); least prime inert in L by class mod 8: {1: 17, 3: 19, 5: 29, 7: 23}
+base, d = 67: W has 3 nonzero classes, image at 2 is the line of E in all four classes of D at 2, E(R) connected; A⁻ = classes [], a = 0; ξ_E is class 1; control: D a square at d gives A = [1]
+phi, d = 67: 36 inert q ≤ 383; φ_q = 0 at 36; S^(q) computed at 36: dim S^(q) = dim ker φ_q + 1, and all of S^(q) in ℓ_q where φ_q = 0, at all of them
+257, d = 67: φ_q(ξ_E) = 0 exactly where P_E ∈ 2E(F_q) at all 36 q, exceptions []
+check, d = 67: a = 0; 630 pairs q1 < q2, q ≤ 400; failures 0; (v, c, predicted, r₂ + s): [((0, 0, 2, 2), 297), ((0, 1, 0, 0), 333)]; ellrank fallbacks 0
+rank 4, d = 67: 0 pairs, all with φ = 0 at both primes; by s: []; those with q2 ≤ 300, (q1, q2, s): []
+n, d = 67: 396 twists by m = q1 q2 n at 66 pairs, n a prime or a product of two primes of the cell: same rank as the table, failures 0; ellrank fallbacks 0
+controls, d = 67, failures: v on W 319 of 630 pairs, v from φ_q1 only 0 of 630, c ignored 333 of 630 pairs with v = 0, line of E at d 250 of 630
+d = 67 done, 117 s
+arith, d = 163: disc L = -652, Gal = S₃; every inert q in [3, 1000] is 𝔮₁𝔮₂ in L with degrees 1, 2 (95 primes); K is none of Q(i), Q(√2), Q(√−2); least prime inert in L by class mod 8: {1: 41, 3: 43, 5: 53, 7: 47}
+base, d = 163: W has 3 nonzero classes, image at 2 is the line of E in all four classes of D at 2, E(R) connected; A⁻ = classes [0, 1, 2], a = 2; ξ_E is class 0; control: D a square at d gives A = [0]
+phi, d = 163: 95 inert q ≤ 997; φ_q = 0 at 21; S^(q) computed at 51: dim S^(q) = dim ker φ_q + 1, and all of S^(q) in ℓ_q where φ_q = 0, at all of them
+257, d = 163: φ_q(ξ_E) = 0 exactly where P_E ∈ 2E(F_q) at all 95 q, exceptions []
+d = 163: φ_3 = φ_13 = (1, 1, 0), φ_5 = (0, 0, 0), φ_7 = (1, 0, 1), φ_11 = (0, 1, 1) on the classes of W
+check, d = 163: a = 2; 915 pairs q1 < q2, q ≤ 300 and φ = 0 to 1000; failures 0; (v, c, predicted, r₂ + s): [((0, 0, 4, 4), 93), ((0, 1, 2, 2), 117), ((1, None, 2, 2), 406), ((2, None, 0, 0), 299)]; ellrank fallbacks 0
+rank 4, d = 163: 93 pairs, all with φ = 0 at both primes; by s: [(0, 1), (2, 51), (4, 41)]; those with q2 ≤ 300, (q1, q2, s): [(5, 233, 2), (5, 257, 4), (79, 241, 4), (79, 271, 4), (103, 127, 2), (103, 139, 4), (103, 233, 4), (103, 271, 2), (127, 139, 2), (127, 233, 2), (127, 241, 2), (127, 271, 2), (139, 233, 2), (233, 271, 2), (241, 257, 4)]
+n, d = 163: 1278 twists by m = q1 q2 n at 213 pairs, n a prime or a product of two primes of the cell: same rank as the table, failures 0; ellrank fallbacks 0
+controls, d = 163, failures: v on W 0 of 915 pairs, v from φ_q1 only 299 of 915, c ignored 117 of 210 pairs with v = 0, line of E at d 0 of 210
+d = 163 done, 180 s
+total 180 s
+finished

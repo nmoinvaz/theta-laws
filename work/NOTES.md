@@ -36,3 +36,7 @@
 - Plan: inert_258.py = finite steps per q in workers (phi_q, S^(q), x^(q) symbols), pairs vs ellrank, n-test, v0 pairs to q<=500 at 43,163, controls.
 ## 20:36 UTC inert_258.py written & works at d=11,163 small; fixing control for a=2 (dE control gives 0 failures?)
 ## 20:47 UTC inert_258.py full run started -> work/run258b/all.txt (then copy to results/inert_258.txt). small-range runs all passed (work/run258/*.txt). Next: proof page work/inert-258.md, then 259 data (s).
+## 20:50 UTC wrote work/inert-258.md (TABLE placeholder to fill from results/inert_258.txt). full run in progress.
+## 20:51 UTC inert_258.py lint-clean; final run -> results/inert_258.txt (180 s expected). Next: q=2 check at d=19, then 259 data.
+## 20:52 UTC q=2 stretch: finite check (work/q2_check.py): m=8n, D=-2n square at d (all five d); A_c = W (rank 2) for all 4 classes at d=19, A_c = 0 at 11,43,67,163. Direct proof: Sel in W (S={2,d}), no comparison needed. Next: s-law at q=2, d=19; 259 pairs data (work/s259_run.py).
+## 20:55 UTC results/inert_258.txt final (175 s, 10 'failures 0'). Started s259 data collection (work/s259_run.py, n<=6000, 4 pairs rank2 + 4 rank4 per d) -> work/s259/d<d>.json, log work/s259/log.txt

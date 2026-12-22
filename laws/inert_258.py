@@ -1,16 +1,17 @@
 """Law (258): the 2-Selmer rank of the twists by two inert primes, m = q1 q2 n, at the five d of (190).
 
-For d = 11, 19, 43, 67, 163, K = Q(√−d), E the curve of conductor d² with CM by O_K, L = Q(E[2]), V = E[2], and q1 ≠ q2
-odd primes inert in K. The family is D = −m, m = q1 q2 n or 4 q1 q2 n, n odd and squarefree, every prime of n inert in L.
-D is a nonsquare at d. The claim, proved in work/inert-258.md: with W = H¹(G_{2,d}, V), A⁻ ⊂ W the classes in the line of
-E at 2 and in H¹_f(Q_d, E^(−1)), a = dim A⁻, φ_q(x) = [x is a nonsquare at the degree-1 prime of L over q] on A⁻,
-v = dim ⟨φ_q1, φ_q2⟩, Sel_2(E^(D)) is one group for every D of the family, of dimension
+For d = 11, 19, 43, 67, 163, K = Q(√−d), E the curve of conductor d² with CM by O_K, L = Q(E[2]), V = E[2], and
+q1 ≠ q2 odd primes inert in K. The family is D = −m, m = q1 q2 n or 4 q1 q2 n, n odd and squarefree, every prime of n
+inert in L. D is a nonsquare at d. The claim, proved in work/inert-258.md: with W = H¹(G_{2,d}, V), A⁻ ⊂ W the classes
+in the line of E at 2 and in H¹_f(Q_d, E^(−1)), a = dim A⁻, φ_q(x) = [x is a nonsquare at the degree-1 prime of L over
+q] on A⁻, and v = dim ⟨φ_q1, φ_q2⟩, Sel_2(E^(D)) is one group for every D of the family, of dimension
 
   a = 0 (d = 11, 19, 67)   2 if c = 0, 0 if c = 1
   a = 2 (d = 43, 163)      0 if v = 2; 2 if v = 1; 4 if v = 0 and c = 0; 2 if v = 0 and c = 1
 
-where S^(q) is the group of classes of H¹(G_{2,d,q}, V) in the lines at 2 and d, with no condition at q, x^(q) a class of
-S^(q) outside A⁻ (it exists where φ_q = 0), and c = [x^(q1) is a nonsquare at the degree-1 prime of L over q2]. The steps:
+where S^(q) is the group of classes of H¹(G_{2,d,q}, V) in the lines at 2 and d, with no condition at q, x^(q) a class
+of S^(q) outside A⁻ (it exists where φ_q = 0), and c = [x^(q1) is a nonsquare at the degree-1 prime of L over q2]. The
+steps:
 
   arith    q inert in K gives q = 𝔮₁𝔮₂ in L of degrees 1 and 2. E(R) is connected. For each class mod 8 the least prime
            inert in L is listed: p₁ ≡ q1 q2 (mod 8) makes F = Q(√(q1 q2 p1)) split at 2, d and ∞.
@@ -24,9 +25,9 @@ S^(q) outside A⁻ (it exists where φ_q = 0), and c = [x^(q1) is a nonsquare at
   c        c12 = c(q1, q2) is the same for every x^(q1) where φ_q2 = 0, and c12 = c21 (reciprocity).
   check    ellrank at the twist by −m, m = q1 q2 or 4 q1 q2, r₂ + s against the table at all pairs q1 < q2 ≤ Q; at
            pairs with φ_q1 = φ_q2 = 0 to Q0; and at m = q1 q2 n for several n (primes and products of two primes).
-controls: c ignored fails where c = 1 and v = 0 (all d); v computed on W in place of A⁻ fails at d = 11, 19, 67; v from φ_q1
-alone fails at d = 43, 163; S^(q) built with the line of E at d (D a square there) in place of E^(−1) fails at d = 11, 19, 67
-(at d = 43, 163 it gives the same c).
+controls: c ignored fails where c = 1 and v = 0 (all d); v computed on W in place of A⁻ fails at d = 11, 19, 67; v from
+φ_q1 alone fails at d = 43, 163; S^(q) built with the line of E at d (D a square there) in place of E^(−1) fails at
+d = 11, 19, 67 (at d = 43, 163 it gives the same c).
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_258.py [--d 11 ...] [--workers 3]
 """
@@ -242,7 +243,8 @@ def run_d(d, workers, t0):
         assert not bad
         if d == 163:
             ph = {q: info[q]["phiw"] for q in (3, 5, 7, 11, 13)}
-            assert ph[3] == ph[13] and not any(ph[5]) and len({ph[3], ph[7], ph[11]}) == 3 and all(any(ph[q]) for q in (3, 7, 11))
+            assert ph[3] == ph[13] and not any(ph[5]) and all(any(ph[q]) for q in (3, 7, 11))
+            assert len({ph[3], ph[7], ph[11]}) == 3
             print(f"d = 163: φ_3 = φ_13 = {ph[3]}, φ_5 = {ph[5]}, φ_7 = {ph[7]}, φ_11 = {ph[11]} on the classes of W",
                   flush=True)
         pairs = {(x, y) for x, y in itertools.combinations(qs, 2)}
@@ -259,16 +261,17 @@ def run_d(d, workers, t0):
             r = got[fund(p[0] * p[1])]
             key = (pred[p][1], pred[p][2], pred[p][0], r[1] + r[2])
             hist[key] = hist.get(key, 0) + 1
-        print(f"check, d = {d}: a = {a}; {len(pairs)} pairs q1 < q2, q ≤ {Q}" + (f" and φ = 0 to {Q0}" if a == 2 else "")
-              + f"; failures {len(bad)}; (v, c, predicted, r₂ + s): {sorted(hist.items(), key=str)}; ellrank fallbacks {fb1}",
-              flush=True)
+        upto = f" and φ = 0 to {Q0}" if a == 2 else ""
+        print(f"check, d = {d}: a = {a}; {len(pairs)} pairs q1 < q2, q ≤ {Q}{upto}; failures {len(bad)}; "
+              f"(v, c, predicted, r₂ + s): {sorted(hist.items(), key=str)}; ellrank fallbacks {fb1}", flush=True)
         assert not bad
         r4 = [p for p in pairs if got[fund(p[0] * p[1])][1] + got[fund(p[0] * p[1])][2] == 4]
         hs = {}
         for p in r4:
             hs[got[fund(p[0] * p[1])][2]] = hs.get(got[fund(p[0] * p[1])][2], 0) + 1
-        print(f"rank 4, d = {d}: {len(r4)} pairs, all with φ = 0 at both primes; by s: {sorted(hs.items())}; those with "
-              f"q2 ≤ 300, (q1, q2, s): {[(*p, got[fund(p[0] * p[1])][2]) for p in r4 if p[1] <= 300]}", flush=True)
+        listed = [(*p, got[fund(p[0] * p[1])][2]) for p in r4 if p[1] <= 300]
+        print(f"rank 4, d = {d}: {len(r4)} pairs, all with φ = 0 at both primes; by s: {sorted(hs.items())}; "
+              f"those with q2 ≤ 300, (q1, q2, s): {listed}", flush=True)
         sym_bad = [p for p in pairs if pred[p][1] == 0 and pred[p][2] is None]
         assert not sym_bad
         npairs = [p for p in pairs if p[1] <= QN] + r4
@@ -287,10 +290,10 @@ def run_d(d, workers, t0):
             nfail = sum(predict(a, info, *p, ctrl=name)[0] != got[fund(p[0] * p[1])][1] + got[fund(p[0] * p[1])][2]
                         for p in use)
             ctrl_rows.append((name, nfail, len(use)))
-        print(f"controls, d = {d}, failures: v on W {ctrl_rows[0][1]} of {ctrl_rows[0][2]} pairs, v from φ_q1 only "
-              f"{ctrl_rows[1][1]} of {ctrl_rows[1][2]}, c ignored {ctrl_rows[2][1]} of {ctrl_rows[2][2]} pairs with v = 0, "
-              f"line of E at d {ctrl_rows[3][1]} of {ctrl_rows[3][2]}", flush=True)
-        assert ctrl_rows[2][1] > 0 and (a == 2 or ctrl_rows[0][1] > 0 and ctrl_rows[3][1] > 0) and (a == 0 or ctrl_rows[1][1] > 0)
+        (_, fw, nw), (_, f1, n1), (_, fc, nc), (_, fe, ne) = ctrl_rows
+        print(f"controls, d = {d}, failures: v on W {fw} of {nw} pairs, v from φ_q1 only {f1} of {n1}, c ignored {fc} "
+              f"of {nc} pairs with v = 0, line of E at d {fe} of {ne}", flush=True)
+        assert fc > 0 and (a == 2 or fw > 0 and fe > 0) and (a == 0 or f1 > 0)
     print(f"d = {d} done, {time.time() - t0:.0f} s", flush=True)
 
 
