@@ -16,6 +16,8 @@ controls: k without s; k counting every odd prime of m.
 
 also: #Ш odd by I + s, odd at every twist with I + s = 0, where the 2-Selmer group is that of the least m of the
 class (control: I = 0 alone); and the share with p | #Ш at split and inert p against Delaunay's heuristic.
+The rate of L = 0 by (I, s) against 2^((I + 2s)/2), the least nonzero value that (254) forces, and the count of
+L = 0 to X against c X^(3/4) (log X)^b of Conrey, Keating, Rubinstein and Snaith with that discretization.
 
 usage: uv run --with numpy --with cypari2 python laws/inert_sha.py [--d 11 19] [--X 10000000] [--T 4000]
 """
@@ -236,11 +238,48 @@ def main():
         print("  share with L = 0 by k = ⌊I/2⌋ + s:", ", ".join(
             f"k = {t}: {int(zero[kk == t].sum())} of {int((kk == t).sum())}" for t in range(5) if (kk == t).any()))
         selmer(d, idx, val, cls, ni, s)
+        vanishing(idx, val, ni, s)
         ms = [int(m) for m in idx[idx <= T]]
         against_bsd(pari, d, E, ms, lambda m: int(val[m]), lambda m: int(ni[m]), lambda m: int(s[m]),
                     lambda m: int(w[m]))
         ml = [int(m) for m in idx[idx <= 5 * T]]
         local(pari, d, E, ml, {m: (int(ni[m]), int(s[m])) for m in ml})
+
+
+def vanishing(idx, val, ni, s):
+    """L = 0 by (I, s) against 2^((I + 2s)/2) m^(-1/4), the discretization of (254); N(X) against its log power"""
+    g = val[idx]
+    zero = g == 0
+    lo = max(int(idx[-1]) // 10, 1)
+    k = idx >= lo
+    mw = idx.astype(float) ** -0.25
+
+    def rate(q):
+        return float(zero[q].mean()) / float(mw[q].mean())
+
+    base = rate(k & (ni[idx] == 1) & (s[idx] == 0))
+    cells = []
+    for i in range(5):
+        for t in range(3):
+            q = k & (ni[idx] == i) & (s[idx] == t)
+            if q.sum() >= 1000 and (i, t) != (1, 0):
+                cells.append(f"({i}, {t}) {rate(q) / base:.2f} ({2 ** ((i + 2 * t - 1) / 2):.2f})")
+    print(f"  L = 0 at {lo} ≤ m, by (I, s), the rate over m^(-1/4) against (1, 0), and 2^((I + 2s − 1)/2):",
+          ", ".join(cells), flush=True)
+    b = 3 / 8 + 1 / math.sqrt(2) - 1 / 3
+    zs = idx[zero]
+    tops = [10 ** e for e in range(4, 9) if 10 ** e <= idx[-1]] + [int(idx[-1])]
+    prev, out = None, []
+    for X in tops:
+        n = int(np.searchsorted(zs, X, side="right"))
+        r = n / X ** 0.75
+        loc = ""
+        if prev:
+            loc = f", local power {math.log(r / prev[1]) / math.log(math.log(X) / math.log(prev[0])):.3f}"
+        out.append(f"X = {X}: N = {n}, N/X^(3/4) = {r:.4f}{loc}")
+        prev = (X, r)
+    print(f"  N(X) = #{{m ≤ X: L = 0}}, against c X^(3/4) (log X)^b with b = 3/8 + 1/√2 − 1/3 = {b:.4f}:",
+          "; ".join(out), flush=True)
 
 
 def delaunay(p):
