@@ -1,4 +1,5 @@
-d = 11: the counts of (190) at m ≤ 10000000 in 99 s; equal to the direct counts at m ≤ 1000: True
+d = 11: at I + s = 0, ellrank [r₁, r₂, s] and the 2-Selmer rank r₂ + s at the first 3 m of each class: ('4n', 1): 4 [0, 0, 0] 0, 356 [0, 0, 0] 0, 388 [0, 0, 0] 0; ('4n', 5): 20 [0, 0, 0] 0, 148 [0, 0, 0] 0, 276 [0, 0, 0] 0; ('m', 3): 3 [0, 0, 0] 0, 59 [0, 0, 0] 0, 67 [0, 0, 0] 0; ('m', 7): 15 [0, 0, 0] 0, 23 [0, 0, 0] 0, 31 [0, 0, 0] 0 — the same Selmer rank at all: True
+d = 11: the counts of (190) at m ≤ 10000000 in 51 s; equal to the direct counts at m ≤ 1000: True
   2786324 fundamental −m with 11 ∤ m, m ≤ 10000000: g = 0 at 112030; 2^(1 + I + 2s) | c± g² at 2674294 of 2674294, #Ш odd at 1609974, #Ш = 1 at 221763
   control without s: 2674294 of 2674294, so it holds and is weaker; control with every odd prime for I: 1320313
   share with L = 0 by k = ⌊I/2⌋ + s: k = 0: 26270 of 1235496, k = 1: 68987 of 1366653, k = 2: 16375 of 181426, k = 3: 398 of 2749
@@ -33,7 +34,8 @@ d = 11: the counts of (190) at m ≤ 10000000 in 99 s; equal to the direct count
     class (('m', 3), 1): first m = 19, c₂ = 1, c_11 = 2, R = 1
     class (('m', 7), -1): first m = 15, c₂ = 1, c_11 = 2, R = 1
     class (('m', 7), 1): first m = 7, c₂ = 1, c_11 = 2, R = 1
-d = 19: the counts of (190) at m ≤ 1000000 in 11 s; equal to the direct counts at m ≤ 1000: True
+d = 19: at I + s = 0, ellrank [r₁, r₂, s] and the 2-Selmer rank r₂ + s at the first 3 m of each class: ('4n', 1): 4 [0, 0, 0] 0, 68 [0, 0, 0] 0, 292 [0, 0, 0] 0; ('4n', 5): 20 [0, 0, 0] 0, 244 [0, 0, 0] 0, 308 [0, 0, 0] 0; ('m', 3): 11 [0, 0, 0] 0, 35 [0, 0, 0] 0, 43 [0, 0, 0] 0; ('m', 7): 7 [0, 0, 0] 0, 47 [0, 0, 0] 0, 55 [0, 0, 0] 0 — the same Selmer rank at all: True
+d = 19: the counts of (190) at m ≤ 1000000 in 7 s; equal to the direct counts at m ≤ 1000: True
   288769 fundamental −m with 19 ∤ m, m ≤ 1000000: g = 0 at 14993; 2^(1 + I + 2s) | c± g² at 273776 of 273776, #Ш odd at 165085, #Ш = 1 at 31265
   control without s: 273776 of 273776, so it holds and is weaker; control with every odd prime for I: 141578
   share with L = 0 by k = ⌊I/2⌋ + s: k = 0: 3867 of 127682, k = 1: 9133 of 142938, k = 2: 1945 of 17919, k = 3: 48 of 230
@@ -66,6 +68,7 @@ d = 19: the counts of (190) at m ≤ 1000000 in 11 s; equal to the direct counts
     class (('m', 3), 1): first m = 3, c₂ = 1, c_19 = 2, R = 1
     class (('m', 7), -1): first m = 7, c₂ = 1, c_19 = 2, R = 1
     class (('m', 7), 1): first m = 15, c₂ = 1, c_19 = 2, R = 1
+d = 43: at I + s = 0, ellrank [r₁, r₂, s] and the 2-Selmer rank r₂ + s at the first 3 m of each class: ('4n', 1): 4 [0, 0, 2] 2, 68 [0, 2, 0] 2, 164 [0, 2, 0] 2; ('4n', 5): 52 [2, 2, 0] 2, 212 [2, 2, 0] 2, 404 [2, 2, 0] 2; ('m', 3): 11 [2, 2, 0] 2, 67 [0, 2, 0] 2, 83 [0, 0, 2] 2; ('m', 7): 23 [0, 0, 2] 2, 31 [0, 0, 2] 2, 103 [0, 2, 0] 2 — the same Selmer rank at all: True
 d = 43: g± of (190) from the genus at m ≤ 400, 119 fundamental −m with 43 ∤ m
   #Ш = c± g²/2^(1 + I + 2s) against PARI's BSD quotient at the 104 twists with g ≠ 0: 104 of 104; control without s: 94; control with every odd prime for I: 44
   local terms at the 119 fundamental −m with m ≤ 399: R = 2^[8 | m], c₂ = 1 and c_43 = 2 at 119; the Tamagawa numbers at odd p | m 2 at inert p, 4 at split p with a_p even and 1 at the rest at 119; no torsion at 119
@@ -85,6 +88,7 @@ d = 43: g± of (190) from the genus at m ≤ 400, 119 fundamental −m with 43 �
     class (('m', 3), 1): first m = 3, c₂ = 1, c_43 = 2, R = 1
     class (('m', 7), -1): first m = 15, c₂ = 1, c_43 = 2, R = 1
     class (('m', 7), 1): first m = 7, c₂ = 1, c_43 = 2, R = 1
+d = 67: at I + s = 0, ellrank [r₁, r₂, s] and the 2-Selmer rank r₂ + s at the first 3 m of each class: ('4n', 1): 4 [0, 0, 0] 0, 68 [0, 0, 0] 0, 292 [0, 0, 0] 0; ('4n', 5): 116 [0, 0, 0] 0, 148 [0, 0, 0] 0, 596 [0, 0, 0] 0; ('m', 3): 19 [0, 0, 0] 0, 59 [0, 0, 0] 0, 107 [0, 0, 0] 0; ('m', 7): 23 [0, 0, 0] 0, 47 [0, 0, 0] 0, 127 [0, 0, 0] 0 — the same Selmer rank at all: True
 d = 67: g± of (190) from the genus at m ≤ 400, 120 fundamental −m with 67 ∤ m
   #Ш = c± g²/2^(1 + I + 2s) against PARI's BSD quotient at the 110 twists with g ≠ 0: 110 of 110; control without s: 104; control with every odd prime for I: 56
   local terms at the 120 fundamental −m with m ≤ 399: R = 2^[8 | m], c₂ = 1 and c_67 = 2 at 120; the Tamagawa numbers at odd p | m 2 at inert p, 4 at split p with a_p even and 1 at the rest at 120; no torsion at 120
@@ -104,6 +108,7 @@ d = 67: g± of (190) from the genus at m ≤ 400, 120 fundamental −m with 67 �
     class (('m', 3), 1): first m = 3, c₂ = 1, c_67 = 2, R = 1
     class (('m', 7), -1): first m = 15, c₂ = 1, c_67 = 2, R = 1
     class (('m', 7), 1): first m = 7, c₂ = 1, c_67 = 2, R = 1
+d = 163: at I + s = 0, ellrank [r₁, r₂, s] and the 2-Selmer rank r₂ + s at the first 3 m of each class: ('4n', 1): 4 [0, 0, 2] 2, 164 [0, 2, 0] 2, 388 [0, 0, 2] 2; ('4n', 5): 212 [0, 0, 2] 2, 244 [0, 0, 2] 2, 692 [0, 0, 2] 2; ('m', 3): 43 [2, 2, 0] 2, 83 [0, 2, 0] 2, 131 [0, 0, 2] 2; ('m', 7): 47 [0, 2, 0] 2, 71 [0, 2, 0] 2, 151 [0, 0, 2] 2 — the same Selmer rank at all: True
 d = 163: g± of (190) from the genus at m ≤ 1200, 362 fundamental −m with 163 ∤ m
   #Ш = c± g²/2^(1 + I + 2s) against PARI's BSD quotient at the 343 twists with g ≠ 0: 343 of 343; control without s: 326; control with every odd prime for I: 228
   local terms at the 362 fundamental −m with m ≤ 1199: R = 2^[8 | m], c₂ = 1 and c_163 = 2 at 362; the Tamagawa numbers at odd p | m 2 at inert p, 4 at split p with a_p even and 1 at the rest at 362; no torsion at 362

@@ -21,6 +21,7 @@ L = 0 to X against c X^(3/4) (log X)^b of Conrey, Keating, Rubinstein and Snaith
 At odd m, the medians of log L and log(#Ш/√m) against the means −(1/2) log log m of Keating and Snaith and
 −(1/2 + (5/6) log 2) log log m of Radziwiłł and Soundararajan (Conjecture 1, 2-division field of degree 6), and the
 counts of the least values of √#Ш against a flat density at 0.
+At I + s = 0, the 2-Selmer rank at the first m of each class from ellrank, which is the rank there at every m.
 
 usage: uv run --with numpy --with cypari2 python laws/inert_sha.py [--d 11 19] [--X 10000000] [--T 4000]
 """
@@ -205,6 +206,7 @@ def main():
     pari.set_real_precision(30)
     for d in a.d:
         E = pari.ellinit(CURVES[d])
+        selmer_classes(pari, d, E)
         if d not in EXPLICIT:
             top = a.T or TOP[d][1]
             g = genus_forms(pari, d, 7, top)[2]
@@ -322,6 +324,22 @@ def distribution(d, idx, val, cls, ni, s):
         cells.append(f"({i}, {t}) " + " ".join(f"{x / n[1]:.2f}" for x in n))
     print(f"  odd m ≥ {tops[-2]}, the counts of √#Ш = 0, 1, 2, 3, 4 over the count at 1 by (I, s), "
           f"against 1/2, 1, 1, 1, 1 for a flat density at 0:", ", ".join(cells), flush=True)
+
+
+def selmer_classes(pari, d, E, top=4000, per=3):
+    """the 2-Selmer rank r₂ + s of ellrank at the first m of each class with I + s = 0"""
+    seen = {}
+    for m in fundamental_list(pari, d, top):
+        ni, sp, _ = prime_data(pari, d, E, m)
+        key = ("m", m % 8) if m % 2 else ("4n", m // 4 % 8)
+        if ni or sp or len(seen.get(key, [])) >= per:
+            continue
+        r = pari.ellrank(pari.ellinit(pari.elltwist(E, -m)))
+        seen.setdefault(key, []).append(f"{m} [{int(r[0])}, {int(r[1])}, {int(r[2])}] {int(r[1]) + int(r[2])}")
+    ranks = {t.split()[-1] for v in seen.values() for t in v}
+    print(f"d = {d}: at I + s = 0, ellrank [r₁, r₂, s] and the 2-Selmer rank r₂ + s at the first {per} m of each "
+          f"class:", "; ".join(f"{k}: " + ", ".join(v) for k, v in sorted(seen.items())),
+          f"— the same Selmer rank at all: {len(ranks) == 1}", flush=True)
 
 
 def delaunay(p):
