@@ -18,3 +18,5 @@
 - 17:14 UTC: waiting on 67 counts and 163 classes (163 parent RSS 3.3 GB, available mem ~3.2 GB: watching). Next: final runs of 43 steps (counts, hecke, mftime, classes) after code freeze; then md.
 - 17:14 UTC: md draft for d=43 in work/md_43_section.md (not merged yet; numbers for hecke/mftime from the final runs).
 - 17:25 UTC: 67 counts: genus ref to m=1000 took 244 s; now fast counts. 163 classes: genus_combination running (3.4 GB RSS). Note: time only advances while a tool call runs; wait with foreground until-loops.
+- 17:29 UTC: 163 classes PASS (985 s, 5958 MB; genus_combination at runtime). 67 counts class +1 passes.
+- 17:30 UTC: final 43 runs started -> work/final/43_*.txt (with 67 counts still running).
