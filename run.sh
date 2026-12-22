@@ -209,3 +209,4 @@ uv run -q --with numpy --with cypari2 --with mpmath --with sympy python proofs/s
 # propA_check.py 17 41; PROPA_DPS=700 propA_check.py 73; DPS=160 mod_p2_check.py 5; DPS=1000 mod_p2_check.py 13
 uv run -q --with numpy --with cypari2 python proofs/atkin-lehner/signs.py > results/proofs_atkin-lehner-signs.txt 2>&1
 uv run -q --with numpy --with cypari2 python proofs/atkin-lehner/theta.py > results/proofs_atkin-lehner-theta.txt 2>&1
+uv run -q --with numpy --with cypari2 python proofs/atkin-lehner/sqrt2.py > results/proofs_atkin-lehner-sqrt2.txt 2>&1

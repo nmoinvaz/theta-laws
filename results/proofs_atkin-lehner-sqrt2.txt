@@ -1,0 +1,13 @@
+# split primes of Q(√−2) below 6,667: 421
+HLY: ε(ψ(𝔭)) = 1 at 842 of 842 primes 𝔭; control −ψ(𝔭) at 0
+Lemma P at 842 of 842; control swapped at 419
+# (232′): primes below 400, both primes over each
+(232′) at 4760 of 4760 ordered pairs; control without σ at 2880
+Step 1: S(ψ(𝔭)) = σ_p at 70 of 70; H = (α/𝔮)(β/𝔭) at 832 of 832 pairs
+classes of the ψ(𝔭) in V: 4, [(1, 0), (3, 0), (5, 1), (5, 3)]; those of ker ε: [(1, 0), (3, 0), (5, 1), (5, 3)]; class pairs met: 16
+D = 1 at 16 of the 16 pairs of H mod squares; control: at 40 of the 64 pairs of V
+# (242): N ≡ 3 mod 4 with one or two primes below 20,000 and three below 100,000, every m | N
+1191 N, 5243 pairs (N, m); Lemma H at 5243, Lemma S at 5243 and 5243, Product at 5243, (242) at 5243
+  controls: Lemma H with b′ = b at 0, the product without the diagonal at 2829, μ̄ in (242) at 3165, (√−8/𝔪) in (242) at 2026
+# θ: N ≡ 3 mod 4 with one or two primes below 3,000
+θ_Q(τ′) at 307 of 307 pairs (N, m), 2817 classes; control μ̄ at 0
