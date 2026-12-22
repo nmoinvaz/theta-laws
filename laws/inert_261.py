@@ -23,12 +23,14 @@ N = F₂^k, σ runs over the singletons, M = C is the symmetric k × k matrix wi
            the line), and at each q the pair (valuation at the degree-2 prime, symbol at the degree-1 prime).
   local    the line ℓ_q = ⟨(m_q + 1)-class⟩: at every q the image of E^(q)(Q_q)/2 is spanned by a class of valuation 1
            at the degree-2 prime and symbol m_q at the degree-1 prime.
-  law      Sel_2 as the kernel on the relaxed group (direct), and as a − v + k − rank M from the sub-sets σ (law).
+  law      Sel_2 as the kernel on the relaxed group (direct), as a − v + k − rank M from the sub-sets σ (law), and as
+           the corank of the alternating matrix B = (0 Φ; Φᵀ C) of size a + k.
   check    ellrank at the twist by −m, r₂ + s, for every set of k primes q ≤ Q at the parity of k, at n = 1 and
            at n ≠ 1.
 controls: M with one entry flipped, with the diagonal set to 1, and the rank of (258) applied to the first two primes.
 
-usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_261.py [--d 11 ...] [--k 3] [--workers 4]
+usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_261.py [--step check|stats|app|stretch]
+       [--d 11 ...] [--k 3 4] [--Q 100] [--nsample 1500] [--zonly] [--workers 4]
 """
 
 import argparse
@@ -103,6 +105,37 @@ def f2_solve(rows, rhs, n):
 
 def popcount(x):
     return bin(x).count("1")
+
+
+def f2_inverse(cols, n):
+    """the inverse over F₂ of the n × n matrix with the given columns (bitmasks), as a numpy array"""
+    rows = [sum((c >> i & 1) << j for j, c in enumerate(cols)) | 1 << (n + i) for i in range(n)]
+    for c in range(n):
+        piv = next(i for i in range(c, n) if rows[i] >> c & 1)
+        rows[c], rows[piv] = rows[piv], rows[c]
+        rows = [r ^ rows[c] if i != c and r >> c & 1 else r for i, r in enumerate(rows)]
+    return np.array([[r >> (n + j) & 1 for j in range(n)] for r in rows], dtype=np.int64)
+
+
+def bordered_corank(L):
+    """the alternating matrix B = (0 Φ; Φᵀ C) of size a + k, with C any alternating matrix on F₂^k that restricts to the
+    form of Step 7 on N: its corank, and whether B is alternating"""
+    k, a = len(L["T"]), L["a"]
+    cols = list(L["supports"])
+    for i in range(k):
+        if f2_rank(cols + [1 << i]) > f2_rank(cols):
+            cols.append(1 << i)
+    assert len(cols) == k
+    n = len(L["supports"])
+    D = np.zeros((k, k), dtype=np.int64)
+    D[:n, :n] = L["C"]
+    Q = f2_inverse(cols, k)
+    C = Q.T @ D @ Q % 2
+    Phi = np.array([[r >> i & 1 for i in range(k)] for r in L["phi"]], dtype=np.int64).reshape(a, k)
+    B = np.block([[np.zeros((a, a), dtype=np.int64), Phi], [Phi.T, C]])
+    alt = bool((B == B.T).all() and not np.diag(B).any())
+    rows = [sum(int(x) << j for j, x in enumerate(r)) for r in B]
+    return a + k - f2_rank(rows), alt
 
 
 class LocalMap:
@@ -327,8 +360,11 @@ class Engine:
         assert all(cm[b][bb] == cm[bb][b] for b in range(n) for bb in range(n)), cm
         assert all(cm[b][b] == 0 for b in range(n)), cm
         rk = f2_rank(phi + xrows)
-        return dict(a=a, v=v, dim=a - v + k - rk, M=phi + xrows, phi=phi, X=xrows, C=cm, sizes=sizes, T=T,
-                    supports=supports)
+        out = dict(a=a, v=v, dim=a - v + k - rk, M=phi + xrows, phi=phi, X=xrows, C=cm, sizes=sizes, T=T,
+                   supports=supports)
+        out["border"], alt = bordered_corank(out)
+        assert alt and out["border"] == out["dim"], (T, out["border"], out["dim"])
+        return out
 
 
 def in_2e(pari, d, P, q):
@@ -426,7 +462,7 @@ def n_list(cell, T, rng, count=3):
     return [n for n in ns if n > 1 and all(n % (p * p) for p in ps[:30])]
 
 
-def check_k(en, pool, k, sets, cell, a_of, workers_pool, rng, Q):
+def check_k(en, pool, k, sets, cell, a_of, workers_pool, rng, Q, zonly=False):
     s = 1 if k % 2 else -1
     laws = {T: en.law(T, s) for T in sets}
     direct = {T: len(en.sel(T, s)) for T in sets}
@@ -444,6 +480,7 @@ def check_k(en, pool, k, sets, cell, a_of, workers_pool, rng, Q):
         key = (laws[T]["v"], laws[T]["dim"])
         hist[key] = hist.get(key, 0) + 1
     big = max(max(laws[T]["sizes"], default=0) for T in sets)
+    assert all(laws[T]["border"] == laws[T]["dim"] for T in sets)
     pair_only = sum(1 for T in sets if k > 2 and en.law(T[:2], -1)["dim"] != got[ms[T]]) if k > 2 else "n/a"
     ctl = {"flip": 0, "diag": 0}
     for T in sets:
@@ -462,9 +499,11 @@ def check_k(en, pool, k, sets, cell, a_of, workers_pool, rng, Q):
             assert L["dim"] == want, (T, L["a"], L["v"], c, L["dim"])
         print(f"(258), d = {en.d}: k = 2 reproduces the table of (258) (a, v, c) at all {len(sets)} pairs q ≤ {Q}",
               flush=True)
-    print(f"check, d = {en.d}, k = {k}: {len(sets)} sets of primes q ≤ {Q}, parity {'odd' if s == 1 else 'even'}: "
+    zt = ", φ_q = 0 at each prime" if zonly else ""
+    print(f"check, d = {en.d}, k = {k}: {len(sets)} sets of primes q ≤ {Q}{zt}, parity {'odd' if s == 1 else 'even'}: "
           f"law = kernel on S^T = r₂ + s at all but {len(bad)}; (v, dimension): {sorted(hist.items())}; classes x_σ "
-          f"used have |σ| ≤ {big}; {len(jobs)} twists by n ≠ 1 (n a prime or a product of two primes of the cell), "
+          f"used have |σ| ≤ {big}; the corank of the alternating matrix (0 Φ; Φᵀ C) of size a + k is the dimension at "
+          f"all of them; {len(jobs)} twists by n ≠ 1 (n a prime or a product of two primes of the cell), "
           f"failures {len(badn)}; ellrank fallbacks {fb1}", flush=True)
     print(f"controls, d = {en.d}, k = {k}, failures of {len(sets)} sets: one entry of M flipped {ctl['flip']}, "
           f"diagonal set to 1 {ctl['diag']}, (258) applied to the first two primes {pair_only}", flush=True)
@@ -479,7 +518,7 @@ def prod(T):
     return r
 
 
-def run_d(d, ks, Q, workers, t0, nsample):
+def run_d(d, ks, Q, workers, t0, nsample, zonly=False):
     pari = cypari2.Pari()
     pari.allocatemem(10 ** 9)
     pari.setrand(1)
@@ -495,10 +534,12 @@ def run_d(d, ks, Q, workers, t0, nsample):
     results = {}
     with get_context("spawn").Pool(workers, initializer=init, initargs=(d, 4 * 10 ** 8)) as wp:
         for k in ks:
-            sets = list(itertools.combinations(pool, k))
+            s = 1 if k % 2 else -1
+            zpool = [q for q in pool if en.law((q,), s)["v"] == 0] if zonly else pool
+            sets = list(itertools.combinations(zpool, k))
             if len(sets) > nsample:
                 sets = sorted(rng.sample(sets, nsample))
-            results[k] = check_k(en, pool, k, sets, cell, a, wp, rng, Q)
+            results[k] = check_k(en, pool, k, sets, cell, a, wp, rng, Q, zonly)
     print(f"d = {d} done, {time.time() - t0:.0f} s", flush=True)
     return results
 
@@ -848,11 +889,12 @@ def main():
     ap.add_argument("--Q", type=int, default=100)
     ap.add_argument("--nsample", type=int, default=1500)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--zonly", action="store_true", help="check only the sets with φ_q = 0 at every prime (v = 0)")
     a = ap.parse_args()
     t0 = time.time()
     for d in a.d:
         if a.step == "check":
-            run_d(d, a.k, a.Q, a.workers, t0, a.nsample)
+            run_d(d, a.k, a.Q, a.workers, t0, a.nsample, a.zonly)
         elif a.step == "stats":
             if d == a.d[0]:
                 for k in (3, 4):

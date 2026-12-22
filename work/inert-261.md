@@ -36,7 +36,11 @@ with $`m_q = [f'(\theta_1) \text{ is a nonsquare in } \mathbb Q_q]`$ for the roo
 \dim \mathrm{Sel}_2(E^{(D)}) = a - v + \mathrm{corank}\, C \equiv a + k \pmod 2 .
 ```
 
-5. $`a = 1`$ for $`k`$ odd. For $`k`$ even, $`a = 0`$ at $`d = 11, 19, 67`$ and $`a = 2`$ at $`d = 43, 163`$.
+5. Let $`C`$ also denote any alternating $`k \times k`$ matrix over $`\mathbb F_2`$ whose form restricts to the form of claim 4 on $`N`$ (one exists, and it is unique where $`v = 0`$). Then
+   ```math
+   \dim \mathrm{Sel}_2(E^{(D)}) = \mathrm{corank}_{\mathbb F_2} B, \qquad B = \begin{pmatrix} 0_{a \times a} & \Phi \\ \Phi^{\mathsf T} & C \end{pmatrix} \in \mathrm{Alt}_{a+k}(\mathbb F_2).
+   ```
+6. $`a = 1`$ for $`k`$ odd. For $`k`$ even, $`a = 0`$ at $`d = 11, 19, 67`$ and $`a = 2`$ at $`d = 43, 163`$.
 
 **Where $`v = 0`$:** $`N = \mathbb F_2^k`$, $`x_y`$ for $`y = e_i`$ is the class $`x^{(q_i)}`$ of (258) (ramified at $`q_i`$ only), and $`C = (c(q_i, q_j))`$ is the symmetric $`k \times k`$ matrix with zero diagonal of (258): $`\dim \mathrm{Sel}_2 = a + \mathrm{corank}\, C`$.
 
@@ -72,7 +76,7 @@ The script finds, with the class group of $`L`$ trivial and certified by `bnfcer
 | $`a`$, $`k`$ odd, $`A_+ = \langle \xi_E \rangle`$ | 1 | 1 | 1 | 1 | 1 |
 | $`a`$, $`k`$ even, $`A_- = A^-`$ | 0 | 0 | 2 | 0 | 2 |
 
-This is claim 5. The sampled points give the images exactly, as the dimensions are known (Step 2 of (257)).
+This is claim 6. The sampled points give the images exactly, as the dimensions are known (Step 2 of (257)).
 
 ## Step 3: the lines at $`q`$ in coordinates
 
@@ -162,6 +166,10 @@ the first because $`G_T = \{x \in S^T : \mathrm{loc}_T x \in \mathcal L_\ell\}`$
 **Zero diagonal.** Take $`y`$ supported on a circuit $`\sigma`$ ($`v_\sigma = |\sigma| - 1`$, so $`N_\sigma = \varphi_\sigma(A_s)^\perp = \langle 1_\sigma \rangle`$). By Step 4 for the subset $`\sigma`$, $`d_2(E^{(D_\sigma)}) = a - v_\sigma + \dim \ker C_\sigma \equiv a + |\sigma| \pmod 2`$, where $`C_\sigma`$ is the form of Step 7 for $`\sigma`$ on the line $`N_\sigma`$, and $`C_\sigma(1_\sigma, 1_\sigma) = C(y, y) = \sum_{q \in \sigma} u_q(x_y)`$. So $`\dim \ker C_\sigma \equiv |\sigma| - v_\sigma = 1`$: $`C_\sigma = 0`$ and $`C(y, y) = 0`$. A basis of $`N`$ from the reduced echelon form of $`\Phi`$ consists of such vectors (the vector of a free column $`f`$ is supported on $`f`$ and the pivot columns whose rows contain $`f`$, and these pivot columns are independent), and $`y \mapsto C(y, y)`$ is additive in characteristic 2 for a symmetric form. So $`C(y, y) = 0`$ for all $`y \in N`$: **$`C`$ is alternating, its rank is even, and** $`\dim G_T = a - v + \mathrm{corank}\, C \equiv a - v + (k - v) \equiv a + k \pmod 2`$. This is claim 4, and agrees with Kramer's parity of Step 4.
 
 **The cases.** $`v = 0`$: $`N = \mathbb F_2^k`$, $`y = e_i`$ has $`\sigma = \{q_i\}`$, $`x_{e_i} = x^{(q_i)}`$, and $`C_{ij} = u_{q_j}(x^{(q_i)}) = \mu_{q_j}(x^{(q_i)}) = c(q_i, q_j)`$ for $`i \ne j`$ (the class is unramified at $`q_j`$), the symbol of (258). $`C_{ii} = 0`$ is the statement that all of $`S^{(q_i)}`$ lies in $`\ell_{q_i}`$ (Step 4 of (258)). The table of Statement follows by evaluating $`a - v + k - \mathrm{rank}\, M`$. $`\square`$
+
+**The bordered matrix (claim 5).** $`B (\alpha, y) = (\Phi y,\ \Phi^{\mathsf T} \alpha + C y)`$ for $`\alpha \in \mathbb F_2^a`$, $`y \in \mathbb F_2^k`$. $`\Phi y = 0`$ means $`y \in N`$. $`\Phi^{\mathsf T} \alpha + C y = 0`$ is solvable in $`\alpha`$ exactly when $`C y \in \mathrm{row}(\Phi) = \varphi(A_s) = N^\perp`$, that is $`C(y, y') = 0`$ for all $`y' \in N`$: $`y`$ is in the radical of the form on $`N`$. The solutions $`\alpha`$ for one such $`y`$ form a coset of $`\ker \Phi^{\mathsf T}`$, of dimension $`a - v`$. So $`\dim \ker B = (a - v) + \mathrm{corank}(C|_N)`$, which with claim 4 is claim 5. $`C`$ exists: for a basis $`y_b`$ of $`N`$ completed by $`z_c`$ to a basis of $`\mathbb F_2^k`$, with $`P`$ the matrix of the basis, take $`C = P^{-\mathsf T} \mathrm{diag}(C_N, 0) P^{-1}`$; it is alternating as $`C_N`$ is.
+
+For $`a = 1`$ ($`k`$ odd) $`B`$ is the matrix $`C`$ of (258) bordered by one row and column $`\varphi(\xi_E)`$: $`\xi_E`$ acts as a prime "at infinity". If every $`\varphi_q(\xi_E)`$ is an independent uniform bit and $`C`$ is uniform, $`B`$ is a uniform alternating matrix of size $`k + 1`$ (a uniform alternating matrix is a uniform border and a uniform block), and $`\dim \mathrm{Sel}_2`$ is the corank of a random alternating $`(k+1) \times (k+1)`$ matrix. This is the model of the statistics below.
 
 ## Step 8: rank 0 and the central value
 
