@@ -1,0 +1,5 @@
+PARI stack size set to 4000000000 bytes, maximum size set to 4000002048
+  plus modular symbols of Γ0(8978), dimension 1141: common eigenspace T(p) = a_p(E) at p in [3, 5]: dimension at most 2; with a_p + 2: at most 0
+  [weight 2 by modular symbols: 62 s, peak memory 1776 MB]
+  S_3/2(17956): not done. PARI's mfinit([17956, 3/2], 1) is out of reach, see step mftime; g± in S_3/2(17956) is not proved
+  [hecke, weight 2: 62 s, peak memory 1776 MB]

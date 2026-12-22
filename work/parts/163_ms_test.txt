@@ -1,0 +1,11 @@
+PARI stack size set to 3000000000 bytes, maximum size set to 3000000512
+Traceback (most recent call last):
+  File "/home/sprite/w6/laws/../work/t_ms.py", line 8, in <module>
+    print(P.weight2_symbols(pari, d, ps), time.time()-t, P.peak_mb())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/sprite/w6/laws/inert_190_proof.py", line 428, in weight2_symbols
+    M = pari.msinit(2 * d * d, 2, 1)
+  File "cypari2/auto_instance.pxi", line 27423, in cypari2.pari_instance.Pari_auto.msinit
+  File "cypari2/handle_error.pyx", line 218, in cypari2.handle_error._pari_err_handle
+cypari2.handle_error.PariError: the PARI stack overflows (current size: 3000000000; maximum size: 3000000512)
+You can use pari.allocatemem() to change the stack size and try again

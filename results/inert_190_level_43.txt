@@ -1,0 +1,14 @@
+weil: d = 43, q = 7: 50 forms of the proof's combinations
+  50 forms: level of K₀ = 51772 = 7·7396, 7396 | 7396; det K₀ = 2^5 7^3 43^5; Σ e(Q/q) = √343 e(6/8); v_q fixed by ρ(S) and ρ(T)
+  controls on the first form, v_q = cone indicator, ω with one sign changed, (⟨u, x⟩/7) on the cone, u not isotropic: fixed by ρ(S): (False, False, False)
+  all 180 classes of the genus of level 4d² and rank 1 mod d, with their own μ and an isotropic v: the same conditions hold; levels of K₀: {51772: 180}; controls fixed at 0
+  [weil: 1 s, peak memory 47 MB]
+numeric: d = 43, q = 7, γ = (4931 2; 7396 3), z = -4.056e-04+1.352e-04j, γz = 6.667e-01+1.352e-04j, series to m = 38459, 1037666 lattice points, G = [[112, -28, -20], [-28, 136, 48], [-20, 48, 194]]
+  ω: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.000000000001+0.000000000001j   (|F(z)| = 27.55)
+  (⟨u, x⟩/q) on the cone: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.223683592995+0.072712073868j   (|F(z)| = 28.58)
+  ω, one sign changed: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.069025070625+0.229768657466j   (|F(z)| = 23.2)
+numeric: d = 43, q = 7, γ = (4931 2; 7396 3), z = -4.056e-04+1.352e-04j, γz = 6.667e-01+1.352e-04j, series to m = 38459, 1037212 lattice points, G = [[10, -2, -4], [-2, 482, 104], [-4, 104, 552]]
+  ω: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.999999999982-0.000000000009j   (|F(z)| = 0.9689)
+  (⟨u, x⟩/q) on the cone: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = -0.074121644010-0.131801543493j   (|F(z)| = 31.54)
+  ω, one sign changed: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.002003551252+0.339943625982j   (|F(z)| = 2.501)
+  [numeric: 2 s, peak memory 330 MB]
