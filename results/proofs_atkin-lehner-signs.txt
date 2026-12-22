@@ -1,0 +1,17 @@
+# (236): N with two primes below 20,000 and three below 100,000, every m | N; Lemma P at the split primes below 20,000; (220) below 3,000
+d = 7: 1720 N, 3532 pairs (N, m); Lemma H at 3532, Lemma S at 3532 and 3532, Product at 3532, (236) at 3532; (233) at 854 of 854; Lemma P at 1126 of 1126 primes; (220): Piccolo at 102 and the quartic symbol at 102 of 102
+  controls: Lemma H with b′ = b at 0, μ̄ in (236) at 2541, Lemma P swapped at 560, (233) with κ alone at 418
+d = 11: 3446 N, 13398 pairs (N, m); Lemma H at 13398, Lemma S at 13398 and 13398, Product at 13398, (236) at 13398; (233) at 1719 of 1719; Lemma P at 1126 of 1126 primes; (220): Piccolo at 99 and the quartic symbol at 99 of 99
+  controls: Lemma H with b′ = b at 0, μ̄ in (236) at 8381, Lemma P swapped at 575, (233) with κ alone at 860
+d = 19: 3091 N, 11355 pairs (N, m); Lemma H at 11355, Lemma S at 11355 and 11355, Product at 11355, (236) at 11355; (233) at 1538 of 1538; Lemma P at 1117 of 1117 primes; (220): Piccolo at 103 and the quartic symbol at 103 of 103
+  controls: Lemma H with b′ = b at 0, μ̄ in (236) at 7112, Lemma P swapped at 584, (233) with κ alone at 769
+d = 43: 2313 N, 6757 pairs (N, m); Lemma H at 6757, Lemma S at 6757 and 6757, Product at 6757, (236) at 6757; (233) at 1153 of 1153; Lemma P at 1117 of 1117 primes; (220): Piccolo at 99 and the quartic symbol at 99 of 99
+  controls: Lemma H with b′ = b at 0, μ̄ in (236) at 4442, Lemma P swapped at 558, (233) with κ alone at 553
+d = 67: 1862 N, 4162 pairs (N, m); Lemma H at 4162, Lemma S at 4162 and 4162, Product at 4162, (236) at 4162; (233) at 921 of 921; Lemma P at 1118 of 1118 primes; (220): Piccolo at 109 and the quartic symbol at 109 of 109
+  controls: Lemma H with b′ = b at 0, μ̄ in (236) at 2940, Lemma P swapped at 570, (233) with κ alone at 431
+d = 163: 1300 N, 1672 pairs (N, m); Lemma H at 1672, Lemma S at 1672 and 1672, Product at 1672, (236) at 1672; (233) at 647 of 647; Lemma P at 1118 of 1118 primes; (220): Piccolo at 98 and the quartic symbol at 98 of 98
+  controls: Lemma H with b′ = b at 0, μ̄ in (236) at 1480, Lemma P swapped at 576, (233) with κ alone at 326
+# (249): 92 fundamental D above −300, N = pq ≡ 3 mod 4 below 600, both m
+(249): the class X′[𝔪] at 4722 of 4722 points; control X′[𝔪]⁻¹ at 1031
+# (250): 49 primes q ≡ 3 mod 4 below 500, N of one prime below 400 or two below 1,600
+(250): γ at 1716 of 1716 classes X = Y, (2λ/√D) = (b/N) at 1716, (u/q) = (u/N) at 1716; control λ₀ at 736
