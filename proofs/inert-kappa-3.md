@@ -135,6 +135,19 @@ So the data are consistent with: $`\kappa`$ is the governed part $`G`$ plus $`N_
 - **Data**: the counts above, the controls, and the share. The proofs use none of them.
 - **Not proved**: the share $`\tfrac12`$ of $`\kappa = 1`$; that $`N_{3@1}(g)`$ is equidistributed. The bits $`b`$ and $`\nu`$ are Frobenius or ray class bits, so the fit writes $`\kappa`$ as a sum of governed bits, of the symbols $`N_{3@1}, N_{3@2}`$ of one generator, and the generator is fixed by the governed bits $`b`$, $`\nu`$ and the signs.
 
+## Lean
+
+The files are in core Lean with no `sorry` and no `native_decide`. The rows are on [lean-ternary-2.md](../docs/lean-ternary-2.md). Each cited input enters as a named hypothesis of a structure, with a model in which all hypotheses hold and mutants that each break one.
+
+- **Theorem 1 and Proposition 2.** [InertKappaFormula.lean](../lean/ThetaLaws/Ternary/InertKappaFormula.lean) applies `corollary4` of [InertBaseSum.lean](../lean/ThetaLaws/Ternary/InertBaseSum.lean) at $`\alpha = g u`$, with every term a character of $`\alpha`$, the reduction of the symbols of $`g`$ and $`[H \notin 2E] = 1 + P_2`$, and derives $`\kappa = P_2 + [q \equiv 3 \bmod 4] + N_{3@1}(g) + N_{3@2}(g) + R_s(g) + R_2(g) + \Gamma`$ (`theorem1`), the case $`\zeta = 1`$ (`theorem1_zero`, `theorem1_gu`), and Proposition 2 (`prop2`).
+- **Theorem 2, steps (b) and (c).** [InertKappaPlane.lean](../lean/ThetaLaws/Ternary/InertKappaPlane.lean) proves that the orthogonal of an isotropic $`x \ne 0`$ in a nondegenerate plane over $`\mathbb F_2`$ is $`\{0, x\}`$ (`Plane.orth`), and from it and the finite check of step (c) that $`\zeta = 1`$ (`zeta_one`).
+- **Lemma 1 and Theorem 3.** [InertKappaZd.lean](../lean/ThetaLaws/Ternary/InertKappaZd.lean) takes $`Z_d`$ and $`Z_d^{\mathrm{ev}}`$ as finite lists and proves Lemma 1 (`lemma1_Z`, `lemma1_v`, `lemma1_ev`, `lemma1_pi`) and parts 1 and 2 of Theorem 3 (`thm3_even`, `thm3_odd`, `thm3_notadm`, `thm3_g2`). The model has the data of $`d = 43`$.
+- **Theorem 4.** [InertKappa19.lean](../lean/ThetaLaws/Ternary/InertKappa19.lean) proves the three parts (`thm4_1`, `thm4_2`, `thm4_3`), with $`\eta_0`$ and the symbol at $`w_2`$ as hypotheses.
+- **Theorems 3 (part 3) and 5.** [InertKappaCases.lean](../lean/ThetaLaws/Ternary/InertKappaCases.lean) proves the fit at the generator of each row (`two_fit`, `split_fit`, `nineteen_fit`) and joins the rows in `theorem5`, with a model for each case.
+- **Lemma 6.** [InertKappaSix.lean](../lean/ThetaLaws/Ternary/InertKappaSix.lean) proves $`\nu(\xi'') = [\beta \text{ nonsquare at } \mathfrak q_2]`$ from Hilbert reciprocity and the local values (`lemma6`).
+
+Not proved in Lean: the inputs of Corollary 4 at $`\alpha`$ (the structure `C4`, from which `corollary4` gives the identity), the valuation step that puts $`\zeta`$ in $`L(S_0, 2)`$, Lemma Q, the projection formula, and the finite checks of PARI ($`Z_d`$, $`\eta_0`$, the classes $`\beta`$, the symbols at $`w_2`$, $`h^+(F)`$). They are the hypotheses of the structures.
+
 ## Files
 
 | file | usage | time |
