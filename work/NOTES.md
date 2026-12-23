@@ -29,3 +29,5 @@
 - 2026-12-22 23:45:13 F at d=67 k=5; then d=43,163 zonly k=3,4,5; then C stats. ~12 min left.
 - 2026-12-22 23:52:19 F at d=43 k=5 next, then d=163 (3 runs), then C. make_report2.py ready
 - 2026-12-22 23:58:28 F at d=163 k=4,5 remaining; C stats then (~5 min). Found dim 6 occurs (16 sets d=43 k=4, a few at k=5), ellrank agrees.
+- 2026-12-23 00:06:33 F done; C stats running (last step). Then: assemble results, fill doc, write REPORT, lint, final git status
+- 2026-12-23 00:09:54 all main runs done and assembled; rerunning stats step (added conditional dim-4 expectation C(z,3)/8) -> /tmp/fin2/C_stats_new.txt; then replace, regenerate results/report/doc

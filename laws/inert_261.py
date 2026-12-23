@@ -41,6 +41,7 @@ usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_261.py 
 
 import argparse
 import itertools
+import math
 import random
 import time
 from fractions import Fraction
@@ -711,6 +712,12 @@ def stats_d(d, Qs, nsample, mc, ks):
             mean = sum(th) / len(th)
             jack[j] = (((len(th) - 1) / len(th)) * sum((x - mean) ** 2 for x in th)) ** 0.5
         cells = [f"{j}: {obs[j]:.3f} ± {jack[j]:.3f} (model {float(mod.get(j, 0)):.3f})" for j in keys]
+        if k == 3 and len(sets) == len(list(itertools.combinations([q for q in pool if q <= 200], 3))):
+            z = sum(1 for q in pool if q <= 200 and en.law((q,), 1)["v"] == 0)
+            n4 = sum(1 for x in dims.values() if x == 4)
+            npool = len({q for T in sets for q in T})
+            cells.append(f"dimension 4 needs φ = 0 at all three primes and C = 0: {z} of the {npool} primes have "
+                         f"φ_q(ξ_E) = 0, C({z}, 3) / 8 = {math.comb(z, 3) / 8:.1f} sets expected, {n4} observed")
         print(f"stats, d = {d}, k = {k}, a = {a}: {len(sets)} sets, dim Sel_2 (observed ± jackknife over primes, "
               f"model): "
               + "; ".join(cells), flush=True)
