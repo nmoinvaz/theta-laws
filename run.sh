@@ -223,6 +223,7 @@ uv run -q --with numpy --with sympy --with cypari2 python laws/inert_256.py 2>&1
 uv run -q --with numpy --with sympy --with cypari2 python laws/inert_257.py 2>&1 | grep -v "Warn\|stack" > results/inert_257.txt
 uv run -q --with numpy --with sympy --with cypari2 python laws/inert_258.py 2>&1 | grep -v "Warn\|stack" > results/inert_258.txt
 uv run -q --with numpy --with sympy --with cypari2 python laws/inert_259.py 2>&1 | grep -v "Warn\|stack" > results/inert_259.txt
+uv run -q --with numpy --with sympy --with cypari2 python laws/inert_259_kappa.py 2>&1 | grep -v "Warn\|stack" > results/inert_259_kappa.txt
 uv run -q --with numpy --with sympy --with cypari2 python laws/inert_260.py 2>&1 | grep -v "Warn\|stack" > results/inert_260.txt
 uv run -q --with numpy --with sympy --with cypari2 python laws/inert_256_q.py 2>&1 | grep -v "Warn\|stack" > results/inert_256_q.txt
 uv run -q --with numpy --with sympy --with cypari2 python laws/inert_256_kappa.py 2>&1 | grep -v "Warn\|stack" > results/inert_256_kappa.txt
