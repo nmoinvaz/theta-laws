@@ -12,6 +12,11 @@ import ThetaLaws.Congruences
 import ThetaLaws.Weights
 import ThetaLaws.TwoAdic
 import ThetaLaws.Ternary
+import ThetaLaws.Ternary.Inert256K
+import ThetaLaws.Ternary.Inert256Data
+import ThetaLaws.Ternary.Inert259B
+import ThetaLaws.Ternary.Inert259Tame
+import ThetaLaws.Ternary.Inert261B
 import ThetaLaws.Pairing
 import ThetaLaws.Integrality
 import ThetaLaws.Eta27
