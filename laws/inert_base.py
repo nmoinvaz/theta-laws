@@ -475,7 +475,8 @@ def predict(en, ctx, al, dval, hsel, mut=None):
         if mut != "no [H ∉ 2E] term":
             tot ^= ctx["lam"][t] * (1 - h["in2E"])
     if "dd" in ctx and mut not in ("no term at d",):
-        tot ^= d_term(pari, F, al, dval, ctx["dd"], ctx["dd"]["halves"][hsel[len(ctx["T"])]], ctx["lam_d"], mut)
+        hd = hsel[len(ctx["T"])] if len(hsel) > len(ctx["T"]) else 0
+        tot ^= d_term(pari, F, al, dval, ctx["dd"], ctx["dd"]["halves"][hd], ctx["lam_d"], mut)
     return tot
 
 
@@ -953,7 +954,7 @@ def algebra_part():
                 bad["control: d(c ∪ v') = c ∪ dv'"] += (mu(g) ^ mu(h) ^ mu(gh)) != dot(cc[g], act(g, dvp[h]))
     def rnd0():
         v = rnd()
-        return v if sum(v) % 2 == 0 else (v[0] ^ 1, v[1] ^ 1, v[2])
+        return v if sum(v) % 2 == 0 else (v[0] ^ 1, v[1], v[2])
 
     def qf(v):
         return (sum(v) // 2) % 2
