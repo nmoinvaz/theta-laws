@@ -1,4 +1,14 @@
-import ThetaLaws.Hex182
+import ThetaLaws.Fermat183Def
+import ThetaLaws.Fermat183E30
+import ThetaLaws.Fermat183E31
+import ThetaLaws.Fermat183E32
+import ThetaLaws.Fermat183E33
+import ThetaLaws.Fermat183Kap
+import ThetaLaws.Fermat183E90
+import ThetaLaws.Fermat183E91
+import ThetaLaws.Fermat183E92
+import ThetaLaws.Fermat183E93
+import ThetaLaws.Fermat183Mod
 
 /-!
 # Law (183): law (20) at squarefree `n`, the lines of `x³ + y³ = 1`
@@ -38,12 +48,6 @@ open ThetaLaws (ZW)
 open ThetaLaws.Hex182 (wpow bTwice)
 
 /-! ## Sixth roots and the rotation -/
-
-/-- the sixth root of unity `≡ a + bω (mod 3)`, and 0 when `3 ∣ N(a + bω)` -/
-def zeta (a b : Int) : ZW :=
-  if a % 3 = 1 ∧ b % 3 = 0 then ⟨1, 0⟩ else if a % 3 = 0 ∧ b % 3 = 1 then ⟨0, 1⟩
-  else if a % 3 = 2 ∧ b % 3 = 2 then ⟨-1, -1⟩ else if a % 3 = 2 ∧ b % 3 = 0 then ⟨-1, 0⟩
-  else if a % 3 = 0 ∧ b % 3 = 2 then ⟨0, -1⟩ else if a % 3 = 1 ∧ b % 3 = 1 then ⟨1, 1⟩ else ⟨0, 0⟩
 
 /-- **The class.** `ζ` is a unit, `≡ a + bω (mod 3)`, exactly when `3 ∤ a + b`, that is `3 ∤ N(a + bω)`. -/
 theorem zeta_class : (List.range 3).all (fun a => (List.range 3).all fun b =>
@@ -90,9 +94,6 @@ theorem line_class {m n1 x j k : Int} (hm : m % 3 = 1) (hn : n1 % 3 = 1) (hx : x
 
 /-! ## The expansion of `G_5` -/
 
-/-- `χ₋₃(n) = (n/3)` -/
-def chi (n : Int) : Int := if n % 3 = 1 then 1 else if n % 3 = 2 then -1 else 0
-
 /-- **Hecke's table for `G_5`.** `Σ_{j mod 3} ζ_{(j+2k)+kω} ω^{Mj} = √-3 χ(M + k)`, with `√-3 = 1 + 2ω`. -/
 theorem table3 : (List.range 3).all (fun k => (List.range 3).all fun M =>
     let k : Int := k
@@ -100,32 +101,30 @@ theorem table3 : (List.range 3).all (fun k => (List.range 3).all fun M =>
     [0, 1, 2].foldl (fun acc (j : Int) => acc + zeta (j + 2 * k) k * wpow (M * j)) (⟨0, 0⟩ : ZW) ==
       chi (M + k) • (⟨1, 2⟩ : ZW)) = true := by decide
 
-/-- `Σ_{km = N} g(k, m)` -/
-def dsum (g : Int → Int → Int) (N : Nat) : Int :=
-  (List.range (N + 1)).foldl (fun acc k => if k ≠ 0 ∧ N % k = 0 then acc + g k (N / k) else acc) 0
-
 /-- **The coefficients of `B`.** For `1 ≤ N ≤ 200`, `6 Σ_{km=N} χ(k + m)` is twice the coefficient of `B` at `N`,
 `-6r(N)` for `3 ∤ N` and `12r(N/3)` for `3 ∣ N`. -/
 theorem expansion3 : (List.range 200).all (fun N =>
-    6 * dsum (fun k m => chi (k + m)) (N + 1) == bTwice false (N + 1)) = true := by decide +kernel
+    6 * dsum (fun k m => chi (k + m)) (N + 1) == bTwice false (N + 1)) = true := by
+  rw [List.all_eq_true]
+  intro N hN
+  rw [List.mem_range] at hN
+  by_cases h0 : N < 50
+  · have := exp3_blk_0 (N - 0) (by omega)
+    rw [show 0 + (N - 0) = N by omega] at this
+    exact this
+  by_cases h1 : N < 100
+  · have := exp3_blk_1 (N - 50) (by omega)
+    rw [show 50 + (N - 50) = N by omega] at this
+    exact this
+  by_cases h2 : N < 150
+  · have := exp3_blk_2 (N - 100) (by omega)
+    rw [show 100 + (N - 100) = N by omega] at this
+    exact this
+  have := exp3_blk_3 (N - 150) (by omega)
+  rw [show 150 + (N - 150) = N by omega] at this
+  exact this
 
 /-! ## The expansion of `H(𝔟_u) - H(𝔟_{-u})` -/
-
-/-- `κ(β)` at `β = a + bω`: `ζ³ + 2ζ⁵` at `ζ = ζ_β` if `3 ∤ Nβ`, `√-3 (ζ³ + 2ζ⁵)` at `ζ = ζ_{β/√-3}` if
-`√-3 ∥ β`, and 0 if `3 ∣ β`; `β/√-3 = ((2b - a) + (b - 2a)ω)/3` -/
-def kappa (a b : Int) : ZW :=
-  let f := fun (z : ZW) => z * z * z + (2 : Int) • (z * z * z * z * z)
-  if (a + b) % 3 ≠ 0 then f (zeta a b)
-  else
-    let a' := (2 * b - a) / 3
-    let b' := (b - 2 * a) / 3
-    if (a' + b') % 3 = 0 then ⟨0, 0⟩ else (⟨1, 2⟩ : ZW) * f (zeta a' b')
-
-/-- the claimed `conj κ(m(j + kz₉))` at `j mod 9`: the inverse Fourier transform of `3√-3 f(k, M)` -/
-def kform (k j : Int) : ZW :=
-  if k % 3 ≠ 0 then
-    chi k • ((⟨1, 2⟩ : ZW) * ((⟨1, 0⟩ : ZW) + (if j % 3 = 0 then (2 : Int) • wpow (-(k * (j / 3))) else ⟨0, 0⟩)))
-  else (⟨1, 2⟩ : ZW) * (wpow (-j) - wpow (-2 * j))
 
 /-- **The table at every class mod 9.** For `m, n' ≡ 1, 4, 7 (mod 9)` and `x₉ ≡ 5 (mod 9)`,
 `β = mj + kn'x₉ + kn'ω` has `conj κ(β) = kform(k, j)` for `j, k mod 9`. Inverting over `j`, the Fourier
@@ -135,24 +134,30 @@ theorem kappa_table : [1, 4, 7].all (fun m => [1, 4, 7].all fun n1 =>
     (List.range 9).all fun k => (List.range 9).all fun j =>
       let k : Int := k
       let j : Int := j
-      ZW.conj (kappa (m * j + k * n1 * 5) (k * n1)) == kform k j) = true := by decide +kernel
-
-/-- `f(k, m)` of the table, at `k, m mod 9` -/
-def ftab (k m : Int) : Int :=
-  if k % 3 ≠ 0 then chi k * (3 * (if m % 9 = 0 then 1 else 0) + 2 * (if m % 3 = k % 3 then 1 else 0))
-  else if m % 3 = 0 ∧ m % 9 ≠ 0 then 3 * chi (m / 3) else 0
-
-/-- the number of `γ = a + bω ∈ ℤ[3ω]`, that is `3 ∣ b`, of norm `N`, for `N ≤ 216` -/
-def r3 (N : Nat) : Int :=
-  (List.range 35).foldl (fun acc (a : Nat) => (List.range 35).foldl (fun acc (b : Nat) =>
-    let a : Int := a - 17
-    let b : Int := b - 17
-    if a * a - a * b + b * b = N ∧ b % 3 = 0 then acc + 1 else acc) acc) 0
+      ZW.conj (kappa (m * j + k * n1 * 5) (k * n1)) == kform k j) = true :=
+  kappa_blk
 
 /-- **The coefficients of `Θ₃`.** For `1 ≤ N ≤ 200`, `Σ_{km=N} f(k, m)` is the number of `γ ∈ ℤ[3ω]` of norm
 `N`. -/
 theorem expansion9 : (List.range 200).all (fun N => dsum ftab (N + 1) == r3 (N + 1)) = true := by
-  decide +kernel
+  rw [List.all_eq_true]
+  intro N hN
+  rw [List.mem_range] at hN
+  by_cases h0 : N < 50
+  · have := exp9_blk_0 (N - 0) (by omega)
+    rw [show 0 + (N - 0) = N by omega] at this
+    exact this
+  by_cases h1 : N < 100
+  · have := exp9_blk_1 (N - 50) (by omega)
+    rw [show 50 + (N - 50) = N by omega] at this
+    exact this
+  by_cases h2 : N < 150
+  · have := exp9_blk_2 (N - 100) (by omega)
+    rw [show 100 + (N - 100) = N by omega] at this
+    exact this
+  have := exp9_blk_3 (N - 150) (by omega)
+  rw [show 150 + (N - 150) = N by omega] at this
+  exact this
 
 /-! ## The Poisson step -/
 
@@ -332,25 +337,13 @@ theorem phase_vartheta {m n1 h b K C D d t H : Int} (hC : b * b + 3 = 4 * (m * n
 
 /-! ## Models -/
 
-/-- the line of `u`: `m = ∏ p` over `p ∣ n` with `u ≢ 1 (mod p)`, `x ≡ 2 (mod 3)` with `u(x + W²) ≡ x + W`,
-`h` odd with `h(u - 1) ≡ u + 1`, and `x₉ ≡ 5 (mod 9)` with `x₉ ≡ x (mod m)`; then the hypotheses of the phases -/
-def lineOk (n : Nat) (ps : List Nat) (b W u : Nat) : Bool :=
-  let m := ps.foldl (fun acc p => if (u - 1) % p != 0 then acc * p else acc) 1
-  let n1 := n / m
-  let x := Hex181.first (3 * m) fun x => x % 3 == 2 && (((u : Int) * (x + W * W) - (x + W)) % m == 0)
-  let h := Hex181.first (2 * m) fun h => h % 2 == 1 && (((h : Int) * ((u : Int) - 1) - (u + 1)) % m == 0)
-  let x9 := Hex181.first (9 * m) fun y => y % 9 == 5 && (((y : Int) - x) % m == 0)
-  m % 6 == 1 && n1 % 6 == 1 && m * n1 == n && x < 3 * m && h < 2 * m && x9 < 9 * m && x9 % 9 == 5 &&
-    ((h : Int) * b - (2 * x - 1)) % m == 0 && ((h : Int) * b - (2 * x9 - 1)) % m == 0 &&
-    (2 * x - 1) % 3 == 0 && (2 * x9 - 1) % 9 == 0
-
 /-- **Models.** At `n = 7`, 13, 91 and 133, with `w₁ ≡ ω (mod π₁)` and `b' ≡ 3 (mod 6)`, `b' ≡ 2w₂ + 1 (mod n²)`:
 `n² ∣ (b'² + 3)/4`, `w₁² + w₁ + 1 ≡ 0` and `b' ≡ 2w₁ + 1 (mod n)`, and the hypotheses hold at every line. -/
 theorem models : ([(7, [7], 159, 2), (13, [13], 969, 3), (91, [7, 13], 6039, 16), (133, [7, 19], 56901, 121)] :
     List (Nat × List Nat × Nat × Nat)).all (fun (n, ps, b, W) =>
       b % 6 == 3 && (b * b + 3) % (4 * n * n) == 0 && (W * W + W + 1) % n == 0 &&
         ((b : Int) - 2 * W - 1) % n == 0 &&
-        (List.range n).all fun u => Nat.gcd (u + 1) n != 1 || lineOk n ps b W (u + 1)) = true := by
-  decide +kernel
+        (List.range n).all fun u => Nat.gcd (u + 1) n != 1 || lineOk n ps b W (u + 1)) = true :=
+  models_blk
 
 end ThetaLaws.Fermat183

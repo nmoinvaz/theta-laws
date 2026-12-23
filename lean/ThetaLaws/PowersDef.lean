@@ -29,6 +29,18 @@ def lineOk (N cm r : Nat) (B : Nat → Int) (key : Nat → Nat → Nat → Nat �
 def allLines (N cm r : Nat) (B : Nat → Int) (key : Nat → Nat → Nat → Nat → Int) : Bool :=
   (List.range N).all fun u => Nat.gcd (u + 1) N != 1 || lineOk N cm r B key (u + 1)
 
+/-- `allLines` at the unit `i + 1` -/
+def lineAt (N cm r : Nat) (B : Nat → Int) (key : Nat → Nat → Nat → Nat → Int) (i : Nat) : Bool :=
+  Nat.gcd (i + 1) N != 1 || lineOk N cm r B key (i + 1)
+
+theorem allLines_of {N cm r : Nat} {B : Nat → Int} {key : Nat → Nat → Nat → Nat → Int}
+    (h : ∀ i, i < N → lineAt N cm r B key i = true) : allLines N cm r B key = true := by
+  unfold allLines
+  rw [List.all_eq_true]
+  intro i hi
+  rw [List.mem_range] at hi
+  exact h i hi
+
 /-- `(d, N, b)` over the inert fields, `b` odd with `b² ≡ -d (mod 4N²)` -/
 def t177 : List (Nat × Nat × Nat) := [(11, 9, 31), (11, 27, 1003), (11, 25, 817), (19, 25, 691), (19, 49, 325),
   (43, 121, 23695)]
@@ -59,6 +71,19 @@ every line -/
 def ok183 (N b W y : Nat) : Bool :=
   b % 6 == 3 && (b * b + 3) % (4 * N * N) == 0 && W == (b - 1) / 2 % N && (W * W + W + 1) % N == 0 &&
     y == W * W % N && (List.range N).all fun u => Nat.gcd (u + 1) N != 1 || line183Ok N b y (u + 1)
+
+/-- `ok183` at the unit `i + 1` -/
+def line183At (N b y i : Nat) : Bool := Nat.gcd (i + 1) N != 1 || line183Ok N b y (i + 1)
+
+theorem ok183_of {N b W y : Nat}
+    (hp : (b % 6 == 3 && (b * b + 3) % (4 * N * N) == 0 && W == (b - 1) / 2 % N && (W * W + W + 1) % N == 0 &&
+      y == W * W % N) = true)
+    (h : ∀ i, i < N → line183At N b y i = true) : ok183 N b W y = true := by
+  unfold ok183
+  rw [hp, Bool.true_and, List.all_eq_true]
+  intro i hi
+  rw [List.mem_range] at hi
+  exact h i hi
 
 /-- the line set `{a + cθ : a(1 - u) ≡ cB(u) (mod N)}` and the lattice `mℤ + (A₀ + n'θ)ℤ` agree over a period -/
 def membersOk (N cm r : Nat) (B : Nat → Int) (u : Nat) : Bool :=

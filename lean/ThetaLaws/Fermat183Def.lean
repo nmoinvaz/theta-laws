@@ -54,6 +54,12 @@ def r3 (N : Nat) : Int :=
     let b : Int := b - 17
     if a * a - a * b + b * b = N ∧ b % 3 = 0 then acc + 1 else acc) acc) 0
 
+/-- the check of `expansion3` at `N = i + 1` -/
+def exp3Ok (i : Nat) : Bool := 6 * dsum (fun k m => chi (k + m)) (i + 1) == bTwice false (i + 1)
+
+/-- the check of `expansion9` at `N = i + 1` -/
+def exp9Ok (i : Nat) : Bool := dsum ftab (i + 1) == r3 (i + 1)
+
 /-- the line of `u`: `m = ∏ p` over `p ∣ n` with `u ≢ 1 (mod p)`, `x ≡ 2 (mod 3)` with `u(x + W²) ≡ x + W`,
 `h` odd with `h(u - 1) ≡ u + 1`, and `x₉ ≡ 5 (mod 9)` with `x₉ ≡ x (mod m)`; then the hypotheses of the phases -/
 def lineOk (n : Nat) (ps : List Nat) (b W u : Nat) : Bool :=

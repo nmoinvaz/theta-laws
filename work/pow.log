@@ -1,0 +1,11 @@
+ThetaLaws.PowersDef 1s :: leancheck: ThetaLaws.PowersDef exit 0, peak 0 MB|
+ThetaLaws.PowersMod177 9s :: leancheck: ThetaLaws.PowersMod177 exit 0, peak 876 MB|
+ThetaLaws.PowersMod178 18s :: leancheck: ThetaLaws.PowersMod178 exit 0, peak 1920 MB|
+ThetaLaws.PowersMod19A 8s :: leancheck: ThetaLaws.PowersMod19A exit 0, peak 1117 MB|
+ThetaLaws.PowersMod19B 13s :: leancheck: ThetaLaws.PowersMod19B exit 0, peak 1627 MB|
+ThetaLaws.PowersMod19C 13s :: leancheck: ThetaLaws.PowersMod19C exit 0, peak 1509 MB|
+ThetaLaws.Powers183A 9s :: leancheck: ThetaLaws.Powers183A exit 0, peak 1193 MB|
+ThetaLaws.Powers183B 14s :: leancheck: ThetaLaws.Powers183B exit 0, peak 1711 MB|
+ThetaLaws.Powers183C 13s :: leancheck: ThetaLaws.Powers183C exit 0, peak 1716 MB|
+ThetaLaws.PowersMem 30s :: leancheck: ThetaLaws.PowersMem exit 0, peak 2902 MB|
+ThetaLaws.Powers 17s :: leancheck: killed ThetaLaws.Powers at 4491 MB, over the cap of 4394 MB|

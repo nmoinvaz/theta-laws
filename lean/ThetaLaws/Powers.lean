@@ -5,6 +5,16 @@ import ThetaLaws.Sqrt2
 import ThetaLaws.Composite19
 import ThetaLaws.Hex182
 import ThetaLaws.Fermat183
+import ThetaLaws.PowersDef
+import ThetaLaws.PowersMod177
+import ThetaLaws.PowersMod178
+import ThetaLaws.PowersMod19A
+import ThetaLaws.PowersMod19B
+import ThetaLaws.PowersMod19C
+import ThetaLaws.Powers183A
+import ThetaLaws.Powers183B
+import ThetaLaws.Powers183C
+import ThetaLaws.PowersMem
 
 /-!
 # Law (180): the `L` lines of (19), (158), (177), (178), (181), (182) and (183) at every conductor built from split primes
@@ -431,67 +441,23 @@ theorem shape_fails {p m m' a A₀ v B R : Int} (hm : m = p * m') (hA : A₀ = p
 
 /-! ## Models -/
 
-/-- the first `x < k` with `p x`, or `k` -/
-def first (k : Nat) (p : Nat → Bool) : Nat := ((List.range k).find? p).getD k
-
-/-- `n'`, `m`, `v`, `A₀ = r + cm·k` with `k < m` and `A₀v + B(u) ≡ 0 (mod m)`, and `w ≡ v⁻¹ (mod m)` -/
-def recipe (N cm r : Nat) (B : Nat → Int) (u : Nat) : Nat × Nat × Nat × Nat × Nat :=
-  let n' := Nat.gcd (u - 1) N
-  let m := N / n'
-  let v := (u - 1) / n'
-  let a := r + cm * first m fun k => (((r + cm * k) * v : Int) + B u) % m == 0
-  let w := first m fun w => (v * w) % m == 1 % m
-  (n', m, v, a, w)
-
-/-- the recipe's hypotheses and the congruence `key` at the line of `u` -/
-def lineOk (N cm r : Nat) (B : Nat → Int) (key : Nat → Nat → Nat → Nat → Int) (u : Nat) : Bool :=
-  let (n', m, v, a, w) := recipe N cm r B u
-  n' * m == N && n' * v + 1 == u && a < r + cm * m && Nat.gcd v m == 1 && (v * w) % m == 1 % m && key n' m a w % m == 0
-
-/-- `lineOk` at every unit `u` mod `N` -/
-def allLines (N cm r : Nat) (B : Nat → Int) (key : Nat → Nat → Nat → Nat → Int) : Bool :=
-  (List.range N).all fun u => Nat.gcd (u + 1) N != 1 || lineOk N cm r B key (u + 1)
-
-/-- `(d, N, b)` over the inert fields, `b` odd with `b² ≡ -d (mod 4N²)` -/
-def t177 : List (Nat × Nat × Nat) := [(11, 9, 31), (11, 27, 1003), (11, 25, 817), (19, 25, 691), (19, 49, 325),
-  (43, 121, 23695)]
-
-/-- `(D, N, b)` over `ℚ(i)` (`D = 1`, `b` of both parities) and `ℚ(√-2)` (`D = 2`), `b² ≡ -D (mod N²)` -/
-def t178 : List (Nat × Nat) := [(25, 807), (25, 182), (125, 14557), (125, 30182), (169, 239), (169, 28800)]
-def t158 : List (Nat × Nat) := [(9, 103), (27, 1237), (81, 2695), (121, 1917)]
-
-/-- `(N, b, y)` over `ℚ(√-3)`, `b` odd with `b² ≡ -3 (mod 4N²)` and `y = (b - 1)/2 mod N` -/
-def t19 : List (Nat × Nat × Nat) := [(49, 2095, 18), (169, 15255, 22), (343, 165363, 18)]
-
-/-- `(N, b, b₃)` over `ℚ(√-3)` for (182): `b₃ ≡ 3 (mod 6)`, `b₃ ≡ b (mod N²)`, `ℓ = b₃/3` odd with
-`3ℓ² + 1 ≡ 0 (mod 4N²)` -/
-def t182 : List (Int × Int × Int) := [(49, 2095, 6897), (169, 15255, 15255), (343, 165363, 165363)]
-
 theorem roots182 : t182.all (fun (N, b, b3) => b3 % 6 == 3 && (b3 - b) % (N * N) == 0 && (b3 / 3) % 2 == 1 &&
     (3 * (b3 / 3) * (b3 / 3) + 1) % (4 * N * N) == 0) = true ∧
     t182.map (fun (N, b, _) => (N.toNat, b.toNat)) = t19.map (fun (N, b, _) => (N, b)) := by
   decide
 
-/-- the hypotheses of `class183`, `phase183` and `phase183v` at the line of `u`, with `A₉ ≡ A₀ (mod m)` and
-`A₉ ≡ 5n' (mod 9)` -/
-def line183Ok (N b y : Nat) (u : Nat) : Bool :=
-  let (n', m, v, a, w) := recipe N 3 2 (fun u => (u * y : Int) - y * y) u
-  let a9 := a + m * first 9 fun k => ((a + m * k : Int) - 5 * n') % 9 == 0
-  let h : Int := 2 * w + n'
-  n' * m == N && n' * v + 1 == u && a < 2 + 3 * m && Nat.gcd v m == 1 && (v * w) % m == 1 % m &&
-    m % 6 == 1 && n' % 6 == 1 && a % 3 == 2 && a9 < a + 9 * m &&
-    (h * b - (2 * a - n')) % m == 0 && ((2 * a9 : Int) - n') % 9 == 0 && (h * b - (2 * a9 - n')) % m == 0
-
-/-- at `N`, `b' ≡ 3 (mod 6)` with `b'² ≡ -3 (mod 4N²)`, `W = (b' - 1)/2 mod N`, `y = W² mod N`, and `line183Ok` at
-every line -/
-def ok183 (N b W y : Nat) : Bool :=
-  b % 6 == 3 && (b * b + 3) % (4 * N * N) == 0 && W == (b - 1) / 2 % N && (W * W + W + 1) % N == 0 &&
-    y == W * W % N && (List.range N).all fun u => Nat.gcd (u + 1) N != 1 || line183Ok N b y (u + 1)
-
 /-- **Models of (183).** At `N = 49`, 169 and 343, `b'` and `W` meet the conditions of (183), and the recipe meets the
 hypotheses of `class183`, `phase183` and `phase183v` at every line. -/
 theorem models183 : ok183 49 6897 18 30 = true ∧ ok183 169 15255 22 146 = true ∧ ok183 343 165363 18 324 = true :=
-  ⟨by decide +kernel, by decide +kernel, by decide +kernel⟩
+  ⟨ok183_49, ok183_169, ok183_of ok183_343_prefix (by
+    intro i hi
+    by_cases h : i < 172
+    · have := ok183_343_0 (i - 0) (by omega)
+      rw [show 0 + (i - 0) = i by omega] at this
+      exact this
+    · have := ok183_343_1 (i - 172) (by omega)
+      rw [show 172 + (i - 172) = i by omega] at this
+      exact this)⟩
 
 theorem roots : t177.all (fun (d, N, b) => b % 2 == 1 && (b * b + d) % (4 * N * N) == 0) = true ∧
     t178.all (fun (N, b) => (b * b + 1) % (N * N) == 0) = true ∧
@@ -510,14 +476,17 @@ theorem models :
       (fun n' _ a w => (a * b : Int) - 2 * (2 * w + n'))) = true ∧
     t19.all (fun (N, b, y) => allLines N 3 2 (fun u => (u * y : Int) - y * y)
       (fun n' _ a w => ((n' : Int) - 2 * a) * b + 3 * (2 * w + n'))) = true := by
-  decide +kernel
-
-/-- the line set `{a + cθ : a(1 - u) ≡ cB(u) (mod N)}` and the lattice `mℤ + (A₀ + n'θ)ℤ` agree over a period -/
-def membersOk (N cm r : Nat) (B : Nat → Int) (u : Nat) : Bool :=
-  let (n', m, _, a₀, _) := recipe N cm r B u
-  (List.range N).all fun a => (List.range N).all fun c =>
-    (((a : Int) * (1 - u) - c * B u) % N == 0) ==
-      (c % n' == 0 && ((a : Int) - (c / n' : Nat) * a₀) % m == 0)
+  refine ⟨models177_blk, models178_blk, models158_blk, ?_⟩
+  simp only [t19, List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true]
+  refine ⟨models19_49, models19_169, allLines_of ?_⟩
+  intro i hi
+  by_cases h : i < 172
+  · have := models19_343_0 (i - 0) (by omega)
+    rw [show 0 + (i - 0) = i by omega] at this
+    exact this
+  · have := models19_343_1 (i - 172) (by omega)
+    rw [show 172 + (i - 172) = i by omega] at this
+    exact this
 
 /-- **Members.** The line set is the lattice at every line of `N = 25` over `ℚ(i)` at `b` odd and even, of
 `N = 9` and 27 over `ℚ(√-2)`, and at the six lines of `N = 49` over `ℚ(√-3)` with `u ≡ 1 (mod 7)`, where
@@ -531,8 +500,8 @@ theorem members :
       membersOk 9 8 0 (fun u => (103 * (1 + u) : Nat)) (u + 1)) = true ∧
     (List.range 27).all (fun u => Nat.gcd (u + 1) 27 != 1 ||
       membersOk 27 8 0 (fun u => (1237 * (1 + u) : Nat)) (u + 1)) = true ∧
-    [8, 15, 22, 29, 36, 43].all (membersOk 49 3 2 (fun u => (u * 18 : Int) - 18 * 18)) = true := by
-  decide +kernel
+    [8, 15, 22, 29, 36, 43].all (membersOk 49 3 2 (fun u => (u * 18 : Int) - 18 * 18)) = true :=
+  members_blk
 
 /-- **The squarefree lattice fails.** At `u = p + 1` and `N = p²`, `n' = m = p`, and no `A₀ = px` in its class
 meets the line: over `ℚ(i)` at `N = 25`, over `ℚ(√-2)` at `N = 9` and over `ℚ(√-3)` at `N = 49`. -/

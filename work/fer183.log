@@ -1,0 +1,13 @@
+ThetaLaws.Fermat183Def 1s :: leancheck: ThetaLaws.Fermat183Def exit 0, peak 0 MB|
+ThetaLaws.Fermat183E30 14s :: leancheck: ThetaLaws.Fermat183E30 exit 0, peak 2074 MB|
+ThetaLaws.Fermat183E31 15s :: leancheck: ThetaLaws.Fermat183E31 exit 0, peak 2178 MB|
+ThetaLaws.Fermat183E32 16s :: leancheck: ThetaLaws.Fermat183E32 exit 0, peak 2234 MB|
+ThetaLaws.Fermat183E33 16s :: leancheck: ThetaLaws.Fermat183E33 exit 0, peak 2260 MB|
+ThetaLaws.Fermat183Kap 3s :: leancheck: ThetaLaws.Fermat183Kap exit 0, peak 672 MB|
+ThetaLaws.Fermat183E90 13s :: leancheck: ThetaLaws.Fermat183E90 exit 0, peak 1969 MB|
+ThetaLaws.Fermat183E91 14s :: leancheck: ThetaLaws.Fermat183E91 exit 0, peak 2071 MB|
+ThetaLaws.Fermat183E92 15s :: leancheck: ThetaLaws.Fermat183E92 exit 0, peak 2107 MB|
+ThetaLaws.Fermat183E93 17s :: leancheck: ThetaLaws.Fermat183E93 exit 0, peak 2161 MB|
+ThetaLaws.Fermat183Mod 19s :: leancheck: ThetaLaws.Fermat183Mod exit 0, peak 2373 MB|
+ThetaLaws.Fermat183 4s :: leancheck: ThetaLaws.Fermat183 exit 0, peak 604 MB|
+DONE

@@ -8,3 +8,6 @@
 - 19:47 Composite19 split built OK: P blocks 2457-2469MB 19s, Const 1625MB 12s, Composite19 557MB, Hex181 2465MB 25s. Next: Hex182 probes
 - 19:50 Hex182 split written (Def, Tab, Exp0-3 [50 N each], Van0-5, Mod); building -> work/hex182.log. Probes: table+hecke 773MB, exp 50N@top 2.2GB, van 50N 1.6GB, models 1.9GB
 - 19:52 Hex182 built OK (Exp 1.76-2.22GB, Van 0.58-1.59GB, Tab 772MB, Mod 1998MB, Hex182 563MB). Join pattern: rw [List.all_eq_true]; intro N hN; rw [List.mem_range] at hN; by_cases; exact (simp only failed to match)
+- 19:55 Fermat183 split written (Def, E30-33, E90-93, Kap, Mod); building -> work/fer183.log. Probes exp3/exp9 50N ~2.2GB (est), models 1.8GB(133)
+- 19:57 Fermat183 built OK (E3x 2074-2260MB, E9x 1969-2161, Kap 672, Mod 2373, Fermat183 604MB). Next Powers probes
+- 20:01 Powers split written (Def, Mod177[+158], Mod178, Mod19A/B/C, 183A/B/C, Mem); building -> work/pow.log
