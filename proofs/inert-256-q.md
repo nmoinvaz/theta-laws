@@ -56,7 +56,7 @@ Every input is a statement about $`d`$ alone, about a prime $`p`$ of the cell, o
 | Theorem K parts 1 to 3 | script | yes: Step 8 of [inert-256.md](inert-256.md) uses only H1 to H4 and the facts above; not used below |
 | Theorem K part 4, $`A = \kappa`$, $`b_1`$, $`b_2`$ | `ellrank` at 3 twists | $`A`$ is $`\kappa(q)`$ of the display above (Step 4), $`b_1 = \ell_2(-1)`$ ([inert-base.md](inert-base.md), Theorem 1), $`b_2 = \ell_2(-d)`$ (Step 3) |
 | Theorem K, $`b_3`$ | $`[v_{\mathfrak Q}(\alpha)\ \mathrm{odd}]`$ | yes, proved; it is 0 for $`g^\circ`$, as $`(g^\circ)`$ has no prime of degree 1 over $`q`$ |
-| $`P_E`$ reduces to an affine point mod $`q`$ (the alignment of Step 4 of [inert-base.md](inert-base.md) divides by $`2Y_H`$ and uses $`X_{H}`$) | not stated | yes: the denominator of $`x(P_E)`$ is 1, 1, 4, 4, 1 at $`d = 19, 163, 11, 43, 67`$ (the point $`x = 0`$ at 19), a power of 2. At $`q \equiv 3 \bmod 4`$ with $`P_E \bmod q`$ a 2-torsion point the residues do not decide and the alignment is not needed (below) |
+| $`P_E`$ reduces to an affine point mod $`q`$ (the alignment of Step 4 of [inert-base.md](inert-base.md) divides by $`2Y_H`$ and uses $`X_{H}`$) | not stated | yes: $`x(P_E) = 5/4, 0, 41/4, 201/4, 850`$ at $`d = 11, 19, 43, 67, 163`$ in the minimal model, so the denominator is a power of 2. At $`q \equiv 3 \bmod 4`$ with $`P_E \bmod q`$ a 2-torsion point the residues do not decide and the alignment is not needed (below) |
 | $`q = 3`$, where the short model is degenerate | not stated | not eligible at $`d = 19, 43, 67, 163`$ ($`E(\mathbb F_3) \cong \mathbb Z/4`$, $`P_E \notin 2E(\mathbb F_3)`$), split at 11 |
 | $`h(F) = 1`$, $`h^+(F)`$, $`Z_d`$, $`\eta_0`$, $`\beta`$, the lines at 2 and $`d`$, the types at 2 | script | per $`d`$ ([inert-kappa-2.md](inert-kappa-2.md), [inert-kappa-3.md](inert-kappa-3.md), [inert-h6.md](inert-h6.md)); these are the only finite computations that stay |
 | the real period and BSD terms of the corollary | per $`d`$ | yes: [inert-256.md](inert-256.md), "The corollary", does not use $`q`$ except $`c_q = 2`$ |
@@ -91,7 +91,7 @@ For $`D = -m`$ the class of $`D`$ is $`(-q) \cdot n`$ up to squares at 2 and at 
 \ell_2^\alpha(D) = \ell_2^\alpha(-q) + [n \equiv 3 \bmod 4]\, \ell_2^\alpha(-1) + [n \equiv \pm 3 \bmod 8]\, \ell_2^\alpha(5) ,
 ```
 
-as $`n \equiv 7, 5, 3 \bmod 8`$ are $`-1, 5, -5 \cdot (-1) \cdot (-1) \ldots`$ in $`\mathbb Q_2^\times / \square`$ in that order; the three classes $`3, 5, 7`$ are $`-1 \cdot 5`$, $`5`$, $`-1`$. And $`(D, \alpha)_{\mathfrak Q_1} (D, \alpha)_{\mathfrak Q_2} = (-q, \alpha)_{\mathfrak Q_1} (-q, \alpha)_{\mathfrak Q_2} \cdot (n, \alpha)_{\mathfrak Q_1} (n, \alpha)_{\mathfrak Q_2}$. $`n`$ is a unit of $`\mathbb Z_q`$, a square in $`\mathbb Q_{q^2}`$, so the second factor at $`\mathfrak Q_2`$ is 1, and at $`\mathfrak Q_1`$ it is $`(n/q)^{v_{\mathfrak Q_1}(\alpha)}`$.
+as $`n \equiv 3, 5, 7 \bmod 8`$ are $`(-1) \cdot 5`$, $`5`$, $`-1`$ in $`\mathbb Q_2^\times / \square`$. And $`(D, \alpha)_{\mathfrak Q_1} (D, \alpha)_{\mathfrak Q_2} = (-q, \alpha)_{\mathfrak Q_1} (-q, \alpha)_{\mathfrak Q_2} \cdot (n, \alpha)_{\mathfrak Q_1} (n, \alpha)_{\mathfrak Q_2}$. $`n`$ is a unit of $`\mathbb Z_q`$, a square in $`\mathbb Q_{q^2}`$, so the second factor at $`\mathfrak Q_2`$ is 1, and at $`\mathfrak Q_1`$ it is $`(n/q)^{v_{\mathfrak Q_1}(\alpha)}`$.
 
 ## Step 3: the generator $`\alpha^*`$ and the constant
 
@@ -115,7 +115,7 @@ By Step 1, $`t(D) = \kappa + n_{\mathcal S}(m)`$ with $`\mathcal S = \mathcal S_
 
 ## Step 4: $`\kappa`$ in terms of the symbols of $`g^\circ`$
 
-Put $`\alpha = g^\circ`$ in $`B`$ at $`D = -q`$. Then $`u = u^*`$ has $`\sum_{p \mid n}`$ over the empty set, so the three local moves add to 0 and $`\kappa = B_{g^\circ}(-q)`$:
+At $`n = 1`$ the sum of Step 2 is empty, so $`B_{\alpha u}(-q^*) = B_\alpha(-q^*)`$ for $`u \in \{-1, 2\}`$ and $`\kappa = B_{g^\circ}(-q^*)`$ ($`D = -q^*`$ has the class of $`-q`$ at 2 and $`q`$):
 
 ```math
 \kappa = \ell_2^{g^\circ}(-q) + 0 + \bigl[(-q, g^\circ)_{\mathfrak Q_1} (-q, g^\circ)_{\mathfrak Q_2} = -1\bigr] + 1 + P_2 .
@@ -129,7 +129,7 @@ $`g^\circ`$ is a unit at $`\mathfrak Q_1`$ and $`\mathfrak Q_2`$ and $`-q`$ is a
 
 which is Theorem 1 in the form of Theorem 5 of [inert-kappa-3.md](inert-kappa-3.md) (with $`R_s = 0`$). This page proves it from $`B`$ directly, so that the same formula gives $`\alpha^*`$.
 
-**Alignment.** $`N_{3@1}(g^\circ) + N_{3@2}(g^\circ)`$ depends on which of the four labelings of the primes over $`q`$ is used only through the pair $`(\mathfrak Q_1', \mathfrak Q_2)`$ against $`(\mathfrak Q_1, \mathfrak Q_2')`$ ($`\sigma`$ exchanges the two pairs and $`g^\circ \mapsto \sigma g^\circ`$) and through the choice of $`\mathfrak Q_1`$ against $`\mathfrak Q_1'`$ for a fixed $`\mathfrak Q_2`$. The second changes the value by $`[q \equiv 1 \bmod 4]`$ and the first not at all. So at $`q \equiv 3 \bmod 4`$ no alignment is needed, and at $`q \equiv 1 \bmod 4`$ the residues of $`H`$ decide it ($`P_E \bmod q`$ is then not a 2-torsion point, as $`T_1 \notin 2E(\mathbb F_q)`$).
+**Alignment.** For an admissible $`\alpha`$ with $`N_{F/L}(\alpha) \equiv \xi'`$, $`(D, \alpha)_{\mathfrak Q_1} (D, \alpha)_{\mathfrak Q_1'} = (D, \xi')_{\mathfrak q_1}`$ and $`(D, \alpha)_{\mathfrak Q_2} (D, \alpha)_{\mathfrak Q_2'} = (D, \xi')_{\mathfrak q_2}`$, by the projection formula, and by Lemma Q of [inert-base.md](inert-base.md) both are $`-1`$ exactly where $`q \equiv 1 \bmod 4`$. So at $`q \equiv 3 \bmod 4`$ every pair of one prime of each degree gives the same $`B_\alpha`$ and the alignment is not needed, and at $`q \equiv 1 \bmod 4`$ exchanging one prime changes it and exchanging both does not. There $`P_E \bmod q`$ is not a 2-torsion point ($`T_1 \notin 2E(\mathbb F_q)`$), so the residues of $`H`$ decide the pair. Where it is not needed, $`\mathfrak Q_2'`$ of the table is either prime of degree 2: the proofs of Theorem 5 of [inert-kappa-3.md](inert-kappa-3.md) use only that $`\mathfrak Q_2'`$ has degree 2, and the labeling chooses the pair at which the symbols of $`g^\circ`$ are read.
 
 ## Step 5: $`\mathcal S_q`$ and $`\kappa`$ do not depend on the choices
 

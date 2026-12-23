@@ -14,5 +14,11 @@ for d in 11 19 43 67 163; do
   run ${=py} --d $d --first 30 --lo 200 --near 10000 --nnear 10 --nmax 300 --mmax 2000000 --workers 3 --units 2
 done
 for d in 11 19 43 67 163; do
-  run ${=py} --d $d --first 20 --lo 2 --qmax 200 --nnear 0 --nmax 2000 --mmax 500000 --workers 3 --units 1
+  run ${=py} --d $d --first 20 --lo 2 --qmax 200 --nnear 0 --nmax 1000000 --mmax 500000 --workers 3 --units 1
+done
+for d in 11 19 43 67 163; do
+  run ${=py} --d $d --first 0 --near 100000 --nnear 6 --nmax 12 --mmax 6000000 --workers 3 --units 2
+done
+for d in 11 19 43 67 163; do
+  run ${=py} --d $d --first 0 --near 1000000 --nnear 4 --nmax 1 --mmax 8000000 --workers 3 --units 2
 done

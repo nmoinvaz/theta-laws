@@ -1,1 +1,27 @@
 ## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 11 --first 30 --lo 200 --near 10000 --nnear 10 --nmax 300 --mmax 2000000 --workers 3 --units 2
+Traceback (most recent call last):
+  File "/home/sprite/w51/laws/inert_256_every_q.py", line 333, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/w51/laws/inert_256_every_q.py", line 328, in main
+    c, rows, wall = run(d, a)
+                    ~~~^^^^^^
+  File "/home/sprite/w51/laws/inert_256_every_q.py", line 241, in run
+    assert "error" not in r, r["error"]
+           ^^^^^^^^^^^^^^^^
+AssertionError: q = 10163 Traceback (most recent call last):
+  File "/home/sprite/w51/laws/inert_256_every_q.py", line 174, in pair_job
+    return pair_run(args)
+  File "/home/sprite/w51/laws/inert_256_every_q.py", line 205, in pair_run
+    r1, rr2, s, fb = twist_rank(pari, c["en"].E, c["er"], m)
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w51/laws/inert_256_q.py", line 76, in twist_rank
+    r = pari.ellrank([er, T])
+  File "cypari2/auto_instance.pxi", line 11885, in cypari2.pari_instance.Pari_auto.ellrank
+  File "cypari2/handle_error.pyx", line 218, in cypari2.handle_error._pari_err_handle
+cypari2.handle_error.PariError: the PARI stack overflows (current size: 2000000000; maximum size: 2000003072)
+
+wall 178 s total
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 19 --first 30 --lo 200 --near 10000 --nnear 10 --nmax 300 --mmax 2000000 --workers 3 --units 2
+/.sprite/languages/python/pyenv/versions/3.13.17/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-hbnkg6rr', '/mp-0w0g83pi', '/mp-kegdkta0', '/mp-lalsaw31', '/mp-syi4bnv9', '/mp-4_ewl1hh'}
+  warnings.warn(

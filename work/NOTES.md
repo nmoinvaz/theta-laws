@@ -11,3 +11,8 @@
 - 19:41Z BT arXiv:2506.03465 read (pypdf in ~/dl/bt-2506-03465): Thm 1.1 (Sec 1): E/K CM, any prime p, corank_Zp Sel_p^inf(E/K)=0 => ord_{s=1}L=0; E over Q ok. Key math: formula (star) from base Cor 4 holds for ANY admissible alpha; alpha*=g°(-1)^b1 2^b2 gives constant bracket via (u*,-1)_2=b1 [(2,-1)=1,(-1,-1)=-1], (u*,5)_2=b2 [(-1,5)=1,(2,5)=-1]; b3=0 as g° unit at deg-1 primes.
 - 19:48Z script works at d=11,19,163 small; fixes: mmax (stack overflow in ellrank at big m), allocatemem 2e9 in workers, controls assert only if tw>=100. Next: timing run at d=43,67,163 then full runs, then page draft work/inert-256-q.md
 - 19:49Z started work/run_all.sh (writes results/inert_256_every_q.txt; 10 commands)
+- 19:52Z wrote proofs/inert-256-q.md draft (RESULTS placeholder); run_all.sh running (d=11 block first)
+19:52Z done: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 11 --first 30 --lo 200 --near 10000 --nnear 10 --nmax 300 --mmax 2000000 --workers 3 --units 2
+- 19:55Z restarted run_all.sh (20 commands: big 30+10, small q<=200 (5805-type counts), near 1e5, near 1e6)
+- 19:55Z edited last bullet of inert-256.md (link to inert-256-q.md)
+19:58Z done: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 11 --first 30 --lo 200 --near 10000 --nnear 10 --nmax 300 --mmax 2000000 --workers 3 --units 2

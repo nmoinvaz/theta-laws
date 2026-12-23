@@ -32,6 +32,7 @@ import time
 from collections import Counter
 from multiprocessing import get_context
 
+import cypari2
 import numpy as np
 
 import inert_262 as Q
@@ -43,6 +44,7 @@ from inert_256_q import twist_rank
 from inert_257 import inert_primes
 
 _c = {}
+EXPECT48 = {11: 9, 19: 9, 43: 10, 67: 7, 163: 13}
 
 
 def winit(d):
@@ -164,6 +166,10 @@ def count(S, n):
     return sum(1 for p in S if n % p == 0)
 
 
+def bits(r):
+    return tuple(r[k] for k in ("b1", "b2", "N1", "N2", "R2"))
+
+
 def pair_job(args):
     try:
         return pair_run(args)
@@ -179,7 +185,8 @@ def pair_run(args):
     res = predict(c, q)
     fam, cell = family(pari, c["en"].E, d, q, min(4 * q * nmax, mmax))
     fam = {m: n for m, n in fam.items() if n <= nmax}
-    primes = sorted(p for p in cell if p <= nmax)
+    top = max(fam.values())
+    primes = sorted(p for p in cell if p <= top)
     t1 = time.perf_counter()
     S = s_set(c, res["astar"], primes)
     S_g = s_set(c, res["g"], primes)
@@ -190,13 +197,20 @@ def pair_run(args):
         e = rng.choice(c["upos"])
         r2 = predict(c, q, unit=e, choice=rng.randrange(12))
         S2 = s_set(c, r2["astar"], primes)
-        res["units"].append(dict(e=e, kappa=r2["kappa"], same_S=S2 == S, b=(r2["b1"], r2["b2"]),
-                                 g_changed=r2["g"] != res["g"]))
+        res["units"].append(dict(e=e, kappa=r2["kappa"], same_S=S2 == S, g_changed=r2["g"] != res["g"],
+                                 bits_changed=bits(r2) != bits(res)))
     if ell:
         ranks = {}
         for m in sorted(fam):
             t1 = time.perf_counter()
-            r1, rr2, s, fb = twist_rank(pari, c["en"].E, c["er"], m)
+            try:
+                r1, rr2, s, fb = twist_rank(pari, c["en"].E, c["er"], m)
+            except cypari2.PariError as e:
+                if "stack overflows" not in str(e):
+                    raise
+                pari.allocatemem(2 * 10 ** 9)
+                res["retries"] = res.get("retries", 0) + 1
+                r1, rr2, s, fb = twist_rank(pari, c["en"].E, c["er"], m)
             res.setdefault("rank_secs", []).append((m, time.perf_counter() - t1))
             ranks[m] = (rr2, s, fb)
         res["ranks"] = ranks
@@ -208,9 +222,20 @@ def pair_run(args):
 def candidates(d, lo, first, near, nnear, qmax=10 ** 9):
     c = _c
     qs = inert_primes(c["pari"], d, max(20000, 2 * near))
-    first_q = [q for q in qs if lo < q <= qmax and KK.eligible(c, q)][:first]
-    near_q = [q for q in qs if q >= near and KK.eligible(c, q)][:nnear]
-    return first_q + near_q
+    out = []
+    for q in qs:
+        if len(out) >= first or q > qmax:
+            break
+        if q > lo and KK.eligible(c, q):
+            out.append(q)
+    k = 0
+    for q in qs:
+        if k >= nnear:
+            break
+        if q >= near and KK.eligible(c, q):
+            out.append(q)
+            k += 1
+    return out
 
 
 def run(d, a):
@@ -230,7 +255,9 @@ def report(d, rows, a, wall, ell):
     tw = fails = f_alpha = f_one = f_other = 0
     s2 = fb = sel = 0
     ctl_alpha_pairs = 0
-    unit_bad = unit_n = unit_g = 0
+    unit_bad = unit_n = unit_g = unit_b = 0
+    ell_secs = []
+    retries = 0
     t_pred = []
     print(f"d = {d}: {len(rows)} eligible q, n <= {a.nmax}, m <= {a.mmax}, wall {wall:.0f} s")
     print("   q   q%8  kappa b1 b2  P2 N1 N2 R2  twists  s=2  fail  |S|  t_local(s)")
@@ -267,19 +294,26 @@ def report(d, rows, a, wall, ell):
             unit_n += 1
             unit_bad += not (u["same_S"] and u["kappa"] == r["kappa"])
             unit_g += u["g_changed"]
+            unit_b += u["bits_changed"]
         s2q = sum(1 for m in r["fam"] if ell and r["ranks"][m][1] == 2)
+        ell_secs += [t for _, t in r.get("rank_secs", [])]
+        retries += r.get("retries", 0)
         print(f"{r['q']:6d} {r['q'] % 8:3d} {r['kappa']:5d} {r['b1']:3d}{r['b2']:3d}  {r['P2']:2d} {r['N1']:2d} "
               f"{r['N2']:2d} {r['R2']:2d}  {len(pairs):6d} {s2q:4d} {bad:5d} {len(S):4d}  {r['secs']:.3f}")
     print(f"  twists {tw}; failures of the law {fails}; r2 + s = 2 at {sel}; s = 2 at {s2}; ellrank direct call "
-          f"(PARI bug) at {fb}")
-    print(f"  prediction from local data: mean {np.mean(t_pred):.3f} s, max {np.max(t_pred):.3f} s per q")
+          f"(PARI bug) at {fb}; stack overflow retried after allocatemem at {retries}")
+    print(f"  prediction from local data: mean {np.mean(t_pred):.3f} s, max {np.max(t_pred):.3f} s per q"
+          + (f"; ellrank: mean {np.mean(ell_secs):.3f} s, max {np.max(ell_secs):.3f} s per twist" if ell_secs else ""))
     print(f"  controls, failures of the twists: alpha in place of alpha* {f_alpha} ({ctl_alpha_pairs} q with S(alpha) "
           f"!= S(alpha*)); 1 - kappa {f_one}; kappa and S of the next q {f_other}")
     if a.units:
-        print(f"  other generators g_0 * eps (eps totally positive unit, {unit_n} generators, {unit_g} different "
-              f"from g): kappa and S_q unchanged at {unit_n - unit_bad} of {unit_n}")
+        print(f"  other generators g_0 * eps (eps totally positive unit, other eta_0 or W_a W_b, other beta; {unit_n} "
+              f"generators, {unit_g} different from g, {unit_b} with some of b_1, b_2, N_3@1, N_3@2, R_2 different): "
+              f"kappa and S_q unchanged at {unit_n - unit_bad} of {unit_n}")
     print(f"  q with undecided alignment (P_E mod q a 2-torsion point, q = 3 mod 4): "
           f"{kinds.get((True,), 0)}", flush=True)
+    if a.qmax == 200 and a.lo == 2:
+        assert len(rows) == EXPECT48[d], (d, len(rows))
     assert fails == 0 or not ell
     assert unit_bad == 0
     if ell:
