@@ -23,6 +23,8 @@ import ThetaLaws.Ternary.Inert261Gen
 import ThetaLaws.Ternary.Inert261Join
 import ThetaLaws.Ternary.Inert261Dim
 import ThetaLaws.Ternary.Inert261Rank
+import ThetaLaws.Ternary.Inert261Row
+import ThetaLaws.Ternary.InertBaseG
 import ThetaLaws.Ternary.Inert262Affine
 import ThetaLaws.Ternary.Inert262Inst259
 import ThetaLaws.Ternary.Inert262Lemma2
@@ -31,6 +33,10 @@ import ThetaLaws.Ternary.Inert262Lemma2Basis
 import ThetaLaws.Ternary.InertLocal2S4
 import ThetaLaws.Ternary.InertLocal2Words
 import ThetaLaws.Ternary.InertLocal2Mod8
+import ThetaLaws.Congruences.GaussHensel
+import ThetaLaws.Congruences.QuarticElem
+import ThetaLaws.Congruences.QuarticElemJoin
+import ThetaLaws.PsiClasses
 import ThetaLaws.Pairing
 import ThetaLaws.Integrality
 import ThetaLaws.Integrality.IntegralAtEveryPrime

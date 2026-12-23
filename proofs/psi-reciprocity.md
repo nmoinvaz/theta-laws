@@ -35,3 +35,7 @@ H(\alpha, \beta) = (N\alpha, N\beta)_{\mathbb Q_2}\, S(\alpha)^{\chi(\beta)}\, S
 At primes $`\equiv 1 \pmod 4`$ the two agree at $`d = 7`$ but not where 2 is inert: there they agree at 123 of the 188 primes below 1,000. So the normalization of (230) is not multiplicative, while $`(\sqrt{-d}/\mathfrak n)\, \psi(\mathfrak n)`$ is, and the product of the normalized generators fails in (231).
 
 The general law in imaginary quadratic fields, for elements $`\equiv 1 \pmod 4`$, is classical; [arXiv 1711.10557](https://arxiv.org/pdf/1711.10557) quotes it from [Lemmermeyer](https://doi.org/10.1007/978-3-662-12893-0). (232) is its form for the generators that $`E`$ fixes, which are normalized at $`\sqrt{-d}`$ rather than at 2, so the 2-adic factors become the symbols of $`\sqrt{-d}`$.
+
+## Lean
+
+- Step 3 is proved in core Lean at every precision ([PsiClasses.lean](../lean/ThetaLaws/PsiClasses.lean)): a unit $`\equiv 1 \pmod 8`$ is a square mod $`2^N`$ for every $`N`$ in $`\mathbb Z_2`$ and in $`\mathbb Z_2[\omega]`$, $`\omega = (1 + \sqrt 5)/2`$, by a Hensel step that holds in any commutative ring. For units $`x, y`$, $`xy`$ is a square exactly when its residue mod 8 is a square residue. $`V`$ has 4 classes at $`\mathbb Z_2`$, so 16 at $`d = 7`$, and 8 where 2 is inert: of the 48 residues of units mod 8 in $`\mathbb Z[\omega]`$, 6 are squares, and 8 residues are pairwise inequivalent and cover. Hilbert's reciprocity and the check of Step 4 are not in Lean.

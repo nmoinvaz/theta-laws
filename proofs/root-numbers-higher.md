@@ -102,3 +102,6 @@ All 414,305,280 cases hold, with output in [proofs_root-numbers-sextic.txt](../r
 
 These imply $`A(u, X)\Lambda = 1`$ at every $`D`$, by induction on the number of primes. Adding $`\pi`$ with exponent $`e`$ takes $`X`$ to $`X x^e`$. At odd $`e`$ it multiplies $`\Lambda`$ by $`\lambda(x) \prod_{e_j \text{ odd}} H(\pi_j, \pi) = \lambda(x)\, H(X, x)`$, as $`X`$ is the product of the odd-exponent $`\pi_j`$ times a square. At even $`e`$, $`\Lambda`$ is unchanged. So (130) is proved.
 
+## Lean
+
+- Neukirch II (5.5) for Proposition Q, that $`1 + 32\mathcal O`$ consists of fourth powers in $`\mathbb Z_2[i]`$, is proved in core Lean at every $`N`$ ([GaussHensel.lean](../lean/ThetaLaws/Congruences/GaussHensel.lean)): each $`u \equiv 1 \pmod{32}`$ in $`\mathbb Z[i]`$ has a $`z \equiv 1 \pmod 8`$ with $`z^4 \equiv u \pmod{2^N}`$, by a Hensel step that gains one bit of precision, an identity in any commutative ring. [QuarticElem.lean](../lean/ThetaLaws/Congruences/QuarticElem.lean) uses it for the classes mod 32 of the quartic symbol: a bimultiplicative pairing on elements that is locally constant depends on $`y`$ only mod 32. [QuarticElemJoin.lean](../lean/ThetaLaws/Congruences/QuarticElemJoin.lean) builds the class symbol of `law127_finite` from such a pairing and applies it. The pairing on elements, with PARI's values, stays a hypothesis.
