@@ -79,7 +79,24 @@ DATA
 
 ## What this does to the laws
 
-CONSEQUENCE
+H6 was the one hypothesis of (256), (259) and (262) that was a finite check at each set and had no proof for a general set: it is Step 6 of [inert-256.md](inert-256.md) and the first item of "Not done" on [inert-262.md](inert-262.md). The others are proved on their pages for every set: H1 to H4 by arithmetic, H5 as Lemma 1 of (262), and the group $`G_T`$ by (257), (258) and (261). With the theorem above:
+
+| law | holds at every | data per set |
+|---|---|---|
+| (256) | inert $`q`$ with $`P_E \in 2E(\mathbb F_q)`$ | $`\alpha`$; $`s`$ at three twists |
+| (259) | pair of inert $`q_1, q_2`$ with $`r \ge 2`$ | $`\alpha_{ij}`$; three base matrices |
+| (262) | triple of inert $`q_1, q_2, q_3`$ with $`r \ge 2`$ | $`\alpha_{ij}`$; three base matrices |
+
+- **(256).** By (257) $`\mathrm{Sel}_2(E^{(D)}) = G_q`$ has rank 2 for every $`D`$ of the family exactly where $`P_E \in 2E(\mathbb F_q)`$, at every inert $`q`$. An admissible $`\alpha`$ exists with $`\xi = \xi_E`$ and $`\xi'`$ as in the table above. Steps 2 to 5 and Step 8 of (256) use H1 to H4, H5, the facts of Step 1 and an admissible $`\alpha`$. So Theorem K holds at every such $`q`$: the values of $`s`$ at the three twists $`(n \bmod 8, (n/q)) = (1, +), (7, +), (5, +)`$ give $`A = \kappa`$, $`b_1`$, $`b_2`$, the parity of $`v_{\mathfrak Q}(\alpha)`$ gives $`b_3`$, and with $`\alpha^* = \alpha u^*`$ the law $`[s = 2] \equiv \kappa + n_{\mathcal S}(m)`$ holds on the whole family.
+- **(259), (262).** H6 holds at every entry of every such set. By the statements of Theorems A and B and Proposition C on those pages, $`M_c(i, j) = A + b_1 x_1 + a_2 x_2 + \sum_t a_{q_t} x_{2+t}`$ with $`a_{q_t} = [v_{\mathfrak Q}(\alpha) \text{ odd}] + \tau_t`$, and $`s(n) = \mathrm{rank}(M + \sum_{p \mid n} N'_p)`$. The same holds for every $`k \ge 1`$ by the Theorem ($`k`$) of (262), at every set with $`r \ge 2`$.
+
+An admissible $`\alpha`$ is an element of $`F_\xi(S, 2)`$, with even valuation outside $`S`$, which is all that Step 5 of (255) needs: $`F_\xi(\sqrt\alpha)/F_\xi`$ unramified outside $`S`$. Where $`\mathrm{Cl}_S(F_\xi)[2] \ne 0`$ it may not be supported on $`S`$ (the column "needs class part" below), and (256) takes the support for $`S`$-units.
+
+**The data still needed per set, and nothing else.**
+
+- $`G_T`$ and $`r`$, from the local data of (261). No `ellrank`.
+- For each plane, $`\xi \in \ker\nu`$ and $`\alpha`$: linear algebra over $`\mathbb F_2`$ on the norms of a basis of $`F_\xi(S, 2)`$, checked exactly. Its existence is the theorem. A closed form in $`T`$ is not known.
+- The three base matrices $`M_c`$ at $`x = 0, e_1, e_2`$, from `ellrank`. They are not computed from local data: $`A`$, $`b_1`$ and, where $`\xi`$ is not trivial at 2, $`a_2`$ stay data.
 
 ## What the proof rests on
 

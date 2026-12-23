@@ -77,12 +77,18 @@ def symbols_at(pari, L, Lpol, a, b, places):
     return [int(pari.nfhilbert(L, a, b, pr)) for pr in places] + [real_symbol(pari, Lpol, a, b)]
 
 
+_CERT = {}
+
+
 def certify(pari, F, secs):
-    """True if bnfcertify(F) ends in `secs` seconds, None if not"""
-    try:
-        return int(pari("(F, s) -> alarm(s, bnfcertify(F))")(F, secs)) == 1
-    except AlarmInterrupt:
-        return None
+    """True if bnfcertify(F) ends in `secs` seconds, None if not; the result is kept for the same field"""
+    key = str(F.nf_get_pol())
+    if key not in _CERT:
+        try:
+            _CERT[key] = int(pari("(F, s) -> alarm(s, bnfcertify(F))")(F, secs)) == 1
+        except AlarmInterrupt:
+            _CERT[key] = None
+    return _CERT[key]
 
 
 def space_basis(pari, F, S, units=True, classes=True):

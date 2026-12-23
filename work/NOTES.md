@@ -71,3 +71,9 @@
   256 pairs: d=11 486 (alpha 324), 19 444 (296), 43 438 (366), 67 408 (272), 163 486 (398); planes all good.
 - Wrote proofs/inert-h6.md (DATA and CONSEQUENCE placeholders to fill), work/mk_tables.py (log -> md table).
 - Idea after pipeline: rerun 256 with certify cache for F_{xi_E} (independent of q) and cert-q 1000, 30 s, to raise certified coverage.
+
+## 2026-12-23 05:12 UTC
+- Pipeline DONE (work/final.log, 734 lines): base/exact/control 7 s; 256 158 s; 255+259+262 (q<=60) 519 s; 259r4+262r4 (2 sets/d) 161 s. All asserts pass.
+  Every ordered pair: alpha exists <=> not(nu(xi)=nu(xi')=1); symbols -1 exactly at the two places over d otherwise; all planes have a good basis.
+- Added certify cache (F_{xi_E} once per process). Timing a d=163 256 run with cert-q 1200, 30-40 s (work/cert163.log).
+- proofs/inert-h6.md written except the DATA section. Next: DATA tables (work/mk_tables.py), results/inert_h6.txt (concat final.log, 256 part from the longer-cert run), REPORT.md.
