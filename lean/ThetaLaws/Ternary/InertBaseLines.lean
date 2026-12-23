@@ -48,6 +48,7 @@ structure LHyp (Q K : Type) [AGrp Q] [AGrp K] where
   vK_u : vK uK = false
   vK_pi : vK piK = true
   vQ : Q → Bool
+  vQ_add : ∀ x y, vQ (add x y) = xor (vQ x) (vQ y)
   nm : K → Q
   nm_add : ∀ x y, nm (add x y) = add (nm x) (nm y)
   vnm : ∀ x, vQ (nm x) = vK x
@@ -189,6 +190,7 @@ def modelK (m b : Fin 2) (lam : Bool) : LHyp Cl Cl where
   vK_u := by decide
   vK_pi := by decide
   vQ := vp
+  vQ_add := vp_add
   nm := nm'
   nm_add := nm'_add
   vnm := by rintro ⟨a, c⟩; revert a c; decide

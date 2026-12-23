@@ -5,3 +5,7 @@
 - 15:43:28: item3 DONE (SexticTwo.lean, 0 warnings except none; model13, mutants, third_lines_13). leancheck peak prints 0 MB: check timing
 - 15:46:57: item1 part Lemma 8 done: Ternary/InertBaseLines.lean (LHyp, lemma8_*, modelK, 3 mutants). Next: InertBaseHilb.lean (Hilbert 90 over Lean.Grind.Field), InertBaseTerm.lean (Prop 7 + half), InertBaseEven.lean (Thm 6)
 - 15:48:28: InertBaseHilb.lean done (hilbert90, sq_class, Rat model, mutants). Next InertBaseTerm.lean (Prop 7)
+- 15:50:32: writing InertBaseTerm.lean (Prop 7); building Lines+Hilb oleans
+- 15:52:46: InertBaseTerm.lean done (h90_class, PHyp, shift, prop7, half, prop7_pairs, modelP, 3 mutants; peak 1 GB). Next InertBaseEven.lean (Theorem 6)
+- 15:55:13: writing InertBaseEven.lean (Thm 6: HypE, moveD, theorem6_places/one_q, PlaneHyp, DHalf, alignment, phi_d_value); models/mutants/theorem6 still to add
+- 15:56:50: InertBaseEven.lean DONE (theorem6, theorem6_places/one_q, alignment, models, mutants; peak 520MB). Remaining: item 4 stretch (supplement at 3), docs (lean-ternary-2.md rows, lean-2.md rows, inert-base-3.md ## Lean), ThetaLaws.lean imports, docstring edit where it says hypothesis, REPORT
