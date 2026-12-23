@@ -411,80 +411,61 @@ d = 163: 6 eligible q, n <= 12, m <= 1500000, wall 125 s
   other generators g_0 * eps (eps totally positive unit, other eta_0 or W_a W_b, other beta; 12 generators, 12 different from g, 10 with some of b_1, b_2, N_3@1, N_3@2, R_2 different): kappa and S_q unchanged at 12 of 12
   q with undecided alignment (P_E mod q a 2-torsion point, q = 3 mod 4): 0
 wall 125 s total
-## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 11 --first 0 --near 1000000 --nnear 10 --nmax 1 --workers 3 --units 2 --noellrank
-Traceback (most recent call last):
-  File "/home/sprite/w51/laws/inert_256_every_q.py", line 358, in <module>
-    main()
-    ~~~~^^
-  File "/home/sprite/w51/laws/inert_256_every_q.py", line 353, in main
-    c, rows, wall = run(d, a)
-                    ~~~^^^^^^
-  File "/home/sprite/w51/laws/inert_256_every_q.py", line 259, in run
-    assert "error" not in r, r["error"]
-           ^^^^^^^^^^^^^^^^
-AssertionError: q = 1000171 Traceback (most recent call last):
-  File "/home/sprite/w51/laws/inert_256_every_q.py", line 179, in pair_job
-    return pair_run(args)
-  File "/home/sprite/w51/laws/inert_256_every_q.py", line 192, in pair_run
-    top = max(fam.values())
-ValueError: max() iterable argument is empty
-
-wall 5 s total
-## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 19 --first 0 --near 1000000 --nnear 10 --nmax 1 --workers 3 --units 2 --noellrank
-Traceback (most recent call last):
-  File "/home/sprite/w51/laws/inert_256_every_q.py", line 358, in <module>
-    main()
-    ~~~~^^
-  File "/home/sprite/w51/laws/inert_256_every_q.py", line 353, in main
-    c, rows, wall = run(d, a)
-                    ~~~^^^^^^
-  File "/home/sprite/w51/laws/inert_256_every_q.py", line 259, in run
-    assert "error" not in r, r["error"]
-           ^^^^^^^^^^^^^^^^
-AssertionError: q = 1000037 Traceback (most recent call last):
-  File "/home/sprite/w51/laws/inert_256_every_q.py", line 179, in pair_job
-    return pair_run(args)
-  File "/home/sprite/w51/laws/inert_256_every_q.py", line 192, in pair_run
-    top = max(fam.values())
-ValueError: max() iterable argument is empty
-
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 11 --first 0 --near 1000000 --nnear 10 --nmax 1 --mmax 20000000 --workers 3 --units 2 --noellrank
+d = 11: 10 eligible q, n <= 1, m <= 20000000, wall 2 s
+   q   q%8  kappa b1 b2  P2 N1 N2 R2  twists  s=2  fail  |S|  t_local(s)
+1000171   3     1   0  0   1  1  0  0       1    0     0    0  0.029
+1000183   7     1   1  1   0  1  1  0       1    0     0    0  0.038
+1000291   3     0   1  1   1  0  1  1       1    0     0    0  0.037
+1000381   5     0   1  0   1  1  1  1       1    0     0    0  0.027
+1000507   3     0   1  1   1  1  0  1       1    0     0    0  0.015
+1000577   1     0   0  1   1  0  1  0       1    0     0    0  0.017
+1000579   3     1   1  1   1  1  1  1       1    0     0    0  0.017
+1000621   5     1   0  1   1  0  1  1       1    0     0    0  0.028
+1000667   3     1   1  0   1  0  1  0       1    0     0    0  0.013
+1000793   1     1   0  1   1  0  0  0       1    0     0    0  0.014
+  twists 10; failures of the law 0; r2 + s = 2 at 0; s = 2 at 0; ellrank direct call (PARI bug) at 0; stack overflow retried after allocatemem at 0; twists not computed, PARI stack of 2 GB too small: 0
+  prediction from local data: mean 0.024 s, max 0.038 s per q
+  controls, failures of the twists: alpha in place of alpha* 0 (0 q with S(alpha) != S(alpha*)); 1 - kappa 0; kappa and S of the next q 0
+  other generators g_0 * eps (eps totally positive unit, other eta_0 or W_a W_b, other beta; 20 generators, 20 different from g, 19 with some of b_1, b_2, N_3@1, N_3@2, R_2 different): kappa and S_q unchanged at 20 of 20
+  q with undecided alignment (P_E mod q a 2-torsion point, q = 3 mod 4): 0
 wall 2 s total
-## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 43 --first 0 --near 1000000 --nnear 10 --nmax 1 --workers 3 --units 2 --noellrank
-Traceback (most recent call last):
-  File "/home/sprite/w51/laws/inert_256_every_q.py", line 358, in <module>
-    main()
-    ~~~~^^
-  File "/home/sprite/w51/laws/inert_256_every_q.py", line 353, in main
-    c, rows, wall = run(d, a)
-                    ~~~^^^^^^
-  File "/home/sprite/w51/laws/inert_256_every_q.py", line 259, in run
-    assert "error" not in r, r["error"]
-           ^^^^^^^^^^^^^^^^
-AssertionError: q = 1000081 Traceback (most recent call last):
-  File "/home/sprite/w51/laws/inert_256_every_q.py", line 179, in pair_job
-    return pair_run(args)
-  File "/home/sprite/w51/laws/inert_256_every_q.py", line 192, in pair_run
-    top = max(fam.values())
-ValueError: max() iterable argument is empty
-
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 19 --first 0 --near 1000000 --nnear 10 --nmax 1 --mmax 20000000 --workers 3 --units 2 --noellrank
+d = 19: 10 eligible q, n <= 1, m <= 20000000, wall 2 s
+   q   q%8  kappa b1 b2  P2 N1 N2 R2  twists  s=2  fail  |S|  t_local(s)
+1000037   5     1   0  0   1  1  1  0       1    0     0    0  0.008
+1000039   7     0   0  0   1  1  1  0       1    0     0    0  0.009
+1000099   3     0   0  0   1  1  1  0       1    0     0    0  0.009
+1000117   5     1   1  0   1  1  0  1       1    0     0    0  0.009
+1000151   7     0   0  0   0  0  1  0       1    0     0    0  0.009
+1000159   7     0   1  0   1  1  1  0       1    0     0    0  0.009
+1000187   3     1   1  0   0  0  0  0       1    0     0    0  0.009
+1000193   1     0   1  0   1  1  1  1       1    0     0    0  0.009
+1000213   5     0   1  0   1  1  1  1       1    0     0    0  0.010
+1000231   7     1   0  0   0  1  1  0       1    0     0    0  0.009
+  twists 10; failures of the law 0; r2 + s = 2 at 0; s = 2 at 0; ellrank direct call (PARI bug) at 0; stack overflow retried after allocatemem at 0; twists not computed, PARI stack of 2 GB too small: 0
+  prediction from local data: mean 0.009 s, max 0.010 s per q
+  controls, failures of the twists: alpha in place of alpha* 0 (0 q with S(alpha) != S(alpha*)); 1 - kappa 0; kappa and S of the next q 0
+  other generators g_0 * eps (eps totally positive unit, other eta_0 or W_a W_b, other beta; 20 generators, 20 different from g, 15 with some of b_1, b_2, N_3@1, N_3@2, R_2 different): kappa and S_q unchanged at 20 of 20
+  q with undecided alignment (P_E mod q a 2-torsion point, q = 3 mod 4): 0
 wall 3 s total
-## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 67 --first 0 --near 1000000 --nnear 10 --nmax 1 --workers 3 --units 2 --noellrank
-Traceback (most recent call last):
-  File "/home/sprite/w51/laws/inert_256_every_q.py", line 358, in <module>
-    main()
-    ~~~~^^
-  File "/home/sprite/w51/laws/inert_256_every_q.py", line 353, in main
-    c, rows, wall = run(d, a)
-                    ~~~^^^^^^
-  File "/home/sprite/w51/laws/inert_256_every_q.py", line 259, in run
-    assert "error" not in r, r["error"]
-           ^^^^^^^^^^^^^^^^
-AssertionError: q = 1000151 Traceback (most recent call last):
-  File "/home/sprite/w51/laws/inert_256_every_q.py", line 179, in pair_job
-    return pair_run(args)
-  File "/home/sprite/w51/laws/inert_256_every_q.py", line 192, in pair_run
-    top = max(fam.values())
-ValueError: max() iterable argument is empty
-
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 43 --first 0 --near 1000000 --nnear 10 --nmax 1 --mmax 20000000 --workers 3 --units 2 --noellrank
+d = 43: 10 eligible q, n <= 1, m <= 20000000, wall 2 s
+   q   q%8  kappa b1 b2  P2 N1 N2 R2  twists  s=2  fail  |S|  t_local(s)
+1000081   1     0   1  1   1  1  1  1       1    0     0    0  0.035
+1000099   3     1   0  0   0  1  1  0       1    0     0    0  0.031
+1000213   5     1   1  0   1  0  1  1       1    0     0    0  0.043
+1000249   1     1   1  1   1  0  1  1       1    0     0    0  0.015
+1000273   1     0   1  0   1  0  0  1       1    0     0    0  0.012
+1000303   7     1   0  0   0  0  0  0       1    0     0    0  0.015
+1000357   5     1   0  1   1  1  0  1       1    0     0    0  0.018
+1000381   5     0   1  0   1  0  0  1       1    0     0    0  0.022
+1000397   5     1   0  0   1  0  0  0       1    0     0    0  0.007
+1000403   3     1   0  1   0  1  0  1       1    0     0    0  0.016
+  twists 10; failures of the law 0; r2 + s = 2 at 0; s = 2 at 0; ellrank direct call (PARI bug) at 0; stack overflow retried after allocatemem at 0; twists not computed, PARI stack of 2 GB too small: 0
+  prediction from local data: mean 0.021 s, max 0.043 s per q
+  controls, failures of the twists: alpha in place of alpha* 0 (0 q with S(alpha) != S(alpha*)); 1 - kappa 0; kappa and S of the next q 0
+  other generators g_0 * eps (eps totally positive unit, other eta_0 or W_a W_b, other beta; 20 generators, 20 different from g, 18 with some of b_1, b_2, N_3@1, N_3@2, R_2 different): kappa and S_q unchanged at 20 of 20
+  q with undecided alignment (P_E mod q a 2-torsion point, q = 3 mod 4): 0
 wall 2 s total
-## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 163 --first 0 --near 1000000 --nnear 10 --nmax 1 --workers 3 --units 2 --noellrank
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 67 --first 0 --near 1000000 --nnear 10 --nmax 1 --mmax 20000000 --workers 3 --units 2 --noellrank

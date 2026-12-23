@@ -189,7 +189,7 @@ def pair_run(args):
     res = predict(c, q)
     fam, cell = family(pari, c["en"].E, d, q, min(4 * q * nmax, mmax))
     fam = {m: n for m, n in fam.items() if n <= nmax}
-    top = max(fam.values())
+    top = max(fam.values(), default=1)
     primes = sorted(p for p in cell if p <= top)
     t1 = time.perf_counter()
     S = s_set(c, res["astar"], primes)
