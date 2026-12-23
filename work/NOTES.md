@@ -50,3 +50,6 @@
   b1 run in background: work/b1_all.log (k=1,2,3). classes k=1,3 results to be rerun into results files.
 - 2026-12-23 08:30 UTC: laws/inert_base.py complete (parts algebra, sweep256, classes (r=2 full law; r=4 row consistency), b1). b1 all k: failures 0 (b1_all.log).
   final results run started: work/run_final.sh -> results/inert_base.txt (done marker work/run_final.done). Next: write proofs/inert-base.md, REPORT.
+- 2026-12-23 07:15 UTC: proofs/inert-base.md drafted (Theorems 0-3, Cor 4, Lemma G, Steps 0-5); placeholder @@TABLES@@ to fill from results/inert_base.txt after run_final finishes
+  (classes k=3 --r4 2 still running). TODO after: fill tables, fix typos (stray backtick at ε̄, "so given", product notation for symbol pair), cite V^{G_Q}=0 via E(Q)[2]=0 (Step 1 of 256),
+  state Φ_2(1,D)=Φ_2(D0',D) for D0' square at 2, REPORT.md in ~/out25. NOTE earlier NOTES entry stamped 08:30 is wrong (real time ~07:05).
