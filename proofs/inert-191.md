@@ -143,7 +143,7 @@ The 2-dimensional space with the class condition is spanned by $`g_+`$ and $`g_+
 So $`H = \kappa_0 g_+`$ with $`\kappa_0 \in \mathbb R`$, and by (2.1)
 
 ```math
-c(-m) = \tfrac12 \kappa_0\, g_+(m) \quad \text{for all } m \equiv 0, 3\ (4),\ d \nmid m,\ (-m/d) = 1, \qquad c(-m) = 0 \text{ if } d \mid m. \tag{3.1}
+c(-m) = \tfrac12 \kappa_0\, g_+(m) \quad \text{for all } m \equiv 0, 3\ (4),\ d \nmid m,\ (-m/d) = 1, \qquad b(m) = 0 \text{ if } d \mid m. \tag{3.1}
 ```
 
 With (1.1), at $`d = 11`$ and 19, $`n(m) = \tfrac12 \kappa_0 t_f\, g_+(m) =: s\, g_+(m)`$ for every $`m \in \mathcal M_d`$, with $`s`$ independent of $`m`$. In particular $`n(m) = 0`$ where $`g_+(m) = 0`$.
@@ -156,22 +156,22 @@ Nothing in this argument links $`a_3`$ to $`a_7`$. (W1) does: if $`W_d = \mathbb
 
 ## 4. The constant and the sign
 
-From (1.1) and (3.1) at $`d = 11`$ and 19, or from the constants $`s_C`$ at 43 and 67, one $`m_0 \in \mathcal M_d`$ with $`g_+(m_0) \ne 0`$ in each class fixes $`s_C = n(m_0)/g_+(m_0)`$. [inert_191_proof.py](../laws/inert_191_proof.py) `--step data` computes $`y_{-m}`$ to 60 digits as a multiple of $`P`$ at every odd fundamental $`m`$ in $`\mathcal M_d`$ below the bound of the table. Each multiple is an integer to $`10^{-30}`$, and the table lists the least $`m_0`$ of each class.
+From (1.1) and (3.1) at $`d = 11`$ and 19, or from the constants $`s_C`$ at 43 and 67, one $`m_0 \in \mathcal M_d`$ with $`g_+(m_0) \ne 0`$ in each class fixes $`s_C = n(m_0)/g_+(m_0)`$. [inert_191_proof.py](../laws/inert_191_proof.py) `--step data` computes $`y_{-m}`$ to 60 digits as a multiple of $`P`$ at every $`m \in \mathcal M_d`$, fundamental or not, below the bound of the table (13, 9, 15 and 16 of them not fundamental at $`d = 11`$, 19, 43 and 67). Each multiple is an integer to $`10^{-30}`$, and the table lists the least $`m_0`$ of each class.
 
 | $`d`$ | $`P`$ | class | $`m_0`$ | $`y_{-m_0}`$ | $`g_+(m_0)`$ | $`s_C`$ | all $`m`$ of the class | $`y/g_+`$ |
 |---|---|---|---|---|---|---|---|---|
-| 11 | $`(4, 5)`$ | 3 | 35 | $`-2P`$ | 1 | $`-2`$ | 39, $`m \le 800`$ | $`-2`$ |
-| 11 | $`(4, 5)`$ | 7 | 7 | $`2P`$ | $`-1`$ | $`-2`$ | 39, $`m \le 800`$ | $`-2`$ |
-| 19 | $`(0, 9)`$ | 3 | 3 | $`2P`$ | $`-1`$ | $`-2`$ | 23, $`m \le 500`$ | $`-2`$ |
-| 19 | $`(0, 9)`$ | 7 | 15 | $`2P`$ | $`-1`$ | $`-2`$ | 26, $`m \le 500`$ | $`-2`$ |
-| 43 | $`(17, 0)`$ | 3 | 3 | $`2P`$ | 1 | 2 | 30, $`m \le 600`$ | 2 |
-| 43 | $`(17, 0)`$ | 7 | 7 | $`-2P`$ | $`-1`$ | 2 | 28, $`m \le 600`$ | 2 |
-| 67 | $`(201/4, 63/8)`$ | 3 | 3 | $`-2P`$ | 1 | $`-2`$ | 27, $`m \le 600`$ | $`-2`$ |
-| 67 | $`(201/4, 63/8)`$ | 7 | 7 | $`-2P`$ | 1 | $`-2`$ | 31, $`m \le 600`$ | $`-2`$ |
+| 11 | $`(4, 5)`$ | 3 | 35 | $`-2P`$ | 1 | $`-2`$ | 45, $`m \le 800`$ | $`-2`$ |
+| 11 | $`(4, 5)`$ | 7 | 7 | $`2P`$ | $`-1`$ | $`-2`$ | 46, $`m \le 800`$ | $`-2`$ |
+| 19 | $`(0, 9)`$ | 3 | 3 | $`2P`$ | $`-1`$ | $`-2`$ | 29, $`m \le 500`$ | $`-2`$ |
+| 19 | $`(0, 9)`$ | 7 | 15 | $`2P`$ | $`-1`$ | $`-2`$ | 29, $`m \le 500`$ | $`-2`$ |
+| 43 | $`(17, 0)`$ | 3 | 3 | $`2P`$ | 1 | 2 | 39, $`m \le 600`$ | 2 |
+| 43 | $`(17, 0)`$ | 7 | 7 | $`-2P`$ | $`-1`$ | 2 | 34, $`m \le 600`$ | 2 |
+| 67 | $`(201/4, 63/8)`$ | 3 | 3 | $`-2P`$ | 1 | $`-2`$ | 38, $`m \le 600`$ | $`-2`$ |
+| 67 | $`(201/4, 63/8)`$ | 7 | 7 | $`-2P`$ | 1 | $`-2`$ | 36, $`m \le 600`$ | $`-2`$ |
 
 So $`s_d = -2, -2, 2, -2`$ at $`d = 11, 19, 43, 67`$: **data**, in the sense that $`s_d`$ is one number found at one $`m_0`$ and then confirmed at the other $`m`$ of the table. The same table is the check of the theorem at those $`m`$. At $`d = 163`$ [inert_heegner.txt](../results/inert_heegner.txt) has $`y_{-m} = 2 g_+(m) P`$ at 150 values $`m \le 600`$, not rerun. $`P \mapsto -P`$ or $`g_+ \mapsto -g_+`$ flips the sign. The absolute value $`\lvert s_d \rvert = 2`$ is not derived: from Theorem C and the Gross–Zagier formula it is a statement on $`L'(E, 1)/(\Omega\, \hat h(P))`$, which is the Birch and Swinnerton-Dyer quotient for $`E`$.
 
-Control, as in `--step data`: $`g_+`$ with the sign of $`m \bmod 8`$ (the pattern of $`g_+ \vert U(4)`$) fits $`y_{-m}`$ at 32 of the 64 nonzero values at $`d = 11`$, 20 of 41 at 19, 29 of 55 at 43 and 25 of 52 at 67: it fails at the other half, the class of $`m \equiv 7 \pmod 8`$.
+Control, as in `--step data`: $`g_+`$ with the sign of $`m \bmod 8`$ (the pattern of $`g_+ \vert U(4)`$) fits $`y_{-m}`$ at 35 of the 70 nonzero values at $`d = 11`$, 23 of 46 at 19, 35 of 65 at 43 and 34 of 65 at 67: it fails at the other half, the class of $`m \equiv 7 \pmod 8`$.
 
 ## 5. What is left
 
@@ -181,7 +181,7 @@ Control, as in `--step data`: $`g_+`$ with the sign of $`m \bmod 8`$ (the patter
 | the same | 43, 67 | proved up to $`s_3 = s_7`$, which needs (W1); each $`s_C`$ is data |
 | the same | 163 | not proved: $`V_d \subset S_{3/2}(4d^2, f)`$ and (W1) are open |
 | $`4 \mid m`$ | all | (3.1) holds at $`d = 11`$, 19, so the Jacobi coefficients are $`\tfrac12 \kappa_0 g_+(m)`$; (191) needs the geometric half below |
-| $`d \mid m`$ | all | $`g_+(m) = 0`$ and $`c(-m) = 0`$ by (3.1) at 11, 19; $`y_{-m}`$ is not defined as a Heegner point of $`X_0(d^2)`$ |
+| $`d \mid m`$ | all | $`g_+(m) = 0`$ and $`b(m) = 0`$ by (3.1) at 11, 19; $`y_{-m}`$ is not defined as a Heegner point of $`X_0(d^2)`$ |
 
 For $`4 \mid m`$, with the Jacobi side settled at $`d = 11`$ and 19, what is missing is $`(y^*_{D,r})_f = c(n, r)\, y_f`$ at $`D = -m`$ even. [GKZ] p. 558 says this is "doubtless true" if the conductor of $`D`$ is prime to $`N`$, and gives two ways to prove it: the main theorem of Gross–Zagier without $`(D, 2N) = 1`$, or Theorem B without $`(D_0, D_1) = 1`$ (Chapter III would need $`E_s(z, z')`$ over all forms, in place of the primitive ones, and Chapter IV the number of embeddings of non-primitive Clifford orders into Eichler orders). Two cases differ.
 
@@ -203,6 +203,6 @@ For $`4 \mid m`$, with the Jacobi side settled at $`d = 11`$ and 19, what is mis
 | `hyp`, all five $`d`$ | hypotheses of section 1 | under 20 s each | 230 MB |
 | `char` | section 2 checks | 9 s | 43 MB |
 | `space`, $`d = 11, 19`$ | section 3, `mfinit` | see [the output](../results/inert_191_proof.txt) | 190 MB |
-| `data`, $`d = 11, 19, 43, 67`$ | section 4 | 5 s, 6 s, 224 s, 298 s | 110, 110, 660, 630 MB |
+| `data`, $`d = 11, 19, 43, 67`$ | section 4 | 5 s, 6 s, 233 s, 311 s | 103, 134, 660, 626 MB |
 
 usage: `uv run --with numpy --with sympy --with cypari2 python laws/inert_191_proof.py [--step hyp|char|space|data] [--d ...]`.

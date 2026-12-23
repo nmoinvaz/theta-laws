@@ -42,3 +42,6 @@
 ## 07:20 UTC
 - proofs/inert-191.md written (draft complete). Waiting for space d=19 (work/out/space.txt). Then: assemble results/inert_191_proof.txt (hyp all d, char, space 11/19, data 11,19,43,67), fill time in Files table, REPORT in ~/out27/REPORT.md.
 ## 07:15 UTC: data step now includes non-fundamental odd m; rerunning 43 and 67 (bg), 11/19 done (work/out/data1119.txt). space19 still running (monitor b1vi3mkbq).
+
+## 07:10 UTC (real clock; earlier entry times above were estimates and are ahead of it)
+- waiting for space d=19 (started ~06:58), data43/data67 reruns (include non-fundamental odd m). proofs/inert-191.md drafted; REPORT after results.
