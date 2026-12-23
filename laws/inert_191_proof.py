@@ -256,7 +256,7 @@ def space_part(pari, d, top):
     dim = int(pari.mfdim(mf))
     K = pari.matid(dim)
     used = []
-    for p in [p for p in (3, 5, 7) if p != d]:
+    for p in [p for p in (3, 5) if p != d]:
         K = K * pari.matker((pari.mfheckemat(mf, p * p) - pari.ellap(E, p)) * K)
         used.append(p)
     V = pari.mfcoefs(mf, top) * K

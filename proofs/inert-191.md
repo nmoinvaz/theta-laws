@@ -116,7 +116,7 @@ b(4m) = -\bigl(\tfrac{-m}{2}\bigr) b(m), \quad \text{that is } +b(m) \text{ at }
 
 ## 3. $`H`$ is a multiple of $`g_+`$
 
-Let $`V_d`$ be the space of $`h \in S_{3/2}(\Gamma_0(4d^2), 1)`$ with $`T(p^2) h = a_p(E) h`$ for $`p = 3, 5, 7`$, and
+Let $`V_d`$ be the space of $`h \in S_{3/2}(\Gamma_0(4d^2), 1)`$ with $`T(p^2) h = a_p(E) h`$ for $`p = 3, 5`$, and
 
 ```math
 W_d = \{ h \in V_d : h(m) = 0 \text{ unless } m \equiv 0, 3\ (4) \text{ and } (-m/d) \ne -1 \}.

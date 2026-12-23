@@ -1,11 +1,11 @@
 PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
-d = 11: dim S_3/2(Γ0(484)) = 20; T(p²) = a_p(E) at p in [3, 5, 7]: dimension 4
-  plus, (−m/d) ≠ −1 (d | m allowed): dimension 1, coefficients checked at 1 ≤ m ≤ 3000
-  plus, (−m/d) = 1 only: dimension 1, coefficients checked at 1 ≤ m ≤ 3000
-  plus, (−m/d) = −1 only: dimension 1, coefficients checked at 1 ≤ m ≤ 3000
-  plus, no class condition: dimension 2, coefficients checked at 1 ≤ m ≤ 3000
-  no plus, (−m/d) ≠ −1: dimension 2, coefficients checked at 1 ≤ m ≤ 3000
-  the form of W is 1 × g₊ of inert_weighted.py at all m ≤ 3000: True
-  g₊(4m) = +g₊(m) at m ≡ 3 mod 8 and −g₊(m) at m ≡ 7 mod 8 at all 65 odd m ≤ 750 with g₊(m) ≠ 0: True, so g₊|U(4), a form of V in the class (−m/d) ≠ −1, has the other sign on the odd m of 7 mod 8 and is not in the plus space
-  g₊, g₋, g₊|U(4), g₋|U(4) lie in V and have rank 4 on m ≤ 750, and dim V = 4: V is their span: True
-  [space: 58 s, peak memory 186 MB]
+d = 11: dim S_3/2(Γ0(484)) = 20; T(p²) = a_p(E) at p in [3, 5]: dimension 4
+  plus, (−m/d) ≠ −1 (d | m allowed): dimension 1, coefficients checked at 1 ≤ m ≤ 1500
+  plus, (−m/d) = 1 only: dimension 1, coefficients checked at 1 ≤ m ≤ 1500
+  plus, (−m/d) = −1 only: dimension 1, coefficients checked at 1 ≤ m ≤ 1500
+  plus, no class condition: dimension 2, coefficients checked at 1 ≤ m ≤ 1500
+  no plus, (−m/d) ≠ −1: dimension 2, coefficients checked at 1 ≤ m ≤ 1500
+  the form of W is 1 × g₊ of inert_weighted.py at all m ≤ 1500: True
+  g₊(4m) = +g₊(m) at m ≡ 3 mod 8 and −g₊(m) at m ≡ 7 mod 8 at all 32 odd m ≤ 375 with g₊(m) ≠ 0: True, so g₊|U(4), a form of V in the class (−m/d) ≠ −1, has the other sign on the odd m of 7 mod 8 and is not in the plus space
+  g₊, g₋, g₊|U(4), g₋|U(4) lie in V and have rank 4 on m ≤ 375, and dim V = 4: V is their span: True
+  [space: 48 s, peak memory 180 MB]
