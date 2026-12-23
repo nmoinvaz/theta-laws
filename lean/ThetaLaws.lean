@@ -33,6 +33,10 @@ import ThetaLaws.Ternary.InertBaseCochain
 import ThetaLaws.Ternary.InertBaseEps
 import ThetaLaws.Ternary.InertBaseQ
 import ThetaLaws.Ternary.InertBaseBoth
+import ThetaLaws.Ternary.InertBaseLines
+import ThetaLaws.Ternary.InertBaseHilb
+import ThetaLaws.Ternary.InertBaseTerm
+import ThetaLaws.Ternary.InertBaseEven
 import ThetaLaws.Ternary.Inert257Dim
 import ThetaLaws.Ternary.Inert257
 import ThetaLaws.Ternary.Inert257Join
@@ -103,6 +107,8 @@ import ThetaLaws.Congruent.CubicRecip
 import ThetaLaws.Congruent.Law1112Cubic
 import ThetaLaws.Congruent.CubicModels
 import ThetaLaws.Congruent.CubicStick
+import ThetaLaws.Congruent.SexticTwo
+import ThetaLaws.Congruent.CubicSupp
 import ThetaLaws.Cubic1315Stick
 import ThetaLaws.Sqrt2
 import ThetaLaws.Sqrt2.Law174
