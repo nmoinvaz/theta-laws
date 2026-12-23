@@ -1,0 +1,18 @@
+ℹ [2/2] Built ThetaLaws.Ternary.InertBaseSum (1.7s)
+info: ThetaLaws/Ternary/InertBaseSum.lean:574:0: 'ThetaLaws.Ternary.InertBaseSum.theorem0' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseSum.lean:575:0: 'ThetaLaws.Ternary.InertBaseSum.a_d_formula' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseSum.lean:576:0: 'ThetaLaws.Ternary.InertBaseSum.theorem2' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseSum.lean:577:0: 'ThetaLaws.Ternary.InertBaseSum.theorem2_places' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseSum.lean:578:0: 'ThetaLaws.Ternary.InertBaseSum.corollary4' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseSum.lean:579:0: 'ThetaLaws.Ternary.InertBaseSum.theorem1' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseSum.lean:580:0: 'ThetaLaws.Ternary.InertBaseSum.theorem1_B2' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseSum.lean:581:0: 'ThetaLaws.Ternary.InertBaseSum.step1_of_t' does not depend on any axioms
+info: ThetaLaws/Ternary/InertBaseSum.lean:582:0: 'ThetaLaws.Ternary.InertBaseSum.model_hyp' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseSum.lean:583:0: 'ThetaLaws.Ternary.InertBaseSum.model_concl' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseSum.lean:584:0: 'ThetaLaws.Ternary.InertBaseSum.cor_model' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseSum.lean:585:0: 'ThetaLaws.Ternary.InertBaseSum.a_d_model' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseSum.lean:586:0: 'ThetaLaws.Ternary.InertBaseSum.mutant_recip' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseSum.lean:587:0: 'ThetaLaws.Ternary.InertBaseSum.mutant_noQ' depends on axioms: [propext]
+Build completed successfully (2 jobs).
+leancheck: ThetaLaws.Ternary.InertBaseSum exit 0, peak 520 MB
+~/leancheck.sh --build ThetaLaws.Ternary.InertBaseSum 20  2.76s user 0.48s system 159% cpu 2.026 total

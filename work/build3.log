@@ -1,0 +1,23 @@
+ℹ [2/2] Built ThetaLaws.Ternary.InertBaseG (1.0s)
+info: ThetaLaws/Ternary/InertBaseG.lean:525:0: 'ThetaLaws.Ternary.InertBaseG.lemmaG' depends on axioms: [propext, Quot.sound]
+info: ThetaLaws/Ternary/InertBaseG.lean:526:0: 'ThetaLaws.Ternary.InertBaseG.lemmaG'' depends on axioms: [propext, Quot.sound]
+info: ThetaLaws/Ternary/InertBaseG.lean:527:0: 'ThetaLaws.Ternary.InertBaseG.stretch' depends on axioms: [propext, Quot.sound]
+info: ThetaLaws/Ternary/InertBaseG.lean:528:0: 'ThetaLaws.Ternary.InertBaseG.stretch_xi' depends on axioms: [Quot.sound]
+info: ThetaLaws/Ternary/InertBaseG.lean:529:0: 'ThetaLaws.Ternary.InertBaseG.d_kappa_cup' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseG.lean:530:0: 'ThetaLaws.Ternary.InertBaseG.data_ok' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseG.lean:531:0: 'ThetaLaws.Ternary.InertBaseG.mutant_psi_v_xi' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseG.lean:532:0: 'ThetaLaws.Ternary.InertBaseG.mutant_psi_xi_v' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseG.lean:533:0: 'ThetaLaws.Ternary.InertBaseG.mutant_psi_v_dv' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseG.lean:534:0: 'ThetaLaws.Ternary.InertBaseG.mutant_kappa_xi' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseG.lean:535:0: 'ThetaLaws.Ternary.InertBaseG.mutant_c_dv' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseG.lean:536:0: 'ThetaLaws.Ternary.InertBaseG.mutant_kappa_dv' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseG.lean:537:0: 'ThetaLaws.Ternary.InertBaseG.mutant_d_cup' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseG.lean:538:0: 'ThetaLaws.Ternary.InertBaseG.mutant_id5' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseG.lean:539:0: 'ThetaLaws.Ternary.InertBaseG.id1' depends on axioms: [Quot.sound]
+info: ThetaLaws/Ternary/InertBaseG.lean:540:0: 'ThetaLaws.Ternary.InertBaseG.id2' depends on axioms: [propext]
+info: ThetaLaws/Ternary/InertBaseG.lean:541:0: 'ThetaLaws.Ternary.InertBaseG.id3' depends on axioms: [propext, Quot.sound]
+info: ThetaLaws/Ternary/InertBaseG.lean:542:0: 'ThetaLaws.Ternary.InertBaseG.id4' depends on axioms: [propext, Quot.sound]
+info: ThetaLaws/Ternary/InertBaseG.lean:543:0: 'ThetaLaws.Ternary.InertBaseG.id5' depends on axioms: [propext, Quot.sound]
+Build completed successfully (2 jobs).
+leancheck: ThetaLaws.Ternary.InertBaseG exit 0, peak 540 MB
+~/leancheck.sh --build ThetaLaws.Ternary.InertBaseG 20  1.84s user 0.35s system 108% cpu 2.023 total
