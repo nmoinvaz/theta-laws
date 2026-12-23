@@ -38,7 +38,7 @@ lines at 2, `d` and `q`. The `mutant_*` theorems drop Kramer's parity, drop the 
 the unramified line, or flip `P2`, and each conclusion fails.
 
 Not proved: the hypotheses themselves (the local images and the base group, which the script computes, MR Lemmas 2.2, 2.10,
-2.11, 3.2 and Theorem 2.7), and Step 5.
+2.11, 3.2 and Theorem 2.7). Step 5 is in `Inert257Frob.lean`.
 -/
 
 namespace ThetaLaws.Ternary.Inert257
