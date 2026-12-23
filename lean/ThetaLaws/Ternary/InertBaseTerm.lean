@@ -28,7 +28,7 @@ and `vb, va : A → Bool` those of `L` at `w_b`, `w_a`.
   `v_d(N l) = 1`: `Φ_d` constant on the coset).
 
 Not proved: that `F(S, 2)`, `L(S, 2)` and the valuations are as `PHyp` says, and that `l ∈ L(S, 2)` (it needs `F/L`
-unramified outside `S`); `h90_class` is not run on a model with `cl` a class map.
+unramified outside `S`); `InertBaseClass.lean` runs `h90_class` on the square-class groups of `ℚ(i)/ℚ`, and `InertBaseClassModel.lean` builds a `PHyp` with `h90` proved there.
 -/
 
 namespace ThetaLaws.Ternary.InertBaseTerm
