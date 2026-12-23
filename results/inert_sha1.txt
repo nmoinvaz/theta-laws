@@ -1,0 +1,11 @@
+base, d = 11: class group of L trivial and certified; W = H¹(G_{2,11}, V) has 3 nonzero classes, trivial at 2, 11 and ∞: 0; quadratic fields split at 2, 11 and ∞: 0; so Ш¹_{2,11}(V) = Ш¹_{2,11}(Z/2) = 0; controls: squares of the classes pass 3 of 3, trivial at 11 and ∞ only 0
+every T, d = 11: Ш¹_{2,11,q}(V) = Ш¹_{2,11,q}(Z/2) = 0 directly at all 15 odd q ≤ 60, q ≠ 11, as the reduction to {2, 11} gives; exceptions []
+base, d = 19: class group of L trivial and certified; W = H¹(G_{2,19}, V) has 3 nonzero classes, trivial at 2, 19 and ∞: 0; quadratic fields split at 2, 19 and ∞: 0; so Ш¹_{2,19}(V) = Ш¹_{2,19}(Z/2) = 0; controls: squares of the classes pass 3 of 3, trivial at 19 and ∞ only 1
+every T, d = 19: Ш¹_{2,19,q}(V) = Ш¹_{2,19,q}(Z/2) = 0 directly at all 15 odd q ≤ 60, q ≠ 19, as the reduction to {2, 19} gives; exceptions []
+base, d = 43: class group of L trivial and certified; W = H¹(G_{2,43}, V) has 3 nonzero classes, trivial at 2, 43 and ∞: 0; quadratic fields split at 2, 43 and ∞: 0; so Ш¹_{2,43}(V) = Ш¹_{2,43}(Z/2) = 0; controls: squares of the classes pass 3 of 3, trivial at 43 and ∞ only 1
+every T, d = 43: Ш¹_{2,43,q}(V) = Ш¹_{2,43,q}(Z/2) = 0 directly at all 15 odd q ≤ 60, q ≠ 43, as the reduction to {2, 43} gives; exceptions []
+base, d = 67: class group of L trivial and certified; W = H¹(G_{2,67}, V) has 3 nonzero classes, trivial at 2, 67 and ∞: 0; quadratic fields split at 2, 67 and ∞: 0; so Ш¹_{2,67}(V) = Ш¹_{2,67}(Z/2) = 0; controls: squares of the classes pass 3 of 3, trivial at 67 and ∞ only 0
+every T, d = 67: Ш¹_{2,67,q}(V) = Ш¹_{2,67,q}(Z/2) = 0 directly at all 16 odd q ≤ 60, q ≠ 67, as the reduction to {2, 67} gives; exceptions []
+base, d = 163: class group of L trivial and certified; W = H¹(G_{2,163}, V) has 3 nonzero classes, trivial at 2, 163 and ∞: 0; quadratic fields split at 2, 163 and ∞: 0; so Ш¹_{2,163}(V) = Ш¹_{2,163}(Z/2) = 0; controls: squares of the classes pass 3 of 3, trivial at 163 and ∞ only 1
+every T, d = 163: Ш¹_{2,163,q}(V) = Ш¹_{2,163,q}(Z/2) = 0 directly at all 16 odd q ≤ 60, q ≠ 163, as the reduction to {2, 163} gives; exceptions []
+total 1 s
