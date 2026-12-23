@@ -37,3 +37,14 @@
   H = half of P_E with ξ^{coord}=Kummer cocycle of H (so ρ̂_1|G_q=δ_2(H)); Φ_2: A,B1 proved; B2 b_1/ε(−1)=0 data.
   Scope: planes containing ξ_E only (v=0 sets). Premise: Σ_{v∈S∪∞} a_v=0 by reciprocity.
   NEXT: write laws/inert_base.py (parts: 256 sweep; b_1 all entries k=1,2,3; A at k=2,3 planes with ξ_E; law without ellrank r=2 v=0), then proofs/inert-base.md, results, REPORT.
+- 2026-12-23 07:25 UTC: laws/inert_base.py written: parts sweep256 (DONE: 206 pairs, 412/412, controls fail, 72 s), classes (k=1 OK at d=19 Q=60; k=3 running -> work/classes_k3.log), b1 TODO (port exp_b1.py).
+  k=2 (259): D nonsquare at d => extra term at d (ξ_E trivial at d for d=43,163; needs T_d, alignment at w_a,w_b) -> OPEN. Scope of A formula: planes containing ξ_E.
+- 2026-12-23 07:55 UTC: THEORY details settled for proofs/inert-base.md:
+  * Lemma G (gauge): changing reps s_i -> s_i γ_i changes ξ by dv, ξ' by dv', b by β = v∪ξ' + ξ∪v' + v∪dv' EXACTLY (no character), c by κ=ψ·gv, ρ_1 by d_1 w;
+    then M~ = M + dμ, μ = c∪v' + κ∪v' (all cancellations checked mod 2), and ρ~_D = ρ_D + d_D w => T_v unchanged. So each Φ_v(1,D) is rep-independent: can use reps adapted at each v separately.
+  * ξ = κ_{H_0} for a unique half H_0 of P_E (V^{G_Q}=0); ρ_1(g) = gR_0 − R_0, 2R_0=H_0. Alignment: u_i = s_i(√ξ) = ε·W̃_i(H_0), ε common sign (cocycle equality). Adapted reps at q: s_1=1 (P̄∩L=𝔮_1), s_3=φ̃ s_2.
+  * Φ_q: c_q=0 (ξ|G_q=0), T_q=<δ_2(H_0), ξ'_q> = λ_q(ξ')[H_0∉2E(Q_q)] (two distinct Lagrangian lines), inv=(D,β_q)_q, β_q=α_{𝔔_1}N(α_{𝔔_2}).
+  * Φ_∞=[α<0] any reps. Φ_2: A: T_2=0 (isotropy), (D,α)_𝔓; B1: T_2=0 (ξ'_2=0), (D,β)_{L_w}=(α,z_D); B2: (α,z_D)+ε_2(D), ε_2 hom on Z_2^×/□, ε_2(5)=0 proved (local2), ε_2(−1)=0 data.
+  * Premise: Σ_{S∪∞} a_v = 0. a_v=Φ_v(1,−d) (Φ_v(1,·) is a homomorphism in the class of D).
+  * Scope: ξ=ξ_E in the plane, k odd (D square at d). k even: extra Φ_d (open).
+  b1 run in background: work/b1_all.log (k=1,2,3). classes k=1,3 results to be rerun into results files.

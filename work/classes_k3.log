@@ -1,0 +1,20 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+  d = 11, T = (13, 19, 29): ξ_E ∈ G_T, type B1 at 2, 32 classes, M_c = formula at every class and half (8 choices), law without ellrank at 128 twists, failures 0, ellrank(F) fallbacks 0; mutants fail at {'no ∞ term': 0, 'no 2-adic term': 0, 'no term at q': 256, 'no [H ∉ 2E] term': 256, 'D = −1': 256, '2α in the 2-adic term only': 256, 'one prime of the pair exchanged': 0, 'M + 1': 512} of 512; 8 s
+  d = 11, T = (13, 19, 41): ξ_E ∈ G_T, type B1 at 2, 32 classes, M_c = formula at every class and half (8 choices), law without ellrank at 128 twists, failures 0, ellrank(F) fallbacks 0; mutants fail at {'no ∞ term': 512, 'no 2-adic term': 256, 'no term at q': 256, 'no [H ∉ 2E] term': 256, 'D = −1': 256, '2α in the 2-adic term only': 256, 'one prime of the pair exchanged': 512, 'M + 1': 512} of 512; 13 s
+  d = 11, T = (13, 29, 41): ξ_E ∈ G_T, type B2 at 2, 32 classes, M_c = formula at every class and half (8 choices), law without ellrank at 128 twists, failures 0, ellrank(F) fallbacks 0; mutants fail at {'no ∞ term': 512, 'no 2-adic term': 256, 'no term at q': 256, 'no [H ∉ 2E] term': 256, 'D = −1': 256, '2α in the 2-adic term only': 256, 'one prime of the pair exchanged': 0, 'M + 1': 512} of 512; 9 s
+  d = 11, T = (19, 29, 41): ξ_E ∈ G_T, type B2 at 2, 32 classes, M_c = formula at every class and half (8 choices), law without ellrank at 128 twists, failures 0, ellrank(F) fallbacks 0; mutants fail at {'no ∞ term': 512, 'no 2-adic term': 256, 'no term at q': 256, 'no [H ∉ 2E] term': 256, 'D = −1': 256, '2α in the 2-adic term only': 256, 'one prime of the pair exchanged': 512, 'M + 1': 512} of 512; 13 s
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+  d = 19, T = (13, 31, 53): ξ_E ∈ G_T, type A at 2, 32 classes, M_c = formula at every class and half (8 choices), law without ellrank at 128 twists, failures 0, ellrank(F) fallbacks 0; mutants fail at {'no ∞ term': 0, 'no 2-adic term': 256, 'no term at q': 256, 'no [H ∉ 2E] term': 256, 'D = −1': 256, '2α in the 2-adic term only': 256, 'one prime of the pair exchanged': 0, 'M + 1': 512} of 512; 6 s
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+  d = 163, T = (5, 11, 23): ξ_E ∈ G_T, type B2 at 2, 32 classes, M_c = formula at every class and half (8 choices), law without ellrank at 128 twists, failures 0, ellrank(F) fallbacks 0; mutants fail at {'no ∞ term': 0, 'no 2-adic term': 256, 'no term at q': 512, 'no [H ∉ 2E] term': 512, 'D = −1': 256, '2α in the 2-adic term only': 256, 'one prime of the pair exchanged': 0, 'M + 1': 512} of 512; 10 s
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+k = 3: 6 sets with ξ_E ∈ G_T, 192 classes, 768 twists, failures 0; mutants fail at no ∞ term 1536, no 2-adic term 1280, no term at q 1792, no [H ∉ 2E] term 1792, D = −1 1536, 2α in the 2-adic term only 1536, one prime of the pair exchanged 1024, M + 1 3072 of 3072; 64 s
+total 64 s
