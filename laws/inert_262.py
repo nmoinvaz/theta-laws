@@ -15,7 +15,7 @@ The steps, each with a control (a mutant that must fail), printed one line per s
 
   hyp      H1 to H4 of (259) for T: no root of the cubic in Q_2, one real place of L, d ≡ 3 mod 8, every q inert in K,
            every class of H¹(G_S, V) of even valuation at the degree-1 prime over each q, and n → −dn adds
-           (0, 1, 1, …, 1) to x. Controls: five changed inputs.
+           (0, 1, 1, …, 1) to x. Controls: six changed inputs.
   group    G_T from the Engine of inert_261.py at s = (−1)^{k+1}: r, v, the weight w of φ(ξ_E); H5: no nonzero class of
            H¹(G_S, V) trivial on S ∪ {∞}, no u ≠ 1 of ⟨−1, 2, d, q_t⟩ split there. Control: the same test without the
            places of T and ∞ finds classes.
@@ -650,8 +650,9 @@ def main():
                 tot[("v", res["r"], res["v"], res["w"])] += 1
                 tot["twists"] += res["twists"]
                 tot["fb"] += res["fb"]
-                print(f"  d = {d}, T = {T}: r = {res['r']}, v = {res['v']}, w = {res['w']}, H1-H4 hold, all 5 mutants "
-                      f"fail; H5 holds (control without T, ∞ finds {g['ctl']}); {res['twists']} twists n ≤ "
+                print(f"  d = {d}, T = {T}: r = {res['r']}, v = {res['v']}, w = {res['w']}, H1-H4 hold, "
+                      f"all {len(res['muts'])} mutants fail; "
+                      f"H5 holds (control without T, ∞ finds {g['ctl']}); {res['twists']} twists n ≤ "
                       f"{a.nmax4 if g['r'] == 4 else a.nmax}, m ≤ {res['maxm']}, ≥ {res['small']} per class; s hist "
                       f"{res['hist']}, ellrank(F) fallbacks {res['fb']}; one M_c per class, separable and affine "
                       f"{res['nsep']} of {res['nent']}; law failures 0; controls fail {dict(res['ctl'])}; a second "
