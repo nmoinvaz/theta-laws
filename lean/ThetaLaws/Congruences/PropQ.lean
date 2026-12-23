@@ -11,7 +11,7 @@ import ThetaLaws.Congruences.Quartic
   the arithmetic in `ℤ[i]`: the congruence `-χ(-1) J ≡ 1 (mod 2 + 2i)` and that a primary element of norm `p`
   divisible by `π` is `π`.
 * `lemmaJ_gauss`: `g(χ)² = -χ(-1) π √p` and `g(χ̄)² = -χ(-1) π̄ √p`, from `g(χ)² = J g(ρ)` and `g(ρ) = √p`.
-* `lemmaJ_sign`: `(-π̄/π)₂ = (-1)^{(p-1)/4}`, from the Legendre and Jacobi symbol laws. `PropQSign.lean` proves it with no hypothesis on a symbol, and `lemmaP_split` and `lemmaP_inert` without `euler_m1`.
+* `lemmaJ_sign`: `(-π̄/π)₂ = (-1)^{(p-1)/4}`, from the Legendre and Jacobi symbol laws.
 * `lemmaP_split`, `lemmaP_inert`: `e_{πⱼ}(Φ_D)² = (πⱼ/|πⱼ|)^{eⱼ} (-1)^{tⱼ} εⱼ`, from Tate's formula for the local
   constant, the Gauss sums of Lemma J and the tame formula.
 * `propQ`: (127) holds at `D` if and only if `e_𝔮(Φ_D)² = i^m ζ₈^n (u, P)_{𝔮,2} (-1)^{log₂ c + k}`, from Lemma P,
