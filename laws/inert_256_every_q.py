@@ -53,9 +53,36 @@ def winit(d):
     assert len(w2) == 1
     c["triv2"] = bool(pari.nfislocalpower(Lb, w2[0], c["xiE"], 2))
     assert c["triv2"] == (d == 19)
+    c["etas"] = []
+    if d == 19:
+        c8 = [m for m in c["Zeven"] if m][0]
+        c["etas"] = [c["sgn_elts"][e] for e in c["upos"] if KF.lclass(c, KF.rel_norm(c, c["sgn_elts"][e])) == c8]
+        assert c["etas"]
+    c["betas"] = all_betas(c) if d in (43, 163) else []
+    pari.allocatemem(2 * 10 ** 9)
     _c.clear()
     _c.update(c)
     return c
+
+
+def all_betas(c):
+    """every class β of L(S_0, 2) with the two properties of Lemma 6 (nu_beta of the script takes the least)"""
+    import inert_256_fit as FIT
+    pari, Lb, d = c["pari"], c["Lb"], c["d"]
+    _, a4, a6, _ = FIT.setup(pari, d)
+    rng = random.Random(3)
+    w2 = [p for p in c["lprs"] if int(p[0]) == 2][0]
+    dp = [p for p in c["lprs"] if int(p[0]) == d]
+    l2 = [g for D in (1, 3, 5, 7) for g in FIT.local_image(pari, Lb, a4, a6, D, 2, rng)]
+    ld = [g for D in (1, 4) for g in FIT.local_image(pari, Lb, a4, a6, D, d, rng)]
+    out = []
+    for m in sorted(c["lelts"]):
+        e = c["lelts"][m]
+        if m and all(int(pari.nfhilbert(Lb, g, e, w2)) == 1 for g in l2) and all(
+                int(pari.nfhilbert(Lb, g, e, dp[0])) * int(pari.nfhilbert(Lb, g, e, dp[1])) == -1 for g in ld):
+            out.append(m)
+    assert c["beta"] in out and len(out) > 1
+    return out
 
 
 def nonsq(c, pr, x):
@@ -64,7 +91,6 @@ def nonsq(c, pr, x):
 
 def other_prime_data(c, q):
     """the four primes of F over q in the order aligned deg 1, other deg 1, aligned deg 2, other deg 2, and P_2"""
-    pari = c["pari"]
     assert KK.eligible(c, q)
     fld = dict(F=c["F"], R=c["R"])
     d1, d2, info = B.align_data(c["en"], fld, {0: (c["xiE"],)}, 0, c["xiE"], c["PE"], q)
@@ -78,7 +104,7 @@ def other_prime_data(c, q):
     return order, KF.p_bits(c, q)[0], undecided, fld
 
 
-def normalized_generator(c, q, order, unit=0):
+def normalized_generator(c, q, order, unit=0, choice=0):
     """g° of inert-kappa-3.md, Theorem 5: totally positive, (g°) = 𝔔_2' times primes over d"""
     pari, F, Lb = c["pari"], c["F"], c["Lb"]
     g = KF.totpos(c, KF.generator(c, order[3]))
@@ -91,12 +117,13 @@ def normalized_generator(c, q, order, unit=0):
         assert len(w2) == 2
         bit = int(int(pari.nfhilbert(F, g, a0, w2[0])) * int(pari.nfhilbert(F, g, a0, w2[1])) == -1)
         if bit:
-            c8 = [m for m in c["Zeven"] if m][0]
-            g = KF.times(c, g, c["sgn_elts"][c["unit_of"][c8]])
+            g = KF.times(c, g, c["etas"][choice % len(c["etas"])])
     elif d in (43, 163):
         q2 = [pr for pr in pari.idealprimedec(Lb, q) if int(pr[3]) == 2][0]
-        if nonsq_L(c, q2, c["lelts"][c["beta"]]):
-            g = KF.totpos(c, KF.times(c, g, c["pis"][0]))
+        nus = {nonsq_L(c, q2, c["lelts"][m]) for m in c["betas"]}
+        assert len(nus) == 1, (d, q)
+        if nus.pop():
+            g = KF.totpos(c, KF.times(c, g, c["pis"][choice % len(c["pis"])]))
     return g
 
 
@@ -104,12 +131,12 @@ def nonsq_L(c, pr, x):
     return KF.nonsq(c["pari"], c["Lb"], pr, x, 2)
 
 
-def predict(c, q, unit=0):
+def predict(c, q, unit=0, choice=0):
     """κ, α*, and the data of the formula, from local data only; seconds"""
     t0 = time.perf_counter()
     pari, F, d = c["pari"], c["F"], c["d"]
     order, P2, undecided, fld = other_prime_data(c, q)
-    g = normalized_generator(c, q, order, unit)
+    g = normalized_generator(c, q, order, unit, choice)
     assert all(int(s) > 0 for s in pari.nfeltsign(F, g))
     nrm = int(pari.norm(pari.Mod(g, F.nf_get_pol())))
     assert set(int(p) for p in pari.factor(nrm)[0]) <= {2, d, q}
@@ -138,11 +165,19 @@ def count(S, n):
 
 
 def pair_job(args):
-    q, nmax, units, ell = args
+    try:
+        return pair_run(args)
+    except Exception:
+        import traceback
+        return dict(q=args[0], error=f"q = {args[0]} " + traceback.format_exc())
+
+
+def pair_run(args):
+    q, nmax, mmax, units, ell = args
     c = _c
     pari, d = c["pari"], c["d"]
     res = predict(c, q)
-    fam, cell = family(pari, c["en"].E, d, q, 4 * q * nmax)
+    fam, cell = family(pari, c["en"].E, d, q, min(4 * q * nmax, mmax))
     fam = {m: n for m, n in fam.items() if n <= nmax}
     primes = sorted(p for p in cell if p <= nmax)
     t1 = time.perf_counter()
@@ -153,14 +188,16 @@ def pair_job(args):
     rng = random.Random(q)
     for _ in range(units):
         e = rng.choice(c["upos"])
-        r2 = predict(c, q, unit=e)
+        r2 = predict(c, q, unit=e, choice=rng.randrange(12))
         S2 = s_set(c, r2["astar"], primes)
         res["units"].append(dict(e=e, kappa=r2["kappa"], same_S=S2 == S, b=(r2["b1"], r2["b2"]),
                                  g_changed=r2["g"] != res["g"]))
     if ell:
         ranks = {}
         for m in sorted(fam):
+            t1 = time.perf_counter()
             r1, rr2, s, fb = twist_rank(pari, c["en"].E, c["er"], m)
+            res.setdefault("rank_secs", []).append((m, time.perf_counter() - t1))
             ranks[m] = (rr2, s, fb)
         res["ranks"] = ranks
     for k in ("g", "astar"):
@@ -168,10 +205,10 @@ def pair_job(args):
     return res
 
 
-def candidates(d, lo, first, near, nnear):
+def candidates(d, lo, first, near, nnear, qmax=10 ** 9):
     c = _c
     qs = inert_primes(c["pari"], d, max(20000, 2 * near))
-    first_q = [q for q in qs if q > lo and KK.eligible(c, q)][:first]
+    first_q = [q for q in qs if lo < q <= qmax and KK.eligible(c, q)][:first]
     near_q = [q for q in qs if q >= near and KK.eligible(c, q)][:nnear]
     return first_q + near_q
 
@@ -179,10 +216,12 @@ def candidates(d, lo, first, near, nnear):
 def run(d, a):
     t0 = time.time()
     c = winit(d)
-    qs = candidates(d, a.lo, a.first, a.near, a.nnear)
-    jobs = [(q, a.nmax, a.units, not a.noellrank) for q in qs]
+    qs = candidates(d, a.lo, a.first, a.near, a.nnear, a.qmax)
+    jobs = [(q, a.nmax, a.mmax, a.units, not a.noellrank) for q in qs]
     with get_context("spawn").Pool(a.workers, initializer=winit, initargs=(d,)) as pool:
         rows = sorted(pool.imap_unordered(pair_job, jobs), key=lambda r: r["q"])
+    for r in rows:
+        assert "error" not in r, r["error"]
     return c, rows, time.time() - t0
 
 
@@ -193,7 +232,7 @@ def report(d, rows, a, wall, ell):
     ctl_alpha_pairs = 0
     unit_bad = unit_n = unit_g = 0
     t_pred = []
-    print(f"d = {d}: {len(rows)} eligible q, nmax {a.nmax}, wall {wall:.0f} s")
+    print(f"d = {d}: {len(rows)} eligible q, n <= {a.nmax}, m <= {a.mmax}, wall {wall:.0f} s")
     print("   q   q%8  kappa b1 b2  P2 N1 N2 R2  twists  s=2  fail  |S|  t_local(s)")
     for i, r in enumerate(rows):
         t_pred.append(r["secs"])
@@ -229,8 +268,8 @@ def report(d, rows, a, wall, ell):
             unit_bad += not (u["same_S"] and u["kappa"] == r["kappa"])
             unit_g += u["g_changed"]
         s2q = sum(1 for m in r["fam"] if ell and r["ranks"][m][1] == 2)
-        print(f"{r['q']:6d} {r['q'] % 8:3d} {r['kappa']:5d} {r['b1']:3d}{r['b2']:3d}  {r['P2']:2d} {r['N1']:2d} {r['N2']:2d} "
-              f"{r['R2']:2d}  {len(pairs):6d} {s2q:4d} {bad:5d} {len(S):4d}  {r['secs']:.3f}")
+        print(f"{r['q']:6d} {r['q'] % 8:3d} {r['kappa']:5d} {r['b1']:3d}{r['b2']:3d}  {r['P2']:2d} {r['N1']:2d} "
+              f"{r['N2']:2d} {r['R2']:2d}  {len(pairs):6d} {s2q:4d} {bad:5d} {len(S):4d}  {r['secs']:.3f}")
     print(f"  twists {tw}; failures of the law {fails}; r2 + s = 2 at {sel}; s = 2 at {s2}; ellrank direct call "
           f"(PARI bug) at {fb}")
     print(f"  prediction from local data: mean {np.mean(t_pred):.3f} s, max {np.max(t_pred):.3f} s per q")
@@ -244,7 +283,7 @@ def report(d, rows, a, wall, ell):
     assert fails == 0 or not ell
     assert unit_bad == 0
     if ell:
-        assert f_one == tw and f_alpha > 0 and f_other > 0
+        assert f_one == tw and (tw < 100 or (f_alpha > 0 and f_other > 0))
 
 
 def main():
@@ -255,6 +294,8 @@ def main():
     ap.add_argument("--near", type=int, default=10 ** 4)
     ap.add_argument("--nnear", type=int, default=10)
     ap.add_argument("--nmax", type=int, default=30)
+    ap.add_argument("--mmax", type=int, default=400000)
+    ap.add_argument("--qmax", type=int, default=10 ** 9)
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--units", type=int, default=0)
     ap.add_argument("--noellrank", action="store_true")

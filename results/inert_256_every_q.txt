@@ -1,0 +1,1 @@
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 11 --first 30 --lo 200 --near 10000 --nnear 10 --nmax 300 --mmax 2000000 --workers 3 --units 2

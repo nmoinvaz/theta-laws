@@ -9,3 +9,5 @@
 - Alignment undecided only where P_E mod q is 2-torsion (q=3 mod 4): there both primes of each degree give the same symbol.
 - 19:37Z wrote laws/inert_256_every_q.py (predict from local data; d=11 small test passes 0 failures). Next: test all d, timing, full runs, page.
 - 19:41Z BT arXiv:2506.03465 read (pypdf in ~/dl/bt-2506-03465): Thm 1.1 (Sec 1): E/K CM, any prime p, corank_Zp Sel_p^inf(E/K)=0 => ord_{s=1}L=0; E over Q ok. Key math: formula (star) from base Cor 4 holds for ANY admissible alpha; alpha*=g°(-1)^b1 2^b2 gives constant bracket via (u*,-1)_2=b1 [(2,-1)=1,(-1,-1)=-1], (u*,5)_2=b2 [(-1,5)=1,(2,5)=-1]; b3=0 as g° unit at deg-1 primes.
+- 19:48Z script works at d=11,19,163 small; fixes: mmax (stack overflow in ellrank at big m), allocatemem 2e9 in workers, controls assert only if tw>=100. Next: timing run at d=43,67,163 then full runs, then page draft work/inert-256-q.md
+- 19:49Z started work/run_all.sh (writes results/inert_256_every_q.txt; 10 commands)
