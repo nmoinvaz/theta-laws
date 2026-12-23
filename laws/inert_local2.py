@@ -129,6 +129,17 @@ def pick_pairs259(en, qmax=300):
     return [(p[1], p[2]) for p in dev + fresh]
 
 
+def group_info(en, T):
+    """G_T at s = (−1)^{k+1}, r, v, w, and H5: no nonzero class of H¹(G_S, V) trivial on S ∪ {∞}, no u ≠ 1 split"""
+    s = Q.sgn(len(T))
+    law = en.law(T, s)
+    G = en.sel(T, s)
+    assert len(G) == law["dim"]
+    triv, split = Q.sha_check(en, T)
+    assert not triv and not split
+    return dict(G=G, r=len(G), v=law["v"], a=law["a"])
+
+
 def entry_basis(en, T, tab, engm, fcache, i, j, only_trivial=True):
     """the first admissible (e, x, field, α) for the entry; ξ trivial at 2 first (K.options)"""
     pari = en.pari
@@ -190,12 +201,27 @@ def run_set(en, pool, T, g, a, cache_ns, ntw, nmax):
     b2 = {pr: Mc[c0][pr] ^ Mc[c2][pr] for pr in prs}
     assert all(b2[pr] == par[pr] for pr in prs), (T, b2, par)
     ctl = Counter()
+    nvar = Counter()
     for pr in prs:
         ctl["b_2 + 1"] += b2[pr] ^ 1 != par[pr]
         for m in ("−1", "d", "2"):
             ctl[f"({m}, α)_𝔓 in place of (−d, α)_𝔓"] += hil[pr][m][0] != b2[pr]
+        e, x, fld, al = chosen[pr]
+        al2 = pari.lift(pari.Mod(2 * al, fld["F"].nf_get_pol()))
+        ok, even = Q.valid_alpha(en, T, fld, al2, tab[x][0])
+        assert ok and even
+        raw2 = dict(raw)
+        raw2[pr] = Q.symbol_vec(pari, fld["F"], al2, primes)
+        _, Mc2, multi2 = P.fit_law(pari, data, label, Q.coord_of, chosen, r, raw2)
+        assert multi2 == 0
+        pv2 = par_v2(pari, fld["F"], al2)
+        assert pv2[0][0] == pv2[1][0] == par[pr] ^ 1
+        b22 = Mc2[c0][pr] ^ Mc2[c2][pr]
+        assert b22 == pv2[0][0], (T, pr, b22, pv2)
+        nvar["entries with 2α"] += 1
+        nvar["2α with b_2 = 1"] += b22
     out = dict(T=T, r=r, entries=len(prs), twists=len(data), fb=fb, ctl=ctl, par=sum(par.values()),
-               b2=sum(b2.values()), sec=time.time() - t0)
+               b2=sum(b2.values()), var=nvar, sec=time.time() - t0)
     if a.allalpha and r == 2:
         out["alphas"] = all_alphas(en, T, tab, sols[(0, 1)], primes, data, label, c0, c2, a.maxalpha)
     if a.stretch and r == 2:
@@ -304,7 +330,7 @@ def main():
         dt = Counter()
         with get_context("spawn").Pool(a.workers, initializer=Q.ainit, initargs=(d,)) as pool:
             for T in sets + extra:
-                g = Q.group_step(en, T)
+                g = group_info(en, T)
                 if g["r"] < 2:
                     continue
                 nmax = a.nmax4 if g["r"] == 4 else a.nmax
@@ -315,6 +341,8 @@ def main():
                 dt["twists"] += res["twists"]
                 dt["fb"] += res["fb"]
                 dt["par=b2=1"] += res["b2"]
+                for key, v in res["var"].items():
+                    dt[key] += v
                 for key, v in res["ctl"].items():
                     dt[key] += v
                 if "alphas" in res:
@@ -324,7 +352,7 @@ def main():
                     stretch_rows += [dict(row, d=d, T=T) if isinstance(row, dict) else row for row in res["stretch"]]
                 print(f"  d = {d}, T = {T}: r = {res['r']}, {res['entries']} entries, {res['twists']} twists, "
                       f"ellrank(F) fallbacks {res['fb']}; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, "
-                      f"{res['b2']} with b_2 = 1; controls fail {dict(res['ctl'])}"
+                      f"{res['b2']} with b_2 = 1; 2α: {dict(res['var'])}; controls fail {dict(res['ctl'])}"
                       f"{'; all α: ' + str(dict(res['alphas'])) if 'alphas' in res else ''}; {res['sec']:.0f} s",
                       flush=True)
         for key in dt:
@@ -332,7 +360,8 @@ def main():
         if dt["entries"] >= 20:
             assert all(dt[f"({m}, α)_𝔓 in place of (−d, α)_𝔓"] > 0 for m in ("−1", "d", "2")), dt
         print(f"d = {d}: {dt['sets']} sets, {dt['entries']} entries, {dt['twists']} twists, failures 0, "
-              f"ellrank(F) fallbacks {dt['fb']}, b_2 = 1 at {dt['par=b2=1']}; controls fail at "
+              f"ellrank(F) fallbacks {dt['fb']}, b_2 = 1 at {dt['par=b2=1']}; α → 2α changes b_2 and the parity "
+              f"together at {dt['entries with 2α']} entries, b_2 = 1 at {dt['2α with b_2 = 1']}; controls fail at "
               f"{ {k_: v for k_, v in dt.items() if 'α)' in k_ or k_ == 'b_2 + 1'} }; {time.time() - t0:.0f} s",
               flush=True)
     print(f"all: {tot['sets']} sets, {tot['entries']} entries, {tot['twists']} twists, failures 0")

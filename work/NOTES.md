@@ -9,3 +9,5 @@
 - 04:01:15 local2 script lint ok (allalpha, stretch options). Proof of formula at 2 designed: Ver of Kummer char = Kummer of norm (direct calc), unramified psi_K => (-d,beta)=(-1)^v. 2 totally ramified in L proved by S3/inertia argument. B1 formula beta=Tr alpha+2eta. B2 data only.
 - 04:03:12 ALL FOUR RERUNS match results/inert_262.txt line by line (0 diffs, timings aside): tame 190s, d11 289s, d43 239s, k4 d43 272s. label 'all 6 mutants fail' reproduced (code prints len(muts)=6).
 - 04:04:03 started work/local2/run_all.sh (k1 allalpha+stretch, k2 pairs259, k3 all) -> work/local2/results.txt
+- 04:05:53 restarted run_all (fixed group_info, added 2alpha variant so b_2=1 occurs; main alpha has parity 0 always!). Note: with chosen alpha, b_2=0 at all entries; 2*alpha and all 64 alphas at k=1 exercise b_2=1
+- 04:12:28 local2 results done (work/local2/results.txt): k1 48 sets, k2 47 pairs 97 entries, k3 219 sets 294 entries, all A-formula ok; b_2=1 at 0 entries for pipeline alpha (vacuous!), 2alpha and 64 alphas give b_2=1; B1 formula 318/318; B2 data only (246 at k3). exploring B2 via nu=xi+u rho (cyclic quartic twist)
