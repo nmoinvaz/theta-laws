@@ -102,3 +102,68 @@ d = 11, inert q in [1, 10000000]: 332458; with P_E ∈ 2E(F_q): 166358 (50.0%); 
   by type of ξ_E at 2: trivial: 0 q, κ = 1 0.00%; not trivial: 166358 q, κ = 1 49.81%
 total 743 s
 ## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa.py --part scan --d 19 43 67 163 --qhi 3000000
+d = 19, inert q in [1, 3000000]: 108449; with P_E ∈ 2E(F_q): 54218 (50.0%); κ = 1 at 26967 (49.74%), κ = 0 at 27251; ξ_E trivial at 2 at 54218; alignment undefined at 0 (all q ≡ 3 mod 4: True); mean time per q 16.7 ms; wall 230 s on 4 workers
+  terms, share of 1: ℓ_2 0.247, [α < 0] 0.501, symbols at q 0.501, [H ∉ 2E] 0.250
+  share of κ = 1 against the bound (cumulative):
+    q ≤ 1000: 44 q, κ = 1 at 23 = 52.27% (± 7.53)
+    q ≤ 3000: 106 q, κ = 1 at 56 = 52.83% (± 4.85)
+    q ≤ 10000: 309 q, κ = 1 at 152 = 49.19% (± 2.84)
+    q ≤ 30000: 814 q, κ = 1 at 407 = 50.00% (± 1.75)
+    q ≤ 100000: 2417 q, κ = 1 at 1205 = 49.86% (± 1.02)
+    q ≤ 300000: 6538 q, κ = 1 at 3226 = 49.34% (± 0.62)
+    q ≤ 1000000: 19607 q, κ = 1 at 9725 = 49.60% (± 0.36)
+    q ≤ 3000000: 54218 q, κ = 1 at 26967 = 49.74% (± 0.21)
+  by q mod 8: 1: 13512 q, κ = 1 49.64%; 3: 13564 q, κ = 1 49.48%; 5: 13562 q, κ = 1 50.14%; 7: 13580 q, κ = 1 49.69%
+  q ≡ 3 mod 4, [H ∉ 2E] = 0: 13601 q, κ = 1 49.44%
+  q ≡ 3 mod 4, [H ∉ 2E] = 1: 13543 q, κ = 1 49.73%
+  q ≡ 1 mod 4, [H ∉ 2E] = 0: 27074 q, κ = 1 49.89%
+  by type of ξ_E at 2: trivial: 54218 q, κ = 1 49.74%; not trivial: 0 q, κ = 1 0.00%
+d = 43, inert q in [1, 3000000]: 108454; with P_E ∈ 2E(F_q): 54247 (50.0%); κ = 1 at 26998 (49.77%), κ = 0 at 27249; ξ_E trivial at 2 at 0; alignment undefined at 1 (all q ≡ 3 mod 4: True); mean time per q 18.3 ms; wall 251 s on 4 workers
+  terms, share of 1: ℓ_2 0.374, [α < 0] 0.500, symbols at q 0.501, [H ∉ 2E] 0.251
+  share of κ = 1 against the bound (cumulative):
+    q ≤ 1000: 39 q, κ = 1 at 22 = 56.41% (± 7.94)
+    q ≤ 3000: 105 q, κ = 1 at 57 = 54.29% (± 4.86)
+    q ≤ 10000: 328 q, κ = 1 at 175 = 53.35% (± 2.75)
+    q ≤ 30000: 824 q, κ = 1 at 424 = 51.46% (± 1.74)
+    q ≤ 100000: 2393 q, κ = 1 at 1203 = 50.27% (± 1.02)
+    q ≤ 300000: 6504 q, κ = 1 at 3231 = 49.68% (± 0.62)
+    q ≤ 1000000: 19623 q, κ = 1 at 9782 = 49.85% (± 0.36)
+    q ≤ 3000000: 54247 q, κ = 1 at 26998 = 49.77% (± 0.21)
+  by q mod 8: 1: 13602 q, κ = 1 49.64%; 3: 13548 q, κ = 1 50.53%; 5: 13506 q, κ = 1 49.42%; 7: 13591 q, κ = 1 49.48%
+  q ≡ 3 mod 4, [H ∉ 2E] = 0: 13519 q, κ = 1 49.91%
+  q ≡ 3 mod 4, [H ∉ 2E] = 1: 13620 q, κ = 1 50.10%
+  q ≡ 1 mod 4, [H ∉ 2E] = 0: 27108 q, κ = 1 49.53%
+  by type of ξ_E at 2: trivial: 0 q, κ = 1 0.00%; not trivial: 54247 q, κ = 1 49.77%
+d = 67, inert q in [1, 3000000]: 108475; with P_E ∈ 2E(F_q): 54298 (50.1%); κ = 1 at 27122 (49.95%), κ = 0 at 27176; ξ_E trivial at 2 at 0; alignment undefined at 0 (all q ≡ 3 mod 4: True); mean time per q 18.8 ms; wall 259 s on 4 workers
+  terms, share of 1: ℓ_2 0.376, [α < 0] 0.499, symbols at q 0.503, [H ∉ 2E] 0.249
+  share of κ = 1 against the bound (cumulative):
+    q ≤ 1000: 36 q, κ = 1 at 17 = 47.22% (± 8.32)
+    q ≤ 3000: 94 q, κ = 1 at 44 = 46.81% (± 5.15)
+    q ≤ 10000: 309 q, κ = 1 at 160 = 51.78% (± 2.84)
+    q ≤ 30000: 844 q, κ = 1 at 411 = 48.70% (± 1.72)
+    q ≤ 100000: 2411 q, κ = 1 at 1180 = 48.94% (± 1.02)
+    q ≤ 300000: 6604 q, κ = 1 at 3232 = 48.94% (± 0.62)
+    q ≤ 1000000: 19664 q, κ = 1 at 9821 = 49.94% (± 0.36)
+    q ≤ 3000000: 54298 q, κ = 1 at 27122 = 49.95% (± 0.21)
+  by q mod 8: 1: 13432 q, κ = 1 50.68%; 3: 13627 q, κ = 1 49.37%; 5: 13634 q, κ = 1 50.18%; 7: 13605 q, κ = 1 49.58%
+  q ≡ 3 mod 4, [H ∉ 2E] = 0: 13720 q, κ = 1 49.96%
+  q ≡ 3 mod 4, [H ∉ 2E] = 1: 13512 q, κ = 1 48.99%
+  q ≡ 1 mod 4, [H ∉ 2E] = 0: 27066 q, κ = 1 50.42%
+  by type of ξ_E at 2: trivial: 0 q, κ = 1 0.00%; not trivial: 54298 q, κ = 1 49.95%
+d = 163, inert q in [1, 3000000]: 108241; with P_E ∈ 2E(F_q): 54223 (50.1%); κ = 1 at 27200 (50.16%), κ = 0 at 27023; ξ_E trivial at 2 at 0; alignment undefined at 0 (all q ≡ 3 mod 4: True); mean time per q 19.8 ms; wall 271 s on 4 workers
+  terms, share of 1: ℓ_2 0.375, [α < 0] 0.502, symbols at q 0.500, [H ∉ 2E] 0.252
+  share of κ = 1 against the bound (cumulative):
+    q ≤ 1000: 45 q, κ = 1 at 22 = 48.89% (± 7.45)
+    q ≤ 3000: 114 q, κ = 1 at 59 = 51.75% (± 4.68)
+    q ≤ 10000: 319 q, κ = 1 at 167 = 52.35% (± 2.80)
+    q ≤ 30000: 812 q, κ = 1 at 413 = 50.86% (± 1.75)
+    q ≤ 100000: 2395 q, κ = 1 at 1217 = 50.81% (± 1.02)
+    q ≤ 300000: 6437 q, κ = 1 at 3256 = 50.58% (± 0.62)
+    q ≤ 1000000: 19658 q, κ = 1 at 9888 = 50.30% (± 0.36)
+    q ≤ 3000000: 54223 q, κ = 1 at 27200 = 50.16% (± 0.21)
+  by q mod 8: 1: 13516 q, κ = 1 50.47%; 3: 13645 q, κ = 1 49.92%; 5: 13474 q, κ = 1 50.56%; 7: 13588 q, κ = 1 49.72%
+  q ≡ 3 mod 4, [H ∉ 2E] = 0: 13577 q, κ = 1 49.66%
+  q ≡ 3 mod 4, [H ∉ 2E] = 1: 13656 q, κ = 1 49.97%
+  q ≡ 1 mod 4, [H ∉ 2E] = 0: 26990 q, κ = 1 50.51%
+  by type of ξ_E at 2: trivial: 0 q, κ = 1 0.00%; not trivial: 54223 q, κ = 1 50.16%
+total 1013 s

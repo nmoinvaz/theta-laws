@@ -451,6 +451,9 @@ def entry_context(en, T, tab, engm, e, x, fld, xiE, PE):
     if len(T) % 2 == 0:
         ctx["dd"] = d_data(en, fld, ctx["xi"], PE)
         ctx["lam_d"] = int(not loc_sq(en.pari, en.L, tab[x][0], en.d))
+        wd = en.pari.idealprimedec(en.Lnf, en.d)
+        vpar = {int(p[2]): int(en.pari.nfeltval(en.Lnf, tab[x][0], p)) % 2 for p in wd}
+        assert vpar == {1: ctx["lam_d"], 2: ctx["lam_d"]}, (en.d, T, vpar, ctx["lam_d"])
     return ctx
 
 
@@ -692,12 +695,19 @@ def classes_part(a):
             for T in sets:
                 g = LL.group_info(en, T)
                 if g["r"] < 2 or xi_first(en, T, g, xiE) is None:
+                    tot["sets without ξ_E in G_T"] += 1
+                    tot["entries without ξ_E in the plane"] += g["r"] * (g["r"] - 1) // 2
                     continue
+                tot["entries in sets with ξ_E"] += g["r"] * (g["r"] - 1) // 2
                 classes_set(en, pool, T, g, xiE, PE, a, cache_ns, tot)
     bad = ", ".join(f"{k_} {v}" for k_, v in tot.items() if k_ in MUTANTS + MUTANTS_D or k_ == "M + 1")
     r4 = (f"; at r = 4: {tot['r = 4 classes consistent']} classes with a completion that fits all twists, one "
           f"predicted entry flipped still fits at {tot['r = 4 flipped entry still consistent']} of "
           f"{tot['r = 4 flipped entries']}") if tot["sets r = 4"] else ""
+    nw = tot["sets without ξ_E in G_T"]
+    print(f"k = {a.k}: {tot['sets'] + nw} sets, {nw} without ξ_E in G_T ({tot['entries without ξ_E in the plane']} "
+          f"entries), {tot['sets']} with ξ_E ∈ G_T "
+          f"({tot['entries in sets with ξ_E']} entries, of which {tot['entries']} hold ξ_E in the plane)")
     print(f"k = {a.k}: {tot['sets']} sets with ξ_E ∈ G_T ({tot['sets r = 2']} with r = 2, {tot['sets r = 4']} with "
           f"r = 4), {tot['entries']} entries, {tot['classes']} classes, {tot['twists']} twists, the law without "
           f"ellrank at {tot['law twists']}, the formula also at {tot['other α']} further solutions α "

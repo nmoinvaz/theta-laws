@@ -1,0 +1,1 @@
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_base.py --part classes --k 3 --Q 60 --r4 3 --ntw 6 --ntw4 12 --workers 4

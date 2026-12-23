@@ -1,0 +1,4 @@
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_base.py --part algebra
+algebra: x(2R) − t_1 = ((x − t_1)² − (t_1 − t_2)(t_1 − t_3))² / (4y²) on y² = (x − t_1)(x − t_2)(x − t_3); on S_3 × Z/2 at 40 random v, v', ξ, ξ', c and all 144 pairs: dκ = ψ ∪ dv: holds, κ ∪ ξ' = ψ ∪ (v ∪ ξ'): holds, ψ ∪ (ξ ∪ v') = (ψ ∪ ξ) ∪ v': holds, ψ ∪ (v ∪ dv') = (ψ ∪ dv) ∪ v': holds, d(c ∪ v') = dc ∪ v' + c ∪ dv': holds, control: d(c ∪ v') = c ∪ dv': fails at 2552, q(ξ + dv) = q(ξ) + e(ξ, gv + v) + e(v, gv): holds, control: q(ξ + dv) = q(ξ) + e(ξ, gv + v): fails at 208, d(q ∘ ξ) = ξ ∪ ξ: holds, control: d(q ∘ ξ) = 0: fails at 864
+total 0 s
+total 1 s

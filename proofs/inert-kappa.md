@@ -28,4 +28,62 @@ For $`q \equiv 1 \bmod 4`$ the two halves $`H`$, $`H + T_1`$ differ in $`[H \not
 
 ## The data
 
-__DATA__
+Runs of [inert_kappa.py](../laws/inert_kappa.py), each block of the [output](../results/inert_kappa.txt) headed by its command, 4 workers.
+
+**Every inert $`q`$ up to a bound (`scan`).** $`\kappa`$ from the formula alone. "Eligible" is $`P_E \in 2E(\mathbb F_q)`$.
+
+| $`d`$ | bound | inert $`q`$ | eligible | $`\kappa = 1`$ | share of $`\kappa = 1`$ | mean time per $`q`$ | wall |
+|---|---|---|---|---|---|---|---|
+| 11 | $`10^7`$ | 332,458 | 166,358 (50.0%) | 82,857 | 49.81% ± 0.12 | 17.6 ms | 742 s |
+| 19 | $`3 \cdot 10^6`$ | 108,449 | 54,218 | 26,967 | 49.74% ± 0.21 | 16.7 ms | 230 s |
+| 43 | $`3 \cdot 10^6`$ | 108,454 | 54,247 | 26,998 | 49.77% ± 0.21 | 18.3 ms | 251 s |
+| 67 | $`3 \cdot 10^6`$ | 108,475 | 54,298 | 27,122 | 49.95% ± 0.21 | 18.8 ms | 259 s |
+| 163 | $`3 \cdot 10^6`$ | 108,241 | 54,223 | 27,200 | 50.16% ± 0.21 | 19.8 ms | 271 s |
+
+The share of $`\kappa = 1`$ (%) against the bound, cumulative (± one standard error of a fair coin: 7.7 at $`10^3`$, 0.4 at $`10^6`$):
+
+| bound | $`d = 11`$ | 19 | 43 | 67 | 163 |
+|---|---|---|---|---|---|
+| $`10^3`$ | 45.24 (42 $`q`$) | 52.27 (44) | 56.41 (39) | 47.22 (36) | 48.89 (45) |
+| $`10^4`$ | 48.22 | 49.19 | 53.35 | 51.78 | 52.35 |
+| $`10^5`$ | 48.19 | 49.86 | 50.27 | 48.94 | 50.81 |
+| $`10^6`$ | 49.01 | 49.60 | 49.85 | 49.94 | 50.30 |
+| $`3 \cdot 10^6`$ | 49.62 | 49.74 | 49.77 | 49.95 | 50.16 |
+| $`10^7`$ | 49.81 | | | | |
+
+At the last bound every share is within 1.6 standard errors of 1/2. The counts at $`q \le 1000`$ (42, 44, 39, 36, 45 values of $`q`$, with 19, 23, 22, 17, 22 ones) are those of [inert-base.md](inert-base.md). Split at the last bound, by $`q \bmod 8`$ (share of $`\kappa = 1`$, in %; each class has 13,400 to 13,700 values of $`q`$ at $`3 \cdot 10^6`$ and 41,500 to 41,700 at $`d = 11`$), and by the last term:
+
+| $`d`$ | $`q \equiv 1`$ | 3 | 5 | 7 | $`q \equiv 3 \bmod 4`$, $`[H \notin 2E] = 0`$ | $`= 1`$ | $`q \equiv 1 \bmod 4`$, $`[H \notin 2E] = 0`$ |
+|---|---|---|---|---|---|---|---|
+| 11 | 49.57 | 49.65 | 50.33 | 49.67 | 49.82 | 49.50 | 49.95 |
+| 19 | 49.64 | 49.48 | 50.14 | 49.69 | 49.44 | 49.73 | 49.89 |
+| 43 | 49.64 | 50.53 | 49.42 | 49.48 | 49.91 | 50.10 | 49.53 |
+| 67 | 50.68 | 49.37 | 50.18 | 49.58 | 49.96 | 48.99 | 50.42 |
+| 163 | 50.47 | 49.92 | 50.56 | 49.72 | 49.66 | 49.97 | 50.51 |
+
+At $`q \equiv 1 \bmod 4`$ the half $`H \in 2E(\mathbb F_q)`$ is used, so the last term is 0 by choice (the other half has the term 1 and the other alignment). The share of each term at $`d = 11`$ is 0.376 for $`\ell_2`$, 0.501 for $`[\alpha \lt 0]`$, 0.499 for the symbols at $`q`$ and 0.250 for $`[H \notin 2E]`$; at $`d = 19`$ ($`\xi_E`$ trivial at 2, type A) $`\ell_2`$ has share 0.247. No split differs from 1/2 by more than 2.5 standard errors. $`P_E`$ reduces to a point of order 2 mod $`q`$ only at $`d = 43`$, $`q = 71`$ ($`q \equiv 3 \bmod 4`$, alignment not needed).
+
+**Against `ellrank` (`sample`).** 100 random eligible $`q`$ in $`(1000, 2 \cdot 10^5]`$ per $`d`$, and 12 in $`(5 \cdot 10^5, 10^6]`$ at $`d = 11`$, each with $`\alpha`$ checked by `nffactor` ($`N(\alpha) \equiv \xi'`$) and `idealfactor` (even valuation outside $`S`$). Formula $`=`$ `ellrank` at all 512, failures 0. `ellrank([ellrankinit(E), F])` raised the PARI error at 314 of the 500 and at 12 of the 12; `ellrank(F)` was called at those, no $`q`$ skipped.
+
+| $`d`$ | $`q`$ | $`\kappa = 1`$ | fallbacks | formula, per $`q`$ | `ellrank`, per $`q`$ (max) | change in time |
+|---|---|---|---|---|---|---|
+| 11 | 1,451 to 198,637 | 49 | 54 | 18.2 ms | 9.54 s (15.6 s) | −99.81% |
+| 19 | 1,571 to 198,083 | 44 | 64 | 17.1 ms | 10.26 s (15.1 s) | −99.83% |
+| 43 | 1,427 to 199,523 | 46 | 66 | 19.8 ms | 9.99 s (15.0 s) | −99.80% |
+| 67 | 1,453 to 199,909 | 57 | 64 | 20.0 ms | 10.15 s (14.7 s) | −99.80% |
+| 163 | 1,597 to 196,051 | 52 | 66 | 21.4 ms | 10.53 s (15.8 s) | −99.80% |
+| 11 | 531,071 to 878,789 | 7 | 12 | 22.4 ms | 15.80 s (16.4 s) | −99.86% |
+
+The controls fail at (of the 500 $`q`$): no term at $`\infty`$ 225; no 2-adic term 175; no term at $`q`$ 260; no $`[H \notin 2E]`$ term 120; $`D = -1`$ in place of $`D = -q`$ 252; $`2\alpha`$ in the 2-adic term only 252; one prime of the pair exchanged 238; the term of the other half 238. The last two need the alignment.
+
+**Independence of $`\alpha`$ (`scan --nalpha 8`).** At every eligible $`q \le 2 \cdot 10^4`$ (563, 565, 575, 589, 576 at the five $`d`$) the sum of the three terms $`\ell_2 + [\alpha \lt 0] + \text{symbols at } q`$ is the same at all 8 solutions $`\alpha`$ tried (the first is checked exactly by `nffactor` and `idealfactor`; the others differ from it by the kernel of the norm map).
+
+**Lemma Q (`identity`).** At every inert $`q \le 3 \cdot 10^5`$ ($`\approx`$ 13,000 per $`d`$): $`E(\mathbb F_q)`$ is cyclic of order $`q + 1`$; $`f'(\theta_1)`$ is a nonsquare mod $`q`$ exactly where $`q \equiv 1 \bmod 4`$; at the $`\approx`$ 6,500 eligible $`q`$ per $`d`$ the class $`\xi_E`$ has symbol $`+1`$ and is trivial at $`q`$, and both $`\xi'`$ and $`\xi_E\xi'`$ are nonzero at $`q`$ with $`(D, \cdot)_{\mathfrak q_1} = -1`$ exactly where $`q \equiv 1 \bmod 4`$ (about half of them).
+
+## What is data
+
+- The values of $`s`$ of `ellrank` at the 512 sampled twists, to which the formula is compared.
+- The class of $`G_q`$, $`\alpha`$, the aligned primes and $`H`$, computed by PARI: exact steps (the Engine, `bnfsunit` of $`F`$, `nfhilbert`, residues), with $`\alpha`$ checked by `nffactor` and `idealfactor` at the sampled $`q`$ and at $`q \le 2 \cdot 10^4`$. The class group and units of $`F`$ are not certified. At the other $`q`$ the formula is evaluated at one $`\alpha`$ that is not checked; the independence of $`\alpha`$ is part of the theorem (Theorem 2 of [inert-base.md](inert-base.md) holds for every admissible $`\alpha`$) and is tested at 2,868 $`q`$.
+- The claims about $`\kappa`$ that are not in the formula: the share of $`\kappa = 1`$ tends to 1/2 (data, five $`d`$, no proof), and no split by $`q \bmod 8`$ or by the last term shows a bias.
+
+Not covered: $`q`$ with $`P_E \notin 2E(\mathbb F_q)`$ ($`\mathrm{Sel}_2 = 0`$ by (257), nothing to compute), $`8 \mid m`$, and $`k \ge 2`$.
