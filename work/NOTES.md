@@ -5,3 +5,10 @@
 - 07:50 item2: Laws108Det.lean det_iff + count_ker compile (exit 0). TODO: rank_of_ker, ker_of_rank, law108_det/law109_rank, Laplace check k<=3, mutants, docs
 - 07:52 item2 Laws108Det.lean done and checks (exit 0, 669MB peak). docs for items 1-2 next
 - 07:53 docs for items 1,2 written (lean.md rows, inert-261.md, two-adic.md, docstrings, ThetaLaws.lean imports). Next item 3 (63).
+- 07:54 item3 plan: new Integrality/IntegralAtEveryPrime.lean: int_of_integral (Rat q, UVal family, char 0, hext) + structures AtD/AtP/AtGood with at_d_full/at_p/at_good_E, join theorem. build Join running (work/buildJoin.log)
+- 07:57 item3 IntegralAtEveryPrime.lean checks (exit 0, ~520MB): den_eq_one, int_of_integral, AtD/AtP/AtGood, theoremIPrime_int, 2 mutants. docs next
+- 07:58 item3 docs done. item4: wrote Ternary/InertLocal2Mod8.lean (period 8 of t-hat; pairs_mod, word_mod, words_all) - waiting for Words build, then compile. item5 next.
+- 07:59 item5: reviewed Quartic.lean/PropQ.lean: Symbol4 is defined on classes mod 32 (1+32O in 4th powers is the Hensel input, Neukirch II 5.5), so 'depends only on P mod 32' is a local-field fact, not a finite check; plan: report not done.
+- 08:00 item4 InertLocal2Mod8.lean checks (exit 0, 704MB, ~6s): pairs_mod, word_mod, words_all at every d%8=3; mutants d=7,d=5, period_sharp. docs next, then REPORT
+- 08:01 item4 docs done. Remaining: final verification of all 5 files (sequence), lean.md math check, REPORT.md
+- 08:02 all 4 files recheck exit 0; Integrality builds; TwoAdic aggregator build running; item5 not done. Writing ~/out28/REPORT.md

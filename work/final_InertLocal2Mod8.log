@@ -1,0 +1,7 @@
+'ThetaLaws.Ternary.InertLocal2Mod8.pairs_mod' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.InertLocal2Mod8.word_mod' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.InertLocal2Mod8.words_all' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.InertLocal2Mod8.period_sharp' does not depend on any axioms
+'ThetaLaws.Ternary.InertLocal2Mod8.mutant_mod4' does not depend on any axioms
+'ThetaLaws.Ternary.InertLocal2Mod8.mutant_d5' does not depend on any axioms
+leancheck: ThetaLaws/Ternary/InertLocal2Mod8.lean exit 0, peak 702 MB

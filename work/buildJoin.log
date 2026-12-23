@@ -1,0 +1,14 @@
+✔ [2/12] Built ThetaLaws.Integrality.Basic (612ms)
+✔ [3/12] Built ThetaLaws.Weights.Basic (871ms)
+✔ [4/12] Built ThetaLaws.Integrality.LemmaE (1.2s)
+✔ [5/12] Built ThetaLaws.Integrality.CorollaryS (2.3s)
+✔ [6/12] Built ThetaLaws.Integrality.Phases (1.5s)
+✔ [7/12] Built ThetaLaws.Integrality.TheoremI (1.5s)
+✔ [8/12] Built ThetaLaws.Integrality.TheoremCstar (1000ms)
+✔ [9/12] Built ThetaLaws.Integrality.TheoremV (1.7s)
+✔ [10/12] Built ThetaLaws.Integrality.LemmaL (2.5s)
+✔ [11/12] Built ThetaLaws.Integrality.TheoremIPrime (893ms)
+✔ [12/12] Built ThetaLaws.Integrality.Join (980ms)
+Build completed successfully (12 jobs).
+leancheck: ThetaLaws.Integrality.Join exit 0, peak 1046 MB
+secs 11

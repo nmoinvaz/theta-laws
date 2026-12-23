@@ -30,8 +30,10 @@ import ThetaLaws.Ternary.Inert262Lemma2Gen
 import ThetaLaws.Ternary.Inert262Lemma2Basis
 import ThetaLaws.Ternary.InertLocal2S4
 import ThetaLaws.Ternary.InertLocal2Words
+import ThetaLaws.Ternary.InertLocal2Mod8
 import ThetaLaws.Pairing
 import ThetaLaws.Integrality
+import ThetaLaws.Integrality.IntegralAtEveryPrime
 import ThetaLaws.Eta27
 import ThetaLaws.Congruent
 import ThetaLaws.Sqrt2

@@ -1,0 +1,10 @@
+#check @Nat.dvd_gcd
+#check @Nat.coprime_zero_left
+#check @Rat.den_pos
+#check @Rat.reduced
+#check @Int.natAbs_eq
+#check @Nat.minFac
+#check @Int.cast_neg
+#check @Ring.intCast_neg
+#check @Lean.Grind.Ring.intCast_neg
+#check @Nat.exists_prime_and_dvd

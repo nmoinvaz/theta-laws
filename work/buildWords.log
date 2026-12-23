@@ -1,0 +1,13 @@
+ℹ [2/3] Built ThetaLaws.Ternary.InertLocal2S4 (44s)
+info: ThetaLaws/Ternary/InertLocal2S4.lean:199:0: 'ThetaLaws.Ternary.InertLocal2S4.R_cocycle' depends on axioms: [propext, Quot.sound]
+info: ThetaLaws/Ternary/InertLocal2S4.lean:200:0: 'ThetaLaws.Ternary.InertLocal2S4.R_not_coboundary' depends on axioms: [propext, Quot.sound]
+info: ThetaLaws/Ternary/InertLocal2S4.lean:201:0: 'ThetaLaws.Ternary.InertLocal2S4.R_sgn_not_coboundary' depends on axioms: [propext, Quot.sound]
+info: ThetaLaws/Ternary/InertLocal2S4.lean:202:0: 'ThetaLaws.Ternary.InertLocal2S4.mutant_cstar' depends on axioms: [propext, Quot.sound]
+ℹ [3/3] Built ThetaLaws.Ternary.InertLocal2Words (49s)
+info: ThetaLaws/Ternary/InertLocal2Words.lean:183:0: 'ThetaLaws.Ternary.InertLocal2Words.lmul_assoc' depends on axioms: [propext, Quot.sound]
+info: ThetaLaws/Ternary/InertLocal2Words.lean:184:0: 'ThetaLaws.Ternary.InertLocal2Words.word_order4' depends on axioms: [propext, Quot.sound]
+info: ThetaLaws/Ternary/InertLocal2Words.lean:185:0: 'ThetaLaws.Ternary.InertLocal2Words.control_order2' depends on axioms: [propext, Quot.sound]
+info: ThetaLaws/Ternary/InertLocal2Words.lean:186:0: 'ThetaLaws.Ternary.InertLocal2Words.inf_zero' depends on axioms: [propext, Quot.sound]
+Build completed successfully (3 jobs).
+leancheck: ThetaLaws.Ternary.InertLocal2Words exit 0, peak 2305 MB
+secs 95

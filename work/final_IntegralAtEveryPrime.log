@@ -1,0 +1,16 @@
+'ThetaLaws.Integrality.IntegralAtEveryPrime.den_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Integrality.IntegralAtEveryPrime.int_of_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Integrality.IntegralAtEveryPrime.den_one_of_no_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThetaLaws.Integrality.IntegralAtEveryPrime.AtD.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Integrality.IntegralAtEveryPrime.AtP.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Integrality.IntegralAtEveryPrime.AtGood.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Integrality.IntegralAtEveryPrime.theoremIPrime_int' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThetaLaws.Integrality.IntegralAtEveryPrime.mutant_one_prime_missing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThetaLaws.Integrality.IntegralAtEveryPrime.mutant_hpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+leancheck: ThetaLaws/Integrality/IntegralAtEveryPrime.lean exit 0, peak 523 MB

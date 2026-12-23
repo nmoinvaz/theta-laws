@@ -10,7 +10,7 @@ import ThetaLaws.Integrality.LemmaL
 * at `p`: Theorem I part 3 with the constant of (63), where `√-d` and `2` are `p`-units;
 * at `ℓ ∤ dp`: Theorem I part 2 with the constant of (63).
 
-The step from `v_ℓ(Ñ) ≥ 0` at every `ℓ` and `Ñ ∈ ℚ` (Theorem I part 1) to `Ñ ∈ ℤ` is not formalized.
+The step from `v_ℓ(Ñ) ≥ 0` at every `ℓ` and `Ñ ∈ ℚ` (Theorem I part 1) to `Ñ ∈ ℤ` is `IntegralAtEveryPrime.theoremIPrime_int`.
 -/
 
 namespace ThetaLaws.Integrality.TheoremIPrime

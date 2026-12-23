@@ -1,0 +1,12 @@
+'ThetaLaws.TwoAdic.Laws108Det.det_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108Det.count_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108Det.rank_of_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108Det.ker_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108Det.law108_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108Det.law109_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108Det.detF_eq_lap' depends on axioms: [propext]
+'ThetaLaws.TwoAdic.Laws108Det.mutant_no_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108Det.mutant_no_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108Det.mutant_nonzero_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.TwoAdic.Laws108Det.mutant_row_sums' depends on axioms: [propext, Quot.sound]
+leancheck: ThetaLaws/TwoAdic/Laws108Det.lean exit 0, peak 676 MB
