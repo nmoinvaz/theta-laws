@@ -1,0 +1,5 @@
+✔ [2/4] Built ThetaLaws.Eta27 (16s)
+✔ [3/4] Built ThetaLaws.Sqrt2.Law168 (7.5s)
+✔ [4/4] Built ThetaLaws.Sqrt2.Law172 (1.6s)
+Build completed successfully (4 jobs).
+leancheck: ThetaLaws.Sqrt2.Law172 exit 0, peak 746 MB
