@@ -170,9 +170,7 @@ The first block reproduces the 21,876 twists and the 11,067 with $`s = 2`$ of [i
 |---|---|---|
 | $`\alpha = g^\circ`$ in place of $`\alpha^*`$ | 7,733 | 1,701 |
 | $`1 - \kappa`$ | 21,876 | 4,668 |
-| $`\kappa`$ and $`\mathcal S`$ of the next $`q`$ | 11,... | 2,348 |
-
-Replace: see below.
+| $`\kappa`$ and $`\mathcal S`$ of the next $`q`$ | 10,989 | 2,348 |
 
 **Choices.** At every block $`g_0`$ was also multiplied by random totally positive units (not squares), $`\eta_0`$ by another unit of the same norm class, $`\mathfrak W_a \mathfrak W_b`$ by another pair and $`\beta`$ by every class with its two properties, then normalized by the rule: 80 generators per $`d`$ in the 40 pairs, 9 to 13 in the 48 pairs and 20 per $`d`$ at $`10^6`$. $`\kappa`$ and $`\mathcal S_q`$ are unchanged at every one, while $`g^\circ`$ changes at nearly all and some of $`b_1, b_2, N_{3@1}, N_{3@2}, \ell_2`$ at 48 to 80 of 80. So the counts of $`b_1 = 1`$, of the terms of $`\kappa`$ and of $`q`$ with $`\mathcal S(g^\circ) \ne \mathcal S(\alpha^*)`$ depend on the generator that `bnfinit` returns; $`\kappa`$, $`\mathcal S_q`$ and every failure count do not. The alignment was undecided at one pair, $`(43, 71)`$, where $`P_E`$ reduces to a 2-torsion point ($`71 \equiv 3 \bmod 4`$), and the law holds there.
 
