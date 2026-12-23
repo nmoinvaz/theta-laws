@@ -30,6 +30,9 @@
   scan 20000 nalpha 8, scan d=11 to 1e7, others 5e6, sample 100 per d in (1e3, 2e5], 12 at d=11 in (5e5, 1e6)) -> results/inert_kappa.txt.
   Do NOT run other heavy jobs meanwhile (4-process cap). Page skeleton proofs/inert-kappa.md has __DATA__ placeholder.
   Note: pkill -f with the script name kills the shell itself; use pgrep + kill by pid.
-- TODO: sample part test, identity part test, other d, then proofs/inert-kappa.md, then item 1/2 in base.md + algebra checks,
+- 09:50 UTC DONE. All runs finished and spliced: results/inert_kappa.txt, results/inert_base.txt (algebra, classes k = 1, 2, 3 refreshed).
+  Pages: proofs/inert-base.md (Prop 5, Lemma Q, Theorem 6, Step 6, check tables), proofs/inert-kappa.md (data). Report: ~/out29/REPORT.md.
+  Item 5 not done. Phi_d = 0 in all data, unexplained. 35 of 97 entries of (259) hold xi_E (d = 43, 163 only).
+- (old) TODO: sample part test, identity part test, other d, then proofs/inert-kappa.md, then item 1/2 in base.md + algebra checks,
   then item 3 (even k), item 5 stretch.
 - One Bash call (heredoc into NOTES) was refused by the auto-mode classifier early on; use Write for NOTES.

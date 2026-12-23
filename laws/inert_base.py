@@ -18,13 +18,17 @@ The steps, each with controls (mutants that must fail), one printed line per d o
             at every q. Also, for each u ∈ ⟨−1, 2, q*⟩, the terms change by the Hilbert symbols (u, D)_v.
             Controls: each term dropped, D = −1 in place of D = −q*, 2α in the 2-adic term only, one prime of the
             pair 𝔔 exchanged, the term of the other half.
-  classes   k = 1, 3: M_c(i, j) of every class c from ellrank at the first twists of c, against the formula at a twist
-            of c, and s(D) = rank(M_c + Σ N_p) predicted from α alone at every twist. Controls: as above.
+  classes   k = 1, 2, 3: M_c(i, j) of every class c from ellrank at the first twists of c, against the formula at a
+            twist of c, and s(D) = rank(M_c + Σ N_p) predicted from α alone at every twist. Also at further α and at
+            −α. Controls: as above. At k = 2 (the pairs of (259) with ξ_E ∈ G_T, d = 43, 163) D is a nonsquare unit at d
+            and the term Φ_d(D) = [(D, α)_{𝔓_1} (D, α)_{𝔓_2} = −1] + λ_d(ξ') [H ∉ 2E(Q_d)] is added, H ∈ E(Q_d) a half
+            of P_E, 𝔓_1, 𝔓_2 the primes of F over d (e = 1, 2) aligned with H; controls: each part dropped, one prime
+            exchanged.
   b1        every entry used by inert_local2.py, k = 1, 2, 3: b_1 from ellrank at the classes x = 0, e_1 against
             ℓ_2(−1). Controls: ℓ_2(−d), ℓ_2(−1) + 1 in type B2, the symbol of 2α.
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_base.py --part sweep256 [--Q 1000]
-       [--d 11 ...] [--workers 3] | --part classes --k 1|3 [--Q 200] | --part b1 --k 1|2|3 [--Q 200] [--stretch]
+       [--d 11 ...] [--workers 3] | --part classes --k 1|2|3 [--Q 200] | --part b1 --k 1|2|3 [--Q 200] [--stretch]
 """
 
 import argparse
