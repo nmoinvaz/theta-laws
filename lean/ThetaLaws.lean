@@ -17,6 +17,12 @@ import ThetaLaws.Ternary.Inert256Data
 import ThetaLaws.Ternary.Inert259B
 import ThetaLaws.Ternary.Inert259Tame
 import ThetaLaws.Ternary.Inert261B
+import ThetaLaws.Ternary.F2Sum
+import ThetaLaws.Ternary.Inert261Gen
+import ThetaLaws.Ternary.Inert262Affine
+import ThetaLaws.Ternary.Inert262Inst259
+import ThetaLaws.Ternary.Inert262Lemma2
+import ThetaLaws.Ternary.Inert262Lemma2Gen
 import ThetaLaws.Pairing
 import ThetaLaws.Integrality
 import ThetaLaws.Eta27
