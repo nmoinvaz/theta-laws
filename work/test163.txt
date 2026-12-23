@@ -1,4 +1,4 @@
-d = 163: 54223 eligible q in [5, 2999999], 112 bits; share of κ = 1 50.16%; [H ∉ 2E] = 1 at 25.18%
+d = 163: 54223 eligible q in [5, 2999999], 140 bits; share of κ = 1 50.16%; [H ∉ 2E] = 1 at 25.18%
   parity of v(α) at the primes of F over q, order (aligned deg 1, other deg 1, aligned deg 2, other deg 2): 0010: 27103, 0001: 27120
   per group: classes m, mean count, χ² test of one common share (z of Wilson–Hilferty), purity Σ max(k, n−k)/N against the mean of 20 shuffles (z), classes (n ≥ 30) with share exactly 0 or 1, range of the shares (n ≥ 30)
   target κ
@@ -50,54 +50,7 @@ d = 163: 54223 eligible q in [5, 2999999], 112 bits; share of κ = 1 50.16%; [H 
     F normalized generators  12 bits, m =     80, mean    677.8, χ²/df 171.229 (z +85.9), purity 0.7547 vs 0.5144 (z +235.5), pure classes 40/80, shares [0.0, 54.8]%
     q mod 64 + spin           9 bits, m =     64, mean    847.2, χ²/df 287.841 (z +94.4), purity 0.7559 vs 0.5135 (z +173.0), pure classes 32/64, shares [0.0, 54.6]%
   target shuffled κ (control)
-    P_E                       5 bits, m =      6, mean   9037.2, χ²/df  0.528 (z  -0.7), purity 0.5029 vs 0.5025 (z  +0.6), pure classes 0/6, shares [49.8, 54.1]%/home/sprite/w34/laws/inert_kappa_field.py:506: RuntimeWarning: Mean of empty slice
+    P_E                       5 bits, m =      6, mean   9037.2, χ²/df  0.528 (z  -0.7), purity 0.5029 vs 0.5025 (z  +0.6), pure classes 0/6, shares [49.8, 54.1]%/home/sprite/w34/laws/inert_kappa_field.py:518: RuntimeWarning: Mean of empty slice
   k0, k1 = meta["kappa"][~b].mean(), meta["kappa"][b].mean()
 /home/sprite/.cache/uv/archive-v0/4DVJhsSUCf_W0P3c/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
   ret = ret.dtype.type(ret / rcount)
-
-    P_E + q mod 64           10 bits, m =     63, mean    860.7, χ²/df  1.167 (z  +0.9), purity 0.5145 vs 0.5128 (z  +1.3), pure classes 0/63, shares [43.5, 56.1]%
-    L quad at 𝔮_1             4 bits, m =      4, mean  13555.8, χ²/df  1.748 (z  +1.0), purity 0.5050 vs 0.5030 (z  +2.5), pure classes 0/4, shares [49.3, 50.5]%
-    L quad at 𝔮_2             4 bits, m =      2, mean  27111.5, χ²/df  1.914 (z  +1.0), purity 0.5030 vs 0.5020 (z  +1.3), pure classes 0/2, shares [49.9, 50.5]%
-    L quad at 𝔮_1, 𝔮_2        8 bits, m =      4, mean  13555.8, χ²/df  1.748 (z  +1.0), purity 0.5050 vs 0.5030 (z  +2.5), pure classes 0/4, shares [49.3, 50.5]%
-    L quartic                12 bits, m =     36, mean   1506.2, χ²/df  1.027 (z  +0.2), purity 0.5096 vs 0.5097 (z  -0.1), pure classes 0/36, shares [46.0, 53.9]%
-    F quad aligned deg 1      8 bits, m =    128, mean    423.6, χ²/df  0.795 (z  -1.7), purity 0.5175 vs 0.5191 (z  -1.3), pure classes 0/128, shares [44.2, 55.2]%
-    F quad other deg 1        8 bits, m =    128, mean    423.6, χ²/df  0.795 (z  -1.7), purity 0.5175 vs 0.5191 (z  -1.3), pure classes 0/128, shares [44.2, 55.2]%
-    F quad aligned deg 2      8 bits, m =     32, mean   1694.5, χ²/df  0.565 (z  -2.0), purity 0.5074 vs 0.5098 (z  -1.8), pure classes 0/32, shares [48.1, 51.6]%
-    F quad other deg 2        8 bits, m =     32, mean   1694.5, χ²/df  0.565 (z  -2.0), purity 0.5074 vs 0.5098 (z  -1.8), pure classes 0/32, shares [48.1, 51.6]%
-    F quartic aligned        22 bits, m =   6991, mean      7.8, χ²/df  0.970 (z  -0.8), purity 0.6172 vs 0.6165 (z  +0.8), pure classes 0/365, shares [29.3, 70.0]%
-    spin                      4 bits, m =      2, mean  27111.5, χ²/df  0.816 (z  +0.3), purity 0.5019 vs 0.5020 (z  -0.1), pure classes 0/2, shares [50.0, 50.4]%
-    F generators of the primes over q 12 bits, m =   1523, mean     35.6, χ²/df  1.021 (z  +0.5), purity 0.5523 vs 0.5522 (z  +0.0), pure classes 0/392, shares [28.2, 70.0]%
-    F normalized generators  12 bits, m =     80, mean    677.8, χ²/df  0.814 (z  -1.2), purity 0.5131 vs 0.5145 (z  -1.4), pure classes 0/80, shares [45.8, 55.0]%
-    q mod 64 + spin           9 bits, m =     64, mean    847.2, χ²/df  1.392 (z  +2.0), purity 0.5147 vs 0.5135 (z  +0.9), pure classes 0/64, shares [44.9, 54.8]%
-  the classes of the first group, with the share of κ = 1 and of the governed control [H ∉ 2E]:
-    class (P2, P3, qb1, qb2)  count  share kappa  share tq
-            0010    6811    49.39%   100.00%
-            0011    6845    50.55%   100.00%
-            1011    3385    48.92%     0.00%
-            1100   13516    50.47%     0.00%
-            1101   13474    50.56%     0.00%
-            1110    6834    50.44%     0.00%
-            1111    3358    48.84%     0.00%
-  controls on these 7 classes: [H ∉ 2E] has purity 1 and share 0 or 1 in 7 of 7 classes (detected); shuffled κ has purity 0.5030 (z -1.3), 0 pure classes (not detected); κ has purity 0.5059 (z +1.4), 0 pure classes
-  spin (π_q / 𝔮_2) and its normalizations against κ: share of κ = 1 where the bit is 0 / 1, z of the correlation
-    spin0        bit = 1 at 50.20%; κ = 1: 50.37% / 49.96%, z -0.97
-    eps@2        bit = 1 at  0.00%; κ = 1: 50.16% / nan%, z -1.00
-    spin_chi0    bit = 1 at 50.20%; κ = 1: 50.37% / 49.96%, z -0.97
-    spin_chi1    bit = 1 at 50.20%; κ = 1: 50.37% / 49.96%, z -0.97
-  governed bits (P_E, q, L and F symbols and quartic bits, L spin): all 113652 sets of at most 3 of 88 bits, |z| of the correlation with a parity: largest 4.05 at ['F1@b2', 'F3@a1', 'F4_4@a1'], 4.05 at ['F1@b1', 'F3@a2', 'F4_4@a1'], 4.05 at ['F1@a1', 'F3@b2', 'F4_4@a1']; for 3 shuffle(s) of κ: 3.75, 3.82, 4.01
-    control [H ∉ 2E]: largest 232.86 (detected)
-  governed bits (P_E, q, L and F symbols and quartic bits, L spin): all 113652 sets of at most 3 of 88 bits, χ² of κ against the joint value: largest 30.08 at ['P5', 'qb4', 'F4_1@a1'], 29.27 at ['P4', 'qb4', 'F4_1@a1'], 28.86 at ['P6', 'qb4', 'F4_1@a1']; for 1 shuffle(s) of κ: 30.50
-    control [H ∉ 2E]: largest 54223.00 (detected)
-  governed bits + normalized generator symbols: all 166750 sets of at most 3 of 100 bits, |z| of the correlation with a parity: largest 59.85 at ['P2', 'F6@b2', 'Nspin0@3'], 59.85 at ['P2', 'F6@a2', 'Nspin0@3'], 59.85 at ['P2', 'F6@a1', 'Nspin0@3']; for 3 shuffle(s) of κ: 4.23, 5.08, 4.01
-  governed bits + normalized generator symbols: all 166750 sets of at most 3 of 100 bits, χ² of κ against the joint value: largest 6942.67 at ['P2', 'Nspin1@0', 'Nspin2@1'], 6936.20 at ['P2', 'Nspin0@1', 'Nspin2@1'], 6925.58 at ['P2', 'F3@a2', 'Nspin2@1']; for 1 shuffle(s) of κ: 30.50
-  all bits, with the generator symbols of PARI: all 234248 sets of at most 3 of 112 bits, |z| of the correlation with a parity: largest 60.75 at ['P2', 'Fspin1@2', 'Fspin3@2'], 60.58 at ['P2', 'Fspin0@3', 'Fspin2@3'], 60.17 at ['P2', 'Fspin1@2', 'Fspin2@3']; for 3 shuffle(s) of κ: 4.23, 5.08, 4.52
-  exact F_2-affine fits (solved on 4000 random q, checked at every q; columns dropped while solvable, the symbols of generators first, then the governed bits other than P_E and q):
-    [H ∉ 2E], governed bits (control): exact at 100.0000% of the 54223 q: P2 + 1
-    shuffled κ, all canonical bits (control): no solution
-    κ, governed bits: no solution
-    κ, governed + generator symbols of the pairs swapped by the conjugation of F/L: no solution
-    κ, governed + generator symbols of the other pairs: no solution
-    κ, governed + all normalized generator symbols: no solution
-  the normalized generator symbols as targets, largest χ² (df 3) against the joint value of at most 2 governed bits (for a shuffle of each: 9.9 to 18.4): Nspin0@1 6895.1, Nspin0@2 16.9, Nspin0@3 14.5, Nspin1@0 6865.1, Nspin1@2 17.3, Nspin1@3 16.8, Nspin2@0 12.1, Nspin2@1 16.8, Nspin2@3 10962.7, Nspin3@0 9.8, Nspin3@1 12.5, Nspin3@2 11042.3
-  d = 163: 161 s
-nice -n 10 uv run --with numpy --with sympy --with cypari2 python  --part tes  160.86s user 0.60s system 99% cpu 2:41.59 total
