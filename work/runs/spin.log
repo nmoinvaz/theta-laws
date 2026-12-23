@@ -142,3 +142,39 @@ d = 11, q in [500001, 1000000]: 9283 eligible q, 18467 inert; wall 487 s on 3 wo
   controls, failures: drop the term at ∞ (mixed-sign generators) 6981, N g in place of −ξ_E N g 4642, shuffled N_3@2 4612, G without R_2 3463, G without P_2 6960, G without Σφ 4676, drop the term at the place over 2 (#0) 4652, drop the term at the place over 11 (#1) 4641, drop the term at the place over 11 (#2) 4681
   d = 11: 487 s
 ## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part spin --d 67 --qlo 1 --qhi 500000 --workers 3 --dump 'SPIN_{d}_a.json'
+d = 67, q in [1, 500000]: 10454 eligible q, 20858 inert; wall 580 s on 3 workers
+  place of L over 2 (e = 3), 1 prime(s) of F (e, f) = [(6, 1)]: group of order 2^7, φ = x1x2 + x1x3 + x2x3 + x1x4 + x1x5 + x2x5 + x4x6 + x5x6 over F_2, x_k = [(g, t_k)_W = -1] (degree 2)
+  place of L over 67 (e = 1), 1 prime(s) of F (e, f) = [(2, 1)]: group of order 2^2, φ = 1 + x0 + x1 + x0x1 over F_2, x_k = [(g, t_k)_W = -1] (degree 2)
+  place of L over 67 (e = 2), 1 prime(s) of F (e, f) = [(4, 1)]: group of order 2^2, φ = 1 + x0 + x1 + x0x1 over F_2, x_k = [(g, t_k)_W = -1] (degree 2)
+  place over 2 (e = 3): φ(1) = 0; φ(gh) + φ(g) + φ(h) + φ(1) = Σ_(W | v) (g, σh)_W on all 21 pairs of basis elements: mismatches 0
+  place over 67 (e = 1): φ(1) = 1; φ(gh) + φ(g) + φ(h) + φ(1) = Σ_(W | v) (g, σh)_W on all 1 pairs of basis elements: mismatches 0
+  place over 67 (e = 2): φ(1) = 1; φ(gh) + φ(g) + φ(h) + φ(1) = Σ_(W | v) (g, σh)_W on all 1 pairs of basis elements: mismatches 0
+  generators g°: ν(ξ'') = 1 at 0; factor applied: 1 10454, pi 0, eta 0; admissible at 10454 of 10454
+  N_3@2(g°) = Σ_v (Tr g°, −ξ_E N g°)_v over the places over 2, d, ∞: failures 0 of 10454 q; by the tables of the group at each place (two independent choices of the basis): failures 0 and 0; the term at ∞ is 0 at 10454 q (g° totally positive)
+  share of the local terms = 1: 50.1%, 49.5%, 49.9%; of N_3@2: 50.5%
+  d = 67, F/L ramified at both primes over d: the term at w is 1 + [g° nonsquare mod W] at 10454 of 10454 q, both w
+  second choice of the generator (g_0 ε, ε the first totally positive unit that is not a square, normalized): κ = G + N_3@1 and N_3@2 = Σ_v φ_v from the tables hold at 10454 of 10454 q; N_3@1 changes at 5229, N_3@2 at 0 q
+  other generators: 7845 normalized g° ε (ε totally positive units) and 13075 generators g_0 u of every sign pattern (the term at ∞ is 1 at 7845 of them): N_3@2 = Σ_v (direct, tables): failures 0
+  R_2(g°) = λ_D · x(g°), D = −q mod 8, λ_1, λ_3, λ_5, λ_7 = [0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 1, 0, 0], [0, 1, 0, 1, 1, 0, 0], [1, 0, 0, 0, 1, 1, 0] (x the bits at the place over 2): failures 0 of 10454 q
+  κ = G + N_3@1(g°), G = P_2 + [q ≡ 3 mod 4] + R_2(g°) + Σ_v φ_v(g°) from the tables: failures 0 of 10454 q; shares of 1: G 50.78%, N_3@1 49.44%, κ 49.27%
+  controls, failures: drop the term at ∞ (mixed-sign generators) 7845, N g in place of −ξ_E N g 5366, shuffled N_3@2 5260, G without R_2 3936, G without P_2 7820, G without Σφ 5276, drop the term at the place over 2 (#0) 5238, drop the term at the place over 67 (#1) 5170, drop the term at the place over 67 (#2) 5212
+  d = 67: 580 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part spin --d 67 --qlo 500001 --qhi 1000000 --workers 3 --dump 'SPIN_{d}_b.json'
+d = 67, q in [500001, 1000000]: 9210 eligible q, 18463 inert; wall 523 s on 3 workers
+  place of L over 2 (e = 3), 1 prime(s) of F (e, f) = [(6, 1)]: group of order 2^7, φ = x1x2 + x1x3 + x2x3 + x1x4 + x1x5 + x2x5 + x4x6 + x5x6 over F_2, x_k = [(g, t_k)_W = -1] (degree 2)
+  place of L over 67 (e = 1), 1 prime(s) of F (e, f) = [(2, 1)]: group of order 2^2, φ = 1 + x0 + x1 + x0x1 over F_2, x_k = [(g, t_k)_W = -1] (degree 2)
+  place of L over 67 (e = 2), 1 prime(s) of F (e, f) = [(4, 1)]: group of order 2^2, φ = 1 + x0 + x1 + x0x1 over F_2, x_k = [(g, t_k)_W = -1] (degree 2)
+  place over 2 (e = 3): φ(1) = 0; φ(gh) + φ(g) + φ(h) + φ(1) = Σ_(W | v) (g, σh)_W on all 21 pairs of basis elements: mismatches 0
+  place over 67 (e = 1): φ(1) = 1; φ(gh) + φ(g) + φ(h) + φ(1) = Σ_(W | v) (g, σh)_W on all 1 pairs of basis elements: mismatches 0
+  place over 67 (e = 2): φ(1) = 1; φ(gh) + φ(g) + φ(h) + φ(1) = Σ_(W | v) (g, σh)_W on all 1 pairs of basis elements: mismatches 0
+  generators g°: ν(ξ'') = 1 at 0; factor applied: 1 9210, pi 0, eta 0; admissible at 9210 of 9210
+  N_3@2(g°) = Σ_v (Tr g°, −ξ_E N g°)_v over the places over 2, d, ∞: failures 0 of 9210 q; by the tables of the group at each place (two independent choices of the basis): failures 0 and 0; the term at ∞ is 0 at 9210 q (g° totally positive)
+  share of the local terms = 1: 50.4%, 51.9%, 49.6%; of N_3@2: 49.8%
+  d = 67, F/L ramified at both primes over d: the term at w is 1 + [g° nonsquare mod W] at 9210 of 9210 q, both w
+  second choice of the generator (g_0 ε, ε the first totally positive unit that is not a square, normalized): κ = G + N_3@1 and N_3@2 = Σ_v φ_v from the tables hold at 9210 of 9210 q; N_3@1 changes at 4557, N_3@2 at 0 q
+  other generators: 6804 normalized g° ε (ε totally positive units) and 11340 generators g_0 u of every sign pattern (the term at ∞ is 1 at 6804 of them): N_3@2 = Σ_v (direct, tables): failures 0
+  R_2(g°) = λ_D · x(g°), D = −q mod 8, λ_1, λ_3, λ_5, λ_7 = [0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 1, 0, 0], [0, 1, 0, 1, 1, 0, 0], [1, 0, 0, 0, 1, 1, 0] (x the bits at the place over 2): failures 0 of 9210 q
+  κ = G + N_3@1(g°), G = P_2 + [q ≡ 3 mod 4] + R_2(g°) + Σ_v φ_v(g°) from the tables: failures 0 of 9210 q; shares of 1: G 49.58%, N_3@1 50.16%, κ 50.71%
+  controls, failures: drop the term at ∞ (mixed-sign generators) 6804, N g in place of −ξ_E N g 4671, shuffled N_3@2 4642, G without R_2 3444, G without P_2 6942, G without Σφ 4589, drop the term at the place over 2 (#0) 4643, drop the term at the place over 67 (#1) 4784, drop the term at the place over 67 (#2) 4568
+  d = 67: 523 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part spin --d 163 --qlo 1000001 --qhi 1500000 --workers 3 --dump 'SPIN_{d}_c.json'
