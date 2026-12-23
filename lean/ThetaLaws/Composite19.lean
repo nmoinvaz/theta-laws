@@ -1,5 +1,19 @@
 import ThetaLaws.Twist
 import ThetaLaws.Poisson
+import ThetaLaws.Composite19Def
+import ThetaLaws.Composite19P7A
+import ThetaLaws.Composite19P7B
+import ThetaLaws.Composite19P7C
+import ThetaLaws.Composite19P13A
+import ThetaLaws.Composite19P13B
+import ThetaLaws.Composite19P13C
+import ThetaLaws.Composite19P19A
+import ThetaLaws.Composite19P19B
+import ThetaLaws.Composite19P19C
+import ThetaLaws.Composite19P73A
+import ThetaLaws.Composite19P73B
+import ThetaLaws.Composite19P73C
+import ThetaLaws.Composite19Const
 
 /-!
 # Law (19) at composite `n`, and its fourth line
@@ -157,18 +171,8 @@ theorem cTw_comp (m n1 x j k : Int) (hn : n1 % 6 = 1) :
 
 /-! ## The fourth line: weights `(2/Nβ)` -/
 
-/-- `χ₈(n) = (2/n)`: `+1` for `n ≡ ±1`, `-1` for `n ≡ ±3 (mod 8)`, 0 for even `n` -/
-def chi8p (n : Int) : Int :=
-  if n % 8 = 1 ∨ n % 8 = 7 then 1 else if n % 8 = 3 ∨ n % 8 = 5 then -1 else 0
-
 theorem chi8p_congr {a b : Int} (h : a % 8 = b % 8) : chi8p a = chi8p b := by
   unfold chi8p; rw [h]
-
-/-- `c''(β) = (2/Nβ)` when `β ≡ 1 (mod 2√-3)`, else 0 -/
-def cTw2B (b : ZW) : Int :=
-  if b.a % 2 = 1 ∧ b.b % 2 = 0 ∧ (b.a + b.b) % 3 = 1 then chi8p (norm b) else 0
-
-def cTw2 (line : Option Int) (p j k : Int) : Int := cTw2B (beta line p j k)
 
 theorem cTw2B_congr (b b' : ZW) (ha : b.a % 24 = b'.a % 24) (hb : b.b % 24 = b'.b % 24) :
     cTw2B b = cTw2B b' := by
@@ -234,68 +238,49 @@ theorem cTw2B_eq (b : ZW) : cTw2B b = (if b.b % 4 = 0 then 1 else -1) * cTwB b :
     exact chi8p_norm b.a b.b h.1 h.2.1
   · simp [h]
 
-/-- `tab''(k, n) = Σ_{j < 24} (ζ^{nj} c''(j, k) - ζ^{-nj} c''(j, -k))` -/
-def tabTw2 (line : Option Int) (p : Int) (k n : Nat) : Z24 :=
-  (List.range 24).foldl (fun acc (j : Nat) =>
-    let c1 := cTw2 line p j (k % 24)
-    let c2 := cTw2 line p j ((24 - k % 24) % 24)
-    let acc := if c1 = 0 then acc else acc + c1 • Z24.xpow (n * j % 24)
-    if c2 = 0 then acc else acc + (-c2) • Z24.xpow ((24 - n * j % 24) % 24)) Z24.zero
-
-def tabTw2All (line : Option Int) (p : Int) : List (List Z24) :=
-  (List.range 24).map fun k => (List.range 24).map fun n => tabTw2 line p k n
-
-/-- `T''(M) = Σ_{kn = M} tab''(k, n)`; the coefficient of `e^{2πiMz/24}` is `-(πi/12) T''(M)` -/
-def coefTw2 (line : Option Int) (p : Int) (M : Nat) : Z24 :=
-  let tb := tabTw2All line p
-  (List.range M).foldl (fun acc i =>
-    if M % (i + 1) = 0 then acc + (tb.getD ((i + 1) % 24) []).getD (M / (i + 1) % 24) Z24.zero
-    else acc) Z24.zero
-
-/-- the coefficient of `Θ_K(8z/3) - A(2z/3) - (-1/p) η̄ A_χ(z/6)`, times `2√-3`: `expectedTw` with the
-`A_χ` part negated -/
-def expectedTw2 (line : Option Int) (p : Int) (M : Nat) : Z24 :=
-  let A : Int := (if M % 64 = 0 then 6 * r (M / 64) else 0) - (if M % 32 = 16 then 2 * r (M / 16) else 0)
-  let B : Int := if M % 8 = 4 then chi4 p * lineSign line * 2 * r (M / 4) * chi4 (M / 4 : Nat) else 0
-  (2 * A) • (Z24.xpow 0 + (2 : Int) • Z24.xpow 8) + (2 * B) • (Z24.xpow 6 + (2 : Int) • Z24.xpow 14)
-
-def checkTw2 (line : Option Int) (p : Int) (top : Nat) : Bool :=
-  (List.range top).all fun i => coefTw2 line p (i + 1) == expectedTw2 line p (i + 1)
-
-def checkTw2All (p : Int) (top : Nat) : Bool :=
-  checkTw2 none p top && [2, 5, 8, 11, 14, 17, 20, 23].all fun x => checkTw2 (some x) p top
-
 /-- The expansion of the fourth line, `(2√3ν/π) E'' = a' - (-1/p) ηα'`, coefficient by coefficient for
 `M ≤ 200` at every line of `p ≡ 7 (mod 24)` -/
-theorem expansion_twist2_7 : checkTw2All 7 200 := by decide +kernel
+theorem expansion_twist2_7 : checkTw2All 7 200 := by
+  obtain ⟨a1, a2, a3⟩ := comp19_7_a
+  obtain ⟨b1, b2, b3⟩ := comp19_7_b
+  obtain ⟨c1, c2, c3⟩ := comp19_7_c
+  simp only [checkTw2All, List.all_cons, List.all_nil, Bool.and_true, a1, a2, a3, b1, b2, b3,
+    c1, c2, c3]
 
-theorem expansion_twist2_13 : checkTw2All 13 200 := by decide +kernel
+theorem expansion_twist2_13 : checkTw2All 13 200 := by
+  obtain ⟨a1, a2, a3⟩ := comp19_13_a
+  obtain ⟨b1, b2, b3⟩ := comp19_13_b
+  obtain ⟨c1, c2, c3⟩ := comp19_13_c
+  simp only [checkTw2All, List.all_cons, List.all_nil, Bool.and_true, a1, a2, a3, b1, b2, b3,
+    c1, c2, c3]
 
-theorem expansion_twist2_19 : checkTw2All 19 200 := by decide +kernel
+theorem expansion_twist2_19 : checkTw2All 19 200 := by
+  obtain ⟨a1, a2, a3⟩ := comp19_19_a
+  obtain ⟨b1, b2, b3⟩ := comp19_19_b
+  obtain ⟨c1, c2, c3⟩ := comp19_19_c
+  simp only [checkTw2All, List.all_cons, List.all_nil, Bool.and_true, a1, a2, a3, b1, b2, b3,
+    c1, c2, c3]
 
-theorem expansion_twist2_73 : checkTw2All 73 200 := by decide +kernel
+theorem expansion_twist2_73 : checkTw2All 73 200 := by
+  obtain ⟨a1, a2, a3⟩ := comp19_73_a
+  obtain ⟨b1, b2, b3⟩ := comp19_73_b
+  obtain ⟨c1, c2, c3⟩ := comp19_73_c
+  simp only [checkTw2All, List.all_cons, List.all_nil, Bool.and_true, a1, a2, a3, b1, b2, b3,
+    c1, c2, c3]
 
 /-- with `cTw2_periodic` and `cTw2_comp`, every `n` and every line -/
 theorem expansion_twist2 :
     checkTw2All 7 200 ∧ checkTw2All 13 200 ∧ checkTw2All 19 200 ∧ checkTw2All 73 200 :=
   ⟨expansion_twist2_7, expansion_twist2_13, expansion_twist2_19, expansion_twist2_73⟩
 
-def colSumTw2 (line : Option Int) (p : Int) (a : Nat) : Int :=
-  (List.range 24).foldl (fun acc (j : Nat) => acc + cTw2 line p j a) 0
-
-/-- the constant term is that of `E'`: `c''(a, 0) = [a ≡ 1 mod 6]` and the column sums cancel -/
-def constTw2OK (line : Option Int) (p : Int) : Bool :=
-  (List.range 24).all (fun a => cTw2 line p a 0 == if a % 6 = 1 then 1 else 0) &&
-    (List.range 23).foldl (fun acc (i : Nat) => acc + (24 - 2 * ((i : Int) + 1)) * colSumTw2 line p (i + 1)) 0 == 0
-
 theorem expansion_twist2_constant :
     [7, 13, 19, 73].all fun p => constTw2OK none p && [2, 5, 8, 11, 14, 17, 20, 23].all fun x =>
-      constTw2OK (some x) p := by
-  decide +kernel
+      constTw2OK (some x) p :=
+  comp19_const
 
 /-- the control: with the sign of `E'`, `+(-1/p) ηα'`, the check fails at `M = 4` -/
-theorem expansion_twist2_control : coefTw2 (some 2) 7 4 ≠ expectedTw (some 2) 7 4 := by
-  decide +kernel
+theorem expansion_twist2_control : coefTw2 (some 2) 7 4 ≠ expectedTw (some 2) 7 4 :=
+  comp19_ctl
 
 /-! ## The sign of `T''_u` -/
 

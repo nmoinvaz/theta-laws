@@ -1,0 +1,23 @@
+ThetaLaws.TwistP7A 19s :: leancheck: ThetaLaws.TwistP7A exit 0, peak 2457 MB|
+ThetaLaws.TwistP7B 21s :: leancheck: ThetaLaws.TwistP7B exit 0, peak 2467 MB|
+ThetaLaws.TwistP7C 1s :: leancheck: ThetaLaws.TwistP7C exit 0, peak 0 MB|
+ThetaLaws.TwistP13A 21s :: leancheck: ThetaLaws.TwistP13A exit 0, peak 2462 MB|
+ThetaLaws.TwistP13B 20s :: leancheck: ThetaLaws.TwistP13B exit 0, peak 2470 MB|
+ThetaLaws.TwistP13C 21s :: leancheck: ThetaLaws.TwistP13C exit 0, peak 2467 MB|
+ThetaLaws.TwistP19A 20s :: leancheck: ThetaLaws.TwistP19A exit 0, peak 2463 MB|
+ThetaLaws.TwistP19B 21s :: leancheck: ThetaLaws.TwistP19B exit 0, peak 2469 MB|
+ThetaLaws.TwistP19C 21s :: leancheck: ThetaLaws.TwistP19C exit 0, peak 2468 MB|
+ThetaLaws.TwistP73A 20s :: leancheck: ThetaLaws.TwistP73A exit 0, peak 2464 MB|
+ThetaLaws.TwistP73B 20s :: leancheck: ThetaLaws.TwistP73B exit 0, peak 2468 MB|
+ThetaLaws.TwistP73C 18s :: leancheck: ThetaLaws.TwistP73C exit 0, peak 2467 MB|
+ThetaLaws.TwistConst 1s :: leancheck: ThetaLaws.TwistConst exit 0, peak 0 MB|
+ThetaLaws.Twist 1s :: warning: ThetaLaws/Twist.lean:34:69: This simp argument is unused:|warning: ThetaLaws/Twist.lean:35:16: This simp argument is unused:|warning: ThetaLaws/Twist.lean:42:69: This simp argument is unused:|warning: ThetaLaws/Twist.lean:43:16: This simp argument is unused:|warning: ThetaLaws/Twist.lean:50:69: This simp argument is unused:|warning: ThetaLaws/Twist.lean:51:16: This simp argument is unused:|warning: ThetaLaws/Twist.lean:58:69: This simp argument is unused:|warning: ThetaLaws/Twist.lean:59:16: This simp argument is unused:|leancheck: ThetaLaws.Twist exit 0, peak 0 MB|
+warning: ThetaLaws/Twist.lean:34:69: This simp argument is unused:
+warning: ThetaLaws/Twist.lean:35:16: This simp argument is unused:
+warning: ThetaLaws/Twist.lean:42:69: This simp argument is unused:
+warning: ThetaLaws/Twist.lean:43:16: This simp argument is unused:
+warning: ThetaLaws/Twist.lean:50:69: This simp argument is unused:
+warning: ThetaLaws/Twist.lean:51:16: This simp argument is unused:
+warning: ThetaLaws/Twist.lean:58:69: This simp argument is unused:
+warning: ThetaLaws/Twist.lean:59:16: This simp argument is unused:
+DONE
