@@ -73,8 +73,5 @@ Each file was checked with `leancheck.sh` after `--build` of its imports. The mo
 
 ## Not proved
 
-Cubic reciprocity is proved for two primary primes of prime norm. The supplement at 3, $`(3/\pi)_3`$, and the case of a rational prime $`q \equiv 2 \pmod 3`$, inert in $`\mathbb Z[\omega]`$ and of norm $`q^2`$, are not. The Euler congruence of the twelfth-power symbol $`e = (2/\mathfrak P_0)_{12}^2`$, `heq` of `third_lines_proved`, stays a hypothesis, as do $`q = u q^*`$ with $`u`$ a cube root of 1 and $`q^* \equiv 1 \pmod 2`$. Of (15), only `step4b` is proved: the other steps of `Hyp15` are as in [lean.md](lean.md).
+Cubic reciprocity is proved for two primary primes of prime norm. The supplement at 3, $`(3/\pi)_3`$, and the case of a rational prime $`q \equiv 2 \pmod 3`$, inert in $`\mathbb Z[\omega]`$ and of norm $`q^2`$, are not. The Euler congruence of the twelfth-power symbol $`e = (2/\mathfrak P_0)_{12}^2`$, `heq` of `third_lines_proved`, is proved in [SexticTwo.lean](../lean/ThetaLaws/Congruent/SexticTwo.lean) (`third_lines_sext`); $`q = u q^*`$ with $`u`$ a cube root of 1 and $`q^* \equiv 1 \pmod 2`$ stays a hypothesis. The supplement at 3 is checked at 14 primes ([CubicSupp.lean](../lean/ThetaLaws/Congruent/CubicSupp.lean)) and not proved. Of (15), only `step4b` is proved: the other steps of `Hyp15` are as in [lean.md](lean.md).
 
-## Not proved, continued
-
-The Euler congruence of the twelfth-power symbol, `heq` of `third_lines_proved`, is proved in [SexticTwo.lean](../lean/ThetaLaws/Congruent/SexticTwo.lean) (`third_lines_sext`), so the sentence above that it stays a hypothesis no longer holds; $`q = u q^*`$ with $`u`$ a cube root of 1 and $`q^* \equiv 1 \pmod 2`$ does. The supplement at 3 is checked at 14 primes and not proved.
