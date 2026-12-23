@@ -9,3 +9,5 @@ ThetaLaws.Powers183B 14s :: leancheck: ThetaLaws.Powers183B exit 0, peak 1711 MB
 ThetaLaws.Powers183C 13s :: leancheck: ThetaLaws.Powers183C exit 0, peak 1716 MB|
 ThetaLaws.PowersMem 30s :: leancheck: ThetaLaws.PowersMem exit 0, peak 2902 MB|
 ThetaLaws.Powers 17s :: leancheck: killed ThetaLaws.Powers at 4491 MB, over the cap of 4394 MB|
+ThetaLaws.GaussianTau 15s :: leancheck: killed ThetaLaws.GaussianTau at 4506 MB, over the cap of 4394 MB|
+DONE

@@ -11,3 +11,7 @@
 - 19:55 Fermat183 split written (Def, E30-33, E90-93, Kap, Mod); building -> work/fer183.log. Probes exp3/exp9 50N ~2.2GB (est), models 1.8GB(133)
 - 19:57 Fermat183 built OK (E3x 2074-2260MB, E9x 1969-2161, Kap 672, Mod 2373, Fermat183 604MB). Next Powers probes
 - 20:01 Powers split written (Def, Mod177[+158], Mod178, Mod19A/B/C, 183A/B/C, Mem); building -> work/pow.log
+- 20:04 Powers: PowersMem 2902MB (split needed); Powers.lean itself killed >4.4GB: some plain decide (roots182/roots/old_shapes?) heavy; probing
+- 20:08 Powers imports: Sqrt7N built (4077MB). Inert2 killed at 4401MB, Gaussian 4412MB by cap (4394MB) - retrying
+- 20:11 PowersMem split to Mem0/Mem1 (1143/1128MB). Inert2 (4482MB) and Gaussian (4396MB) exceed cap by themselves -> Powers/GaussianTau cannot be built here; check join via work/PowScratch.lean (imports without Inert2/Gaussian; expect only unknown-id errors from Inert2/Gaussian uses)
+- 20:12 ThetaLaws.lean imports added. GaussianTau scratch (import PowersDef) ok 1041MB. Next: re-measure TwistP7C/TwistConst, rebuild Twist/Composite19 after simp fix, docs

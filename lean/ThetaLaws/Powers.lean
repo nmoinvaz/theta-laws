@@ -14,7 +14,8 @@ import ThetaLaws.PowersMod19C
 import ThetaLaws.Powers183A
 import ThetaLaws.Powers183B
 import ThetaLaws.Powers183C
-import ThetaLaws.PowersMem
+import ThetaLaws.PowersMem0
+import ThetaLaws.PowersMem1
 
 /-!
 # Law (180): the `L` lines of (19), (158), (177), (178), (181), (182) and (183) at every conductor built from split primes
@@ -501,7 +502,7 @@ theorem members :
     (List.range 27).all (fun u => Nat.gcd (u + 1) 27 != 1 ||
       membersOk 27 8 0 (fun u => (1237 * (1 + u) : Nat)) (u + 1)) = true ∧
     [8, 15, 22, 29, 36, 43].all (membersOk 49 3 2 (fun u => (u * 18 : Int) - 18 * 18)) = true :=
-  members_blk
+  ⟨members_25a, members_25b, members_9, members_27, members_49⟩
 
 /-- **The squarefree lattice fails.** At `u = p + 1` and `N = p²`, `n' = m = p`, and no `A₀ = px` in its class
 meets the line: over `ℚ(i)` at `N = 25`, over `ℚ(√-2)` at `N = 9` and over `ℚ(√-3)` at `N = 49`. -/
