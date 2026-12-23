@@ -1,0 +1,1 @@
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_262.py --d 163 --r4 3 --limit 55 --bsd --workers 3
