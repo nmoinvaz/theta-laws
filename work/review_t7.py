@@ -1,5 +1,5 @@
 """T7: a_2 + a_q + a_d + a_inf = 0 with a_2 = b_2, a_q = b_3 (data) and a_inf = [alpha < 0 at the real places of F]
-(derived in review_kappa.md): a_d = b_2 + b_3 + a_inf must depend on alpha only through its class at the primes over d.
+(derived in review_kappa.md): a_d = b_2 + b_3 + a_inf must depend on alpha only through its class at the primes over d (up to a constant).
 usage: PYTHONPATH=laws python work/review_t7.py d q [d q ...]
 """
 import itertools
@@ -29,9 +29,9 @@ def run(pari, d, q, X=60000):
     bs = [K.affine_fit(K.kappa_vector(pari, D, a, base, res, fam))[1] for a in sols]
     sg = []
     for a in sols:
-        s = {int(x) for x in pari.nfeltsign(F, a)}
+        s = {int(x) < 0 for x in pari.nfeltsign(F, a)}
         assert len(s) == 1
-        sg.append(s.pop())
+        sg.append(int(s.pop()))
     cls = [tuple(int(pari.nfislocalpower(F, pr, a, 2)) for pr in prsd) for a in sols]
     out = {"a_d = b2+b3+sgn": [0, 0], "b2+b3": [0, 0], "b2+sgn": [0, 0], "b3+sgn": [0, 0]}
     for i, j in itertools.combinations(range(len(sols)), 2):

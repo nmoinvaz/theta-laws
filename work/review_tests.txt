@@ -4,3 +4,7 @@ d = 163, q = 5: locality (pairs with the condition, violations): {'b2|2': [224, 
 d = 163, q = 5: isogeny (twists, s and Selmer dimension equal, Selmer dimension differs): (60, 60, 0) 11 s
 d = 43, q = 19: locality (pairs with the condition, violations): {'b2|2': [224, 0], 'b3|q': [96, 0], 'b1|2dinf': [0, 0], 'b1|dinf': [0, 0], 'b2|q': [96, 64], 'b3|2': [224, 128]}
 d = 43, q = 19: isogeny (twists, s and Selmer dimension equal, Selmer dimension differs): (60, 60, 0) 7 s
+d = 19, q = 13: locality (pairs with the condition, violations): {'b2|2': [96, 0], 'b3|q': [224, 0], 'b1|2dinf': [0, 0], 'b1|dinf': [0, 0], 'b2|q': [224, 128], 'b3|2': [96, 64]}
+d = 19, q = 13: isogeny (twists, s and Selmer dimension equal, Selmer dimension differs): (60, 60, 0) 8 s
+d = 67, q = 11: locality (pairs with the condition, violations): {'b2|2': [96, 0], 'b3|q': [96, 0], 'b1|2dinf': [0, 0], 'b1|dinf': [0, 0], 'b2|q': [96, 64], 'b3|2': [96, 64]}
+d = 67, q = 11: isogeny (twists, s and Selmer dimension equal, Selmer dimension differs): (60, 60, 0) 8 s

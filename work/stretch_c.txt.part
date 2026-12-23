@@ -1,0 +1,8 @@
+d = 11, q = 13: subsets of the primes of F over d (as lists of (e, f)) on which b2 + b3 + [alpha < 0] + (number of nonsquare flags) is constant, with the constant: [([(2, 1)], 0)]
+d = 11, q = 19: subsets of the primes of F over d (as lists of (e, f)) on which b2 + b3 + [alpha < 0] + (number of nonsquare flags) is constant, with the constant: [([(2, 1)], 0)]
+d = 11, q = 29: subsets of the primes of F over d (as lists of (e, f)) on which b2 + b3 + [alpha < 0] + (number of nonsquare flags) is constant, with the constant: [([(2, 1)], 0)]
+d = 11, q = 41: subsets of the primes of F over d (as lists of (e, f)) on which b2 + b3 + [alpha < 0] + (number of nonsquare flags) is constant, with the constant: [([(2, 1)], 0)]
+d = 11, q = 61: subsets of the primes of F over d (as lists of (e, f)) on which b2 + b3 + [alpha < 0] + (number of nonsquare flags) is constant, with the constant: [([(2, 1)], 0)]
+d = 11, q = 73: subsets of the primes of F over d (as lists of (e, f)) on which b2 + b3 + [alpha < 0] + (number of nonsquare flags) is constant, with the constant: [([(2, 1)], 0)]
+d = 11, q = 127: subsets of the primes of F over d (as lists of (e, f)) on which b2 + b3 + [alpha < 0] + (number of nonsquare flags) is constant, with the constant: [([(2, 1)], 0)]
+d = 11, q = 167: subsets of the primes of F over d (as lists of (e, f)) on which b2 + b3 + [alpha < 0] + (number of nonsquare flags) is constant, with the constant: [([(2, 1)], 0)]

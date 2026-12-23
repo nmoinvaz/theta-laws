@@ -14,3 +14,17 @@ Tue Dec 22 11:36:46 PM UTC 2026
 review_kappa.md draft written (no claim fails; fixes F1-F4, remarks R1,P1,P2). waiting on full k259 run, then T7.
 Tue Dec 22 11:41:15 PM UTC 2026
 inert_259_kappa.py full run OK: 47 pairs, 97 entries, 14749 twists, 352 s, results/inert_259_kappa.txt. Next: T7 (work/review_t7.py), stretch md, proofs/inert-259.md, REPORT.
+Tue Dec 22 11:48:15 PM UTC 2026
+T7: initial failure was a sign bug (nfeltsign gives -1/1); fixed; results in work/review_t7.txt
+Tue Dec 22 11:49:09 PM UTC 2026
+stretch_c.py running over all 48 pairs (/tmp/stretch_all.out): conjecture b2 = b3 + [alpha<0] + [alpha nonsq at prime of F over d with e=2] at d=11,19,67 (4 pairs ok); T7 passes (0 viol at 3 pairs, controls fail)
+Tue Dec 22 11:50:54 PM UTC 2026
+proofs/inert-259.md rewritten (Theorem B + proof + data + controls). stretch_c rerun from pair 8 with larger X (/tmp/stretch_all2.out). Next: stretch_aq.md, review md update (T7 results), REPORT.
+Tue Dec 22 11:51:33 PM UTC 2026
+stretch_aq.md written (needs STRETCH_C_TABLE filled when stretch_c done). review_kappa.md T7 added.
+Tue Dec 22 11:56:07 PM UTC 2026
+stretch_c: d=11,19,67 (31 pairs so far): b2 = b3+[alpha<0]+[alpha nonsq at the e=2 prime over d], const 0 at all; d=43: not a single-prime flag at 5/10 pairs. rest running /tmp/stretch_all3.out (START=31)
+Tue Dec 22 11:57:41 PM UTC 2026
+stretch_c.txt (48 pairs) summarized in stretch_aq.md; review_tests/t7 extended to d=19,67; inert_259.py re-run in /tmp/i259.out to verify edit. Next: fix review typos, REPORT.md
+Wed Dec 23 12:03:42 AM UTC 2026
+inert_259.py re-run OK (360 s): identical except prime counts for P (selection of polredabs); report written ~/out15/REPORT.md

@@ -1,3 +1,5 @@
-d = 11, q = 13: primes of F over d, local classes over d among the 64, [pairs, violations] = (2, 4, {'a_d = b2+b3+sgn': [480, 256], 'b2+b3': [480, 256], 'b2+sgn': [480, 384], 'b3+sgn': [480, 384]})
-d = 163, q = 5: primes of F over d, local classes over d among the 64, [pairs, violations] = (4, 3, {'a_d = b2+b3+sgn': [224, 128], 'b2+b3': [224, 128], 'b2+sgn': [224, 192], 'b3+sgn': [224, 192]})
-d = 43, q = 19: primes of F over d, local classes over d among the 64, [pairs, violations] = (4, 9, {'a_d = b2+b3+sgn': [96, 64], 'b2+b3': [96, 64], 'b2+sgn': [96, 96], 'b3+sgn': [96, 96]})
+d = 11, q = 13: primes of F over d, local classes over d among the 64, [pairs, violations] = (2, 4, {'a_d = b2+b3+sgn': [480, 0], 'b2+b3': [480, 256], 'b2+sgn': [480, 256], 'b3+sgn': [480, 256]})
+d = 163, q = 5: primes of F over d, local classes over d among the 64, [pairs, violations] = (4, 3, {'a_d = b2+b3+sgn': [224, 0], 'b2+b3': [224, 128], 'b2+sgn': [224, 128], 'b3+sgn': [224, 128]})
+d = 43, q = 19: primes of F over d, local classes over d among the 64, [pairs, violations] = (4, 9, {'a_d = b2+b3+sgn': [96, 0], 'b2+b3': [96, 64], 'b2+sgn': [96, 64], 'b3+sgn': [96, 64]})
+d = 19, q = 13: primes of F over d, local classes over d among the 64, [pairs, violations] = (2, 4, {'a_d = b2+b3+sgn': [480, 0], 'b2+b3': [480, 256], 'b2+sgn': [480, 256], 'b3+sgn': [480, 256]})
+d = 67, q = 11: primes of F over d, local classes over d among the 64, [pairs, violations] = (2, 4, {'a_d = b2+b3+sgn': [480, 0], 'b2+b3': [480, 256], 'b2+sgn': [480, 256], 'b3+sgn': [480, 256]})
