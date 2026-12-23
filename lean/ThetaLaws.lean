@@ -33,6 +33,8 @@ import ThetaLaws.Ternary.Inert262Lemma2Basis
 import ThetaLaws.Ternary.InertLocal2S4
 import ThetaLaws.Ternary.InertLocal2Words
 import ThetaLaws.Ternary.InertLocal2Mod8
+import ThetaLaws.Ternary.InertH6
+import ThetaLaws.Ternary.InertH6Planes
 import ThetaLaws.Congruences.GaussHensel
 import ThetaLaws.Congruences.QuarticElem
 import ThetaLaws.Congruences.QuarticElemJoin
