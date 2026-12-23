@@ -1,37 +1,41 @@
-"""H6 at every set T of inert primes: the norm equation N_{F_ξ/L}(α) ≡ ξ' in F_ξ(S, 2), proofs/inert-h6.md.
+"""H6 at every set T of inert primes: N_{F_ξ/L}(α) ≡ ξ' with α ∈ F_ξ(S, 2), as in proofs/inert-h6.md.
 
-Let d = 11, 19, 43, 67, 163, E the curve of conductor d² with CM by O_K, L = Q(E[2]), V = E[2], T a finite set of odd
-primes inert in K, S = {2, d} ∪ T, and ξ, ξ' ∈ H¹(G_S, V) = L(S, 2) with square norm. F_ξ = L(√ξ). The claim: there is
-α ∈ F_ξ(S, 2) with N_{F_ξ/L}(α) ≡ ξ' (mod L^×²) exactly where ξ ∪ ξ' = 0 in H²(G_{L,S}, Z/2), which is exactly where
-the Hilbert symbols (ξ, ξ')_w are 1 at the places w of L over S and at the real place, because Ш²_S(L, μ₂) is dual to
-Ш¹_S(L, Z/2) and that is 0 as L has trivial class group. For Selmer classes of the families of (255) to (262) the
-symbols are trivial at every place but the two over d, and there they are −1 exactly where ξ and ξ' are both nonzero.
-So α exists for a pair of Selmer classes unless both are nonzero at d, and every plane of G_T has a basis with α. The
-steps, each followed by a control that fails it:
+Let d = 11, 19, 43, 67, 163, E the curve of conductor d² with CM by O_K, K = Q(√−d), L = Q(E[2]), V = E[2], T a finite
+set of odd primes inert in K, S = {2, d} ∪ T, and ξ, ξ' ∈ H¹(G_S, V) = L(S, 2) with square norm. Let F_ξ = L(√ξ). The
+exact sequence H¹(G_{F,S}, μ₂) → H¹(G_{L,S}, μ₂) → H²(G_{L,S}, μ₂), norm then cup with ξ, gives α exactly where
+ξ ∪ ξ' = 0. As the class group of L is trivial, Ш²_S(L, μ₂) = 0, and ξ ∪ ξ' = 0 exactly where the Hilbert symbols
+(ξ, ξ')_w are 1 at the places w of L over S and at the real place. For the Selmer classes of (255) to (262) the symbols
+are 1 everywhere but at the two places over d, where both are −1 if ξ and ξ' are both nonzero at d. So α exists unless
+both are nonzero at d, and every plane of G_T has a basis with α. The class group of F_ξ does not enter. The steps,
+each followed by a control that fails it:
 
-  base     L has one real place, the class group of L, narrow too, is trivial and certified; 2 is one place of L with e = 3,
-           d = w_a w_b with (e, f) = (2, 1) and (1, 1). The local images at 2 and d are lines spanned by λ; (λ, λ)_w is 1
-           at the place over 2 and −1 at w_a and w_b, as λ has odd valuation at w_b: for D a square or a nonsquare at d,
-           and the four classes of D at 2. Control: the parity at w_a equals that at w_b.
-  exact    for every F_ξ below, F_ξ/L is unramified outside S (rnfdisc), and N maps F_ξ(S, 2) into L(S, 2).
-           Control: ξ times a prime outside S has F/L ramified outside S.
-  sweep    for every T below and every ordered pair of distinct nonzero classes (ξ, ξ') of G_T, from the Engine of
-           inert_261.py: the symbols at the places over 2, d, T and ∞ and at all places (nfhilbert), α by linear algebra
-           over F₂ on the norms of a basis of F_ξ(S, 2), checked exactly (nffactor, valuations). The five facts agree at
-           every pair: all symbols 1, global symbol 1, α exists, and not (ν(ξ) = ν(ξ') = 1) with ν the parity of the
-           valuation at w_b. Every plane of G_T has a pair (ξ, ξ') with α. Cl_S(F_ξ)[2] is recorded, certified where
-           bnfcertify ends in the time allowed, and the pairs whose α needs a class of Cl_S(F_ξ)[2]. Sweeps:
-             256  every inert q ≤ Q256 with r = 2 (P_E ∈ 2E(F_q)), T = {q}
-             255  T = ∅ at d = 43, 163
-             259  every pair of inert q ≤ Q with r ≥ 2
-             262  every triple of inert q ≤ Q with r ≥ 2
-  control  pairs (ξ, ξ'') with ξ'' ∈ H¹(G_S, V) not Selmer: the symbols are not all 1 at some of them, and α exists
-           exactly where they are; the criterion with the parity at the place over q in place of w_b; the basis of F_ξ(S, 2) without
-           its units; without the class part (S-units only); and L = Q(√−21), S = {2, ∞}, with class group (2, 2),
-           where pairs have all symbols 1 and no α.
+  base     the class group of L, narrow too, is trivial and L is certified; L has one real and one complex place; 2 is
+           one place with e = 3; d = w_a w_b with (e, f) = (2, 1), (1, 1). The line of the local image at d, for D a
+           square and a nonsquare there, is spanned by λ with odd valuation at w_b and w_a, and (λ, λ) = −1 at both
+           places. At 2 the four lines (the classes of D at 2) have (λ, λ) = 1. ν(ξ_E) is printed. Control: the parity
+           at w_a equals that at w_b, so w_a is no other test.
+  exact    F_ξ/L is unramified outside S (rnfdisc) for the classes used. Control: ξ times a prime outside S is not.
+  sweep    for every set T below and every ordered pair of distinct nonzero classes (ξ, ξ') of G_T, from the Engine of
+           inert_261.py: the symbols (nfhilbert) at every place over 2, d, T and ∞, the global symbol, and α by linear
+           algebra over F₂ on the norms of a basis of F_ξ(S, 2), checked exactly (nffactor and valuations). Asserted at
+           every pair: all symbols 1, global symbol 1, α exists, and not (ν(ξ) = ν(ξ') = 1), with ν the parity of the
+           valuation at w_b; and where not, the symbols are −1 exactly at the two places over d. Every plane of G_T has
+           a pair with α. Cl_S(F_ξ) is recorded, certified where bnfcertify ends in the time allowed. Controls: the
+           place over q in place of w_b in the criterion; the basis of F_ξ(S, 2) without its units; without its
+           classes outside the S-units. The sets:
+             255   T = ∅ at d = 43, 163
+             256   T = {q}, every inert q ≤ Q256 with r = 2 (P_E ∈ 2E(F_q))
+             259   T = {q₁, q₂}, every pair of inert q ≤ Q with r ≥ 2
+             262   T = {q₁, q₂, q₃}, every triple of inert q ≤ Q with r ≥ 2
+             259r4, 262r4   the first r4 sets with r = 4 among the inert q ≤ Q4
+  control  pairs (ξ, ξ'') with ξ'' ∈ H¹(G_S, V) not Selmer: the symbols are not all 1 at most of them, and α exists
+           exactly where they are; L = Q(√−21) and Q(√−14), S = {2, ∞}, with class groups (2, 2) and (4): pairs with
+           all symbols 1 and no α.
 
-usage: cd laws && uv run --with numpy --with sympy --with cypari2 python inert_h6.py [--steps base exact sweep control]
-       [--d 11 ...] [--Q256 2000] [--Q 60] [--cert-secs 20] [--cert-q 300] [--workers 4]
+usage: cd laws && uv run --with numpy --with sympy --with cypari2 python inert_h6.py
+       [--steps base exact sweep control] [--fams 255 256 259 262 259r4 262r4] [--d 11 ...] [--Q256 2000] [--Q 60]
+       [--Q4 400] [--r4 2] [--cert-secs 20] [--cert-q 300] [--workers 4] [--no-detail]
+the default is split in runs of at most 15 minutes; see the header lines of results/inert_h6.txt.
 """
 import argparse
 import itertools
@@ -108,7 +112,7 @@ def space_basis(pari, F, S, units=True, classes=True):
 
 
 def make_field(en, T, xi, cert):
-    """F = L(√ξ), its S-class group, and for each mode a basis of F(S, 2) with the coordinates of the norms in L(S, 2)"""
+    """F = L(√ξ), its S-class group, and for each mode a basis of F(S, 2) with the coordinates of the norms"""
     pari, d = en.pari, en.d
     rnf = pari.rnfequation(en.L, pari("x") ** 2 - xi, 1)
     F = pari.bnfinit(rnf[0], 1)
@@ -192,7 +196,8 @@ def analyse(en, T, cert, bad_class=False):
             good_pair[(m, m2)] = ex["full"]
     planes = {frozenset((a, b, a ^ b)) for a in masks for b in masks if a < b}
     out["planes"] = len(planes)
-    out["planes with a good basis"] = sum(1 for pl in planes if any(good_pair[(a, b)] for a in pl for b in pl if a != b))
+    out["planes with a good basis"] = sum(
+        1 for pl in planes if any(good_pair[(a, b)] for a in pl for b in pl if a != b))
     return dict(r=r, out=out, cyc2=cyc2, certs=certs, nu=[nu[m] for m in masks], G=G, fields=fields)
 
 
@@ -253,7 +258,8 @@ def base_step(d):
     nuE = int(pari.nfeltval(L, xi, prb)) % 2
     lamE = local_image(pari, L, a4, a6, 1, d, rng)[0]
     mutant = [int(pari.nfeltval(L, lamE, pra)) % 2, int(pari.nfeltval(L, lamE, prb)) % 2]
-    print(f"base, d = {d}: class group of L, narrow too, trivial, L certified; real places 1, complex 1; 2 is one place "
+    print(f"base, d = {d}: class group of L, narrow too, trivial, L certified; one real and one complex place; 2 is "
+          f"one place "
           f"(e, f) = (3, 1); d = w_a w_b with (e, f) = (2, 1), (1, 1); λ at d, (v_a, v_b parity, (λ, λ)_a, (λ, λ)_b): "
           f"{info}; (λ, λ) at 2 in the four classes of D: {s2}; ν(ξ_E) = {nuE}; the line of E at d has parity "
           f"{mutant[0]} at w_a and {mutant[1]} at w_b", flush=True)
@@ -290,26 +296,36 @@ def sets_of(fam, d, a):
     pari = J.new_pari()
     if fam == "255":
         return [()]
+    k = {"256": 1, "259": 2, "262": 3}[fam[:3]]
+    if fam.endswith("r4"):
+        qs = inert_primes(pari, d, a.Q4)
+        en = J.Engine(pari, d, qs)
+        out = []
+        for T in itertools.combinations(qs, k):
+            if len(en.sel(T, I.sgn(k))) == 4:
+                out.append(T)
+                if len(out) == a.r4:
+                    break
+        return out
     qs = inert_primes(pari, d, a.Q256 if fam == "256" else a.Q)
-    k = {"256": 1, "259": 2, "262": 3}[fam]
     return [tuple(c) for c in itertools.combinations(qs, k)]
 
 
 def sweep(a):
     ctx = get_context("spawn")
     tasks = []
-    for fam in ("255", "256", "259", "262"):
-        if fam not in a.fams:
-            continue
+    for fam in a.fams:
         for d in a.d:
             if fam == "255" and d not in (43, 163):
                 continue
             sets = sets_of(fam, d, a)
+            if fam.endswith("r4"):
+                print(f"sets {fam}, d = {d}: first {a.r4} sets with r = 4 among inert q ≤ {a.Q4}: {sets}", flush=True)
             if fam == "256":
                 pari = J.new_pari()
                 en = J.Engine(pari, d, [q for T in sets for q in T])
                 sets = [T for T in sets if len(en.sel(T, 1)) >= 2]
-            step = 6 if fam == "256" else 12
+            step = 6 if fam == "256" else 1 if fam.endswith("r4") else 12
             for i in range(0, len(sets), step):
                 chunk = sets[i:i + step]
                 cert = a.cert_secs if (fam != "256" or max(max(T) for T in chunk) <= a.cert_q) else 0
@@ -340,7 +356,8 @@ def sweep(a):
         o = g["out"]
         assert o["pairs"] == o["alpha"] + o["no alpha, both nonzero at d"]
         assert o["planes"] == o["planes with a good basis"]
-        print(f"sweep {fam}, d = {d}: {g['sets']} sets, r = {dict(sorted(g['r'].items()))}; ordered pairs {o['pairs']}: "
+        print(f"sweep {fam}, d = {d}: {g['sets']} sets, r = {dict(sorted(g['r'].items()))}; "
+              f"ordered pairs {o['pairs']}: "
               f"α {o['alpha']}, none {o['no alpha, both nonzero at d']} (both nonzero at d, as predicted at all); "
               f"planes {o['planes']}, with a good basis {o['planes with a good basis']}; dim Cl_S(F_ξ)[2] over the "
               f"fields {dict(sorted(g['cyc2'].items()))}; certified {g['certs'][True]} of "
@@ -353,16 +370,17 @@ def sweep(a):
 def control_step(a):
     pari = J.new_pari()
     for d in a.d:
-        en = J.Engine(pari, d, inert_primes(pari, d, 60))
+        en = J.Engine(pari, d, inert_primes(pari, d, a.Q))
         en.Lnf = pari.nfinit(en.Lpol)
-        qs = en.pool
-        T = [(qs[0],), (qs[0], qs[1]), (qs[0], qs[1], qs[2])]
-        tot = Counter()
-        for t in T:
-            if len(en.sel(t, I.sgn(len(t)))) >= 2:
-                tot.update(non_selmer(en, t))
-        print(f"control, d = {d}: pairs with ξ'' in H¹(G_S, V) not Selmer: {tot['pairs']}; all symbols 1 and α "
-              f"exists {tot['all symbols 1, α exists']}; some symbol −1 and no α {tot['some symbol -1, no α']}", flush=True)
+        tot, used = Counter(), []
+        for k in (1, 2, 3):
+            sets = [T for T in itertools.combinations(en.pool, k) if len(en.sel(T, I.sgn(k))) >= 2]
+            for T in sets[:2]:
+                tot.update(non_selmer(en, T))
+                used.append(T)
+        print(f"control, d = {d}: sets {used}; pairs with ξ'' in H¹(G_S, V) not Selmer: {tot['pairs']}; all symbols 1 "
+              f"and α exists {tot['all symbols 1, α exists']}; some symbol −1 and no α "
+              f"{tot['some symbol -1, no α']}", flush=True)
     even_class_control()
 
 
@@ -399,6 +417,8 @@ def main():
     ap.add_argument("--d", type=int, nargs="*", default=list(DS))
     ap.add_argument("--Q256", type=int, default=2000)
     ap.add_argument("--Q", type=int, default=60)
+    ap.add_argument("--Q4", type=int, default=400)
+    ap.add_argument("--r4", type=int, default=2)
     ap.add_argument("--cert-secs", dest="cert_secs", type=int, default=20)
     ap.add_argument("--cert-q", dest="cert_q", type=int, default=300)
     ap.add_argument("--workers", type=int, default=4)

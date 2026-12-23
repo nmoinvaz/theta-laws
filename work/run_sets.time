@@ -1,0 +1,1 @@
+nice -n 10 uv run --with numpy --with sympy --with cypari2 python inert_h6.py  2809.85s user 26.80s system 344% cpu 13:42.57 total
