@@ -1,0 +1,159 @@
+d = 11: rank-2 inert q ≤ 200: [13, 19, 29, 41, 61, 73, 127, 167, 193]; 5907 twists with m ≤ 500000, ellrank direct at 0, 45 s
+hyp, d = 11, q =  13: failed []; each mutant fails: True
+kappa, d = 11, q =  13: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 11, q =  13: A = 1, b = (1, 1, 0), u* = -2; 1807 twists with m ≤ 500000, failures 0; α* q fails at 901; A + 1 fails at all: True
+hyp, d = 11, q =  19: failed []; each mutant fails: True
+kappa, d = 11, q =  19: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 11, q =  19: A = 0, b = (0, 0, 0), u* = 1; 1267 twists with m ≤ 500000, failures 0; α* q fails at 650; A + 1 fails at all: True
+hyp, d = 11, q =  29: failed []; each mutant fails: True
+kappa, d = 11, q =  29: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 11, q =  29: A = 0, b = (1, 1, 0), u* = -2; 860 twists with m ≤ 500000, failures 0; α* q fails at 443; A + 1 fails at all: True
+hyp, d = 11, q =  41: failed []; each mutant fails: True
+kappa, d = 11, q =  41: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 11, q =  41: A = 1, b = (0, 0, 0), u* = 1; 624 twists with m ≤ 500000, failures 0; α* q fails at 311; A + 1 fails at all: True
+hyp, d = 11, q =  61: failed []; each mutant fails: True
+kappa, d = 11, q =  61: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 11, q =  61: A = 1, b = (1, 0, 0), u* = -1; 435 twists with m ≤ 500000, failures 0; α* q fails at 226; A + 1 fails at all: True
+hyp, d = 11, q =  73: failed []; each mutant fails: True
+kappa, d = 11, q =  73: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 11, q =  73: A = 1, b = (1, 1, 0), u* = -2; 367 twists with m ≤ 500000, failures 0; α* q fails at 190; A + 1 fails at all: True
+hyp, d = 11, q = 127: failed []; each mutant fails: True
+kappa, d = 11, q = 127: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 11, q = 127: A = 1, b = (1, 0, 0), u* = -1; 221 twists with m ≤ 500000, failures 0; α* q fails at 108; A + 1 fails at all: True
+hyp, d = 11, q = 167: failed []; each mutant fails: True
+kappa, d = 11, q = 167: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 11, q = 167: A = 0, b = (1, 0, 0), u* = -1; 173 twists with m ≤ 500000, failures 0; α* q fails at 94; A + 1 fails at all: True
+hyp, d = 11, q = 193: failed []; each mutant fails: True
+kappa, d = 11, q = 193: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 11, q = 193: A = 0, b = (1, 0, 0), u* = -1; 153 twists with m ≤ 500000, failures 0; α* q fails at 70; A + 1 fails at all: True
+d = 19: rank-2 inert q ≤ 200: [13, 31, 53, 67, 79, 89, 97, 109, 193]; 4418 twists with m ≤ 500000, ellrank direct at 0, 87 s
+hyp, d = 19, q =  13: failed []; each mutant fails: True
+kappa, d = 19, q =  13: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+local, d = 19, q =  13: ξ_E is trivial at 2; b₂ = [(−d, α)_𝔓 = −1] for 64 of 64; mutant (−1, α)_𝔓: 32 of 64
+law, d = 19, q =  13: A = 1, b = (1, 0, 0), u* = -1; 1652 twists with m ≤ 500000, failures 0; α* q fails at 832; A + 1 fails at all: True
+hyp, d = 19, q =  31: failed []; each mutant fails: True
+kappa, d = 19, q =  31: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+local, d = 19, q =  31: ξ_E is trivial at 2; b₂ = [(−d, α)_𝔓 = −1] for 64 of 64; mutant (−1, α)_𝔓: 32 of 64
+law, d = 19, q =  31: A = 1, b = (1, 0, 0), u* = -1; 742 twists with m ≤ 500000, failures 0; α* q fails at 376; A + 1 fails at all: True
+hyp, d = 19, q =  53: failed []; each mutant fails: True
+kappa, d = 19, q =  53: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+local, d = 19, q =  53: ξ_E is trivial at 2; b₂ = [(−d, α)_𝔓 = −1] for 64 of 64; mutant (−1, α)_𝔓: 32 of 64
+law, d = 19, q =  53: A = 1, b = (0, 0, 0), u* = 1; 448 twists with m ≤ 500000, failures 0; α* q fails at 233; A + 1 fails at all: True
+hyp, d = 19, q =  67: failed []; each mutant fails: True
+kappa, d = 19, q =  67: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+local, d = 19, q =  67: ξ_E is trivial at 2; b₂ = [(−d, α)_𝔓 = −1] for 64 of 64; mutant (−1, α)_𝔓: 32 of 64
+law, d = 19, q =  67: A = 0, b = (1, 0, 0), u* = -1; 355 twists with m ≤ 500000, failures 0; α* q fails at 168; A + 1 fails at all: True
+hyp, d = 19, q =  79: failed []; each mutant fails: True
+kappa, d = 19, q =  79: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+local, d = 19, q =  79: ξ_E is trivial at 2; b₂ = [(−d, α)_𝔓 = −1] for 64 of 64; mutant (−1, α)_𝔓: 32 of 64
+law, d = 19, q =  79: A = 0, b = (1, 0, 0), u* = -1; 306 twists with m ≤ 500000, failures 0; α* q fails at 140; A + 1 fails at all: True
+hyp, d = 19, q =  89: failed []; each mutant fails: True
+kappa, d = 19, q =  89: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+local, d = 19, q =  89: ξ_E is trivial at 2; b₂ = [(−d, α)_𝔓 = −1] for 64 of 64; mutant (−1, α)_𝔓: 32 of 64
+law, d = 19, q =  89: A = 1, b = (0, 0, 0), u* = 1; 280 twists with m ≤ 500000, failures 0; α* q fails at 136; A + 1 fails at all: True
+hyp, d = 19, q =  97: failed []; each mutant fails: True
+kappa, d = 19, q =  97: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+local, d = 19, q =  97: ξ_E is trivial at 2; b₂ = [(−d, α)_𝔓 = −1] for 64 of 64; mutant (−1, α)_𝔓: 32 of 64
+law, d = 19, q =  97: A = 0, b = (1, 0, 0), u* = -1; 258 twists with m ≤ 500000, failures 0; α* q fails at 121; A + 1 fails at all: True
+hyp, d = 19, q = 109: failed []; each mutant fails: True
+kappa, d = 19, q = 109: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+local, d = 19, q = 109: ξ_E is trivial at 2; b₂ = [(−d, α)_𝔓 = −1] for 64 of 64; mutant (−1, α)_𝔓: 32 of 64
+law, d = 19, q = 109: A = 0, b = (1, 0, 0), u* = -1; 241 twists with m ≤ 500000, failures 0; α* q fails at 122; A + 1 fails at all: True
+hyp, d = 19, q = 193: failed []; each mutant fails: True
+kappa, d = 19, q = 193: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+local, d = 19, q = 193: ξ_E is trivial at 2; b₂ = [(−d, α)_𝔓 = −1] for 64 of 64; mutant (−1, α)_𝔓: 32 of 64
+law, d = 19, q = 193: A = 0, b = (0, 0, 0), u* = 1; 136 twists with m ≤ 500000, failures 0; α* q fails at 69; A + 1 fails at all: True
+d = 43: rank-2 inert q ≤ 200: [19, 37, 71, 113, 131, 137, 149, 157, 191, 199]; 2875 twists with m ≤ 500000, ellrank direct at 0, 122 s
+hyp, d = 43, q =  19: failed []; each mutant fails: True
+kappa, d = 43, q =  19: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 43, q =  19: A = 1, b = (0, 0, 0), u* = 1; 984 twists with m ≤ 500000, failures 0; α* q fails at 485; A + 1 fails at all: True
+hyp, d = 43, q =  37: failed []; each mutant fails: True
+kappa, d = 43, q =  37: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 43, q =  37: A = 1, b = (1, 0, 0), u* = -1; 535 twists with m ≤ 500000, failures 0; α* q fails at 276; A + 1 fails at all: True
+hyp, d = 43, q =  71: failed []; each mutant fails: True
+kappa, d = 43, q =  71: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 43, q =  71: A = 0, b = (1, 0, 0), u* = -1; 296 twists with m ≤ 500000, failures 0; α* q fails at 148; A + 1 fails at all: True
+hyp, d = 43, q = 113: failed []; each mutant fails: True
+kappa, d = 43, q = 113: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 43, q = 113: A = 1, b = (0, 1, 0), u* = 2; 193 twists with m ≤ 500000, failures 0; α* q fails at 92; A + 1 fails at all: True
+hyp, d = 43, q = 131: failed []; each mutant fails: True
+kappa, d = 43, q = 131: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 43, q = 131: A = 1, b = (0, 1, 0), u* = 2; 165 twists with m ≤ 500000, failures 0; α* q fails at 79; A + 1 fails at all: True
+hyp, d = 43, q = 137: failed []; each mutant fails: True
+kappa, d = 43, q = 137: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 43, q = 137: A = 1, b = (1, 1, 0), u* = -2; 167 twists with m ≤ 500000, failures 0; α* q fails at 86; A + 1 fails at all: True
+hyp, d = 43, q = 149: failed []; each mutant fails: True
+kappa, d = 43, q = 149: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 43, q = 149: A = 1, b = (0, 1, 0), u* = 2; 152 twists with m ≤ 500000, failures 0; α* q fails at 81; A + 1 fails at all: True
+hyp, d = 43, q = 157: failed []; each mutant fails: True
+kappa, d = 43, q = 157: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 43, q = 157: A = 1, b = (0, 1, 0), u* = 2; 147 twists with m ≤ 500000, failures 0; α* q fails at 73; A + 1 fails at all: True
+hyp, d = 43, q = 191: failed []; each mutant fails: True
+kappa, d = 43, q = 191: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 43, q = 191: A = 1, b = (1, 0, 0), u* = -1; 119 twists with m ≤ 500000, failures 0; α* q fails at 58; A + 1 fails at all: True
+hyp, d = 43, q = 199: failed []; each mutant fails: True
+kappa, d = 43, q = 199: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 43, q = 199: A = 0, b = (0, 1, 0), u* = 2; 117 twists with m ≤ 500000, failures 0; α* q fails at 62; A + 1 fails at all: True
+d = 67: rank-2 inert q ≤ 200: [11, 41, 79, 97, 113, 137, 179]; 2871 twists with m ≤ 500000, ellrank direct at 0, 157 s
+hyp, d = 67, q =  11: failed []; each mutant fails: True
+kappa, d = 67, q =  11: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 67, q =  11: A = 1, b = (0, 0, 0), u* = 1; 1509 twists with m ≤ 500000, failures 0; α* q fails at 767; A + 1 fails at all: True
+hyp, d = 67, q =  41: failed []; each mutant fails: True
+kappa, d = 67, q =  41: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 67, q =  41: A = 0, b = (1, 0, 0), u* = -1; 458 twists with m ≤ 500000, failures 0; α* q fails at 245; A + 1 fails at all: True
+hyp, d = 67, q =  79: failed []; each mutant fails: True
+kappa, d = 67, q =  79: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 67, q =  79: A = 0, b = (1, 0, 0), u* = -1; 241 twists with m ≤ 500000, failures 0; α* q fails at 124; A + 1 fails at all: True
+hyp, d = 67, q =  97: failed []; each mutant fails: True
+kappa, d = 67, q =  97: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 67, q =  97: A = 0, b = (0, 1, 0), u* = 2; 212 twists with m ≤ 500000, failures 0; α* q fails at 108; A + 1 fails at all: True
+hyp, d = 67, q = 113: failed []; each mutant fails: True
+kappa, d = 67, q = 113: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 67, q = 113: A = 1, b = (0, 1, 0), u* = 2; 186 twists with m ≤ 500000, failures 0; α* q fails at 79; A + 1 fails at all: True
+hyp, d = 67, q = 137: failed []; each mutant fails: True
+kappa, d = 67, q = 137: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 67, q = 137: A = 1, b = (0, 0, 0), u* = 1; 151 twists with m ≤ 500000, failures 0; α* q fails at 72; A + 1 fails at all: True
+hyp, d = 67, q = 179: failed []; each mutant fails: True
+kappa, d = 67, q = 179: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 67, q = 179: A = 1, b = (0, 1, 0), u* = 2; 114 twists with m ≤ 500000, failures 0; α* q fails at 57; A + 1 fails at all: True
+d = 163: rank-2 inert q ≤ 200: [5, 11, 23, 67, 79, 89, 103, 107, 127, 139, 149, 157, 181]; 5805 twists with m ≤ 500000, ellrank direct at 0, 214 s
+hyp, d = 163, q =   5: failed []; each mutant fails: True
+kappa, d = 163, q =   5: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 163, q =   5: A = 0, b = (1, 1, 0), u* = -2; 2558 twists with m ≤ 500000, failures 0; α* q fails at 1295; A + 1 fails at all: True
+hyp, d = 163, q =  11: failed []; each mutant fails: True
+kappa, d = 163, q =  11: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 163, q =  11: A = 0, b = (1, 0, 0), u* = -1; 1208 twists with m ≤ 500000, failures 0; α* q fails at 620; A + 1 fails at all: True
+hyp, d = 163, q =  23: failed []; each mutant fails: True
+kappa, d = 163, q =  23: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 163, q =  23: A = 1, b = (0, 1, 0), u* = 2; 612 twists with m ≤ 500000, failures 0; α* q fails at 307; A + 1 fails at all: True
+hyp, d = 163, q =  67: failed []; each mutant fails: True
+kappa, d = 163, q =  67: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 163, q =  67: A = 1, b = (0, 1, 0), u* = 2; 228 twists with m ≤ 500000, failures 0; α* q fails at 118; A + 1 fails at all: True
+hyp, d = 163, q =  79: failed []; each mutant fails: True
+kappa, d = 163, q =  79: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 163, q =  79: A = 0, b = (1, 1, 0), u* = -2; 192 twists with m ≤ 500000, failures 0; α* q fails at 97; A + 1 fails at all: True
+hyp, d = 163, q =  89: failed []; each mutant fails: True
+kappa, d = 163, q =  89: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 163, q =  89: A = 1, b = (1, 0, 0), u* = -1; 182 twists with m ≤ 500000, failures 0; α* q fails at 93; A + 1 fails at all: True
+hyp, d = 163, q = 103: failed []; each mutant fails: True
+kappa, d = 163, q = 103: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 163, q = 103: A = 1, b = (0, 1, 0), u* = 2; 147 twists with m ≤ 500000, failures 0; α* q fails at 74; A + 1 fails at all: True
+hyp, d = 163, q = 107: failed []; each mutant fails: True
+kappa, d = 163, q = 107: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 163, q = 107: A = 0, b = (1, 1, 0), u* = -2; 144 twists with m ≤ 500000, failures 0; α* q fails at 77; A + 1 fails at all: True
+hyp, d = 163, q = 127: failed []; each mutant fails: True
+kappa, d = 163, q = 127: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 163, q = 127: A = 1, b = (1, 0, 0), u* = -1; 122 twists with m ≤ 500000, failures 0; α* q fails at 64; A + 1 fails at all: True
+hyp, d = 163, q = 139: failed []; each mutant fails: True
+kappa, d = 163, q = 139: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 163, q = 139: A = 0, b = (0, 1, 0), u* = 2; 111 twists with m ≤ 500000, failures 0; α* q fails at 56; A + 1 fails at all: True
+hyp, d = 163, q = 149: failed []; each mutant fails: True
+kappa, d = 163, q = 149: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 163, q = 149: A = 1, b = (1, 0, 0), u* = -1; 108 twists with m ≤ 500000, failures 0; α* q fails at 52; A + 1 fails at all: True
+hyp, d = 163, q = 157: failed []; each mutant fails: True
+kappa, d = 163, q = 157: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 163, q = 157: A = 0, b = (1, 1, 0), u* = -2; 101 twists with m ≤ 500000, failures 0; α* q fails at 50; A + 1 fails at all: True
+hyp, d = 163, q = 181: failed []; each mutant fails: True
+kappa, d = 163, q = 181: of 64 solutions, sum 64, affine 64, b₃ = parity at the degree-1 primes 64, the other five classes predicted from three 64 (one affine function fits the three and b₃: 64); mutants fail at 64, 64, 64 (degree-2 parity), 64 (base case changed)
+law, d = 163, q = 181: A = 0, b = (0, 0, 0), u* = 1; 92 twists with m ≤ 500000, failures 0; α* q fails at 47; A + 1 fails at all: True
+total: 48 pairs, 21876 twists, failures 0; ξ_E trivial at 2 at 9 pairs, where b₂ is the Hilbert symbol for all 64 α; ellrank called directly at 0 twists (none skipped); mutants failing at {'sum mutant': 48, 'affine mutant': 48, 'valuation mutant': 48, 'three mutant': 48, 'hyp mutants': 48, 'α* q': 48, 'A + 1': 48, 'local mutant': 9}; 231 s
