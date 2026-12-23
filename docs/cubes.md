@@ -127,7 +127,7 @@ Let $`n`$, $`\bar\pi_p`$ and $`b'`$ be as in (184), with $`U_\psi`$ and $`c`$ as
 and $`T_{\psi^5} = x - y\sqrt3`$.
 
 - $`f_p`$ is 2, 3 and 4 at $`a_p \in \{1, 7\}`$, $`\{3, 9\}`$ and $`\{5, 11\}`$, and $`a_p/2`$ at $`a_p`$ even, the exponent of (184). $`T_\psi`$ is the $`T_\varphi`$ of (184), which leaves $`\mathbb Z`$ for $`\mathbb Z[\sqrt3]`$ at order 12. At order 4, $`y = 0`$.
-- Unlike the fourth powers of (193), the cube keeps the sign of $`B`$, and nothing found fixes it. It is $`+`$ at half the values, and not set by $`p \bmod 72`$, by $`\lambda_p`$ or by the quartic characters of $`-1`$, 2, 3 and 6.
+- Unlike the fourth powers of (193), the cube keeps the sign of $`B`$. It is $`+`$ at half the values, and not set by $`p \bmod 72`$, by $`\lambda_p`$ or by the quartic characters of $`-1`$, 2, 3 and 6. (263) below fixes it, through the class of $`B`$ mod 4.
 - [duodecic.py](../laws/duodecic.py) checks it at every prime $`\equiv 1 \pmod{12}`$ below 2000, 537 $`n`$ with two primes below 30,000 and four with three: 7,559 nonzero products and 3,747 values of $`T_\psi`$. With $`\pi_p`$ for $`\bar\pi_p`$ neither is real, and with $`\bar\psi`$ for $`\psi^7`$ no cube is that of an integer.
 - The $`L`$-values are those of (183). (194) is checked only, and no source found gives it.
 
@@ -141,7 +141,7 @@ and $`T_{\psi^5} = x - y\sqrt3`$.
 
 with $`\langle \cdot \rangle`$ the fractional part.
 
-- When $`\lvert G \rvert`$ is even, $`\varepsilon_\psi = 1`$ and $`S = B^2`$, so the product of the $`U_{\psi^h}^3`$ is $`\pm c^{3\lvert G \rvert/2} B^3 \prod_p \bar\pi_p^{f_p/2}`$. As in (194), nothing found fixes the sign.
+- When $`\lvert G \rvert`$ is even, $`\varepsilon_\psi = 1`$ and $`S = B^2`$, so the product of the $`U_{\psi^h}^3`$ is $`\pm c^{3\lvert G \rvert/2} B^3 \prod_p \bar\pi_p^{f_p/2}`$. At $`m = 4`$ and 12, (263) fixes the sign. At the other orders with $`\lvert G \rvert`$ even, nothing found fixes it.
 - $`\lvert G \rvert`$ is odd exactly when $`m`$ is $`3^k`$ or $`2 \cdot 3^k`$. There $`\varepsilon_\psi`$ is that of (184), with $`n_1`$ the product of the $`p`$ where $`\psi_p`$ has even order, and $`n_2 = n/n_1`$. At a prime it is $`-1`$ at order $`9, 27, 81, \ldots`$, and $`\lambda_p`$ at order $`18, 54, 162, \ldots`$.
 - At $`m \mid 6`$, $`\lvert G \rvert = 1`$ and this is (184). At $`m = 4`$ and 12 it is (194).
 - $`f_p`$ is a Stickelberger sum, and $`\pi_p`$ never enters.

@@ -58,3 +58,41 @@ controls, right where they predict another value:
   π_p for π̄_p: a real cube at 0 of 2765
 
 ## uv run --with numpy --with sympy --with cypari2 python laws/duodecic_sign.py pairs 12000 40000
+599 pairs, up to 39,931: 14034 pairs ψ, ψ⁷, 7333 with both U ≠ 0, B an integer at 7333
+
+(263) η(B) = (−1)^|n_o|·(n_e/n_o)·∏ δ_p·∏ λ_p at 7333 of 7333; B > 0 at 3612, B < 0 at 3721
+δ_p = (−1)^((p−1)/12)·((1 + s)/p), s of order 12 with s⁴ ≡ w₁: 752 of 752 primes
+the same class of B/(−3)^v₃ mod 3: 7333 of 7333
+B(ψ)·B(ψ⁵) = x² − 3y² at 4888 of 4888, with η(B(ψ)) = η(B(ψ⁵)) at 4888
+|B| with no prime ≡ 5, 7 mod 12 to an odd power at 7333 of 7333
+
+controls, right where they predict another value:
+  w₁² for w₁ in δ_p: right at 0 of the 5012 cases where it differs, and at 2321 of 7333
+  without (−1)^|n_o|: right at 0 of the 5871 cases where it differs, and at 1462 of 7333
+  without ∏ λ_p: right at 0 of the 2343 cases where it differs, and at 4990 of 7333
+  without (n_e/n_o): right at 0 of the 3242 cases where it differs, and at 4091 of 7333
+  the raw sign of B: right at 0 of the 3630 cases where it differs, and at 3703 of 7333
+  the η of the next n: right at 0 of the 3086 cases where it differs, and at 4247 of 7333
+  ψ̄ for ψ⁷: an integer cube at 0 of 3842, with the law at 0
+  π_p for π̄_p: a real cube at 0 of 7333
+
+## uv run --with numpy --with sympy --with cypari2 python laws/duodecic_sign.py triples 0 45000
+126 triples, up to 44,821: 17931 pairs ψ, ψ⁷, 8517 with both U ≠ 0, B an integer at 8517
+
+(263) η(B) = (−1)^|n_o|·(n_e/n_o)·∏ δ_p·∏ λ_p at 8517 of 8517; B > 0 at 4258, B < 0 at 4259
+δ_p = (−1)^((p−1)/12)·((1 + s)/p), s of order 12 with s⁴ ≡ w₁: 175 of 175 primes
+the same class of B/(−3)^v₃ mod 3: 8517 of 8517
+B(ψ)·B(ψ⁵) = x² − 3y² at 5485 of 5485, with η(B(ψ)) = η(B(ψ⁵)) at 5485
+|B| with no prime ≡ 5, 7 mod 12 to an odd power at 8517 of 8517
+
+controls, right where they predict another value:
+  w₁² for w₁ in δ_p: right at 0 of the 5908 cases where it differs, and at 2609 of 8517
+  without (−1)^|n_o|: right at 0 of the 6312 cases where it differs, and at 2205 of 8517
+  without ∏ λ_p: right at 0 of the 4150 cases where it differs, and at 4367 of 8517
+  without (n_e/n_o): right at 0 of the 4276 cases where it differs, and at 4241 of 8517
+  the raw sign of B: right at 0 of the 4192 cases where it differs, and at 4325 of 8517
+  the η of the next n: right at 0 of the 3320 cases where it differs, and at 5197 of 8517
+  ψ̄ for ψ⁷: an integer cube at 0 of 5204, with the law at 0
+  π_p for π̄_p: a real cube at 0 of 8517
+
+## uv run --with numpy --with sympy --with cypari2 python laws/duodecic_sign.py search 12000 36000

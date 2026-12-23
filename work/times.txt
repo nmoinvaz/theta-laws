@@ -1,3 +1,5 @@
 primes 13 12000: 42 s, exit 0
 primes 12000 50000: 593 s, exit 0
 pairs 0 12000: 31 s, exit 0
+pairs 12000 40000: 328 s, exit 0
+triples 0 45000: 77 s, exit 0
