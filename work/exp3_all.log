@@ -1,0 +1,41 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+11 13 1 [0, 1] {'n': 14, 'a': 1, 'ordexp': 0, 'cyclic': True} 64 1s
+11 19 0 [0, 1] {'n': 20, 'a': 2, 'ordexp': 1, 'cyclic': True} 64 2s
+11 29 0 [0, 1] {'n': 30, 'a': 1, 'ordexp': 0, 'cyclic': True} 64 2s
+11 41 1 [0, 1] {'n': 42, 'a': 1, 'ordexp': 0, 'cyclic': True} 64 2s
+11 61 1 [0, 1] {'n': 62, 'a': 1, 'ordexp': 0, 'cyclic': True} 64 2s
+11 73 1 [0, 1] {'n': 74, 'a': 1, 'ordexp': 0, 'cyclic': True} 64 3s
+11 127 1 [0, 1] {'n': 128, 'a': 7, 'ordexp': 4, 'cyclic': True} 64 3s
+11 167 0 [0, 1] {'n': 168, 'a': 3, 'ordexp': 0, 'cyclic': True} 64 3s
+11 193 0 [0, 1] {'n': 194, 'a': 1, 'ordexp': 0, 'cyclic': True} 64 3s
+11 211 1 [0, 1] {'n': 212, 'a': 2, 'ordexp': 1, 'cyclic': True} 64 4s
+11 233 1 [0, 1] {'n': 234, 'a': 1, 'ordexp': 0, 'cyclic': True} 64 4s
+11 241 1 [0, 1] {'n': 242, 'a': 1, 'ordexp': 0, 'cyclic': True} 64 4s
+11 271 1 [0, 1] {'n': 272, 'a': 4, 'ordexp': 3, 'cyclic': True} 64 4s
+11 283 0 [0, 1] {'n': 284, 'a': 2, 'ordexp': 0, 'cyclic': True} 64 5s
+11 293 0 [0, 1] {'n': 294, 'a': 1, 'ordexp': 0, 'cyclic': True} 64 5s
+11 307 0 [0, 1] {'n': 308, 'a': 2, 'ordexp': 1, 'cyclic': True} 64 5s
+11 347 1 [0, 1] {'n': 348, 'a': 2, 'ordexp': 0, 'cyclic': True} 64 5s
+11 359 0 [0, 1] {'n': 360, 'a': 3, 'ordexp': 1, 'cyclic': True} 64 6s
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+43 19 1 [0, 1] {'n': 20, 'a': 2, 'ordexp': 0, 'cyclic': True} 64 7s
+43 37 1 [0, 1] {'n': 38, 'a': 1, 'ordexp': 0, 'cyclic': True} 64 7s
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+Traceback (most recent call last):
+  File "/home/sprite/w25/work/exp3.py", line 177, in <module>
+    run(ap.parse_args())
+    ~~~^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w25/work/exp3.py", line 137, in run
+    e1 = [eps_of(pari, F, fld["R"], tab[e][0], p, h, hv["A4"], hv["rX"], wl) for p in d1]
+          ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w25/work/exp3.py", line 83, in eps_of
+    ratio = rb / (rX * sb)
+            ~~~^~~~~~~~~~~
+  File "cypari2/gen.pyx", line 570, in cypari2.gen.Gen.__truediv__
+  File "cypari2/handle_error.pyx", line 218, in cypari2.handle_error._pari_err_handle
+cypari2.handle_error.PariError: impossible inverse in Flxq_inv: 0

@@ -15,3 +15,10 @@
   5. Z/2 alternating: A alpha-independent; Σ_v (D_0,β_v) over v∈{2,q,∞} is alpha-independent (reciprocity).
 - PLAN: (a) b_1 data: extend local2 fit to class c1 (n≡7 mod 8), test b_1 formula at all entries, controls.
         (b) (256): compute κ(q) for q≤1000, test candidate formula: κ = Σ_{v=2,q,∞}(D_0,α)_v-terms + R_0 term. 
+- 2026-12-23 06:45 UTC: RESULT b_1: exp_b1.py (k=1, 48 sets, five d, classes c0,c1(n≡7),c2). b_1 = [(α, z_{-1})_{F_w} = -1], N(z_{-1}) = -1 exactly in L_w,
+  at ALL 212 bases: A 67/67 (=(−1,α)_𝔓), B1 59/59 (also = (−1, Trα+2η)), B2 86/86 with eps=0 (b1^hz=0 everywhere). log exp_b1_all.log.
+  Proof plan: type A: c_2=0, T_2(D)=T_2(D0), Φ_2=(D',N α_𝔓)_{Q_2}; B1: ξ'|G_2=0 so T=0, Φ=(D',β)_{L_w}, β=Trα+2η; B2: as local2 Step 5(d) with D' for -d,
+  plus universal bit ε(-1) (additive in D' since Φ_2 is a 1-cocycle on classes; ε(5)=0 proved in local2); ε(-1)=0 is data (86 bases).
+  NOTE: global norm z_D from rnfisnorm does NOT exist in general ((ξ,D)_w can be -1 at the two places over d, q) -> do not use Hasse.
+  find_zD (digit BFS over uniformizer powers) in exp_b1.py gives local z with N z = D(1+O(w^9)).
+- Next: constant A for (256) (exp2.py): S(α)=ℓ_2+ℓ_∞+ℓ_q over the 64 α, check α-invariance, then offset vs κ.

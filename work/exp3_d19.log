@@ -1,0 +1,11 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+19 13 1 [1, 1] {'n': 14, 'a': 1, 'ordexp': 0, 'cyclic': True} 64 1s
+19 31 1 [1, 1] {'n': 32, 'a': 5, 'ordexp': 4, 'cyclic': True} 64 2s
+19 53 1 [1, 1] {'n': 54, 'a': 1, 'ordexp': 0, 'cyclic': True} 64 2s
+19 67 0 [1, 1] {'n': 68, 'a': 2, 'ordexp': 0, 'cyclic': True} 64 2s
+19 79 0 [1, 1] {'n': 80, 'a': 4, 'ordexp': 3, 'cyclic': True} 64 2s
+19 89 1 [1, 1] {'n': 90, 'a': 1, 'ordexp': 0, 'cyclic': True} 64 2s
+19 97 0 [1, 1] {'n': 98, 'a': 1, 'ordexp': 0, 'cyclic': True} 64 3s
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
