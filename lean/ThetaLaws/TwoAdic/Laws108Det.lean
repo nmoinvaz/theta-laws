@@ -20,9 +20,10 @@ proved at every `k`.
 * `rank_of_ker`: if `ker L = {0, 𝟏}` then `rankR k k L = k − 1`; `ker_of_rank` is the converse for `L` with zero row
   sums. `law108_det` and `law109_rank` restate `law108` and `law109` with `detF` and `rankR`.
 
-Not proved: that `detF` equals the Leibniz or Laplace determinant at every `k`. `detF_eq_lap` checks `detF` against
-the Laplace expansion along the first row at every matrix of size `≤ 3`. The `mutant_*` theorems show that the step
-fails without the pivot search, without the correction `M i 0 · row_p`, and with the number of nonzero rows for the rank.
+`detF_eq_lap` checks `detF` against the Laplace expansion along the first row at every matrix of size `≤ 3`; that it holds
+at every size is proved in `Laws108Lap.lean` (`Laws108Lap.detF_eq_lap`, `Laws108Lap.det_iff_lap`). The `mutant_*` theorems
+show that the step fails without the pivot search, without the correction `M i 0 · row_p`, and with the number of nonzero
+rows for the rank.
 -/
 
 namespace ThetaLaws.TwoAdic.Laws108Det

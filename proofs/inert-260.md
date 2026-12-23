@@ -56,4 +56,5 @@ with $`\Omega`$ the real period of $`E`$, at all 697 twists at the four $`d`$, i
 - The finite check of Step 3, with the lines sampled to their full dimension.
 - Steps 3 to 5 of (255) for the law.
 - For the corollary, Theorem 1.1 of Burungale and Tian and Rubin's finiteness of Ш.
+- Lean ([lean-ternary.md](../docs/lean-ternary.md)): [Inert260.lean](../lean/ThetaLaws/Ternary/Inert260.lean) derives $`\dim \mathrm{Sel}_2`$ from the counts of Step 3 as named hypotheses per $`d`$. At $`d = 19`$ the counts 3 and 3 give 2 alone. At the other four the count 0 for both lines is a hypothesis too, as 1 and 1 allow 0 or 1.
 - Not explained: why $`W`$ lies in $`\lambda_d(E)`$ and in $`\lambda_2(E^{(-2n)})`$ at $`d = 19`$ only. In the table, $`W`$ lies in $`\lambda_d(E)`$ only at 19, in $`\lambda_d(E^{(-1)})`$ only at 43, 163, and in $`\lambda_2(E)`$ only at 43, 163.
