@@ -241,8 +241,8 @@ met together, with `Cited` or `CitedY` at every floor, so none is vacuous.
 * In (68), the reading of `p_i mod 4` as `m_i`, of `π_𝔫 mod 4` as `Σa`, `Σa'`, and of `λ_i mod 4` as `a_i` is not
   formalized; the theorems take the bits.
 * Lemma 10 (`σ' = σ`, from the local images at `1 + i`) is the hypothesis `lemma10` of `law108` and `law109`,
-  and `law121` is stated with `σ`. Their kernel forms are read as `det(L + diag s) = 1` and `rank L = k − 1` by
-  standard linear algebra, which is not formalized.
+  and `law121` is stated with `σ`. Their kernel forms are read as `det(L + diag s) = 1` and `rank L = k − 1` in
+  `Laws108Det.lean` (`law108_det`, `law109_rank`), with `det` and `rank` defined by elimination.
 
 ## Disagreements with the Python
 

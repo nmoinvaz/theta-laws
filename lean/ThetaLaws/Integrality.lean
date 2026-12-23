@@ -107,7 +107,9 @@ Valuations are scaled: `v(d) = 4u`, so `u` stands for `1/4`.
 * **At `p`**: `TheoremIPrime.at_p`, `TheoremI.part3` with the constant of (63); its `theoremC` holds at every split
   `p` by Theorem C\* with Theorem V.
 * **At `ℓ ∤ dp`**: `TheoremIPrime.at_good`, `TheoremI.part2_good` with the constant of (63).
-* Not formalized: `Ñ ∈ ℚ` integral at every `ℓ` is in `ℤ`.
+* `IntegralAtEveryPrime.theoremIPrime_int` (`IntegralAtEveryPrime.lean`): `Ñ ∈ ℚ` (`Ñ q.den = q.num`) integral at `d` (`at_d_full`),
+  at `p` (`at_p`) and at every other prime (`Join.at_good_E`) has `q.den = 1` and `Ñ = q.num`, with `UVal` at each prime that
+  extends the `ℓ`-adic valuation of `ℚ`; `den_one_of_no_prime` is the step on `Rat`.
 
 ## Theorem V, the vanishing (V) (`TheoremV.lean`), from `proofs/congruences-5.md`
 

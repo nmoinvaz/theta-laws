@@ -14,7 +14,7 @@ symmetric with zero row sums and `Σ mᵢ = k₅ ≡ 1 (mod 2)`. Then:
 
 As `σ = dim ker S_u`, `σ = 1` is the first of each pair, and `law121` turns it into the laws. Vectors are functions
 `ℕ → Bool` read at indices below `k`, and `xs` sums over `𝔽₂`. The kernel forms are proved; their readings as
-`det = 1` and `rank = k − 1` are standard linear algebra, not formalized here.
+`det = 1` and `rank = k − 1` are proved in `Laws108Det.lean` (`law108_det`, `law109_rank`).
 -/
 
 namespace ThetaLaws.TwoAdic.Laws108

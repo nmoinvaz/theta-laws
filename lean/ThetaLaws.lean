@@ -11,6 +11,7 @@ import ThetaLaws.Fermat183
 import ThetaLaws.Congruences
 import ThetaLaws.Weights
 import ThetaLaws.TwoAdic
+import ThetaLaws.TwoAdic.Laws108Det
 import ThetaLaws.Ternary
 import ThetaLaws.Ternary.Inert256K
 import ThetaLaws.Ternary.Inert256Data
@@ -21,6 +22,7 @@ import ThetaLaws.Ternary.F2Sum
 import ThetaLaws.Ternary.Inert261Gen
 import ThetaLaws.Ternary.Inert261Join
 import ThetaLaws.Ternary.Inert261Dim
+import ThetaLaws.Ternary.Inert261Rank
 import ThetaLaws.Ternary.Inert262Affine
 import ThetaLaws.Ternary.Inert262Inst259
 import ThetaLaws.Ternary.Inert262Lemma2
@@ -28,8 +30,10 @@ import ThetaLaws.Ternary.Inert262Lemma2Gen
 import ThetaLaws.Ternary.Inert262Lemma2Basis
 import ThetaLaws.Ternary.InertLocal2S4
 import ThetaLaws.Ternary.InertLocal2Words
+import ThetaLaws.Ternary.InertLocal2Mod8
 import ThetaLaws.Pairing
 import ThetaLaws.Integrality
+import ThetaLaws.Integrality.IntegralAtEveryPrime
 import ThetaLaws.Eta27
 import ThetaLaws.Congruent
 import ThetaLaws.Sqrt2
