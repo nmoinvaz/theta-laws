@@ -35,3 +35,6 @@
 20:36Z done: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 43 --first 0 --near 100000 --nnear 6 --nmax 12 --mmax 1500000 --workers 3 --units 2
 20:37Z done: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 67 --first 0 --near 100000 --nnear 6 --nmax 12 --mmax 1500000 --workers 3 --units 2
 20:39Z done: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 163 --first 0 --near 100000 --nnear 6 --nmax 12 --mmax 1500000 --workers 3 --units 2
+20:42Z done: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 11 --first 0 --near 1000000 --nnear 4 --nmax 1 --mmax 8000000 --workers 3 --units 2
+20:44Z done: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 19 --first 0 --near 1000000 --nnear 4 --nmax 1 --mmax 8000000 --workers 3 --units 2
+20:46Z done: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 43 --first 0 --near 1000000 --nnear 4 --nmax 1 --mmax 8000000 --workers 3 --units 2

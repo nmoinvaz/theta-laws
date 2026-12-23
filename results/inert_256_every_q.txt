@@ -412,3 +412,42 @@ d = 163: 6 eligible q, n <= 12, m <= 1500000, wall 125 s
   q with undecided alignment (P_E mod q a 2-torsion point, q = 3 mod 4): 0
 wall 125 s total
 ## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 11 --first 0 --near 1000000 --nnear 4 --nmax 1 --mmax 8000000 --workers 3 --units 2
+d = 11: 4 eligible q, n <= 1, m <= 8000000, wall 146 s
+   q   q%8  kappa b1 b2  P2 N1 N2 R2  twists  s=2  fail  |S|  t_local(s)
+1000171   3     1   0  0   1  1  0  0       1    0     0    0  0.032
+1000183   7     1   1  1   0  1  1  0       1    0     0    0  0.039
+1000291   3     0   1  1   1  0  1  1       1    0     0    0  0.034
+1000381   5     0   1  0   1  1  1  1       1    0     0    0  0.027
+  twists 0; failures of the law 0; r2 + s = 2 at 0; s = 2 at 0; ellrank direct call (PARI bug) at 0; stack overflow retried after allocatemem at 4; twists not computed, PARI stack of 2 GB too small: 4
+  prediction from local data: mean 0.033 s, max 0.039 s per q
+  controls, failures of the twists: alpha in place of alpha* 0 (0 q with S(alpha) != S(alpha*)); 1 - kappa 0; kappa and S of the next q 0
+  other generators g_0 * eps (eps totally positive unit, other eta_0 or W_a W_b, other beta; 8 generators, 8 different from g, 8 with some of b_1, b_2, N_3@1, N_3@2, R_2 different): kappa and S_q unchanged at 8 of 8
+  q with undecided alignment (P_E mod q a 2-torsion point, q = 3 mod 4): 0
+wall 148 s total
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 19 --first 0 --near 1000000 --nnear 4 --nmax 1 --mmax 8000000 --workers 3 --units 2
+d = 19: 4 eligible q, n <= 1, m <= 8000000, wall 137 s
+   q   q%8  kappa b1 b2  P2 N1 N2 R2  twists  s=2  fail  |S|  t_local(s)
+1000037   5     1   0  0   1  1  1  0       1    0     0    0  0.010
+1000039   7     0   0  0   1  1  1  0       1    0     0    0  0.011
+1000099   3     0   0  0   1  1  1  0       1    0     0    0  0.010
+1000117   5     1   1  0   1  1  0  1       1    0     0    0  0.010
+  twists 0; failures of the law 0; r2 + s = 2 at 0; s = 2 at 0; ellrank direct call (PARI bug) at 0; stack overflow retried after allocatemem at 4; twists not computed, PARI stack of 2 GB too small: 4
+  prediction from local data: mean 0.010 s, max 0.011 s per q
+  controls, failures of the twists: alpha in place of alpha* 0 (0 q with S(alpha) != S(alpha*)); 1 - kappa 0; kappa and S of the next q 0
+  other generators g_0 * eps (eps totally positive unit, other eta_0 or W_a W_b, other beta; 8 generators, 8 different from g, 6 with some of b_1, b_2, N_3@1, N_3@2, R_2 different): kappa and S_q unchanged at 8 of 8
+  q with undecided alignment (P_E mod q a 2-torsion point, q = 3 mod 4): 0
+wall 137 s total
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 43 --first 0 --near 1000000 --nnear 4 --nmax 1 --mmax 8000000 --workers 3 --units 2
+d = 43: 4 eligible q, n <= 1, m <= 8000000, wall 123 s
+   q   q%8  kappa b1 b2  P2 N1 N2 R2  twists  s=2  fail  |S|  t_local(s)
+1000081   1     0   1  1   1  1  1  1       1    0     0    0  0.037
+1000099   3     1   0  0   0  1  1  0       1    0     0    0  0.033
+1000213   5     1   1  0   1  0  1  1       1    1     0    0  0.044
+1000249   1     1   1  1   1  0  1  1       1    0     0    0  0.016
+  twists 1; failures of the law 0; r2 + s = 2 at 1; s = 2 at 1; ellrank direct call (PARI bug) at 0; stack overflow retried after allocatemem at 4; twists not computed, PARI stack of 2 GB too small: 3
+  prediction from local data: mean 0.032 s, max 0.044 s per q; ellrank: mean 53.034 s, max 53.034 s per twist
+  controls, failures of the twists: alpha in place of alpha* 0 (0 q with S(alpha) != S(alpha*)); 1 - kappa 1; kappa and S of the next q 0
+  other generators g_0 * eps (eps totally positive unit, other eta_0 or W_a W_b, other beta; 8 generators, 8 different from g, 7 with some of b_1, b_2, N_3@1, N_3@2, R_2 different): kappa and S_q unchanged at 8 of 8
+  q with undecided alignment (P_E mod q a 2-torsion point, q = 3 mod 4): 0
+wall 124 s total
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 67 --first 0 --near 1000000 --nnear 4 --nmax 1 --mmax 8000000 --workers 3 --units 2
