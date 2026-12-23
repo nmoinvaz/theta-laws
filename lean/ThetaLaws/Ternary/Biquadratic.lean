@@ -10,7 +10,8 @@ the quartic symbol: `(-3/p)₄ = -1` exactly when `3 ∣ a`, by biquadratic reci
 
 The cited theorems are hypotheses, collected in `Law26Hyp`: Euler's criterion, Jacobi reciprocity, the second
 supplement and biquadratic reciprocity. The Legendre and quartic symbols are read through their congruences:
-`(x/p) ≡ x^{(p-1)/2}` and `(-3/p)₄ ≡ (-3)^{(p-1)/4} (mod p)`.
+`(x/p) ≡ x^{(p-1)/2}` and `(-3/p)₄ ≡ (-3)^{(p-1)/4} (mod p)`. `BiquadraticNeg3.lean` proves all four for the case the
+theorems use, `λ = -3` and `π` of prime norm, and restates the theorems with `Law26HypB`, which has no fourth field.
 -/
 
 namespace ThetaLaws.Ternary

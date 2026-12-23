@@ -328,3 +328,48 @@ end GA
 end
 
 end ThetaLaws.Congruent.GroupAlg
+
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.ext
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.co
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.co_mod
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.C
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.mono
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.add
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.neg
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.sub
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.mul
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.pow
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.add_co
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.neg_co
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.sub_co
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.zero_co
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.mul_co
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.C_co
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.mono_co
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.mul_comm'
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.rsum_ite_collapse
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.one_co
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.ite_rsum
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.rsum_ite_mul_right
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.left_distrib'
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.zero_mul'
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.right_distrib'
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.mul_zero'
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.add_zero'
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.add_comm'
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.add_assoc'
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.neg_add_cancel'
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.sub_eq_add_neg'
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.mul_one'
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.one_mul'
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.ite_and_rsum
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.ite_sum_sum_mul_right
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.ite_sum_sum_mul_left
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.perm4
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.perm4'
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.assoc_left
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.assoc_right
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.mul_assoc'
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.C_neg_mul
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.C_natCast_add_one
+#print axioms ThetaLaws.Congruent.GroupAlg.GA.instCommRingGA

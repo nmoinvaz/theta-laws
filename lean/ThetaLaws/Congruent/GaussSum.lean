@@ -220,7 +220,7 @@ theorem gauss_bar (hp : IsPrime p) (h3 : 3 ≤ p) (ψ : Ch p) (hS : rsum (fun x 
     grind
 
 /-- the square of a character -/
-def Ch.sq (ψ : Ch p) : Ch p where
+def _root_.ThetaLaws.Congruent.CharSum.Ch.sq (ψ : Ch p) : Ch p where
   f a := ψ.f a * ψ.f a
   mul a b := by rw [ψ.mul]; grind
   per a b h := by rw [ψ.per a b h]
@@ -260,7 +260,49 @@ theorem gauss_sq (hp : IsPrime p) (ψ : Ch p) (hS2 : rsum (fun x => ψ.f (x : Na
   · have hap : ¬ p ∣ z % p := fun h => hz (Nat.eq_zero_of_dvd_of_lt h (Nat.mod_lt _ p_pos))
     have hperm := rsum_mul_perm hp hap (fun y => ψ.f (y : Nat) * ψ.f ((z : Int) - (y : Nat)))
     have hzf : ψ.f (z : Nat) = ψ.f ((z % p : Nat) : Int) := by
-      apply ψ.per; simpa using (Ch.nat_cong (p := p) z).neg_dvd_helper
-    sorry
+      apply ψ.per
+      obtain ⟨k, hk⟩ := Ch.nat_cong (p := p) z
+      exact ⟨-k, by grind⟩
+    have h1 : ∀ x, x < p → ψ.f ((((z % p) * x) % p : Nat) : Int) * ψ.f ((z : Int) - ((((z % p) * x) % p : Nat) : Int)) =
+        (ψ.f ((z % p : Nat) : Int) * ψ.f ((z % p : Nat) : Int)) * (ψ.f (x : Nat) * ψ.f ((1 : Int) - (x : Nat))) := by
+      intro x _
+      have e1 : ψ.f ((((z % p) * x) % p : Nat) : Int) = ψ.f ((z % p : Nat) : Int) * ψ.f (x : Nat) := by
+        rw [← ψ.mul]; apply ψ.per
+        have := Ch.nat_cong (p := p) ((z % p) * x)
+        simpa using this
+      have e2 : ψ.f ((z : Int) - ((((z % p) * x) % p : Nat) : Int)) =
+          ψ.f ((z % p : Nat) : Int) * ψ.f ((1 : Int) - (x : Nat)) := by
+        rw [← ψ.mul]; apply ψ.per
+        exact reindex_cong rfl
+      rw [e1, e2]; grind
+    rw [rsum_congr h1] at hperm
+    rw [rsum_mul_left] at hperm
+    show rsum (fun x => ψ.f (x : Nat) * ψ.f ((z : Int) - (x : Nat))) p = _
+    rw [← hperm, hzf]
+    unfold jacobiSum
+    grind
 
 end ThetaLaws.Congruent.GaussSum
+
+#print axioms ThetaLaws.Congruent.GaussSum.p_pos
+#print axioms ThetaLaws.Congruent.GaussSum.rsum_co
+#print axioms ThetaLaws.Congruent.GaussSum.gauss
+#print axioms ThetaLaws.Congruent.GaussSum.gauss_co
+#print axioms ThetaLaws.Congruent.GaussSum.gauss_co'
+#print axioms ThetaLaws.Congruent.GaussSum.gauss_congr
+#print axioms ThetaLaws.Congruent.GaussSum.mod_unique
+#print axioms ThetaLaws.Congruent.GaussSum.gauss_mul_co
+#print axioms ThetaLaws.Congruent.GaussSum.C_mul_co
+#print axioms ThetaLaws.Congruent.GaussSum.Nel
+#print axioms ThetaLaws.Congruent.GaussSum.Nel_co
+#print axioms ThetaLaws.Congruent.GaussSum.Dd
+#print axioms ThetaLaws.Congruent.GaussSum.Dd_co
+#print axioms ThetaLaws.Congruent.GaussSum.Ch.f_zero
+#print axioms ThetaLaws.Congruent.GaussSum.Ch.neg_one
+#print axioms ThetaLaws.Congruent.GaussSum.sum_unit
+#print axioms ThetaLaws.Congruent.GaussSum.ch_unit_mul
+#print axioms ThetaLaws.Congruent.GaussSum.reindex_cong
+#print axioms ThetaLaws.Congruent.GaussSum.gauss_bar
+#print axioms ThetaLaws.Congruent.CharSum.Ch.sq
+#print axioms ThetaLaws.Congruent.GaussSum.jacobiSum
+#print axioms ThetaLaws.Congruent.GaussSum.gauss_sq

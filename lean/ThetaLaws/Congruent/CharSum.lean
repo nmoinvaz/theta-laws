@@ -266,3 +266,17 @@ theorem jac_sum (hp : IsPrime p) (h3 : 3 ≤ p) (ψ : Ch p) (hS : rsum (fun x =>
 end Ch
 
 end ThetaLaws.Congruent.CharSum
+
+#print axioms ThetaLaws.Congruent.CharSum.Ch.bar
+#print axioms ThetaLaws.Congruent.CharSum.mod_inj_add
+#print axioms ThetaLaws.Congruent.CharSum.rsum_shift_perm
+#print axioms ThetaLaws.Congruent.CharSum.rsum_mul_perm
+#print axioms ThetaLaws.Congruent.CharSum.mul_pow_inv
+#print axioms ThetaLaws.Congruent.CharSum.rsum_inv_perm
+#print axioms ThetaLaws.Congruent.CharSum.rsum_refl_perm
+#print axioms ThetaLaws.Congruent.CharSum.Ch.nat_cong
+#print axioms ThetaLaws.Congruent.CharSum.Ch.one
+#print axioms ThetaLaws.Congruent.CharSum.Ch.sum_zero
+#print axioms ThetaLaws.Congruent.CharSum.Ch.dvd_of_mod_one
+#print axioms ThetaLaws.Congruent.CharSum.Ch.jac_term
+#print axioms ThetaLaws.Congruent.CharSum.Ch.jac_sum

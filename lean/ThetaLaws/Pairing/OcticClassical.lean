@@ -83,5 +83,7 @@ theorem sigma_symbol_model {p : Nat} (hp : IsPrime p) (h16 : p % 16 = 9) (r : In
 
 end ThetaLaws.Pairing
 
+#print axioms ThetaLaws.Pairing.not_dvd_r
+#print axioms ThetaLaws.Pairing.sign_of_sq
 #print axioms ThetaLaws.Pairing.SymbolsAtP.model
 #print axioms ThetaLaws.Pairing.sigma_symbol_model

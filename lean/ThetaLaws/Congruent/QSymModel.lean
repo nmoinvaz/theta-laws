@@ -485,11 +485,42 @@ end QModel
 
 end ThetaLaws.Congruent
 
+#print axioms ThetaLaws.Congruent.QModel.dsm
+#print axioms ThetaLaws.Congruent.QModel.dsp
+#print axioms ThetaLaws.Congruent.QModel.dst
+#print axioms ThetaLaws.Congruent.QModel.dss
+#print axioms ThetaLaws.Congruent.QModel.dsa
+#print axioms ThetaLaws.Congruent.QModel.Setting.P
+#print axioms ThetaLaws.Congruent.QModel.Setting.iota
+#print axioms ThetaLaws.Congruent.QModel.Setting.phi
+#print axioms ThetaLaws.Congruent.QModel.p_ge
+#print axioms ThetaLaws.Congruent.QModel.sqn
+#print axioms ThetaLaws.Congruent.QModel.prime_sq_sum
+#print axioms ThetaLaws.Congruent.QModel.not_dvd_d
+#print axioms ThetaLaws.Congruent.QModel.iota_mul
+#print axioms ThetaLaws.Congruent.QModel.iota_sq
+#print axioms ThetaLaws.Congruent.QModel.phi_mul
+#print axioms ThetaLaws.Congruent.QModel.phi_pi
+#print axioms ThetaLaws.Congruent.QModel.phi_ofInt
+#print axioms ThetaLaws.Congruent.QModel.phi_pow
+#print axioms ThetaLaws.Congruent.QModel.unit_diff
 #print axioms ThetaLaws.Congruent.QModel.unit_inj
+#print axioms ThetaLaws.Congruent.QModel.four_roots
+#print axioms ThetaLaws.Congruent.QModel.Setting.m
+#print axioms ThetaLaws.Congruent.QModel.Setting.chi
+#print axioms ThetaLaws.Congruent.QModel.chi_zero
+#print axioms ThetaLaws.Congruent.QModel.z_four
 #print axioms ThetaLaws.Congruent.QModel.chi_spec
+#print axioms ThetaLaws.Congruent.QModel.dvd_phi_mul
+#print axioms ThetaLaws.Congruent.QModel.zero_mul'
+#print axioms ThetaLaws.Congruent.QModel.mul_zero'
 #print axioms ThetaLaws.Congruent.QModel.chi_mul
+#print axioms ThetaLaws.Congruent.QModel.norm_I_pow
+#print axioms ThetaLaws.Congruent.QModel.phi_I
+#print axioms ThetaLaws.Congruent.QModel.not_dvd_iota
 #print axioms ThetaLaws.Congruent.QModel.chi_I
 #print axioms ThetaLaws.Congruent.QModel.chi_rat
+#print axioms ThetaLaws.Congruent.QModel.pi_dvd_phi
 #print axioms ThetaLaws.Congruent.QModel.phi_dvd_iff
 #print axioms ThetaLaws.Congruent.QModel.chi_zero_iff
 #print axioms ThetaLaws.Congruent.QModel.chi_euler
@@ -499,4 +530,7 @@ end ThetaLaws.Congruent
 #print axioms ThetaLaws.Congruent.QSym.model_two_i
 #print axioms ThetaLaws.Congruent.QSym.model_odd
 #print axioms ThetaLaws.Congruent.QSym.model_even
+#print axioms ThetaLaws.Congruent.QModel.prime_of_bdd
+#print axioms ThetaLaws.Congruent.QModel.S5
+#print axioms ThetaLaws.Congruent.QModel.S13
 #print axioms ThetaLaws.Congruent.QModel.chi_values

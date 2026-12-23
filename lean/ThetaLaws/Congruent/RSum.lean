@@ -135,3 +135,19 @@ theorem rsum_perm (f : Nat → R) (g : Nat → Nat) (n : Nat) (hlt : ∀ x, x < 
 end
 
 end ThetaLaws.Congruent.RSum
+
+#print axioms ThetaLaws.Congruent.RSum.rsum
+#print axioms ThetaLaws.Congruent.RSum.rsum_zero
+#print axioms ThetaLaws.Congruent.RSum.rsum_succ
+#print axioms ThetaLaws.Congruent.RSum.rsum_congr
+#print axioms ThetaLaws.Congruent.RSum.rsum_add
+#print axioms ThetaLaws.Congruent.RSum.rsum_sub
+#print axioms ThetaLaws.Congruent.RSum.rsum_neg
+#print axioms ThetaLaws.Congruent.RSum.rsum_mul_left
+#print axioms ThetaLaws.Congruent.RSum.rsum_mul_right
+#print axioms ThetaLaws.Congruent.RSum.rsum_const_zero
+#print axioms ThetaLaws.Congruent.RSum.rsum_swap
+#print axioms ThetaLaws.Congruent.RSum.rsum_single
+#print axioms ThetaLaws.Congruent.RSum.rsum_ite_eq
+#print axioms ThetaLaws.Congruent.RSum.rsum_eq_foldr
+#print axioms ThetaLaws.Congruent.RSum.rsum_perm

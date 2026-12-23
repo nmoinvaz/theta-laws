@@ -88,3 +88,20 @@ theorem conj_ofInt (n : Int) : conj (ofInt n) = ofInt n := by
 end GI
 
 end ThetaLaws.Congruent
+
+#print axioms ThetaLaws.Congruent.GI.neg_re
+#print axioms ThetaLaws.Congruent.GI.neg_im
+#print axioms ThetaLaws.Congruent.GI.natCast_re
+#print axioms ThetaLaws.Congruent.GI.natCast_im
+#print axioms ThetaLaws.Congruent.GI.zero_re
+#print axioms ThetaLaws.Congruent.GI.zero_im
+#print axioms ThetaLaws.Congruent.GI.one_re
+#print axioms ThetaLaws.Congruent.GI.one_im
+#print axioms ThetaLaws.Congruent.GI.sqn'
+#print axioms ThetaLaws.Congruent.GI.eq_zero_of_norm
+#print axioms ThetaLaws.Congruent.GI.eq_zero_of_mul
+#print axioms ThetaLaws.Congruent.GI.conj_mul'
+#print axioms ThetaLaws.Congruent.GI.conj_add'
+#print axioms ThetaLaws.Congruent.GI.conj_conj
+#print axioms ThetaLaws.Congruent.GI.mul_conj
+#print axioms ThetaLaws.Congruent.GI.conj_ofInt

@@ -1,0 +1,7 @@
+Congruent.RSum  |  | leancheck: ThetaLaws.Congruent.RSum exit 0, peak 0 MB
+Congruent.GroupAlg  |  | leancheck: ThetaLaws.Congruent.GroupAlg exit 0, peak 516 MB
+Congruent.PowerSums  |  | leancheck: ThetaLaws.Congruent.PowerSums exit 0, peak 525 MB
+Congruent.GIRing  |  | leancheck: ThetaLaws.Congruent.GIRing exit 0, peak 519 MB
+Congruent.CharSum  |  | leancheck: ThetaLaws.Congruent.CharSum exit 0, peak 534 MB
+Congruent.GaussSum  |  | leancheck: ThetaLaws.Congruent.GaussSum exit 0, peak 0 MB
+Congruent.QuarticGauss  |  | leancheck: ThetaLaws.Congruent.QuarticGauss exit 0, peak 545 MB

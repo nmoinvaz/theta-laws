@@ -463,14 +463,37 @@ theorem modelC73neg_law12 :
 
 end ThetaLaws.Congruent.Law1112
 
+#print axioms ThetaLaws.Congruent.Law1112.isPrime_of_bdd
+#print axioms ThetaLaws.Congruent.Law1112.BaseC.be
+#print axioms ThetaLaws.Congruent.Law1112.BaseC.cast_of_dvd
+#print axioms ThetaLaws.Congruent.Law1112.BaseC.prime_odd
+#print axioms ThetaLaws.Congruent.Law1112.BaseC.pred_eq
+#print axioms ThetaLaws.Congruent.Law1112.BaseC.half_eq
 #print axioms ThetaLaws.Congruent.Law1112.BaseC.fer2
+#print axioms ThetaLaws.Congruent.Law1112.isPrime_three
+#print axioms ThetaLaws.Congruent.Law1112.leg_three
 #print axioms ThetaLaws.Congruent.Law1112.BaseC.eu3
+#print axioms ThetaLaws.Congruent.Law1112.BaseC.jac_euler_R
+#print axioms ThetaLaws.Congruent.Law1112.BaseC.hprime
 #print axioms ThetaLaws.Congruent.Law1112.BaseC.ht6
+#print axioms ThetaLaws.Congruent.Law1112.BaseC.neg_one_pow_six
 #print axioms ThetaLaws.Congruent.Law1112.BaseC.be_sq
+#print axioms ThetaLaws.Congruent.Law1112.BaseC.om_cube
+#print axioms ThetaLaws.Congruent.Law1112.BaseC.cube_roots
+#print axioms ThetaLaws.Congruent.Law1112.BaseC.pow_cube
 #print axioms ThetaLaws.Congruent.Law1112.BaseC.exists_e3
+#print axioms ThetaLaws.Congruent.Law1112.BaseC.zeta
+#print axioms ThetaLaws.Congruent.Law1112.BaseC.zeta8
+#print axioms ThetaLaws.Congruent.Law1112.BaseC.zeta9
+#print axioms ThetaLaws.Congruent.Law1112.BaseC.fourth_roots
 #print axioms ThetaLaws.Congruent.Law1112.BaseC.exists_j12
 #print axioms ThetaLaws.Congruent.Law1112.BaseC.iota_cases
 #print axioms ThetaLaws.Congruent.Law1112.BaseC.toBase
+#print axioms ThetaLaws.Congruent.Law1112.BaseC.two_six
+#print axioms ThetaLaws.Congruent.Law1112.BaseC.two_euler
+#print axioms ThetaLaws.Congruent.Law1112.BaseC.sq_sq
+#print axioms ThetaLaws.Congruent.Law1112.BaseC.w_eq
+#print axioms ThetaLaws.Congruent.Law1112.BaseC.sign_jac
 #print axioms ThetaLaws.Congruent.Law1112.BaseC.law11_classical
 #print axioms ThetaLaws.Congruent.Law1112.BaseC.law12_classical
 #print axioms ThetaLaws.Congruent.Law1112.BaseC.law11_page_classical

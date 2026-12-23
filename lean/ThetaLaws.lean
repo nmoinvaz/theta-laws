@@ -15,6 +15,7 @@ import ThetaLaws.TwoAdic.Laws108Det
 import ThetaLaws.TwoAdic.Laws108Lap
 import ThetaLaws.Ternary
 import ThetaLaws.Ternary.JacobiLaws
+import ThetaLaws.Ternary.BiquadraticNeg3
 import ThetaLaws.Ternary.Inert256K
 import ThetaLaws.Ternary.Inert256Data
 import ThetaLaws.Ternary.Inert259B
@@ -86,6 +87,11 @@ import ThetaLaws.Congruent.QSymModel
 import ThetaLaws.Congruent.Law16Classical
 import ThetaLaws.Congruent.RSum
 import ThetaLaws.Congruent.GroupAlg
+import ThetaLaws.Congruent.PowerSums
+import ThetaLaws.Congruent.GIRing
+import ThetaLaws.Congruent.CharSum
+import ThetaLaws.Congruent.GaussSum
+import ThetaLaws.Congruent.QuarticGauss
 import ThetaLaws.Sqrt2
 import ThetaLaws.Sqrt2.Law174
 import ThetaLaws.Sqrt2.Law175

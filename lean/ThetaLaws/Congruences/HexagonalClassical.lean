@@ -143,6 +143,8 @@ theorem law46_classical {R : Type} [Field R] [IsCharP R 0] {p : Nat} (hp : IsPri
 
 end ThetaLaws.Congruences.Hexagonal
 
+#print axioms ThetaLaws.Congruences.Hexagonal.isPrime_three'
+#print axioms ThetaLaws.Congruences.Hexagonal.leg_two_three
 #print axioms ThetaLaws.Congruences.Hexagonal.leg_three_eq
 #print axioms ThetaLaws.Congruences.Hexagonal.euler2
 #print axioms ThetaLaws.Congruences.Hexagonal.euler3

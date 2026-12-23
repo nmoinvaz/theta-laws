@@ -185,3 +185,17 @@ theorem exists_nonresidue {p : Nat} (hp : IsPrime p) (hodd : p % 2 = 1) :
   omega
 
 end ThetaLaws.Congruent
+
+#print axioms ThetaLaws.Congruent.ff
+#print axioms ThetaLaws.Congruent.ff_zero_succ
+#print axioms ThetaLaws.Congruent.ff_diff
+#print axioms ThetaLaws.Congruent.hockey
+#print axioms ThetaLaws.Congruent.rsum_dvd
+#print axioms ThetaLaws.Congruent.rsum_shift
+#print axioms ThetaLaws.Congruent.p_dvd_ff
+#print axioms ThetaLaws.Congruent.ff_sum_dvd
+#print axioms ThetaLaws.Congruent.monomial_ff
+#print axioms ThetaLaws.Congruent.power_sum
+#print axioms ThetaLaws.Congruent.beta_sum
+#print axioms ThetaLaws.Congruent.rsum_nonzero
+#print axioms ThetaLaws.Congruent.exists_nonresidue

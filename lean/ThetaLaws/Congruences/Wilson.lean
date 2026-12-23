@@ -209,8 +209,16 @@ theorem wilson_half {p : Nat} (hp : IsPrime p) (hodd : p % 2 = 1) :
 
 end ThetaLaws.Congruences
 
+#print axioms ThetaLaws.Congruences.prodL_append
+#print axioms ThetaLaws.Congruences.prodL_cons_erase
+#print axioms ThetaLaws.Congruences.mul_mod_one
+#print axioms ThetaLaws.Congruences.cancel_mod
 #print axioms ThetaLaws.Congruences.prodL_pairs
+#print axioms ThetaLaws.Congruences.mul_pow_pred
 #print axioms ThetaLaws.Congruences.inv_exists
+#print axioms ThetaLaws.Congruences.sq_one_mod
+#print axioms ThetaLaws.Congruences.fac_eq_prodL
+#print axioms ThetaLaws.Congruences.range_split
 #print axioms ThetaLaws.Congruences.wilson_nat
 #print axioms ThetaLaws.Congruences.wilson
 #print axioms ThetaLaws.Congruences.wilson_half
