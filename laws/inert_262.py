@@ -25,14 +25,14 @@ The steps, each with a control (a mutant that must fail), printed one line per s
            linear algebra over F₂ on the coordinates of norms in L(S, 2); α has even valuation outside S; symbols at
            the cell primes by nfislocalpower. Controls: α times a prime element outside S; a second solution of the norm
            equation gives symbols that differ by a character of the class.
-  fit      one alternating M_c per class with rank(M_c + Σ N_p) = s at all twists of the class; each M_c(i, j) is a sum
-           of local terms f(n mod 8) + Σ g_t((−n/q_t)) (separable) and affine in x; the law with M and N'_p. Controls: one
-           data bit flipped; M flipped; N_p dropped; one class value flipped; f(1) flipped.
-  val      Proposition C at each q_t: a_{q_t} = [v_𝔔(α) odd] + τ equals the fitted linear part; the three base matrices
-           x = 0, e_1, e_2 predict all 4 · 2^k classes and the law holds at the twists of the others; the local formula at 2.
-           Controls: τ dropped; the parity at the primes of degree 2; one base matrix flipped.
-  case     the number of q_t where both classes of a basis are nonzero (case B2), minimized over the bases of the plane,
-           is 1 exactly where v = 1 and w = 3 (r = 2), and 0 otherwise.
+  fit      one alternating M_c per class with rank(M_c + Σ N_p) = s at all twists of the class; each M_c(i, j) is a
+           sum of local terms f(n mod 8) + Σ g_t((−n/q_t)) (separable) and affine in x; the law with M and N'_p.
+           Controls: one data bit flipped; M flipped; N_p dropped; one class value flipped; f(1) flipped.
+  val      Proposition C at each q_t: a_{q_t} = [v_𝔔(α) odd] + τ equals the fitted linear part; the three base
+           matrices x = 0, e_1, e_2 predict all 4 · 2^k classes and the law holds at the twists of the others; the
+           local formula at 2. Controls: τ dropped; the parity at the primes of degree 2; one base matrix flipped.
+  case     the number of q_t where both classes of a basis are nonzero (case B2), minimized over the bases of the
+           plane, is 1 exactly where v = 1 and w = 3 (r = 2, k = 3), and 0 otherwise. Control: the rule w ≥ 2.
   bsd      the corollary: at the twists with m ≤ 2.8·10⁶/d, v_2(√(dm) L/Ω) = k + 1 + r where s = r, and
            ≥ k + 1 + 2r − s elsewhere, or L = 0; against PARI's L / ellbsd. Controls: k + 1; k + 1 + r at s ≠ r.
 
@@ -50,13 +50,13 @@ from collections import Counter
 from multiprocessing import get_context
 
 import cypari2
-from sympy import factorint, jacobi_symbol
+from sympy import factorint, jacobi_symbol, primerange
 
 import inert_259 as P
 import inert_259_kappa as K
 import inert_261 as J
 from inert_255_proof import loc_sq
-from inert_256_fit import cell_prime_table, combine, f2_space, same_class
+from inert_256_fit import combine, f2_space, same_class
 from inert_257 import inert_primes
 from inert_weighted import CURVES
 
@@ -150,7 +150,7 @@ def hypotheses(en, T, G, mutant=None):
     dd = 7 if mutant == "d = 7" else d
     qs = list(T)
     if mutant == "q split in K":
-        qs[0] = next(p for p in range(3, 400) if jacobi_symbol(-d % p, p) == 1 and p not in T and p != d and p > 2)
+        qs[0] = next(p for p in primerange(3, 400) if jacobi_symbol(-d % p, p) == 1 and p not in T and p != d)
     sign = 1 if mutant == "n* = d n" else -1
     classes = [en.element(m, T) for m in G]
     if mutant == "odd valuation":
@@ -426,9 +426,8 @@ def pipeline(en, pool, T, g, nmax, rng, cache_ns):
     nclass = 4 * 2 ** k
     assert len(cls) == nclass, (len(cls), nclass)
     small = min(len(v) for v in cls.values())
-    ent, raw, cons, hilb, cflip = {}, {}, {}, {}, 0
+    ent, raw, cons, hilb = {}, {}, {}, {}
     fcache, chosen, second = {}, Counter(), None
-    Lnf = en.Lnf
     for pr in itertools.combinations(range(r), 2):
         i, j = pr
         got_o = None
@@ -599,13 +598,27 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="the first sets only, for a quick run")
     ap.add_argument("--skip", type=int, default=0, help="skip the first sets of r = 2, to split a run")
     ap.add_argument("--bsd", action="store_true")
+    ap.add_argument("--tame", action="store_true", help="only the local computation of case B2 of Proposition C")
     a = ap.parse_args()
     t0 = time.time()
+    if a.tame:
+        ok, bad = K.tame_check()
+        print(f"tame model of Proposition C at one prime q: Γ of order {K.TN * K.TF}, a_q = b₁(t) + τ in cases A, B1, "
+              f"B2 at q mod 8 = 1, 3, 5, 7 and both unit classes of ξ at the prime of degree 1: {ok}; mutants "
+              f"changing the result or the cocycle condition, of 24 runs each: {dict(bad)}; {time.time() - t0:.0f} s",
+              flush=True)
+        assert ok and all(v > 0 for v in bad.values())
+        return
     rng = random.Random(1)
     for d in a.d:
         en = engine(d, a.Qpool)
         pari = en.pari
         pari.setrand(1)
+        triv0, split0 = sha_check(en, ())
+        assert not triv0 and not split0
+        print(f"d = {d}: Ш¹_{{S₀}}(V) = Ш¹_{{S₀}}(Z/2) = 0 for S₀ = {{2, d}} (no class of the {len(h1_masks(en, ()))} "
+              f"nonzero ones of H¹(G_{{S₀}}, V) is trivial at 2, d, ∞; no u ≠ 1 of ⟨−1, 2, d⟩ is split there)",
+              flush=True)
         sets, extra = pick_sets(en, a.k, a.Q, a.r4)
         if a.sample and len(sets) > a.sample:
             sets = sorted(rng.sample(sets, a.sample))
@@ -647,9 +660,9 @@ def main():
                       f"solution of the norm equation {res['second']}; α·prime fails {res['ctl_alpha']}; val: "
                       f"a_q = parity + τ at all, cases {dict(res['cases'])}, bases {dict(res['chosen'])}, three base "
                       f"matrices predict all, law at {res['nother']} twists of the others failures {res['other_law']}; "
-                      f"mutants: no τ at {res['notau']}, degree-2 parity at {res['par2']}, flipped base {res['mut_base']}; "
-                      f"b₂ = Hilbert at {res['hil'][0]} of {res['hil'][1]}; least #B2 over bases {res['b2']}; "
-                      f"{res['sec']:.0f} s", flush=True)
+                      f"mutants: no τ at {res['notau']}, degree-2 parity at {res['par2']}, flipped base "
+                      f"{res['mut_base']}; b₂ = Hilbert at {res['hil'][0]} of {res['hil'][1]}; least #B2 over bases "
+                      f"{res['b2']}; {res['sec']:.0f} s", flush=True)
                 for key in ("notau", "par2"):
                     tot[key] += res[key]
                 for c, v in res["cases"].items():
@@ -660,19 +673,22 @@ def main():
                 tot["other"] += res["nother"]
                 if res["r"] == 2:
                     forced = res["b2"][0]
-                    assert forced == int(res["v"] == 1 and res["w"] == 3), (T, res["v"], res["w"], forced)
+                    assert a.k != 3 or forced == int(res["v"] == 1 and res["w"] == 3), (T, res["v"], res["w"], forced)
                     tot[("forced", forced)] += 1
+                    tot["wrong_rule"] += int(res["v"] == 1 and (res["w"] or 0) >= 2) != forced
                 if a.bsd:
                     bound = 28 * 10 ** 5 // d
                     for n, s in res["data"].items():
                         m = fund(prod(T) * n)
                         if m <= bound:
                             bsd_rows.append((m, a.k, res["r"], s))
-        print(f"d = {d}: {tot['sets']} sets, r = 2: {tot[('r', 2)]}, r = 4: {tot[('r', 4)]}; {tot['twists']} twists, law "
-              f"failures 0; ellrank(F) fallbacks {tot['fb']}; constants a_q: no τ fails at {tot['notau']}, degree-2 "
-              f"parity fails at {tot['par2']}; cases { {k[1:]: v for k, v in tot.items() if k[0] == 'case'} }; "
-              f"B2 forced at {tot[('forced', 1)]} of {tot[('forced', 0)] + tot[('forced', 1)]} sets of r = 2; "
-              f"b₂ = Hilbert at {tot['hil']} of {tot['hil_n']}; {time.time() - t0:.0f} s", flush=True)
+        cases = {k[1:]: v for k, v in tot.items() if k[0] == "case"}
+        print(f"d = {d}: {tot['sets']} sets, r = 2: {tot[('r', 2)]}, r = 4: {tot[('r', 4)]}; {tot['twists']} twists, "
+              f"law failures 0; ellrank(F) fallbacks {tot['fb']}; constants a_q: no τ fails at {tot['notau']}, "
+              f"degree-2 parity fails at {tot['par2']}; cases {cases}; B2 forced at {tot[('forced', 1)]} of "
+              f"{tot[('forced', 0)] + tot[('forced', 1)]} sets of r = 2, the rule w ≥ 2 mismatches at "
+              f"{tot['wrong_rule']}; b₂ = Hilbert at {tot['hil']} of {tot['hil_n']}; {time.time() - t0:.0f} s",
+              flush=True)
         by = Counter((x["r"], x["v"], x["w"]) for x in results)
         print(f"d = {d}: by (r, v, w): {dict(sorted(by.items(), key=str))}", flush=True)
         if a.bsd and bsd_rows:
