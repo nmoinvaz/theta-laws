@@ -139,6 +139,13 @@ import ThetaLaws.Gaussian
 import ThetaLaws.AtkinLehner
 import ThetaLaws.AtkinLehnerPair
 import ThetaLaws.AtkinLehnerJacobi
+import ThetaLaws.Ternary.Twists45Proved
+import ThetaLaws.Ternary.Inert256Euler
+import ThetaLaws.Weights.PAdicClassical
+import ThetaLaws.Congruences.TheoremCWilson
+import ThetaLaws.Congruent.Law7Model
+import ThetaLaws.Congruent.Law16Quartic
+import ThetaLaws.Pairing.Law82Proved
 
 /-!
 # The finite arithmetic behind law (19)

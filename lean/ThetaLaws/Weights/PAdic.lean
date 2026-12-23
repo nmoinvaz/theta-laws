@@ -369,7 +369,7 @@ theorem one_pow' (n : Nat) : (1 : α) ^ n = 1 := by
   | succ n ih => rw [Semiring.pow_succ, ih]; grind
 
 /-- the common part of `B`: with Euler's criterion `c_p^h ≡ (c_p/p)` and `2^h ≡ (2/p)`, `h = (p-1)/2`, as
-hypotheses, `c_p^h 2^{-h} (c_p/p) ≡ (2/p)` -/
+hypotheses, `c_p^h 2^{-h} (c_p/p) ≡ (2/p)`; `B_one_mod_four_proved` of `PAdicClassical.lean` proves both criteria -/
 theorem B_core {b : α} (cp lc l2 h2 : α) (h : Nat) (hlc : lc * lc = 1) (hl2 : l2 * l2 = 1) (h2inv : 2 * h2 = 1)
     (hEc : Dv b 1 (cp ^ h - lc)) (hE2 : Dv b 1 (2 ^ h - l2)) :
     Dv b 1 (cp ^ h * h2 ^ h * lc - l2) := by

@@ -238,7 +238,7 @@ theorem leg7_sign {p : Nat} (h7 : p % 7 ≠ 0) : IsSign (leg7 p) := by
 `7^{m+1} Z² ≡ 2^{6m+3} L (mod p)` with `L = Λ(p)` (or `Λ(2p)`). Then `Z² ≡ (p/7)(-7)^m L (mod p)`, the second line
 of (45): `2^{6m+3} = (2^{(p-1)/2})³ ≡ (2/p) = -(-1)^m` and `7^{m+1} 7^m = 7^{(p-1)/2} ≡ -(p/7)`.
 
-`h48` is (48) at this `p`: proved at split `p` in `weights-p-adic.md`, citing Hida–Tilouine and Betina–Hsieh, and
+`Reciprocity7` and `SecondSupplement` are proved in `Twists45Proved.lean` (`step5_proved`). `h48` is (48) at this `p`: proved at split `p` in `weights-p-adic.md`, citing Hida–Tilouine and Betina–Hsieh, and
 open at inert `p`. The period algebra that turns (48) into `h48` is not formalized.
 Weaker: `Z` and `L` are integers standing for their residues mod `p`. -/
 theorem step5 (hQR : Reciprocity7) (hS : SecondSupplement) {p : Nat} (hp : IsPrime p) (h4 : p % 4 = 3)

@@ -169,7 +169,7 @@ weights-p-adic.md, with `apinv = (χ_E(π) a)^{-1}`), `λ_𝔭(2ϑ)² = 1` and `
 
 `-(-1/p) R_k²/(4 χ_E(π) a) ≡ (-1/p) (π̄/π) L(φ, 1)²/c_E² (mod p𝔇)`.
 
-Weaker than the page: the values are elements of `A`, and `wilson_half` is taken in `A`. -/
+Weaker than the page: the values are elements of `A`, and `wilson_half` is taken in `A`; `corollaryQ_sq_proved` of `TheoremCWilson.lean` proves it from `p ∈ I`. -/
 theorem corollaryQ_sq (I : A → Prop) (hI : Ideal I) (k : Nat) (Ωp cinv h2 R L lam epsInv apinv pi pibar piinv : A)
     (theoremC : I ((-1) ^ k * (fac k : A) * Ωp ^ k * R * h2 - lam * epsInv * L * cinv))
     (wilson_half : I ((fac k : A) * (fac k : A) + (-1) ^ k))

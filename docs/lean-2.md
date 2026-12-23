@@ -74,6 +74,41 @@ The $`\omega`$-coordinate gives $`3 \mid n + e(3)`$ (`n_plus_e`), that is $`\chi
 
 PropQSign.lean does not import [PropQ.lean](../lean/ThetaLaws/Congruences/PropQ.lean). The three lemmas are restated in PropQSign.lean with the hypotheses replaced by proofs, so that they build without [Quartic.lean](../lean/ThetaLaws/Congruences/Quartic.lean), which PropQ imports and whose check is large; Lean does not join them to the PropQ versions.
 
+## Classical inputs in the law tables
+
+[lean.md](lean.md#classical-inputs) and this page prove Euler's criterion, the Legendre and Jacobi symbols, reciprocity, the second supplement, Wilson's theorem, the quartic and cubic symbols and the twelfth-power symbol. The theorems below take those results from the repo instead of a hypothesis. Each file ends with `#print axioms` for each theorem; none uses `sorryAx`, `native_decide` or an axiom beyond `propext`, `Classical.choice` and `Quot.sound`.
+
+| Row | File | Theorem | Classical input now proved | Left |
+|---|---|---|---|---|
+| (45), Step 5 | [Twists45Proved.lean](../lean/ThetaLaws/Ternary/Twists45Proved.lean) | `step5_proved`, from `reciprocity7`, `leg_seven` | quadratic reciprocity at 7 with Euler's criterion (`Reciprocity7`), the second supplement (`SecondSupplement`) | `h48`, the congruence (48) at $`p`$ |
+| (48), (49) at split $`p`$ | [PAdicClassical.lean](../lean/ThetaLaws/Weights/PAdicClassical.lean) | `B_one_mod_four_proved`, `B_three_mod_four_proved` | Euler's criterion for $`c_p`$ and for 2, and the second supplement, with $`(c_p/p)`$ and $`(2/p)`$ the Legendre symbols | Tate's constants, (4.13) of Betina–Hsieh, the sign of the Gauss sum; $`b \mid p`$ and $`p \nmid c_p`$ |
+| (52)–(63) | [TheoremCWilson.lean](../lean/ThetaLaws/Congruences/TheoremCWilson.lean) | `corollaryQ_sq_proved`, `wilson_half_ideal` | Wilson's theorem, as $`((p-1)/2)!^2 + (-1)^{(p-1)/2} \in I`$ | $`p \in I`$ (the ideal is $`p\mathfrak D`$), the other hypotheses of `corollaryQ_sq` |
+| (7), two primes | [Law7Model.lean](../lean/ThetaLaws/Congruent/Law7Model.lean) | `sign_two_model`, `sign_two_wsym` | the Jacobi symbol, and the quadratic symbol mod $`\pi_p`$ (`WSym.model`) with its multiplicativity and its value on rational integers | $`\pi_p`$ of prime norm $`p \equiv 1 \pmod 4`$ |
+| (16), Step 6 | [Law16Quartic.lean](../lean/ThetaLaws/Congruent/Law16Quartic.lean) | `law16_step6_quartic` | $`(i/\pi_n)_4\,(i/\pi_p)_4 = i^{(np-1)/4}`$ from `QSym.model`, so $`(i/\pi_N)_4 = (i/\pi_n)_4\, i^m`$ | $`\pi_n`$, $`\pi_p`$ of prime norm; for composite $`n`$ the symbol is the product over its prime factors by definition |
+| (256), Step 7 | [Inert256Euler.lean](../lean/ThetaLaws/Ternary/Inert256Euler.lean) | `euler_eq_one_iff`, `euler_of_sq` | Inert256.lean's Euler symbol is `leg`, and a square has symbol 1 | that symbol 1 gives a square is not proved |
+| (82) | [Law82Proved.lean](../lean/ThetaLaws/Pairing/Law82Proved.lean) | `law82_proved`, `theta_eq_proved` | Euler's criterion and the octic symbol: `SymbolsAtP` is built by `SymbolsAtP.model` from the roots $`r_{\mathrm I}`$, $`r_{\mathrm{II}}`$ | Hilbert reciprocity in $`L`$ and $`L'`$ (`ReciprocityL`), Fisher's formula and the rest of `Inputs82`; primality of $`p`$ |
+
+**Theorems that were already stated at the model.** These rows needed only a new last cell:
+
+| Row | Theorem |
+|---|---|
+| (2) | `law2_symbol_model`, `law2_multiplier_model` of [JacobiLaws.lean](../lean/ThetaLaws/Congruent/JacobiLaws.lean) |
+| (3), odd line and even line | `law3_odd_symbol_model`, `law3_even_f_model` of [SymbolModels.lean](../lean/ThetaLaws/Congruent/SymbolModels.lean); `law3_even_symbol_model`, `law3_even_multiplier_model` |
+| (3) $`\Leftrightarrow`$ (4) | `QSym.model_two_supp`, `model_one_sub_i_four`, `model_two_i`, `model_odd`, `model_even` of [QSymModel.lean](../lean/ThetaLaws/Congruent/QSymModel.lean) |
+| (8) | `law8_multiplier_model`, `law8_half_model` |
+| (9), (10) phases | `phase_f_model` of [WSymModel.lean](../lean/ThetaLaws/Congruent/WSymModel.lean) |
+| (9), (10) third lines | `third_lines_sext` ([SexticTwo.lean](../lean/ThetaLaws/Congruent/SexticTwo.lean)) |
+| (11), (12) | `law11_eps`, `law12_eps` ([Law1112Cubic.lean](../lean/ThetaLaws/Congruent/Law1112Cubic.lean)): Euler's criteria, Wilson and $`(2/q)_3 = q/q^*`$ |
+| (16), Step 3 | `law16_dn_model` |
+| (16), Step 6 | `law16_constants_leg` ([Law16Classical.lean](../lean/ThetaLaws/Congruent/Law16Classical.lean)) |
+| (46) | `law46_classical` ([HexagonalClassical.lean](../lean/ThetaLaws/Congruences/HexagonalClassical.lean)) |
+| (157) | `law157_q_symbol_model` and the others of [Sqrt2/JacobiLaws.lean](../lean/ThetaLaws/Sqrt2/JacobiLaws.lean) |
+| (185), (24), (25) | `twist_f_model`, `twist_sign_model`, `cross_sym_model` |
+| (188)–(197) | `lemmaM3_prime` ([QuarticLinesClassical.lean](../lean/ThetaLaws/Congruences/QuarticLinesClassical.lean)) |
+| (220) | `quartic_eq_model`, `law220_model` ([AtkinLehnerJacobi.lean](../lean/ThetaLaws/AtkinLehnerJacobi.lean)): `Jacobi` and Euler's criterion |
+
+**Why some inputs stay.** `Inert256.lean` and every file that imports `Inert255` or `Inert256` were not built. `Inert256.lean` writes its class function with the Euler symbol $`a^{(q-1)/2} \bmod q`$, so Lean takes no hypothesis on a square there; the page's step from symbol 1 to "a square mod $`q`$" would need the number of roots of $`z^{(q-1)/2} = 1`$, which the repo does not prove. In (82) the symbols $`(\sigma/\mathfrak P)`$ come from a root $`r^4 \equiv -2 \pmod p`$, which the page takes from the degree-1 prime $`\mathfrak P`$.
+
 ## Files
 
 Each file was checked with `leancheck.sh` after `--build` of its imports. The monitor samples once a second, so a time of 1 s or 2 s means under that, and a peak of 0 MB means the run ended before the first sample.
@@ -97,7 +132,16 @@ Each file was checked with `leancheck.sh` after `--build` of its imports. The mo
 | SymbolModelsFree.lean | 1 s | not sampled |
 | PropQSign.lean | 2 s | 547 MB |
 | Cubic1315Stick.lean | 1 s | not sampled |
+| Twists45Proved.lean | 1 s | not sampled |
+| PAdicClassical.lean | 1 s | not sampled |
+| TheoremCWilson.lean | 1 s | not sampled |
+| Law7Model.lean | 2 s | 1,083 MB |
+| Law16Quartic.lean | 2 s | 1,350 MB |
+| Inert256Euler.lean | 1 s | not sampled |
+| Law82Proved.lean | 1 s | not sampled |
 
 ## Not proved
 
 Cubic reciprocity is proved for two primary primes of prime norm, and the supplement at 3 for every primary prime. The case of a rational prime $`q \equiv 2 \pmod 3`$, inert in $`\mathbb Z[\omega]`$ and of norm $`q^2`$, is not. The Euler congruence of the twelfth-power symbol $`e = (2/\mathfrak P_0)_{12}^2`$, `heq` of `third_lines_proved`, is proved in [SexticTwo.lean](../lean/ThetaLaws/Congruent/SexticTwo.lean) (`third_lines_sext`); $`q = u q^*`$ with $`u`$ a cube root of 1 and $`q^* \equiv 1 \pmod 2`$ stays a hypothesis. Of (15), only `step4b` is proved: the other steps of `Hyp15` are as in [lean.md](lean.md). Of Lemma J, the sign is proved; $`\lvert J \rvert^2 = p`$, $`\pi \mid J`$, $`g(\chi)^2 = J\, g(\rho)`$, Gauss's sign and the Tate and tame inputs of Lemma P stay hypotheses of [PropQ.lean](../lean/ThetaLaws/Congruences/PropQ.lean) and of `lemmaP_split_proved` and `lemmaP_inert_proved`. PropQSign.lean is not joined to PropQ.lean.
+
+The rows of [Classical inputs in the law tables](#classical-inputs-in-the-law-tables) leave these open. That the Euler symbol 1 gives a square mod $`q`$ (the page of (256)) is not proved. Hilbert reciprocity in $`L`$ and $`L'`$ stays a hypothesis of (82). (48) of (45), Tate's constants and Betina–Hsieh's (4.13) stay hypotheses. `Law82Proved.lean` needs `lake build ThetaLaws.Pairing.Law82` first, which took about 8 minutes and a peak of 3.9 GB because of `Check82.lean`.
