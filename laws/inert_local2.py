@@ -160,13 +160,21 @@ def group_info(en, T):
     return dict(G=G, r=len(G), v=law["v"], a=law["a"])
 
 
+def det_field(en, T, tab, e, fcache):
+    """Q.field with the PARI generator reset, so that the bnfinit relations, hence the α found, do not depend on the
+    calls made before"""
+    if e not in fcache:
+        en.pari.setrand(1000 + e)
+    return Q.field(en, T, tab, e, fcache)
+
+
 def entry_basis(en, T, tab, engm, fcache, i, j, only_trivial=True):
     """the first admissible (e, x, field, α) for the entry; ξ trivial at 2 first (K.options)"""
     pari = en.pari
     for e, x in K.options(tab, 1 << i, 1 << j):
         if only_trivial and not tab[e][1][0]:
             break
-        fld = Q.field(en, T, tab, e, fcache)
+        fld = det_field(en, T, tab, e, fcache)
         sol = Q.norm_solutions(en, T, fld, engm[x])
         if sol is not None:
             part, kern = sol
@@ -278,7 +286,7 @@ def stretch_set(en, T, tab, engm, fcache, data, primes, label, c0, c2):
     pari, d = en.pari, en.d
     rows = []
     for e, x in K.options(tab, 1, 2):
-        fld = Q.field(en, T, tab, e, fcache)
+        fld = det_field(en, T, tab, e, fcache)
         sol = Q.norm_solutions(en, T, fld, engm[x])
         if sol is None:
             rows.append(("no alpha", int(tab[e][1][0]), int(tab[x][1][0])))

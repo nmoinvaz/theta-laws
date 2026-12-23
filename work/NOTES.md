@@ -15,3 +15,4 @@
 - 04:16:36 wrote proofs/inert-local2.md draft (RESULTS_PLACEHOLDER to fill from work/local2/results.txt); next: review_262.md, edit proofs/inert-262.md, copy results to results/inert_local2.txt, REPORT
 - 04:18:26 edited proofs/inert-262.md (MR removed, Lemma1 inflation, Lemma2 remark, local formula at 2 proved ref, BF Cor2 for finiteness, vacuity note, every-k corollary), laws/inert_262.py (assert ctl or cs or len(T)<3). TODO: results file local2, fill md results, review_262.md, REPORT
 - 04:23:17 rerunning run_all with final script (alphas totals); results will be copied to results/inert_local2.txt
+- 04:31:13 added det_field (setrand) to local2 for reproducibility; rerunning run_all (3rd time)
