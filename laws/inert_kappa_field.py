@@ -9,8 +9,7 @@ are computable at q:
   L_i, L4_i  [β_i nonsquare], [β_i not a 4th power] at the primes 𝔮_1, 𝔮_2 of L over q (degrees 1, 2), for a basis β_i
            of L(S_0, 2), S_0 = {2, d}: Frobenius of q in the Kummer extension L̃(√L(S_0, 2)) and its quartic layer
   F_i, F4_i  the same at the four primes of F = L(√ξ_E) over q, in the order (aligned of degree 1, other of degree 1,
-           aligned of degree 2, other of degree 2), for a basis of F(S_0, 2); at q ≡ 3 mod 4 there is no alignment
-           (and the bits at the pair are only used through their sum)
+           aligned of degree 2, other of degree 2) as in inert_kappa.py, for a basis of F(S_0, 2)
   Rd_i@k, Rs_i@k, R2_i  for the normalized generator of the i-th prime: its Legendre symbol at the k-th prime of F
            over d, its sign at the k-th real place, and the 2-adic symbol ℓ_2(·) of the formula (it depends on q mod 8):
            the Frobenius of the prime in the ray class field of F of conductor 8d∞ as far as the formula uses it
@@ -19,8 +18,8 @@ are computable at q:
            up to squares, so a function of the prime)
   spin     (π_q / 𝔮_2), π_q a generator of 𝔮_1 (L has class number 1), and the same with π_q replaced by π_q ε^{χ(π_q)}
            for the characters χ of L^× (Hilbert symbols at the primes over 2 and d) with χ(ε) = 1, χ(−1) = 0, which
-           fix the generator up to squares: the spin of FIMR for the cyclic cubic L̃/K, as 𝔮_1 L̃ = 𝔓_1 is inert and
-           its conjugates under the 3-cycle are the two primes of L̃ over 𝔮_2
+           fix the generator up to squares: the shape of the spin of FIMR for the cyclic cubic L̃/K: 𝔮_1 L̃ is a prime
+           and its conjugates under the 3-cycle lie over 𝔮_2
 
 Parts:
   scan   κ and the bits at every eligible q in [QLO, QHI]; one line per q to --dump
@@ -30,9 +29,9 @@ Parts:
          correlation with κ and of the χ² of κ against the set
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part scan --d 11
-       --qlo 1 --qhi 3000000 --dump work/field_11.txt [--workers 4]
-       uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part test --d 11 19 43 67 163
-       --dump work/field
+       --qlo 1 --qhi 3000000 --dump PREFIX_11.txt [--workers 3]
+       uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part test --d 11
+       --dump PREFIX            (reads PREFIX_11.txt, written by the scan)
 """
 
 import argparse
