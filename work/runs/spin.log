@@ -1,0 +1,1 @@
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part spin --d 43 --qlo 1 --qhi 500000 --workers 3 --dump 'SPIN_{d}_a.json'

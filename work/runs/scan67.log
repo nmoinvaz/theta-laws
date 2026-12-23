@@ -1,0 +1,19 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+d = 67, inert q in [1, 3000000]: 108475; with P_E ∈ 2E(F_q): 54298 (50.1%); κ = 1 at 27122 (49.95%), κ = 0 at 27176; ξ_E trivial at 2 at 0; alignment undefined at 0 (all q ≡ 3 mod 4: True); mean time per q 19.4 ms; wall 533 s on 2 workers
+  terms, share of 1: ℓ_2 0.376, [α < 0] 0.499, symbols at q 0.503, [H ∉ 2E] 0.249
+  share of κ = 1 against the bound (cumulative):
+    q ≤ 1000: 36 q, κ = 1 at 17 = 47.22% (± 8.32)
+    q ≤ 3000: 94 q, κ = 1 at 44 = 46.81% (± 5.15)
+    q ≤ 10000: 309 q, κ = 1 at 160 = 51.78% (± 2.84)
+    q ≤ 30000: 844 q, κ = 1 at 411 = 48.70% (± 1.72)
+    q ≤ 100000: 2411 q, κ = 1 at 1180 = 48.94% (± 1.02)
+    q ≤ 300000: 6604 q, κ = 1 at 3232 = 48.94% (± 0.62)
+    q ≤ 1000000: 19664 q, κ = 1 at 9821 = 49.94% (± 0.36)
+    q ≤ 3000000: 54298 q, κ = 1 at 27122 = 49.95% (± 0.21)
+  by q mod 8: 1: 13432 q, κ = 1 50.68%; 3: 13627 q, κ = 1 49.37%; 5: 13634 q, κ = 1 50.18%; 7: 13605 q, κ = 1 49.58%
+  q ≡ 3 mod 4, [H ∉ 2E] = 0: 13720 q, κ = 1 49.96%
+  q ≡ 3 mod 4, [H ∉ 2E] = 1: 13512 q, κ = 1 48.99%
+  q ≡ 1 mod 4, [H ∉ 2E] = 0: 27066 q, κ = 1 50.42%
+  by type of ξ_E at 2: trivial: 0 q, κ = 1 0.00%; not trivial: 54298 q, κ = 1 49.95%
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536

@@ -1,0 +1,19 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+d = 19, q in [1, 6000]: 197 eligible q, 399 inert; wall 25 s on 2 workers
+  place of L over 2 (e = 3), 2 prime(s) of F (e, f) = [(3, 1), (3, 1)]: group of order 2^8, φ = x2x5 + x3x5 + x1x6 + x2x6 + x1x7 over F_2, x_k = [(g, t_k)_W = -1] (degree 2)
+  place of L over 19 (e = 2), 1 prime(s) of F (e, f) = [(4, 1)]: group of order 2^2, φ = 1 + x0 + x1 + x0x1 over F_2, x_k = [(g, t_k)_W = -1] (degree 2)
+  place of L over 19 (e = 1), 1 prime(s) of F (e, f) = [(2, 1)]: group of order 2^2, φ = 1 + x0 + x1 + x0x1 over F_2, x_k = [(g, t_k)_W = -1] (degree 2)
+  generators g°: ν(ξ'') = 1 at 0; factor applied: 1 94, pi 0, eta 103; admissible at 94 of 197
+  N_3@2(g°) = Σ_v (Tr g°, −ξ_E N g°)_v over the places over 2, d, ∞: failures 0 of 197 q; by the tables of the group at each place (two independent choices of the basis): failures 0 and 0; the term at ∞ is 0 at 197 q (g° totally positive)
+  share of the local terms = 1: 53.8%, 52.3%, 100.0%; of N_3@2: 52.8%
+  d = 19, F/L ramified at both primes over d: the term at w is 1 + [g° nonsquare mod W] at 197 of 197 q, both w
+  d = 19, F/L split at w_2: the term at w_2 is (g°, σg°)_(W_1) at 197 of 197 q
+  second choice of the generator (g_0 ε, ε the first totally positive unit that is not a square, normalized): κ = G + N_3@1 and N_3@2 = Σ_v φ_v from the tables hold at 197 of 197 q; N_3@1 changes at 99, N_3@2 at 99 q
+  other generators: 138 normalized g° ε (ε totally positive units) and 230 generators g_0 u of every sign pattern (the term at ∞ is 1 at 138 of them): N_3@2 = Σ_v (direct, tables): failures 0
+  R_2(g°) = λ_D · x(g°), D = −q mod 8, λ_1, λ_3, λ_5, λ_7 = [0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 1, 0, 0, 0, 0, 0] (x the bits at the place over 2): failures 0 of 197 q
+  κ = G + N_3@1(g°), G = P_2 + [q ≡ 3 mod 4] + R_2(g°) + Σ_v φ_v(g°) from the tables: failures 0 of 197 q; shares of 1: G 50.25%, N_3@1 45.18%, κ 49.75%
+  controls, failures: drop the term at ∞ (mixed-sign generators) 138, N g in place of −ξ_E N g 110, shuffled N_3@2 104, G without R_2 54, G without P_2 140, G without Σφ 104, drop the term at the place over 2 (#0) 106, drop the term at the place over 19 (#1) 103, drop the term at the place over 19 (#2) 197
+  d = 19: 25 s
