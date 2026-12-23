@@ -1,0 +1,3 @@
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part spin --d 43 --qlo 1 --qhi 500000 --workers 2 --dump 'SPIN_{d}_a.json'
+/.sprite/languages/python/pyenv/versions/3.13.17/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-fdjjek73', '/mp-4begnnoh', '/mp-07fw7dxv', '/mp-z2bymtcl', '/mp-v779b7gn', '/mp-orp1c1li'}
+  warnings.warn(

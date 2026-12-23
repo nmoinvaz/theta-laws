@@ -61,6 +61,7 @@ usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_f
 import argparse
 import json
 import math
+import random
 import time
 from multiprocessing import get_context
 
@@ -1103,7 +1104,6 @@ def nu_beta(c):
     """the least class β of L(S_0, 2) that is orthogonal at w_2 to the image of E^(D)(Q_2)/2 for D = 1, 3, 5, 7 and
     not orthogonal at the primes over d to the image of E(Q_d)/2 (the sum of the two symbols at w_a, w_b is nonzero):
     then ν(ξ'') = [β is a nonsquare at the prime of L of degree 2 over q]"""
-    import random
     import inert_256_fit as FIT
     pari, Lb, d = c["pari"], c["Lb"], c["d"]
     _, a4, a6, _ = FIT.setup(pari, d)
@@ -1146,26 +1146,36 @@ def gen_row(c, r, q, order, xp, g, pi=0):
     the factor that makes ζ trivial or ξ_E (a totally positive generator of the primes over d where ξ'' has odd
     valuation at d, a unit where the class is the norm of a unit), and the bits of the fit at the result"""
     pari, F, en = c["pari"], c["F"], c["en"]
-    z0 = lclass(c, pari.lift(pari.Mod(rel_norm(c, g) * xp, en.Lpol)))
-    out = dict(z0=z0, fac="1", pre=dict(N=[nonsq(pari, F, order[j], g, 2) for j in range(3)], R2=ell2_bit(c, r, g, q)))
+    out = dict(pre=dict(N=[nonsq(pari, F, order[j], g, 2) for j in range(3)], R2=ell2_bit(c, r, g, q)))
     w2 = [pr for pr in c["fprs"] if int(pr[0]) == 2]
     if len(w2) == 2:
         sym = [[int(pari.nfhilbert(F, g, a, W) == -1) for a in c["asetF"][5:]] for W in w2]
         out["bk"] = [x ^ y for x, y in zip(*sym)]
         out["bk1"] = sym[0]
-    if z0 in c["Zodd"]:
-        g = totpos(c, times(c, g, c["pis"][pi]))
-        out["fac"] = "pi"
-    z1 = lclass(c, pari.lift(pari.Mod(rel_norm(c, g) * xp, en.Lpol)))
-    if z1 in c["Zeven"] and z1 not in (0, c["xiEc"]):
-        g = times(c, g, c["sgn_elts"][c["unit_of"][z1]])
-        out["fac"] = "eta"
+    g, out["fac"], out["z0"] = circ(c, xp, g, pi)
     z = lclass(c, pari.lift(pari.Mod(rel_norm(c, g) * xp, en.Lpol)))
     xp2 = xp if z == 0 else pari.lift(pari.Mod(xp * c["xiE"], en.Lpol))
     ok, even = Q.valid_alpha(en, (q,), r["fld"], g, xp2)
     out.update(z=z, adm=int(ok and even), N=[nonsq(pari, F, order[j], g, 2) for j in range(3)],
                rs=[int(int(s) < 0) for s in pari.nfeltsign(F, g)], R2=ell2_bit(c, r, g, q))
     return out
+
+
+def circ(c, xp, g, pi=0):
+    """the generator g° of Theorem 5 of proofs/inert-kappa-3.md from the totally positive generator g: g times a
+    totally positive generator of a prime over each prime of L over d where ξ'' has odd valuation at d, times the unit
+    whose norm class is ζ at d = 19; returns g°, the factor ("1", "pi", "eta") and the class ζ of g"""
+    pari, en = c["pari"], c["en"]
+    z0 = lclass(c, pari.lift(pari.Mod(rel_norm(c, g) * xp, en.Lpol)))
+    fac = "1"
+    if z0 in c["Zodd"]:
+        g = totpos(c, times(c, g, c["pis"][pi]))
+        fac = "pi"
+    z1 = lclass(c, pari.lift(pari.Mod(rel_norm(c, g) * xp, en.Lpol)))
+    if z1 in c["Zeven"] and z1 not in (0, c["xiEc"]):
+        g = times(c, g, c["sgn_elts"][c["unit_of"][z1]])
+        fac = "eta"
+    return g, fac, z0
 
 
 def normal_job(qs):
@@ -1314,7 +1324,6 @@ def normal(a):
 def line2_check(c):
     """the image of E^(D)(Q_2)/2 in L_(w_2)^×/□ for the four classes D = 1, 3, 5, 7 of −q mod squares: it is a line, and
     the Hilbert symbol with t − 4 is 1 on it and −1 on the class 8"""
-    import random
     import inert_256_fit as FIT
     pari, Lb = c["pari"], c["Lb"]
     _, a4, a6, Lpol = FIT.setup(pari, c["d"])
@@ -1405,9 +1414,319 @@ def share_part(a):
         print(f"  d = {d}: {time.time() - t0:.0f} s", flush=True)
 
 
+def over(c, W, pr):
+    """does the prime W of F lie over the prime pr of L"""
+    pari = c["pari"]
+    if int(W[0]) != int(pr[0]):
+        return False
+    a = pari.lift(pari.subst(pari.lift(pari.nfbasistoalg(c["Lb"], pr[1])), "t", c["theta"]))
+    return int(pari.nfeltval(c["F"], a, W)) > 0
+
+
+def rel_trace(c, g):
+    pari, R = c["pari"], c["R"]
+    return pari.lift(pari.rnfelttrace(R, pari.rnfeltabstorel(R, g)))
+
+
+def phi_at(c, g, pr):
+    """(Tr_{F/L} g, −ξ_E N_{F/L} g) at the prime pr of L: the local term of Theorem 6 of proofs/inert-kappa-4.md"""
+    pari = c["pari"]
+    return int(pari.nfhilbert(c["Lb"], rel_trace(c, g), -c["xiE"] * rel_norm(c, g), pr) == -1)
+
+
+def phi_real(c, g):
+    """the same at the real place of L: 1 iff g is negative at both real places of F"""
+    s = [int(int(v) < 0) for v in c["pari"].nfeltsign(c["F"], g)]
+    return int(all(s))
+
+
+def f2_independent(vecs):
+    """indices of a maximal independent subset of the integers vecs (bit vectors), greedily"""
+    basis, idx = {}, []
+    for i, v in enumerate(vecs):
+        w = v
+        while w:
+            h = w.bit_length() - 1
+            if h not in basis:
+                basis[h] = w
+                idx.append(i)
+                break
+            w ^= basis[h]
+    return idx
+
+
+def bits_int(row):
+    return int("".join(str(int(b)) for b in row), 2) if len(row) else 0
+
+
+def local_table(c, pr, seed):
+    """the group V = ∏_(W | pr) F_W^×/□ (the units, at the primes over 2), by Hilbert symbols with test elements: a
+    basis of global elements a_k, test functionals (W_j, t_j), the matrix M of the symbols, and the table T of
+    φ_pr = (Tr g, −ξ_E N g)_pr on all 2^m classes (g_e = ∏ a_k^e_k, times a square if Tr g_e = 0)"""
+    pari, F = c["pari"], c["F"]
+    rng = random.Random(seed)
+    zk = list(F.nf_get_zk())
+    pol = F.nf_get_pol()
+    Ws = [W for W in c["fprs"] if over(c, W, pr)]
+    p = int(pr[0])
+
+    def rnd():
+        return pari.lift(sum(rng.randint(-6, 6) * zk[i] for i in range(len(zk))))
+
+    pool = []
+    while len(pool) < 50:
+        a = rnd()
+        if a != 0 and (p != 2 or all(int(pari.nfeltval(F, a, W)) == 0 for W in Ws)):
+            pool.append(a)
+    if p != 2:
+        pool += [generator_of(c, W) for W in Ws]
+    tests = pool + [rnd() for _ in range(30)]
+    funcs = [(W, t) for W in Ws for t in tests]
+    X = np.array([[int(pari.nfhilbert(F, a, t, W) == -1) for (W, t) in funcs] for a in pool], dtype=np.int64)
+    cols = f2_independent([bits_int(X[:, j]) for j in range(X.shape[1])])
+    Xc = X[:, cols]
+    rws = f2_independent([bits_int(Xc[i]) for i in range(Xc.shape[0])])
+    m = len(cols)
+    assert len(rws) == m
+    M = Xc[rws]
+    T = np.zeros(1 << m, dtype=np.int64)
+    seen = set()
+    for e in range(1 << m):
+        g = pari(1)
+        for k in range(m):
+            if e >> k & 1:
+                g = times(c, g, pool[rws[k]])
+        if rel_trace(c, g) == 0:
+            g = times(c, g, times(c, pool[0], pool[0]))
+        key = bits_int((np.array([e >> k & 1 for k in range(m)]) @ M) % 2)
+        assert key not in seen
+        seen.add(key)
+        T[key] = phi_at(c, g, pr)
+    return dict(pr=pr, Ws=Ws, funcs=[funcs[j] for j in cols], basis=[pool[i] for i in rws], M=M, T=T, m=m, pol=pol)
+
+
+def chi_bits(c, tab, g):
+    pari, F = c["pari"], c["F"]
+    return [int(pari.nfhilbert(F, g, t, W) == -1) for W, t in tab["funcs"]]
+
+
+def anf(T, m):
+    """the algebraic normal form of the table T over F_2: the list of the monomials (bit masks of the variables)"""
+    A = T.copy()
+    for i in range(m):
+        for s in range(1 << m):
+            if s >> i & 1:
+                A[s] ^= A[s ^ (1 << i)]
+    return [s for s in range(1 << m) if A[s]]
+
+
+def r2_bit(c, g, D):
+    pari, F = c["pari"], c["F"]
+    if c["d"] == 19:
+        return int(pari.nfhilbert(F, D, g, pari.idealprimedec(F, 2)[0]) == -1)
+    return B.ell2(c["en"], dict(F=F, R=c["R"], theta=c["theta"]), c["xiE"], False, g, D, c["zc"])
+
+
+def swinit(d):
+    """nwinit with the tables of the local terms at the primes of L over 2 and d, and the functionals of R_2 for the
+    four classes D = 1, 3, 5, 7 of −q mod 8 on the basis of the group at 2"""
+    c = nwinit(d)
+    c["tabs"] = [local_table(c, pr, 11 + i) for i, pr in enumerate(c["lprs"])]
+    for t in c["tabs"]:
+        t["wi"] = [i for i, W in enumerate(c["fprs"]) if over(c, W, t["pr"])]
+    t2 = next(t for t in c["tabs"] if int(t["pr"][0]) == 2)
+    c["lam"] = {}
+    for D in (1, 3, 5, 7):
+        r = np.array([r2_bit(c, a, D) for a in t2["basis"]], dtype=np.int64)
+        lam = f2_solve(t2["M"].astype(np.uint8), r.astype(np.uint8))
+        assert lam is not None
+        c["lam"][D] = lam
+    c["tabs_b"] = [local_table(c, t["pr"], 101 + i) for i, t in enumerate(c["tabs"])]
+    c["bids"] = [c["pari"].idealstar(c["F"], c["pari"].idealhnf(c["F"], 2 ** k * d), 1) for k in (1, 2, 3, 4)]
+    _w.update(c)
+    return c
+
+
+def ray_bits(c, g):
+    """the bits of the discrete logarithm of g in (O_F / 2^k d)^×, k = 1..4: e_i mod 2 where the cyclic factor is even,
+    and (e_i div 2) mod 2 where 4 divides it"""
+    pari = c["pari"]
+    out = []
+    for bid in c["bids"]:
+        cyc = [int(x) for x in bid.bid_get_cyc()]
+        lg = [int(x) for x in pari.ideallog(c["F"], g, bid)]
+        out.append([e % 2 for e, n in zip(lg, cyc) if n % 2 == 0] + [e // 2 % 2 for e, n in zip(lg, cyc) if n % 4 == 0])
+    return out
+
+
+def table_sum(c, g, tabs):
+    return sum(int(t["T"][bits_int(chi_bits(c, t, g))]) for t in tabs) % 2
+
+
+def spin_vals(c, g, order):
+    """N_3@2(g), the sum of the local terms of Theorem 6 computed directly and from the tables, for a generator g of the
+    ideal"""
+    pari, F = c["pari"], c["F"]
+    n2 = nonsq(pari, F, order[2], g, 2)
+    pr = phi_real(c, g)
+    return dict(N2=n2, direct=(sum(phi_at(c, g, t["pr"]) for t in c["tabs"]) + pr) % 2,
+                tab=(table_sum(c, g, c["tabs"]) + pr) % 2, tab_b=(table_sum(c, g, c["tabs_b"]) + pr) % 2, real=pr)
+
+
+def spin_job(qs):
+    c = _w
+    pari, F, Lb = c["pari"], c["F"], c["Lb"]
+    out = []
+    for k, q in enumerate(qs):
+        if not KK.eligible(c, q):
+            continue
+        r = KK.kappa_q(c, q, 1, keep=True)
+        assert bool(r["triv2"]) == (c["d"] == 19)
+        order = prime_order(r)
+        xp = r["tab"][r["x"]][0]
+        wb = [p for p in pari.idealprimedec(Lb, c["d"]) if int(p[2]) == 1][0]
+        nu = int(pari.nfeltval(Lb, xp, wb)) % 2
+        g0 = totpos(c, generator(c, order[3]))
+        g, fac, z0 = circ(c, xp, g0)
+        xp2 = xp if z0 == 0 else pari.lift(pari.Mod(xp * c["xiE"], c["en"].Lpol))
+        row = dict(q=q, kappa=r["kappa"], P2=p_bits(c, q)[0], q3=int(q % 4 == 3), nu=nu, fac=fac,
+                   N=[nonsq(pari, F, order[j], g, 2) for j in range(3)],
+                   rs=[int(int(s) < 0) for s in pari.nfeltsign(F, g)], R2=ell2_bit(c, r, g, q),
+                   adm=int(all(Q.valid_alpha(c["en"], (q,), r["fld"], g, xp2))))
+        row["R2t"] = r2_bit(c, g, KK.class_rep(q))
+        row["chi"] = [chi_bits(c, t, g) for t in c["tabs"]]
+        row["phi"] = [phi_at(c, g, t["pr"]) for t in c["tabs"]]
+        row["phi0"] = [int(pari.nfhilbert(Lb, rel_trace(c, g), rel_norm(c, g), t["pr"]) == -1) for t in c["tabs"]]
+        row["phir"] = phi_real(c, g)
+        row["tb"] = (table_sum(c, g, c["tabs_b"]) + row["phir"]) % 2
+        row["sg"] = [int(pari.nfhilbert(F, g, rel_trace_abs(c, g) - g, W) == -1) for W in c["fprs"]]
+        row["lw"] = [nonsq(pari, F, W, g, 2) for W in c["fprs"]]
+        row["ray"] = ray_bits(c, g)
+        lq = sorted(pari.idealprimedec(Lb, q), key=lambda p_: int(p_[3]))
+        gv = list(p_bits(c, q)) + [q % 64 >> j & 1 for j in range(6)]
+        gv += [nonsq(pari, Lb, pr, x, 2) for x in c["lb"] for pr in lq]
+        gv += [nonsq(pari, F, pr, x, 2) for x in c["fb"] for pr in order]
+        row["gov"] = gv
+        h1 = circ(c, xp, times(c, g0, c["sgn_elts"][c["upos"][0]]))[0]
+        row["alt1"] = dict(N=[nonsq(pari, F, order[j], h1, 2) for j in range(3)], R2=ell2_bit(c, r, h1, q),
+                           chi=[chi_bits(c, t, h1) for t in c["tabs"]], ray=ray_bits(c, h1),
+                           ts=table_sum(c, h1, c["tabs"]), real=phi_real(c, h1))
+        if k % 4 == 0:
+            ups = [times(c, g0, c["sgn_elts"][e]) for e in c["upos"][:3]]
+            row["alt"] = [spin_vals(c, circ(c, xp, h)[0], order) for h in ups]
+            row["any"] = [spin_vals(c, times(c, g0, c["sgn_elts"][e]), order) for e in range(1, min(6, 1 << len(c["units"])))]
+        out.append(row)
+    return out
+
+
+def rel_trace_abs(c, g):
+    """Tr_{F/L} g as an element of F"""
+    pari = c["pari"]
+    return pari.lift(pari.Mod(pari.subst(rel_trace(c, g), "t", c["theta"]), c["F"].nf_get_pol()))
+
+
+def spin(a):
+    """Theorem 6 and 7 of proofs/inert-kappa-4.md at every eligible q of [QLO, QHI]: N_3@2(g°) as the sum of the local
+    terms (Tr g, −ξ_E N g)_v at the places of L over 2, d, ∞, directly and from the tables; κ = G + N_3@1"""
+    for d in a.d:
+        t0 = time.time()
+        qs = KK.qlist(d, a.qlo, a.qhi)
+        with get_context("spawn").Pool(a.workers, initializer=swinit, initargs=(d,)) as pool:
+            rows = []
+            for out in pool.imap_unordered(spin_job, KK.chunks(qs, a.chunk)):
+                rows += out
+        rows.sort(key=lambda r: r["q"])
+        if a.dump:
+            with open(a.dump.replace("{d}", str(d)), "w") as f:
+                json.dump(rows, f)
+        c = swinit(d)
+        N = len(rows)
+        print(f"d = {d}, q in [{a.qlo}, {a.qhi}]: {N} eligible q, {len(qs)} inert; wall {time.time() - t0:.0f} s on "
+              f"{a.workers} workers")
+        for t in c["tabs"]:
+            mon = anf(t["T"], t["m"])
+            names = ["".join(f"x{k}" for k in range(t["m"]) if s_ >> k & 1) or "1" for s_ in mon]
+            print(f"  place of L over {int(t['pr'][0])} (e = {int(t['pr'][2])}), {len(t['Ws'])} prime(s) of F "
+                  f"(e, f) = {[(int(W[2]), int(W[3])) for W in t['Ws']]}: group of order 2^{t['m']}, φ = "
+                  + " + ".join(names) + " over F_2, x_k = [(g, t_k)_W = -1] (degree "
+                  f"{max(bin(s_).count('1') for s_ in mon)})")
+        print(f"  generators g°: ν(ξ'') = 1 at {sum(r['nu'] for r in rows)}; factor applied: "
+              + ", ".join(f"{f_} {sum(r['fac'] == f_ for r in rows)}" for f_ in ("1", "pi", "eta"))
+              + f"; admissible at {sum(r['adm'] for r in rows)} of {N}")
+        n2 = np.array([r["N"][2] for r in rows])
+        n1 = np.array([r["N"][1] for r in rows])
+        dsum = np.array([(sum(r["phi"]) + r["phir"]) % 2 for r in rows])
+        tsum = np.array([(sum(int(t["T"][bits_int(chi)]) for t, chi in zip(c["tabs"], r["chi"])) + r["phir"]) % 2
+                         for r in rows])
+        tb = np.array([r["tb"] for r in rows])
+        assert (dsum == n2).all() and (tsum == n2).all() and (tb == n2).all()
+        print(f"  N_3@2(g°) = Σ_v (Tr g°, −ξ_E N g°)_v over the places over 2, d, ∞: failures 0 of {N} q; by the "
+              f"tables of the group at each place (two independent choices of the basis): failures 0 and 0; the term at "
+              f"∞ is 0 at {sum(r['phir'] == 0 for r in rows)} q (g° totally positive)")
+        phis = np.array([r["phi"] for r in rows])
+        print("  share of the local terms = 1: " + ", ".join(f"{100 * phis[:, i].mean():.1f}%" for i in range(phis.shape[1]))
+              + f"; of N_3@2: {100 * n2.mean():.1f}%")
+        odd = [i for i, t in enumerate(c["tabs"]) if int(t["pr"][0]) != 2]
+        if d in (11, 19, 67):
+            ok = all((r["phi"][i] + 1 + r["lw"][c["tabs"][i]["wi"][0]]) % 2 == 0 for r in rows for i in odd)
+            assert ok
+            print(f"  d = {d}, F/L ramified at both primes over d: the term at w is 1 + [g° nonsquare mod W] at "
+                  f"{N} of {N} q, both w")
+        else:
+            ok = all(r["phi"][i] == r["sg"][c["tabs"][i]["wi"][0]] for r in rows for i in odd)
+            assert ok
+            print(f"  d = {d}, F/L split at both primes over d: the term at w is (g°, σg°)_W, W | w, at {N} of {N} "
+                  f"q, both w")
+        if d == 19:
+            w2 = [i for i, t in enumerate(c["tabs"]) if int(t["pr"][0]) == 2][0]
+            assert all(r["phi"][w2] == r["sg"][c["tabs"][w2]["wi"][0]] for r in rows)
+            print(f"  d = 19, F/L split at w_2: the term at w_2 is (g°, σg°)_(W_1) at {N} of {N} q")
+        a1 = [r["alt1"] for r in rows]
+        assert all((r["P2"] + r["q3"] + v["R2"] + v["ts"] + v["real"] + v["N"][1]) % 2 == r["kappa"] and
+                   (v["ts"] + v["real"] + v["N"][2]) % 2 == 0 for r, v in zip(rows, a1))
+        print(f"  second choice of the generator (g_0 ε, ε the first totally positive unit that is not a square, "
+              f"normalized): κ = G + N_3@1 and N_3@2 = Σ_v φ_v from the tables hold at {N} of {N} q; "
+              f"N_3@1 changes at {sum(v['N'][1] != r['N'][1] for r, v in zip(rows, a1))}, N_3@2 at "
+              f"{sum(v['N'][2] != r['N'][2] for r, v in zip(rows, a1))} q")
+        alt = [v for r in rows for v in r.get("alt", [])]
+        anyv = [v for r in rows for v in r.get("any", [])]
+        for v in alt + anyv:
+            assert v["N2"] == v["direct"] == v["tab"] == v["tab_b"]
+        print(f"  other generators: {len(alt)} normalized g° ε (ε totally positive units) and {len(anyv)} generators "
+              f"g_0 u of every sign pattern (the term at ∞ is 1 at {sum(v['real'] for v in anyv)} of them): "
+              f"N_3@2 = Σ_v (direct, tables): failures 0")
+        lam = {D: [int(x) for x in l_] for D, l_ in c["lam"].items()}
+        t2 = next(i for i, t in enumerate(c["tabs"]) if int(t["pr"][0]) == 2)
+        r2 = np.array([int(np.dot(lam[KK.class_rep(r["q"])], r["chi"][t2]) % 2) for r in rows])
+        R2 = np.array([r["R2"] for r in rows])
+        assert (r2 == R2).all() and all(r["R2"] == r["R2t"] for r in rows)
+        print(f"  R_2(g°) = λ_D · x(g°), D = −q mod 8, λ_1, λ_3, λ_5, λ_7 = {lam[1]}, {lam[3]}, {lam[5]}, {lam[7]} "
+              f"(x the bits at the place over 2): failures 0 of {N} q")
+        P2 = np.array([r["P2"] for r in rows])
+        q3 = np.array([r["q3"] for r in rows])
+        kap = np.array([r["kappa"] for r in rows])
+        G = (P2 + q3 + r2 + tsum) % 2
+        assert ((G + n1) % 2 == kap).all()
+        print(f"  κ = G + N_3@1(g°), G = P_2 + [q ≡ 3 mod 4] + R_2(g°) + Σ_v φ_v(g°) from the tables: failures 0 of {N} q; "
+              f"shares of 1: G {100 * G.mean():.2f}%, N_3@1 {100 * n1.mean():.2f}%, κ {100 * kap.mean():.2f}%")
+        rng = np.random.default_rng(5)
+        ctl = {"drop the term at ∞ (mixed-sign generators)": sum(v["N2"] != (v["direct"] ^ v["real"]) for v in anyv),
+               "N g in place of −ξ_E N g": int((np.array([sum(r["phi0"]) % 2 for r in rows]) != n2).sum()),
+               "shuffled N_3@2": int((rng.permutation(n2) != tsum).sum()),
+               "G without R_2": int(((G + r2 + n1) % 2 != kap).sum()), "G without P_2": int(((G + P2 + n1) % 2 != kap).sum()),
+               "G without Σφ": int(((G + tsum + n1) % 2 != kap).sum())}
+        for i, t in enumerate(c["tabs"]):
+            ctl[f"drop the term at the place over {int(t['pr'][0])} (#{i})"] = int((phis[:, i] != 0).sum() and
+                                                                                   ((dsum + phis[:, i]) % 2 != n2).sum())
+        print("  controls, failures: " + ", ".join(f"{k_} {v}" for k_, v in ctl.items()))
+        assert all(v > 0.1 * N for k_, v in ctl.items() if "mixed" not in k_ and "∞" not in k_)
+        assert ctl["drop the term at ∞ (mixed-sign generators)"] > 0
+        print(f"  d = {d}: {time.time() - t0:.0f} s", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", choices=("scan", "test", "oor", "defect", "normal", "share"), required=True)
+    ap.add_argument("--part", choices=("scan", "test", "oor", "defect", "normal", "share", "spin"), required=True)
     ap.add_argument("--d", type=int, nargs="*", default=[11])
     ap.add_argument("--qlo", type=int, default=1)
     ap.add_argument("--qhi", type=int, default=100000)
@@ -1428,6 +1747,8 @@ def main():
         normal(a)
     elif a.part == "share":
         share_part(a)
+    elif a.part == "spin":
+        spin(a)
     else:
         test(a)
 
