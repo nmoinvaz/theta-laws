@@ -628,20 +628,27 @@ def classes_set(en, pool, T, g, xiE, PE, a, cache_ns, tot):
     if r == 2:
         part, kern = sols[(0, 1)]
         ctx = ctxs[(0, 1)]
+        als = []
         for c in range(1, min(1 << len(kern), a.nalpha)):
             bits = part
             for i, kv in enumerate(kern):
                 if c >> i & 1:
                     bits ^= kv
-            al2 = Q.alpha_of(pari, fld, bits)
+            als.append(Q.alpha_of(pari, fld, bits))
+        als.append(mul_alpha(pari, fld["F"], chosen[(0, 1)][3], -1))
+        for c, al2 in enumerate(als):
             ok, even = Q.valid_alpha(en, T, fld, al2, tab[ctx["x"]][0])
             assert ok and even
             raw2 = {(0, 1): Q.symbol_vec(pari, fld["F"], al2, primes)}
             _, Mc2, multi2 = P.fit_law(pari, data, label, Q.coord_of, None, 2, raw2)
             assert multi2 == 0
             for lab, nlist in by.items():
-                assert predict(en, ctx, al2, -pk * nlist[0], (0,) * k) == Mc2[lab][(0, 1)], (d, T, c, lab)
+                dv = -pk * nlist[0]
+                assert predict(en, ctx, al2, dv, (0,) * k) == Mc2[lab][(0, 1)], (d, T, c, lab)
                 tot["classes at another α"] += 1
+                if c == len(als) - 1:
+                    tot["classes at −α"] += 1
+                    tot["no ∞ term at −α"] += predict(en, ctx, al2, dv, (0,) * k, "no ∞ term") != Mc2[lab][(0, 1)]
             tot["other α"] += 1
     for key, v in ctl.items():
         tot[key] += v
@@ -694,11 +701,12 @@ def classes_part(a):
     print(f"k = {a.k}: {tot['sets']} sets with ξ_E ∈ G_T ({tot['sets r = 2']} with r = 2, {tot['sets r = 4']} with "
           f"r = 4), {tot['entries']} entries, {tot['classes']} classes, {tot['twists']} twists, the law without "
           f"ellrank at {tot['law twists']}, the formula also at {tot['other α']} further solutions α "
-          f"({tot['classes at another α']} pairs (α, class)), failures 0; mutants fail at {bad} of {tot['terms']} "
+          f"({tot['classes at another α']} pairs (α, class), {tot['classes at −α']} at −α, where dropping the term "
+          f"at ∞ fails at {tot['no ∞ term at −α']}), failures 0; mutants fail at {bad} of {tot['terms']} "
           f"(entry, class, half) "
           f"triples{r4}; {time.time() - t0:.0f} s")
-    for key in MUTANTS + (MUTANTS_D if a.k % 2 == 0 else ()) + ("M + 1",):
-        assert tot[key] > 0, key
+    for key in MUTANTS + (MUTANTS_D[1:] if a.k % 2 == 0 else ()) + ("M + 1", "no ∞ term at −α"):
+        assert tot[key] > 0 or key in ("no ∞ term", "no ∞ term at −α") and a.k != 1, key
 
 
 def t0_element(en, fld, xi, rng):

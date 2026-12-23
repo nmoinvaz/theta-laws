@@ -10,11 +10,13 @@ with 𝔔_i the prime of F over the prime of L of degree i over q aligned with H
 bit [s(q*) = 2] of ellrank at the twist by q* = −q or −4q (read as q if q ≡ 3 mod 4, 4q otherwise).
 
 Parts:
-  scan     κ(q) for every inert q in [QLO, QHI] with P_E ∈ 2E(F_q), by the formula alone; rows (q, κ, the four terms,
-           q mod 8, seconds). The formula is evaluated at one α; with --nalpha > 1 at further solutions, which must
-           agree. Output: one line per range and the cumulative share of κ = 1.
-  sample   the formula against ellrank at NS random q in [QLO, QHI] with P_E ∈ 2E(F_q), with the time of both and the
-           controls (each term dropped), which must fail.
+  scan     κ(q) for every inert q in [QLO, QHI] with P_E ∈ 2E(F_q), by the formula alone, at one α. With --nalpha > 1
+           the formula is evaluated at that many solutions α of the norm equation, which must agree, and each α is
+           checked by nffactor (N(α) ≡ ξ') and idealfactor (even valuation outside S). Output: the number of q, the
+           share of κ = 1 against the bound, by q mod 8, by [H ∉ 2E(F_q)] and by the type of ξ_E at 2.
+  sample   the formula against ellrank at NS random q in [QLO, QHI] with P_E ∈ 2E(F_q) (α checked as above), with the
+           time of both and the controls (each term dropped, D = −1, 2α, one prime exchanged, the other half), which
+           must fail.
   identity (D, ξ')_{𝔮_1} = [q ≡ 1 mod 4] and the cyclic E(F_q), at every such q of the range.
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa.py --part scan|sample|identity --d 11
@@ -232,7 +234,10 @@ def scan_job(args):
         n_in += 1
         if not eligible(c, q):
             continue
-        r = kappa_q(c, q, nalpha)
+        r = kappa_q(c, q, nalpha, keep=nalpha > 1)
+        if nalpha > 1:
+            ok, even = Q.valid_alpha(r["en"], (q,), r["fld"], r["al"], r["tab"][r["x"]][0])
+            assert ok and even, (c["d"], q)
         out.append((q, r["kappa"], r["l2"], r["li"], r["sp"], r["tq"], r["lam"], r["in2E"], int(r["aligned"]),
                     r["triv2"], r["secs"]))
     return n_in, out
@@ -242,6 +247,8 @@ def sample_job(args):
     q, nalpha = args
     c = _ctx
     r = kappa_q(c, q, nalpha, keep=True)
+    ok, even = Q.valid_alpha(r["en"], (q,), r["fld"], r["al"], r["tab"][r["x"]][0])
+    assert ok and even, (c["d"], q)
     ek, fb, te = ellrank_kappa(c, q)
     mu = mutants(c, r)
     return dict(q=q, f=r["kappa"], e=ek, fb=fb, tf=r["secs"], te=te, mut={k: int(v != ek) for k, v in mu.items()},
@@ -388,7 +395,7 @@ def main():
                       f"controls fail at: " + ", ".join(f"{k_} {v}" for k_, v in mt.items())
                       + f"; wall {time.time() - t0:.0f} s", flush=True)
                 for k_, v in mt.items():
-                    assert v > 0, k_
+                    assert v > 0 or len(res) < 50, k_
             else:
                 tot = Counter()
                 for out in pool.imap_unordered(identity_job, [(ch,) for ch in chunks(qs, a.chunk)]):

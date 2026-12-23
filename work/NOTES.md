@@ -22,6 +22,14 @@
 - 08:13 UTC proofs/inert-base.md edited: Theorem 1/3/Cor 4 now unconditional, Lemma Q (item 2) added after Step 4,
   Proposition 5 (item 1) added in Step 5 B2. laws/inert_base.py: algebra part extended (q∘xi identities), d_data/d_term
   added for even k (not yet run), classes part k=2 branch via LL.pick_pairs259. Not yet run: algebra, k=2 classes, identity, sample.
+- 08:35 UTC even k (item 3) works: classes --k 2 --d 43 : 8 sets with xi_E in G_T, 18 entries, 128 classes, 1248 twists, formula
+  = fit at every class and both halves, failures 0. FINDING: the d-term Phi_d(D) = [symbols at aligned primes] + lam_d [H not in 2E(Q_d)]
+  is 0 at every entry (both parts nonzero separately, mutants fail 256/256/512). Theorem 6 + Step 6 written in inert-base.md.
+  At -alpha the infinity-term mutant fails 48/48. TODO: add check lam_d=1 iff v_{w_a}(xi') odd (needed in Step 6 (e)).
+  inert_kappa.py: --nalpha > 1 and sample now check alpha with valid_alpha. Final runs: work/run_final.sh (identity qhi 3e5,
+  scan 20000 nalpha 8, scan d=11 to 1e7, others 5e6, sample 100 per d in (1e3, 2e5], 12 at d=11 in (5e5, 1e6)) -> results/inert_kappa.txt.
+  Do NOT run other heavy jobs meanwhile (4-process cap). Page skeleton proofs/inert-kappa.md has __DATA__ placeholder.
+  Note: pkill -f with the script name kills the shell itself; use pgrep + kill by pid.
 - TODO: sample part test, identity part test, other d, then proofs/inert-kappa.md, then item 1/2 in base.md + algebra checks,
   then item 3 (even k), item 5 stretch.
 - One Bash call (heredoc into NOTES) was refused by the auto-mode classifier early on; use Write for NOTES.
