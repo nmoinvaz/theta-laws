@@ -269,7 +269,7 @@ uv run -q --with numpy --with sympy --with cypari2 python laws/inert_sha1.py 2>&
 {
   echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_local2.py --k 1 --Q 200 --allalpha --stretch --workers 3"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_local2.py --k 1 --Q 200 --allalpha --stretch --workers 3 2>&1 | grep -v "Warn\|stack"
   echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_local2.py --k 2 --pairs259 --nmax 4000 --nmax4 8000 --stretch --workers 3"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_local2.py --k 2 --pairs259 --nmax 4000 --nmax4 8000 --stretch --workers 3 2>&1 | grep -v "Warn\|stack"
-  echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_local2.py --k 3 --r4 3 --workers 3 --stretch"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_local2.py --k 3 --r4 3 --workers 3 --stretch 2>&1 | grep -v "Warn\|stack"
+  echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_local2.py --k 3 --r4 3 --stretch --workers 3"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_local2.py --k 3 --r4 3 --stretch --workers 3 2>&1 | grep -v "Warn\|stack"
 } > results/inert_local2.txt
 {
   echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_h6.py --steps base exact control"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_h6.py --steps base exact control 2>&1 | grep -v "Warn\|stack"; echo
