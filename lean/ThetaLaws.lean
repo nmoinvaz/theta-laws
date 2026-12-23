@@ -33,6 +33,9 @@ import ThetaLaws.Ternary.Inert262Lemma2Basis
 import ThetaLaws.Ternary.InertLocal2S4
 import ThetaLaws.Ternary.InertLocal2Words
 import ThetaLaws.Ternary.InertLocal2Mod8
+import ThetaLaws.Congruences.GaussHensel
+import ThetaLaws.Congruences.QuarticElem
+import ThetaLaws.PsiClasses
 import ThetaLaws.Pairing
 import ThetaLaws.Integrality
 import ThetaLaws.Integrality.IntegralAtEveryPrime

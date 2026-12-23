@@ -180,8 +180,6 @@ def mul32bad (y z : Nat) : Nat :=
 
 theorem mutant_sign : ¬ cg 5 (ofCode (mul32bad 34 34)) (ofCode 34 * ofCode 34) := by decide
 
-theorem ofCode_34 : isU 34 := by unfold isU; decide
-
 end ThetaLaws.Congruences.QuarticElem
 
 #print axioms ThetaLaws.Congruences.QuarticElem.slot_inv
