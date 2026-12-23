@@ -39,12 +39,10 @@ import time
 from collections import Counter
 from multiprocessing import get_context
 
-import cypari2
 from cysignals.signals import AlarmInterrupt
 
 import inert_261 as J
 import inert_262 as I
-from inert_255_proof import loc_sq
 from inert_256_fit import combine, local_image, same_class, spanning_primes
 from inert_257 import CLASSES, inert_primes, kummer_class
 from inert_cassels import f2_kernel
@@ -126,15 +124,6 @@ def make_field(en, T, xi, cert):
     return fld
 
 
-def solve_norm(en, T, sub, target):
-    return I.norm_solutions(en, T, sub, target)
-
-
-def valid(en, sub, al, xi2):
-    """N(α) ≡ ξ' by nffactor, and even valuation at every prime of F outside S"""
-    return I.valid_alpha(en, None, sub, al, xi2)
-
-
 def unramified_outside(pari, en, S, xi):
     """the primes under the relative discriminant of L(√ξ)/L lie in S"""
     ideal = pari.rnfdisc(en.L, pari("x") ** 2 - xi)[0]
@@ -181,7 +170,7 @@ def analyse(en, T, cert, bad_class=False):
                 continue
             sym = symbols_at(pari, L, Lpol, elt[m], elt[m2], places)
             glob = int(pari.nfhilbert(L, elt[m], elt[m2]))
-            sol = {md: solve_norm(en, T, fld["modes"][md], m2) for md in MODES}
+            sol = {md: I.norm_solutions(en, T, fld["modes"][md], m2) for md in MODES}
             ex = {md: sol[md] is not None for md in MODES}
             pred = not (nu[m] and nu[m2])
             assert (all(s == 1 for s in sym), glob == 1, ex["full"]) == (pred, pred, pred), (T, m, m2, sym, glob)
@@ -192,7 +181,7 @@ def analyse(en, T, cert, bad_class=False):
                 out["symbols -1 at the two places over d only"] += 1
             if ex["full"]:
                 al = I.alpha_of(pari, fld["modes"]["full"], sol["full"][0])
-                ok, even = valid(en, fld["modes"]["full"], al, elt[m2])
+                ok, even = I.valid_alpha(en, T, fld["modes"]["full"], al, elt[m2])
                 assert ok and even
             out["pairs"] += 1
             out["alpha"] += ex["full"]
@@ -223,7 +212,7 @@ def non_selmer(en, T):
         for m2 in others:
             xi2 = en.element(m2, T)
             sym = symbols_at(pari, L, Lpol, xi, xi2, places)
-            ex = solve_norm(en, T, fld["modes"]["full"], m2) is not None
+            ex = I.norm_solutions(en, T, fld["modes"]["full"], m2) is not None
             assert all(s == 1 for s in sym) == ex == (int(pari.nfhilbert(L, xi, xi2)) == 1)
             out["pairs"] += 1
             out["all symbols 1, α exists"] += ex
@@ -308,7 +297,7 @@ def sets_of(fam, d, a):
 
 def sweep(a):
     ctx = get_context("spawn")
-    tasks, index = [], {}
+    tasks = []
     for fam in ("255", "256", "259", "262"):
         if fam not in a.fams:
             continue

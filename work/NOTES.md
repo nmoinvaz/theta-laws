@@ -47,3 +47,11 @@
   (99 of 108 attempts certified, 9 timed out). Criterion matches at all 486 ordered pairs. Needs Cl_S[2] element at 63 pairs.
 - Running next: fams 255,259,262 at Q=60 all d, to time them. Then final runs into results/inert_h6.txt.
 - TODO: proofs/inert-h6.md; REPORT.md at ~/out22; lint; controls step test.
+
+## 2026-12-23 04:58 UTC
+- run_sets (fams 255,259,262 at Q=60, 4 workers, cert 20 s on every field) started 04:41, still running at 04:58 (certification
+  of r=4 fields probably slow). If not done by ~05:10, kill and set cert for sets to a smaller budget (cert-secs 5).
+- Drafted work/inert-h6.draft.md (intro + statement). Proof outline: Step1 cor/cup LES; Step2 Sha^2=0 by Cl^+(L)=1 + PT;
+  Step3 symbols of Selmer classes by place (inf: image 0; q: deg-1 units, deg-2 -1 square; 2: data; d: data -1,-1);
+  Step4 planes have basis (kernel of nu). Consequence section: 256 (xi_E, kappa class with nu=0; nu(xi_E)=1 at d=11,19,67),
+  259, 262: only data per set = base matrices + explicit alpha.
