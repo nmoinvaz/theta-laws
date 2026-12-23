@@ -14,7 +14,7 @@ of `n`) or `o i` (any other).
   `∞` and at the primes of `T`.
 * `corollary4`: at `k = 1` (one prime `q`, `n = 1`), from the terms of Theorem 3 and `κ = t`,
   `κ = ℓ₂ + a_∞ + s₁ + s₂ + h`, with `s₁, s₂` the two Hilbert symbols at `q` and `h = [H ∉ 2E(𝔽_q)]`;
-  `λ_q(ξ') = 1` is a hypothesis.
+  `λ_q(ξ') = 1` is a hypothesis; `Inert257Join.lean` proves it from (257).
 * `theorem1`: for classes `(x₁, x₂)` and `(¬x₁, x₂)` at 2, equal classes at every `q`, and the identity of Step 1 of
   `inert-262.md`, the affine coefficient `b₁` is `Φ₂(c₀, c)`; `theorem1_B2`: with `Φ₂(1, ·) = ℓ₂ + ε`, `ℓ₂` and `ε`
   homomorphisms and `ε(5) = 0`, `b₁ = ℓ₂(-1) + ε₋₁`.
