@@ -1,0 +1,22 @@
+# python laws/inert_261.py --step arith --Q 200
+arith, d = 11: disc L = -44, Gal = S₃; every inert q in [3, 1000] is 𝔮₁𝔮₂ in L with degrees 1, 2 (83 primes); K is none of Q(i), Q(√2), Q(√−2); least prime inert in L by class mod 8: {1: 89, 3: 3, 5: 5, 7: 23}
+arith, d = 11: L has one real place and one prime over 2 (L ⊗ Q_2 a field), d = P₁²P₂ with degrees 1, 1 (one root of f in Q_d), E(Q)[2] = 0, H¹(G_{2,11}, V) has 3 nonzero classes; control: the 21 primes q ≤ 200 split in K are not 𝔮₁𝔮₂ in L
+arith, d = 19: disc L = -76, Gal = S₃; every inert q in [3, 1000] is 𝔮₁𝔮₂ in L with degrees 1, 2 (83 primes); K is none of Q(i), Q(√2), Q(√−2); least prime inert in L by class mod 8: {1: 17, 3: 11, 5: 5, 7: 7}
+arith, d = 19: L has one real place and one prime over 2 (L ⊗ Q_2 a field), d = P₁²P₂ with degrees 1, 1 (one root of f in Q_d), E(Q)[2] = 0, H¹(G_{2,19}, V) has 3 nonzero classes; control: the 20 primes q ≤ 200 split in K are not 𝔮₁𝔮₂ in L
+arith, d = 43: disc L = -172, Gal = S₃; every inert q in [3, 1000] is 𝔮₁𝔮₂ in L with degrees 1, 2 (82 primes); K is none of Q(i), Q(√2), Q(√−2); least prime inert in L by class mod 8: {1: 17, 3: 11, 5: 13, 7: 23}
+arith, d = 43: L has one real place and one prime over 2 (L ⊗ Q_2 a field), d = P₁²P₂ with degrees 1, 1 (one root of f in Q_d), E(Q)[2] = 0, H¹(G_{2,43}, V) has 3 nonzero classes; control: the 24 primes q ≤ 200 split in K are not 𝔮₁𝔮₂ in L
+arith, d = 67: disc L = -268, Gal = S₃; every inert q in [3, 1000] is 𝔮₁𝔮₂ in L with degrees 1, 2 (77 primes); K is none of Q(i), Q(√2), Q(√−2); least prime inert in L by class mod 8: {1: 17, 3: 19, 5: 29, 7: 23}
+arith, d = 67: L has one real place and one prime over 2 (L ⊗ Q_2 a field), d = P₁²P₂ with degrees 1, 1 (one root of f in Q_d), E(Q)[2] = 0, H¹(G_{2,67}, V) has 3 nonzero classes; control: the 24 primes q ≤ 200 split in K are not 𝔮₁𝔮₂ in L
+arith, d = 163: disc L = -652, Gal = S₃; every inert q in [3, 1000] is 𝔮₁𝔮₂ in L with degrees 1, 2 (95 primes); K is none of Q(i), Q(√2), Q(√−2); least prime inert in L by class mod 8: {1: 41, 3: 43, 5: 53, 7: 47}
+arith, d = 163: L has one real place and one prime over 2 (L ⊗ Q_2 a field), d = P₁²P₂ with degrees 1, 1 (one root of f in Q_d), E(Q)[2] = 0, H¹(G_{2,163}, V) has 3 nonzero classes; control: the 16 primes q ≤ 200 split in K are not 𝔮₁𝔮₂ in L
+total 0 s
+
+# python laws/inert_261.py --step base --Q 100
+base, d = 11: a = 1 for k odd (A = ⟨ξ_E⟩, ξ_E = class of the generator) and a = 0 for k even (A = A⁻); φ_q(ξ_E) = 0 exactly where P_E ∈ 2E(F_q) at the 11 inert q ≤ 100, exceptions []; controls: the line at 2 of E^(D) is not that of E for D = ±2, ±6, ±10 (6 of 6), and A₊ ≠ A₋ (dimensions 1, 0)
+base, d = 19: a = 1 for k odd (A = ⟨ξ_E⟩, ξ_E = class of the generator) and a = 0 for k even (A = A⁻); φ_q(ξ_E) = 0 exactly where P_E ∈ 2E(F_q) at the 13 inert q ≤ 100, exceptions []; controls: the line at 2 of E^(D) is not that of E for D = ±2, ±6, ±10 (6 of 6), and A₊ ≠ A₋ (dimensions 1, 0)
+base, d = 43: a = 1 for k odd (A = ⟨ξ_E⟩, ξ_E = class of the generator) and a = 2 for k even (A = A⁻); φ_q(ξ_E) = 0 exactly where P_E ∈ 2E(F_q) at the 10 inert q ≤ 100, exceptions []; controls: the line at 2 of E^(D) is not that of E for D = ±2, ±6, ±10 (6 of 6), and A₊ ≠ A₋ (dimensions 1, 2)
+base, d = 67: a = 1 for k odd (A = ⟨ξ_E⟩, ξ_E = class of the generator) and a = 0 for k even (A = A⁻); φ_q(ξ_E) = 0 exactly where P_E ∈ 2E(F_q) at the 12 inert q ≤ 100, exceptions []; controls: the line at 2 of E^(D) is not that of E for D = ±2, ±6, ±10 (6 of 6), and A₊ ≠ A₋ (dimensions 1, 0)
+base, d = 163: a = 1 for k odd (A = ⟨ξ_E⟩, ξ_E = class of the generator) and a = 2 for k even (A = A⁻); φ_q(ξ_E) = 0 exactly where P_E ∈ 2E(F_q) at the 16 inert q ≤ 100, exceptions []; controls: the line at 2 of E^(D) is not that of E for D = ±2, ±6, ±10 (6 of 6), and A₊ ≠ A₋ (dimensions 1, 2)
+total 1 s
+
+# python laws/inert_261.py --step local --Q 200

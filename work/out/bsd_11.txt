@@ -1,0 +1,10 @@
+bsd, d = 11, k = 1, dim Sel₂ = 0: 14 twists with m ≤ 100000, largest m 70132; L ≠ 0 at 14; L / bsd is an odd integer at 14, a square at 14; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 14 of 14
+bsd, d = 11, k = 1, dim Sel₂ = 2: 6 twists with m ≤ 100000, largest m 24163; L ≠ 0 at 4; L / bsd is an odd integer at 0, a square at 4; control: L / bsd is an odd integer at 0 of 6
+bsd, d = 11, k = 2, dim Sel₂ = 0: 22 twists with m ≤ 100000, largest m 97595; L ≠ 0 at 22; L / bsd is an odd integer at 22, a square at 22; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 22 of 22
+bsd, d = 11, k = 2, dim Sel₂ = 2: 8 twists with m ≤ 100000, largest m 50735; L ≠ 0 at 5; L / bsd is an odd integer at 0, a square at 5; control: L / bsd is an odd integer at 0 of 8
+bsd, d = 11, k = 3, dim Sel₂ = 0: 22 twists with m ≤ 100000, largest m 88711; L ≠ 0 at 22; L / bsd is an odd integer at 22, a square at 22; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 22 of 22
+bsd, d = 11, k = 3, dim Sel₂ = 2: 8 twists with m ≤ 100000, largest m 87535; L ≠ 0 at 6; L / bsd is an odd integer at 0, a square at 6; control: L / bsd is an odd integer at 0 of 8
+bsd, d = 11, k = 4, dim Sel₂ = 0: 2 twists with m ≤ 100000, largest m 97223; L ≠ 0 at 2; L / bsd is an odd integer at 2, a square at 2; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 2 of 2
+bsd, d = 11, k = 4, dim Sel₂ = 2: 2 twists with m ≤ 100000, largest m 63427; L ≠ 0 at 2; L / bsd is an odd integer at 0, a square at 2; control: L / bsd is an odd integer at 0 of 2
+bsd, d = 11: 84 twists, 32 s
+total 32 s

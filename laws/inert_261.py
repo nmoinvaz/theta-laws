@@ -1,42 +1,53 @@
 """Law (261): the 2-Selmer rank of the twists by k inert primes, m = q_1 ⋯ q_k n, at the five d of (190).
 
 Let d = 11, 19, 43, 67, 163, K = Q(√−d), E the curve of conductor d² with CM by O_K, L = Q(E[2]), V = E[2], and
-T = {q_1, …, q_k} distinct odd primes inert in K. The family is D = −m, m = q_1 ⋯ q_k n or 4 q_1 ⋯ q_k n, n odd
-squarefree, every prime of n inert in L (and the same for D = +m). D is a square at d for k odd and a nonsquare for k
-even. The claim, proved in work/inert-261.md: with W = H¹(G_{2,d}, V), A ⊂ W the classes in the line of E at 2 and in
-H¹_f(Q_d, E^(D)) at d, a = dim A, φ_q(x) = [x is a nonsquare at the degree-1 prime of L over q] on A,
-φ = (φ_q)_{q ∈ T} : A → F₂^k, v = rank φ, Sel_2(E^(D)) is one group for every D of the family, of dimension
+T = {q_1, …, q_k} distinct odd primes inert in K. The family is D = ε m, ε = ±1, m = q_1 ⋯ q_k n or 4 q_1 ⋯ q_k n, n odd
+squarefree, every prime of n inert in L (the cell). D is a square at d exactly when s = ε (−1)^k = 1. The claim, proved
+in proofs/inert-261.md: with W = H¹(G_{2,d}, V), A_s ⊂ W the classes in the line of E at 2 and in H¹_f(Q_d, E^(s)) at d,
+a = dim A_s, φ_q(x) = [x is a nonsquare at the degree-1 prime of L over q] on A_s, φ = (φ_q) : A_s → F₂^k, v = rank φ,
+Sel_2(E^(D)) is one group for every D of the family, of dimension
 
   a − v + k − rank M,    M = (Φ ; X) ∈ F₂^{(a + k − v) × k},
 
-where the rows of Φ are the φ(a_j) for a basis a_j of A, and the rows of X are the vectors u(x_σ) ∈ F₂^k, one for
-each y = 1_σ in a basis of N = φ(A)^⊥ ⊂ F₂^k: x_σ is a class unramified outside {2, d} ∪ σ, ramified at every prime
-of σ, with the conditions of A at 2 and d and none at σ, and u(x)_q = [x is a nonsquare at the degree-1 prime over q]
+where the rows of Φ are the φ(a_j) for a basis a_j of A_s, and the rows of X are the vectors u(x_σ) ∈ F₂^k, one for
+each y = 1_σ in a basis of Y = φ(A_s)^⊥ ⊂ F₂^k: x_σ is a class unramified outside {2, d} ∪ σ, ramified at every prime
+of σ, with the conditions of A_s at 2 and d and none at σ, and u(x)_q = [x is a nonsquare at the degree-1 prime over q]
 + m_q [x is ramified at q], m_q = [f'(θ_1) is a nonsquare in Q_q] for the root θ_1 of the cubic f in Q_q. Where v = 0,
-N = F₂^k, σ runs over the singletons, M = C is the symmetric k × k matrix with zero diagonal and entries c(q_i, q_j) of
+Y = F₂^k, σ runs over the singletons, M = C is the symmetric k × k matrix with zero diagonal and entries c(q_i, q_j) of
 (258), and the dimension is a + corank C. In general it is the corank of the alternating matrix B = (0 Φ; Φᵀ C) of
-size a + k. The steps:
+size a + k. At rank 0 the BSD quotient is √(dm) L(E^(D), 1)/Ω = 2^(k+1) #Ш with #Ш odd. The steps, one per step of the
+proof, each with a control (a mutant of the step that must fail):
 
-  base     W from L({2, d}, 2), the class group of L certified trivial; the lines at 2 (the four classes of D) and at d
-           (E and E^(−1)); A for both parities, a, ξ_E; the lines at q in the coordinates (valuation at the degree-2
-           prime, symbol at the degree-1 prime): the image of E^(D)(Q_q)/2 for D = q, q ε has valuation 1 and symbol
-           m_q, the unramified line has symbol 1; φ_q(ξ_E) = 0 exactly where P_E ∈ 2E(F_q).
-  gens     the classes −1, ε, and generators π of the primes of L over 2, d and each q, give coordinates on
-           L(S, 2) = F₂^g. The functionals are the norm, the image mod the line at 2 and at d (by membership in
-           the line), and at each q the pair (valuation at the degree-2 prime, symbol at the degree-1 prime).
-  law      Sel_2 as the kernel on the relaxed group (direct), as a − v + k − rank M from the classes x_σ of the
-           subsets σ (law), and as the corank of B; C is asserted symmetric with zero diagonal.
-  check    ellrank at the twist by −m, r₂ + s, for every set of k primes q ≤ Q at the parity of k, at n = 1 and at
-           n ≠ 1; at D = +m for the other parity; (257) at k = 1 and the table of (258) at k = 2.
+  arith    L has one real place, one prime over 2 and d = P₁²P₂; the class group of L is trivial (certified); Gal(M/Q)
+           = S₃; every inert q is 𝔮₁𝔮₂ (degrees 1, 2); H¹(G_{2,d}, V) has 3 nonzero classes; p₁ exists in each class
+           mod 8. Control: the primes split in K are not 𝔮₁𝔮₂.
+  base     a for both parities, ξ_E; φ_q(ξ_E) = 0 exactly where P_E ∈ 2E(F_q). Control: the lines at 2 of the twists by
+           D = ±2, ±6, ±10 are not that of E; A₊ ≠ A₋.
+  local    the line ℓ_q in the coordinates (λ_q, μ_q): λ_q = 1 and μ_q = m_q for D = q, q ε; the unramified line has
+           μ_q = 1; the group {u = 0} on S^T has the rank of ellrank at the sets of k ≤ 2 primes. Control: u = μ.
+  compare  Sel_2(E^(s n p₁)) = A_s; q' = (−1)^k p₁ q_1 ⋯ q_k has q' ≡ 1 (mod 8), (q'/d) = 1 and D q' ~ s n p₁;
+           dim S^T = a − v + k; a − v ≤ dim Sel_2 ≤ a + k − 2v with the parity of a + k. Control: E₀ with s reversed,
+           p₁ ≡ q_1 ⋯ q_k, dim S^T = a + k.
+  recip    Σ_q λ_q(x) u_q(x') + u_q(x) λ_q(x') = 0 on S^T; λ(S^T) = Y; u(x_y + a) = u(x_y) + φ(a); C(y, y) = 0 at
+           every y of Y. Control: the form + λ_q λ_q'.
+  law      Sel_2 as the kernel of u on S^T (direct), as a − v + k − rank M from the classes x_σ, and as corank B,
+           against ellrank (r₂ + s) at the twists by −m (n = 1 and n ≠ 1) and at D = +m with the other parity; C
+           symmetric with zero diagonal; (257) at k = 1 and the table of (258) at k = 2. Controls: M with one entry
+           flipped, the diagonal set to 1, the rank of (258) on the first two primes.
+  sign     W₂ = A₊ + A₋; c⁺ = c⁻ at the pairs with φ = 0 at both parities; the law at D = ε m, s = ε(−1)^k. Controls:
+           A₊ ∩ A₋; the symbols at q' in one of Z₊, Z₋ only; s reversed.
+  bsd      √(dm) L(E^(−m), 1)/Ω = 2^(k+1) (L / bsd) at the twists of rank 0, from PARI's local terms; Control: 2^k, and
+           the quotient at the twists of rank 2.
   stats    the law over the sets against the model (φ_q uniform, C uniform alternating) with jackknife errors over the
            primes, against Poonen–Rains, and the matrix c against random symmetric matrices.
-  app      L(E^(−m), 1), L / bsd and √(dm) L / Ω from PARI at sets of rank 0 and rank 2.
-  stretch  c(q, q') against symmetric features and residue classes, against the splitting of q' in L(√x^(q)), and at the
-           two parities.
-controls: M with one entry flipped, with the diagonal set to 1, and the rank of (258) applied to the first two primes.
+  stretch  c(q, q') against symmetric features and residue classes, against the splitting of q' in L(√x^(q)).
 
-usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_261.py [--step check|stats|app|stretch]
-       [--d 11 ...] [--k 3 4] [--Q 100] [--nsample 1500] [--zonly] [--workers 4]
+ellrank is called as ellrank([ellrankinit(E), F]) in the pooled runs, and as ellrank(F) where PARI raises its error; the
+count of those calls is printed, and no twist is skipped.
+
+usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_261.py
+       [--step arith|base|local|compare|recip|law|sign|bsd|stats|stretch] [--d 11 ...] [--k 3 4] [--Q 100]
+       [--nsample 1500] [--zonly] [--workers 4]
 """
 
 import argparse
@@ -51,11 +62,12 @@ import cypari2
 import numpy as np
 
 from inert_255_proof import in_span
-from inert_256_fit import local_image, same_class, setup
+from inert_256_fit import cell_prime_table, h1_classes, local_image, same_class, setup
 from inert_257 import CLASSES, arith_step, inert_primes, kummer_class
 from inert_weighted import CURVES
 
 DS = (11, 19, 43, 67, 163)
+STEPS = ("arith", "base", "local", "compare", "recip", "law", "sign", "bsd", "stats", "stretch")
 _st = {}
 
 
@@ -173,6 +185,7 @@ class Engine:
 
     def __init__(self, pari, d, pool, seed=1):
         self.pari, self.d, self.pool = pari, d, sorted(pool)
+        self.mut = set()
         E, a4, a6, Lpol = setup(pari, d)
         self.E, self.a4, self.a6, self.Lpol = E, a4, a6, Lpol
         L = pari.bnfinit(Lpol, 1)
@@ -198,6 +211,9 @@ class Engine:
             for pr in sorted(pari.idealprimedec(L, q), key=lambda x: int(x[3])):
                 self.add(self.prime_gen(pr), q)
         self.m = {q: self.m_q(q) for q in self.pool}
+
+    def mq(self, q):
+        return 0 if "no_m" in self.mut else self.m[q]
 
     def prime_gen(self, pr):
         pari, L = self.pari, self.L
@@ -264,7 +280,7 @@ class Engine:
             for b in range(nb):
                 rows.append(sum((t[key] >> b & 1) << j for j, t in enumerate(tb)))
         for q in conditions:
-            rows.append(sum((t["at"][q][1] ^ (self.m[q] & (t["at"][q][2] & 1))) << j for j, t in enumerate(tb)))
+            rows.append(sum((t["at"][q][1] ^ (self.mq(q) & (t["at"][q][2] & 1))) << j for j, t in enumerate(tb)))
         return rows, len(idx)
 
     @staticmethod
@@ -314,7 +330,7 @@ class Engine:
         for q in qs:
             v1, c1, v2 = self.at(x, T, q)
             assert v1 == 0
-            out.append(c1 ^ (self.m[q] & v2))
+            out.append(c1 ^ (self.mq(q) & v2))
         return out
 
     def lam(self, x, T, qs):
@@ -392,8 +408,8 @@ def in_2e(pari, d, P, q):
 
 
 def base_step(en):
-    """a for both parities, ξ_E, and the lines at q: ℓ_q has a class of valuation 1 at the degree-2 prime and symbol
-    m_q at the degree-1 prime, the same for D = q and q ε; the unramified line of E has symbol 1"""
+    """a for both parities, ξ_E, φ_q(ξ_E) = 0 exactly where P_E ∈ 2E(F_q); control: the lines at 2 of the twists by
+    D with v₂(D) = 1 are not the line of E, and A₊ ≠ A₋"""
     pari, d = en.pari, en.d
     A = {s: en.relaxed((), s) for s in (1, -1)}
     a = {s: len(A[s]) for s in A}
@@ -402,6 +418,25 @@ def base_step(en):
     Lnf = pari.nfinit(en.Lpol)
     u = en.element(A[1][0], ())
     assert same_class(pari, Lnf, xi, u)
+    in2e = {q: in_2e(pari, d, P, q) for q in en.pool}
+    bad = [q for q in en.pool if (en.law((q,), 1)["v"] == 0) != in2e[q]]
+    assert not bad
+    rng = random.Random(3)
+    even = [D for D in (2, -2, 6, -6, 10, -10)
+            if not all(in_span(pari, en.L, en.line2, g, 2) for g in local_image(pari, en.L, en.a4, en.a6, D, 2, rng))]
+    assert len(even) == 6 and a[1] != a[-1]
+    print(f"base, d = {d}: a = {a[1]} for k odd (A = ⟨ξ_E⟩, ξ_E = class of the generator) and a = {a[-1]} for k even "
+          f"(A = A⁻); φ_q(ξ_E) = 0 exactly where P_E ∈ 2E(F_q) at the {len(en.pool)} inert q ≤ {en.Q}, exceptions "
+          f"{bad}; controls: the line at 2 of E^(D) is not that of E for D = ±2, ±6, ±10 ({len(even)} of 6), and "
+          f"A₊ ≠ A₋ (dimensions {a[1]}, {a[-1]})", flush=True)
+    return a, in2e
+
+
+def local_step(en):
+    """the lines at q: ℓ_q has a class of valuation 1 at the degree-2 prime and symbol m_q at the degree-1 prime, the
+    same for D = q and q ε; the unramified line has symbol 1; control: u = μ without the term m_q λ fails at the q
+    with m_q = 1"""
+    pari, d = en.pari, en.d
     rng = random.Random(2)
     for q in en.pool:
         eps = next(e for e in range(2, q) if int(pari.kronecker(e, q)) == -1)
@@ -414,14 +449,23 @@ def base_step(en):
             ln = local_image(pari, en.L, en.a4, en.a6, D, q, rng)
             v1, c1, v2, _ = en.symbols(ln[0], q)
             assert len(ln) == 1 and v1 % 2 == 0 and v2 % 2 == 0 and c1 == 1
-    in2e = {q: in_2e(pari, d, P, q) for q in en.pool}
-    bad = [q for q in en.pool if (en.law((q,), 1)["v"] == 0) != in2e[q]]
-    assert not bad
-    print(f"base, d = {d}: a = {a[1]} for k odd (A = ⟨ξ_E⟩, ξ_E = class of the generator) and a = {a[-1]} for k even "
-          f"(A = A⁻); at the {len(en.pool)} inert q ≤ {en.Q}: ℓ_q is spanned by a class of valuation 1 at the "
-          f"degree-2 prime and symbol m_q at the degree-1 prime, for D = q and q ε, the unramified line has symbol 1; "
-          f"m_q = 1 at {sum(en.m.values())}; φ_q(ξ_E) = 0 exactly where P_E ∈ 2E(F_q), exceptions {bad}", flush=True)
-    return a, in2e
+    ctl = sum(en.m.values())
+    assert ctl > 0
+    tot = wrong = 0
+    for k in (1, 2):
+        s = 1 if k % 2 else -1
+        for T in itertools.combinations(en.pool, k):
+            r = twist_rank(pari, en.E, -prod(T))
+            assert len(en.sel(T, s)) == r
+            en.mut = {"no_m"}
+            wrong += len(en.sel(T, s)) != r
+            en.mut = set()
+            tot += 1
+    assert wrong > 0
+    print(f"local, d = {d}: at the {len(en.pool)} inert q ≤ {en.Q}, the image of E^(D)(Q_q)/2 for D = q and q ε is "
+          f"one line with λ_q = 1 and μ_q = m_q, and for D = 1 and ε one line with λ_q = 0, μ_q = 1; m_q = 1 at "
+          f"{ctl}; the group {{u = 0}} on S^T has the rank of ellrank at all {tot} sets of k ≤ 2 primes; control: "
+          f"u_q = μ_q (no m_q) gives the wrong rank at {wrong} of them", flush=True)
 
 
 def init(d, mem):
@@ -473,7 +517,7 @@ def n_list(cell, T, rng, count=3):
     return [n for n in ns if n > 1 and all(n % (p * p) for p in ps[:30])]
 
 
-def check_k(en, pool, k, sets, cell, a_of, workers_pool, rng, Q, zonly=False):
+def check_k(en, pool, k, sets, cell, workers_pool, rng, Q, zonly=False):
     s = 1 if k % 2 else -1
     laws = {T: en.law(T, s) for T in sets}
     direct = {T: len(en.sel(T, s)) for T in sets}
@@ -496,6 +540,7 @@ def check_k(en, pool, k, sets, cell, a_of, workers_pool, rng, Q, zonly=False):
         hist[key] = hist.get(key, 0) + 1
     big = max(max(laws[T]["sizes"], default=0) for T in sets)
     assert all(laws[T]["border"] == laws[T]["dim"] for T in sets)
+    assert all(laws[T]["dim"] % 2 == (laws[T]["a"] + k) % 2 for T in sets)
     pair_only = sum(1 for T in sets if k > 2 and en.law(T[:2], -1)["dim"] != got[ms[T]]) if k > 2 else "n/a"
     ctl = {"flip": 0, "diag": 0}
     for T in sets:
@@ -542,9 +587,6 @@ def run_d(d, ks, Q, workers, t0, nsample, zonly=False):
     pool = inert_primes(pari, d, Q)
     en = Engine(pari, d, pool)
     en.Q = Q
-    arith_step(pari, d, en.Lpol, max(Q, 1000))
-    a, in2e = base_step(en)
-    from inert_256_fit import cell_prime_table
     _, cell = cell_prime_table(pari, en.E, d, 400)
     cell = sorted(cell)
     rng = random.Random(d)
@@ -556,11 +598,9 @@ def run_d(d, ks, Q, workers, t0, nsample, zonly=False):
             sets = list(itertools.combinations(zpool, k))
             if len(sets) > nsample:
                 sets = sorted(rng.sample(sets, nsample))
-            results[k] = check_k(en, pool, k, sets, cell, a, wp, rng, Q, zonly)
+            results[k] = check_k(en, pool, k, sets, cell, wp, rng, Q, zonly)
     print(f"d = {d} done, {time.time() - t0:.0f} s", flush=True)
     return results
-
-
 
 
 def alt_counts(n):
@@ -734,92 +774,6 @@ def app_init(d, mem):
     _st.update(pari=pari, E=E, d=d)
 
 
-def app_job(args):
-    """L(E^(−m), 1), the quotient L / bsd, and √(dm) L / Ω as a rational"""
-    m, = args
-    try:
-        return app_value(m)
-    except cypari2.PariError as e:
-        return m, None, None, False, None, False, f"PARI error: {str(e)[:80]}"
-
-
-def app_value(m):
-    pari, E, d = _st["pari"], _st["E"], _st["d"]
-    Em = pari.ellminimalmodel(pari.ellinit(pari.elltwist(E, -m)))
-    L = pari.ellL1(Em, 0)
-    q = L / pari.ellbsd(Em)
-    R = pari.sqrt(d * m) * L / E.omega()[0]
-    r = pari.bestappr(R, 10 ** 8)
-    ok = abs(float(R - r)) < 1e-12 * max(1.0, abs(float(R)))
-    qi = int(pari.round(q))
-    isint = abs(float(q - qi)) < 1e-8 * max(1.0, abs(float(q)))
-    return m, float(L), qi, isint, int(pari.valuation(r, 2)) if r else None, ok, str(r)
-
-
-def application(d, Q, per, workers, bound=10 ** 5):
-    """twists with |D| ≤ min(10⁵, 2.8·10⁶ / d): beyond that ellL1 needs a PARI stack above 1.1 GB"""
-    bound = min(bound, 28 * 10 ** 5 // d)
-    pari = cypari2.Pari()
-    pari.allocatemem(10 ** 9)
-    pool = inert_primes(pari, d, Q)
-    en = Engine(pari, d, pool)
-    from inert_256_fit import cell_prime_table
-    _, cell = cell_prime_table(pari, en.E, d, 400)
-    cell = sorted(cell)
-    rng = random.Random(d + 7)
-    picks = {}
-    small = bound
-    for k in (1, 2, 3, 4):
-        s = 1 if k % 2 else -1
-        by = {0: [], 2: []}
-        for T in itertools.combinations(pool, k):
-            if fund(prod(T)) > bound:
-                continue
-            dm = len(en.sel(T, s))
-            if dm in by:
-                by[dm].append(T)
-        for dm, lst in by.items():
-            rng.shuffle(lst)
-            low = [T for T in lst if fund(prod(T)) <= small]
-            high = [T for T in lst if fund(prod(T)) > small]
-            for T in low[:per[dm]] + high[:2]:
-                n = 1
-                if rng.random() < 0.4:
-                    ps = [p for p in cell if p not in T and fund(prod(T) * p) <= small]
-                    if ps:
-                        n = rng.choice(ps)
-                m = fund(prod(T) * n)
-                if m <= bound:
-                    picks[m] = (k, dm, T, n)
-    t0 = time.time()
-    with get_context("spawn").Pool(workers, initializer=app_init, initargs=(d, 11 * 10 ** 8)) as wp:
-        res = wp.map(app_job, [(m,) for m in sorted(picks)], chunksize=1)
-    rows = {}
-    errs = [x for x in res if x[1] is None]
-    assert not errs, errs
-    for m, L, qi, isint, v2, ok, r in res:
-        k, dm, T, n = picks[m]
-        rows.setdefault((k, dm), []).append((m, L, qi, isint, v2, ok, r))
-    out = {}
-    for (k, dm), lst in sorted(rows.items()):
-        odd = sum(1 for x in lst if x[3] and x[2] % 2 == 1)
-        nz = sum(1 for x in lst if x[1] > 1e-20)
-        vals = {}
-        for x in lst:
-            vals[x[4]] = vals.get(x[4], 0) + 1
-        out[k, dm] = (len(lst), nz, odd, vals, all(x[5] for x in lst))
-        print(f"application, d = {d}, k = {k}, dim Sel_2 = {dm}: {len(lst)} twists with m ≤ {bound}, "
-              f"largest m {max(x[0] for x in lst)}; L(E^(−m), 1) ≠ 0 at {nz}; L / bsd an odd integer at {odd}; "
-              f"v₂(√(dm) L / Ω) counts {sorted(vals.items(), key=str)}; √(dm) L / Ω rational at "
-              f"{sum(1 for x in lst if x[5])} of {len(lst)}", flush=True)
-        if dm == 0:
-            assert nz == len(lst) and odd == len(lst) and len(vals) >= 1
-        else:
-            assert odd < len(lst)
-    print(f"application, d = {d}: {len(picks)} twists, {time.time() - t0:.0f} s", flush=True)
-    return out
-
-
 def frob_test(en, Z, c, s, rs, count=120):
     """c(q, q') = 0 exactly when the degree-1 prime over q' splits in L(√x^(q)): checked with the relative extension"""
     pari = en.pari
@@ -920,20 +874,310 @@ def stretch(d, Q, perms=200, seed=3):
                       flush=True)
 
 
+def new_pari():
+    pari = cypari2.Pari()
+    pari.allocatemem(10 ** 9)
+    return pari
+
+
+def twist_rank(pari, E, D):
+    """r₂ + s of E^(D) by ellrank(F) directly; any PARI error stops the run"""
+    D = D if D % 4 in (0, 1) else 4 * D
+    r = pari.ellrank(pari.ellinit(pari.elltwist(E, D)))
+    return int(r[1]) + int(r[2])
+
+
+def random_sets(pool, k, count, rng):
+    sets = list(itertools.combinations(pool, k))
+    return sorted(rng.sample(sets, count)) if len(sets) > count else sets
+
+
+def arith(d, Q):
+    """L, K, the primes of L over 2, d and q; W = H¹(G_{2,d}, V) has 3 nonzero classes; control: the primes q split in
+    K are not 𝔮₁𝔮₂"""
+    pari = new_pari()
+    E, a4, a6, Lpol = setup(pari, d)
+    Lnf = arith_step(pari, d, Lpol, max(Q, 1000))
+    assert int(pari.polsturm(Lpol)) == 1 and int(E[11]) < 0 and len(pari.elltors(E)[1]) == 0
+    p2 = pari.idealprimedec(Lnf, 2)
+    assert len(p2) == 1 and int(p2[0][2]) * int(p2[0][3]) == 3
+    assert sorted((int(p[2]), int(p[3])) for p in pari.idealprimedec(Lnf, d)) == [(1, 1), (2, 1)]
+    _, _, small = h1_classes(pari, Lpol, (2, d))
+    assert len(small) == 3
+    split = [q for q in map(int, pari(f"primes([3, {Q}])")) if q != d and int(pari.kronecker(-d, q)) == 1]
+    wrong = [q for q in split
+             if sorted((int(p[2]), int(p[3])) for p in pari.idealprimedec(Lnf, q)) != [(1, 1), (1, 2)]]
+    assert len(wrong) == len(split) > 0
+    print(f"arith, d = {d}: L has one real place and one prime over 2 (L ⊗ Q_2 a field), d = P₁²P₂ with degrees 1, 1 "
+          f"(one root of f in Q_d), E(Q)[2] = 0, H¹(G_{{2,{d}}}, V) has {len(small)} nonzero classes; control: the "
+          f"{len(wrong)} primes q ≤ {Q} split in K are not 𝔮₁𝔮₂ in L", flush=True)
+
+
+def compare(d, Q, nsample):
+    """Step 4: Sel₂(E₀) = A_s for E₀ = E^(s n p₁); the base twist q' = (−1)^k p₁ q₁ ⋯ q_k has q' ≡ 1 (mod 8),
+    (q'/d) = 1, sign (−1)^k and D q' ~ s n p₁; dim S^T = a − v + k; and a − v ≤ dim Sel₂(E^(D)) ≤ a + k − 2v with
+    the parity of a + k. Controls: E₀ with the sign of s reversed, p₁ ≡ q₁ ⋯ q_k (mod 8) for k odd, dim S^T = a + k."""
+    pari = new_pari()
+    pool = inert_primes(pari, d, Q)
+    en = Engine(pari, d, pool)
+    E = en.E
+    _, cell = cell_prime_table(pari, E, d, 400)
+    cell = sorted(cell)
+    rng = random.Random(d)
+    a = {s: len(en.relaxed((), s)) for s in (1, -1)}
+    tot = wrong = 0
+    for s in (1, -1):
+        for p1 in cell:
+            for n in (1, rng.choice([p for p in cell if p != p1])):
+                assert twist_rank(pari, E, s * n * p1) == a[s]
+                wrong += twist_rank(pari, E, -s * n * p1) != a[s]
+                tot += 1
+    assert wrong == tot
+    nsets = nbad_p1 = nbad_s = 0
+    for k in range(1, 6):
+        s = (-1) ** (k + 1)
+        for T in random_sets(pool, k, nsample, rng):
+            P = prod(T)
+            p1 = next(p for p in cell if p not in T and p % 8 == ((-1) ** k * P) % 8)
+            qp = (-1) ** k * p1 * P
+            assert qp % 8 == 1 and int(pari.kronecker(qp, d)) == 1 and (qp < 0) == (k % 2 == 1)
+            assert int(pari.kronecker(-d, p1)) == 1 and int(pari.issquare(s * p1 * qp * -P))
+            if k % 2:
+                nbad_p1 += (-next(p for p in cell if p not in T and p % 8 == P % 8) * P) % 8 != 1
+            L = en.law(T, s)
+            S = en.relaxed(T, s)
+            assert len(S) == L["a"] - L["v"] + k
+            nbad_s += len(S) != L["a"] + k
+            dim = twist_rank(pari, E, -P)
+            assert dim == L["dim"] and dim % 2 == (L["a"] + k) % 2
+            assert L["a"] - L["v"] <= dim <= L["a"] + k - 2 * L["v"]
+            nsets += 1
+    assert nbad_p1 > 0 and nbad_s > 0
+    print(f"compare, d = {d}: Sel₂(E^(s n p₁)) = A_s (rank {a[1]} for s = 1, {a[-1]} for s = −1) at {tot} twists "
+          f"(p₁ inert in L below 400, n = 1 or a prime of the cell); at {nsets} sets of k = 1, …, 5 primes q ≤ {Q}: "
+          f"p₁ exists in the class (−1)^k q₁ ⋯ q_k mod 8, q' ≡ 1 (mod 8), (q'/d) = 1, D q' ~ s n p₁, "
+          f"dim S^T = a − v + k, a − v ≤ dim Sel₂ ≤ a + k − 2v and dim Sel₂ ≡ a + k (mod 2) with ellrank; controls: "
+          f"E₀ with s reversed has the wrong rank at {wrong} of {tot}; p₁ ≡ q₁ ⋯ q_k gives q' ≢ 1 (mod 8) at "
+          f"{nbad_p1} of the odd-k sets; dim S^T = a + k fails at {nbad_s} of {nsets}", flush=True)
+
+
+def recip(d, Q, nsample):
+    """Step 5: Σ_q λ_q(x) u_q(x') + u_q(x) λ_q(x') = 0 on all pairs of a basis of S^T; λ(S^T) = N; u(x_y + a) =
+    u(x_y) + φ(a); C(y, y) = 0 at every y of N. Control: the non-alternating form λ μ' + μ λ' + λ λ' breaks the sum."""
+    pari = new_pari()
+    pool = inert_primes(pari, d, Q)
+    en = Engine(pari, d, pool)
+    rng = random.Random(d + 1)
+    nsets = npairs = nbad = nshift = ndiag = 0
+    for k in range(1, 6):
+        s = (-1) ** (k + 1)
+        for T in random_sets(pool, k, nsample, rng):
+            R, A, L = en.relaxed(T, s), en.relaxed((), s), en.law(T, s)
+            lam = [sum(b << i for i, b in enumerate(en.lam(x, T, T))) for x in R]
+            assert f2_rank(lam) == k - L["v"] and len(R) == L["a"] + k - L["v"]
+            assert all(not (popcount(ly & r) & 1) for ly in lam for r in L["phi"])
+            broken = {False: 0, True: 0}
+            for extra in broken:
+                for x, y in itertools.combinations(R, 2):
+                    tot = 0
+                    for q in T:
+                        lx, ly = en.lam(x, T, [q])[0], en.lam(y, T, [q])[0]
+                        ux, uy = en.ur(x, T, [q])[0], en.ur(y, T, [q])[0]
+                        tot ^= (lx & uy) ^ (ux & ly) ^ (extra & lx & ly)
+                    broken[extra] += tot
+                    npairs += not extra
+            assert broken[False] == 0, (T, s)
+            nbad += broken[True] > 0
+            for size in range(1, k + 1):
+                for sig in itertools.combinations(T, size):
+                    y = sum(1 << T.index(q) for q in sig)
+                    if any(popcount(r & y) & 1 for r in L["phi"]):
+                        continue
+                    x = en.ramified(sig, s)
+                    assert sum(en.ur(x, sig, list(sig))) % 2 == 0, (T, sig)
+                    ndiag += 1
+                    for a_ in A:
+                        for q2 in T:
+                            u1, u2 = en.ur(x, sig, [q2])[0], en.ur(x ^ a_, sig, [q2])[0]
+                            assert u1 ^ u2 == en.at(a_, (), q2)[1]
+                            nshift += 1
+            nsets += 1
+    assert nbad > 0
+    print(f"recip, d = {d}: at {nsets} sets of k = 1, …, 5 primes q ≤ {Q}: the sum (R) is 0 at all {npairs} pairs "
+          f"of a "
+          f"basis of S^T, λ(S^T) = Y, u(x_y + a) = u(x_y) + φ(a) at {nshift} (y, a, q), and C(y, y) = 0 at all "
+          f"{ndiag} y of Y, not only at a basis; control: with the term "
+          f"λ_q(x) λ_q(x') added the sum is not 0 at {nbad} of the {nsets} sets", flush=True)
+
+
+def sign(d, Q, nsample):
+    """Step 8: W₂ = A₊ + A₋; c⁺ = c⁻ at the pairs of primes with φ = 0 at both parities; the law at D = ε m with
+    s = ε (−1)^k. Controls: W₂ ≠ A₊ ∩ A₋; the symbols differ at the pairs (q, q') with q' in one of Z₊, Z₋ only; the
+    law at D = ε m with s reversed."""
+    pari = new_pari()
+    pool = inert_primes(pari, d, Q)
+    en = Engine(pari, d, pool)
+    Ap, Am, W2 = en.relaxed((), 1), en.relaxed((), -1), en.relaxed((), 0)
+    span = f2_rank(Ap + Am)
+    assert f2_rank(W2) == span == len(W2) and len(Ap) + len(Am) - span != len(W2)
+    Zp, cp = cmatrix(en, 1)
+    Zm, cm = cmatrix(en, -1)
+    both = [q for q in Zp if q in Zm]
+    pairs = [(q, q2) for q in both for q2 in both if q != q2]
+    assert pairs and all(cp[p] == cm[p] for p in pairs)
+    only = [q for q in pool if (q in Zp) != (q in Zm)]
+    xp = {q: en.ramified((q,), 1) for q in both}
+    xm = {q: en.ramified((q,), -1) for q in both}
+    diff = sum(en.ur(xp[q], (q,), [q2])[0] != en.ur(xm[q], (q,), [q2])[0] for q in both for q2 in only)
+    assert diff > 0
+    E = en.E
+    _, cell = cell_prime_table(pari, E, d, 400)
+    cell = sorted(cell)
+    rng = random.Random(d + 2)
+    small = [q for q in pool if q <= 60]
+    tot = bad = wrong = 0
+    for k in range(1, 5):
+        for T in random_sets(small, k, nsample, rng):
+            for eps in (1, -1):
+                s = eps * (-1) ** k
+                ps = [p for p in cell if p not in T and prod(T) * p < 20000]
+                for n in (1, rng.choice(ps)) if ps else (1,):
+                    r = twist_rank(pari, E, eps * prod(T) * n)
+                    bad += len(en.sel(T, s)) != r
+                    wrong += len(en.sel(T, -s)) != r
+                    tot += 1
+    assert bad == 0 and wrong > 0
+    print(f"sign, d = {d}: W₂ = A₊ + A₋ (dimensions {len(W2)} = {len(Ap)} + {len(Am)} − {len(Ap) + len(Am) - span}); "
+          f"c⁺ = c⁻ at all {len(pairs)} pairs of {len(both)} primes q ≤ {Q} with φ = 0 at both parities; dim Sel₂ of "
+          f"E^(ε m) is the law with s = ε(−1)^k at {tot} twists, both signs, failures {bad}; controls: A₊ ∩ A₋ has "
+          f"dimension {len(Ap) + len(Am) - span} ≠ {len(W2)}; the symbols differ at {diff} of {len(both) * len(only)} "
+          f"pairs (q, q') with q' in one of Z₊, Z₋ only; s reversed fails at {wrong} of {tot}", flush=True)
+
+
+def bsd_init(d, mem):
+    app_init(d, mem)
+
+
+def bsd_job(args):
+    """the quantities of the corollary at one twist: L(E^(−m), 1), PARI's quotient L / ellbsd, √(dm) L / Ω, the local
+    terms and the torsion of the minimal model"""
+    m, k, T, n = args
+    pari, E, d = _st["pari"], _st["E"], _st["d"]
+    Em = pari.ellminimalmodel(pari.ellinit(pari.elltwist(E, -m)))
+    L = pari.ellL1(Em, 0)
+    bsd = pari.ellbsd(Em)
+    om = Em.omega()[0]
+    R = pari.sqrt(d * m) * om / E.omega()[0]
+    ratio = pari.sqrt(d * m) * L / E.omega()[0]
+    r = pari.bestappr(ratio, 10 ** 8)
+    primes = [2, d] + list(T) + ([n] if n > 1 else [])
+    cs = {p: int(pari.elllocalred(Em, p)[3]) for p in primes}
+    tors = int(pari.elltors(Em)[0])
+    tam = int(pari.ellglobalred(Em)[2])
+    sha = L / bsd
+    qi = int(pari.round(sha))
+    return dict(m=m, k=k, T=T, n=n, L=float(L), qi=qi, isint=abs(float(sha - qi)) < 1e-8 * max(1.0, abs(float(sha))),
+                sq=bool(pari.issquare(qi)) if qi > 0 else False, R=float(R), cs=cs, tors=tors, tam=tam,
+                ratio_ok=abs(float(ratio - r)) < 1e-12 * max(1.0, abs(float(ratio))), r=(int(r.numerator()) if r else 0,
+                int(r.denominator()) if r else 1), bsd_ok=abs(float(bsd - om * tam / tors ** 2)) < 1e-9 * float(bsd))
+
+
+def bsd(d, Q, per, workers, bound=10 ** 5):
+    """The corollary: where dim Sel₂ = 0, √(dm) L(E^(−m), 1)/Ω = 2^(k+1) #Ш, #Ш odd; against PARI's quotient. Controls:
+    the exponent k in place of k + 1; at the twists of rank 2 the quotient is never an odd integer. |D| ≤ min(10⁵,
+    2.8·10⁶/d), where PARI's stack of 1.1 GB suffices for ellL1."""
+    bound = min(bound, 28 * 10 ** 5 // d)
+    pari = new_pari()
+    pool = inert_primes(pari, d, Q)
+    en = Engine(pari, d, pool)
+    _, cell = cell_prime_table(pari, en.E, d, 400)
+    cell = sorted(cell)
+    rng = random.Random(d + 7)
+    picks = {}
+    for k in (1, 2, 3, 4):
+        s = 1 if k % 2 else -1
+        by = {0: [], 2: []}
+        for T in itertools.combinations(pool, k):
+            if fund(prod(T)) <= bound and len(en.sel(T, s)) in by:
+                by[len(en.sel(T, s))].append(T)
+        for dm, lst in by.items():
+            rng.shuffle(lst)
+            low = [T for T in lst if fund(prod(T)) <= bound // 4]
+            high = [T for T in lst if fund(prod(T)) > bound // 4]
+            for T in low[:per[dm]] + high[:2]:
+                n = 1
+                if rng.random() < 0.4:
+                    ps = [p for p in cell if p not in T and fund(prod(T) * p) <= bound]
+                    n = rng.choice(ps) if ps else 1
+                m = fund(prod(T) * n)
+                if m <= bound:
+                    picks[m] = (k, dm, T, n)
+    t0 = time.time()
+    with get_context("spawn").Pool(workers, initializer=bsd_init, initargs=(d, 11 * 10 ** 8)) as wp:
+        res = wp.map(bsd_job, [(m, k, T, n) for m, (k, dm, T, n) in sorted(picks.items())], chunksize=1)
+    rows = {}
+    for x in res:
+        rows.setdefault((x["k"], picks[x["m"]][1]), []).append(x)
+    out = {}
+    for (k, dm), lst in sorted(rows.items()):
+        if dm == 0:
+            for x in lst:
+                loc = {2: 1, d: 2, **{q: 2 for q in x["T"]}, **({x["n"]: 1} if x["n"] > 1 else {})}
+                assert x["L"] > 1e-20 and x["isint"] and x["qi"] % 2 == 1 and x["ratio_ok"] and x["bsd_ok"]
+                assert x["cs"] == loc and x["tam"] == 2 ** (k + 1) and x["tors"] == 1 and abs(x["R"] - 1) < 1e-9
+                assert x["r"] == (2 ** (k + 1) * x["qi"], 1), (x["m"], x["r"], x["qi"], k)
+            ctl = sum(x["r"] == (2 ** k * x["qi"], 1) for x in lst)
+            assert ctl == 0
+            extra = f"; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of " \
+                    f"2^(k+1): fails at {len(lst) - ctl} of {len(lst)}"
+        else:
+            odd = sum(1 for x in lst if x["isint"] and x["qi"] % 2 == 1 and x["L"] > 1e-20)
+            assert odd < len(lst)
+            extra = f"; control: L / bsd is an odd integer at {odd} of {len(lst)}"
+        sq = sum(x["sq"] for x in lst)
+        out[k, dm] = (len(lst), sq)
+        print(f"bsd, d = {d}, k = {k}, dim Sel₂ = {dm}: {len(lst)} twists with m ≤ {bound}, largest m "
+              f"{max(x['m'] for x in lst)}; L ≠ 0 at {sum(x['L'] > 1e-20 for x in lst)}; L / bsd is an odd integer at "
+              f"{sum(x['isint'] and x['qi'] % 2 == 1 for x in lst)}, a square at {sq}{extra}", flush=True)
+    print(f"bsd, d = {d}: {len(picks)} twists, {time.time() - t0:.0f} s", flush=True)
+    return out
+
+
+def engine(d, Q):
+    pari = new_pari()
+    en = Engine(pari, d, inert_primes(pari, d, Q))
+    en.Q = Q
+    return en
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--step", choices=("check", "stats", "app", "stretch"), default="check")
+    ap.add_argument("--step", choices=STEPS, default="law")
     ap.add_argument("--d", type=int, nargs="*", default=list(DS))
     ap.add_argument("--k", type=int, nargs="*", default=[1, 2, 3, 4, 5, 6])
     ap.add_argument("--Q", type=int, default=100)
-    ap.add_argument("--nsample", type=int, default=1500)
+    ap.add_argument("--nsample", type=int, default=None)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--zonly", action="store_true", help="check only the sets with φ_q = 0 at every prime (v = 0)")
     a = ap.parse_args()
     t0 = time.time()
     for d in a.d:
-        if a.step == "check":
-            run_d(d, a.k, a.Q, a.workers, t0, a.nsample, a.zonly)
+        if a.step == "arith":
+            arith(d, a.Q)
+        elif a.step == "base":
+            base_step(engine(d, a.Q))
+        elif a.step == "local":
+            local_step(engine(d, a.Q))
+        elif a.step == "compare":
+            compare(d, a.Q, a.nsample or 60)
+        elif a.step == "recip":
+            recip(d, a.Q, a.nsample or 60)
+        elif a.step == "law":
+            run_d(d, a.k, a.Q, a.workers, t0, a.nsample or 1500, a.zonly)
+        elif a.step == "sign":
+            sign(d, a.Q, a.nsample or 60)
+        elif a.step == "bsd":
+            bsd(d, a.Q, {0: 50, 2: 12}, min(a.workers, 3))
         elif a.step == "stats":
             if d == a.d[0]:
                 for k in (3, 4):
@@ -947,9 +1191,7 @@ def main():
                 for par in (0, 1):
                     print(f"stats PR, limit k → ∞, parity {par} (Prop. 2.6(f) conditioned): "
                           + ", ".join(f"{j}: {w:.4f}" for j, w in pr_limit(par).items()), flush=True)
-            stats_d(d, a.Q, a.nsample, 200, [k for k in a.k if k in (3, 4)])
-        elif a.step == "app":
-            application(d, a.Q, {0: 20, 2: 6}, min(a.workers, 2))
+            stats_d(d, a.Q, a.nsample or 1500, 200, [k for k in a.k if k in (3, 4)])
         else:
             stretch(d, a.Q)
     print(f"total {time.time() - t0:.0f} s")
