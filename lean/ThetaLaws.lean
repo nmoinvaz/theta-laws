@@ -11,6 +11,7 @@ import ThetaLaws.Fermat183
 import ThetaLaws.Congruences
 import ThetaLaws.Weights
 import ThetaLaws.TwoAdic
+import ThetaLaws.TwoAdic.Laws108Det
 import ThetaLaws.Ternary
 import ThetaLaws.Ternary.Inert256K
 import ThetaLaws.Ternary.Inert256Data
@@ -21,6 +22,7 @@ import ThetaLaws.Ternary.F2Sum
 import ThetaLaws.Ternary.Inert261Gen
 import ThetaLaws.Ternary.Inert261Join
 import ThetaLaws.Ternary.Inert261Dim
+import ThetaLaws.Ternary.Inert261Rank
 import ThetaLaws.Ternary.Inert262Affine
 import ThetaLaws.Ternary.Inert262Inst259
 import ThetaLaws.Ternary.Inert262Lemma2

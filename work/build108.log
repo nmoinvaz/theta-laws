@@ -1,0 +1,5 @@
+✔ [2/3] Built ThetaLaws.TwoAdic.Lemma9 (818ms)
+✔ [3/3] Built ThetaLaws.TwoAdic.Laws108 (1.5s)
+Build completed successfully (3 jobs).
+leancheck: ThetaLaws.TwoAdic.Laws108 exit 0, peak 508 MB
+secs 3

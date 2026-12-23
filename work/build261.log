@@ -1,0 +1,15 @@
+✔ [2/4] Built ThetaLaws.Ternary.F2Sum (13s)
+ℹ [3/4] Built ThetaLaws.Ternary.Inert261Gen (792ms)
+info: ThetaLaws/Ternary/Inert261Gen.lean:495:0: 'ThetaLaws.Ternary.Inert261Gen.row_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/Ternary/Inert261Gen.lean:496:0: 'ThetaLaws.Ternary.Inert261Gen.bordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/Ternary/Inert261Gen.lean:497:0: 'ThetaLaws.Ternary.Inert261Gen.cnt_eq_length' depends on axioms: [propext]
+info: ThetaLaws/Ternary/Inert261Gen.lean:498:0: 'ThetaLaws.Ternary.Inert261Gen.nodup_allVec' depends on axioms: [propext, Quot.sound]
+info: ThetaLaws/Ternary/Inert261Gen.lean:499:0: 'ThetaLaws.Ternary.Inert261Gen.ex_counts' depends on axioms: [propext]
+info: ThetaLaws/Ternary/Inert261Gen.lean:500:0: 'ThetaLaws.Ternary.Inert261Gen.mutant_rad' depends on axioms: [propext]
+info: ThetaLaws/Ternary/Inert261Gen.lean:501:0: 'ThetaLaws.Ternary.Inert261Gen.mutant_no_kerT' depends on axioms: [propext]
+info: ThetaLaws/Ternary/Inert261Gen.lean:502:0: 'ThetaLaws.Ternary.Inert261Gen.mutant_no_N' depends on axioms: [propext]
+ℹ [4/4] Built ThetaLaws.Ternary.Inert261Dim (516ms)
+info: ThetaLaws/Ternary/Inert261Dim.lean:127:0: 'ThetaLaws.Ternary.Inert261Dim.pow2_of_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/Ternary/Inert261Dim.lean:128:0: 'ThetaLaws.Ternary.Inert261Dim.dimension_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (4 jobs).
+leancheck: ThetaLaws.Ternary.Inert261Dim exit 0, peak 571 MB

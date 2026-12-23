@@ -9,9 +9,9 @@ coordinate split: the vectors with first coordinate 1 are empty or a translate o
 `rad_N(C)` are such subsets, so `dimension_form` gives `e₁, e₂` with `#ker Φᵀ = 2^{e₁}`, `#rad_N(C) = 2^{e₂}` and
 `#ker B = 2^{e₁ + e₂}`: `dim ker B = dim ker Φᵀ + dim rad_N(C)`, the second summand being the corank of `C|_N`.
 
-Not proved here: that `e₁ = a - v` with `v = rank Φ` (rank-nullity for `Φᵀ`, which needs `|N|·|N^⊥| = 2^k`), so the
-page's form `(a - v) + corank(C|_N)` is stated with `dim ker Φᵀ` in the place of `a - v`. The `mutant_*` theorems show that
-a set that is not closed (3 elements of `𝔽₂²`) has no power of 2 as its size.
+Here the page's form `(a - v) + corank(C|_N)` is stated with `dim ker Φᵀ` in the place of `a - v`; `Inert261Rank.lean`
+proves `e₁ = a - v` for `v = rank Φ`, the dimension of the row space. The `mutant_*` theorems show that a set that is
+not closed (3 elements of `𝔽₂²`) has no power of 2 as its size.
 -/
 
 namespace ThetaLaws.Ternary.Inert261Dim

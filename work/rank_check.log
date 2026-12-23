@@ -1,0 +1,7 @@
+'ThetaLaws.Ternary.Inert261Rank.rank_nullity' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert261Rank.kerT_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Inert261Rank.dim_ker_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaLaws.Ternary.Inert261Rank.twoRows_counts' depends on axioms: [propext]
+'ThetaLaws.Ternary.Inert261Rank.mutant_k_minus_v' depends on axioms: [propext]
+leancheck: ThetaLaws/Ternary/Inert261Rank.lean exit 0, peak 0 MB
+secs 1

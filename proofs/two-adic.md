@@ -199,6 +199,8 @@ In each the other sign fails at some case, so $`\nu`$ is forced at every class. 
 
 With Theorem 1, (121) holds with $`\sigma'`$ in place of $`\sigma`$, and $`v_2(V_u) = k + f_u`$ exactly where $`\sigma' = 1`$, which is (120). The linear algebra of the page then gives (108) and (109). $`L\mathbf 1 = 0`$, so at $`u \ne 1, s = (L + \mathrm{diag}\, s)\mathbf 1`$ is in the column space and $`\sigma = 1 \iff \det(L + \mathrm{diag}\, s) = 1`$. At $`u = 1, k_5`$ odd, $`L`$ is symmetric by quadratic reciprocity in $`\mathbb Z[i]`$, so its columns lie in $`\mathbf 1^\perp`$, which does not contain $`m`$, and $`\sigma = 1 \iff \mathrm{rank}\, L = k - 1`$. So all four laws follow from Lemma 10, which the page checked at 123,668 values with [heegner31.py](../laws/heegner31.py).
 
+[Laws108Det.lean](../lean/ThetaLaws/TwoAdic/Laws108Det.lean) proves these readings in Lean at every $`k`$: with $`\det`$ by elimination over $`\mathbb F_2`$ (the product of the pivots) and $`\mathrm{rank}`$ the number of pivots, $`\ker M = 0 \iff \det M = 1`$, and $`\ker L = \{0, \mathbf 1\} \iff \mathrm{rank}\, L = k - 1`$ for $`L`$ with zero row sums. That this $`\det`$ is the Laplace expansion is checked at size $`\le 3`$, not proved at every size.
+
 **Lemma 10.** $`\mathrm{Sel}_{1+i}(E_D/K) \cong \ker S_u`$, so $`\sigma' = \sigma`$.
 
 *Proof.* $`E_D: y^2 = x(x^2 - D^2)`$ is 2-isogenous to $`y^2 = x(x^2 + 4D^2)`$, its twist by $`2i = (1+i)^2`$, so the isogeny is $`1 + i`$ up to an automorphism, and $`P \mapsto x(P)`$ maps $`E_D(K_v)/(1+i)`$ into $`K_v^*/K_v^{*2}`$, with $`(0, 0) \mapsto -D^2 \equiv 1`$. $`\mathrm{Sel}_{1+i}`$ lies in $`K(S, 2) = \langle i, 1 + i, \lambda_1, \ldots, \lambda_k \rangle`$, as $`-1`$ is a square. Write $`d = i^a(1+i)^b\prod \lambda_j^{x_j}`$.
