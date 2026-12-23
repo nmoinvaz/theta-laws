@@ -13,7 +13,8 @@ criterion of `Congruent/EulerConverse.lean`, and that a square prime to `q` has 
 * `euler_one_iff_sq`: the two together, for `q ∤ a`.
 
 The statements use `a ^ ((q - 1) / 2) % q`, which is `euler q a` by definition; this file does not import
-`Inert256.lean`, whose imports are large. See `docs/lean-2.md` and the (256) row of `docs/lean-ternary.md`.
+`Inert256.lean`, so that it builds with the converse of Euler's criterion alone. `Inert256Square.lean` joins it to
+`twist_q`. See `docs/lean-2.md` and the (256) row of `docs/lean-ternary.md`.
 -/
 
 namespace ThetaLaws.Ternary.Inert256Sq
