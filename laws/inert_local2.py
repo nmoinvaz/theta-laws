@@ -1,18 +1,29 @@
-"""The local term at 2 of the laws (256), (259), (262): b_2 is the parity of a valuation where ξ is trivial at 2.
+"""The local term at 2 of the laws (256), (259), (262): b_2 is a Hilbert symbol at 2 in all three types.
 
 Notation of inert_262.py and proofs/inert-local2.md. For a set T of k inert primes, an entry (i, j) of the pairing
 matrix M_c, a basis (ξ, ξ') of the plane ⟨ξ_i, ξ_j⟩ and α ∈ F_ξ(S, 2) with N_{F/L}(α) ≡ ξ', F = L(√ξ), the
-coefficient of x_2 = [n ≡ ±3 mod 8] in M_c(i, j) is a_2 = inv_2(ψ_K ∪ b) at 2 (Φ_2(D, D*) of Step 2 of (262)).
-The claim, with 𝔓 a prime of F over 2:
+coefficient of x_2 = [n ≡ ±3 mod 8] in M_c(i, j) is a_2 = inv_2(ψ_K ∪ b + c* ∪ ξ') at 2 (Φ_2(D, D*) of Step 2 of (262)).
+The claim, with 𝔓 a prime of F over 2 and z_0 ∈ F ⊗ L_w with N(z_0) = −d in L_w:
 
   A   ξ trivial at 2:        b_2 = [(−d, α)_𝔓 = −1] = [v_𝔓(α) odd], the same at both primes over 2;
-  B1  ξ' trivial, ξ not:     b_2 = [v_w(Tr_{F/L}(α) + 2η) odd], η² = N_{F/L}(α), w the prime of L over 2.
+  B1  ξ' trivial, ξ not:     b_2 = [v_w(Tr_{F/L}(α) + 2η) odd] = [(α, z_0)_𝔓 = −1], η² = N_{F/L}(α);
+  B2  neither trivial:       b_2 = [(α, z_0)_𝔓 = −1], F_𝔓(√α)/L_w cyclic of degree 4.
 
-The steps, each with a control (a mutant that must fail), one printed line per set T:
+The steps, each with a control (a mutant that must fail), one printed line per set T unless said:
 
+  S_4     the cocycle R = ψ ∪ q∘ξ + c* ∪ ξ of the reduction of type B2 on Γ = V ⋊ S_3 ≅ S_4: a cocycle, no
+          coboundary, nor is R + ψ ∪ ψ. Controls: its two terms alone, and c* = ξ, are no cocycles.
+  nu      in L_w = Q_2(∛2), ξ the class of discriminant valuation 2: for all classes of u mod w^14 with ξ − u² a
+          square, [(ν, z_0)_𝔓 = −1] = [u a unit], ν = ξ + uρ.
   local   per d: 2 is totally ramified in L (e = 3, f = 1), −d ≡ 5 mod 8, so (−d, x)_{L_w} = (−1)^{v_w(x)} at random
           x ∈ L, and (−d, x)_{L_w} = (−d, N x)_{Q_2} (projection formula). Controls: (−1, x)_{L_w} against the
           parity of v_w; (a, x)_{L_w} against (N a, N x)_{Q_2} at random a ∈ L.
+  classes per d: L_w^×/□ has 32 classes, 4 of square norm with discriminant valuations 0, 2, 6, 6 of L_w(√x)/L_w, the
+          image of E(Q_2)/2 is the class of valuation 2; a nonsquare x with L_w(√x) unramified exists only without
+          the norm condition (control: 3000 random x ∈ L).
+  eps     per d: the local terms of R at d and at the real place for every S_4-extension that can occur there,
+          and the classes of L(S_0, 2), S_0 = {2, d}, that give ε = 0 by reciprocity (Step 6 of the page). Control:
+          at d with γ_t of order 2 the term is 1 at half of the cases.
   data    ellrank at the first twists of the classes x = 0 and x = e_2 of T, with n ≤ NMAX: r₂ + s = r at all;
           ellrank(F) in place of ellrank([ellrankinit(E), F]) after a PARI error, counted.
   alpha   per entry a basis (ξ, ξ') with ξ trivial at 2 and α ∈ F_ξ(S, 2) with N(α) ≡ ξ' (as in inert_262.py); the
@@ -20,9 +31,11 @@ The steps, each with a control (a mutant that must fail), one printed line per s
   fit     the unique M_c in each of the two classes with rank(M_c + Σ N_p) = s at all their twists, and
           b_2 = M_{e_2}(i, j) + M_0(i, j). Check: b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at every entry.
           Controls: (−1, α)_𝔓, (d, α)_𝔓, (2, α)_𝔓 in place of (−d, α)_𝔓; b_2 + 1.
-  stretch (--stretch, r = 2) every ordered basis of the plane with an α: types A, B1, B2 at 2. B1: the formula
-          above. B2, as data: b_2 = [v_w(Tr(αν) + 2η') odd], ν = ξ + uρ, ρ² = ξ = u² + v² in L_w with u a nonunit,
-          η'² = N(αν). Controls: the parity of v_𝔓(α) on the entries of type B1 and B2.
+  stretch (--stretch, r = 2) every ordered basis of the plane with an α: types A, B1, B2 at 2, and F_𝔓/L_w ramified
+          exactly where ξ is not trivial at 2. B1: the formula above. B2: b_2 = [(α, z_0)_𝔓 = −1] with N(z_0) = −d
+          exactly in L_w, and b_2 = [v_w(Tr(αν) + 2η') odd] with ν = ξ + uρ, ρ² = ξ = u² + v² in L_w, u a nonunit,
+          η'² = N(αν). Controls: z_0 t_0 with (ξ, t_0)_{L_w} = −1 (norm −d t_0²); u a unit; the formula of B1 applied
+          to α; the parity of v_𝔓(α).
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_local2.py --k 3 [--d 11 ...] [--Q 60]
        [--r4 3] [--nmax 8000] [--nmax4 16000] [--ntw 12] [--workers 3] [--stretch] [--pairs259] [--limit N]
@@ -182,7 +195,7 @@ def classes_step(en, rng, count=3000):
     discriminant valuations 0, 2, 6, 6 of L_w(√x)/L_w; the nonzero class of the image of E(Q_2)/2 is the one of
     valuation 2 (and the images for all four classes of D lie in its line, in the Engine); a nonsquare class
     of L_w(√x) unramified exists only without the norm condition (the class of −d)"""
-    pari, d, L, Lpol = en.pari, en.d, en.L, en.Lpol
+    pari, L, Lpol = en.pari, en.L, en.Lpol
     w = pari.idealprimedec(L, 2)[0]
     theta = pari.Mod(pari("t"), Lpol)
     trng = random.Random(7)
@@ -221,53 +234,85 @@ def classes_step(en, rng, count=3000):
     return dict(unram_free=unram_free, kern=kern, cls=cls)
 
 
-def s4_step():
-    """Γ = V ⋊ S_3 ≅ S_4, ξ(v, A) = v, ψ = sign, q(v) = [v ≠ 0], e the Weil pairing, ω = Ω of order 3:
-    R(g, g') = ψ(g) q(ξ(g')) + e((1 + Ω) ξ(g), g ξ(g')) is a 2-cocycle and no coboundary; so is R + ψ ∪ ψ.
-    Controls: ψ ∪ q∘ξ and c* ∪ ξ alone, and c* = ξ, are no cocycles"""
-    gl = [a for a in itertools.product(itertools.product((0, 1), repeat=2), repeat=2)
-          if (a[0][0] * a[1][1] - a[0][1] * a[1][0]) % 2 == 1]
-    ident = ((1, 0), (0, 1))
+class S4:
+    """Γ = V ⋊ S_3 ≅ S_4 with V = F_2², S_3 = GL_2(F_2), ξ(v, A) = v, ψ = sign, q(v) = [v ≠ 0], e the Weil pairing and
+    R(g, g') = ψ(g) q(ξ(g')) + e((1 + Ω) ξ(g), g ξ(g')) for Ω of order 3"""
 
-    def mm(a, b):
+    def __init__(self):
+        self.gl = [a for a in itertools.product(itertools.product((0, 1), repeat=2), repeat=2)
+                   if (a[0][0] * a[1][1] - a[0][1] * a[1][0]) % 2 == 1]
+        self.ident = ((1, 0), (0, 1))
+        self.gr = [(v, a) for v in itertools.product((0, 1), repeat=2) for a in self.gl]
+        self.idx = {g: i for i, g in enumerate(self.gr)}
+        self.one = ((0, 0), self.ident)
+
+    def mm(self, a, b):
         return tuple(tuple(sum(a[i][k] * b[k][j] for k in range(2)) % 2 for j in range(2)) for i in range(2))
 
-    def mv(a, v):
+    def mv(self, a, v):
         return tuple(sum(a[i][k] * v[k] for k in range(2)) % 2 for i in range(2))
 
-    def order(a):
+    def morder(self, a):
         n, b = 1, a
-        while b != ident:
-            b, n = mm(b, a), n + 1
+        while b != self.ident:
+            b, n = self.mm(b, a), n + 1
         return n
 
-    vs = list(itertools.product((0, 1), repeat=2))
-    gr = [(v, a) for v in vs for a in gl]
-    idx = {g: i for i, g in enumerate(gr)}
+    def mul(self, g, h):
+        return (tuple((x + y) % 2 for x, y in zip(g[0], self.mv(g[1], h[0]))), self.mm(g[1], h[1]))
 
-    def mul(g, h):
-        return (tuple((x + y) % 2 for x, y in zip(g[0], mv(g[1], h[0]))), mm(g[1], h[1]))
+    def order(self, g):
+        n, b = 1, g
+        while b != self.one:
+            b, n = self.mul(b, g), n + 1
+        return n
 
-    def psi(g):
-        return int(order(g[1]) == 2)
+    def inv(self, g):
+        return next(h for h in self.gr if self.mul(g, h) == self.one)
 
+    def pw(self, g, n):
+        r = self.one
+        for _ in range(n):
+            r = self.mul(r, g)
+        return r
+
+    def psi(self, g):
+        return int(self.morder(g[1]) == 2)
+
+    @staticmethod
     def q(v):
         return int(v != (0, 0))
 
+    @staticmethod
     def e(x, y):
         return (x[0] * y[1] + x[1] * y[0]) % 2
 
-    def is_cocycle(r):
-        return all((r(h, k) + r(mul(g, h), k) + r(g, mul(h, k)) + r(g, h)) % 2 == 0 for g in gr for h in gr for k in gr)
+    def omegas(self):
+        return [a for a in self.gl if self.morder(a) == 3]
 
-    def is_coboundary(r):
-        n = len(gr)
+    def cocycle(self, om, c_star=True):
+        m = tuple(tuple((self.ident[i][j] + om[i][j]) % 2 for j in range(2)) for i in range(2)) if c_star else om
+
+        def r_psi_q(g, h):
+            return self.psi(g) * self.q(h[0])
+
+        def r_cs(g, h):
+            return self.e(self.mv(m, g[0]), self.mv(g[1], h[0]))
+
+        return r_psi_q, r_cs
+
+    def is_cocycle(self, r):
+        return all((r(h, k) + r(self.mul(g, h), k) + r(g, self.mul(h, k)) + r(g, h)) % 2 == 0
+                   for g in self.gr for h in self.gr for k in self.gr)
+
+    def is_coboundary(self, r):
+        n = len(self.gr)
         piv = {}
-        for g in gr:
-            for h in gr:
+        for g in self.gr:
+            for h in self.gr:
                 row = 0
-                for x in (g, h, mul(g, h)):
-                    row ^= 1 << idx[x]
+                for x in (g, h, self.mul(g, h)):
+                    row ^= 1 << self.idx[x]
                 v = row | (r(g, h) << n)
                 for p, pv in list(piv.items()):
                     if v >> p & 1:
@@ -284,30 +329,90 @@ def s4_step():
                     piv[p] = v
         return True
 
-    out = []
-    for om in (a for a in gl if order(a) == 3):
-        one_om = tuple(tuple((ident[i][j] + om[i][j]) % 2 for j in range(2)) for i in range(2))
 
-        def r_psi_q(g, h):
-            return psi(g) * q(h[0])
+def s4_step():
+    """R is a 2-cocycle on S_4 and no coboundary, nor is R + ψ ∪ ψ, for both cube roots ω; controls: ψ ∪ q∘ξ and
+    c* ∪ ξ alone, and c* = ξ, are no cocycles"""
+    g4 = S4()
+    out = 0
+    for om in g4.omegas():
+        r1, r2 = g4.cocycle(om)
 
-        def r_cs(g, h, m=one_om):
-            return e(mv(m, g[0]), mv(g[1], h[0]))
+        def tot(g, h, r1=r1, r2=r2):
+            return (r1(g, h) + r2(g, h)) % 2
 
-        def r_tot(g, h):
-            return (r_psi_q(g, h) + r_cs(g, h)) % 2
+        def psi2(g, h):
+            return g4.psi(g) * g4.psi(h)
 
-        def r_psi2(g, h):
-            return psi(g) * psi(h)
+        _, r_id = g4.cocycle(g4.ident, c_star=False)
+        assert g4.is_cocycle(tot) and not g4.is_coboundary(tot)
+        assert not g4.is_coboundary(lambda g, h: (tot(g, h) + psi2(g, h)) % 2)
+        assert not g4.is_cocycle(r1) and not g4.is_cocycle(r2)
+        assert not g4.is_cocycle(lambda g, h: (r1(g, h) + r_id(g, h)) % 2)
+        out += 1
+    return out
 
-        def r_trivial(g, h):
-            return (r_psi_q(g, h) + r_cs(g, h, ident)) % 2
 
-        assert is_cocycle(r_tot) and not is_coboundary(r_tot)
-        assert not is_coboundary(lambda g, h: (r_tot(g, h) + r_psi2(g, h)) % 2)
-        assert not is_cocycle(r_psi_q) and not is_cocycle(r_cs) and not is_cocycle(r_trivial)
-        out.append(True)
-    return len(out)
+def eps_local_step(d):
+    """the local terms of the cocycle R at d and at the real place, for every S_4-extension that can occur.
+    At d (tame, d ≡ 3 mod 4): all (γ_φ, γ_t) ∈ S_4² over (φ̄, τ), τ a transposition of S_3, φ̄ ∈ ⟨τ⟩, with
+    γ_φ γ_t γ_φ⁻¹ = γ_t^d; ε_d is the value of φ̂ t̂ φ̂⁻¹ t̂^{−d} in the central extension of class R. At ∞:
+    R(γ, γ) for γ of order 2 over a transposition"""
+    g4 = S4()
+    res = Counter()
+    for om in g4.omegas():
+        r1, r2 = g4.cocycle(om)
+
+        def rr(g, h, r1=r1, r2=r2):
+            return (r1(g, h) + r2(g, h)) % 2
+
+        def lmul(x, y):
+            return (g4.mul(x[0], y[0]), (x[1] + y[1] + rr(x[0], y[0])) % 2)
+
+        def lpow(x, n):
+            r = (g4.one, 0)
+            for _ in range(n):
+                r = lmul(r, x)
+            return r
+
+        def linv(x):
+            return next((g, a) for g in g4.gr for a in (0, 1) if lmul(x, (g, a)) == (g4.one, 0))
+
+        for tau in (a for a in g4.gl if g4.morder(a) == 2):
+            for gt in (g for g in g4.gr if g[1] == tau):
+                for gp in (g for g in g4.gr if g[1] in (g4.ident, tau)):
+                    if g4.mul(g4.mul(gp, gt), g4.inv(gp)) != g4.pw(gt, d):
+                        continue
+                    lt, lp = (gt, 0), (gp, 0)
+                    word = lmul(lmul(lmul(lp, lt), linv(lp)), linv(lpow(lt, d)))
+                    assert word[0] == g4.one
+                    res[(g4.order(gt), word[1])] += 1
+            gam = [g for g in g4.gr if g[1] == tau and g4.order(g) == 2]
+            assert gam and all(rr(g, g) == 0 for g in gam)
+            res["inf"] += len(gam)
+    assert res[(4, 1)] == 0 and res[(4, 0)] > 0 and res[(2, 1)] > 0
+    return res
+
+
+def eps_global(en):
+    """a class x of L(S_0, 2), S_0 = {2, d}, of square norm, with L_w(√x)/L_w of discriminant valuation 2 at 2 and
+    odd valuation at the prime of L over d of ramification index 2, if there is one"""
+    pari, d, L, Lpol = en.pari, en.d, en.L, en.Lpol
+    w = pari.idealprimedec(L, 2)[0]
+    p2 = next(p for p in pari.idealprimedec(L, d) if int(p[2]) == 2)
+    found = []
+    for m in range(1, 32):
+        x = pari(1)
+        for i in range(5):
+            if m >> i & 1:
+                x = pari.lift(pari.Mod(x * en.gens[i], Lpol))
+        n = int(pari.norm(pari.Mod(x, Lpol)))
+        if n < 0 or not int(pari.issquare(n)) or int(pari.nfislocalpower(L, w, x, 2)):
+            continue
+        dv = int(pari.idealval(L, pari.rnfdisc(L, pari(f"x^2 - ({x})"))[0], w))
+        if dv == 2 and int(pari.nfeltval(L, x, p2)) % 2 == 1:
+            found.append(m)
+    return found
 
 
 def nu_step(rng, m=14):
@@ -564,9 +669,9 @@ def main():
     print(f"S_4: R = ψ ∪ q∘ξ + c* ∪ ξ is a 2-cocycle on V ⋊ S_3 ≅ S_4 and no coboundary, nor is R + ψ ∪ ψ, for "
           f"both cube roots ω ({s4_step()} of 2); the three controls are no cocycles", flush=True)
     nu = nu_step(random.Random(5))
-    print(f"ν: in L_w = Q_2(∛2) with ξ the class of discriminant valuation 2, at the {nu['nonunit'] + nu['unit']} classes "
-          f"u mod w^{nu['m']} with ξ − u² a square (valuation at most {nu['top']}): [(ν, z_0)_𝔓 = −1] = [u a unit] at "
-          f"all; u a nonunit {nu['nonunit']}, a unit {nu['unit']}", flush=True)
+    print(f"ν: in L_w = Q_2(∛2) with ξ the class of discriminant valuation 2, at the {nu['nonunit'] + nu['unit']} "
+          f"classes u mod w^{nu['m']} with ξ − u² a square (valuation at most {nu['top']}): [(ν, z_0)_𝔓 = −1] = "
+          f"[u a unit] at all; u a nonunit {nu['nonunit']}, a unit {nu['unit']}", flush=True)
     for d in a.d:
         en = Q.engine(d, a.Qpool)
         pari = en.pari
@@ -580,6 +685,14 @@ def main():
               f"L_w(√x)/L_w; the generator of the image of E(Q_2)/2 has valuation 2 and the images of the four "
               f"classes of D lie in its line; {cl['unram_free']} of 3000 random x ∈ L have L_w(√x) unramified and "
               f"nonsquare, none of them of square norm", flush=True)
+        ep = eps_local_step(d)
+        xg = eps_global(en)
+        n2 = ep[(2, 0)] + ep[(2, 1)]
+        n4 = ep[(4, 0)] + ep[(4, 1)]
+        print(f"d = {d}: ε: over (ω, τ, γ_φ, γ_t) at d: γ_t of order 4 gives ε_d = 0 at {ep[(4, 0)]} of {n4}; "
+              f"control, γ_t of order 2 gives ε_d = 1 at {ep[(2, 1)]} of {n2}; at ∞, R(γ, γ) = 0 at {ep['inf']} of "
+              f"{ep['inf']}; classes x of L(S_0, 2) of square norm, discriminant valuation 2 at 2 and odd valuation at "
+              f"the prime of ramification index 2 over d: {xg}", flush=True)
         if a.pairs259:
             sets, extra = [T for T in pick_pairs259(en)], []
             print(f"d = {d}: the pairs of (259): {len(sets)}", flush=True)
@@ -654,16 +767,19 @@ def main():
               f"{sum(r_['b2'] == r_['par'] for r_ in b1)}")
         b2s = [r_ for r_ in typed if r_["type"] == "B2"]
         hit = sum(r_["b2"] == r_["hs"] for r_ in b2s)
-        print(f"stretch B2: b_2 = [(α, z_0)_𝔓 = −1] at {hit} of {len(b2s)}; controls, agree at: z_0 t_0 in place of "
-              f"z_0 {sum(r_['b2'] == r_['hs_t0'] for r_ in b2s)}; the parity of v_𝔓(α) "
+        print(f"stretch B2: b_2 = [(α, z_0)_𝔓 = −1] at {hit} of {len(b2s)}; controls, agree at: ε = 1 "
+              f"{sum(r_['b2'] == r_['hs'] ^ 1 for r_ in b2s)}; z_0 t_0 in place of z_0 "
+              f"{sum(r_['b2'] == r_['hs_t0'] for r_ in b2s)}; the parity of v_𝔓(α) "
               f"{sum(r_['b2'] == r_['par'] for r_ in b2s)}; the formula of B1 applied to α "
-              f"{sum(r_['b2'] == r_['b2raw'] for r_ in b2s)}; ν with u a unit "
-              f"{sum(r_['b2'] == r_['b2u'] for r_ in b2s)} ({sum(r_['b2u'] is None for r_ in b2s)} without a u); "
+              f"{sum(r_['b2'] == r_['b2raw'] for r_ in b2s)}; ν with u a unit: disagree at "
+              f"{sum(r_['b2u'] is not None and r_['b2'] != r_['b2u'] for r_ in b2s)} of the "
+              f"{sum(r_['b2u'] is not None for r_ in b2s)} bases where one was found; "
               f"b_2 = [v_w(Tr(αν) + 2η') odd], u a nonunit, at {sum(r_['b2'] == r_['b2f'] for r_ in b2s)} "
               f"({sum(r_['b2f'] is None for r_ in b2s)} without a u)")
         assert hit == len(b2s) and all(r_["b2"] == r_["b2f"] for r_ in b1 + b2s if "b2f" in r_)
         assert all(r_["b2"] == r_["hs"] for r_ in b1)
-        assert any(r_["b2"] != r_["hs_t0"] for r_ in b2s) and any(r_["b2"] != r_["b2u"] for r_ in b2s)
+        assert any(r_["b2"] != r_["hs_t0"] for r_ in b2s)
+        assert all(r_["b2"] != r_["b2u"] for r_ in b2s if r_["b2u"] is not None)
         assert any(r_["b2"] != r_["par"] for r_ in b2s) and any(r_["b2"] != r_["b2raw"] for r_ in b2s)
     print(f"total {time.time() - t0:.0f} s")
 
