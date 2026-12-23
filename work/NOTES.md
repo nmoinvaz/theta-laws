@@ -34,3 +34,16 @@
   cysignals AlarmInterrupt. Plan: certify only with a budget; report counts.
 - Engine init for pool of 162 inert q is fast (<1 s). en.sel(T, sgn(k)) gives G_T masks.
 - Next: write laws/inert_h6.py (steps: base, exact, sweep256 q<=2000, sweep259/262 q<=60, controls), then proofs/inert-h6.md, results, REPORT.
+
+## 2026-12-23 05:0x UTC
+- laws/inert_h6.py written (steps base/exact/sweep/control). base+exact ran OK at all 5 d: (lambda,lambda)_{w_a}=(..)_{w_b}=-1,
+  parity odd at both w_a and w_b (so "w_a for w_b" is NOT a discriminating control; use the place over q instead),
+  (lambda,lambda) at 2 = 1 in the four classes. nu(xi_E) = 1 at d=11,19,67 and 0 at d=43,163.
+- control found: Q(sqrt(-21)), S={2,inf}, Cl=(2,2): pairs with all symbols 1 and no alpha exist (24 of them) (work/exp5.py).
+- Next: test sweep on small Q, then full runs in background with nice, logs in work/run_*.log.
+
+## 2026-12-23 04:42 UTC (correction: the entry above stamped "05:0x" was a guess; actual time then ~04:35)
+- sweep 256 at d=163 (81 sets, q<=2000, all asserts pass) takes 45 s without certification, 152 s with cert-q 800 / 20 s
+  (99 of 108 attempts certified, 9 timed out). Criterion matches at all 486 ordered pairs. Needs Cl_S[2] element at 63 pairs.
+- Running next: fams 255,259,262 at Q=60 all d, to time them. Then final runs into results/inert_h6.txt.
+- TODO: proofs/inert-h6.md; REPORT.md at ~/out22; lint; controls step test.
