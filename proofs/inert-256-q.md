@@ -143,7 +143,39 @@ Where $`t(D) = 1`$ the pairing is nondegenerate, and the argument of [inert-255.
 
 [inert_256_every_q.py](../laws/inert_256_every_q.py) computes $`\kappa(q)`$, $`g^\circ`$, $`\alpha^*`$ and $`\mathcal S_q`$ from the formulas above, with no `ellrank`, no Selmer group and no class group that depends on $`q`$. The pieces are those of [inert_kappa_field.py](../laws/inert_kappa_field.py) (`nwinit`, `totpos`, `p_bits`, `ell2_bit`) and [inert_base.py](../laws/inert_base.py) (`align_data`, `ell2`). It then runs `ellrank` at every twist of $`\mathcal F_q`$ with $`n \le`$ NMAX and $`m \le`$ MMAX, and checks $`r_2 + s = 2`$ and $`[s = 2] \equiv \kappa + n_{\mathcal S}(m)`$.
 
-RESULTS
+Each run is one block of [inert_256_every_q.txt](../results/inert_256_every_q.txt). "Eligible $`q`$" are those of the range, $`\mathcal F_q`$ is cut at $`n \le`$ NMAX and $`m \le`$ MMAX, and every twist is run with `ellrank`; $`r_2 + s = 2`$ holds at every one and the direct call after the PARI 2.19.1 error was needed at none.
+
+| range of $`q`$ | $`d`$ | eligible $`q`$ | twists | $`s = 2`$ | failures of the law |
+|---|---|---|---|---|---|
+| the 48 pairs, $`q \le 200`$, $`m \le 5 \cdot 10^5`$ | 11 | 9 | 5,907 | 2,971 | 0 |
+| | 19 | 9 | 4,418 | 2,212 | 0 |
+| | 43 | 10 | 2,875 | 1,481 | 0 |
+| | 67 | 7 | 2,871 | 1,496 | 0 |
+| | 163 | 13 | 5,805 | 2,907 | 0 |
+| first 30 eligible $`q \gt 200`$ and 10 from $`10^4`$, $`n \le 300`$, $`m \le 2 \cdot 10^6`$ | 11 | 40 | 1,150 | 587 | 0 |
+| | 19 | 40 | 1,041 | 529 | 0 |
+| | 43 | 40 | 1,002 | 491 | 0 |
+| | 67 | 40 | 876 | 431 | 0 |
+| | 163 | 40 | 599 | 292 | 0 |
+| 6 from $`10^5`$, $`n \le 12`$, $`m \le 1.5 \cdot 10^6`$ | 11, 19, 43, 67, 163 | 30 | 35 (16 not computed) | 13 | 0 |
+| 10 from $`10^6`$, local prediction only | each | 50 | 0 | | |
+
+The first block reproduces the 21,876 twists and the 11,067 with $`s = 2`$ of [inert-256.md](inert-256.md) with $`\kappa`$ and $`\mathcal S`$ from the formulas, so the three base twists per pair are no longer data. At $`10^5`$ the twists with $`m`$ above about $10^6$ overflow the 2 GB PARI stack, twice in a row, and are not computed (16 of 51); at $`10^6`$ no twist fits. The 10 values of $`q`$ near $10^6$ per $`d`$ are predicted but not compared.
+
+**Time.** The prediction ($`\kappa`$, $`g^\circ`$, $`\alpha^*`$) takes 0.009 to 0.033 s per $`q`$ on average (at most 0.073 s), from $`q = 5`$ to $`q \approx 10^6`$. `ellrank` takes 0.02 to 0.03 s per twist for $`m \le 5 \cdot 10^5`$, 0.33 to 0.43 s on average with a maximum of 34 s for $`m \le 2 \cdot 10^6`$, and 9 to 39 s near $`10^5`$.
+
+**Controls** (failures of the twists, all of them in the table; they must fail):
+
+| control | $`q \le 200`$ (21,876) | first 30 + 10 (4,668) |
+|---|---|---|
+| $`\alpha = g^\circ`$ in place of $`\alpha^*`$ | 7,733 | 1,701 |
+| $`1 - \kappa`$ | 21,876 | 4,668 |
+| $`\kappa`$ and $`\mathcal S`$ of the next $`q`$ | 11,... | 2,348 |
+
+Replace: see below.
+
+**Choices.** At every block $`g_0`$ was also multiplied by random totally positive units (not squares), $`\eta_0`$ by another unit of the same norm class, $`\mathfrak W_a \mathfrak W_b`$ by another pair and $`\beta`$ by every class with its two properties, then normalized by the rule: 80 generators per $`d`$ in the 40 pairs, 9 to 13 in the 48 pairs and 20 per $`d`$ at $`10^6`$. $`\kappa`$ and $`\mathcal S_q`$ are unchanged at every one, while $`g^\circ`$ changes at nearly all and some of $`b_1, b_2, N_{3@1}, N_{3@2}, \ell_2`$ at 48 to 80 of 80. So the counts of $`b_1 = 1`$, of the terms of $`\kappa`$ and of $`q`$ with $`\mathcal S(g^\circ) \ne \mathcal S(\alpha^*)`$ depend on the generator that `bnfinit` returns; $`\kappa`$, $`\mathcal S_q`$ and every failure count do not. The alignment was undecided at one pair, $`(43, 71)`$, where $`P_E`$ reduces to a 2-torsion point ($`71 \equiv 3 \bmod 4`$), and the law holds there.
+
 
 ## What the proof rests on
 
