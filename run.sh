@@ -272,6 +272,15 @@ uv run -q --with numpy --with sympy --with cypari2 python laws/inert_sha1.py 2>&
   echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_local2.py --k 3 --r4 3 --stretch --workers 3"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_local2.py --k 3 --r4 3 --stretch --workers 3 2>&1 | grep -v "Warn\|stack"
 } > results/inert_local2.txt
 {
+  echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_base.py --part algebra"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_base.py --part algebra 2>&1 | grep -v "Warn\|stack"
+  echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_base.py --part sweep256 --Q 1000"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_base.py --part sweep256 --Q 1000 2>&1 | grep -v "Warn\|stack"
+  echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_base.py --part classes --k 1 --Q 200 --ntw 6"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_base.py --part classes --k 1 --Q 200 --ntw 6 2>&1 | grep -v "Warn\|stack"
+  echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_base.py --part classes --k 3 --Q 60 --r4 3 --ntw 6 --ntw4 12"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_base.py --part classes --k 3 --Q 60 --r4 3 --ntw 6 --ntw4 12 2>&1 | grep -v "Warn\|stack"
+  echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_base.py --part b1 --k 1 --Q 200 --stretch"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_base.py --part b1 --k 1 --Q 200 --stretch 2>&1 | grep -v "Warn\|stack"
+  echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_base.py --part b1 --k 2 --stretch"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_base.py --part b1 --k 2 --stretch 2>&1 | grep -v "Warn\|stack"
+  echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_base.py --part b1 --k 3 --Q 60 --r4 3 --stretch"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_base.py --part b1 --k 3 --Q 60 --r4 3 --stretch 2>&1 | grep -v "Warn\|stack"
+} > results/inert_base.txt
+{
   echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_h6.py --steps base exact control"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_h6.py --steps base exact control 2>&1 | grep -v "Warn\|stack"; echo
   echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_h6.py --steps sweep --fams 256 --d 11 19 43 --cert-q 1000 --cert-secs 30"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_h6.py --steps sweep --fams 256 --d 11 19 43 --cert-q 1000 --cert-secs 30 2>&1 | grep -v "Warn\|stack"; echo
   echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_h6.py --steps sweep --fams 256 --d 67 163 --cert-q 1000 --cert-secs 30"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_h6.py --steps sweep --fams 256 --d 67 163 --cert-q 1000 --cert-secs 30 2>&1 | grep -v "Warn\|stack"; echo
