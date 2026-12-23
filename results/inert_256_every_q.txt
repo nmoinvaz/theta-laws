@@ -451,3 +451,18 @@ d = 43: 4 eligible q, n <= 1, m <= 8000000, wall 123 s
   q with undecided alignment (P_E mod q a 2-torsion point, q = 3 mod 4): 0
 wall 124 s total
 ## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 67 --first 0 --near 1000000 --nnear 4 --nmax 1 --mmax 8000000 --workers 3 --units 2
+d = 67: 4 eligible q, n <= 1, m <= 8000000, wall 2748 s
+   q   q%8  kappa b1 b2  P2 N1 N2 R2  twists  s=2  fail  |S|  t_local(s)
+1000151   7     1   0  0   1  1  0  0       1    0     0    0  0.041
+1000159   7     0   0  0   0  0  1  0       1    0     0    0  0.040
+1000289   1     1   0  1   1  1  1  0       1    0     0    0  0.033
+1000291   3     1   0  1   0  0  1  1       1    0     0    0  0.017
+  twists 0; failures of the law 0; r2 + s = 2 at 0; s = 2 at 0; ellrank direct call (PARI bug) at 0; stack overflow retried after allocatemem at 4; twists not computed, PARI stack of 2 GB too small: 4
+  prediction from local data: mean 0.033 s, max 0.041 s per q
+  controls, failures of the twists: alpha in place of alpha* 0 (0 q with S(alpha) != S(alpha*)); 1 - kappa 0; kappa and S of the next q 0
+  other generators g_0 * eps (eps totally positive unit, other eta_0 or W_a W_b, other beta; 8 generators, 8 different from g, 8 with some of b_1, b_2, N_3@1, N_3@2, R_2 different): kappa and S_q unchanged at 8 of 8
+  q with undecided alignment (P_E mod q a 2-torsion point, q = 3 mod 4): 0
+wall 2749 s total
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 163 --first 0 --near 1000000 --nnear 4 --nmax 1 --mmax 8000000 --workers 3 --units 2
+/.sprite/languages/python/pyenv/versions/3.13.17/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-9yiblz29', '/mp-kw_i366x', '/mp-zxeicuo4', '/mp-sdq6jcpy', '/mp-o0em9y69', '/mp-yoeymb0s'}
+  warnings.warn(
