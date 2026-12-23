@@ -18,6 +18,7 @@ import ThetaLaws.Ternary.JacobiLaws
 import ThetaLaws.Ternary.BiquadraticNeg3
 import ThetaLaws.Ternary.Inert256K
 import ThetaLaws.Ternary.Inert256Data
+import ThetaLaws.Ternary.Inert256Sq
 import ThetaLaws.Ternary.Inert259B
 import ThetaLaws.Ternary.Inert259Tame
 import ThetaLaws.Ternary.Inert261B
@@ -76,6 +77,7 @@ import ThetaLaws.Congruences.Wilson
 import ThetaLaws.Congruences.HexagonalClassical
 import ThetaLaws.Congruences.QuarticLinesClassical
 import ThetaLaws.Congruences.PropQSign
+import ThetaLaws.Congruences.PropQJoin
 import ThetaLaws.PsiClasses
 import ThetaLaws.PsiReciprocity
 import ThetaLaws.Pairing
@@ -115,6 +117,7 @@ import ThetaLaws.Congruent.CubicStick
 import ThetaLaws.Congruent.SexticTwo
 import ThetaLaws.Congruent.CubicSupp
 import ThetaLaws.Congruent.CubicSuppProof
+import ThetaLaws.Congruent.EulerConverse
 import ThetaLaws.Cubic1315Stick
 import ThetaLaws.Sqrt2
 import ThetaLaws.Sqrt2.Law174

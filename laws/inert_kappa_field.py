@@ -28,10 +28,22 @@ Parts:
          for the controls (a governed bit, the shuffled κ), and the maximum over all sets of at most 3 bits of the
          correlation with κ and of the χ² of κ against the set
 
+  oor    the fit of proofs/inert-kappa.md, fixed and not refit, against the formula of (256) at every eligible q of
+         [QLO, QHI]; failures and the controls (the fit with one term dropped, N_{3@0} in place of N_{3@1})
+  defect for each q: the class ζ = N_{F/L}(ĝ) ξ'' of the normalized generator ĝ of each prime of degree 2 in L(S_0, 2),
+         the element u of F(S_0, 2) with N(u) ≡ ζ, the exact formula of (256) at ĝ u (checked by nffactor and
+         idealfactor), the fit of the page at ĝ, the correction Γ, the affine fit at ĝ u, and the exact finite facts of
+         proofs/inert-kappa-2.md at d (h(F), h⁺(F), the discriminant of FK, norms of units, the classes allowed);
+         controls: terms dropped, shuffled κ, the governed [H ∉ 2E]
+
 usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part scan --d 11
        --qlo 1 --qhi 3000000 --dump PREFIX_11.txt [--workers 3]
        uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part test --d 11
        --dump PREFIX            (reads PREFIX_11.txt, written by the scan)
+       uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part oor --d 11
+       --qlo 10000000 --qhi 11500000 --workers 3
+       uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part defect --d 19
+       --qlo 1 --qhi 1000000 --workers 3
 """
 
 import argparse
@@ -43,7 +55,9 @@ import numpy as np
 
 import inert_kappa as KK
 import inert_base as B
-from inert_256_fit import f2_space
+import inert_261 as J
+import inert_262 as Q
+from inert_256_fit import combine, f2_space, same_class
 from inert_weighted import CURVES
 
 _w = {}
@@ -192,6 +206,18 @@ def ell2_bit(c, r, g, q):
     return B.ell2(r["en"], r["fld"], r["xi"], False, g, KK.class_rep(q), c["zc"])
 
 
+def prime_order(r):
+    """the four primes of F over q: aligned of degree 1, other of degree 1, aligned of degree 2, other of degree 2"""
+    d1, d2, i1, i2 = r["d1"], r["d2"], r["i1"], r["i2"]
+    return [d1[i1], d1[1 - i1], d2[i2], d2[1 - i2]]
+
+
+def generator(c, pr):
+    """the generator of PARI of the prime pr of F (F has class number 1)"""
+    pari, F = c["pari"], c["F"]
+    return pari.lift(pari.nfbasistoalg(F, pari.bnfisprincipal(F, pr, 1)[1]))
+
+
 def features(c, q):
     pari = c["pari"]
     r = KK.kappa_q(c, q, 1, keep=True)
@@ -202,14 +228,13 @@ def features(c, q):
     bits = list(pb) + [q % 64]
     bits += [nonsq(pari, Lb, pr, x, 2) for x in lb for pr in (q1, q2)]
     bits += [nonsq(pari, Lb, pr, x, 4) for x in lb for pr in (q1, q2)]
-    d1, d2, i1, i2 = r["d1"], r["d2"], r["i1"], r["i2"]
-    order = [d1[i1], d1[1 - i1], d2[i2], d2[1 - i2]]
+    order = prime_order(r)
     bits += [nonsq(pari, F, pr, x, 2) for x in fb for pr in order]
     bits += [nonsq(pari, F, pr, x, 4) for x in fb for pr in (order[0], order[2])]
     bits += sb
     gens = []
     for i in range(4):
-        gen = pari.lift(pari.nfbasistoalg(F, pari.bnfisprincipal(F, order[i], 1)[1]))
+        gen = generator(c, order[i])
         bits += [nonsq(pari, F, order[j], gen, 2) for j in range(4) if j != i]
         gens.append(normalized(c, gen))
     for i in range(4):
@@ -223,6 +248,366 @@ def features(c, q):
     row = dict(q=q, kappa=r["kappa"], l2=r["l2"], li=r["li"], sp=r["sp"], tq=r["tq"], aligned=int(r["aligned"]),
                in2E=r["in2E"], odd=sum(b << i for i, b in enumerate(odd)))
     return row, bits
+
+
+FIT = ("P2", "q3", "N3@1", "N3@2", "Rs3@1", "R2_3")
+
+
+def fit_bits(c, r, q):
+    """the bits of the fit of proofs/inert-kappa.md at q, for the normalized generator of the other prime of degree 2,
+    and the symbol of that generator at the aligned prime of degree 1 (for a control)"""
+    pari, F = c["pari"], c["F"]
+    order = prime_order(r)
+    g = normalized(c, generator(c, order[3]))
+    return {"P2": p_bits(c, q)[0], "q3": int(q % 4 == 3), "N3@1": nonsq(pari, F, order[1], g, 2),
+            "N3@2": nonsq(pari, F, order[2], g, 2), "Rs3@1": int(int(pari.nfeltsign(F, g)[1]) < 0),
+            "R2_3": ell2_bit(c, r, g, q), "N3@0": nonsq(pari, F, order[0], g, 2)}
+
+
+def oor_job(qs):
+    c = _w
+    out = []
+    for q in qs:
+        if not KK.eligible(c, q):
+            continue
+        r = KK.kappa_q(c, q, 1, keep=True)
+        out.append((q, r["kappa"], fit_bits(c, r, q)))
+    return out
+
+
+def oor(a):
+    """the fixed fit FIT against the formula of (256) at the q of [QLO, QHI]; no refit"""
+    for d in a.d:
+        t0 = time.time()
+        qs = KK.qlist(d, a.qlo, a.qhi)
+        with get_context("spawn").Pool(a.workers, initializer=winit, initargs=(d,)) as pool:
+            rows = []
+            for out in pool.imap_unordered(oor_job, KK.chunks(qs, a.chunk)):
+                rows += out
+        rows.sort(key=lambda t: t[0])
+        n = len(rows)
+        pred = [sum(b[t] for t in FIT) % 2 for _, _, b in rows]
+        bad = [q for (q, k, _), p in zip(rows, pred) if k != p]
+        ctl = {f"no {t}": sum(k != (p ^ b[t]) for (_, k, b), p in zip(rows, pred)) for t in FIT}
+        ctl["N3@0 in place of N3@1"] = sum(k != (p ^ b["N3@1"] ^ b["N3@0"]) for (_, k, b), p in zip(rows, pred))
+        k1 = sum(k for _, k, _ in rows)
+        print(f"d = {d}, q in ({a.qlo}, {a.qhi}]: {len(qs)} inert q, {n} eligible q ({rows[0][0]} to {rows[-1][0]}), "
+              f"κ = 1 at {k1} ({100 * k1 / n:.2f}%); fit {' + '.join(FIT)}: failures {len(bad)}"
+              + (f" at q = {bad[:10]}" if bad else "") + "; controls, failures: "
+              + ", ".join(f"{k_} {v} ({100 * v / n:.1f}%)" for k_, v in ctl.items())
+              + f"; wall {time.time() - t0:.0f} s on {a.workers} workers", flush=True)
+        assert all(v > 0.2 * n for v in ctl.values()), "a control does not fail"
+
+
+def dwinit(d):
+    """winit with the data of the correction: the classes of L(S_0, 2) by their Hilbert symbols and the norm map on the
+    basis of F(S_0, 2)"""
+    c = winit(d)
+    pari, Lb, F = c["pari"], c["Lb"], c["F"]
+    lb = list(c["lb"])
+    c["lprs"] = [pr for p in (2, d) for pr in pari.idealprimedec(Lb, p)]
+    c["aset"] = lb + [pari(f"t + {k}") for k in range(-4, 5)]
+    c["lelts"] = {}
+    for m in range(1 << len(lb)):
+        e = pari(1)
+        for i in range(len(lb)):
+            if m >> i & 1:
+                e = pari.lift(pari.Mod(e * lb[i], c["en"].Lpol))
+        c["lelts"][m] = e
+    c["lsig"] = {lsig(c, e): m for m, e in c["lelts"].items()}
+    assert len(c["lsig"]) == 1 << len(lb), "the Hilbert symbols do not separate L(S_0, 2)"
+    c["fprs"] = [pr for p in (2, d) for pr in pari.idealprimedec(F, p)]
+    c["asetF"] = [pari.lift(pari.Mod(pari.subst(a, "t", c["theta"]), F.nf_get_pol())) for a in c["aset"]]
+    c["ncl"] = None
+    _w.update(c)
+    return c
+
+
+def lsig(c, x):
+    pari, Lb = c["pari"], c["Lb"]
+    t = [int(pari.nfeltsign(Lb, x)[0] < 0)]
+    for a in c["aset"]:
+        t += [int(pari.nfhilbert(Lb, x, a, pr) == -1) for pr in c["lprs"]]
+    return tuple(t)
+
+
+def lclass(c, x):
+    """the class of x in L(S_0, 2) as a mask over the basis lb, checked to be x up to a square"""
+    m = c["lsig"][lsig(c, x)]
+    assert same_class(c["pari"], c["en"].Lnf, x, c["lelts"][m]), "not in L(S_0, 2)"
+    return m
+
+
+def rel_norm(c, g):
+    pari, R = c["pari"], c["R"]
+    return pari.lift(pari.rnfeltnorm(R, pari.rnfeltabstorel(R, g)))
+
+
+def norm_rows(c):
+    """the linear system N(u) = z over F_2 for u in the basis fb of F(S_0, 2) and z in the basis lb of L(S_0, 2)"""
+    if c["ncl"] is None:
+        c["ncl"] = [lclass(c, rel_norm(c, b)) for b in c["fb"]]
+    n = len(c["fb"])
+    return [sum((c["ncl"][j] >> k & 1) << j for j in range(n)) for k in range(len(c["lb"]))]
+
+
+def char_bits(c, r, q, x):
+    """the characters of F^× of the formula at x with fixed choices: the 2-adic symbol at the first prime over 2, the
+    sign at the second real place, the symbols (−q, x) at the aligned primes of degrees 1 and 2 over q"""
+    pari, F = c["pari"], c["F"]
+    order = prime_order(r)
+    sg = int(int(pari.nfeltsign(F, x)[1]) < 0)
+    sy = int(pari.nfhilbert(F, -q, x, order[0]) == -1) ^ int(pari.nfhilbert(F, -q, x, order[2]) == -1)
+    return ell2_bit(c, r, x, q), sg, sy
+
+
+def defect_job(qs):
+    c = _w
+    rows_sys = norm_rows(c)
+    pari, F, Lb, en = c["pari"], c["F"], c["Lb"], c["en"]
+    nl, nf = len(c["lb"]), len(c["fb"])
+    out = []
+    for q in qs:
+        if not KK.eligible(c, q):
+            continue
+        r = KK.kappa_q(c, q, 1, keep=True)
+        order = prime_order(r)
+        xp = r["tab"][r["x"]][0]
+        q1 = min(pari.idealprimedec(Lb, q), key=lambda p: int(p[3]))
+        wb = [p for p in pari.idealprimedec(Lb, c["d"]) if int(p[2]) == 1][0]
+        row = dict(q=q, kappa=r["kappa"], tq=r["tq"], P2=p_bits(c, q)[0], q3=int(q % 4 == 3), triv2=r["triv2"],
+                   nu=int(pari.nfeltval(Lb, xp, wb)) % 2, x2=int(not r["tab"][r["x"]][1][0]))
+        for key in ("zeta", "u", "N", "leg", "gs", "gr", "h"):
+            row[key] = {}
+        for i in (2, 3):
+            g = normalized(c, generator(c, order[i]))
+            nrm = rel_norm(c, g)
+            z = lclass(c, pari.lift(pari.Mod(nrm * xp, en.Lpol)))
+            sol = J.f2_solve(rows_sys, [z >> k & 1 for k in range(nl)], nf)
+            assert sol is not None, (c["d"], q, i, z)
+            row["zeta"][i] = z
+            row["u"][i] = sol[0]
+            row["N"][i] = [nonsq(pari, F, order[j], g, 2) for j in range(4) if j != i]
+            row["leg"][i] = nonsq(pari, Lb, q1, pari.lift(pari.Mod(nrm * xp, en.Lpol)), 2)
+            row["gs"][i] = [int(int(s) < 0) for s in pari.nfeltsign(F, g)]
+            row["gr"][i] = char_bits(c, r, q, g)
+            row["h"][i] = [int(pari.nfhilbert(F, g, a, W) == -1) for W in c["fprs"] for a in c["asetF"]]
+            if i == 3:
+                u = combine(pari, F, c["fb"], [sol[0] >> j & 1 for j in range(nf)])
+                al = pari.lift(pari.Mod(g * u, F.nf_get_pol()))
+                ok, even = Q.valid_alpha(en, (q,), r["fld"], al, xp)
+                assert ok and even, (c["d"], q)
+                row["Np"] = [nonsq(pari, F, order[j], al, 2) for j in range(3)]
+                row["Rp"] = [ell2_bit(c, r, al, q), int(int(pari.nfeltsign(F, al)[1]) < 0),
+                             int(int(pari.nfeltsign(F, al)[0]) < 0)]
+        row["e"] = [char_bits(c, r, q, b) for b in c["fb"]]
+        out.append(row)
+    return out
+
+
+def invariants(c):
+    """the exact finite facts that the proof of proofs/inert-kappa.md uses, at d"""
+    pari, F, Lb, en, d = c["pari"], c["F"], c["Lb"], c["en"], c["d"]
+    out = {}
+    bnr = pari.bnrinit(F, pari("[1, [1, 1]]"))
+    out["h"] = int(F.bnf_get_no())
+    out["h+"] = int(bnr[4][0])
+    comp = pari.polcompositum(F.nf_get_pol(), pari(f"x^2 + {d}"))
+    pol = pari.polredbest(comp[0])
+    dF, dFK = int(pari.nfdisc(F.nf_get_pol())), int(pari.nfdisc(pol))
+    out["FK unramified over F at finite places"] = abs(dFK) == dF * dF
+    out["real signs of units"] = len({tuple(int(s) < 0 for s in pari.nfeltsign(F, u)) for u in c["units"]})
+    ncl = norm_rows(c) and c["ncl"]
+    out["N(units)"] = [lclass(c, rel_norm(c, u)) for u in c["units"]]
+    out["N(basis of F(S_0, 2))"] = ncl
+
+    def rank(vs):
+        bs = []
+        for v in vs:
+            for b in bs:
+                v = min(v, v ^ b)
+            if v:
+                bs.append(v)
+        return len(bs)
+    out["rank N(units)"], out["rank N(F(S_0, 2))"] = rank(out["N(units)"]), rank(ncl)
+    r1 = len(pari.nfeltsign(F, pari(1)))
+    sv = [sum(1 << i for i, s in enumerate(pari.nfeltsign(F, u)) if int(s) < 0) for u in list(c["units"]) + [-1]]
+    out["h(F) and the units certified (bnfcertify)"] = int(pari.bnfcertify(F)) == 1
+    out["h+ = h 2^r1 / #(signs of units)"] = out["h+"] == out["h"] << (r1 - rank(sv))
+    span = {0}
+    for v in ncl:
+        span |= {x ^ v for x in span}
+    xiE = c["xiE"]
+    lsq = lambda x, pr: int(pari.nfislocalpower(Lb, pr, x, 2)) == 1  # noqa: E731
+    good = []
+    for m, e in c["lelts"].items():
+        ex = pari.lift(pari.Mod(e * xiE, en.Lpol))
+        if int(pari.nfeltsign(Lb, e)[0]) > 0 and all(lsq(e, pr) or lsq(ex, pr) for pr in c["lprs"]):
+            good.append(m)
+    out["xi_E trivial at the primes over 2, d"] = [lsq(xiE, pr) for pr in c["lprs"]]
+    out["zeta locally in <xi_E>, positive"] = sorted(good)
+
+    def loc_set(prs):
+        if all(lsq(xiE, pr) for pr in prs):
+            return None
+        return {m for m, e in c["lelts"].items() if int(pari.nfeltsign(Lb, e)[0]) > 0
+                and all(lsq(e, pr) or lsq(pari.lift(pari.Mod(e * xiE, en.Lpol)), pr) for pr in prs)}
+    allowed = set(span)
+    for p in (2, d):
+        ps = loc_set([pr for pr in c["lprs"] if int(pr[0]) == p])
+        out[f"classes in <xi_E> locally at {p}"] = None if ps is None else sorted(ps)
+        if ps is not None:
+            allowed &= ps
+    allowed &= {m for m, e in c["lelts"].items() if int(pari.nfeltsign(Lb, e)[0]) > 0}
+    out["allowed ζ for ĝ with equal real signs (in N F(S_0, 2), positive, in <xi_E> where xi_E is nonzero)"] = (
+        sorted(allowed))
+    out["_allowed"] = allowed
+    out["class of xi_E"] = lclass(c, xiE)
+    out["of these in N F(S_0, 2)"] = sorted(set(good) & span)
+    mixed = []
+    for p in pari("primes([3, 400])"):
+        p = int(p)
+        for pr in pari.idealprimedec(F, p):
+            if int(pr[3]) == 1 and int(pr[2]) == 1:
+                g = pari.lift(pari.nfbasistoalg(F, pari.bnfisprincipal(F, pr, 1)[1]))
+                sg = [int(s) < 0 for s in pari.nfeltsign(F, g)]
+                mixed.append((p, sg[0] != sg[1], int(pari.kronecker(-d, p))))
+    out["degree 1 primes of F, prime norm p < 400: mixed signs iff (-d/p) = -1"] = (
+        sum(m == (k == -1) for _, m, k in mixed), len(mixed))
+    return out
+
+
+def f2_system(cols, y, rng, nsamp=4000):
+    """a solution of cols · x = y over F_2 found on a random sample of rows and checked on all rows, or None"""
+    A = np.stack(cols, axis=1).astype(np.uint8)
+    N = A.shape[0]
+    sample = rng.choice(N, min(N, nsamp), replace=False)
+    x = f2_solve(A[sample], y[sample].astype(np.uint8))
+    if x is None or not (((A @ x) % 2) == y).all():
+        return None
+    return x
+
+
+def defect(a):
+    """the exact formula of proofs/inert-kappa.md at the normalized generator of the other prime of degree 2, times the
+    element u of F(S_0, 2) that makes it admissible, at every eligible q of [QLO, QHI]"""
+    rng = np.random.default_rng(5)
+    for d in a.d:
+        t0 = time.time()
+        qs = KK.qlist(d, a.qlo, a.qhi)
+        with get_context("spawn").Pool(a.workers, initializer=dwinit, initargs=(d,)) as pool:
+            rows = []
+            for out in pool.imap_unordered(defect_job, KK.chunks(qs, a.chunk)):
+                rows += out
+        rows.sort(key=lambda r: r["q"])
+        c = dwinit(d)
+        inv = invariants(c)
+        N, nf, nl = len(rows), len(c["fb"]), len(c["lb"])
+        print(f"d = {d}, q in [{a.qlo}, {a.qhi}]: {N} eligible q, {len(qs)} inert; wall {time.time() - t0:.0f} s on "
+              f"{a.workers} workers")
+        allowed = inv.pop("_allowed")
+        for k_, v in inv.items():
+            print(f"  {k_}: {v}")
+        col = lambda f: np.array([f(r) for r in rows], dtype=np.int64)  # noqa: E731
+        kap, tq = col(lambda r: r["kappa"]), col(lambda r: r["tq"])
+        P2, q3 = col(lambda r: r["P2"]), col(lambda r: r["q3"])
+        assert (tq == 1 - P2).all()
+        qm8 = col(lambda r: r["q"] % 8)
+        for i in (2, 3):
+            z = col(lambda r: r["zeta"][i])
+            vals, cnt = np.unique(z, return_counts=True)
+            print(f"  prime {i} (degree 2, {'aligned' if i == 2 else 'other'}): class of N(ĝ)ξ'' in L(S_0, 2): "
+                  + ", ".join(f"{int(v)}: {int(n)}" for v, n in zip(vals, cnt)))
+        z3 = col(lambda r: r["zeta"][3])
+        xiEc = inv["class of xi_E"]
+        print(f"  ĝ admissible (class 0) at {int((z3 == 0).sum())} of {N} q; class 0 or ξ_E at "
+              f"{int(((z3 == 0) | (z3 == xiEc)).sum())}")
+        uspan = {0}
+        for v in inv["N(units)"]:
+            uspan |= {x ^ v for x in uspan}
+        inu = np.array([int(v) in uspan for v in z3])
+        inu2 = np.array([int(v) in uspan or int(v) ^ xiEc in uspan for v in z3])
+        print(f"  ζ is the norm of a unit of F (a unit η with ĝη admissible exists) at {int(inu.sum())} of {N} q; "
+              f"norm of a unit times ξ_E at {int(inu2.sum())}")
+        sgn_eq = col(lambda r: int(r["gs"][3][0] == r["gs"][3][1]))
+        print(f"  ĝ has the same sign at the two real places at {int(sgn_eq.sum())} of {N} q")
+        obs = {int(v) for v in z3[sgn_eq == 1]}
+        print(f"  classes ζ at the q with equal signs: {sorted(obs)}, inside the allowed set: {obs <= allowed}")
+        assert obs <= allowed
+        assert all(int(v) == 0 for v in z3[sgn_eq == 1]) or len(allowed) > 1
+        N30, N31, N32 = (col(lambda r, j=j: r["N"][3][j]) for j in range(3))
+        R2, Rs1, sym = (col(lambda r, j=j: r["gr"][3][j]) for j in range(3))
+        assert (sym == (N30 ^ N32)).all(), "the symbols at the aligned primes are not N30 + N32"
+        leg = col(lambda r: r["leg"][3])
+        assert ((N30 ^ N31) == ((qm8 % 4 == 1).astype(np.int64) ^ leg)).all(), "N30 + N31 is not [q = 1 mod 4] + leg(ζ)"
+        E = np.stack([col(lambda r, j=j: r["e"][j][0] ^ r["e"][j][1] ^ r["e"][j][2]) for j in range(nf)], axis=1)
+        U = np.stack([col(lambda r, j=j: r["u"][3] >> j & 1) for j in range(nf)], axis=1)
+        phi_u = (U * E).sum(axis=1) % 2
+        pred = (tq ^ R2 ^ Rs1 ^ N30 ^ N32 ^ phi_u)
+        bad = np.nonzero(pred != kap)[0]
+        assert len(bad) == 0, [rows[i]["q"] for i in bad[:10]]
+        gam = leg ^ phi_u
+        print(f"  exact formula κ = [H ∉ 2E] + R_2 + R_s + N_3@0 + N_3@2 + Σ_j u_j(ζ) Φ(b_j): failures 0 of {N}; "
+              f"the fit of the page, κ = P_2 + [q ≡ 3 mod 4] + N_3@1 + N_3@2 + R_s,3@1 + R_2,3, holds at "
+              f"{int((gam == 0).sum())} of {N} q (correction Γ = leg(ζ) + Σ u_j Φ(b_j) is 1 at {int(gam.sum())})")
+        print(f"  controls: exact formula without Γ fails at {int(((pred ^ phi_u) != kap).sum())} q; without the term "
+              f"of the points H at {int((pred ^ tq != kap).sum())}; without R_2 at {int((pred ^ R2 != kap).sum())}; "
+              f"without the sign term at {int((pred ^ Rs1 != kap).sum())}; with N_3@1 in place of N_3@0 at "
+              f"{int((pred ^ N30 ^ N31 != kap).sum())}")
+        one = np.ones(N, dtype=np.int64)
+        prods = [U[:, j] * E[:, j] for j in range(nf)]
+        names = ["1", "P2", "q3", "N3@1", "N3@2", "Rs3@1", "R2_3", "leg(ζ)"] + [f"u{j}·Φ(b{j})" for j in range(nf)]
+        cols = [one, P2, q3, N31, N32, Rs1, R2, leg] + prods
+        x = f2_system(cols, kap, rng)
+        assert x is not None, "no exact F_2 fit with the correction"
+        print("  exact F_2 fit of κ on [1, P_2, q3, N_3@1, N_3@2, R_s,3@1, R_2,3, leg(ζ), u_j Φ(b_j)]: terms "
+              + " + ".join(nm for nm, v in zip(names, x) if v) + f"; solved on 4000 q, holds at all {N}")
+        x0 = f2_system(cols[:7], kap, rng)
+        print("  the same without leg(ζ) and the products: "
+              + ("exact" if x0 is not None else "no solution"))
+        xs = f2_system(cols, rng.permutation(kap), rng)
+        print("  shuffled κ on the same columns: " + ("exact fit found" if xs is not None else "no solution"))
+        assert xs is None
+        Np = [col(lambda r, j=j: r["Np"][j]) for j in range(3)]
+        Rp2, Rps1, Rps0 = (col(lambda r, j=j: r["Rp"][j]) for j in range(3))
+        assert (Rps0 == Rps1).all(), "the generator times u has different signs at the real places"
+        assert (Np[0] ^ Np[1] == (qm8 % 4 == 1).astype(np.int64)).all()
+        pcols = [one, P2, q3, Np[1], Np[2], Rps1, Rp2]
+        pnames = ["1", "P2", "q3", "N'3@1", "N'3@2", "R's3@1", "R'2_3"]
+        xp_ = np.array([0, 1, 1, 1, 1, 1, 1])
+        assert (np.stack(pcols, axis=1) @ xp_ % 2 == kap).all(), "the fit is not exact for the normalized ĝ' = ĝ u"
+        tot = np.stack(pcols[1:], axis=1).sum(axis=1) % 2
+        drops = ", ".join(f"{nm} {int((tot ^ pcols[i] != kap).sum())}" for i, nm in enumerate(pnames) if i)
+        print("  affine fit with the normalized generator ĝ' = ĝ u(ζ), N(ĝ')ξ'' a square: κ = "
+              + " + ".join(nm for nm, v in zip(pnames, xp_) if v) + f", exact at all {N} q; failures with one term "
+              f"dropped: {drops}")
+        xps = f2_system(pcols, rng.permutation(kap), rng)
+        assert xps is None
+        print("  shuffled κ on the same columns: no solution")
+        xc = f2_system([one, P2], tq, rng)
+        assert xc is not None
+        print("  control, [H ∉ 2E] on [1, P_2]: exact " + " + ".join(nm for nm, v in zip(["1", "P2"], xc) if v))
+        zb = {k_: col(lambda r, k_=k_: r["zeta"][3] >> k_ & 1) for k_ in range(nl)}
+        hb = [col(lambda r, j=j: r["h"][3][j]) for j in range(len(rows[0]["h"][3]))]
+        gsb = [col(lambda r, j=j: r["gs"][3][j]) for j in range(len(rows[0]["gs"][3]))]
+        flag = [col(lambda r: r["x2"]), col(lambda r: r["nu"])]
+        fq = [flag[0] * (qm8 == v).astype(np.int64) for v in (1, 3, 5, 7)]
+        qb = [(qm8 >> 1) & 1, (qm8 >> 2) & 1]
+        rcols = [one] + hb + gsb + flag + fq + qb
+        okz = [f2_system(rcols, zb[k_], rng) is not None for k_ in range(nl)]
+        print(f"  the {nl} coordinates of ζ are F_2-affine in the {len(rcols) - 1} local bits of ĝ (Hilbert symbols "
+              f"with {len(c['aset'])} elements of L at the primes of F over 2 and d, signs at the real places), the "
+              f"flags of ξ'' at 2 and d with q mod 8: {okz}")
+        assert all(okz)
+        var = [k_ for k_ in range(nl) if 0 < zb[k_].sum() < N]
+        if var:
+            kz = f2_system(rcols, rng.permutation(zb[var[0]]), rng)
+            print("  control, a shuffled non-constant coordinate of ζ on the same bits: "
+                  + ("fit found" if kz is not None else "no solution"))
+            assert kz is None
+        else:
+            print("  ζ = 0 at every q: no coordinate to shuffle")
+        print(f"  d = {d}: {time.time() - t0:.0f} s", flush=True)
 
 
 def scan_job(qs):
@@ -661,7 +1046,7 @@ def test(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", choices=("scan", "test"), required=True)
+    ap.add_argument("--part", choices=("scan", "test", "oor", "defect"), required=True)
     ap.add_argument("--d", type=int, nargs="*", default=[11])
     ap.add_argument("--qlo", type=int, default=1)
     ap.add_argument("--qhi", type=int, default=100000)
@@ -672,6 +1057,10 @@ def main():
     a = ap.parse_args()
     if a.part == "scan":
         scan(a)
+    elif a.part == "oor":
+        oor(a)
+    elif a.part == "defect":
+        defect(a)
     else:
         test(a)
 
