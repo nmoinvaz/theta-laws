@@ -440,6 +440,37 @@ def affine_fit(bits, names, y, cols, sample, drop_first=()):
     return keep, [c for c, v in zip(keep + ["1"], x) if v], fit
 
 
+def quad_fit(bits, names, y, linear, products, rng, drop=()):
+    """is y a function of F_2-degree at most 2 of the columns: the affine function of `linear` plus the products of a
+    column of products[0] with a column of products[1]? Solved on a random sample of twice the number of unknowns
+    and checked at every row; then the columns of `drop` are dropped one at a time while the system stays solvable"""
+    N = bits.shape[0]
+    pa, pb = products
+    prod = [(bits[:, names.index(a)] & bits[:, names.index(b)]) for a in pa for b in pb]
+    lin_all = [np.ones(N, dtype=np.uint8)] + [bits[:, names.index(c)] for c in linear]
+    sample = rng.choice(N, min(N, 2 * (len(prod) + len(lin_all)) + 500), replace=False)
+    pm = np.stack(prod, axis=1) if prod else np.zeros((N, 0), dtype=np.uint8)
+
+    def solve(cs):
+        A = np.concatenate([np.stack([np.ones(N, dtype=np.uint8)] + [bits[:, names.index(c)] for c in cs], axis=1), pm],
+                           axis=1)
+        x = f2_solve(A[sample], y[sample])
+        if x is None:
+            return None, None
+        return x, float((((A @ x) % 2) == y).mean())
+
+    x, fit = solve(linear)
+    if x is None:
+        return None
+    keep = list(linear)
+    for c in drop:
+        trial = [k for k in keep if k != c]
+        if solve(trial)[0] is not None:
+            keep = trial
+    x, fit = solve(keep)
+    return [c for c in keep if c in drop], fit, len(sample), pm.shape[1] + len(keep) + 1
+
+
 GROUPS = {
     "P_E": lambda nm: [x for x in nm if x.startswith("P") and x[1:].isdigit()],
     "P_E + q mod 64": lambda nm: [x for x in nm if x.startswith("P") and x[1:].isdigit() or x.startswith("qb")],
@@ -581,6 +612,27 @@ def test(a):
                 assert out is None
             if label.startswith("[H"):
                 assert out is not None and out[2] == 1.0
+        rbits = [x for x in names if x.startswith(("Rd", "Rs", "R2_", "qb"))]
+        fbits = [x for x in names if x.startswith("F") and "@" in x and not x.startswith(("F4", "Fspin"))]
+        print(f"  exact F_2-quadratic fits: affine in all canonical bits plus the {len(rbits) * len(fbits)} products "
+              f"of a ray class or q bit with a symbol of an element of F(S_0, 2) (solved on twice as many q as "
+              f"unknowns, checked at every q; the symbols of generators dropped while solvable):")
+        for label, y, lin, dr in (
+                ("[H ∉ 2E], governed bits (control)", meta["tq"], gnames, ()),
+                ("shuffled κ, all canonical bits (control)", shuf[0], cnames, ()),
+                ("κ, governed bits", meta["kappa"], gnames, ()),
+                ("κ, governed bits + normalized generator symbols", meta["kappa"], cnames, nsp)):
+            out = quad_fit(bits, names, y.astype(np.uint8), lin, (rbits, fbits), rng, dr)
+            if out is None:
+                print(f"    {label}: no solution")
+            else:
+                keep, fit, ns, nu = out
+                print(f"    {label}: exact at {100 * fit:.4f}% of the {N} q ({nu} unknowns, {ns} q used); generator "
+                      f"symbols needed: {keep if dr else 'none'}")
+            if "shuffled" in label:
+                assert out is None
+            if label.startswith("[H"):
+                assert out is not None and out[1] == 1.0
         gov = pools["governed bits (P_E, q, L and F symbols and quartic bits, L spin)"]
         vals, nul = {}, []
         for k, nm in enumerate(names):

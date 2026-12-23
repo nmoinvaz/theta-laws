@@ -1,4 +1,4 @@
-d = 67: 54298 eligible q in [11, 2999999], 102 bits; share of κ = 1 49.95%; [H ∉ 2E] = 1 at 24.88%
+d = 67: 54298 eligible q in [11, 2999999], 122 bits; share of κ = 1 49.95%; [H ∉ 2E] = 1 at 24.88%
   parity of v(α) at the primes of F over q, order (aligned deg 1, other deg 1, aligned deg 2, other deg 2): 0010: 27231, 0001: 27067
   per group: classes m, mean count, χ² test of one common share (z of Wilson–Hilferty), purity Σ max(k, n−k)/N against the mean of 20 shuffles (z), classes (n ≥ 30) with share exactly 0 or 1, range of the shares (n ≥ 30)
   target κ
@@ -82,20 +82,20 @@ d = 67: 54298 eligible q in [11, 2999999], 102 bits; share of κ = 1 49.95%; [H 
     spin_chi1    bit = 1 at 49.85%; κ = 1: 49.48% / 50.42%, z +2.21
     spin_chi2    bit = 1 at 50.12%; κ = 1: 49.67% / 50.23%, z +1.31
     spin_chi3    bit = 1 at 49.85%; κ = 1: 49.48% / 50.42%, z +2.21
-  governed bits (P_E, q, L and F symbols and quartic bits, L spin): all 79157 sets of at most 3 of 78 bits, |z| of the correlation with a parity: largest 3.98 at ['L0@1', 'L4_1@2', 'F4_3@a2'], 3.82 at ['L4_3@1', 'F1@a1', 'spin_chi2'], 3.79 at ['qb2', 'L4_0@2', 'F4_2@a2']; for 3 shuffle(s) of κ: 4.03, 3.80, 3.80
+  governed bits (P_E, q, L and F symbols and quartic bits, L spin): all 156947 sets of at most 3 of 98 bits, |z| of the correlation with a parity: largest 3.98 at ['L0@1', 'L4_1@2', 'F4_3@a2'], 3.82 at ['L4_3@1', 'F1@a1', 'spin_chi2'], 3.79 at ['qb2', 'L4_0@2', 'F4_2@a2']; for 3 shuffle(s) of κ: 4.03, 3.80, 3.80
     control [H ∉ 2E]: largest 233.02 (detected)
-  governed bits (P_E, q, L and F symbols and quartic bits, L spin): all 79157 sets of at most 3 of 78 bits, χ² of κ against the joint value: largest 27.87 at ['L4_3@1', 'F4_1@a1', 'spin_chi0'], 27.87 at ['L4_3@1', 'F4@b1', 'F4_1@a1'], 27.87 at ['L4_3@1', 'F4@a1', 'F4_1@a1']; for 1 shuffle(s) of κ: 28.18
+  governed bits (P_E, q, L and F symbols and quartic bits, L spin): all 156947 sets of at most 3 of 98 bits, χ² of κ against the joint value: largest 27.87 at ['L4_3@1', 'F4_1@a1', 'spin_chi0'], 27.87 at ['L4_3@1', 'F4@b1', 'F4_1@a1'], 27.87 at ['L4_3@1', 'F4@a1', 'F4_1@a1']; for 1 shuffle(s) of κ: 28.18
     control [H ∉ 2E]: largest 54298.00 (detected)
-  governed bits + normalized generator symbols: all 121575 sets of at most 3 of 90 bits, |z| of the correlation with a parity: largest 118.15 at ['P2', 'Nspin0@1', 'Nspin0@3'], 117.86 at ['P5', 'Nspin0@1', 'Nspin0@3'], 117.84 at ['P6', 'Nspin0@1', 'Nspin0@3']; for 3 shuffle(s) of κ: 4.03, 3.80, 4.37
-  governed bits + normalized generator symbols: all 121575 sets of at most 3 of 90 bits, χ² of κ against the joint value: largest 27156.13 at ['F4_2@a2', 'eps@2', 'Nspin1@3'], 27156.13 at ['F4@b2', 'F4_2@a2', 'Nspin1@3'], 27156.13 at ['F4@a2', 'F4_2@a2', 'Nspin1@3']; for 1 shuffle(s) of κ: 28.18
-  all bits, with the generator symbols of PARI: all 176953 sets of at most 3 of 102 bits, |z| of the correlation with a parity: largest 132.13 at ['P2', 'Fspin0@3', 'Fspin2@3'], 131.30 at ['P2', 'Fspin0@3', 'Fspin3@2'], 130.68 at ['P2', 'Fspin1@2', 'Fspin3@2']; for 3 shuffle(s) of κ: 4.17, 3.80, 4.37
+  governed bits + normalized generator symbols: all 221925 sets of at most 3 of 110 bits, |z| of the correlation with a parity: largest 118.15 at ['P2', 'Nspin0@1', 'Nspin0@3'], 117.86 at ['P5', 'Nspin0@1', 'Nspin0@3'], 117.84 at ['P6', 'Nspin0@1', 'Nspin0@3']; for 3 shuffle(s) of κ: 4.03, 3.80, 4.37
+  governed bits + normalized generator symbols: all 221925 sets of at most 3 of 110 bits, χ² of κ against the joint value: largest 27156.13 at ['F4_2@a2', 'eps@2', 'Nspin1@3'], 27156.13 at ['F4@b2', 'F4_2@a2', 'Nspin1@3'], 27156.13 at ['F4@a2', 'F4_2@a2', 'Nspin1@3']; for 1 shuffle(s) of κ: 28.18
+  all bits, with the generator symbols of PARI: all 302743 sets of at most 3 of 122 bits, |z| of the correlation with a parity: largest 132.13 at ['P2', 'Fspin0@3', 'Fspin2@3'], 131.30 at ['P2', 'Fspin0@3', 'Fspin3@2'], 130.68 at ['P2', 'Fspin1@2', 'Fspin3@2']; for 3 shuffle(s) of κ: 4.17, 3.80, 4.37
   exact F_2-affine fits (solved on 4000 random q, checked at every q; columns dropped while solvable, the symbols of generators first, then the governed bits other than P_E and q):
     [H ∉ 2E], governed bits (control): exact at 100.0000% of the 54298 q: P2 + 1
     shuffled κ, all canonical bits (control): no solution
     κ, governed bits: no solution
     κ, governed + generator symbols of the pairs swapped by the conjugation of F/L: no solution
     κ, governed + generator symbols of the other pairs: no solution
-    κ, governed + all normalized generator symbols: exact at 100.0000% of the 54298 q: P2 + L4_1@2 + F4_4@a2 + Nspin1@3 + Nspin3@2 + 1
-  the normalized generator symbols as targets, largest χ² (df 3) against the joint value of at most 2 governed bits (for a shuffle of each: 9.4 to 18.9): Nspin0@1 11180.1, Nspin0@2 19.8, Nspin0@3 17.3, Nspin1@0 11017.7, Nspin1@2 20.4, Nspin1@3 23.4, Nspin2@0 19.8, Nspin2@1 18.4, Nspin2@3 27226.1, Nspin3@0 18.4, Nspin3@1 19.8, Nspin3@2 27226.1
-  d = 67: 113 s
-nice -n 10 uv run --with numpy --with sympy --with cypari2 python  --part tes  113.80s user 0.44s system 100% cpu 1:54.15 total
+    κ, governed + all normalized generator symbols: exact at 100.0000% of the 54298 q: P2 + qb1 + Nspin3@1 + Nspin3@2 + Rs3@1 + R2_3
+  the normalized generator symbols as targets, largest χ² (df 3) against the joint value of at most 2 governed bits (for a shuffle of each: 9.4 to 18.9): Nspin0@1 14826.2, Nspin0@2 19.8, Nspin0@3 17.3, Nspin1@0 25355.5, Nspin1@2 20.4, Nspin1@3 23.4, Nspin2@0 19.8, Nspin2@1 18.4, Nspin2@3 27226.1, Nspin3@0 18.4, Nspin3@1 19.8, Nspin3@2 27226.1
+  d = 67: 283 s
+nice -n 10 uv run --with numpy --with sympy --with cypari2 python  --part tes  282.50s user 0.52s system 99% cpu 4:43.60 total
