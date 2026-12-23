@@ -181,14 +181,14 @@ At $`d = 11`$ and $`67`$ the exact affine fit is the same function, and it is so
 
 ## The fit out of range (data)
 
-The fit of the table above is fixed, with no refit, and compared with the formula of this page at the eligible $`q`$ beyond the scans: `--part oor` of [inert_kappa_field.py](../laws/inert_kappa_field.py) ([output](../results/inert_kappa_field.txt)), in runs by range on 3 workers. At each $`q`$ it computes $`\kappa`$ by the formula of this page and the six bits $`P_2`$, $`[q \equiv 3 \bmod 4]`$, $`N_{3@1}`$, $`N_{3@2}`$, $`R_{s,3@1}`$, $`R_{2,3}`$ of the normalized generator of $`\mathfrak Q_2'`$.
+The fit of the table above is fixed, with no refit, and compared with the formula of this page at the eligible $`q`$ beyond the scans: `--part oor` of [inert_kappa_field.py](../laws/inert_kappa_field.py) ([output](../results/inert_kappa_field.txt)), 3 workers, in runs by range. At each $`q`$ it computes $`\kappa`$ by the formula of this page and the six bits $`P_2`$, $`[q \equiv 3 \bmod 4]`$, $`N_{3@1}`$, $`N_{3@2}`$, $`R_{s,3@1}`$, $`R_{2,3}`$ of the normalized generator of $`\mathfrak Q_2'`$.
 
 | $`d`$ | $`q`$ range | inert $`q`$ | eligible | $`\kappa = 1`$ | failures | wall |
 |---|---|---|---|---|---|---|
-| 11 | $`(10^7, 1.15 \cdot 10^7]`$ | 46,323 | 23,009 | 11,419 (49.63%) | 0 | 106 s |
-| 11 | $`(1.15 \cdot 10^7, 1.3 \cdot 10^7]`$ | 46,037 | 23,050 | 11,379 (49.37%) | 0 | 100 s |
-| 67 | $`(3 \cdot 10^6, 4.5 \cdot 10^6]`$ | 49,425 | 24,759 | 12,377 (49.99%) | 0 | 135 s |
-| 67 | $`(4.5 \cdot 10^6, 6 \cdot 10^6]`$ | 48,529 | 24,470 | 12,207 (49.89%) | 0 | 123 s |
+| 11 | $`(10^7, 1.15 \cdot 10^7]`$ | 46,323 | 23,009 | 11,419 (49.63%) | 0 | 187 s |
+| 11 | $`(1.15 \cdot 10^7, 1.3 \cdot 10^7]`$ | 46,037 | 23,050 | 11,379 (49.37%) | 0 | 188 s |
+| 67 | $`(3 \cdot 10^6, 4.5 \cdot 10^6]`$ | 49,425 | 24,759 | 12,377 (49.99%) | 0 | 226 s |
+| 67 | $`(4.5 \cdot 10^6, 6 \cdot 10^6]`$ | 48,529 | 24,470 | 12,207 (49.89%) | 0 | 221 s |
 
 The fit has no failure at 46,059 eligible $`q`$ at $`d = 11`$ and 49,229 at $`d = 67`$. The share of $`\kappa = 1`$ is 49.50% (2.2 standard errors below 1/2) and 49.94%. Controls, the share of the $`q`$ at which the fit with one term dropped fails (it is the share of 1 of that bit):
 
