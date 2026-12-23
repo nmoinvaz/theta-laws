@@ -305,6 +305,7 @@ def dwinit(d):
     c["lsig"] = {lsig(c, e): m for m, e in c["lelts"].items()}
     assert len(c["lsig"]) == 1 << len(lb), "the Hilbert symbols do not separate L(S_0, 2)"
     c["fprs"] = [pr for p in (2, d) for pr in pari.idealprimedec(F, p)]
+    c["lbF"] = [pari.lift(pari.Mod(pari.subst(a, "t", c["theta"]), F.nf_get_pol())) for a in lb]
     c["ncl"] = None
     _w.update(c)
     return c
@@ -378,7 +379,7 @@ def defect_job(qs):
             row["leg"][i] = nonsq(pari, Lb, q1, pari.lift(pari.Mod(nrm * xp, en.Lpol)), 2)
             row["gs"][i] = [int(int(s) < 0) for s in pari.nfeltsign(F, g)]
             row["gr"][i] = char_bits(c, r, q, g)
-            row["h"][i] = [int(pari.nfhilbert(F, g, a, W) == -1) for W in c["fprs"] for a in c["lb"]]
+            row["h"][i] = [int(pari.nfhilbert(F, g, a, W) == -1) for W in c["fprs"] for a in c["lbF"]]
             if i == 3:
                 u = combine(pari, F, c["fb"], [sol[0] >> j & 1 for j in range(nf)])
                 al = pari.lift(pari.Mod(g * u, F.nf_get_pol()))
