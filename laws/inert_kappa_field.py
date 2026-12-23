@@ -305,7 +305,7 @@ def dwinit(d):
     c["lsig"] = {lsig(c, e): m for m, e in c["lelts"].items()}
     assert len(c["lsig"]) == 1 << len(lb), "the Hilbert symbols do not separate L(S_0, 2)"
     c["fprs"] = [pr for p in (2, d) for pr in pari.idealprimedec(F, p)]
-    c["lbF"] = [pari.lift(pari.Mod(pari.subst(a, "t", c["theta"]), F.nf_get_pol())) for a in lb]
+    c["asetF"] = [pari.lift(pari.Mod(pari.subst(a, "t", c["theta"]), F.nf_get_pol())) for a in c["aset"]]
     c["ncl"] = None
     _w.update(c)
     return c
@@ -379,13 +379,15 @@ def defect_job(qs):
             row["leg"][i] = nonsq(pari, Lb, q1, pari.lift(pari.Mod(nrm * xp, en.Lpol)), 2)
             row["gs"][i] = [int(int(s) < 0) for s in pari.nfeltsign(F, g)]
             row["gr"][i] = char_bits(c, r, q, g)
-            row["h"][i] = [int(pari.nfhilbert(F, g, a, W) == -1) for W in c["fprs"] for a in c["lbF"]]
+            row["h"][i] = [int(pari.nfhilbert(F, g, a, W) == -1) for W in c["fprs"] for a in c["asetF"]]
             if i == 3:
                 u = combine(pari, F, c["fb"], [sol[0] >> j & 1 for j in range(nf)])
                 al = pari.lift(pari.Mod(g * u, F.nf_get_pol()))
                 ok, even = Q.valid_alpha(en, (q,), r["fld"], al, xp)
                 assert ok and even, (c["d"], q)
-                row["alpha_ok"] = 1
+                row["Np"] = [nonsq(pari, F, order[j], al, 2) for j in range(3)]
+                row["Rp"] = [ell2_bit(c, r, al, q), int(int(pari.nfeltsign(F, al)[1]) < 0),
+                             int(int(pari.nfeltsign(F, al)[0]) < 0)]
         row["e"] = [char_bits(c, r, q, b) for b in c["fb"]]
         out.append(row)
     return out
@@ -397,7 +399,7 @@ def invariants(c):
     out = {}
     bnr = pari.bnrinit(F, pari("[1, [1, 1]]"))
     out["h"] = int(F.bnf_get_no())
-    out["h+"] = int(bnr.bnr_get_no())
+    out["h+"] = int(bnr[4][0])
     comp = pari.polcompositum(F.nf_get_pol(), pari(f"x^2 + {d}"))
     pol = pari.polredbest(comp[0])
     dF, dFK = int(pari.nfdisc(F.nf_get_pol())), int(pari.nfdisc(pol))
@@ -428,6 +430,22 @@ def invariants(c):
             good.append(m)
     out["xi_E trivial at the primes over 2, d"] = [lsq(xiE, pr) for pr in c["lprs"]]
     out["zeta locally in <xi_E>, positive"] = sorted(good)
+
+    def loc_set(prs):
+        if all(lsq(xiE, pr) for pr in prs):
+            return None
+        return {m for m, e in c["lelts"].items() if int(pari.nfeltsign(Lb, e)[0]) > 0
+                and all(lsq(e, pr) or lsq(pari.lift(pari.Mod(e * xiE, en.Lpol)), pr) for pr in prs)}
+    allowed = set(span)
+    for p in (2, d):
+        ps = loc_set([pr for pr in c["lprs"] if int(pr[0]) == p])
+        out[f"classes in <xi_E> locally at {p}"] = None if ps is None else sorted(ps)
+        if ps is not None:
+            allowed &= ps
+    allowed &= {m for m, e in c["lelts"].items() if int(pari.nfeltsign(Lb, e)[0]) > 0}
+    out["allowed ζ for ĝ with equal real signs (in N F(S_0, 2), positive, in <xi_E> where xi_E is nonzero)"] = (
+        sorted(allowed))
+    out["_allowed"] = allowed
     out["class of xi_E"] = lclass(c, xiE)
     out["of these in N F(S_0, 2)"] = sorted(set(good) & span)
     mixed = []
@@ -471,6 +489,7 @@ def defect(a):
         N, nf, nl = len(rows), len(c["fb"]), len(c["lb"])
         print(f"d = {d}, q in [{a.qlo}, {a.qhi}]: {N} eligible q, {len(qs)} inert; wall {time.time() - t0:.0f} s on "
               f"{a.workers} workers")
+        allowed = inv.pop("_allowed")
         for k_, v in inv.items():
             print(f"  {k_}: {v}")
         col = lambda f: np.array([f(r) for r in rows], dtype=np.int64)  # noqa: E731
@@ -487,8 +506,19 @@ def defect(a):
         xiEc = inv["class of xi_E"]
         print(f"  ĝ admissible (class 0) at {int((z3 == 0).sum())} of {N} q; class 0 or ξ_E at "
               f"{int(((z3 == 0) | (z3 == xiEc)).sum())}")
+        uspan = {0}
+        for v in inv["N(units)"]:
+            uspan |= {x ^ v for x in uspan}
+        inu = np.array([int(v) in uspan for v in z3])
+        inu2 = np.array([int(v) in uspan or int(v) ^ xiEc in uspan for v in z3])
+        print(f"  ζ is the norm of a unit of F (a unit η with ĝη admissible exists) at {int(inu.sum())} of {N} q; "
+              f"norm of a unit times ξ_E at {int(inu2.sum())}")
         sgn_eq = col(lambda r: int(r["gs"][3][0] == r["gs"][3][1]))
         print(f"  ĝ has the same sign at the two real places at {int(sgn_eq.sum())} of {N} q")
+        obs = {int(v) for v in z3[sgn_eq == 1]}
+        print(f"  classes ζ at the q with equal signs: {sorted(obs)}, inside the allowed set: {obs <= allowed}")
+        assert obs <= allowed
+        assert all(int(v) == 0 for v in z3[sgn_eq == 1]) or len(allowed) > 1
         N30, N31, N32 = (col(lambda r, j=j: r["N"][3][j]) for j in range(3))
         R2, Rs1, sym = (col(lambda r, j=j: r["gr"][3][j]) for j in range(3))
         assert (sym == (N30 ^ N32)).all(), "the symbols at the aligned primes are not N30 + N32"
@@ -522,12 +552,27 @@ def defect(a):
         xs = f2_system(cols, rng.permutation(kap), rng)
         print("  shuffled κ on the same columns: " + ("exact fit found" if xs is not None else "no solution"))
         assert xs is None
+        Np = [col(lambda r, j=j: r["Np"][j]) for j in range(3)]
+        Rp2, Rps1, Rps0 = (col(lambda r, j=j: r["Rp"][j]) for j in range(3))
+        assert (Rps0 == Rps1).all(), "the generator times u has different signs at the real places"
+        assert (Np[0] ^ Np[1] == (qm8 % 4 == 1).astype(np.int64)).all()
+        pcols = [one, P2, q3, Np[1], Np[2], Rps1, Rp2]
+        pnames = ["1", "P2", "q3", "N'3@1", "N'3@2", "R's3@1", "R'2_3"]
+        xp_ = np.array([0, 1, 1, 1, 1, 1, 1])
+        assert (np.stack(pcols, axis=1) @ xp_ % 2 == kap).all(), "the fit is not exact for the normalized ĝ' = ĝ u"
+        tot = np.stack(pcols[1:], axis=1).sum(axis=1) % 2
+        drops = ", ".join(f"{nm} {int((tot ^ pcols[i] != kap).sum())}" for i, nm in enumerate(pnames) if i)
+        print("  affine fit with the normalized generator ĝ' = ĝ u(ζ), N(ĝ')ξ'' a square: κ = "
+              + " + ".join(nm for nm, v in zip(pnames, xp_) if v) + f", exact at all {N} q; failures with one term "
+              f"dropped: {drops}")
+        xps = f2_system(pcols, rng.permutation(kap), rng)
+        assert xps is None
+        print("  shuffled κ on the same columns: no solution")
         xc = f2_system([one, P2], tq, rng)
         assert xc is not None
         print("  control, [H ∉ 2E] on [1, P_2]: exact " + " + ".join(nm for nm, v in zip(["1", "P2"], xc) if v))
         zb = {k_: col(lambda r, k_=k_: r["zeta"][3] >> k_ & 1) for k_ in range(nl)}
-        W = len(c["fprs"])
-        hb = [col(lambda r, j=j: r["h"][3][j]) for j in range(W * nl)]
+        hb = [col(lambda r, j=j: r["h"][3][j]) for j in range(len(rows[0]["h"][3]))]
         gsb = [col(lambda r, j=j: r["gs"][3][j]) for j in range(len(rows[0]["gs"][3]))]
         flag = [col(lambda r: r["x2"]), col(lambda r: r["nu"])]
         fq = [flag[0] * (qm8 == v).astype(np.int64) for v in (1, 3, 5, 7)]
@@ -535,8 +580,8 @@ def defect(a):
         rcols = [one] + hb + gsb + flag + fq + qb
         okz = [f2_system(rcols, zb[k_], rng) is not None for k_ in range(nl)]
         print(f"  the {nl} coordinates of ζ are F_2-affine in the {len(rcols) - 1} local bits of ĝ (Hilbert symbols "
-              f"with the basis of L(S_0, 2) at the primes of F over 2 and d, signs at the real places), the flags of "
-              f"ξ'' at 2 and d with q mod 8: {okz}")
+              f"with {len(c['aset'])} elements of L at the primes of F over 2 and d, signs at the real places), the "
+              f"flags of ξ'' at 2 and d with q mod 8: {okz}")
         assert all(okz)
         var = [k_ for k_ in range(nl) if 0 < zb[k_].sum() < N]
         if var:
