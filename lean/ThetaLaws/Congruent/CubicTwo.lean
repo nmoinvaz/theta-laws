@@ -270,8 +270,8 @@ theorem cubic_two_proved {q qs u : GW} {p : Nat} (hp : IsPrime p) (hn : q.norm =
   exact cubic_two (chi_two_cube (setOf hp hn h3)) hu hq hqs (by rw [← model_chi]; exact cong_two hp hn h3 hprim)
 
 /-- **`third_lines` of `Law910.lean`** with `cubic_two`'s `hc` and `hc2` and the Euler congruence `hcq` of the cubic
-symbol proved: `c` is the cubic symbol `(2/q)₃`. What is left is the Euler congruence for `e`, the twelfth-power
-symbol -/
+symbol proved: `c` is the cubic symbol `(2/q)₃`. The Euler congruence for `e`, the twelfth-power symbol, stays a
+hypothesis here; `third_lines_sext` of `SexticTwo.lean` proves it -/
 theorem third_lines_proved (J : Jacobi) {q qs c u e : GW} (Wq : WSym J q) {p k : Nat} (hp : IsPrime p)
     (hn : q.norm = p) (h3 : p % 3 = 1) (hk12 : p = 12 * k + 1) (hk : 0 < k) (hprim : (q.a % 3 = 2 ∨ q.a % 3 = 1) ∧ q.b % 3 = 0)
     (hc : c = (CSym.model hp hn h3).χ (ofInt 2)) (hu : u.IsCube) (hqu : q = u * qs)
