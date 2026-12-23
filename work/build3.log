@@ -1,0 +1,8 @@
+ℹ [4/4] Built ThetaLaws.Congruences.Wilson (911ms)
+info: ThetaLaws/Congruences/Wilson.lean:212:0: 'ThetaLaws.Congruences.prodL_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/Congruences/Wilson.lean:213:0: 'ThetaLaws.Congruences.inv_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/Congruences/Wilson.lean:214:0: 'ThetaLaws.Congruences.wilson_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/Congruences/Wilson.lean:215:0: 'ThetaLaws.Congruences.wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/Congruences/Wilson.lean:216:0: 'ThetaLaws.Congruences.wilson_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (4 jobs).
+leancheck: ThetaLaws.Congruences.Wilson exit 0, peak 0 MB

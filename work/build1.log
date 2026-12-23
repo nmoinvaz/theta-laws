@@ -1,0 +1,10 @@
+ℹ [3/3] Replayed ThetaLaws.Congruent.Law1112
+info: ThetaLaws/Congruent/Law1112.lean:717:0: 'ThetaLaws.Congruent.Law1112.Base.law11_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/Congruent/Law1112.lean:718:0: 'ThetaLaws.Congruent.Law1112.Base.law11_page' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/Congruent/Law1112.lean:719:0: 'ThetaLaws.Congruent.Law1112.Base.law12_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/Congruent/Law1112.lean:720:0: 'ThetaLaws.Congruent.Law1112.Base.law12_page' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/Congruent/Law1112.lean:721:0: 'ThetaLaws.Congruent.Law1112.t_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/Congruent/Law1112.lean:722:0: 'ThetaLaws.Congruent.Law1112.model13_law11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/Congruent/Law1112.lean:723:0: 'ThetaLaws.Congruent.Law1112.mutant_iota' depends on axioms: [propext, Quot.sound]
+Build completed successfully (3 jobs).
+leancheck: ThetaLaws.Congruent.Law1112 exit 0, peak 0 MB
