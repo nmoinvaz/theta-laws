@@ -1,0 +1,1 @@
+leancheck: killed ThetaLaws/Congruences/QuarticM01.lean at 4468 MB, over the cap of 4394 MB
