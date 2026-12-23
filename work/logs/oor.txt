@@ -1,0 +1,3 @@
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part oor --d 11 --qlo 10000000 --qhi 11500000 --workers 3
+d = 11, q in (10000000, 11500000]: 46323 inert q, 23009 eligible q (10000121 to 11499991), κ = 1 at 11419 (49.63%); fit P2 + q3 + N3@1 + N3@2 + Rs3@1 + R2_3: failures 0; controls, failures: no P2 17197 (74.7%), no q3 11505 (50.0%), no N3@1 11503 (50.0%), no N3@2 5668 (24.6%), no Rs3@1 11569 (50.3%), no R2_3 5787 (25.2%), N3@0 in place of N3@1 11504 (50.0%); wall 187 s on 3 workers
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part oor --d 11 --qlo 11500000 --qhi 13000000 --workers 3
