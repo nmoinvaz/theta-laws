@@ -1,0 +1,4 @@
+✔ [3/5] Built ThetaLaws.Congruences.Local2 (1.6s)
+✔ [4/5] Built ThetaLaws.Congruences.RootRam (22s)
+leancheck: killed ThetaLaws.Congruences.Quartic at 4487 MB, over the cap of 4394 MB
+fine peak 4475 MB, wall 137 s, rc 137
