@@ -9,12 +9,10 @@ For `π = a + bω` primary (`a = 3m - 1`, `b = 3n`) of prime norm `p`, the suppl
 
 (`3 = -ω²(1 - ω)²`, so the two are equivalent given `(ω/π)₃ = ω^{(p-1)/3}`, `CSymModel.chi_omega`,).
 
-**This file does not prove the supplement.** It states it as `Supp S`, for the symbol of `CSymModel.lean`, and checks it by `decide`
-at the primary primes of norm `p ≡ 1 (mod 3)`, `p ≤ 127`: `p = 7, 13, 19, 31, 37, 43, 61, 67, 73, 79, 97, 103, 109, 127`, with
-`m` taking both signs and `n` the values 1 to 4. A mutant (`ω^{m}` for `ω^{2m}`) fails at `p = 7`. What is left is a proof for every `π`:
-by the Gauss-sum route of `CubicRecip.lean` it needs `J(χ, χ) = π` modulo 9. The coefficient of `X` in `g³ = π D` gives `-π = 1 + 3B + 6C`,
-where `B = -χ(2) - 1` is computable from `J(χ̄, χ) = -1` and `C` is a sum of `χ(xyw)` over unordered triples of distinct `x, y, w` with
-`x + y + w = 1`. `C` modulo 3 is missing: the library has `J ≡ -1 (mod 3)` and `J ≡ χ(2) (mod 2)` and no relation modulo 9.
+This file states the supplement as `Supp S` for the symbol of `CSymModel.lean` and checks it by `decide` at the primary primes of norm
+`p ≡ 1 (mod 3)`, `p ≤ 127`: `p = 7, 13, 19, 31, 37, 43, 61, 67, 73, 79, 97, 103, 109, 127`, with `m` taking both signs and `n` the
+values 1 to 4. A mutant (`ω^{m}` for `ω^{2m}`) fails at `p = 7`. `CubicSuppProof.lean` proves `Supp S m n` for every primary `π` of
+prime norm.
 
 See `docs/lean-2.md`.
 -/
