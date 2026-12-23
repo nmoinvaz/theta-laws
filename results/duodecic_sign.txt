@@ -96,3 +96,37 @@ controls, right where they predict another value:
   π_p for π̄_p: a real cube at 0 of 8517
 
 ## uv run --with numpy --with sympy --with cypari2 python laws/duodecic_sign.py search 12000 36000
+893 cases at the primes below 36,000: fit below 12,000, held out above
+
+a = 1, the sign of B: 178 fit, 297 held out, 180 bits; all bits together: no solution
+  1 bit: fit 0.601, held out 0.525: (1+2i)_12 mod 2
+  1 bit: fit 0.590, held out 0.532: (1+2i)_12 j%3=1
+  2 bits: fit 0.635, held out 0.508: (1+2ω)_12 mod 2, (5)_12 3|j
+  2 bits: fit 0.635, held out 0.508: (1−ω)_12 mod 2, (5)_12 3|j
+  3 bits: fit 0.640, held out 0.471: (5)_12 j%3=1, (2+√3)_12 j%4=1, (1+2i)_12 j%4=1
+  3 bits: fit 0.640, held out 0.515: (5)_12 3|j, (3)_12 j%3=1, p%144 upper half
+
+a = 1, η(B): 178 fit, 297 held out, 180 bits; all bits together: solves the fit, right at 297 of 297 held out
+  1 bit: fit 1.000, held out 1.000: (i+ω)_12 mod 2
+  1 bit: fit 0.702, held out 0.734: (i+ω)_12 j%4=1
+  2 bits: fit 1.000, held out 1.000: (1+ζ)_12 bit 2, (1−ζ)_12 bit 2
+  2 bits: fit 1.000, held out 1.000: (1+ζ)_12 mod 2, (1+ω)_12 bit 2
+  3 bits: fit 1.000, held out 1.000: (i+ω)_12 mod 2, (1+ζ)_12 mod 2, (1−ζ)_12 mod 2
+  3 bits: fit 1.000, held out 1.000: (i+ω)_12 mod 2, (1+ω)_12 j%3=1, (1+ω)_12 j%4=1
+
+a = 5, the sign of B: 149 fit, 269 held out, 180 bits; all bits together: no solution
+  1 bit: fit 0.624, held out 0.517: (2)_12 j%4=1
+  1 bit: fit 0.597, held out 0.454: x<0
+  2 bits: fit 0.644, held out 0.591: (1+2i)_12 mod 2, (1+√3)_12 j%3=1
+  2 bits: fit 0.644, held out 0.520: (1+i)_12 bit 2, (13)_12 3|j
+  3 bits: fit 0.651, held out 0.561: (i+ω)_12 mod 2, (1+√3)_12 j%4=1, (1+√3)_12 bit 2
+  3 bits: fit 0.644, held out 0.524: (1+ω)_12 bit 2, (1+ω)_12 j%3=1, (3+√3)_12 3|j
+
+a = 5, η(B): 149 fit, 269 held out, 180 bits; all bits together: solves the fit, right at 269 of 269 held out
+  1 bit: fit 1.000, held out 1.000: (i+ω)_12 mod 2
+  1 bit: fit 0.765, held out 0.740: (i+ω)_12 j%4=1
+  2 bits: fit 1.000, held out 1.000: (1+ζ)_12 bit 2, (1−ζ)_12 bit 2
+  2 bits: fit 1.000, held out 1.000: (1+ζ)_12 mod 2, (1+ω)_12 bit 2
+  3 bits: fit 1.000, held out 1.000: (i+ω)_12 mod 2, (1+ζ)_12 mod 2, (1−ζ)_12 mod 2
+  3 bits: fit 1.000, held out 1.000: (i+ω)_12 mod 2, (1+ω)_12 3|j, (1+ω)_12 j%3=1
+

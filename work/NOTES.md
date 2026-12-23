@@ -25,3 +25,5 @@
 - 21:16Z run_all in progress (primes 12000-50000 running). Draft: work/sec263.md (fix eta backtick), delta_p=(-1)^((p-1)/12)((1+s)/p), s^4=w1 (345/345). Gauss: A=cB w^k g(chi^8)^f/p^(f/3) k in Z/3 (a=1,5, ~80 primes) -> B sign meaningful rel. to cubic Gauss sum. Literature: Berndt-Evans PDF URL 404, skipped.
 - 21:23Z renamed eps->delta, added dp_s check, new docstring; clean relaunch of run_all (6 commands); prelim results copy in work/results_prelim.txt (all counts same expected)
 - 21:32Z waiting on run_all (clean run). Prepared work/apply_docs.py (parse results) and work/build_docs.py (section 263 text). After results: build section, edit cubes.md bullets (194)/(196), append section, count math exprs (<1000), write ~/out53/REPORT.md. Suggested edits for other pages: status3.md (194) row + new (263) row; families.md line 134 'At order 12 the sign stays open'; README (263) mention.
+- 21:49Z all 6 result blocks done (exit 0). cubes.md: bullets (194),(196) edited, section 'The sign at order 12' appended (602 inline math + 12 blocks). Remaining: REPORT, final notes.
+- 21:50Z DONE: REPORT written ~/out53/REPORT.md; all files in place. Nothing committed.
