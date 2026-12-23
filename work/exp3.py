@@ -146,7 +146,7 @@ def run(a):
                                 al_info.append(dict(in2E=h["in2E"], e1=e1, e2=e2, kmul=kmul))
                             break
                         except Exception as ex:  # noqa: BLE001
-                            al_info = [dict(error=str(ex)[:60], kmul=kmul)]
+                            al_info = [dict(error=str(ex)[:60], kmul=kmul, in2E=h["in2E"]) for h in hv["halves"]]
                     rec["halves"] = al_info
                     zq = None
                     if not tab[e][1][0]:

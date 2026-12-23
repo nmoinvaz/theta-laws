@@ -26,3 +26,14 @@
   S = (-q,α)_{𝔓_2}(+[type B at 2: (α,z_{-q})]) + [α<0 at a real place] + (-q,α)_{𝔔_1} + (-q,α)_{𝔔_2},
   𝔔_i = primes of F over 𝔮_i (deg 1, deg 2) selected by R_0 (R_0 in E(F_q), 2R_0=P_E): rho-bar_E = + rX*sbar, sbar=((X_R-t)^2-f'(t))/(2Y_R).
   S is alpha-independent (64 α) -- consistent with reciprocity. exp3.py, an4.py. Next: all d, q<=1000; d!=19 has type B at 2.
+- 2026-12-23 07:00 UTC: (256) SWEEP DONE: exp3_1000.jsonl: all 206 inert q<=1000 with rank 2 (d: 11:42,19:44,43:39,67:36,163:45), 64 α each:
+  κ(q) = S + [R_0∉2E(F_q)] holds for BOTH rational halves R_0 at all 206 (412/412); S α-independent at all.
+  S = ℓ_2 + [α<0 at a real place of F] + (−q,α)_{𝔔_1} + (−q,α)_{𝔔_2}, ℓ_2=(−q,α)_𝔓 (type A, d=19) or (α,z_{−q})_{F_w}, N z = −q exactly (types B1,B2, d≠19).
+  𝔔_i aligned by R_0: ρ̄_E = + rX*s̄_i, s̄_i=((X_R−t̄_i)²−f'(t̄_i))/(2Y_R) (short model Y²=X³+A4 X+A6, A4=-27c4, X=36x+3b2).
+  q≡3 mod 4: S00=S01 (alignment irrelevant, c=(ξ',D0)_{𝔮_1}=0), R_0∉2E canonical = [P_E∉4E(F_q)]; q≡1 mod 4: halves differ, both alignment and T flip.
+  Degenerate q (P_E ≡ 2-torsion mod 𝔮_1, only q≡3 mod 4): d=43 q=71; use alignment-free S.
+  PROOF STRUCTURE (ξ=ξ_E): Thm K1: M_c(D)=t(D)+ΣN_p = Φ_2(1,D)+Φ_∞(1,D)+ΣΦ_{q_t}(1,D) (ρ_1=δ_4(P_E), T_v(1)=0, reciprocity of M=ψ_D∪b+c∪ξ').
+  Φ_∞=[α<0] (proved: M_∞(c,c)=b_L(h_{i0}(c)); pair terms y1y2 cancel against c∪ξ'); Φ_q = (D,α)_{𝔔_1}+(D,α)_{𝔔_2}+λ_q(ξ')[H∉2E(Q_q)],
+  H = half of P_E with ξ^{coord}=Kummer cocycle of H (so ρ̂_1|G_q=δ_2(H)); Φ_2: A,B1 proved; B2 b_1/ε(−1)=0 data.
+  Scope: planes containing ξ_E only (v=0 sets). Premise: Σ_{v∈S∪∞} a_v=0 by reciprocity.
+  NEXT: write laws/inert_base.py (parts: 256 sweep; b_1 all entries k=1,2,3; A at k=2,3 planes with ξ_E; law without ellrank r=2 v=0), then proofs/inert-base.md, results, REPORT.

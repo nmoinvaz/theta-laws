@@ -1,0 +1,19 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+d = 11: 42 inert q ≤ 1000 with P_E ∈ 2E(F_q) (the Engine and the point agree); κ = 1 at 19, 0 at 23; ξ_E at 2: {'B': 42}; ellrank(F) fallbacks 0; κ = S + [H ∉ 2E(F_q)] for both halves at 84 of 84 (q, H), S the same at all 64 α at every q, failures 0; 0 q with P_E ≡ 2-torsion mod q (alignment not needed, q ≡ 3 mod 4); u-changes 126; controls, failing at (q, H): no ∞ term 36, no 2-adic term 36, no term at q 46, no [H ∉ 2E] term 40, D = −1 in place of D = −q 52, 2α in the 2-adic term only 42, one prime of the pair exchanged 44, the term of the other half 44; 14 s
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+d = 19: 44 inert q ≤ 1000 with P_E ∈ 2E(F_q) (the Engine and the point agree); κ = 1 at 23, 0 at 21; ξ_E at 2: {'A': 44}; ellrank(F) fallbacks 0; κ = S + [H ∉ 2E(F_q)] for both halves at 88 of 88 (q, H), S the same at all 64 α at every q, failures 0; 0 q with P_E ≡ 2-torsion mod q (alignment not needed, q ≡ 3 mod 4); u-changes 132; controls, failing at (q, H): no ∞ term 36, no 2-adic term 26, no term at q 40, no [H ∉ 2E] term 42, D = −1 in place of D = −q 46, 2α in the 2-adic term only 44, one prime of the pair exchanged 48, the term of the other half 48; 26 s
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+d = 43: 39 inert q ≤ 1000 with P_E ∈ 2E(F_q) (the Engine and the point agree); κ = 1 at 22, 0 at 17; ξ_E at 2: {'B': 39}; ellrank(F) fallbacks 0; κ = S + [H ∉ 2E(F_q)] for both halves at 78 of 78 (q, H), S the same at all 64 α at every q, failures 0; 1 q with P_E ≡ 2-torsion mod q (alignment not needed, q ≡ 3 mod 4); u-changes 117; controls, failing at (q, H): no ∞ term 44, no 2-adic term 34, no term at q 42, no [H ∉ 2E] term 36, D = −1 in place of D = −q 38, 2α in the 2-adic term only 38, one prime of the pair exchanged 36, the term of the other half 36; 40 s
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304

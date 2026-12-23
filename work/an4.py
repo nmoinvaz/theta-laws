@@ -5,7 +5,12 @@ for r in recs:
     al=r["alphas"]
     if not al or not r.get("halves"): print(r["d"],r["q"],"skip"); continue
     if any("error" in h for h in r["halves"]):
-        print(r["d"],r["q"],"DEGENERATE",r["halves"],"kappa",r["kappa"],r["ei"]); continue
+        S00={a_["l1"][0]^a_["l2q"][0]^a_["linf"][0]^a_["l2"][0] for a_ in al}
+        S01={a_["l1"][0]^a_["l2q"][1]^a_["linf"][0]^a_["l2"][0] for a_ in al}
+        pr=[(list(S00)[0]^(1-h["in2E"])) for h in r["halves"]]
+        print(r["d"],r["q"],"DEGENERATE q%4",r["q"]%4,"S00",S00,"S01",S01,"pred",pr,"kappa",r["kappa"])
+        tot+=len(pr); ok+=sum(p==r["kappa"] for p in pr)
+        continue
     res=[]
     for h in r["halves"]:
         # aligned primes: index with eps=+1
