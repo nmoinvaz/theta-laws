@@ -12,3 +12,5 @@
 2026-12-23T02:17:51Z draft body of page at work/inert-262-draft-body.md (what changes, hypotheses, Lemma 1 H5 proof for all T, Lemma 2 B2, proofs A/B/C, corollary, every k). Added --tame flag to laws/inert_262.py. Remaining: data tables, k=4 run, lint fixes, assemble proofs/inert-262.md + results/inert_262.txt + REPORT.
 2026-12-23T02:18:37Z killed production to finalize code (lint + B2 mutant rule). Will relaunch work/runall.sh after quick test.
 2026-12-23T02:19:49Z relaunched work/runall.sh with final code (tame, k3 d11..d163b, k4 d11..163); logs work/runs/*.txt, progress.txt
+2026-12-23T02:21:23Z waiting on production; wrote work/aggregate.py (partial) and work/assemble.sh (concats work/runs/*.txt into results/inert_262.txt)
+2026-12-23T02:27:56Z tame + k3_d11 done
