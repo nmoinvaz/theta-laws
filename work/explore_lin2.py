@@ -33,7 +33,7 @@ def f2_solve(A, b):
 
 d = int(sys.argv[1])
 target = sys.argv[2] if len(sys.argv) > 2 else "kappa"
-meta, bits, names = KF.load("/home/sprite/w34/work/field", d)
+meta, bits, names = KF.load("/tmp/oldf", d)
 N = len(meta["q"])
 y_all = meta[target].astype(np.uint8) if target != "S" else (meta["l2"] ^ meta["li"] ^ meta["sp"]).astype(np.uint8)
 rng = np.random.default_rng(5)
