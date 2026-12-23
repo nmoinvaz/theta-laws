@@ -13,10 +13,10 @@ Lean does not check that a theorem's hypotheses can be met together; if nothing 
 - Ternary: Euler's criterion is proved; Waldspurger's relation and the modular-symbol values of (45) and (29) hold together; Theorem F has a model over $`\mathbb{Q}`$; the inputs of (27) hold with both answers. `reciprocity.py` tests the formal statements of the other cited reciprocity laws, and `descent27.py` checks the images that the model of $`\mathbb Z_2`$ and $`\mathbb Z_3`$ gives against a direct search. The hypotheses of (255) hold together at each $`d`$, by `law255_consistent`, and those of (256) at the 15 pairs of Inert256.lean and the 48 of Inert256Data.lean, by `consistent_d_q`. Those of Theorem 2 of inert-base.md hold in `model_hyp` and of Corollary 4 in `cor_model` (InertBaseSum.lean), and those of (254) at $`d = 11`$, $`m = 3`$ and $`m = 7896`$, by `model3_ok` and `model7896_ok` (Inert254.lean). Those of (257) hold in `modelA` ($`P_E \in 2E(\mathbb F_q)`$) and `modelB` ($`P_E \notin 2E(\mathbb F_q)`$) (Inert257.lean), those of (258) in six models, one per row of its table (Inert258.lean), and those of the cochain step of Theorem 0 on $`\mathbb Z/4`$ (InertBaseCochain.lean).
 - Pairing: models of the numeric structures, with both answers of (67) and of the Ш step of (82). `criteria.py` finds the Hilbert-symbol criteria it cites equal to PARI's.
 - Cubic: the hypotheses of the Poisson phase step hold at $`p = 13`$; those of (47) hold in $`\mathbb{Z}`$ with the zero derivation; those of (13) at $`p = 19`$ and 73, those of (14) at $`p = 19`$ in $`\mathbb F_{11}[s]/(s^2 + 3)`$ and those of (15) at $`p = 19`$ and 73, in [Cubic1315.lean](../lean/ThetaLaws/Cubic1315.lean).
-- Congruent: no model of `Jacobi`, which would be a proof of quadratic reciprocity. The hypotheses of (11) and (12) hold at $`p = 13`$ and at $`p = 73`$ for both roots $`i \equiv \pm((p-1)/2)!`$, with five mutants ([Law1112.lean](../lean/ThetaLaws/Congruent/Law1112.lean)). [jacobi.py](../proofs/multiplier/jacobi.py) tests its seven formal statements against the symbol built from Legendre symbols, each with a corrupted copy that fails, the four laws of `GSym` against $`(\mathrm{Re}\,\alpha + r\, \mathrm{Im}\,\alpha / n)`$ with $`r \equiv -x/y \pmod n`$, the three laws of `QSym` against Euler's criterion mod $`\pi`$, and the four laws of `WSym` against $`(\alpha_a + w\, \alpha_b / p)`$ with $`w \equiv -a/b \pmod p`$.
-- Sqrt2: the same `Jacobi`. The hypotheses of (174) and (175) hold at $`p = 5`$ in $`\mathbb Z/5`$ for the recursion, with and without Katz's splitting ([Law175.lean](../lean/ThetaLaws/Sqrt2/Law175.lean), [Law174.lean](../lean/ThetaLaws/Sqrt2/Law174.lean)). Part 5 of [jacobi.py](../proofs/multiplier/jacobi.py), [phase158.py](../proofs/sqrt-2/phase158.py), [phase158n3.py](../proofs/sqrt-2/phase158n3.py), [phase159.py](../proofs/sqrt-2/phase159.py), [phase163.py](../proofs/sqrt-2/phase163.py), [phase164.py](../proofs/sqrt-2/phase164.py) and [division160.py](../proofs/sqrt-2/division160.py) test the statements of (157)–(160) and (162)–(164) as Lean states them, and [roots161.py](../proofs/sqrt-2/roots161.py) the table of Law161 against the congruence it encodes, at 912 pairs. `mod3_consistent` gives the hypotheses of `mod3_unit` in $`\mathbb F_3`$.
-- ClassOne/Law187: the same `Jacobi`. [cm_division.py](../laws/cm_division.py) tests the closed form as Lean states it, at 22,582 coprime $`(a, c)`$.
-- Sqrt7/Law186: the same `Jacobi`. [sqrt7_division.py](../laws/sqrt7_division.py) tests the statement of `law186_symbol` as Lean states it, at 16,050 coprime $`(x, y)`$.
+- Congruent: `Jacobi` has a model, `Jacobi.model`, which is a proof of quadratic reciprocity ([The Jacobi symbol](#the-jacobi-symbol)). The theorems that take `(S : Jacobi)` and no other structure hold at it without that hypothesis. `GSym` has a model at a primary $`\pi`$ with coprime real and imaginary parts and `WSym` at a prime of prime norm; `QSym` has none. The hypotheses of (11) and (12) hold at $`p = 13`$ and at $`p = 73`$ for both roots $`i \equiv \pm((p-1)/2)!`$, with five mutants ([Law1112.lean](../lean/ThetaLaws/Congruent/Law1112.lean)). [jacobi.py](../proofs/multiplier/jacobi.py) tests its seven formal statements against the symbol built from Legendre symbols, each with a corrupted copy that fails, the four laws of `GSym` against $`(\mathrm{Re}\,\alpha + r\, \mathrm{Im}\,\alpha / n)`$ with $`r \equiv -x/y \pmod n`$, the three laws of `QSym` against Euler's criterion mod $`\pi`$, and the four laws of `WSym` against $`(\alpha_a + w\, \alpha_b / p)`$ with $`w \equiv -a/b \pmod p`$.
+- Sqrt2: `Jacobi` has the same model, and every theorem of (157)–(160), (163) and (164) is instantiated at it. The hypotheses of (174) and (175) hold at $`p = 5`$ in $`\mathbb Z/5`$ for the recursion, with and without Katz's splitting ([Law175.lean](../lean/ThetaLaws/Sqrt2/Law175.lean), [Law174.lean](../lean/ThetaLaws/Sqrt2/Law174.lean)). Part 5 of [jacobi.py](../proofs/multiplier/jacobi.py), [phase158.py](../proofs/sqrt-2/phase158.py), [phase158n3.py](../proofs/sqrt-2/phase158n3.py), [phase159.py](../proofs/sqrt-2/phase159.py), [phase163.py](../proofs/sqrt-2/phase163.py), [phase164.py](../proofs/sqrt-2/phase164.py) and [division160.py](../proofs/sqrt-2/division160.py) test the statements of (157)–(160) and (162)–(164) as Lean states them, and [roots161.py](../proofs/sqrt-2/roots161.py) the table of Law161 against the congruence it encodes, at 912 pairs. `mod3_consistent` gives the hypotheses of `mod3_unit` in $`\mathbb F_3`$.
+- ClassOne/Law187: `Jacobi` has the same model, and the theorems of Law187 are instantiated at it. [cm_division.py](../laws/cm_division.py) tests the closed form as Lean states it, at 22,582 coprime $`(a, c)`$.
+- Sqrt7/Law186: `Jacobi` has the same model, and the theorems of Law186 are instantiated at it. [sqrt7_division.py](../laws/sqrt7_division.py) tests the statement of `law186_symbol` as Lean states it, at 16,050 coprime $`(x, y)`$.
 - Inert2: the hypotheses of the phase step hold at $`m = 3`$, the model of `line_phase_sign`, and those of the weight at $`m = 1`$.
 - Gaussian: the hypotheses of the phases hold at $`m = 5`$, the models of `phase_odd_x` and `phase_even_sign`, and those of both cancellations at `cancel_models`.
 - GaussianTau: the hypotheses of `odd_weight`, `tau_phase`, `tau_mod4` and `tau_parities` hold at every line of three $`(N, b)`$ with $`b`$ even, by `tau_models`.
@@ -300,3 +300,56 @@ Where the formal statements are weaker:
 - Primitivity is proved for prime elements of $`\mathbb Z[\nu]`$, without the fact that $`\mathbb Z[\nu]`$ is a principal ideal domain. Good reduction of $`C_2`$ at the odd places stays inside Fisher's formula.
 - $`\mathbb Z_2`$ and the completions $`M_w`$ are structures with cited properties, not constructed.
 - The points of $`D_{\Lambda'}`$ are not joined to (67): its Selmer group stays inside the hypothesis on Ш.
+
+## The Jacobi symbol
+
+[JacobiModel.lean](../lean/ThetaLaws/Congruent/JacobiModel.lean) builds `Jacobi.model : Jacobi`, a Jacobi symbol $`(a/n)`$ for odd $`n \gt 0`$ with every field of [Jacobi.lean](../lean/ThetaLaws/Congruent/Jacobi.lean) proved. It contains a proof of quadratic reciprocity in core Lean, so every theorem that takes `(S : Jacobi)` holds for a real symbol. `Jacobi.model` uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+The route is Gauss's lemma and Eisenstein's lattice count. Each step is in its own file:
+
+```
+Congruences/Prime.lean              Euclid's lemma, Fermat's little theorem
+Congruent/Legendre.lean             (a/p) by Euler's criterion; Euler, product, period, (-1/p)
+Congruent/ListSum.lean              sums over lists, the swap of a double sum
+Congruent/Gauss.lean                Gauss's lemma; Eisenstein's form, a odd
+Congruent/Lattice.lean              the lattice count
+Congruent/Reciprocity.lean          (2/p); (q/p)(p/q) for distinct odd primes
+Congruent/JacobiModel.lean          the product over the prime factors; Jacobi.model
+Congruent/JacobiLaws.lean           Law2, Law3, Law8, Law16, Law1112 at Jacobi.model
+Congruent/SymbolModels.lean         GSym.model; Law3Sym and TwistPhase at it
+Congruent/WSymModel.lean            WSym.model; Law910 at it
+Sqrt2/JacobiLaws.lean               (157)-(160), (163), (164) at Jacobi.model
+Sqrt7/JacobiLaws.lean               Law186
+ClassOne/JacobiLaws.lean            Law187
+AtkinLehnerJacobi.lean              AtkinLehner and AtkinLehnerPair
+Ternary/JacobiLaws.lean             JacobiReciprocity, SecondSupplement, EulerCriterion
+```
+
+- The Legendre symbol is defined by Euler's criterion. The criterion is then a theorem, from Fermat's little theorem, and `leg_unique` says that a value in $`\{-1, 0, 1\}`$ congruent to $`a^{(p-1)/2}`$ is the symbol. Multiplicativity, periodicity and $`(-1/p)`$ follow, with no count of squares.
+- Gauss's lemma: $`x \mapsto \min(ax \bmod p, p - ax \bmod p)`$ permutes $`[1, (p-1)/2]`$, by the injectivity argument of the proof of Fermat's little theorem. Comparing the products gives $`(a/p) = (-1)^\mu`$. Comparing the sums gives $`\mu \equiv \sum \lfloor ax/p \rfloor \pmod 2`$ for odd $`a`$.
+- With $`a = 2`$, $`\mu = h - \lfloor h/2 \rfloor`$ for $`h = (p-1)/2`$, and $`(2/p) = 1`$ exactly when $`p \equiv \pm 1 \pmod 8`$. For distinct odd primes the lattice count $`\sum \lfloor qx/p \rfloor + \sum \lfloor py/q \rfloor = \frac{p-1}{2} \cdot \frac{q-1}{2}`$ gives reciprocity. Zolotarev's lemma was not used, since core Lean has no sign of a permutation.
+- `jac a n` divides out `minFac n` with a fuel of `n` steps, so `decide` evaluates it. `jac_prime_mul` says $`(a/pk) = (a/p)(a/k)`$ for any prime $`p`$, whichever prime factor is divided out first. Each field is an induction on the prime factors of $`n`$ (`odd_ind`). Reciprocity for odd coprime $`m`$ and $`n`$ is first proved for $`n`$ prime, by induction on $`m`$, and then for $`n`$ by induction on its factors.
+- `jac_examples` checks by `decide` the values $`(2/15) = 1`$, $`(7/15) = -1`$ and $`(-1/21) = 1`$ of [jacobi.py](../proofs/multiplier/jacobi.py), and ten more, with the zeros at $`\gcd(a, n) \gt 1`$.
+
+Theorems that hold without a `Jacobi` hypothesis:
+
+| Folder | File | Theorems at `Jacobi.model` |
+|---|---|---|
+| Congruent | [JacobiLaws.lean](../lean/ThetaLaws/Congruent/JacobiLaws.lean) | `law2_symbol`, `law2_multiplier`, `law3_even_symbol`, `law3_even_multiplier`, `law8_multiplier`, `law8_half`, `law16_dn`, `second_supp`, `t_residue` |
+| Sqrt2 | [JacobiLaws.lean](../lean/ThetaLaws/Sqrt2/JacobiLaws.lean) | the symbols, multipliers and phases of (157)–(160), (163) and (164) |
+| Sqrt7 | [JacobiLaws.lean](../lean/ThetaLaws/Sqrt7/JacobiLaws.lean) | `qr7`, `seven_sym`, `law186_symbol` |
+| ClassOne | [JacobiLaws.lean](../lean/ThetaLaws/ClassOne/JacobiLaws.lean) | `d_sym`, `neg_d`, `symbol_xy`, `law187_even`, `law187_odd` |
+| top | [AtkinLehnerJacobi.lean](../lean/ThetaLaws/AtkinLehnerJacobi.lean) | the lemmas of [AtkinLehner.lean](../lean/ThetaLaws/AtkinLehner.lean) and [AtkinLehnerPair.lean](../lean/ThetaLaws/AtkinLehnerPair.lean) that take `Jacobi`; `quartic_eq` and `law220` also without their Euler hypothesis |
+| Ternary | [JacobiLaws.lean](../lean/ThetaLaws/Ternary/JacobiLaws.lean) | `JacobiReciprocity`, `SecondSupplement` and `EulerCriterion` |
+
+Two of the symbols that the theorems of Congruent take as structures are modeled where they reduce to the Jacobi symbol:
+
+- `GSym.model` in [SymbolModels.lean](../lean/ThetaLaws/Congruent/SymbolModels.lean) is the quadratic symbol of $`\mathbb Z[i]`$ at a primary $`\pi = x + yi`$ of norm $`n \equiv 1 \pmod 4`$ with $`\gcd(x, y) = 1`$: $`\chi(a + bi) = ((a + rb)/n)`$ with $`ry \equiv -x \pmod n`$. The last law, $`\chi(i) = (-1)^{(n-1)/4}`$, is `jac_sqrt_neg_one`, by induction on the prime factors of $`n`$. `law3_odd_symbol`, `law3_even_f`, `twist_f`, `twist_sign` and `cross_sym` follow, with $`\gcd(x, y) = 1`$ added where they had no such hypothesis.
+- `WSym.model` in [WSymModel.lean](../lean/ThetaLaws/Congruent/WSymModel.lean) is the same for $`\mathbb Z[\omega]`$ at a prime of prime norm $`N \equiv 1 \pmod 4`$, with Euler's criterion from the Legendre symbol. `phase_f` and `third_lines` of Law910 follow, with the primality of the norm added.
+
+Where hypotheses remain:
+
+- The theorems keep their arithmetic hypotheses. Where one also takes a cited law, such as (232), Piccolo's criterion or the Atkin–Lehner transformation, that stays a hypothesis.
+- `Law26Hyp` still has biquadratic reciprocity, so the theorems of Biquadratic that take it are not unconditional.
+- `QSym` has no model. It is the quartic symbol, which is not a Jacobi symbol.
+- The proof pages of (157)–(160), (186) and (187) above still say that the original theorems take `Jacobi`. They do; the files above apply them to `Jacobi.model`.

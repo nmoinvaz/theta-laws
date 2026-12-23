@@ -14,6 +14,7 @@ import ThetaLaws.TwoAdic
 import ThetaLaws.TwoAdic.Laws108Det
 import ThetaLaws.TwoAdic.Laws108Lap
 import ThetaLaws.Ternary
+import ThetaLaws.Ternary.JacobiLaws
 import ThetaLaws.Ternary.Inert256K
 import ThetaLaws.Ternary.Inert256Data
 import ThetaLaws.Ternary.Inert259B
@@ -72,19 +73,27 @@ import ThetaLaws.Eta27
 import ThetaLaws.Cubic1315
 import ThetaLaws.Congruent
 import ThetaLaws.Congruent.Law1112
+import ThetaLaws.Congruent.JacobiModel
+import ThetaLaws.Congruent.JacobiLaws
+import ThetaLaws.Congruent.SymbolModels
+import ThetaLaws.Congruent.WSymModel
 import ThetaLaws.Sqrt2
 import ThetaLaws.Sqrt2.Law174
 import ThetaLaws.Sqrt2.Law175
+import ThetaLaws.Sqrt2.JacobiLaws
 import ThetaLaws.Sqrt7
 import ThetaLaws.Sqrt7N
 import ThetaLaws.Sqrt7.Law186
+import ThetaLaws.Sqrt7.JacobiLaws
 import ThetaLaws.ClassOne.Law187
+import ThetaLaws.ClassOne.JacobiLaws
 import ThetaLaws.Powers
 import ThetaLaws.GaussianTau
 import ThetaLaws.Inert2
 import ThetaLaws.Gaussian
 import ThetaLaws.AtkinLehner
 import ThetaLaws.AtkinLehnerPair
+import ThetaLaws.AtkinLehnerJacobi
 
 /-!
 # The finite arithmetic behind law (19)

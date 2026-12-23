@@ -142,8 +142,10 @@ and `(2/𝔓)₁₂² ≡ 2^{(p-1)/6} (mod q)`, as stated congruences; `jacobi.p
 unity, at the 60 primes `q ≡ 1 (mod 3)` of norm below 800.
 
 `Jacobi` collects the laws of `(a/n)` for odd `n > 0`: multiplicativity in `a` and in `n`, periodicity, the two
-supplements, reciprocity, and `±1` on `a` prime to `n` (Ireland and Rosen, Ch. 5, §2). No model is built: one
-would be a proof of quadratic reciprocity. `proofs/multiplier/jacobi.py` checks each law against `(a/n)` defined
+supplements, reciprocity, and `±1` on `a` prime to `n` (Ireland and Rosen, Ch. 5, §2). `Jacobi.model` in
+`JacobiModel.lean` is a model: the product of Legendre symbols over the prime factors of `n`, with quadratic
+reciprocity proved by Gauss's lemma and Eisenstein's lattice count, so the theorems of this library that take
+`(S : Jacobi)` hold at it (`JacobiLaws.lean`). `proofs/multiplier/jacobi.py` checks each law against `(a/n)` defined
 from Legendre symbols, with a corrupted copy of each that fails, and checks the five multiplier statements at
 every primary `x + yi` and `q*` in a box, the matrix and constants of (16) at 784 and 74 cases, and the Fricke
 matrices and symbols of (3) at 1,326 pairs `(π_n, b)`.
