@@ -40,6 +40,12 @@ import ThetaLaws.Ternary.InertBaseClass
 import ThetaLaws.Ternary.InertBaseVal
 import ThetaLaws.Ternary.InertBaseClassModel
 import ThetaLaws.Ternary.InertBaseEven
+import ThetaLaws.Ternary.InertKappaFormula
+import ThetaLaws.Ternary.InertKappaPlane
+import ThetaLaws.Ternary.InertKappaZd
+import ThetaLaws.Ternary.InertKappa19
+import ThetaLaws.Ternary.InertKappaCases
+import ThetaLaws.Ternary.InertKappaSix
 import ThetaLaws.Ternary.Inert257Dim
 import ThetaLaws.Ternary.Inert257
 import ThetaLaws.Ternary.Inert257Join
