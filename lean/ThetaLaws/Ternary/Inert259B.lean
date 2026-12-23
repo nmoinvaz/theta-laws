@@ -86,39 +86,47 @@ theorem cross_rel₃₄ {κ : Nat → Nat} {Φ₂ Φ₃ Φ₄ : Nat → Nat → 
   rw [e1, e2, e3, e4, e5, e6] at h
   omega
 
-theorem flip_mod {x y a : Nat} (h : (x + y) % 2 = a % 2) : y % 2 = (x + a) % 2 := by omega
+theorem affine4 (f : Nat → Nat) (a : Nat) (h0 : (f 0 + f 2) % 2 = a % 2) (h1 : (f 1 + f 3) % 2 = a % 2) :
+    ∀ u, u < 4 → f u % 2 = (f 0 + (f 1 + f 0) * (u % 2) + a * (u / 2)) % 2 := by
+  intro u hu
+  rcases (by omega : u = 0 ∨ u = 1 ∨ u = 2 ∨ u = 3) with rfl | rfl | rfl | rfl <;>
+    simp only [Nat.reduceMod, Nat.reduceDiv, Nat.mul_zero, Nat.mul_one, Nat.add_zero] <;> omega
 
-/-- Theorem B, Step 3: `κ_c = A + b₁x₁ + a₂x₂ + a₃x₃ + a₄x₄` with `A = κ₀`, `b₁ = κ₁ + κ₀` -/
+theorem lift16 {κ : Nat → Nat} {Φ₂ Φ₃ Φ₄ : Nat → Nat → Nat} {a₂ a₃ a₄ : Nat} (hκ : Cross16 κ Φ₂ Φ₃ Φ₄)
+    (hI : Isog16 Φ₂ Φ₃ Φ₄ a₂ a₃ a₄) (u j : Nat) (hu : u < 4) (hj : j < 4) :
+    κ (u + 4 * j) % 2 = (κ u + a₃ * (j % 2) + a₄ * (j / 2)) % 2 := by
+  obtain ⟨-, b, c⟩ := cross_rel hκ hI u hu
+  have d := cross_rel₃₄ hκ hI u hu
+  rcases (by omega : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3) with rfl | rfl | rfl | rfl <;>
+    simp only [Nat.reduceMod, Nat.reduceDiv, Nat.mul_zero, Nat.mul_one, Nat.add_zero, Nat.reduceMul] <;> omega
+
+theorem base16 {κ : Nat → Nat} {Φ₂ Φ₃ Φ₄ : Nat → Nat → Nat} {a₂ a₃ a₄ : Nat} (hκ : Cross16 κ Φ₂ Φ₃ Φ₄)
+    (hI : Isog16 Φ₂ Φ₃ Φ₄ a₂ a₃ a₄) :
+    ∀ u, u < 4 → κ u % 2 = (κ 0 + (κ 1 + κ 0) * (u % 2) + a₂ * (u / 2)) % 2 :=
+  affine4 κ a₂ (cross_rel hκ hI 0 (by decide)).1 (cross_rel hκ hI 1 (by decide)).1
+
+/-- Theorem B, Step 3: `κ_c = A + b₁x₁ + a₂x₂ + a₃x₃ + a₄x₄` with `A = κ₀`, `b₁ = κ₁ + κ₀`, `c = u + 4j` -/
+theorem affine16' {κ : Nat → Nat} {Φ₂ Φ₃ Φ₄ : Nat → Nat → Nat} {a₂ a₃ a₄ : Nat} (hκ : Cross16 κ Φ₂ Φ₃ Φ₄)
+    (hI : Isog16 Φ₂ Φ₃ Φ₄ a₂ a₃ a₄) (u j : Nat) (hu : u < 4) (hj : j < 4) :
+    κ (u + 4 * j) % 2 =
+      (κ 0 + (κ 1 + κ 0) * (u % 2) + a₂ * (u / 2) + a₃ * (j % 2) + a₄ * (j / 2)) % 2 := by
+  have h1 := lift16 hκ hI u j hu hj
+  have h2 := base16 hκ hI u hu
+  omega
+
 theorem affine16 {κ : Nat → Nat} {Φ₂ Φ₃ Φ₄ : Nat → Nat → Nat} {a₂ a₃ a₄ : Nat} (hκ : Cross16 κ Φ₂ Φ₃ Φ₄)
     (hI : Isog16 Φ₂ Φ₃ Φ₄ a₂ a₃ a₄) :
     ∀ c, c < 16 → κ c % 2 =
       (κ 0 + (κ 1 + κ 0) * (c % 2) + a₂ * (c / 2 % 2) + a₃ * (c / 4 % 2) + a₄ * (c / 8)) % 2 := by
-  obtain ⟨r0a, r0b, r0c⟩ := cross_rel hκ hI 0 (by decide)
-  obtain ⟨r1a, r1b, r1c⟩ := cross_rel hκ hI 1 (by decide)
-  obtain ⟨r2a, r2b, r2c⟩ := cross_rel hκ hI 2 (by decide)
-  obtain ⟨r3a, r3b, r3c⟩ := cross_rel hκ hI 3 (by decide)
-  have s0 := cross_rel₃₄ hκ hI 0 (by decide)
-  have s1 := cross_rel₃₄ hκ hI 1 (by decide)
-  have s2 := cross_rel₃₄ hκ hI 2 (by decide)
-  have s3 := cross_rel₃₄ hκ hI 3 (by decide)
-  have k2 := flip_mod (r0a : (κ 0 + κ 2) % 2 = a₂ % 2)
-  have k3 := flip_mod (r1a : (κ 1 + κ 3) % 2 = a₂ % 2)
-  have k4 := flip_mod (r0b : (κ 0 + κ 4) % 2 = a₃ % 2)
-  have k5 := flip_mod (r1b : (κ 1 + κ 5) % 2 = a₃ % 2)
-  have k6 := flip_mod (r2b : (κ 2 + κ 6) % 2 = a₃ % 2)
-  have k7 := flip_mod (r3b : (κ 3 + κ 7) % 2 = a₃ % 2)
-  have k8 := flip_mod (r0c : (κ 0 + κ 8) % 2 = a₄ % 2)
-  have k9 := flip_mod (r1c : (κ 1 + κ 9) % 2 = a₄ % 2)
-  have k10 := flip_mod (r2c : (κ 2 + κ 10) % 2 = a₄ % 2)
-  have k11 := flip_mod (r3c : (κ 3 + κ 11) % 2 = a₄ % 2)
-  have k12 := flip_mod (s0 : (κ 0 + κ 12) % 2 = (a₃ + a₄) % 2)
-  have k13 := flip_mod (s1 : (κ 1 + κ 13) % 2 = (a₃ + a₄) % 2)
-  have k14 := flip_mod (s2 : (κ 2 + κ 14) % 2 = (a₃ + a₄) % 2)
-  have k15 := flip_mod (s3 : (κ 3 + κ 15) % 2 = (a₃ + a₄) % 2)
-  clear r0a r0b r0c r1a r1b r1c r2a r2b r2c r3a r3b r3c s0 s1 s2 s3 hκ hI
   intro c hc
-  rcases cases16 hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-    simp only [Nat.reduceMod, Nat.reduceDiv, Nat.mul_zero, Nat.mul_one, Nat.add_zero] <;> omega
+  have h := affine16' hκ hI (c % 4) (c / 4) (by omega) (by omega)
+  have e : c % 4 + 4 * (c / 4) = c := by omega
+  have e1 : c % 4 % 2 = c % 2 := by omega
+  have e2 : c % 4 / 2 = c / 2 % 2 := by omega
+  have e3 : c / 4 % 2 = c / 4 % 2 := rfl
+  have e4 : c / 4 / 2 = c / 8 := by omega
+  rw [e, e1, e2, e4] at h
+  exact h
 
 /-- the classes `0, e₁, e₂` fix all sixteen once `a₃, a₄` are given -/
 theorem three_base16 {κ κ' : Nat → Nat} {Φ₂ Φ₃ Φ₄ Φ₂' Φ₃' Φ₄' : Nat → Nat → Nat} {a₂ a₂' a₃ a₄ : Nat}
@@ -126,13 +134,19 @@ theorem three_base16 {κ κ' : Nat → Nat} {Φ₂ Φ₃ Φ₄ Φ₂' Φ₃' Φ�
     (hκ' : Cross16 κ' Φ₂' Φ₃' Φ₄') (hI' : Isog16 Φ₂' Φ₃' Φ₄' a₂' a₃ a₄)
     (h0 : κ 0 % 2 = κ' 0 % 2) (h1 : κ 1 % 2 = κ' 1 % 2) (h2 : κ 2 % 2 = κ' 2 % 2) :
     ∀ c, c < 16 → κ c % 2 = κ' c % 2 := by
+  have A2 := base16 hκ hI 2 (by decide)
+  have B2 := base16 hκ' hI' 2 (by decide)
+  simp only [Nat.reduceMod, Nat.reduceDiv, Nat.mul_zero, Nat.mul_one, Nat.add_zero] at A2 B2
+  have ha : a₂ % 2 = a₂' % 2 := by omega
+  have hb : ∀ x, a₂ * x % 2 = a₂' * x % 2 := fun x => by rw [Nat.mul_mod, ha, ← Nat.mul_mod]
+  have hb1 : ∀ x, (κ 1 + κ 0) * x % 2 = (κ' 1 + κ' 0) * x % 2 := fun x => by
+    rw [Nat.mul_mod, show (κ 1 + κ 0) % 2 = (κ' 1 + κ' 0) % 2 by omega, ← Nat.mul_mod]
   intro c hc
   have A := affine16 hκ hI c hc
   have B := affine16 hκ' hI' c hc
-  have A2 := affine16 hκ hI 2 (by decide)
-  have B2 := affine16 hκ' hI' 2 (by decide)
-  rcases cases16 hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-    simp only [Nat.reduceMod, Nat.reduceDiv, Nat.mul_zero, Nat.mul_one, Nat.add_zero] at A B A2 B2 <;> omega
+  have x1 := hb (c / 2 % 2)
+  have x2 := hb1 (c % 2)
+  omega
 
 /-- the sixteen matrices, entry by entry: `M c e` is the entry `e` of `M_c`, and each entry has its own local terms
 and constants -/
