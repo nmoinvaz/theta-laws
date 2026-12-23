@@ -1,1 +1,115 @@
 ## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa.py --part identity --d 11 19 43 67 163 --qhi 300000
+d = 11, inert q in [1, 300000]: cyclic E(F_q) of order q + 1 13032; f'(θ_1) nonsquare mod q iff q = 1 mod 4 13032; q with P_E in 2E 6547; ξ' and ξ_E ξ': nonzero at q, (D, ξ')_{𝔮_1} = −1 iff q = 1 mod 4 13094; of which q = 1 mod 4 6596; ξ_E: symbol 0, trivial at q 6547; wall 22 s
+d = 19, inert q in [1, 300000]: cyclic E(F_q) of order q + 1 13036; f'(θ_1) nonsquare mod q iff q = 1 mod 4 13036; q with P_E in 2E 6538; ξ' and ξ_E ξ': nonzero at q, (D, ξ')_{𝔮_1} = −1 iff q = 1 mod 4 13076; of which q = 1 mod 4 6572; ξ_E: symbol 0, trivial at q 6538; wall 24 s
+d = 43, inert q in [1, 300000]: cyclic E(F_q) of order q + 1 12984; f'(θ_1) nonsquare mod q iff q = 1 mod 4 12984; q with P_E in 2E 6504; ξ_E: symbol 0, trivial at q 6504; ξ' and ξ_E ξ': nonzero at q, (D, ξ')_{𝔮_1} = −1 iff q = 1 mod 4 13008; of which q = 1 mod 4 6492; wall 29 s
+d = 67, inert q in [1, 300000]: cyclic E(F_q) of order q + 1 13068; f'(θ_1) nonsquare mod q iff q = 1 mod 4 13068; q with P_E in 2E 6604; ξ' and ξ_E ξ': nonzero at q, (D, ξ')_{𝔮_1} = −1 iff q = 1 mod 4 13208; of which q = 1 mod 4 6580; ξ_E: symbol 0, trivial at q 6604; wall 23 s
+d = 163, inert q in [1, 300000]: cyclic E(F_q) of order q + 1 12978; f'(θ_1) nonsquare mod q iff q = 1 mod 4 12978; q with P_E in 2E 6437; ξ_E: symbol 0, trivial at q 6437; ξ' and ξ_E ξ': nonzero at q, (D, ξ')_{𝔮_1} = −1 iff q = 1 mod 4 12874; of which q = 1 mod 4 6448; wall 33 s
+total 133 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa.py --part scan --d 11 19 43 67 163 --qhi 20000 --nalpha 8
+d = 11, inert q in [1, 20000]: 1134; with P_E ∈ 2E(F_q): 563 (49.6%); κ = 1 at 274 (48.67%), κ = 0 at 289; ξ_E trivial at 2 at 0; alignment undefined at 0 (all q ≡ 3 mod 4: True); mean time per q 28.9 ms; wall 5 s on 4 workers
+  terms, share of 1: ℓ_2 0.352, [α < 0] 0.501, symbols at q 0.503, [H ∉ 2E] 0.258
+  share of κ = 1 against the bound (cumulative):
+    q ≤ 1000: 42 q, κ = 1 at 19 = 45.24% (± 7.68)
+    q ≤ 3000: 107 q, κ = 1 at 53 = 49.53% (± 4.83)
+    q ≤ 10000: 309 q, κ = 1 at 149 = 48.22% (± 2.84)
+    q ≤ 20000: 563 q, κ = 1 at 274 = 48.67% (± 2.11)
+  by q mod 8: 1: 141 q, κ = 1 51.06%; 3: 130 q, κ = 1 50.00%; 5: 142 q, κ = 1 44.37%; 7: 150 q, κ = 1 49.33%
+  q ≡ 3 mod 4, [H ∉ 2E] = 0: 135 q, κ = 1 48.89%
+  q ≡ 3 mod 4, [H ∉ 2E] = 1: 145 q, κ = 1 50.34%
+  q ≡ 1 mod 4, [H ∉ 2E] = 0: 283 q, κ = 1 47.70%
+  by type of ξ_E at 2: trivial: 0 q, κ = 1 0.00%; not trivial: 563 q, κ = 1 48.67%
+  S = ℓ_2 + [α < 0] + symbols at q the same at up to 8 solutions α at every q
+d = 19, inert q in [1, 20000]: 1143; with P_E ∈ 2E(F_q): 565 (49.4%); κ = 1 at 286 (50.62%), κ = 0 at 279; ξ_E trivial at 2 at 565; alignment undefined at 0 (all q ≡ 3 mod 4: True); mean time per q 23.9 ms; wall 4 s on 4 workers
+  terms, share of 1: ℓ_2 0.235, [α < 0] 0.494, symbols at q 0.494, [H ∉ 2E] 0.239
+  share of κ = 1 against the bound (cumulative):
+    q ≤ 1000: 44 q, κ = 1 at 23 = 52.27% (± 7.53)
+    q ≤ 3000: 106 q, κ = 1 at 56 = 52.83% (± 4.85)
+    q ≤ 10000: 309 q, κ = 1 at 152 = 49.19% (± 2.84)
+    q ≤ 20000: 565 q, κ = 1 at 286 = 50.62% (± 2.10)
+  by q mod 8: 1: 140 q, κ = 1 53.57%; 3: 153 q, κ = 1 48.37%; 5: 140 q, κ = 1 49.29%; 7: 132 q, κ = 1 51.52%
+  q ≡ 3 mod 4, [H ∉ 2E] = 0: 150 q, κ = 1 54.00%
+  q ≡ 3 mod 4, [H ∉ 2E] = 1: 135 q, κ = 1 45.19%
+  q ≡ 1 mod 4, [H ∉ 2E] = 0: 280 q, κ = 1 51.43%
+  by type of ξ_E at 2: trivial: 565 q, κ = 1 50.62%; not trivial: 0 q, κ = 1 0.00%
+  S = ℓ_2 + [α < 0] + symbols at q the same at up to 8 solutions α at every q
+d = 43, inert q in [1, 20000]: 1143; with P_E ∈ 2E(F_q): 575 (50.3%); κ = 1 at 288 (50.09%), κ = 0 at 287; ξ_E trivial at 2 at 0; alignment undefined at 1 (all q ≡ 3 mod 4: True); mean time per q 30.5 ms; wall 5 s on 4 workers
+  terms, share of 1: ℓ_2 0.397, [α < 0] 0.508, symbols at q 0.470, [H ∉ 2E] 0.257
+  share of κ = 1 against the bound (cumulative):
+    q ≤ 1000: 39 q, κ = 1 at 22 = 56.41% (± 7.94)
+    q ≤ 3000: 105 q, κ = 1 at 57 = 54.29% (± 4.86)
+    q ≤ 10000: 328 q, κ = 1 at 175 = 53.35% (± 2.75)
+    q ≤ 20000: 575 q, κ = 1 at 288 = 50.09% (± 2.09)
+  by q mod 8: 1: 144 q, κ = 1 50.00%; 3: 144 q, κ = 1 50.69%; 5: 148 q, κ = 1 48.65%; 7: 139 q, κ = 1 51.08%
+  q ≡ 3 mod 4, [H ∉ 2E] = 0: 135 q, κ = 1 52.59%
+  q ≡ 3 mod 4, [H ∉ 2E] = 1: 148 q, κ = 1 49.32%
+  q ≡ 1 mod 4, [H ∉ 2E] = 0: 292 q, κ = 1 49.32%
+  by type of ξ_E at 2: trivial: 0 q, κ = 1 0.00%; not trivial: 575 q, κ = 1 50.09%
+  S = ℓ_2 + [α < 0] + symbols at q the same at up to 8 solutions α at every q
+d = 67, inert q in [1, 20000]: 1142; with P_E ∈ 2E(F_q): 589 (51.6%); κ = 1 at 291 (49.41%), κ = 0 at 298; ξ_E trivial at 2 at 0; alignment undefined at 0 (all q ≡ 3 mod 4: True); mean time per q 32.5 ms; wall 6 s on 4 workers
+  terms, share of 1: ℓ_2 0.390, [α < 0] 0.487, symbols at q 0.506, [H ∉ 2E] 0.217
+  share of κ = 1 against the bound (cumulative):
+    q ≤ 1000: 36 q, κ = 1 at 17 = 47.22% (± 8.32)
+    q ≤ 3000: 94 q, κ = 1 at 44 = 46.81% (± 5.15)
+    q ≤ 10000: 309 q, κ = 1 at 160 = 51.78% (± 2.84)
+    q ≤ 20000: 589 q, κ = 1 at 291 = 49.41% (± 2.06)
+  by q mod 8: 1: 150 q, κ = 1 55.33%; 3: 146 q, κ = 1 54.11%; 5: 159 q, κ = 1 47.17%; 7: 134 q, κ = 1 40.30%
+  q ≡ 3 mod 4, [H ∉ 2E] = 0: 152 q, κ = 1 47.37%
+  q ≡ 3 mod 4, [H ∉ 2E] = 1: 128 q, κ = 1 47.66%
+  q ≡ 1 mod 4, [H ∉ 2E] = 0: 309 q, κ = 1 51.13%
+  by type of ξ_E at 2: trivial: 0 q, κ = 1 0.00%; not trivial: 589 q, κ = 1 49.41%
+  S = ℓ_2 + [α < 0] + symbols at q the same at up to 8 solutions α at every q
+d = 163, inert q in [1, 20000]: 1142; with P_E ∈ 2E(F_q): 576 (50.4%); κ = 1 at 296 (51.39%), κ = 0 at 280; ξ_E trivial at 2 at 0; alignment undefined at 0 (all q ≡ 3 mod 4: True); mean time per q 32.6 ms; wall 6 s on 4 workers
+  terms, share of 1: ℓ_2 0.365, [α < 0] 0.474, symbols at q 0.535, [H ∉ 2E] 0.276
+  share of κ = 1 against the bound (cumulative):
+    q ≤ 1000: 45 q, κ = 1 at 22 = 48.89% (± 7.45)
+    q ≤ 3000: 114 q, κ = 1 at 59 = 51.75% (± 4.68)
+    q ≤ 10000: 319 q, κ = 1 at 167 = 52.35% (± 2.80)
+    q ≤ 20000: 576 q, κ = 1 at 296 = 51.39% (± 2.08)
+  by q mod 8: 1: 141 q, κ = 1 48.23%; 3: 143 q, κ = 1 59.44%; 5: 148 q, κ = 1 47.97%; 7: 144 q, κ = 1 50.00%
+  q ≡ 3 mod 4, [H ∉ 2E] = 0: 128 q, κ = 1 50.78%
+  q ≡ 3 mod 4, [H ∉ 2E] = 1: 159 q, κ = 1 57.86%
+  q ≡ 1 mod 4, [H ∉ 2E] = 0: 289 q, κ = 1 48.10%
+  by type of ξ_E at 2: trivial: 0 q, κ = 1 0.00%; not trivial: 576 q, κ = 1 51.39%
+  S = ℓ_2 + [α < 0] + symbols at q the same at up to 8 solutions α at every q
+total 27 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa.py --part scan --d 11 --qhi 10000000
+  *** primes: Warning: increasing stack size to 8003584.
+Traceback (most recent call last):
+  File "/home/sprite/w29/laws/inert_kappa.py", line 408, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/w29/laws/inert_kappa.py", line 361, in main
+    qs = qlist(d, a.qlo, a.qhi)
+  File "/home/sprite/w29/laws/inert_kappa.py", line 295, in qlist
+    return [q for q in inert_primes(pari, d, qhi) if q >= qlo]
+                       ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/sprite/w29/laws/inert_257.py", line 52, in inert_primes
+    return [int(q) for q in pari(f"primes([3, {top}])") if int(q) != d and int(pari.kronecker(-d, int(q))) == -1]
+                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "cypari2/pari_instance.pyx", line 837, in cypari2.pari_instance.Pari.__call__
+  File "cypari2/gen.pyx", line 4790, in cypari2.gen.objtogen
+  File "cypari2/convert.pyx", line 545, in cypari2.convert.PyObject_AsGEN
+  File "cypari2/handle_error.pyx", line 218, in cypari2.handle_error._pari_err_handle
+You can use pari.allocatemem() to change the stack size and try again
+total 1 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa.py --part scan --d 19 43 67 163 --qhi 5000000
+  *** primes: Warning: increasing stack size to 8003584.
+Traceback (most recent call last):
+  File "/home/sprite/w29/laws/inert_kappa.py", line 408, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/w29/laws/inert_kappa.py", line 361, in main
+    qs = qlist(d, a.qlo, a.qhi)
+  File "/home/sprite/w29/laws/inert_kappa.py", line 295, in qlist
+    return [q for q in inert_primes(pari, d, qhi) if q >= qlo]
+                       ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/sprite/w29/laws/inert_257.py", line 52, in inert_primes
+    return [int(q) for q in pari(f"primes([3, {top}])") if int(q) != d and int(pari.kronecker(-d, int(q))) == -1]
+                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "cypari2/pari_instance.pyx", line 837, in cypari2.pari_instance.Pari.__call__
+  File "cypari2/gen.pyx", line 4790, in cypari2.gen.objtogen
+  File "cypari2/convert.pyx", line 545, in cypari2.convert.PyObject_AsGEN
+  File "cypari2/handle_error.pyx", line 218, in cypari2.handle_error._pari_err_handle
+You can use pari.allocatemem() to change the stack size and try again
+total 1 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa.py --part sample --d 11 19 43 67 163 --qlo 1000 --qhi 200000 --ns 100

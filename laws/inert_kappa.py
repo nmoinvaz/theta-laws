@@ -292,6 +292,7 @@ def identity_job(args):
 
 def qlist(d, qlo, qhi):
     pari = cypari2.Pari()
+    pari.allocatemem(10 ** 9)
     return [q for q in inert_primes(pari, d, qhi) if q >= qlo]
 
 
