@@ -42,7 +42,7 @@ def job(ps):
 if __name__ == "__main__":
     lo, hi, outf = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
     PR = [p for p in range(7, 5000, 6) if isprime(p)]
-    jobs = [list(q) for q in itertools.combinations(PR, 2) if lo <= math.prod(q) < hi and any(p % 12 == 1 for p in q)]
+    jobs = [list(q) for q in itertools.combinations(PR, int(sys.argv[5]) if len(sys.argv) > 5 else 2) if lo <= math.prod(q) < hi and any(p % 12 == 1 for p in q)]
     res = []
     with mp.get_context("spawn").Pool(int(sys.argv[4]) if len(sys.argv) > 4 else 2) as pool:
         for r in pool.imap_unordered(job, jobs, chunksize=4): res += r
