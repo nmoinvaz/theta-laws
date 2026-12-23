@@ -1,6 +1,0 @@
-✔ [2/5] Built ThetaLaws.Weights.Basic (997ms)
-✔ [3/5] Built ThetaLaws.Weights.Dv (2.8s)
-✔ [4/5] Built ThetaLaws.Weights.TwoAdicSeq (2.4s)
-✔ [5/5] Built ThetaLaws.Weights.PAdic (2.6s)
-Build completed successfully (5 jobs).
-leancheck: ThetaLaws.Weights.PAdic exit 0, peak 982 MB

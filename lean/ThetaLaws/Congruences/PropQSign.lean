@@ -7,7 +7,7 @@ import ThetaLaws.Congruent.QSymModel
 
 `PropQ.lean` states `lemmaJ_sign` with `irelandRosen_residue : sym = leg (-2 * A)` and the symbols `leg`, `jac` as
 hypotheses, and `lemmaP_split` and `lemmaP_inert` with `euler_m1 : s1 = sD`, `cm1 = s2` and `s2 * s2 = 1`. This file
-proves them. It does not import `PropQ`, which imports the large `Quartic`, so the
+proves them. It does not import `PropQ`: that module imports `Quartic`, whose check needs more than 4.5 GB, so the
 statements and the algebra of the three lemmas are restated here with their hypotheses on symbols replaced by proofs.
 
 * `IsQuad π α s`: the quadratic residue symbol of `ℤ[i]` at `π`, by Euler's criterion in `ℤ[i]/π`: `s ∈ {0, 1, -1}` and
