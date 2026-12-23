@@ -3,7 +3,25 @@ import ThetaLaws.Congruences.QuarticLinesM
 /-!
 # Theorem P′ of `proofs/quartic-lines.md`: the fourth power of each factor `S_ψ(w)`
 
-(WIP header)
+Core Lean, no Mathlib. `ℂ` is any commutative ring `R` (an instance of `Lean.Grind.CommRing`) with a map `conj`; the
+model `QuarticLinesModel.lean` takes `R = 𝔽₆₄₁ × 𝔽₆₄₁`. The integer steps are in `QuarticLinesM.lean` (Lemma M′).
+
+* `Phase4`: `e^{2πik/(4q)}` as a character `ex : ℤ → R` of `ℤ/4q` with `ex q = i`; `mul_period`, `congr`, `half`
+  (`ex(2q) = -1`) and `ex_sgn` (`ex(2qk) = (-1)^k`).
+* `phase_int`: with `X = e - ē n̄²`, `ēe ≡ 1` and `n̄n ≡ 1 (mod 16|f|)`, `f = εF`: `2εX ≡ -2F(2b + mf) (mod 16F)`.
+* `K_sq`: `n² K(w)² = i^{-b}(-1)^{mf/4} π̄_n²`, from `c² = -128 i n² f² s` (`K_core`: `c² = -8 i f π̄_n²`), the value of
+  the Gauss sum `H(0)² = 2i(-4/εe)·16F` and `e^{-2πiX/(8f)} = i^b(-1)^{mf/4}`; `QuarticLinesM.sign_mf` gives
+  `(-1)^{mf/4}` as 1 at `b` odd and `(2/n)` at `b` even.
+* `thmP`: Theorem P′, `conj S_φ(w) = K(w) G(φ̄) φ̄(-8f) S_φ(w)`, from `S_ψ(Mw) = conj S_ψ̄(w)` and Lemma A′ at `φ̄`.
+* `corF`: Corollary F′ and the fourth power of each factor `S_ψ(w)` (the table's (193), (195), (197)): from `thmP`, `K_sq`,
+  `G(φ)² = φ(-1) ε_φ ∏ √p π_p ∏ √p π̄_p ∏ p`, `G(φ̄) = φ(-1) conj G(φ)` and `φ̄(-8f)² = φ(-1)`,
+  `S⁴ ∏ p^{(4-a_p)/2} = i^b (-1)^{mf/4} ε_φ |S|⁴ ∏ π_p^{4-a_p}`. Its algebra is `V`: at each prime `PP·TT = π_p²·QQ`.
+
+The cited inputs are hypotheses: Lemma A′ (Poisson summation, `hA`), `S_ψ(Mw) = conj S_ψ̄(w)` (`hconj`), `Mw = -w̄`
+(`hMw`, Lemma M′ (2), whose integer form is `QuarticLinesM.mobius_cond`), the quadratic Gauss sum [BEW, Theorem 1.5.4]
+(`hBEW`), the evaluation of `G(φ)²` (Corollary F of `twist-phases.md`), and that `256 f²` and `n²` are not zero divisors of
+`R`. Not formalized: the Poisson summation itself, the existence of `K` and `c` as analytic functions, and the orbit
+products of (193), (195), (197).
 -/
 
 namespace ThetaLaws.Congruences.QuarticLines
@@ -396,3 +414,8 @@ theorem corF (cj : R → R) (hmul : ∀ a b, cj (a * b) = cj a * cj b) (hone : c
 end Ring
 
 end ThetaLaws.Congruences.QuarticLines
+
+#print axioms ThetaLaws.Congruences.QuarticLines.phase_int
+#print axioms ThetaLaws.Congruences.QuarticLines.K_sq
+#print axioms ThetaLaws.Congruences.QuarticLines.thmP
+#print axioms ThetaLaws.Congruences.QuarticLines.corF

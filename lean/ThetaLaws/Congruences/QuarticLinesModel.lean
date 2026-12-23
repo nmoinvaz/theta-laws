@@ -105,9 +105,8 @@ theorem cpow_64mul (d : Nat) : cpow Zc (64 * d) = 1 := by
   | succ d ih => rw [Nat.mul_succ, cpow_add, ih, Zc_64]; apply Cq.ext <;> simp <;> grind
 
 theorem cpow_mod (n : Nat) : cpow Zc n = cpow Zc (n % 64) := by
-  have : n = 64 * (n / 64) + n % 64 := by omega
-  conv_lhs => rw [this]
-  rw [cpow_add, cpow_64mul]; apply Cq.ext <;> simp <;> grind
+  have h2 : cpow Zc n = cpow Zc (64 * (n / 64) + n % 64) := by congr 1; omega
+  rw [h2, cpow_add, cpow_64mul]; apply Cq.ext <;> simp <;> grind
 
 def ex (k : Int) : Cq := cpow Zc (k % 64).toNat
 
@@ -127,6 +126,138 @@ def phase : Phase4 Cq 16 where
   quarter := by decide +kernel
   sq := Ic_sq
 
+
+def wC : Cq := ⟨107, 127⟩
+def sxC : Cq := ⟨117, 137⟩
+def cC : Cq := ⟨13, 37⟩
+def KC : Cq := ⟨166, 78⟩
+
+/-- the Gauss sum `H(0) = Σ_{x mod 64} e^{2πi εe x²/64}`, `εe = -1` -/
+def H0 : Cq := sumTo (fun x : Nat => phase.ex (-1 * inst5.s * x * x)) (16 * 4)
+
+theorem H0_val : H0 = ⟨599, 58⟩ := by decide +kernel
+
+theorem hBEW_model : H0 * H0 = 2 * phase.I * ((chi4 (-1 * inst5.s) : Int) : Cq) * ((16 * 4 : Nat) : Cq) := by
+  rw [H0_val]; decide +kernel
+
+theorem hcan_model : ∀ z : Cq, ((256 * ff inst5.x inst5.y * ff inst5.x inst5.y : Int) : Cq) * z = 0 → z = 0 := by
+  have h : ((256 * ff inst5.x inst5.y * ff inst5.x inst5.y : Int) : Cq) = ⟨250, 250⟩ := by decide +kernel
+  have h2 : ∀ a : Fin 641, (250 : Fin 641) * a = 0 → a = 0 := by decide +kernel
+  rintro ⟨u, v⟩ hz
+  rw [h] at hz
+  have e1 : (250 : Fin 641) * u = 0 := congrArg Cq.u hz
+  have e2 : (250 : Fin 641) * v = 0 := congrArg Cq.v hz
+  rw [h2 u e1, h2 v e2]; rfl
+
+/-- every hypothesis of `K_sq` holds at `n = 5`, `b = 7`; the conclusion is `K(w)²` there -/
+theorem K_model : ((nn inst5.x inst5.y * nn inst5.x inst5.y : Int) : Cq) * (KC * KC) =
+    phase.ex (-((4 * 4 : Nat) * inst5.b)) * ((sgn (inst5.m * ff inst5.x inst5.y / 4) : Int) : Cq)
+      * (((gg inst5.x inst5.y : Int) : Cq) + ((ff inst5.x inst5.y : Int) : Cq) * phase.I) :=
+  K_sq (R := Cq) inst5 (-1) 4 (by decide) (by decide) phase 1 13 0 1 (by decide) (by decide) wC sxC cC KC
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) hBEW_model (by decide +kernel) hcan_model
+
+/-! ## Corollary F′ and Theorem P′ with `S ≠ 0` -/
+
+def d5 : PrimeD Cq := ⟨5, 1, 1 + 2 * Ic, 1 - 2 * Ic, ⟨84, 84⟩⟩
+
+def ds5 : List (PrimeD Cq) := [d5]
+
+theorem ds5_ok : ∀ d ∈ ds5, PrimeOk d conj := by
+  intro d hd
+  simp only [ds5, List.mem_singleton] at hd
+  subst hd
+  exact ⟨⟨by decide, by decide⟩, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel,
+    by decide +kernel, by decide +kernel⟩
+
+def Gp5 : Cq := ⟨102, 421⟩
+def Gb5 : Cq := -(conj Gp5)
+def kap : Cq := KC * Gb5 * Ic
+def s05 : Cq := 1 + conj kap
+
+def ex2 : Cq := phase.ex (-((4 * 4 : Nat) * inst5.b)) * ((sgn (inst5.m * ff inst5.x inst5.y / 4) : Int) : Cq)
+def xi : Cq := phase.ex (((4 * 4 : Nat) * inst5.b)) * ((sgn (inst5.m * ff inst5.x inst5.y / 4) : Int) : Cq)
+
+theorem hcan25 : ∀ z : Cq, ((5 : Cq) * 5) * z = 0 → z = 0 := by
+  have h2 : ∀ a : Fin 641, (25 : Fin 641) * a = 0 → a = 0 := by decide +kernel
+  rintro ⟨u, v⟩ hz
+  have h : ((5 : Cq) * 5) = ⟨25, 25⟩ := by decide +kernel
+  rw [h] at hz
+  rw [h2 u (congrArg Cq.u hz), h2 v (congrArg Cq.v hz)]; rfl
+
+theorem s05_ne : s05 ≠ 0 := by decide +kernel
+
+/-- Corollary F′ at `n = 5`, `a_5 = 1`, with `S ≠ 0`: every hypothesis holds -/
+theorem corF_model : s05 * s05 * s05 * s05 * prodL QQ ds5 = xi * 1 * (s05 * conj s05 * (s05 * conj s05)) * prodL TT ds5 :=
+  corF conj conj_mul conj_one ds5 ds5_ok 5 (prodL (fun d => d.pi) ds5) (prodL (fun d => d.pib) ds5) rfl rfl
+    (by decide +kernel) hcan25 KC Gb5 Gp5 Ic (-1) 1 s05 (s05 * conj s05) ex2 xi
+    (by unfold ex2; decide +kernel) (by unfold ex2 xi; decide +kernel) (by unfold s05 kap Gb5; decide +kernel) rfl
+    (by decide +kernel) (by unfold Gb5; decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel)
+
+open Classical in
+/-- `S_ψ(τ)` for the characters `φ0`, `φ̄0` at `w` and `-w̄`, 0 elsewhere -/
+noncomputable def Sm (φ0 : Int → Cq) (ψ : Int → Cq) (τ : Cq) : Cq :=
+  if τ = wC then (if ψ = φ0 then s05 else 0)
+  else if τ = -(conj wC) then (if ψ = (fun k => conj (φ0 k)) then conj s05 else 0) else 0
+
+theorem w_ne : -(conj wC) ≠ wC := by decide +kernel
+
+/-- Theorem P′, first identity, with every hypothesis met and `S ≠ 0` -/
+theorem thmP_model : conj (Sm (fun _ => Ic) (fun _ => Ic) wC) = KC * Gb5 * Ic * Sm (fun _ => Ic) (fun _ => Ic) wC := by
+  have hconj : ∀ ψ : Int → Cq, Sm (fun _ => Ic) ψ (-(conj wC)) = conj (Sm (fun _ => Ic) (fun k => conj (ψ k)) wC) := by
+    intro ψ
+    unfold Sm
+    rw [if_neg w_ne.symm.symm, if_pos rfl, if_pos rfl]
+    by_cases h : ψ = (fun k => conj ((fun _ => Ic) k))
+    · have h' : (fun k => conj (ψ k)) = (fun _ => Ic) := by
+        funext k; rw [h]; exact conj_conj Ic
+      rw [if_pos h, if_pos h']
+    · have h' : ¬ (fun k => conj (ψ k)) = (fun _ => Ic) := fun h2 => h (by
+        funext k
+        have h3 : conj (ψ k) = Ic := congrFun h2 k
+        show ψ k = conj Ic
+        rw [← h3]; exact (conj_conj (ψ k)).symm)
+      rw [if_neg h, if_neg h']; rfl
+  have hA : Sm (fun _ => Ic) (fun k => conj ((fun _ => Ic) k)) (-(conj wC)) = KC * Gb5 * Ic * Sm (fun _ => Ic) (fun _ => Ic) wC := by
+    simp only [Sm, w_ne, ↓reduceIte]
+    unfold s05 kap
+    decide +kernel
+  exact thmP conj conj_conj (Sm (fun _ => Ic)) (fun _ => Ic) wC (-(conj wC)) KC Gb5 Ic rfl hconj hA
+
+theorem thmP_model_nonzero : Sm (fun _ => Ic) (fun _ => Ic) wC ≠ 0 := by
+  unfold Sm; rw [if_pos rfl, if_pos rfl]; exact s05_ne
+
+/-! ## Mutants -/
+
+/-- `H(0)² = -2i(-4/εe) 64` fails -/
+theorem mutant_BEW_sign : ¬ (H0 * H0 = -(2 * phase.I * ((chi4 (-1 * inst5.s) : Int) : Cq) * ((16 * 4 : Nat) : Cq))) := by
+  rw [H0_val]; decide +kernel
+
+/-- the sum without `ε` is not the Gauss sum with the stated square -/
+theorem mutant_BEW_eps : ¬ (sumTo (fun x : Nat => phase.ex (inst5.s * x * x)) (16 * 4) *
+    sumTo (fun x : Nat => phase.ex (inst5.s * x * x)) (16 * 4) =
+    2 * phase.I * ((chi4 (-1 * inst5.s) : Int) : Cq) * ((16 * 4 : Nat) : Cq)) := by decide +kernel
+
+/-- `K²` with `i^b` for `i^{-b}` fails -/
+theorem mutant_Ksq_sign : ¬ (((nn inst5.x inst5.y * nn inst5.x inst5.y : Int) : Cq) * (KC * KC) =
+    phase.ex (((4 * 4 : Nat) * inst5.b)) * ((sgn (inst5.m * ff inst5.x inst5.y / 4) : Int) : Cq)
+      * (((gg inst5.x inst5.y : Int) : Cq) + ((ff inst5.x inst5.y : Int) : Cq) * phase.I)) := by decide +kernel
+
+/-- at `n = 13` (`x = 3`, `y = 2`, `f = -12`) and `m` odd the sign `(-1)^{mf/4}` is `-1`, which is `(2/n)`; the factor
+cannot be dropped -/
+theorem mutant_sign_13 : sgn (ff 3 2 / 4) = -1 ∧ jac2 (nn 3 2) = -1 := by decide
+
+/-- `G(φ)²` with `π̄_p` for `π_p` at `a_p = 1` fails -/
+theorem mutant_G2 : ¬ (Gp5 * Gp5 = (-1) * 1 * prodL PP ds5) := by decide +kernel
+
+/-- `conj` without the swap is not a model of `conj π_p = π̄_p` -/
+theorem mutant_conj : ¬ ((fun z : Cq => z) d5.pi = d5.pib) := by decide +kernel
+
 end Model
 
 end ThetaLaws.Congruences.QuarticLinesModel
+
+#print axioms ThetaLaws.Congruences.QuarticLinesModel.Model.K_model
+#print axioms ThetaLaws.Congruences.QuarticLinesModel.Model.corF_model
+#print axioms ThetaLaws.Congruences.QuarticLinesModel.Model.thmP_model
+#print axioms ThetaLaws.Congruences.QuarticLinesModel.Model.thmP_model_nonzero
