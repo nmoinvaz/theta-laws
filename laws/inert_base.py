@@ -190,6 +190,10 @@ def align_data(en, fld, tab, e, xiE, PE, q):
     return d1, d2, [dict(in2E=h["in2E"], i1=None, i2=None, kmul=1) for h in hv["halves"]]
 
 
+MUTANTS_Q = ("no ∞ term", "no 2-adic term", "no term at q", "no [H ∉ 2E] term", "D = −1 in place of D = −q",
+             "2α in the 2-adic term only", "one prime of the pair exchanged", "the term of the other half")
+
+
 def sym_pair(pari, F, al, dval, d1, d2, i1, i2):
     """[(D, α)_{𝔔_1} + (D, α)_{𝔔_2} = −1] at the chosen primes of degrees 1 and 2 over q"""
     return int(pari.nfhilbert(F, dval, al, d1[i1]) == -1) ^ int(pari.nfhilbert(F, dval, al, d2[i2]) == -1)
@@ -296,6 +300,15 @@ def check_q(en, d, q, xiE, PE, kappa, ctl):
         assert d2c == int(pari.hilbert(u, dval, 2) == -1) and dinf == int(u < 0), (d, q, u)
         assert dq == int(pari.hilbert(u, dval, q) == -1), (d, q, u)
         ctl["u-changes"] += 1
+        ad = (ell2(en, fld, xi, triv2, alu, -d, zc) ^ ell2(en, fld, xi, triv2, al, -d, zc) ^ dinf
+              ^ sym_pair(pari, F, alu, -d, d1, d2, i1, i2) ^ sym_pair(pari, F, al, -d, d1, d2, i1, i2))
+        assert ad == int(int(pari.kronecker(u, d)) == -1), (d, q, u)
+        ctl["a_v: sum of the changes = [(u/d) = −1]"] += 1
+    a_q = sym_pair(pari, F, al, -d, d1, d2, rows[0][1], rows[0][2])
+    assert a_q == int(pari.nfeltval(F, al, d1[0])) % 2, (d, q)
+    if triv2:
+        assert ell2(en, fld, xi, triv2, al, -d, zc) == int(pari.nfeltval(F, al, pari.idealprimedec(F, 2)[0])) % 2
+    ctl["a_q = parity of v_𝔔(α), a_2 = parity of v_𝔓(α) (type A)"] += 1
     return dict(q=q, kappa=kappa, S=S, triv2=triv2, halves=al_info, lam=lam)
 
 
@@ -327,9 +340,10 @@ def sweep256(a):
         print(f"d = {d}: {len(qs)} inert q ≤ {a.Q} with P_E ∈ 2E(F_q) (the Engine and the point agree); κ = 1 at "
               f"{nk[1]}, 0 at {nk[0]}; ξ_E at 2: {dict(t2)}; ellrank(F) fallbacks {fb}; κ = S + [H ∉ 2E(F_q)] for both "
               f"halves at {ctl['pairs']} of {2 * len(qs)} (q, H), S the same at all 64 α at every q, failures 0; "
-              f"{deg} q with P_E ≡ 2-torsion mod q (alignment not needed, q ≡ 3 mod 4); u-changes {ctl['u-changes']}; "
+              f"{deg} q with P_E ≡ 2-torsion mod q (alignment not needed, q ≡ 3 mod 4); α ↦ αu, u ∈ ⟨−1, 2, q*⟩: each "
+              f"term moves by (u, D)_v and Σ_v a_v moves by [(u/d) = −1] at {ctl['u-changes']}; "
               f"controls, failing at (q, H): " + ", ".join(f"{k} {v}" for k, v in ctl.items()
-                                                           if k not in ("pairs", "u-changes")) +
+                                                           if k in MUTANTS_Q) +
               f"; {time.time() - t0:.0f} s", flush=True)
         assert ctl["pairs"] == 2 * len(qs)
         for k, v in ctl.items():
@@ -337,7 +351,7 @@ def sweep256(a):
         tot["q"] += len(qs)
     print(f"all {len(a.d)} d: {tot['q']} pairs (d, q), failures 0")
     for k, v in tot.items():
-        if k not in ("pairs", "u-changes", "q"):
+        if k in MUTANTS_Q:
             assert v > 0, k
 
 
@@ -377,85 +391,157 @@ MUTANTS = ("no ∞ term", "no 2-adic term", "no term at q", "no [H ∉ 2E] term"
            "one prime of the pair exchanged")
 
 
+def xi_first(en, T, g, xiE):
+    """a basis of G_T (masks of the Engine) whose first vector is ξ_E, or None where ξ_E ∉ G_T"""
+    pari, G, r = en.pari, g["G"], g["r"]
+    for cm in range(1, 1 << r):
+        if same_class(pari, en.Lnf, en.element(Q.eng_mask(G, cm), T), xiE):
+            first = Q.eng_mask(G, cm)
+            break
+    else:
+        return None
+    basis, span = [first], {0, first}
+    for m in G:
+        if m not in span:
+            basis.append(m)
+            span |= {u ^ m for u in span}
+    assert len(basis) == r
+    return basis
+
+
+def row_consistency(en, T, ctxs, chosen, by, data, raw, label, pk, ctl, r):
+    """r = 4: the entries (0, j) predicted by the formula at each class; the completions of the other three entries
+    that fit all twists of the class are counted (at least one must exist), and so are those of the matrices with
+    one predicted entry flipped (none must exist for the control)"""
+    out = {}
+    others = [pr for pr in chosen if pr[0] != 0]
+    for lab, nlist in by.items():
+        ns = [n for n in nlist if n in data]
+        dval = -pk * nlist[0]
+        pred = {pr: predict(en, ctx, chosen[pr][3], dval, (0,) * len(T)) for pr, ctx in ctxs.items()}
+        out[lab] = {pr: pred[pr] for pr in pred}
+
+        def fits(rowvals):
+            cnt = 0
+            for bits in itertools.product((0, 1), repeat=len(others)):
+                M0 = dict(rowvals)
+                M0.update(zip(others, bits))
+                ok = True
+                for n in ns:
+                    M = dict(M0)
+                    for p in factorint(n):
+                        for pr in M:
+                            M[pr] ^= raw[pr][p]
+                    if P.alt_rank(M, r) != data[n]:
+                        ok = False
+                        break
+                cnt += ok
+            return cnt
+
+        good = fits(pred)
+        assert good >= 1, ("no completion fits", T, lab, pred)
+        ctl["r = 4 classes consistent"] += 1
+        for pr in pred:
+            flipped = dict(pred)
+            flipped[pr] ^= 1
+            ctl["r = 4 flipped entry still consistent"] += fits(flipped) >= 1
+            ctl["r = 4 flipped entries"] += 1
+    return {lab: {pr: out[lab][pr] if pr in out[lab] else None for pr in chosen} for lab in out}
+
+
 def classes_set(en, pool, T, g, xiE, PE, a, cache_ns, tot):
-    """r = 2, ξ_E ∈ G_T: M_c of every class from ellrank, against the formula at a twist of c, and the law without
-    ellrank at every twist"""
+    """ξ_E ∈ G_T: M_c(ξ_E, ξ') of every class from ellrank (r = 2: the whole matrix) against the formula at twists of c,
+    and at r = 2 the law s(D) = rank(M_c + Σ N_p) at every twist from the formula and α alone"""
     t0 = time.time()
     pari, d, k = en.pari, en.d, len(T)
-    G = g["G"]
+    G = xi_first(en, T, g, xiE)
+    r = g["r"]
     xs = [en.element(m, T) for m in G]
     tab = K.class_table(pari, en.L, en.Lpol, xs, (2,) + tuple(T))
-    engm = {cm: Q.eng_mask(G, cm) for cm in Q.class_masks(2)}
-    e = [cm for cm in tab if same_class(pari, en.Lnf, tab[cm][0], xiE)]
-    assert len(e) == 1
-    e = e[0]
+    engm = {cm: Q.eng_mask(G, cm) for cm in Q.class_masks(r)}
+    assert same_class(pari, en.Lnf, tab[1][0], xiE)
     fcache = {}
-    fld = LL.det_field(en, T, tab, e, fcache)
-    x = sol = None
-    for xx in (cm for cm in tab if cm != e):
-        sol = Q.norm_solutions(en, T, fld, engm[xx])
-        if sol is not None:
-            x = xx
-            break
-    assert sol is not None
-    al = Q.alpha_of(pari, fld, sol[0])
-    ok, even = Q.valid_alpha(en, T, fld, al, tab[x][0])
-    assert ok and even
-    ctx = entry_context(en, T, tab, engm, e, x, fld, xiE, PE)
-    ns = cache_ns(a.nmax)
+    fld = LL.det_field(en, T, tab, 1, fcache)
+    prs = list(itertools.combinations(range(r), 2))
+    chosen, ctxs = {}, {}
+    for pr in prs:
+        if pr[0] == 0:
+            plane = (1 << pr[1], (1 << pr[1]) ^ 1)
+            for x in plane:
+                sol = Q.norm_solutions(en, T, fld, engm[x])
+                if sol is not None:
+                    break
+            else:
+                raise AssertionError(("no α with ξ = ξ_E", T, pr))
+            al = Q.alpha_of(pari, fld, sol[0])
+            ok, even = Q.valid_alpha(en, T, fld, al, tab[x][0])
+            assert ok and even
+            chosen[pr] = (1, x, fld, al)
+            ctxs[pr] = entry_context(en, T, tab, engm, 1, x, fld, xiE, PE)
+        else:
+            got_o = LL.entry_basis(en, T, tab, engm, fcache, *pr)
+            assert got_o is not None
+            chosen[pr] = got_o[:4]
+    ns = cache_ns(a.nmax4 if r == 4 else a.nmax)
     by = {}
     for n in ns:
         by.setdefault(Q.label_of(n, T), []).append(n)
     assert len(by) == 4 * 2 ** k, (T, len(by))
-    sel = [n for lab in by for n in by[lab][:a.ntw]]
+    ntw = a.ntw4 if r == 4 else a.ntw
+    sel = [n for lab in by for n in by[lab][:ntw]]
     pk = Q.prod(T)
     f = {n: Q.fund(pk * n) for n in sel}
     got, fb = Q.ranks(pool, set(f.values()))
     data = {}
     for n in sel:
         r0, r1, s = got[f[n]]
-        assert r1 + s == 2
+        assert r1 + s == r
         data[n] = s
     primes = sorted({p for n in data for p in factorint(n)})
-    raw = {(0, 1): Q.symbol_vec(pari, fld["F"], al, primes)}
+    raw = {pr: Q.symbol_vec(pari, chosen[pr][2]["F"], chosen[pr][3], primes) for pr in prs}
     label = lambda n: Q.label_of(n, T)  # noqa: E731
-    classes, Mc, multi = P.fit_law(pari, data, label, Q.coord_of, None, 2, raw)
-    assert multi == 0, (T, multi)
-    combos = list(itertools.product(*[range(len(ctx["align"][q][2])) for q in T]))
     ctl = Counter()
-    nclass = 0
-    for lab, nlist in by.items():
-        n0 = nlist[0]
-        m_fit = Mc[lab][(0, 1)]
-        for n1 in nlist[:2]:
-            dval = -pk * n1
-            for hs in combos:
-                pred = predict(en, ctx, al, dval, hs)
-                assert pred == m_fit, (d, T, lab, n1, hs, pred, m_fit)
-                for mut in MUTANTS:
-                    ctl[mut] += predict(en, ctx, al, dval, hs, mut) != m_fit
-                ctl["M + 1"] += (pred ^ 1) != m_fit
-                ctl["terms"] += 1
-        nclass += 1
-        del n0
-    law_bad = 0
-    for n, s in data.items():
-        lab = label(n)
-        pred = predict(en, ctx, al, -pk * by[lab][0], (0,) * k)
-        sp = 2 * ((pred + sum(raw[(0, 1)][p] for p in factorint(n))) % 2)
-        law_bad += sp != s
-    assert law_bad == 0, (d, T, law_bad)
+    if r == 2:
+        classes, Mc, multi = P.fit_law(pari, data, label, Q.coord_of, chosen, r, raw)
+        assert multi == 0, (T, multi)
+    else:
+        Mc = row_consistency(en, T, ctxs, chosen, by, data, raw, label, pk, ctl, r)
+    for pr, ctx in ctxs.items():
+        al = chosen[pr][3]
+        combos = list(itertools.product(*[range(len(ctx["align"][q][2])) for q in T]))
+        for lab, nlist in by.items():
+            m_fit = Mc[lab][pr]
+            for n1 in nlist[:2]:
+                dval = -pk * n1
+                for hs in combos:
+                    pred = predict(en, ctx, al, dval, hs)
+                    assert pred == m_fit, (d, T, pr, lab, n1, hs, pred, m_fit)
+                    if r == 2:
+                        for mut in MUTANTS:
+                            ctl[mut] += predict(en, ctx, al, dval, hs, mut) != m_fit
+                        ctl["M + 1"] += (pred ^ 1) != m_fit
+                        ctl["terms"] += 1
+    law = 0
+    if r == 2:
+        ctx, al = ctxs[(0, 1)], chosen[(0, 1)][3]
+        for n, s in data.items():
+            pred = predict(en, ctx, al, -pk * by[label(n)][0], (0,) * k)
+            sp = 2 * ((pred + sum(raw[(0, 1)][p] for p in factorint(n))) % 2)
+            law += 1
+            assert sp == s, (d, T, n, sp, s)
     for key, v in ctl.items():
         tot[key] += v
     tot["sets"] += 1
-    tot["classes"] += nclass
+    tot[f"sets r = {r}"] += 1
+    tot["entries"] += len(ctxs)
+    tot["classes"] += len(by)
     tot["twists"] += len(data)
+    tot["law twists"] += law
     tot["fb"] += fb
-    types = "A" if ctx["triv2"] else ("B1" if tab[x][1][0] else "B2")
-    print(f"  d = {d}, T = {T}: ξ_E ∈ G_T, type {types} at 2, {nclass} classes, M_c = formula at every class and half "
-          f"({len(combos)} choices), law without ellrank at {len(data)} twists, failures 0, ellrank(F) fallbacks {fb}; "
-          f"mutants fail at {dict((k_, v) for k_, v in ctl.items() if k_ != 'terms')} of {ctl['terms']}; "
-          f"{time.time() - t0:.0f} s", flush=True)
+    typ = Counter("A" if c["triv2"] else ("B1" if c["tab"][c["x"]][1][0] else "B2") for c in ctxs.values())
+    print(f"  d = {d}, T = {T}: r = {r}, ξ_E ∈ G_T, {len(ctxs)} entries with ξ = ξ_E (types at 2: {dict(typ)}), "
+          f"{len(by)} classes, {len(data)} twists: M_c(ξ_E, ξ') = formula at every class and every choice of halves, "
+          f"law without ellrank at {law} twists, failures 0, fallbacks {fb}; {time.time() - t0:.0f} s", flush=True)
 
 
 def classes_part(a):
@@ -477,19 +563,22 @@ def classes_part(a):
         if a.k == 1:
             sets = [(q,) for q in en.pool if q <= a.Q and len(en.sel((q,), 1)) >= 2]
         else:
-            sets, _ = Q.pick_sets(en, a.k, a.Q, 0)
+            sets, extra = Q.pick_sets(en, a.k, a.Q, a.r4)
+            sets = sets + extra
         with get_context("spawn").Pool(a.workers, initializer=Q.ainit, initargs=(d,)) as pool:
             for T in sets:
                 g = LL.group_info(en, T)
-                if g["r"] != 2:
-                    continue
-                tabx = K.class_table(pari, en.L, en.Lpol, [en.element(m, T) for m in g["G"]], (2,) + tuple(T))
-                if not any(same_class(pari, en.Lnf, u[0], xiE) for u in tabx.values()):
+                if g["r"] < 2 or xi_first(en, T, g, xiE) is None:
                     continue
                 classes_set(en, pool, T, g, xiE, PE, a, cache_ns, tot)
     bad = ", ".join(f"{k_} {v}" for k_, v in tot.items() if k_ in MUTANTS or k_ == "M + 1")
-    print(f"k = {a.k}: {tot['sets']} sets with ξ_E ∈ G_T, {tot['classes']} classes, {tot['twists']} twists, "
-          f"failures 0; mutants fail at {bad} of {tot['terms']}; {time.time() - t0:.0f} s")
+    r4 = (f"; at r = 4: {tot['r = 4 classes consistent']} classes with a completion that fits all twists, one "
+          f"predicted entry flipped still fits at {tot['r = 4 flipped entry still consistent']} of "
+          f"{tot['r = 4 flipped entries']}") if tot["sets r = 4"] else ""
+    print(f"k = {a.k}: {tot['sets']} sets with ξ_E ∈ G_T ({tot['sets r = 2']} with r = 2, {tot['sets r = 4']} with "
+          f"r = 4), {tot['entries']} entries, {tot['classes']} classes, {tot['twists']} twists, the law without "
+          f"ellrank at {tot['law twists']}, failures 0; mutants fail at {bad} of {tot['terms']} (entry, class, half) "
+          f"triples{r4}; {time.time() - t0:.0f} s")
     for key in MUTANTS + ("M + 1",):
         assert tot[key] > 0, key
 
@@ -630,18 +719,96 @@ def b1_part(a):
                 if g["r"] < 2:
                     continue
                 b1_set(en, pool, T, g, a, cache_ns, ctl, a.stretch)
-        keys = sorted(kk for kk in ctl if kk not in ("sets", "entries", "twists", "fb"))
+        parts = []
+        for kind in ("A", "stretch A", "stretch B1", "stretch B2"):
+            if not ctl[f"{kind}: bases"]:
+                continue
+            txt = (f"{kind[8:] + ' ' if kind.startswith('stretch') else 'entry basis '}bases {ctl[kind + ': bases']} "
+                   f"(b_1 = 1 at {ctl[kind + ': b_1 = 1']}; controls fail at: ℓ_2(−d) "
+                   f"{ctl[kind + ': ℓ_2(−d) in place of ℓ_2(−1)']}, ℓ_2(−1) + 1 {ctl[kind + ': ℓ_2(−1) + 1']}")
+            if kind.endswith(("B1", "B2")):
+                txt += f", z t_0 {ctl[kind + ': z t_0 in place of z']}"
+            parts.append(txt + ")")
         print(f"d = {d}, k = {a.k}: {ctl['sets']} sets, {ctl['entries']} entries, {ctl['twists']} twists, ellrank(F) "
-              f"fallbacks {ctl['fb']}; b_1 = ℓ_2(−1) at every basis, failures 0; " +
-              "; ".join(f"{kk} {ctl[kk]}" for kk in keys) + f"; {time.time() - t0:.0f} s", flush=True)
+              f"fallbacks {ctl['fb']}; b_1 = ℓ_2(−1) at every basis, failures 0; " + "; ".join(parts) +
+              f"; bases without α {ctl['bases without α']}; −α moves b_1 at {ctl['−α: b_1 changes']} sets; "
+              f"{time.time() - t0:.0f} s", flush=True)
         assert ctl["A: bases"] == ctl["entries"]
         assert ctl["A: ℓ_2(−d) in place of ℓ_2(−1)"] > 0 or ctl["entries"] < 10
         assert ctl["A: ℓ_2(−1) + 1"] == ctl["entries"]
 
 
+def algebra_part():
+    """the two identities of the proof that are pure algebra: the duplication formula for x(2R) − t_1, and the cochain
+    identities of the gauge lemma on S_3 × Z/2 acting on F_2^3 with random cochains"""
+    import sympy as sp
+
+    x, t1, t2, t3 = sp.symbols("x t1 t2 t3")
+    e1, e2 = t1 + t2 + t3, t1 * t2 + t1 * t3 + t2 * t3
+    y2 = (x - t1) * (x - t2) * (x - t3)
+    num = (3 * x ** 2 - 2 * e1 * x + e2) ** 2 + 4 * y2 * (e1 - 2 * x - t1)
+    assert sp.expand(num - ((x - t1) ** 2 - (t1 - t2) * (t1 - t3)) ** 2) == 0
+    assert sp.expand(num - ((x - t1) ** 2 - (t1 - t2) * (t1 - t3)) ** 2 - 1) != 0
+    rng = random.Random(3)
+    perms = list(itertools.permutations(range(3)))
+    G = [(pm, e) for pm in perms for e in (0, 1)]
+
+    def mul(a, b):
+        return (tuple(a[0][b[0][i]] for i in range(3)), a[1] ^ b[1])
+
+    def act(g, v):
+        w = [0, 0, 0]
+        for i in range(3):
+            w[g[0][i]] = v[i]
+        return tuple(w)
+
+    def add(u, v):
+        return tuple(a ^ b for a, b in zip(u, v))
+
+    def dot(u, v):
+        return sum(a * b for a, b in zip(u, v)) % 2
+
+    def rnd():
+        return tuple(rng.randint(0, 1) for _ in range(3))
+
+    psi = lambda g: g[1]  # noqa: E731
+    bad = Counter()
+    for _ in range(40):
+        v, vp = rnd(), rnd()
+        xi = {g: rnd() for g in G}
+        xp = {g: rnd() for g in G}
+        cc = {g: rnd() for g in G}
+        kap = {g: tuple(psi(g) * a for a in act(g, v)) for g in G}
+        dv = {g: add(act(g, v), v) for g in G}
+        dvp = {g: add(act(g, vp), vp) for g in G}
+        for g in G:
+            for h in G:
+                gh = mul(g, h)
+                d_kap = add(add(kap[g], act(g, kap[h])), kap[gh])
+                psi_dv = tuple(psi(g) * a for a in act(g, dv[h]))
+                bad["dκ = ψ ∪ dv"] += d_kap != psi_dv
+                bad["κ ∪ ξ' = ψ ∪ (v ∪ ξ')"] += dot(kap[g], act(g, xp[h])) != psi(g) * dot(v, xp[h])
+                bad["ψ ∪ (ξ ∪ v') = (ψ ∪ ξ) ∪ v'"] += psi(g) * dot(xi[h], act(h, vp)) != dot(
+                    tuple(psi(g) * a for a in act(g, xi[h])), act(gh, vp))
+                bad["ψ ∪ (v ∪ dv') = (ψ ∪ dv) ∪ v'"] += psi(g) * dot(v, dvp[h]) != dot(psi_dv, act(gh, vp))
+                dc = add(add(cc[g], act(g, cc[h])), cc[gh])
+                lhs2 = dot(cc[g], act(g, dvp[h])) ^ dot(dc, act(gh, vp))
+                mu = lambda z: dot(cc[z], act(z, vp))  # noqa: E731
+                bad["d(c ∪ v') = dc ∪ v' + c ∪ dv'"] += (mu(g) ^ mu(h) ^ mu(gh)) != lhs2
+                bad["control: d(c ∪ v') = c ∪ dv'"] += (mu(g) ^ mu(h) ^ mu(gh)) != dot(cc[g], act(g, dvp[h]))
+    for k_, v_ in bad.items():
+        if k_.startswith("control"):
+            assert v_ > 0
+        else:
+            assert v_ == 0, (k_, v_)
+    print("algebra: x(2R) − t_1 = ((x − t_1)² − (t_1 − t_2)(t_1 − t_3))² / (4y²) on y² = (x − t_1)(x − t_2)(x − t_3); "
+          "on S_3 × Z/2 at 40 random v, v', ξ, ξ', c and all 144 pairs: " + ", ".join(
+              f"{k_}: {'fails at ' + str(v_) if k_.startswith('control') else 'holds'}" for k_, v_ in bad.items()))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", choices=("sweep256", "classes", "b1"), required=True)
+    ap.add_argument("--part", choices=("algebra", "sweep256", "classes", "b1"), required=True)
     ap.add_argument("--d", type=int, nargs="*", default=list(DS))
     ap.add_argument("--k", type=int, default=1)
     ap.add_argument("--Q", type=int, default=1000)
@@ -649,6 +816,7 @@ def main():
     ap.add_argument("--nmax", type=int, default=8000)
     ap.add_argument("--nmax4", type=int, default=16000)
     ap.add_argument("--ntw", type=int, default=6)
+    ap.add_argument("--ntw4", type=int, default=10)
     ap.add_argument("--r4", type=int, default=0)
     ap.add_argument("--skip", type=int, default=0)
     ap.add_argument("--limit", type=int, default=0)
@@ -656,7 +824,9 @@ def main():
     ap.add_argument("--stretch", action="store_true")
     a = ap.parse_args()
     t0 = time.time()
-    if a.part == "sweep256":
+    if a.part == "algebra":
+        algebra_part()
+    elif a.part == "sweep256":
         sweep256(a)
     elif a.part == "classes":
         classes_part(a)

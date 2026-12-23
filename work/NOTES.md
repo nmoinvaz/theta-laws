@@ -48,3 +48,5 @@
   * Premise: Σ_{S∪∞} a_v = 0. a_v=Φ_v(1,−d) (Φ_v(1,·) is a homomorphism in the class of D).
   * Scope: ξ=ξ_E in the plane, k odd (D square at d). k even: extra Φ_d (open).
   b1 run in background: work/b1_all.log (k=1,2,3). classes k=1,3 results to be rerun into results files.
+- 2026-12-23 08:30 UTC: laws/inert_base.py complete (parts algebra, sweep256, classes (r=2 full law; r=4 row consistency), b1). b1 all k: failures 0 (b1_all.log).
+  final results run started: work/run_final.sh -> results/inert_base.txt (done marker work/run_final.done). Next: write proofs/inert-base.md, REPORT.
