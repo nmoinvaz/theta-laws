@@ -1,2 +1,12 @@
 /home/sprite/w53/work/dlib.py:29: RuntimeWarning: invalid value encountered in scalar divide
   return np.cbrt(R.real) / cc, abs(R.imag) / abs(R)
+/home/sprite/w53/work/dlib.py:29: RuntimeWarning: invalid value encountered in scalar divide
+  return np.cbrt(R.real) / cc, abs(R.imag) / abs(R)
+447
+/home/sprite/w53/work/dlib.py:29: RuntimeWarning: invalid value encountered in scalar divide
+  return np.cbrt(R.real) / cc, abs(R.imag) / abs(R)
+/home/sprite/w53/work/dlib.py:29: RuntimeWarning: invalid value encountered in scalar divide
+  return np.cbrt(R.real) / cc, abs(R.imag) / abs(R)
+/home/sprite/w53/work/dlib.py:29: RuntimeWarning: invalid value encountered in scalar divide
+  return np.cbrt(R.real) / cc, abs(R.imag) / abs(R)
+472
