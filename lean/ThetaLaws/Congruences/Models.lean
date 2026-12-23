@@ -3,6 +3,24 @@ import ThetaLaws.Congruences.RootSplit
 import ThetaLaws.Congruences.RootEis
 import ThetaLaws.Congruences.RootRam
 import ThetaLaws.Congruences.TheoremC
+import ThetaLaws.Congruences.ModelsDef
+import ThetaLaws.Congruences.ModelsPari
+import ThetaLaws.Congruences.ModelsHom0
+import ThetaLaws.Congruences.ModelsHom1
+import ThetaLaws.Congruences.ModelsHom2
+import ThetaLaws.Congruences.ModelsHom3
+import ThetaLaws.Congruences.ModelsHom4
+import ThetaLaws.Congruences.ModelsHom5
+import ThetaLaws.Congruences.ModelsHom6
+import ThetaLaws.Congruences.ModelsHom7
+import ThetaLaws.Congruences.ModelsHom8
+import ThetaLaws.Congruences.ModelsHom9
+import ThetaLaws.Congruences.ModelsHom10
+import ThetaLaws.Congruences.ModelsHom11
+import ThetaLaws.Congruences.ModelsHom12
+import ThetaLaws.Congruences.ModelsHom13
+import ThetaLaws.Congruences.ModelsHom14
+import ThetaLaws.Congruences.ModelsHom15
 
 /-!
 # The hypotheses can hold
@@ -26,27 +44,14 @@ open ThetaLaws.Congruences
 
 /-! ## `Symbol4` -/
 
-/-- the exponents `(e₀, e₁, e₂)` of a unit `i^{e₀} (3i)^{e₁} (1 + 2i)^{e₂}` mod 32, each mod 4, in 6 bits per code -/
-def chiTab : Nat :=
-  0x3e02401900903402e01300303e02401900903402e013003480e805c0d40600c00740fc0480e805c0d40600c00740fc001c02103100c01602b03b00601c02103100c01602b03b006b40a80a00bc09c0800880940b40a80a00bc09c080088094003302301e00403902901400e03302301e00403902901400edc0540e00400f407c0c80680dc0540e00400f407c0c8068001b02603c00101102c03600b01b02603c00101102c03600b2003c01c00000801403402802003c01c000008014034028003402e01300303e02401900903402e01300303e024019009600c00740fc0480e805c0d40600c00740fc0480e805c0d4001602b03b00601c02103100c01602b03b00601c02103100c9c0800880940b40a80a00bc09c0800880940b40a80a00bc003902901400e03302301e00403902901400e03302301e004f407c0c80680dc0540e00400f407c0c80680dc0540e0040001102c03600b01b02603c00101102c03600b01b02603c0010801403402802003c01c00000801403402802003c01c000003e02401900903402e01300303e02401900903402e013003480e805c0d40600c00740fc0480e805c0d40600c00740fc001c02103100c01602b03b00601c02103100c01602b03b006b40a80a00bc09c0800880940b40a80a00bc09c080088094003302301e00403902901400e03302301e00403902901400edc0540e00400f407c0c80680dc0540e00400f407c0c8068001b02603c00101102c03600b01b02603c00101102c03600b2003c01c00000801403402802003c01c000008014034028003402e01300303e02401900903402e01300303e024019009600c00740fc0480e805c0d40600c00740fc0480e805c0d4001602b03b00601c02103100c01602b03b00601c02103100c9c0800880940b40a80a00bc09c0800880940b40a80a00bc003902901400e03302301e00403902901400e03302301e004f407c0c80680dc0540e00400f407c0c80680dc0540e0040001102c03600b01b02603c00101102c03600b01b02603c0010801403402802003c01c00000801403402802003c01c0000
-
-/-- the `k`-th exponent mod 4 -/
-def chi (k y : Nat) : Fin 4 := Fin.ofNat 4 (chiTab >>> (6 * y + 2 * k))
-
-def unitB (y : Nat) : Bool := y < 1024 && (y % 32 + y / 32) % 2 == 1
-
-/-- the exponents add on `y z` for every unit `z` -/
-def homAt (y : Nat) : Bool :=
-  (List.range 1024).all fun z => !unitB z ||
-    (chi 0 (Quartic.mul32 y z) == chi 0 y + chi 0 z && chi 1 (Quartic.mul32 y z) == chi 1 y + chi 1 z &&
-      chi 2 (Quartic.mul32 y z) == chi 2 y + chi 2 z)
-
-def homRange (s : Nat) : Bool := (List.range' s 256).all fun y => !unitB y || homAt y
-
-theorem hom0 : homRange 0 = true := by decide +kernel
-theorem hom1 : homRange 256 = true := by decide +kernel
-theorem hom2 : homRange 512 = true := by decide +kernel
-theorem hom3 : homRange 768 = true := by decide +kernel
+theorem hom0 : homRange 0 = true :=
+  homRangeN_four 0 homBlk_0 homBlk_1 homBlk_2 homBlk_3
+theorem hom1 : homRange 256 = true :=
+  homRangeN_four 256 homBlk_4 homBlk_5 homBlk_6 homBlk_7
+theorem hom2 : homRange 512 = true :=
+  homRangeN_four 512 homBlk_8 homBlk_9 homBlk_10 homBlk_11
+theorem hom3 : homRange 768 = true :=
+  homRangeN_four 768 homBlk_12 homBlk_13 homBlk_14 homBlk_15
 
 theorem unitB_of {y : Nat} (h : Quartic.isU y) : unitB y = true := by
   simp only [unitB, Quartic.isU] at *
@@ -75,19 +80,6 @@ theorem chi_hom {y z : Nat} (hy : Quartic.isU y) (hz : Quartic.isU z) :
   simp only [unitB_of hz, Bool.not_true, Bool.false_or, Bool.and_eq_true, beq_iff_eq] at this
   exact ⟨this.1.1, this.1.2, this.2⟩
 
-/-- `S4` on `i, 3i, 1 + 2i` and `1 + i`: rows 0, 1, 2 and 5 -/
-def mm (i j : Nat) : Fin 4 := Fin.ofNat 4 (Quartic.s4 (if i = 3 then 5 else i) j)
-
-/-- the coordinates of `(1 + i)^α y`: the three exponents of `y` and `α`, mod 4 -/
-def vec (a : Nat × Nat) (i : Nat) : Fin 4 := if i = 3 then Fin.ofNat 4 a.1 else chi i a.2
-
-def row (b : Nat × Nat) (i : Nat) : Fin 4 :=
-  vec b 0 * mm i 0 + vec b 1 * mm i 1 + vec b 2 * mm i 2 + vec b 3 * mm i 3
-
-/-- the bilinear form with matrix `mm` -/
-def form (a b : Nat × Nat) : Fin 4 :=
-  vec a 0 * row b 0 + vec a 1 * row b 1 + vec a 2 * row b 2 + vec a 3 * row b 3
-
 theorem ofNat_add (x y : Nat) : Fin.ofNat 4 (x + y) = Fin.ofNat 4 x + Fin.ofNat 4 y := by
   apply Fin.ext
   simp only [Fin.ofNat, Fin.val_add]
@@ -115,11 +107,6 @@ theorem form_right {a b : Nat × Nat} (c : Nat × Nat) (ha : Quartic.isU a.2) (h
   simp only [form, row]
   rw [h0, h1, h2, h3]
   grind
-
-/-- `form` takes PARI's values on the rows and columns of `S4`, rows `-1` and `i` included -/
-theorem pari_values :
-    ∀ i, i < 6 → ∀ j, j < 4 → (form (Quartic.rowCls i) (Quartic.colCls j)).val = Quartic.s4 i j := by
-  decide +kernel
 
 /-- **a quartic symbol at `1 + i`** with PARI's values -/
 def symbol4 : Quartic.Symbol4 where

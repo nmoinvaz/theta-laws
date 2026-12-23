@@ -1,0 +1,12 @@
+leancheck: ThetaLaws.Congruences.RootInertC11 exit 0, peak 814 MB
+  C11 5 s
+leancheck: ThetaLaws.Congruences.RootInertC19 exit 0, peak 851 MB
+  C19 4 s
+leancheck: ThetaLaws.Congruences.RootInertC43 exit 0, peak 850 MB
+  C43 4 s
+leancheck: ThetaLaws.Congruences.RootInertC67 exit 0, peak 840 MB
+  C67 4 s
+leancheck: ThetaLaws.Congruences.RootInertC163 exit 0, peak 841 MB
+  C163 4 s
+leancheck: killed ThetaLaws.Congruences.RootInertData at 4434 MB, over the cap of 4394 MB
+  Data 31 s

@@ -1,0 +1,6 @@
+leancheck: killed ThetaLaws.Congruences.RootInertData at 4454 MB, over the cap of 4394 MB
+  Data 32 s
+leancheck: ThetaLaws.Congruences.RootInertModel exit 0, peak 2802 MB
+  Model 26 s
+leancheck: ThetaLaws.Congruences.RootInertCtl exit 0, peak 2466 MB
+  Ctl 21 s

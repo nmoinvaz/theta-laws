@@ -8,7 +8,7 @@ import ThetaLaws.Congruences.QuarticElem
 `mul_right` of `Quartic.Symbol4`, from a symbol on elements and `GaussHensel.hensel_four`, so `symbolOfElem` builds a
 `Symbol4` from an element symbol and PARI's values, and `law127_finite_elem` is `law127_finite` for it. The class
 bimultiplicativity that `Quartic.Symbol4` takes as a field, with `1 + 32𝒪 ⊂ K_𝔮^{*4}` behind it, is then proved.
-Building it needs `Quartic.lean`, which peaks near 5 GB.
+Building it needs `Quartic.lean`, whose files each peak at 2.5 GB or less.
 -/
 
 namespace ThetaLaws.Congruences.Quartic

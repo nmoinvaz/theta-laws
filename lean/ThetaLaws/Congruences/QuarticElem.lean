@@ -15,8 +15,8 @@ on the classes `(α, y mod 32)` of `Quartic.lean`, with `y` coded as `a + 32 b`;
 are the fields `mul_left` and `mul_right` of `Quartic.Symbol4` (`mul32` and `isU` are copies of those of `Quartic.lean`),
 and `hbC_lt` the field `lt`. `model` is a nonzero `ElemSymbol4`, so the hypotheses can hold.
 
-Quartic.lean builds at about 5 GB, so this file does not import it; `Quartic.Symbol4` is built from `hbC` and its
-three theorems in the one-line join of the page, which is not built here.
+This file does not import Quartic.lean, so it builds without the files of the (127) check, none of which needs more
+than 2.5 GB. `QuarticElemJoin.lean` builds `Quartic.Symbol4` from `hbC` and its three theorems.
 
 The `mutant_*` theorems: the class of a product is the product of the classes only mod 32 (`ofCode (mul32 y z) ≠
 ofCode y * ofCode z`), and with `1` for `31` in `mul32` the congruence fails.

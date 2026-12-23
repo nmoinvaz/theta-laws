@@ -34,12 +34,17 @@ def homRange (s : Nat) : Bool := (List.range' s 256).all fun y => !unitB y || ho
 
 def homRangeN (s n : Nat) : Bool := (List.range' s n).all fun y => !unitB y || homAt y
 
-theorem homRange_eq (s : Nat) : homRange s = homRangeN s 256 := rfl
-
-theorem homRangeN_add (s m n : Nat) : homRangeN s (m + n) = (homRangeN s m && homRangeN (s + m) n) := by
-  simp only [homRangeN]
-  rw [← List.all_append, ← List.range'_append]
-  simp
+theorem homRangeN_four (s : Nat) (h0 : homRangeN s 64 = true) (h1 : homRangeN (s + 64) 64 = true)
+    (h2 : homRangeN (s + 128) 64 = true) (h3 : homRangeN (s + 192) 64 = true) : homRange s = true := by
+  simp only [homRange, homRangeN, List.all_eq_true, List.mem_range'_1] at *
+  intro y hy
+  by_cases c0 : y < s + 64
+  · exact h0 y ⟨hy.1, c0⟩
+  by_cases c1 : y < s + 128
+  · exact h1 y ⟨by omega, by omega⟩
+  by_cases c2 : y < s + 192
+  · exact h2 y ⟨by omega, by omega⟩
+  · exact h3 y ⟨by omega, by omega⟩
 
 /-- `S4` on `i, 3i, 1 + 2i` and `1 + i`: rows 0, 1, 2 and 5 -/
 def mm (i j : Nat) : Fin 4 := Fin.ofNat 4 (Quartic.s4 (if i = 3 then 5 else i) j)

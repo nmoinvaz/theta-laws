@@ -1,0 +1,10 @@
+leancheck: ThetaLaws.Congruences.RootInertD11 exit 0, peak 1368 MB
+  D11 8 s
+leancheck: ThetaLaws.Congruences.RootInertD19 exit 0, peak 1366 MB
+  D19 8 s
+leancheck: ThetaLaws.Congruences.RootInertD43 exit 0, peak 1366 MB
+  D43 8 s
+leancheck: ThetaLaws.Congruences.RootInertD67 exit 0, peak 1367 MB
+  D67 8 s
+leancheck: ThetaLaws.Congruences.RootInertD163 exit 0, peak 1367 MB
+  D163 10 s
