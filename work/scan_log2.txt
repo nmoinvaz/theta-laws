@@ -33,3 +33,5 @@ Traceback (most recent call last):
   File "/.sprite/languages/python/pyenv/versions/3.13.17/lib/python3.13/multiprocessing/pool.py", line 873, in next
     raise value
 AssertionError: the two primes over 2 disagree
+d = 11, q in [1, 10000000]: 166358 eligible q, 118 bits, κ = 1 at 82857 (49.81%); wall 2510 s on 3 workers
+done
