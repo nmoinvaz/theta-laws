@@ -83,3 +83,22 @@ total 1305 s
 d = 11: 12 random q in (500000, 1000000] with P_E ∈ 2E(F_q) (of 9283), q from 531071 to 878789: formula = ellrank at 12, failures 0; κ = 1 at 7; ellrank(F) fallbacks 12; mean time per q: formula 22.4 ms, ellrank 15.80 s (max 16.4 s); controls fail at: no ∞ term 5, no 2-adic term 5, no term at q 8, no [H ∉ 2E] term 1, D = −1 in place of D = −q 6, 2α in the 2-adic term only 5, one prime of the pair exchanged 7, the term of the other half 7; wall 49 s
 total 50 s
 ## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa.py --part scan --d 11 --qhi 10000000
+d = 11, inert q in [1, 10000000]: 332458; with P_E ∈ 2E(F_q): 166358 (50.0%); κ = 1 at 82857 (49.81%), κ = 0 at 83501; ξ_E trivial at 2 at 0; alignment undefined at 0 (all q ≡ 3 mod 4: True); mean time per q 17.6 ms; wall 742 s on 4 workers
+  terms, share of 1: ℓ_2 0.376, [α < 0] 0.501, symbols at q 0.499, [H ∉ 2E] 0.250
+  share of κ = 1 against the bound (cumulative):
+    q ≤ 1000: 42 q, κ = 1 at 19 = 45.24% (± 7.68)
+    q ≤ 3000: 107 q, κ = 1 at 53 = 49.53% (± 4.83)
+    q ≤ 10000: 309 q, κ = 1 at 149 = 48.22% (± 2.84)
+    q ≤ 30000: 808 q, κ = 1 at 395 = 48.89% (± 1.76)
+    q ≤ 100000: 2409 q, κ = 1 at 1161 = 48.19% (± 1.02)
+    q ≤ 300000: 6547 q, κ = 1 at 3243 = 49.53% (± 0.62)
+    q ≤ 1000000: 19732 q, κ = 1 at 9671 = 49.01% (± 0.36)
+    q ≤ 3000000: 54191 q, κ = 1 at 26887 = 49.62% (± 0.21)
+    q ≤ 10000000: 166358 q, κ = 1 at 82857 = 49.81% (± 0.12)
+  by q mod 8: 1: 41583 q, κ = 1 49.57%; 3: 41549 q, κ = 1 49.65%; 5: 41585 q, κ = 1 50.33%; 7: 41641 q, κ = 1 49.67%
+  q ≡ 3 mod 4, [H ∉ 2E] = 0: 41535 q, κ = 1 49.82%
+  q ≡ 3 mod 4, [H ∉ 2E] = 1: 41655 q, κ = 1 49.50%
+  q ≡ 1 mod 4, [H ∉ 2E] = 0: 83168 q, κ = 1 49.95%
+  by type of ξ_E at 2: trivial: 0 q, κ = 1 0.00%; not trivial: 166358 q, κ = 1 49.81%
+total 743 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa.py --part scan --d 19 43 67 163 --qhi 3000000
