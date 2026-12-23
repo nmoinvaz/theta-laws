@@ -53,3 +53,38 @@ d = 43, q in [1, 500000]: 10384 eligible q, 20724 inert; wall 295 s on 3 workers
   shuffled κ on the same columns: no solution
   d = 43: 295 s
 ## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part normal --d 43 --qlo 500000 --qhi 1000000 --workers 3 --dump ../work/dumps/n_{d}_b.json
+d = 43, q in [500000, 1000000]: 9239 eligible q, 18507 inert; wall 269 s on 3 workers
+  classes of L(S_0, 2) positive with N_(L/Q) a square: [0, 6, 24, 30]; even valuation at the primes over d: [0, 24]; odd: [6, 30]; class of xi_E: 24; totally positive units mod squares: 4 of 16; unit with norm class z: {0: 0, 24: 10}
+  (ν(ξ''), class ζ of N(g) ξ'' for the totally positive g, factor applied, class after): count
+    (0, 0, '1', 0): 4720
+    (0, 24, '1', 24): 19
+    (1, 6, 'pi', 24): 4481
+    (1, 30, 'pi', 0): 19
+  the generator after the factor is admissible (N(α) ≡ ξ'' or ξ_E ξ'' by nffactor, even valuation outside S by idealfactor) at 9239 of 9239 q
+  κ = P_2 + [q ≡ 3 mod 4] + N_3@1(g) + N_3@2(g) + R_s(g) + R_2(g) at the normalized g: failures 0 of 9239 q; R_s(g) = 0 at every q (g totally positive)
+  controls, failures with one term dropped: P2 6892, q3 4633, N31 4770, N32 4576, R2 3474
+  control, the totally positive g without the factor: fit fails at 2216 of 4500 q where a factor is needed
+  control, a generator with unequal real signs (g times a unit of signs (1, 0)): fit fails at 3418 of 9239 q (1169 of 4739 where ν(ξ'') = 0)
+  the other totally positive generators g ε, ε a totally positive unit not a square (3 per q at every 4th q): 6951 generators, normalized the same way, admissible, fit failures 0
+  the four choices of the pair of primes over d (W_a, W_b) at the 1166 q with ν(ξ'') = 1 of every 4th q: 4664 generators, admissible, fit failures 0
+  shuffled κ on the same columns: no solution
+  d = 43: 269 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part normal --d 163 --qlo 1 --qhi 500000 --workers 3 --dump ../work/dumps/n_{d}_a.json
+d = 163, q in [1, 500000]: 10338 eligible q, 20714 inert; wall 324 s on 3 workers
+  classes of L(S_0, 2) positive with N_(L/Q) a square: [0, 6, 8, 14]; even valuation at the primes over d: [0, 8]; odd: [6, 14]; class of xi_E: 8; totally positive units mod squares: 4 of 16; unit with norm class z: {0: 0, 8: 13}
+  (ν(ξ''), class ζ of N(g) ξ'' for the totally positive g, factor applied, class after): count
+    (0, 0, '1', 0): 5119
+    (0, 8, '1', 8): 4
+    (1, 6, 'pi', 8): 5211
+    (1, 14, 'pi', 0): 4
+  ν(ξ'') = [β is a nonsquare at the prime of L of degree 2 over q] for β = class 2 = -1289/26406*t^2 - 13465/9*t + 91708061 (L = Q(t)): equal at 10338 of 10338 q; ν(ξ'') = 1 at 5215 q
+  the generator after the factor is admissible (N(α) ≡ ξ'' or ξ_E ξ'' by nffactor, even valuation outside S by idealfactor) at 10338 of 10338 q
+  κ = P_2 + [q ≡ 3 mod 4] + N_3@1(g) + N_3@2(g) + R_s(g) + R_2(g) at the normalized g: failures 0 of 10338 q; R_s(g) = 0 at every q (g totally positive)
+  controls, failures with one term dropped: P2 7806, q3 5167, N31 5227, N32 5145, R2 3944
+  control, the totally positive g without the factor: fit fails at 2724 of 5215 q where a factor is needed
+  control, a generator with unequal real signs (g times a unit of signs (1, 0)): fit fails at 6404 of 10338 q (3822 of 5123 where ν(ξ'') = 0)
+  the other totally positive generators g ε, ε a totally positive unit not a square (3 per q at every 4th q): 7809 generators, normalized the same way, admissible, fit failures 0
+  the four choices of the pair of primes over d (W_a, W_b) at the 1361 q with ν(ξ'') = 1 of every 4th q: 5444 generators, admissible, fit failures 0
+  shuffled κ on the same columns: no solution
+  d = 163: 324 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part normal --d 163 --qlo 500000 --qhi 1000000 --workers 3 --dump ../work/dumps/n_{d}_b.json
