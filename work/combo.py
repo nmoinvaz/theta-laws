@@ -17,6 +17,7 @@ def build(d, qmax):
     lv = pe_levels(d, qs)
     sf = json.load(open(f"/home/sprite/w20/work/symF_{d}.json"))
     symF = {q: f for q, f in zip(sf["qs"], sf["feats"])}
+    qs = [q for q in qs if q in symF]
     G = {"q8": onehot({q: q % 8 for q in qs}), "lev": onehot({q: lv[q] for q in qs}),
          "q16": onehot({q: q % 16 for q in qs})}
     L = {}; Q4 = {}
