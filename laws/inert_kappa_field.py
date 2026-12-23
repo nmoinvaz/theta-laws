@@ -504,6 +504,7 @@ def show_table(meta, bits, names, cols, targets, minn=1):
 
 def test(a):
     rng = np.random.default_rng(11)
+    secs = set(a.sections.split(","))
     for d in a.d:
         t0 = time.time()
         meta, bits, names = load(a.dump, d)
@@ -567,7 +568,7 @@ def test(a):
                 [k for k, x in enumerate(names) if not x.startswith("Fspin")],
             "all bits, with the generator symbols of PARI": list(range(len(names))),
         }
-        for pname, idx in pools.items():
+        for pname, idx in (pools.items() if "scans" in secs else ()):
             sub = bits[:, idx]
             snames = [names[k] for k in idx]
             for anyfn, nsh in ((False, 3), (True, 1)):
@@ -584,65 +585,74 @@ def test(a):
                     ctl = subset_scan(sub, meta["tq"], 3, anyfn)[0][0][0]
                     assert ctl > 3 * max(nulls)
                     print(f"    control [H ∉ 2E]: largest {ctl:.2f} (detected)")
-        sample = rng.choice(N, min(N, 4000), replace=False)
-        gnames = [names[k] for k in pools["governed bits (P_E, q, L and F symbols and quartic bits, L spin)"]]
-        cnames = [x for x in names if not x.startswith("Fspin")]
-        nsp = [x for x in names if x.startswith("Nspin")]
-        invol = ["Nspin0@1", "Nspin1@0", "Nspin2@3", "Nspin3@2"]
-        cross = [x for x in nsp if x not in invol]
-        pq = [x for x in gnames if x.startswith(("P", "qb"))]
-        print("  exact F_2-affine fits (solved on 4000 random q, checked at every q; columns dropped while solvable, "
-              "the symbols of generators first, then the governed bits other than P_E and q):")
-        for label, y, cols, firsts in (
-                ("[H ∉ 2E], governed bits (control)", meta["tq"], gnames, ()),
-                ("shuffled κ, all canonical bits (control)", shuf[0], cnames, ()),
-                ("κ, governed bits", meta["kappa"], gnames, ()),
-                ("κ, governed + generator symbols of the pairs swapped by the conjugation of F/L", meta["kappa"],
-                 gnames + invol, invol),
-                ("κ, governed + generator symbols of the other pairs", meta["kappa"], gnames + cross, cross),
-                ("κ, governed + all normalized generator symbols", meta["kappa"], cnames, nsp)):
-            first = list(firsts) + [c for c in cols if c not in pq and c not in firsts]
-            out = affine_fit(bits, names, y.astype(np.uint8), cols, sample, first)
-            if out is None:
-                print(f"    {label}: no solution")
-            else:
-                keep, terms, fit = out
-                print(f"    {label}: exact at {100 * fit:.4f}% of the {N} q: " + " + ".join(terms))
-            if "control" in label and "shuffled" in label:
-                assert out is None
-            if label.startswith("[H"):
-                assert out is not None and out[2] == 1.0
-        rbits = [x for x in names if x.startswith(("Rd", "Rs", "R2_", "qb"))]
-        fbits = [x for x in names if x.startswith("F") and "@" in x and not x.startswith(("F4", "Fspin"))]
-        print(f"  exact F_2-quadratic fits: affine in all canonical bits plus the {len(rbits) * len(fbits)} products "
-              f"of a ray class or q bit with a symbol of an element of F(S_0, 2) (solved on twice as many q as "
-              f"unknowns, checked at every q; the symbols of generators dropped while solvable):")
-        for label, y, lin, dr in (
-                ("[H ∉ 2E], governed bits (control)", meta["tq"], gnames, ()),
-                ("shuffled κ, all canonical bits (control)", shuf[0], cnames, ()),
-                ("κ, governed bits", meta["kappa"], gnames, ()),
-                ("κ, governed bits + normalized generator symbols", meta["kappa"], cnames, nsp)):
-            out = quad_fit(bits, names, y.astype(np.uint8), lin, (rbits, fbits), rng, dr)
-            if out is None:
-                print(f"    {label}: no solution")
-            else:
-                keep, fit, ns, nu = out
-                print(f"    {label}: exact at {100 * fit:.4f}% of the {N} q ({nu} unknowns, {ns} q used); generator "
-                      f"symbols needed: {keep if dr else 'none'}")
-            if "shuffled" in label:
-                assert out is None
-            if label.startswith("[H"):
-                assert out is not None and out[1] == 1.0
+        if "fits" in secs:
+            sample = rng.choice(N, min(N, 4000), replace=False)
+            gnames = [names[k] for k in pools["governed bits (P_E, q, L and F symbols and quartic bits, L spin)"]]
+            cnames = [x for x in names if not x.startswith("Fspin")]
+            nsp = [x for x in names if x.startswith("Nspin")]
+            invol = ["Nspin0@1", "Nspin1@0", "Nspin2@3", "Nspin3@2"]
+            cross = [x for x in nsp if x not in invol]
+            pq = [x for x in gnames if x.startswith(("P", "qb"))]
+            print("  exact F_2-affine fits (solved on 4000 random q, checked at every q; columns dropped while "
+                  "solvable, the symbols of generators first, then the governed bits other than P_E and q):")
+            for label, y, cols, firsts in (
+                    ("[H ∉ 2E], governed bits (control)", meta["tq"], gnames, ()),
+                    ("shuffled κ, all canonical bits (control)", shuf[0], cnames, ()),
+                    ("κ, governed bits", meta["kappa"], gnames, ()),
+                    ("κ, governed + generator symbols of the pairs swapped by the conjugation of F/L", meta["kappa"],
+                     gnames + invol, invol),
+                    ("κ, governed + generator symbols of the other pairs", meta["kappa"], gnames + cross, cross),
+                    ("κ, governed + all normalized generator symbols", meta["kappa"], cnames, nsp)):
+                first = list(firsts) + [c for c in cols if c not in pq and c not in firsts]
+                out = affine_fit(bits, names, y.astype(np.uint8), cols, sample, first)
+                if out is None:
+                    print(f"    {label}: no solution")
+                else:
+                    keep, terms, fit = out
+                    print(f"    {label}: exact at {100 * fit:.4f}% of the {N} q: " + " + ".join(terms))
+                if "control" in label and "shuffled" in label:
+                    assert out is None
+                if label.startswith("[H"):
+                    assert out is not None and out[2] == 1.0
+            rbits = [x for x in names if x.startswith(("Rd", "Rs", "R2_", "qb"))]
+            fbits = [x for x in names if x.startswith("F") and "@" in x and not x.startswith(("F4", "Fspin"))]
+            print(f"  exact F_2-quadratic fits: affine in all canonical bits plus the {len(rbits) * len(fbits)} "
+                  f"products of a ray class or q bit with a symbol of an element of F(S_0, 2) (solved on twice as "
+                  f"many q as unknowns, checked at every q; the symbols of generators dropped while solvable):")
+            for label, y, lin, dr in (
+                    ("[H ∉ 2E], governed bits (control)", meta["tq"], gnames, ()),
+                    ("shuffled κ, all canonical bits (control)", shuf[0], cnames, ()),
+                    ("κ, governed bits", meta["kappa"], gnames, ()),
+                    ("κ, governed bits + normalized generator symbols", meta["kappa"], cnames, nsp)):
+                out = quad_fit(bits, names, y.astype(np.uint8), lin, (rbits, fbits), rng, dr)
+                if out is None:
+                    print(f"    {label}: no solution")
+                else:
+                    keep, fit, ns, nu = out
+                    print(f"    {label}: exact at {100 * fit:.4f}% of the {N} q ({nu} unknowns, {ns} q used); "
+                          f"generator symbols needed: {keep if dr else 'none'}")
+                if "shuffled" in label:
+                    assert out is None
+                if label.startswith("[H"):
+                    assert out is not None and out[1] == 1.0
+            solv = []
+            for nm in nsp:
+                out = quad_fit(bits, names, bits[:, names.index(nm)].astype(np.uint8), gnames, (rbits, fbits), rng)
+                solv.append(nm if out is not None else "")
+            yes = ", ".join(x for x in solv if x) or "none"
+            print("    generator symbols that are themselves exact quadratic functions of the governed bits: " + yes
+                  + "; not: " + ", ".join(x for x in nsp if x not in solv))
         gov = pools["governed bits (P_E, q, L and F symbols and quartic bits, L spin)"]
-        vals, nul = {}, []
-        for k, nm in enumerate(names):
-            if nm.startswith("Nspin"):
-                y = bits[:, k]
-                vals[nm] = subset_scan(bits[:, gov], y, 2, True)[0][0][0]
-                nul.append(subset_scan(bits[:, gov], rng.permutation(y), 2, True)[0][0][0])
-        print("  the normalized generator symbols as targets, largest χ² (df 3) against the joint value of at most 2 "
-              f"governed bits (for a shuffle of each: {min(nul):.1f} to {max(nul):.1f}): "
-              + ", ".join(f"{nm} {v:.1f}" for nm, v in vals.items()))
+        if "scans" in secs:
+            vals, nul = {}, []
+            for k, nm in enumerate(names):
+                if nm.startswith("Nspin"):
+                    y = bits[:, k]
+                    vals[nm] = subset_scan(bits[:, gov], y, 2, True)[0][0][0]
+                    nul.append(subset_scan(bits[:, gov], rng.permutation(y), 2, True)[0][0][0])
+            print("  the normalized generator symbols as targets, largest χ² (df 3) against the joint value of at "
+                  f"most 2 governed bits (for a shuffle of each: {min(nul):.1f} to {max(nul):.1f}): "
+                  + ", ".join(f"{nm} {v:.1f}" for nm, v in vals.items()))
         print(f"  d = {d}: {time.time() - t0:.0f} s", flush=True)
 
 
@@ -655,6 +665,7 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--chunk", type=int, default=40)
     ap.add_argument("--dump", default="")
+    ap.add_argument("--sections", default="groups,scans,fits")
     a = ap.parse_args()
     if a.part == "scan":
         scan(a)

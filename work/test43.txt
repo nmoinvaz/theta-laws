@@ -50,7 +50,7 @@ d = 43: 54247 eligible q in [19, 2999999], 140 bits; share of κ = 1 49.77%; [H 
     F normalized generators  12 bits, m =     91, mean    596.1, χ²/df 174.786 (z +91.9), purity 0.7560 vs 0.5154 (z +188.3), pure classes 48/90, shares [0.0, 55.8]%
     q mod 64 + spin           9 bits, m =     64, mean    847.6, χ²/df 288.831 (z +94.5), purity 0.7555 vs 0.5137 (z +246.8), pure classes 32/64, shares [0.0, 54.0]%
   target shuffled κ (control)
-    P_E                       5 bits, m =      6, mean   9041.2, χ²/df  0.705 (z  -0.3), purity 0.5028 vs 0.5035 (z  -0.8), pure classes 0/6, shares [46.8, 51.6]%/home/sprite/w34/laws/inert_kappa_field.py:557: RuntimeWarning: Mean of empty slice
+    P_E                       5 bits, m =      6, mean   9041.2, χ²/df  0.705 (z  -0.3), purity 0.5028 vs 0.5035 (z  -0.8), pure classes 0/6, shares [46.8, 51.6]%/home/sprite/w34/laws/inert_kappa_field.py:558: RuntimeWarning: Mean of empty slice
   k0, k1 = meta["kappa"][~b].mean(), meta["kappa"][b].mean()
 /home/sprite/.cache/uv/archive-v0/4DVJhsSUCf_W0P3c/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
   ret = ret.dtype.type(ret / rcount)

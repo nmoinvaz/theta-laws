@@ -38,3 +38,4 @@
   Docs: inert-kappa.md has Literature section + data-section header text (needs per-d table + interpretation); inert-base.md done (Lemma 8, Prop 7). TODO after scans: assemble results/inert_kappa_field.txt, run tests all d, fill table, REPORT.
 - 12:16 d=19 crashed on R2 (type A) -> fixed (ell2_bit); d=11 running; run_scans4.sh will rerun 19 and 67 after d=11 (log scan_log4.txt). inert_base.py: Lemma 8 assert added, k=2 block respliced.
 - 12:26 waiting for d=11 scan (40+ min in), then run_scans4 reruns 19, 67; then tests per d (test<d>.txt in work/), assemble.py -> results/inert_kappa_field.txt, fill md table, REPORT
+- 13:05 final test chain run_tests.sh running (163,43,19,67 then 11a/11b); key results: exact quadratic fit at d=43: only Nspin3@1 needed; exact affine at d=11,67: P2+qb1+Nspin3@1+Nspin3@2+Rs3@1+R2_3 (identical)
