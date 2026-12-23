@@ -11,3 +11,6 @@
 2026-12-23T02:42:30Z Inert259B.lean rewritten (lift16/base16/affine16/three_base16), passes leancheck 600MB. Next: leancheck 256K & Data, then Inert259Tame.lean.
 2026-12-23T02:45:15Z Inert259B passes. Writing Inert259Tame.lean: Gamma as Nat 8k+a, particular solutions b1°=ua*ub*C(a), b2°=C(z); completeness via hom_form (delta determined by generators); big checks via bitmask tables + decide +kernel. Test with #eval first.
 2026-12-23T02:48:32Z Tame: defs + chk/chkQ/cocQ/solQ written; timing decide +kernel for q=3 in work/mut/tame_t.lean; then hom_form, cocycle_shift, tame_all
+2026-12-23T02:56:47Z Inert259Tame.lean: all lemmas + tame_all pass with heavy decides sorried; running full check (bg, ~6min) -> work/tame_full.log
+2026-12-23T02:57:46Z Wrote Inert261B.lean draft (bordered matrix count identity: #kerB = #kerPhiT * #radN(C), finite by bitmask). Tame full check running in bg; waiting before running 261 test (leancheck caps sum of lean procs).
+2026-12-23T03:01:16Z Inert259Tame.lean FULL check passes (exit 0, peak 3257MB, tame_all proven). Next: 261 test, then #print axioms, mutants, docs, pages, ThetaLaws.lean imports, report.

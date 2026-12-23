@@ -144,6 +144,18 @@ def solQ (q : Nat) : Bool :=
 
 set_option maxRecDepth 100000
 
+theorem sol_1 : solQ 1 = true := by sorry
+theorem sol_3 : solQ 3 = true := by sorry
+theorem sol_5 : solQ 5 = true := by sorry
+theorem sol_7 : solQ 7 = true := by sorry
+theorem coc_1 : cocQ 1 = true := by sorry
+theorem coc_3 : cocQ 3 = true := by sorry
+theorem coc_5 : cocQ 5 = true := by sorry
+theorem coc_7 : cocQ 7 = true := by sorry
+theorem chk_1 : chkQ 1 = true := by sorry
+theorem chk_3 : chkQ 3 = true := by sorry
+theorem chk_5 : chkQ 5 = true := by sorry
+theorem chk_7 : chkQ 7 = true := by sorry
 
 /-! ## Every solution is a particular one plus a character -/
 
@@ -265,6 +277,13 @@ theorem hom_even (q : Nat) (δ : Nat → Nat)
 
 /-! ## The theorem -/
 
+theorem shift_core (x1 x2 x3 x4 z a b y1 y2 y3 y4 y5 y6 : Nat) (la : a < 2) (lb : b < 2)
+    (hga : z = (a + b) % 2) (hb : (y3 + y1 + y5) % 2 = (y4 + y2 + y6) % 2)
+    (e : ((b * y2 + x1) % 2 + (z * y2 + x2) % 2 + (a * y6 + x3) % 2 + (a * y4 + x4) % 2) % 2 = 0) :
+    ((b * y1 + x1) % 2 + (z * y1 + x2) % 2 + (a * y5 + x3) % 2 + (a * y3 + x4) % 2) % 2 = 0 := by
+  rcases (by omega : a = 0 ∨ a = 1) with rfl | rfl <;> rcases (by omega : b = 0 ∨ b = 1) with rfl | rfl <;>
+    simp at hga <;> subst hga <;> simp only [Nat.zero_mul, Nat.one_mul] at e ⊢ <;> omega
+
 theorem cocycle_shift (q : Nat) (c c' : Cls) (B B0 : Nat → Nat)
     (hB : ∀ g, g < 32 → ∀ h, h < 32 → (B g + B h + B (mul q g h)) % 2 = (B0 g + B0 h + B0 (mul q g h)) % 2)
     (h0 : cocyD q (ffun q c c' B0) = true) : cocyD q (ffun q c c' B) = true := by
@@ -289,7 +308,135 @@ theorem cocycle_shift (q : Nat) (c c' : Cls) (B B0 : Nat → Nat)
   generalize B0 h = y4 at hb e ⊢
   generalize B (mul q h k) = y5 at hb e ⊢
   generalize B0 (mul q h k) = y6 at hb e ⊢
-  rcases (by omega : a = 0 ∨ a = 1) with rfl | rfl <;> rcases (by omega : b = 0 ∨ b = 1) with rfl | rfl <;>
-    simp only [Nat.zero_mul, Nat.one_mul] at e ⊢ <;> omega
+  exact shift_core x1 x2 x3 x4 z a b y1 y2 y3 y4 y5 y6 la lb hga hb e
+
+theorem sol_get {q : Nat} (h : solQ q = true) {case u : Nat} (hc : case < 3) (hu : u < 2) {g : Nat} (hg : g < 32)
+    {h' : Nat} (hh : h' < 32) :
+    (sol1 case u g + sol1 case u h' + sol1 case u (mul q g h')) % 2 =
+        y1 (pair case u).1 g * y1 (pair case u).2 h' % 2 ∧
+      (ga g % 2 = 0 → ga h' % 2 = 0 →
+        (sol2 case u g + sol2 case u h' + sol2 case u (mul q g h')) % 2 =
+          y2 (pair case u).1 g * y2 (pair case u).2 h' % 2) := by
+  simp only [solQ, allUpTo_iff, Bool.and_eq_true, beq_iff_eq, Bool.or_eq_true, bne_iff_ne, ne_eq] at h
+  have := h case hc u hu g hg h' hh
+  obtain ⟨⟨⟨-, -⟩, e1⟩, e2⟩ := this
+  refine ⟨e1, fun a b => ?_⟩
+  rcases e2 with (e2 | e2) | e2
+  · exact absurd a e2
+  · exact absurd b e2
+  · exact e2
+
+theorem chk_get {q : Nat} (h : chkQ q = true) {case u d1t d1p d2t d2p : Nat} (hc : case < 3) (hu : u < 2)
+    (a : d1t < 2) (b : d1p < 2) (c : d2t < 2) (d : d2p < 2) :
+    chkDb q case u d1t d1p d2t d2p = true ∧ chkWord q q case u d1t d1p d2t d2p = true := by
+  simp only [chkQ, allUpTo_iff, Bool.and_eq_true] at h
+  exact h case hc u hu d1t a d1p b d2t c d2p d
+
+theorem coc_get {q : Nat} (h : cocQ q = true) {case u : Nat} (hc : case < 3) (hu : u < 2) :
+    cocyD q (ffun q (pair case u).1 (pair case u).2
+      (bfun q (w1 (b1p case u 0 0)) (w2 (b2p case u 0 0)))) = true := by
+  simp only [cocQ, allUpTo_iff] at h
+  exact h case hc u hu
+
+theorem db_get {q case u d1t d1p d2t d2p : Nat} (h : chkDb q case u d1t d1p d2t d2p = true) {g h' : Nat}
+    (hg : g < 32) (hh : h' < 32) :
+    (bfun q (w1 (b1p case u d1t d1p)) (w2 (b2p case u d2t d2p)) g +
+        bfun q (w1 (b1p case u d1t d1p)) (w2 (b2p case u d2t d2p)) h' +
+        bfun q (w1 (b1p case u d1t d1p)) (w2 (b2p case u d2t d2p)) (mul q g h')) % 2 =
+      dot (xi q (pair case u).1 g) (perm g (xi q (pair case u).2 h')) := by
+  simp only [chkDb, allUpTo_iff, beq_iff_eq] at h
+  exact h g hg h' hh
+
+theorem sol_small : ∀ case, case < 3 → ∀ u, u < 2 →
+    sol1 case u 8 = 0 ∧ sol1 case u 1 = 0 ∧ sol2 case u 8 = 0 ∧ sol2 case u 2 = 0 := by decide
+
+theorem pm (a d x : Nat) : (x + a * (d % 2)) % 2 = (x + a * d) % 2 := by
+  simp [Nat.add_mod, Nat.mul_mod]
+
+theorem pm' (a d : Nat) : a * (d % 2) % 2 = a * d % 2 := by
+  have := pm a d 0
+  simpa only [Nat.zero_add] using this
+
+/-- Proposition C, case B2: at `q mod 8 = 1, 3, 5, 7` and in each of the cases A, B1, B2 (`case = 0, 1, 2`) at `u = 0, 1`, for
+every `b₁, b₂` with `db₁ = y₁ ∪ y₁'` on `Γ` and `db₂ = y₂ ∪ y₂'` on `H`, the cochain `b = Cor(b₁ + b₂)` gives a 2-cocycle `M*`,
+the relation word is trivial in `Γ` and its central bit is `ε = b₁(t) + τ` -/
+theorem tame_all {q case u : Nat} (hq : q = 1 ∨ q = 3 ∨ q = 5 ∨ q = 7) (hc : case < 3) (hu : u < 2)
+    (B1 B2 : Nat → Nat)
+    (h1 : ∀ g, g < 32 → ∀ h, h < 32 →
+      (B1 g + B1 h + B1 (mul q g h)) % 2 = y1 (pair case u).1 g * y1 (pair case u).2 h % 2)
+    (h2 : ∀ g, g < 32 → ∀ h, h < 32 → ga g % 2 = 0 → ga h % 2 = 0 →
+      (B2 g + B2 h + B2 (mul q g h)) % 2 = y2 (pair case u).1 g * y2 (pair case u).2 h % 2) :
+    cocyD q (ffun q (pair case u).1 (pair case u).2 (bfun q (w1 B1) (w2 B2))) = true ∧
+      (word q q (ffun q (pair case u).1 (pair case u).2 (bfun q (w1 B1) (w2 B2)))).1 = 0 ∧
+      (word q q (ffun q (pair case u).1 (pair case u).2 (bfun q (w1 B1) (w2 B2)))).2 = (B1 8 + tau case u) % 2 := by
+  have hS : solQ q = true := by
+    rcases hq with rfl | rfl | rfl | rfl
+    · exact sol_1
+    · exact sol_3
+    · exact sol_5
+    · exact sol_7
+  have hC : cocQ q = true := by
+    rcases hq with rfl | rfl | rfl | rfl
+    · exact coc_1
+    · exact coc_3
+    · exact coc_5
+    · exact coc_7
+  have hK : chkQ q = true := by
+    rcases hq with rfl | rfl | rfl | rfl
+    · exact chk_1
+    · exact chk_3
+    · exact chk_5
+    · exact chk_7
+  have hd1 : ∀ g, g < 32 → ∀ h, h < 32 →
+      ((B1 g + sol1 case u g) % 2 + (B1 h + sol1 case u h) % 2 + (B1 (mul q g h) + sol1 case u (mul q g h)) % 2) % 2 = 0 := by
+    intro g hg h hh
+    have a := h1 g hg h hh
+    have b := (sol_get hS hc hu hg hh).1
+    generalize y1 (pair case u).1 g * y1 (pair case u).2 h % 2 = R at a b
+    omega
+  have hd2 : ∀ g, g < 32 → ∀ h, h < 32 → ga g % 2 = 0 → ga h % 2 = 0 →
+      ((B2 g + sol2 case u g) % 2 + (B2 h + sol2 case u h) % 2 + (B2 (mul q g h) + sol2 case u (mul q g h)) % 2) % 2 = 0 := by
+    intro g hg h hh e1 e2
+    have a := h2 g hg h hh e1 e2
+    have b := (sol_get hS hc hu hg hh).2 e1 e2
+    generalize y2 (pair case u).1 g * y2 (pair case u).2 h % 2 = R at a b
+    omega
+  have F1 := hom_all q (fun x => (B1 x + sol1 case u x) % 2) hd1
+  have F2 := hom_even q (fun x => (B2 x + sol2 case u x) % 2) hd2
+  obtain ⟨s8, s1, t8, t2⟩ := sol_small case hc u hu
+  have E1 : w1 B1 = w1 (b1p case u (B1 8 % 2) (B1 1 % 2)) := by
+    funext g
+    have hm : g % 32 < 32 := Nat.mod_lt _ (by decide)
+    have f := F1 (g % 32) hm
+    simp only [s8, s1, Nat.add_zero] at f
+    have p1 := pm' (gk (g % 32)) (B1 8)
+    have p2 := pm' (ga (g % 32)) (B1 1)
+    simp only [w1, b1p]
+    omega
+  have E2 : w2 B2 = w2 (b2p case u (B2 8 % 2) (B2 2 % 2)) := by
+    funext g
+    have hm : g % 32 < 32 := Nat.mod_lt _ (by decide)
+    have hga : ga (g % 32) = ga g := by simp only [ga]; omega
+    simp only [w2, b2p, hga]
+    by_cases he : ga g % 2 = 0
+    · have f := F2 (g % 32) hm (by rw [hga]; exact he)
+      simp only [t8, t2, Nat.add_zero] at f
+      have p1 := pm' (gk (g % 32)) (B2 8)
+      have p2 := pm' (ga (g % 32) / 2) (B2 2)
+      rw [hga] at f p2
+      simp only [he, if_true]
+      omega
+    · simp [he]
+  rw [E1, E2]
+  have dP := chk_get hK hc hu (Nat.mod_lt (B1 8) (by decide)) (Nat.mod_lt (B1 1) (by decide))
+    (Nat.mod_lt (B2 8) (by decide)) (Nat.mod_lt (B2 2) (by decide))
+  have dZ := chk_get hK hc hu (by decide : 0 < 2) (by decide : 0 < 2) (by decide : 0 < 2) (by decide : 0 < 2)
+  refine ⟨cocycle_shift q _ _ _ _ (fun g hg h hh => ?_) (coc_get hC hc hu), ?_⟩
+  · rw [db_get dP.1 hg hh, db_get dZ.1 hg hh]
+  · have := dP.2
+    simp only [chkWord, Bool.and_eq_true, beq_iff_eq] at this
+    refine ⟨this.1, ?_⟩
+    rw [this.2]
+    omega
 
 end ThetaLaws.Ternary.Inert259Tame
