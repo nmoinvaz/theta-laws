@@ -14,7 +14,8 @@ acting on `{0, 1, 2}`, `V = 𝔽₂³` and `e` the dot product.
 `qf (ξ + dv) = qf ξ + β` with `β(g) = e(ξ(g), gv + v) + e(v, gv)` of the page, which is the `β` of Lemma G (`q_shift`,
 `pageBeta_eq`). With `M'' = ψ ∪ b'' + c ∪ ξ` (`Mpp`), `dM'' = 0` (`dMpp`), and under the change of representatives of
 Lemma G (`ξ ↦ ξ + dv`, `c ↦ c + κ`, `b'' ↦ b'' + β`), `M''` moves by `d(c ∪ v)` (`Mpp_tilde`). Where `ξ = 0` on a set
-containing `h`, `M''(g, h) = 0` (`Mpp_zero`). Where `ξ' = ξ`, `M = M'' + ψ ∪ b̃` with `b̃ = b + b''` (`M_split`), and
+containing `h`, `M''(g, h) = 0` (`Mpp_zero`); where `ψ = 0` on `G_v`, `M'' = c ∪ ξ` there and `b''` does not enter
+(`Mpp_psi_zero`, `hpsi_of_cup`). Where `ξ' = ξ`, `M = M'' + ψ ∪ b̃` with `b̃ = b + b''` (`M_split`), and
 `ψ ∪ b̃` is a cocycle on a set where `b̃` is a character (`dT_cup_char`).
 
 **The assembly.** `places_eps` works mod 2 over a finite list of places `U` as `InertBaseSum.lean`: from reciprocity for
@@ -197,6 +198,12 @@ theorem Mpp_zero (ψ : G → Bool) (c ξ : G → V) (g h : G) (hh : ξ h = zeroV
   generalize ψ g = p
   revert p; decide
 
+/-- where `ψ(g) = 0`, `M''(g, h) = (c ∪ ξ)(g, h)`: `b''` does not enter -/
+theorem Mpp_psi_zero (ψ : G → Bool) (c ξ : G → V) (g h : G) (hg : ψ g = false) :
+    Mpp ψ c ξ g h = cup11 c ξ g h := by
+  unfold Mpp Mstar cupPsiS
+  rw [hg, Bool.false_and, Bool.false_xor]
+
 /-- where `ξ' = ξ`: `M = M'' + ψ ∪ b̃` with `b̃ = b + b''` -/
 theorem M_split (ψ : G → Bool) (b : G → Bool) (c ξ ξ' : G → V) (g h : G) (hh : ξ' h = ξ h) :
     Mstar ψ b c ξ' g h = xor (Mpp ψ c ξ g h) (cupPsiS ψ (fun z => xor (b z) (bpp ξ z)) g h) := by
@@ -306,6 +313,14 @@ theorem Loc.inv_zero {G : Type} [Grp G] {U : List Pl} (L : Loc G U) (v : Pl) :
   change L.inv (fun _ _ => false) v = xor (L.inv (fun _ _ => false) v) (L.inv (fun _ _ => false) v) at h
   generalize L.inv (fun _ _ => false) v = x at h ⊢
   revert x; decide
+
+/-- `T_v(D) + T_v(D₀) = inv_v(c ∪ ξ)` where `ψ = 0` on `G_v` is the same as the same equation for `M''`: `b''` does not
+enter -/
+theorem hpsi_of_cup {G : Type} [Grp G] [Act G] {U : List Pl} (L : Loc G U) (ψ : G → Bool) (c ξ : G → V)
+    (v : Pl) (hψ0 : ∀ g, L.dec v g = true → ψ g = false) {t : Bool}
+    (ht : t = L.inv (fun g h => cup11 c ξ g h) v) : t = L.inv (Mpp ψ c ξ) v := by
+  rw [ht]
+  exact L.loc _ _ v (fun g h hg _ => (Mpp_psi_zero ψ c ξ g h (hψ0 g hg)).symm)
 
 end Places
 
@@ -769,6 +784,7 @@ end ThetaLaws.Ternary.InertBaseEps
 #print axioms ThetaLaws.Ternary.InertBaseEps.Mpp_tilde
 #print axioms ThetaLaws.Ternary.InertBaseEps.dMpp
 #print axioms ThetaLaws.Ternary.InertBaseEps.places_eps
+#print axioms ThetaLaws.Ternary.InertBaseEps.hpsi_of_cup
 #print axioms ThetaLaws.Ternary.InertBaseEps.prop5_inv
 #print axioms ThetaLaws.Ternary.InertBaseEps.prop5
 #print axioms ThetaLaws.Ternary.InertBaseEps.model_eps

@@ -8,3 +8,5 @@
 - 10:42 UTC: InertBaseEps.lean: qform, d_qxi, q_shift, Mpp_tilde, places_eps, Loc, prop5, b1_B2_noeps compile (509 MB). Next: models (Z/4 x Z/2), mutants, axioms prints.
 - 10:45 UTC: InertBaseEps.lean complete and passing (558 MB, ~4 s): prop5, model (Z/4xZ/2), 7 place mutants, 6 cochain mutants. Next: item 3 (InertBaseHalvesBoth.lean), then docs.
 - 10:50 UTC: InertBaseBoth.lean (item 3) passes, 524 MB. Items 1-3 Lean done. Next: docs rows, md sections, ThetaLaws.lean imports; then stretch item 4.
+- 10:52 UTC: docs done: lean-ternary.md 3 rows (813 math), inert-base-2.md ## Lean (208), inert-base.md 3 bullets (1067), ThetaLaws.lean imports. Next: stretch item 4 ((257) Step 5), then report.
+- 10:56 UTC: stretch Inert257Frob.lean passes (572 MB): V x| S3 = S4, parity, rank_frob, corollary, models, mutants. docs row added; Inert257.lean docstring edited (Step 5 pointer). Next: rebuild Inert257 + dependents, final checks of all 5 files with times, REPORT.

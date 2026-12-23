@@ -28,9 +28,13 @@ import ThetaLaws.Ternary.Inert261Row
 import ThetaLaws.Ternary.InertBaseG
 import ThetaLaws.Ternary.InertBaseSum
 import ThetaLaws.Ternary.InertBaseCochain
+import ThetaLaws.Ternary.InertBaseEps
+import ThetaLaws.Ternary.InertBaseQ
+import ThetaLaws.Ternary.InertBaseBoth
 import ThetaLaws.Ternary.Inert257Dim
 import ThetaLaws.Ternary.Inert257
 import ThetaLaws.Ternary.Inert257Join
+import ThetaLaws.Ternary.Inert257Frob
 import ThetaLaws.Ternary.Inert258
 import ThetaLaws.Ternary.InertBaseHalves
 import ThetaLaws.Ternary.Inert254
