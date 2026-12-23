@@ -152,8 +152,8 @@ Where $`(-m/d) = 1`$, $`d`$ splits in $`\mathbb Q(\sqrt{-m})`$ and the Heegner p
 
 for one of the two generators $`P`$ of $`E(\mathbb Q)`$. At $`d = 11`$, $`y_{-m} = (S_+(7m)/2) \cdot (4, 5)`$: the Heegner point is one weighted count times $`(4, 5)`$.
 
-- [Gross, Kohnen and Zagier](https://doi.org/10.1007/BF01458081) (Theorem C) show that, at $`(m, 2N) = 1`$, the $`y_{-m}`$ are the coefficients of a Jacobi form of index $`N`$ times one point. (191) gives those coefficients as the weighted counts, so the sign of $`S_+(7m)`$ is the side of $`y_{-m}`$. The squares are (190), by Gross and Zagier.
-- (191) holds at $`4 \mid m`$ as well, outside Theorem C, and at $`m`$ that are not fundamental, where the forms that are not primitive are needed. The point lies in $`\mathbb Z P`$, with no torsion, and $`-\beta`$ gives the same point.
+- [Gross, Kohnen and Zagier](https://doi.org/10.1007/BF01458081) (Theorem C) show that, at $`(m, 2N) = 1`$, the $`y_{-m}`$ are the coefficients of a Jacobi form of index $`N`$ times one point. (191) gives those coefficients as the weighted counts, so the sign of $`S_+(7m)`$ is the side of $`y_{-m}`$. The squares are (190), by Gross and Zagier. [inert-191.md](../proofs/inert-191.md) proves (191) this way at $`d = 11`$ and 19 for every odd $`m`$, and at 43 and 67 up to one sign.
+- (191) holds at $`4 \mid m`$ as well, outside Theorem C. At $`m`$ that are not fundamental the forms that are not primitive are needed, as in the divisors of Gross, Kohnen and Zagier (p. 542), who extend Theorem C to them at odd $`m`$ (p. 558). The point lies in $`\mathbb Z P`$, with no torsion, and $`-\beta`$ gives the same point.
 - At $`(-m/d) = -1`$ there is no Heegner point on $`X_0(d^2)`$. [Kohen and Sirolli](https://arxiv.org/abs/1905.05048) encode the points of non-split Cartan curves there in a Jacobi form of weight 6.
 - [inert_heegner.py](../laws/inert_heegner.py) checks (191) at 226, 141, 145, 148 and 150 values of $`m`$ at $`d = 11`$, 19, 43, 67 and 163, to $`m = 1000`$ at $`d = 11`$ and 600 elsewhere, 311 of them not fundamental. No source found gives the Heegner points of these curves as counts.
 

@@ -1,0 +1,87 @@
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_191_proof.py --step hyp
+d = 11: conductor 121, j = -32768 (CM by Q(√−11)), E(Q) torsion free, root number -1, analytic rank 1 with L'(E,1) = 0.862372, P = [4, 5], height 0.089785
+  newform of E in S₂(Γ0(121)): Atkin–Lehner eigenvalue of w_N is 1, sign of the functional equation is −w = -1: f ∈ S₂(Γ0*(121))
+  Heegner forms of the script of (191): h(−m) primitive forms with N | A, B ≡ β (2N) at 38 odd fundamental m < 400, 252 forms in all, with weight 1/3 at D = −3 (GKZ p. 499)
+  weights of the script, summed over f² | m with the weights 1/3, 1/2 at the discriminants −3, −4: the Hurwitz class number H(m), the degree of P_(D,r) (GKZ p. 542), at 45 odd m < 400
+  periods: φ(γτ) − φ(τ) lies in the period lattice of E to 4e-64 at three γ ∈ Γ0(121) (Manin constant 1 on this test)
+  [hyp: 0 s, peak memory 117 MB]
+d = 19: conductor 361, j = -884736 (CM by Q(√−19)), E(Q) torsion free, root number -1, analytic rank 1 with L'(E,1) = 1.519424, P = [0, 9], height 0.181292
+  newform of E in S₂(Γ0(361)): Atkin–Lehner eigenvalue of w_N is 1, sign of the functional equation is −w = -1: f ∈ S₂(Γ0*(361))
+  Heegner forms of the script of (191): h(−m) primitive forms with N | A, B ≡ β (2N) at 39 odd fundamental m < 400, 249 forms in all, with weight 1/3 at D = −3 (GKZ p. 499)
+  weights of the script, summed over f² | m with the weights 1/3, 1/2 at the discriminants −3, −4: the Hurwitz class number H(m), the degree of P_(D,r) (GKZ p. 542), at 47 odd m < 400
+  periods: φ(γτ) − φ(τ) lies in the period lattice of E to 1e-63 at three γ ∈ Γ0(361) (Manin constant 1 on this test)
+  [hyp: 0 s, peak memory 146 MB]
+d = 43: conductor 1849, j = -884736000 (CM by Q(√−43)), E(Q) torsion free, root number -1, analytic rank 1 with L'(E,1) = 2.459461, P = [17, 0], height 0.425433
+  newform of E in S₂(Γ0(1849)): Atkin–Lehner eigenvalue of w_N is 1, sign of the functional equation is −w = -1: f ∈ S₂(Γ0*(1849))
+  Heegner forms of the script of (191): h(−m) primitive forms with N | A, B ≡ β (2N) at 39 odd fundamental m < 400, 263 forms in all, with weight 1/3 at D = −3 (GKZ p. 499)
+  weights of the script, summed over f² | m with the weights 1/3, 1/2 at the discriminants −3, −4: the Hurwitz class number H(m), the degree of P_(D,r) (GKZ p. 542), at 49 odd m < 400
+  periods: φ(γτ) − φ(τ) lies in the period lattice of E to 4e-63 at three γ ∈ Γ0(1849) (Manin constant 1 on this test)
+  [hyp: 15 s, peak memory 235 MB]
+d = 67: conductor 4489, j = -147197952000 (CM by Q(√−67)), E(Q) torsion free, root number -1, analytic rank 1 with L'(E,1) = 2.899589, P = [201/4, 63/8], height 0.687490
+  Heegner forms of the script of (191): h(−m) primitive forms with N | A, B ≡ β (2N) at 37 odd fundamental m < 400, 228 forms in all, with weight 1/3 at D = −3 (GKZ p. 499)
+  weights of the script, summed over f² | m with the weights 1/3, 1/2 at the discriminants −3, −4: the Hurwitz class number H(m), the degree of P_(D,r) (GKZ p. 542), at 49 odd m < 400
+  periods: φ(γτ) − φ(τ) lies in the period lattice of E to 7e-63 at three γ ∈ Γ0(4489) (Manin constant 1 on this test)
+  [hyp: 1 s, peak memory 235 MB]
+d = 163: conductor 26569, j = -262537412640768000 (CM by Q(√−163)), E(Q) torsion free, root number -1, analytic rank 1 with L'(E,1) = 3.636936, P = [850, 68], height 2.291280
+  Heegner forms of the script of (191): h(−m) primitive forms with N | A, B ≡ β (2N) at 34 odd fundamental m < 400, 218 forms in all, with weight 1/3 at D = −3 (GKZ p. 499)
+  weights of the script, summed over f² | m with the weights 1/3, 1/2 at the discriminants −3, −4: the Hurwitz class number H(m), the degree of P_(D,r) (GKZ p. 542), at 47 odd m < 400
+  periods: φ(γτ) − φ(τ) lies in the period lattice of E to 3e-62 at three γ ∈ Γ0(26569) (Manin constant 1 on this test)
+  [hyp: 7 s, peak memory 235 MB]
+
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_191_proof.py --step char
+ϑ(γw, z/(cw+δ)) = v_θ(γ) (cw+δ)^(1/2) e(c z²/(4(cw+δ))) ϑ(w, z) at 40 random γ ∈ Γ0(4): relative error 1.3e-13; control, e(−c z²/…): least error 0.01
+θ_μ(−1/τ, z/τ) = (τ/2Ni)^(1/2) e(N z²/τ) Σ_ν e(−μν/2N) θ_ν(τ, z) at N = 3, 5, 9: relative error 2.6e-10; control, e(+μν/2N): least error 0.84; v_θ⁴ = 1 at the 40 γ above (largest error in the first line)
+  E_{4,1}|V_1: H(γτ) / ((cτ+δ)^(7/2) H(τ)) = v_θ(γ)⁻¹ at γ ∈ Γ0(4) with δ = 1, 5, 7, …: largest error 3.2e-15; control v_θ(γ): largest error 2.00
+  E_{4,1}|V_9: H(γτ) / ((cτ+δ)^(7/2) H(τ)) = v_θ(γ)⁻¹ at γ ∈ Γ0(36) with δ = 1, 5, 7, …: largest error 2.4e-13; control v_θ(γ): largest error 2.00
+  E_{4,1}|V_2: H(γτ) / ((cτ+δ)^(7/2) H(τ)) = v_θ(γ)⁻¹ at γ ∈ Γ0(8) with δ = 1, 5, 7, …: largest error 6.7e-15; control v_θ(γ): largest error 2.00
+  E_{4,1}|V_3: H(γτ) / ((cτ+δ)^(7/2) H(τ)) = v_θ(γ)⁻¹ at γ ∈ Γ0(12) with δ = 1, 5, 7, …: largest error 8.9e-14; control v_θ(γ): largest error 2.00
+  Hecke relation c(ℓ²D) + (D/ℓ) ℓ^(k−2) c(D) + ℓ^(2k−3) c(D/ℓ²) = (1 + ℓ^5) c(D) for E_{4,1} (k = 4), ℓ = 2, 3, 5 and −400 < D < 0: 0 failures
+  [char: 7 s, peak memory 45 MB]
+
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_191_proof.py --step space --d 11 19 --top 1500
+d = 11: dim S_3/2(Γ0(484)) = 20; T(p²) = a_p(E) at p in [3, 5]: dimension 4
+  plus, (−m/d) ≠ −1 (d | m allowed): dimension 1, coefficients checked at 1 ≤ m ≤ 1500
+  plus, (−m/d) = 1 only: dimension 1, coefficients checked at 1 ≤ m ≤ 1500
+  plus, (−m/d) = −1 only: dimension 1, coefficients checked at 1 ≤ m ≤ 1500
+  plus, no class condition: dimension 2, coefficients checked at 1 ≤ m ≤ 1500
+  no plus, (−m/d) ≠ −1: dimension 2, coefficients checked at 1 ≤ m ≤ 1500
+  the form of W is 1 × g₊ of inert_weighted.py at all m ≤ 1500: True
+  g₊(4m) = +g₊(m) at m ≡ 3 mod 8 and −g₊(m) at m ≡ 7 mod 8 at all 32 odd m ≤ 375 with g₊(m) ≠ 0: True, so g₊|U(4), a form of V in the class (−m/d) ≠ −1, has the other sign on the odd m of 7 mod 8 and is not in the plus space
+  g₊, g₋, g₊|U(4), g₋|U(4) lie in V and have rank 4 on m ≤ 375, and dim V = 4: V is their span: True
+  [space: 42 s, peak memory 206 MB]
+d = 19: dim S_3/2(Γ0(1444)) = 72; T(p²) = a_p(E) at p in [3, 5]: dimension 4
+  plus, (−m/d) ≠ −1 (d | m allowed): dimension 1, coefficients checked at 1 ≤ m ≤ 1500
+  plus, (−m/d) = 1 only: dimension 1, coefficients checked at 1 ≤ m ≤ 1500
+  plus, (−m/d) = −1 only: dimension 1, coefficients checked at 1 ≤ m ≤ 1500
+  plus, no class condition: dimension 2, coefficients checked at 1 ≤ m ≤ 1500
+  no plus, (−m/d) ≠ −1: dimension 2, coefficients checked at 1 ≤ m ≤ 1500
+  the form of W is 1 × g₊ of inert_weighted.py at all m ≤ 1500: True
+  g₊(4m) = +g₊(m) at m ≡ 3 mod 8 and −g₊(m) at m ≡ 7 mod 8 at all 35 odd m ≤ 375 with g₊(m) ≠ 0: True, so g₊|U(4), a form of V in the class (−m/d) ≠ −1, has the other sign on the odd m of 7 mod 8 and is not in the plus space
+  g₊, g₋, g₊|U(4), g₋|U(4) lie in V and have rank 4 on m ≤ 375, and dim V = 4: V is their span: True
+  [space: 773 s, peak memory 1049 MB]
+
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_191_proof.py --step data --d 11 19
+d = 11, P = [4, 5]: odd m ≤ 800 with d ∤ m and (−m/11) = 1: 91, 13 not fundamental
+  m ≡ 3 mod 8: 45 values, y/g₊ = -2, y = 0 exactly where g₊ = 0: True, zero at 10; least m with g₊ ≠ 0: m = 35, y = -2 P, g₊ = 1
+  m ≡ 7 mod 8: 46 values, y/g₊ = -2, y = 0 exactly where g₊ = 0: True, zero at 11; least m with g₊ ≠ 0: m = 7, y = 2 P, g₊ = -1
+  control, g₊ with the sign of m mod 8 (the pattern of g₊|U(4)): y = -2·(±g₊) P at 35 of the 70 nonzero values
+  [data: 4 s, peak memory 107 MB]
+d = 19, P = [0, 9]: odd m ≤ 500 with d ∤ m and (−m/19) = 1: 58, 9 not fundamental
+  m ≡ 3 mod 8: 29 values, y/g₊ = -2, y = 0 exactly where g₊ = 0: True, zero at 6; least m with g₊ ≠ 0: m = 3, y = 2 P, g₊ = -1
+  m ≡ 7 mod 8: 29 values, y/g₊ = -2, y = 0 exactly where g₊ = 0: True, zero at 6; least m with g₊ ≠ 0: m = 15, y = 2 P, g₊ = -1
+  control, g₊ with the sign of m mod 8 (the pattern of g₊|U(4)): y = -2·(±g₊) P at 23 of the 46 nonzero values
+  [data: 5 s, peak memory 144 MB]
+
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_191_proof.py --step data --d 43
+d = 43, P = [17, 0]: odd m ≤ 600 with d ∤ m and (−m/43) = 1: 73, 15 not fundamental
+  m ≡ 3 mod 8: 39 values, y/g₊ = 2, y = 0 exactly where g₊ = 0: True, zero at 4; least m with g₊ ≠ 0: m = 3, y = 2 P, g₊ = 1
+  m ≡ 7 mod 8: 34 values, y/g₊ = 2, y = 0 exactly where g₊ = 0: True, zero at 4; least m with g₊ ≠ 0: m = 7, y = -2 P, g₊ = -1
+  control, g₊ with the sign of m mod 8 (the pattern of g₊|U(4)): y = 2·(±g₊) P at 35 of the 65 nonzero values
+  [data: 224 s, peak memory 1379 MB]
+
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_191_proof.py --step data --d 67
+d = 67, P = [201/4, 63/8]: odd m ≤ 600 with d ∤ m and (−m/67) = 1: 74, 16 not fundamental
+  m ≡ 3 mod 8: 38 values, y/g₊ = -2, y = 0 exactly where g₊ = 0: True, zero at 4; least m with g₊ ≠ 0: m = 3, y = -2 P, g₊ = 1
+  m ≡ 7 mod 8: 36 values, y/g₊ = -2, y = 0 exactly where g₊ = 0: True, zero at 5; least m with g₊ ≠ 0: m = 7, y = -2 P, g₊ = 1
+  control, g₊ with the sign of m mod 8 (the pattern of g₊|U(4)): y = -2·(±g₊) P at 34 of the 65 nonzero values
+  [data: 256 s, peak memory 980 MB]

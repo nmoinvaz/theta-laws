@@ -297,6 +297,14 @@ uv run -q --with numpy --with sympy --with cypari2 python laws/inert_190_proof.p
 { uv run -q --with numpy --with sympy --with cypari2 python laws/inert_190_proof.py --d 163 --step hecke; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_190_proof.py --d 163 --step classes; } 2>&1 | grep -v "Warn\|stack" > results/inert_190_proof_163.txt
 uv run -q --with numpy --with sympy --with cypari2 python laws/inert_190_proof.py --step symbols 2>&1 | grep -v "Warn\|stack" > results/inert_190_proof_symbols.txt
 uv run -q --with numpy --with sympy --with cypari2 python laws/inert_190_proof.py --step u4 2>&1 | grep -v "Warn\|stack" > results/inert_190_proof_u4.txt
+{
+  echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_191_proof.py --step hyp"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_191_proof.py --step hyp 2>&1 | grep -v "Warn\|stack"
+  echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_191_proof.py --step char"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_191_proof.py --step char 2>&1 | grep -v "Warn\|stack"
+  echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_191_proof.py --step space --d 11 19 --top 1500"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_191_proof.py --step space --d 11 19 --top 1500 2>&1 | grep -v "Warn\|stack"
+  echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_191_proof.py --step data --d 11 19"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_191_proof.py --step data --d 11 19 2>&1 | grep -v "Warn\|stack"
+  echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_191_proof.py --step data --d 43"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_191_proof.py --step data --d 43 2>&1 | grep -v "Warn\|stack"
+  echo "## uv run --with numpy --with sympy --with cypari2 python laws/inert_191_proof.py --step data --d 67"; uv run -q --with numpy --with sympy --with cypari2 python laws/inert_191_proof.py --step data --d 67 2>&1 | grep -v "Warn\|stack"
+} > results/inert_191_proof.txt
 uv run -q --with numpy --with sympy --with cypari2 python laws/inert_190_level.py --d 11 2>&1 | grep -v "Warn\|stack" > results/inert_190_level_11.txt
 uv run -q --with numpy --with sympy --with cypari2 python laws/inert_190_level.py --d 19 2>&1 | grep -v "Warn\|stack" > results/inert_190_level_19.txt
 uv run -q --with numpy --with sympy --with cypari2 python laws/inert_190_level.py --d 43 2>&1 | grep -v "Warn\|stack" > results/inert_190_level_43.txt
