@@ -35,12 +35,14 @@ def e_info(pari, d, PE, q):
     return dict(n=n, a=a, ordexp=ordexp, cyclic=int(len(pari.ellgroup(Eq))) == 1 or (a < 2))
 
 
-def halves(pari, d, PE, q, E):
+def halves(pari, d, PE, q, E, kmul=1):
     """short model over F_q, the points R in E(F_q) with 2R = P_E, and the data to read their square roots"""
     c4, c6 = int(E[9]), int(E[10])
     A4, A6 = -27 * c4, -54 * c6
     b2 = E[5]
     Eq = pari.ellinit([A4 % q, A6 % q], q)
+    if kmul != 1:
+        PE = pari.ellmul(E, PE, kmul)
     x, y = PE[0], PE[1]
     a1, a3 = int(E[0]), int(E[2])
     X = 36 * x + 3 * b2
@@ -66,7 +68,7 @@ def halves(pari, d, PE, q, E):
         R2 = pari.ellmul(Eq, Rp, n // 2 ** a)
         in2 = len(pari.ellmul(Eq, R2, 2 ** (a - 1))) == 1
         out.append(dict(X=xx, Y=yy, in2E=int(in2)))
-    return dict(A4=A4, rX=rX, halves=out, a=a)
+    return dict(A4=A4, rX=rX, halves=out, a=a, X=X, den=den)
 
 
 def eps_of(pari, F, R, xi, prime, h, A4, rX, wl):
@@ -128,15 +130,23 @@ def run(a):
                     d1 = [p for p in prs if int(p[3]) == 1]
                     d2 = [p for p in prs if int(p[3]) == 2]
                     p2 = pari.idealprimedec(F, 2)
-                    hv = halves(pari, d, PE, q, en.E) if q > 3 else None
                     al_info = []
-                    if hv is not None:
-                        wsq = pari.lift(pari.Mod(tab[e][0], en.Lpol) / pari.Mod(xiE, en.Lpol))
+                    for kmul in (1, 3, 5, 7, 9):
+                        hv = halves(pari, d, PE, q, en.E, kmul) if q > 3 else None
+                        if hv is None:
+                            break
+                        xiP = pari.lift(pari.Mod(hv["den"] * (hv["X"] - pari("t")), en.Lpol))
+                        wsq = pari.lift(pari.Mod(tab[e][0], en.Lpol) / pari.Mod(xiP, en.Lpol))
                         wl = pari.lift(pari.nfroots(en.Lnf, pari("x") ** 2 - wsq)[0])
-                        for h in hv["halves"]:
-                            e1 = [eps_of(pari, F, fld["R"], tab[e][0], p, h, hv["A4"], hv["rX"], wl) for p in d1]
-                            e2 = [eps_of(pari, F, fld["R"], tab[e][0], p, h, hv["A4"], hv["rX"], wl) for p in d2]
-                            al_info.append(dict(in2E=h["in2E"], e1=e1, e2=e2))
+                        try:
+                            al_info = []
+                            for h in hv["halves"]:
+                                e1 = [eps_of(pari, F, fld["R"], tab[e][0], p, h, hv["A4"], hv["rX"], wl) for p in d1]
+                                e2 = [eps_of(pari, F, fld["R"], tab[e][0], p, h, hv["A4"], hv["rX"], wl) for p in d2]
+                                al_info.append(dict(in2E=h["in2E"], e1=e1, e2=e2, kmul=kmul))
+                            break
+                        except Exception as ex:  # noqa: BLE001
+                            al_info = [dict(error=str(ex)[:60], kmul=kmul)]
                     rec["halves"] = al_info
                     zq = None
                     if not tab[e][1][0]:

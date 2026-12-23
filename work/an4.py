@@ -4,6 +4,8 @@ tot=ok=0
 for r in recs:
     al=r["alphas"]
     if not al or not r.get("halves"): print(r["d"],r["q"],"skip"); continue
+    if any("error" in h for h in r["halves"]):
+        print(r["d"],r["q"],"DEGENERATE",r["halves"],"kappa",r["kappa"],r["ei"]); continue
     res=[]
     for h in r["halves"]:
         # aligned primes: index with eps=+1

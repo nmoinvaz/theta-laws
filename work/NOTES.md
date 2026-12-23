@@ -22,3 +22,7 @@
   NOTE: global norm z_D from rnfisnorm does NOT exist in general ((ξ,D)_w can be -1 at the two places over d, q) -> do not use Hasse.
   find_zD (digit BFS over uniformizer powers) in exp_b1.py gives local z with N z = D(1+O(w^9)).
 - Next: constant A for (256) (exp2.py): S(α)=ℓ_2+ℓ_∞+ℓ_q over the 64 α, check α-invariance, then offset vs κ.
+- 2026-12-23 06:40 UTC: KEY FINDING (d=19, q<=100, 7 pairs, both halves): kappa = S_aligned + [R_0 not in 2E(F_q)],
+  S = (-q,α)_{𝔓_2}(+[type B at 2: (α,z_{-q})]) + [α<0 at a real place] + (-q,α)_{𝔔_1} + (-q,α)_{𝔔_2},
+  𝔔_i = primes of F over 𝔮_i (deg 1, deg 2) selected by R_0 (R_0 in E(F_q), 2R_0=P_E): rho-bar_E = + rX*sbar, sbar=((X_R-t)^2-f'(t))/(2Y_R).
+  S is alpha-independent (64 α) -- consistent with reciprocity. exp3.py, an4.py. Next: all d, q<=1000; d!=19 has type B at 2.
