@@ -29,14 +29,14 @@ s(n) = \mathrm{rank}\Bigl(M + \sum_{p \mid n} N'_p\Bigr) \quad \text{for all } n
 
 **Proposition C.** $`b_{2+t} = a_{q_t} = [v_{\mathfrak Q}(\alpha) \text{ odd}] + \tau_t`$, for the $`\alpha`$ of the entry, $`\mathfrak Q`$ a prime of $`F_\xi`$ over the prime of degree 1 of $`L`$ over $`q_t`$, and $`\tau_t = 1`$ exactly where neither $`\xi`$ nor $`\xi'`$ is zero at $`q_t`$ and $`F_\xi`$ is inert at that prime. So three base matrices, at $`x = 0, e_1, e_2`$, fix all 32 $`M_c`$.
 
-**Law (262).** For every set $`T`$ of three primes inert in $`K`$ with $`r \ge 2`$ and (H6) below, and every $`D`$ of the family, $`s(D) = \mathrm{rank}(M_c + \sum_{p \mid n} N_p)`$ with $`M_c`$ affine in the five coordinates of the class, its coefficients at $`x_3, x_4, x_5`$ given by Proposition C. The remaining data are $`A`$ and $`b_1`$ for each entry. $`b_2`$ is local for a basis with $`\xi`$ trivial at 2, by [inert-local2.md](inert-local2.md).
+**Law (262).** For every set $`T`$ of three primes inert in $`K`$ with $`r \ge 2`$, and every $`D`$ of the family, $`s(D) = \mathrm{rank}(M_c + \sum_{p \mid n} N_p)`$ with $`M_c`$ affine in the five coordinates of the class, its coefficients at $`x_3, x_4, x_5`$ given by Proposition C. The remaining data are $`A`$ and $`b_1`$ for each entry. $`b_2`$ is local, by [inert-local2.md](inert-local2.md) with a basis trivial at 2 from [inert-h6.md](inert-h6.md).
 
 **Corollary (the central value).** Let $`E' = E^{(-m)}`$ with $`-m`$ in the family, $`\Omega`$ the real period of $`E`$, and $`s = s(m)`$.
 
 1. If $`s = r`$: $`E'`$ has rank 0, $`Ш(E')[2^\infty] \cong (\mathbb Z/2)^r`$, $`L(E', 1) \ne 0`$, and $`v_2(\sqrt{dm}\, L(E', 1)/\Omega) = 4 + r`$ exactly.
 2. If $`s \lt r`$: either $`L(E', 1) = 0`$, or $`v_2(\sqrt{dm}\, L(E', 1)/\Omega) \ge 4 + 2r - s`$.
 
-**Hypotheses.** H1 to H4 are those of (259) with the third prime. H5 is Lemma 1 below. H6: for each entry $`(i, j)`$ a basis $`(\xi, \xi')`$ of the plane $`\langle \xi_i, \xi_j \rangle`$ and $`\alpha \in F_\xi(S, 2)`$ with $`N_{F_\xi/L}(\alpha) \equiv \xi'`$ in $`L^\times / L^{\times 2}`$. H6 is a finite check at each set and each entry, as in (259).
+**Hypotheses.** H1 to H4 are those of (259) with the third prime. H5 is Lemma 1 below. H6: for each entry $`(i, j)`$ a basis $`(\xi, \xi')`$ of the plane $`\langle \xi_i, \xi_j \rangle`$ and $`\alpha \in F_\xi(S, 2)`$ with $`N_{F_\xi/L}(\alpha) \equiv \xi'`$ in $`L^\times / L^{\times 2}`$. H6 holds at every set, by [inert-h6.md](inert-h6.md), and the script checks it at each set.
 
 ## What changes with the third prime
 
@@ -143,13 +143,13 @@ So $`a_q = [v_{\mathfrak Q}(\alpha) \text{ odd}] + \tau`$. $`\square`$
 
 ## Every $`k`$
 
-**Theorem ($`k`$).** Let $`k \ge 1`$, $`T`$ a set of $`k`$ primes inert in $`K`$, $`\epsilon = -1`$, $`s = (-1)^{k+1}`$, $`a = a_s`$, $`G_T = \mathrm{Sel}_2(E^{(D)})`$ of (261), and $`r = \dim G_T \ge 2`$. The classes are $`(n \bmod 8, (-n/q_1), \dots, (-n/q_k))`$, and $`2^{k+2}`$ classes, with coordinates $`x \in \mathbb F_2^{2+k}`$. If H6 holds at the entries, then Theorems A and B and Proposition C hold with $`\Phi_2, \Phi_{q_1}, \dots, \Phi_{q_k}`$, $`M_c(i, j) = A + b_1 x_1 + a_2 x_2 + \sum_{t=1}^k a_{q_t} x_{2+t}`$ and $`a_{q_t} = [v_{\mathfrak Q}(\alpha) \text{ odd}] + \tau_t`$. So $`3`$ base matrices fix all $`2^{k+2}`$ classes, at every $`k`$.
+**Theorem ($`k`$).** Let $`k \ge 1`$, $`T`$ a set of $`k`$ primes inert in $`K`$, $`\epsilon = -1`$, $`s = (-1)^{k+1}`$, $`a = a_s`$, $`G_T = \mathrm{Sel}_2(E^{(D)})`$ of (261), and $`r = \dim G_T \ge 2`$. The classes are $`(n \bmod 8, (-n/q_1), \dots, (-n/q_k))`$, and $`2^{k+2}`$ classes, with coordinates $`x \in \mathbb F_2^{2+k}`$. As H6 holds at every set ([inert-h6.md](inert-h6.md)), Theorems A and B and Proposition C hold with $`\Phi_2, \Phi_{q_1}, \dots, \Phi_{q_k}`$, $`M_c(i, j) = A + b_1 x_1 + a_2 x_2 + \sum_{t=1}^k a_{q_t} x_{2+t}`$ and $`a_{q_t} = [v_{\mathfrak Q}(\alpha) \text{ odd}] + \tau_t`$. So $`3`$ base matrices fix all $`2^{k+2}`$ classes, at every $`k`$.
 
 *Proof.* H1, H2 do not involve $`T`$. H3 holds for each $`q_t`$. H4: $`n \mapsto -dn`$ adds $`(0, 1, 1, \dots, 1)`$. Lemma 1 holds for every $`S'`$. At $`d`$, $`(D/d) = s`$ is the same for all $`D`$ of the family, so $`\psi_d = 0`$ in Step 1, whichever the parity of $`k`$. Step 1 of Theorem B has one term $`\Phi_{q_t}`$ for each $`t`$, and its vanishing condition at $`q_t`$ is H3. Steps 2 and 3 and Proposition C are local at $`2`$ or at one $`q_t`$. $`\square`$
 
 The corollary has the same proof for every $`k`$: Step 10 of (261) gives $`2^{k+1}`$, so $`v_2 = k + 1 + r`$ where $`s = r`$ and $`v_2 \ge k + 1 + 2r - s`$ or $`L = 0`$ elsewhere. This is checked at 7 twists for $`k = 4`$ (below).
 
-What this does not prove: H6 at a given $`T`$ (the existence of $`\alpha`$), the constants $`A, b_1`$ and $`a_2`$ where $`\xi`$ is not trivial at 2, and the law for $`r = 0`$ (nothing to prove). The step $`D \mapsto D^*`$ uses that $`d`$ is prime and $`d \equiv 3 \pmod 8`$.
+What this does not prove: the constants $`A, b_1`$, and the law for $`r = 0`$ (nothing to prove). The step $`D \mapsto D^*`$ uses that $`d`$ is prime and $`d \equiv 3 \pmod 8`$.
 
 ## The data
 
@@ -255,4 +255,5 @@ B2 is forced (no free basis) at 14 of the 23 sets with $`r = 2`$. $`a_q = [v_{\m
 - Proposition C: cases A and B1 are proved on the page; case B2 is the finite computation `tame_check`, run by `--tame` (24 runs).
 - The corollary: BT, Theorem 1.1; BF, Corollary 2, for the finiteness of $`E'(\mathbb Q)`$ and $`Ш`$; BF, Corollary 2, and the local terms, as in Step 10 of [inert-261.md](inert-261.md); the structure of $`Ш[2^\infty]`$ from the alternating nondegenerate pairing (PS, Introduction).
 - Data: the class group and units of $`L`$ (certified, in (261)); the class group and units of the fields $`F_\xi`$ by `bnfinit` without certification, used only to produce $`\alpha`$, which the script then checks without them (`nffactor` for $`N(\alpha)`$, `idealfactor` for the valuations); `ellrank`; the matrices $`M_c`$ at the three base classes ($`A`$, $`b_1`$, and $`b_2`$ where $`\xi`$ is not trivial at 2), each fixed by `ellrank`'s $`s`$ in its class; the local formula at 2 (proved in [inert-local2.md](inert-local2.md); tested there at every entry).
-- Not done: type B2 at 2 in closed form (the page [inert-local2.md](inert-local2.md) has the cases where $`\xi`$ or $`\xi'`$ is trivial at 2); H6 for a general $`T`$ (the existence of $`\alpha`$; it needs the Hilbert symbols $`(\xi, \xi')_w`$ at every place $`w`$ of $`L`$ and the class group of $`F_\xi`$); one base matrix per set ($`A`$ and $`b_1`$ from local data); a closed form for $`\alpha`$ in $`T`$.
+- H6 at every set: [inert-h6.md](inert-h6.md), from the Hilbert symbols of $`\xi, \xi'`$ and the trivial class group of $`L`$.
+- Not done: one base matrix per set ($`A`$ and $`b_1`$ from local data); a closed form for $`\alpha`$ in $`T`$.
