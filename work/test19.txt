@@ -94,6 +94,12 @@ d = 19: 54218 eligible q in [13, 2999999], 126 bits; share of κ = 1 49.74%; [H 
     κ, governed + generator symbols of the pairs swapped by the conjugation of F/L: no solution
     κ, governed + generator symbols of the other pairs: no solution
     κ, governed + all normalized generator symbols: no solution
-  the normalized generator symbols as targets, largest χ² (df 3) against the joint value of at most 2 governed bits (for a shuffle of each: 10.4 to 19.4): Nspin0@1 10935.2, Nspin0@2 10.6, Nspin0@3 10.2, Nspin1@0 10861.4, Nspin1@2 14.1, Nspin1@3 8.7, Nspin2@0 13.4, Nspin2@1 12.0, Nspin2@3 11030.9, Nspin3@0 15.8, Nspin3@1 10.6, Nspin3@2 10897.3
-  d = 19: 256 s
-nice -n 10 uv run --with numpy --with sympy --with cypari2 python  --part tes  255.48s user 0.57s system 99% cpu 4:16.79 total
+  exact F_2-quadratic fits: affine in all canonical bits plus the 700 products of a ray class or q bit with a symbol of an element of F(S_0, 2) (solved on twice as many q as unknowns, checked at every q; the symbols of generators dropped while solvable):
+    [H ∉ 2E], governed bits (control): exact at 100.0000% of the 54218 q (803 unknowns, 2106 q used); generator symbols needed: none
+    shuffled κ, all canonical bits (control): no solution
+    κ, governed bits: no solution
+    κ, governed bits + normalized generator symbols: no solution
+    generator symbols that are themselves exact quadratic functions of the governed bits: none; not: Nspin0@1, Nspin0@2, Nspin0@3, Nspin1@0, Nspin1@2, Nspin1@3, Nspin2@0, Nspin2@1, Nspin2@3, Nspin3@0, Nspin3@1, Nspin3@2
+  the normalized generator symbols as targets, largest χ² (df 3) against the joint value of at most 2 governed bits (for a shuffle of each: 10.4 to 19.7): Nspin0@1 10935.2, Nspin0@2 10.6, Nspin0@3 10.2, Nspin1@0 10861.4, Nspin1@2 14.1, Nspin1@3 8.7, Nspin2@0 13.4, Nspin2@1 12.0, Nspin2@3 11030.9, Nspin3@0 15.8, Nspin3@1 10.6, Nspin3@2 10897.3
+  d = 19: 250 s
+nice -n 10 uv run --with numpy --with sympy --with cypari2 python  --part tes  250.05s user 0.83s system 99% cpu 4:11.25 total

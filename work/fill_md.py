@@ -61,3 +61,24 @@ for d in (11, 19, 43, 67, 163):
 for r in rows:
     print(r["d"], {k: v for k, v in r.items() if k not in ("nt",)})
     print()
+
+
+def cell_quad(r):
+    q = r.get("quad", "no solution")
+    if q.startswith("exact"):
+        m = re.search(r"needed: (\[.*\])", q)
+        return "yes, with " + ", ".join(f"$`N_{{{x[5:]}}}`$" for x in eval(m.group(1)))
+    return "none"
+
+
+def cell_aff(r):
+    a = r.get("aff", "no solution")
+    return "none" if a.startswith("no") else a.split(": ", 1)[1].replace("Nspin", "N").replace(" + 1", " + 1")
+
+
+lines = ["| $`d`$ | eligible $`q`$ | $`q \\le`$ | share of $`\\kappa = 1`$ | 13 governed groups: $`\\chi^2`$ z, purity z | best parity of $`\\le 3`$ governed bits (shuffle) | best $`\\chi^2`$ of $`\\le 3`$ governed bits (shuffle) | with normalized generator symbols: parity (shuffle) | $`\\chi^2`$ (shuffle) | exact affine fit | exact quadratic fit |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
+for r in rows:
+    lines.append(f"| {r['d']} | {r['N']} | {r['hi']} | {r['share']}% | {r['zc']}; {r['zp']} | {r['gov_par']} | {r['gov_chi']} | "
+                 f"{r['nsp_par']} | {r['nsp_chi']} | {cell_aff(r)} | {cell_quad(r)} |")
+print("\n".join(lines))
