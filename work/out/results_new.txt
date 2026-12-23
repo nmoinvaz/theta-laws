@@ -264,3 +264,27 @@ d = 163 done, 346 s
 total 346 s
 
 # python laws/inert_261.py --step law --d 11 19 67 --k 3 5 --zonly --Q 400 --nsample 1500 --workers 3
+check, d = 11, k = 3: 816 sets of primes q ≤ 400, φ_q = 0 at each prime, parity odd: law = kernel on S^T = r₂ + s at all but 0; (v, dimension): [((0, 2), 730), ((0, 4), 86)]; classes x_σ used have |σ| ≤ 1; the corank of the alternating matrix (0 Φ; Φᵀ C) of size a + k is the dimension at all of them; 2404 twists by n ≠ 1 (n a prime or a product of two primes of the cell), failures 0; ellrank fallbacks 0
+both signs, d = 11, k = 3: the twists by D = +m (m or 4m, D fundamental) of 400 of these sets have the dimension of the law at the other parity (−s): failures 0
+controls, d = 11, k = 3, failures of 816 sets: one entry of M flipped 410, diagonal set to 1 542, (258) applied to the first two primes 526
+check, d = 11, k = 5: 1500 sets of primes q ≤ 400, φ_q = 0 at each prime, parity odd: law = kernel on S^T = r₂ + s at all but 0; (v, dimension): [((0, 2), 1293), ((0, 4), 206), ((0, 6), 1)]; classes x_σ used have |σ| ≤ 1; the corank of the alternating matrix (0 Φ; Φᵀ C) of size a + k is the dimension at all of them; 4390 twists by n ≠ 1 (n a prime or a product of two primes of the cell), failures 0; ellrank fallbacks 0
+both signs, d = 11, k = 5: the twists by D = +m (m or 4m, D fundamental) of 400 of these sets have the dimension of the law at the other parity (−s): failures 0
+controls, d = 11, k = 5, failures of 1500 sets: one entry of M flipped 656, diagonal set to 1 987, (258) applied to the first two primes 966
+d = 11 done, 144 s
+check, d = 19, k = 3: 816 sets of primes q ≤ 400, φ_q = 0 at each prime, parity odd: law = kernel on S^T = r₂ + s at all but 0; (v, dimension): [((0, 2), 738), ((0, 4), 78)]; classes x_σ used have |σ| ≤ 1; the corank of the alternating matrix (0 Φ; Φᵀ C) of size a + k is the dimension at all of them; 2377 twists by n ≠ 1 (n a prime or a product of two primes of the cell), failures 0; ellrank fallbacks 0
+both signs, d = 19, k = 3: the twists by D = +m (m or 4m, D fundamental) of 400 of these sets have the dimension of the law at the other parity (−s): failures 0
+controls, d = 19, k = 3, failures of 816 sets: one entry of M flipped 410, diagonal set to 1 531, (258) applied to the first two primes 530
+check, d = 19, k = 5: 1500 sets of primes q ≤ 400, φ_q = 0 at each prime, parity odd: law = kernel on S^T = r₂ + s at all but 0; (v, dimension): [((0, 2), 1331), ((0, 4), 169)]; classes x_σ used have |σ| ≤ 1; the corank of the alternating matrix (0 Φ; Φᵀ C) of size a + k is the dimension at all of them; 4375 twists by n ≠ 1 (n a prime or a product of two primes of the cell), failures 0; ellrank fallbacks 0
+both signs, d = 19, k = 5: the twists by D = +m (m or 4m, D fundamental) of 400 of these sets have the dimension of the law at the other parity (−s): failures 0
+controls, d = 19, k = 5, failures of 1500 sets: one entry of M flipped 633, diagonal set to 1 990, (258) applied to the first two primes 944
+d = 19 done, 282 s
+check, d = 67, k = 3: 455 sets of primes q ≤ 400, φ_q = 0 at each prime, parity odd: law = kernel on S^T = r₂ + s at all but 0; (v, dimension): [((0, 2), 411), ((0, 4), 44)]; classes x_σ used have |σ| ≤ 1; the corank of the alternating matrix (0 Φ; Φᵀ C) of size a + k is the dimension at all of them; 1338 twists by n ≠ 1 (n a prime or a product of two primes of the cell), failures 0; ellrank fallbacks 0
+both signs, d = 67, k = 3: the twists by D = +m (m or 4m, D fundamental) of 400 of these sets have the dimension of the law at the other parity (−s): failures 0
+controls, d = 67, k = 3, failures of 455 sets: one entry of M flipped 243, diagonal set to 1 308, (258) applied to the first two primes 282
+check, d = 67, k = 5: 1500 sets of primes q ≤ 400, φ_q = 0 at each prime, parity odd: law = kernel on S^T = r₂ + s at all but 0; (v, dimension): [((0, 2), 1288), ((0, 4), 211), ((0, 6), 1)]; classes x_σ used have |σ| ≤ 1; the corank of the alternating matrix (0 Φ; Φᵀ C) of size a + k is the dimension at all of them; 4389 twists by n ≠ 1 (n a prime or a product of two primes of the cell), failures 0; ellrank fallbacks 0
+both signs, d = 67, k = 5: the twists by D = +m (m or 4m, D fundamental) of 400 of these sets have the dimension of the law at the other parity (−s): failures 0
+controls, d = 67, k = 5, failures of 1500 sets: one entry of M flipped 614, diagonal set to 1 1065, (258) applied to the first two primes 919
+d = 67 done, 417 s
+total 417 s
+
+# python laws/inert_261.py --step law --d 43 --k 3 4 5 --zonly --Q 1000 --nsample 1500 --workers 3

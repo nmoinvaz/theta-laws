@@ -14,3 +14,4 @@ Wed Dec 23 12:44:45 AM UTC 2026 review_261.md written (verdicts: all hold; fixes
 Wed Dec 23 12:47:06 AM UTC 2026 proofs/inert-261.md draft written with placeholders <<...>> to fill from results_new.txt (make_tables)
 Wed Dec 23 12:48:55 AM UTC 2026 page drafted; run_all in progress (bsd step), sign rerun needed after (code fixed)
 Wed Dec 23 12:50:24 AM UTC 2026 waiting for law runs; fill_page.py + make_tables.py ready in work/; sign steps must be rerun after run_all (old failed blocks in results_new)
+Wed Dec 23 01:20:01 AM UTC 2026 law runs 1,2 done identical to task-14 results; others pending
