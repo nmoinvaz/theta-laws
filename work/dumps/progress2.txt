@@ -1,0 +1,7 @@
+done2: --part normal --d 43 --qlo 1 --qhi 500000 --workers 3 --dump ../work/dumps/n_{d}_a.json
+done2: --part normal --d 43 --qlo 500000 --qhi 1000000 --workers 3 --dump ../work/dumps/n_{d}_b.json
+done2: --part share --d 11 --dumps ../work/dumps/n_{d}_a.json
+done2: --part share --d 67 --dumps ../work/dumps/n_{d}_a.json
+done2: --part share --d 19 --dumps ../work/dumps/n_{d}_a.json
+done2: --part share --d 43 --dumps ../work/dumps/n_{d}_a.json ../work/dumps/n_{d}_b.json
+done2: --part share --d 163 --dumps ../work/dumps/n_{d}_a.json ../work/dumps/n_{d}_b.json

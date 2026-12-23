@@ -18,7 +18,7 @@ gives `p ≡ 1 (mod 4)` and `r^{(p-1)/2} ≡ (-1)^{(p-1)/4}`, and for `n` by ind
 
 The theorems of `Law3Sym` and `TwistPhase` that take `(S : Jacobi)` and a `GSym` hold at the model, with `gcd(x, y) = 1`
 as an added hypothesis where the original has none: `law3_odd_symbol_model`, `law3_even_f_model`, `twist_f_model`,
-`twist_sign_model` and `cross_sym_model`. `ThetaLaws.Congruent.SymbolModelsFree` proves that hypothesis from `ν π̄² = b + i`.
+`twist_sign_model` and `cross_sym_model`.
 
 `QSym` is modeled in `ThetaLaws.Congruent.QSymModel`, and `WSym` in `ThetaLaws.Congruent.WSymModel`. See the section `The Jacobi symbol` of `docs/lean.md`.
 -/
