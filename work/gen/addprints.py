@@ -1,6 +1,6 @@
 import re,sys
 base='/home/sprite/w42/lean/ThetaLaws/Congruent/'
-files={'GWRing':['ThetaLaws.Congruent'],'CharSumW':None,'GaussSumW':None,'CSymModel':None,'CubicGauss':None,'CubicTwo':None,'Frobenius':None,'CubicRecip':None,'Law1112Cubic':None}
+files={'CubicStick':None}
 def top_names(src):
     # track namespace stack, collect theorem/def/structure/instance names
     ns=[]; out=[]

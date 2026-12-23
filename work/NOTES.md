@@ -27,3 +27,13 @@
 - Frobenius.lean (binomial, add_pow_prime, frobq) and CubicRecip.lean (g_pow_q, lemmaA, half, cubic_reciprocity)
   check OK, axioms propext/Classical.choice/Quot.sound. Whole cubic reciprocity done (item 3).
 - Next: Law1112 eps reading (rho(conj u) = 2^(4n)), Stickelberger, print-axioms lines, docs, examples at p=7,13,31.
+
+## 2026-12-23 15:21 UTC
+- Added: Law1112Cubic.lean (rho, eps_value, eps_reading, law11_eps, law12_eps), CubicModels.lean (concrete p=7,13,19,31
+  settings; recip_7_13 etc.; eps13, eps73 on modelC13/modelC73), negS lemmas in CubicTwo (q = +-primary).
+- All 11 new files check, 0 warnings, no sorry. ThetaLaws.lean imports added (through CubicModels).
+- Not allowed to run lake/lean directly (classifier denied /usr/bin/time + lake): use only leancheck.sh.
+- Next: docs/lean-2.md (write now), lean.md edits (bullets, Not proved, link line <=10 math), then Stickelberger
+  (plan: J=pi, phi~(z)=phi(conj z) kills pibar, sum t^(2l)(1-t)^(2l) = -(-1)^l C(2l,l), Wilson reflection
+  fac x * fac (p-1-x) = (-1)^(x+1), bn n k * fac k * fac(n-k) = fac n; conclusion (l!)^3 (2a-b) = 1 mod p,
+  i.e. lf^3*pib=-1 with pib = b-2a (pi1 = -pi), (p:R)=0).

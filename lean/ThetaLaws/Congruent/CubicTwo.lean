@@ -177,6 +177,68 @@ theorem chi_two_euler {k : Nat} (hp : S.p = 12 * k + 1) :
   have hm : S.m = 4 * k := by unfold Setting.m; omega
   rw [hm] at this; exact this
 
+/-- `-π` as a setting -/
+def negS : CModel.Setting :=
+  ⟨-S.a, -S.b, S.p, S.prime, by have := S.norm; grind, S.mod3⟩
+
+theorem neg_pow_odd (b : Int) : ∀ k : Nat, (-b) ^ (2 * k + 1) = -(b ^ (2 * k + 1))
+  | 0 => by simp only [Nat.mul_zero, Nat.zero_add, Int.pow_succ, Int.pow_zero]; grind
+  | k + 1 => by
+    have ih := neg_pow_odd b k
+    rw [show 2 * (k + 1) + 1 = (2 * k + 1) + 1 + 1 by omega, Int.pow_succ, Int.pow_succ, ih]
+    grind
+
+theorem negS_kap : (negS S).kap = S.kap := by
+  have hp7 := p_ge S
+  have hodd : S.p % 2 = 1 := by
+    have h2 : ¬ S.p % 2 = 0 := fun h => by
+      have := S.prime.2 2 (Nat.dvd_of_mod_eq_zero h)
+      omega
+    omega
+  obtain ⟨k, hk⟩ : ∃ k, S.p - 2 = 2 * k + 1 := ⟨(S.p - 3) / 2, by omega⟩
+  unfold Setting.kap negS
+  simp only [hk]
+  rw [neg_pow_odd]
+  grind
+
+theorem negS_phi (α : GW) : (negS S).phi α = S.phi α := by
+  unfold Setting.phi
+  rw [negS_kap]
+
+theorem negS_chi (α : GW) : (negS S).chi α = S.chi α := by
+  unfold Setting.chi
+  rw [negS_phi, negS_kap]
+  rfl
+
+theorem negS_pi : (negS S).pi = -S.pi := rfl
+
+theorem chi_two_cong' (hprim : (S.a % 3 = 2 ∨ S.a % 3 = 1) ∧ S.b % 3 = 0) :
+    ∃ w : GW, S.chi (ofInt 2) - S.pi = 2 * w := by
+  rcases hprim with ⟨h | h, hb⟩
+  · exact chi_two_cong S ⟨h, hb⟩
+  · obtain ⟨w, hw⟩ := chi_two_cong (negS S) ⟨by show (-S.a) % 3 = 2; omega, by show (-S.b) % 3 = 0; omega⟩
+    rw [negS_chi, negS_pi] at hw
+    refine ⟨w - S.pi, ?_⟩
+    grind
+
+theorem chi_two_iff' (hprim : (S.a % 3 = 2 ∨ S.a % 3 = 1) ∧ S.b % 3 = 0) :
+    S.chi (ofInt 2) = 1 ↔ (S.a % 2 = 1 ∧ S.b % 2 = 0) := by
+  rcases hprim with ⟨h | h, hb⟩
+  · exact chi_two_iff S ⟨h, hb⟩
+  · have := chi_two_iff (negS S) ⟨by show (-S.a) % 3 = 2; omega, by show (-S.b) % 3 = 0; omega⟩
+    rw [negS_chi] at this
+    rw [this]
+    show (-S.a) % 2 = 1 ∧ (-S.b) % 2 = 0 ↔ _
+    omega
+
+theorem x27_iff' (hprim : (S.a % 3 = 2 ∨ S.a % 3 = 1) ∧ S.b % 3 = 0) :
+    S.chi (ofInt 2) = 1 ↔ ∃ x y : Int, (S.p : Int) = x * x + 27 * (y * y) := by
+  rcases hprim with ⟨h | h, hb⟩
+  · exact x27_iff S ⟨h, hb⟩
+  · have := x27_iff (negS S) ⟨by show (-S.a) % 3 = 2; omega, by show (-S.b) % 3 = 0; omega⟩
+    rw [negS_chi] at this
+    exact this
+
 /-- the setting of a prime `q` of norm `p ≡ 1 (mod 3)` -/
 def setOf {q : GW} {p : Nat} (hp : IsPrime p) (hn : q.norm = p) (h3 : p % 3 = 1) : CModel.Setting :=
   ⟨q.a, q.b, p, hp, by have := hn; unfold GW.norm at this; exact this, h3⟩
@@ -188,9 +250,9 @@ theorem model_chi {q : GW} {p : Nat} (hp : IsPrime p) (hn : q.norm = p) (h3 : p 
     (CSym.model hp hn h3).χ = (setOf hp hn h3).chi := rfl
 
 theorem cong_two {q : GW} {p : Nat} (hp : IsPrime p) (hn : q.norm = p) (h3 : p % 3 = 1)
-    (hprim : q.a % 3 = 2 ∧ q.b % 3 = 0) :
+    (hprim : (q.a % 3 = 2 ∨ q.a % 3 = 1) ∧ q.b % 3 = 0) :
     ((CSym.model hp hn h3).χ (ofInt 2) - q).a % 2 = 0 ∧ ((CSym.model hp hn h3).χ (ofInt 2) - q).b % 2 = 0 := by
-  obtain ⟨w, hw⟩ := chi_two_cong (setOf hp hn h3) hprim
+  obtain ⟨w, hw⟩ := chi_two_cong' (setOf hp hn h3) hprim
   rw [setOf_pi] at hw
   rw [model_chi, hw]
   simp only [GW.mul_a, GW.mul_b]
@@ -199,20 +261,19 @@ theorem cong_two {q : GW} {p : Nat} (hp : IsPrime p) (hn : q.norm = p) (h3 : p %
   rw [t2a, t2b]
   omega
 
-/-- **`cubic_two` of `Law910.lean` without `hc` and `hc2`.** For `q ≡ 2 (mod 3)` of prime norm `p ≡ 1 (mod 3)`,
+/-- **`cubic_two` of `Law910.lean` without `hc` and `hc2`.** For `q ≡ ±1 (mod 3)` of prime norm `p ≡ 1 (mod 3)`,
 `(2/q)₃ = u` when `q = u q*` with `u` a cube root of 1 and `q* ≡ 1 (mod 2)` -/
 theorem cubic_two_proved {q qs u : GW} {p : Nat} (hp : IsPrime p) (hn : q.norm = p) (h3 : p % 3 = 1)
-    (hprim : q.a % 3 = 2 ∧ q.b % 3 = 0) (hu : u.IsCube) (hq : q = u * qs)
+    (hprim : (q.a % 3 = 2 ∨ q.a % 3 = 1) ∧ q.b % 3 = 0) (hu : u.IsCube) (hq : q = u * qs)
     (hqs : qs.a % 2 = 1 ∧ qs.b % 2 = 0) : (CSym.model hp hn h3).χ (ofInt 2) = u := by
   rw [model_chi]
-  have hprim' : (setOf hp hn h3).a % 3 = 2 ∧ (setOf hp hn h3).b % 3 = 0 := hprim
   exact cubic_two (chi_two_cube (setOf hp hn h3)) hu hq hqs (by rw [← model_chi]; exact cong_two hp hn h3 hprim)
 
 /-- **`third_lines` of `Law910.lean`** with `cubic_two`'s `hc` and `hc2` and the Euler congruence `hcq` of the cubic
 symbol proved: `c` is the cubic symbol `(2/q)₃`. What is left is the Euler congruence for `e`, the twelfth-power
 symbol -/
 theorem third_lines_proved (J : Jacobi) {q qs c u e : GW} (Wq : WSym J q) {p k : Nat} (hp : IsPrime p)
-    (hn : q.norm = p) (h3 : p % 3 = 1) (hk12 : p = 12 * k + 1) (hk : 0 < k) (hprim : q.a % 3 = 2 ∧ q.b % 3 = 0)
+    (hn : q.norm = p) (h3 : p % 3 = 1) (hk12 : p = 12 * k + 1) (hk : 0 < k) (hprim : (q.a % 3 = 2 ∨ q.a % 3 = 1) ∧ q.b % 3 = 0)
     (hc : c = (CSym.model hp hn h3).χ (ofInt 2)) (hu : u.IsCube) (hqu : q = u * qs)
     (hqs : qs.a % 2 = 1 ∧ qs.b % 2 = 0) (he : e.norm = 1) (heq : ∃ γ, e - ofInt (2 ^ (2 * k)) = q * γ) :
     c = u ∧ e * e * e = ofInt (J.J 2 q.norm.natAbs) ∧ e * e = c ∧ e * u = ofInt (J.J 2 q.norm.natAbs) ∧
@@ -243,6 +304,15 @@ end ThetaLaws.Congruent.CubicTwo
 #print axioms ThetaLaws.Congruent.CubicTwo.x27_iff
 #print axioms ThetaLaws.Congruent.CubicTwo.phi_sub
 #print axioms ThetaLaws.Congruent.CubicTwo.chi_two_euler
+#print axioms ThetaLaws.Congruent.CubicTwo.negS
+#print axioms ThetaLaws.Congruent.CubicTwo.neg_pow_odd
+#print axioms ThetaLaws.Congruent.CubicTwo.negS_kap
+#print axioms ThetaLaws.Congruent.CubicTwo.negS_phi
+#print axioms ThetaLaws.Congruent.CubicTwo.negS_chi
+#print axioms ThetaLaws.Congruent.CubicTwo.negS_pi
+#print axioms ThetaLaws.Congruent.CubicTwo.chi_two_cong'
+#print axioms ThetaLaws.Congruent.CubicTwo.chi_two_iff'
+#print axioms ThetaLaws.Congruent.CubicTwo.x27_iff'
 #print axioms ThetaLaws.Congruent.CubicTwo.setOf
 #print axioms ThetaLaws.Congruent.CubicTwo.setOf_pi
 #print axioms ThetaLaws.Congruent.CubicTwo.model_chi

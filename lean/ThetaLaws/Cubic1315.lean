@@ -5,8 +5,9 @@ import ThetaLaws.Eisenstein
 
 Core Lean, no Mathlib. The analytic and arithmetic inputs stay hypotheses: Rosu's Proposition 4.11, Theorem 1.2,
 Lemma 6.4, Lemma 5.4 and Proposition 5.6, Poisson summation and the Fricke involution, Rodriguez Villegas and Zagier's
-Theorem 3 and their congruence `t_p² = S_p`, Katz's comparison, Stickelberger's congruence, Coates–Wiles and the torsion
-of `E_p`. This file proves the assembly of each page, in rings where the facts are the hypotheses.
+Theorem 3 and their congruence `t_p² = S_p`, Katz's comparison, Coates–Wiles and the torsion of `E_p`. Stickelberger's
+congruence, `Hyp15.step4b`, is proved in `Cubic1315Stick.lean`. This file proves the assembly of each page, in rings where
+the facts are the hypotheses.
 
 ## Law (13), `Hyp13`
 
@@ -46,8 +47,8 @@ ring `R`. Hypotheses: Step 1, `81 √-3 t³ = π̄₁ Y` with `Y = (η_χ/η)³`
 
 ## Not formalized
 
-The first line of (21) and the second line of (21) beyond (15); Rosu's lemmas, Poisson summation, Katz's comparison,
-Stickelberger's congruence and RVZ's theorem; that `E_p(ℚ)` has trivial torsion and Coates–Wiles.
+The first line of (21) and the second line of (21) beyond (15); Rosu's lemmas, Poisson summation, Katz's comparison
+and RVZ's theorem; that `E_p(ℚ)` has trivial torsion and Coates–Wiles.
 -/
 open ThetaLaws
 

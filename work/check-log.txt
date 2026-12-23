@@ -1,18 +1,18 @@
-(eval):1: command not found: bc
-GWRing  s; leancheck: ThetaLaws/Congruent/GWRing.lean exit 0, peak 0 MB
-(eval):1: command not found: bc
-CharSumW  s; leancheck: ThetaLaws/Congruent/CharSumW.lean exit 0, peak 0 MB
-(eval):1: command not found: bc
-GaussSumW  s; leancheck: ThetaLaws/Congruent/GaussSumW.lean exit 0, peak 0 MB
-(eval):1: command not found: bc
-CSymModel  s; leancheck: ThetaLaws/Congruent/CSymModel.lean exit 0, peak 549 MB
-(eval):1: command not found: bc
-CubicGauss  s; leancheck: ThetaLaws/Congruent/CubicGauss.lean exit 0, peak 545 MB
-(eval):1: command not found: bc
-CubicTwo  s; leancheck: ThetaLaws/Congruent/CubicTwo.lean exit 0, peak 547 MB
-(eval):1: command not found: bc
-Frobenius  s; leancheck: ThetaLaws/Congruent/Frobenius.lean exit 0, peak 0 MB
-(eval):1: command not found: bc
-CubicRecip  s; leancheck: ThetaLaws/Congruent/CubicRecip.lean exit 0, peak 0 MB
-(eval):1: command not found: bc
-Law1112Cubic  s; leancheck: ThetaLaws/Congruent/Law1112Cubic.lean exit 0, peak 0 MB
+GWRing 2050 ms; leancheck: ThetaLaws/Congruent/GWRing.lean exit 0, peak 505 MB
+0
+CharSumW 2031 ms; leancheck: ThetaLaws/Congruent/CharSumW.lean exit 0, peak 517 MB
+0
+GaussSumW 1021 ms; leancheck: ThetaLaws/Congruent/GaussSumW.lean exit 0, peak 0 MB
+0
+CSymModel 2033 ms; leancheck: ThetaLaws/Congruent/CSymModel.lean exit 0, peak 550 MB
+0
+CubicGauss 2048 ms; leancheck: ThetaLaws/Congruent/CubicGauss.lean exit 0, peak 545 MB
+0
+CubicTwo 2040 ms; leancheck: ThetaLaws/Congruent/CubicTwo.lean exit 0, peak 551 MB
+0
+Frobenius 1021 ms; leancheck: ThetaLaws/Congruent/Frobenius.lean exit 0, peak 0 MB
+0
+CubicRecip 2032 ms; leancheck: ThetaLaws/Congruent/CubicRecip.lean exit 0, peak 539 MB
+0
+Law1112Cubic 1018 ms; leancheck: ThetaLaws/Congruent/Law1112Cubic.lean exit 0, peak 0 MB
+0

@@ -61,7 +61,7 @@ theorem rho_conj_qs (hqs : (qs : GW) = ⟨B.s, B.t⟩) : rho B.om (conj qs) = 0 
   grind
 
 /-- **`ε` at `𝔓`.** `conj u ↦ 2^{4n}` -/
-theorem eps_value {q qs u : GW} (hqn : q.norm = ((12 * B.n + 1 : Nat) : Int)) (hprim : q.a % 3 = 2 ∧ q.b % 3 = 0)
+theorem eps_value {q qs u : GW} (hqn : q.norm = ((12 * B.n + 1 : Nat) : Int)) (hprim : (q.a % 3 = 2 ∨ q.a % 3 = 1) ∧ q.b % 3 = 0)
     (hu : u.IsCube) (hqu : q = u * qs) (hqs : qs = ⟨B.s, B.t⟩) : rho B.om (conj u) = (2 : R) ^ (4 * B.n) := by
   have hp := B.prime
   have h3 : (12 * B.n + 1) % 3 = 1 := by omega
@@ -83,13 +83,13 @@ theorem eps_value {q qs u : GW} (hqn : q.norm = ((12 * B.n + 1 : Nat) : Int)) (h
   grind
 
 /-- **`ε = ω^{e3}`**: for every `e` with `ω^e = 2^{4n}` in `R`, `rho ε = ω^e` -/
-theorem eps_reading {q qs u : GW} (hqn : q.norm = ((12 * B.n + 1 : Nat) : Int)) (hprim : q.a % 3 = 2 ∧ q.b % 3 = 0)
+theorem eps_reading {q qs u : GW} (hqn : q.norm = ((12 * B.n + 1 : Nat) : Int)) (hprim : (q.a % 3 = 2 ∨ q.a % 3 = 1) ∧ q.b % 3 = 0)
     (hu : u.IsCube) (hqu : q = u * qs) (hqs : qs = ⟨B.s, B.t⟩) (e : Nat) (he : B.om ^ e = (2 : R) ^ (4 * B.n)) :
     rho B.om (conj u) = B.om ^ e := by
   rw [he]; exact eps_value B hqn hprim hu hqu hqs
 
 /-- `(11)` from the chain written with `ε` -/
-theorem law11_eps {q qs u : GW} (hqn : q.norm = ((12 * B.n + 1 : Nat) : Int)) (hprim : q.a % 3 = 2 ∧ q.b % 3 = 0)
+theorem law11_eps {q qs u : GW} (hqn : q.norm = ((12 * B.n + 1 : Nat) : Int)) (hprim : (q.a % 3 = 2 ∨ q.a % 3 = 1) ∧ q.b % 3 = 0)
     (hu : u.IsCube) (hqu : q = u * qs) (hqs : qs = ⟨B.s, B.t⟩) (j : Nat)
     (hj : B.zeta ^ j = (2 : R) ^ B.n) (M T : R) (hcase : B.iu = B.be ∨ (B.iu = -B.be ∧ B.n % 2 = 0))
     (chain11 : (-B.iu * B.om) ^ j * B.Q ^ B.n * ((jac (-B.b) (12 * B.n + 1) : Int) : R) * (2 * B.sg * M) =
@@ -100,7 +100,7 @@ theorem law11_eps {q qs u : GW} (hqn : q.norm = ((12 * B.n + 1 : Nat) : Int)) (h
   exact B.law11_classical j e hj he M T hcase chain11
 
 /-- `(12)` from the chain written with `ε`, where `ε²` is `ε / (2/q)₃` -/
-theorem law12_eps {q qs u : GW} (hqn : q.norm = ((12 * B.n + 1 : Nat) : Int)) (hprim : q.a % 3 = 2 ∧ q.b % 3 = 0)
+theorem law12_eps {q qs u : GW} (hqn : q.norm = ((12 * B.n + 1 : Nat) : Int)) (hprim : (q.a % 3 = 2 ∨ q.a % 3 = 1) ∧ q.b % 3 = 0)
     (hu : u.IsCube) (hqu : q = u * qs) (hqs : qs = ⟨B.s, B.t⟩) (j : Nat)
     (hj : B.zeta ^ j = (2 : R) ^ B.n) (M' T3 : R)
     (chain12 : (rho B.om (conj u) * rho B.om (conj u)) * B.Q ^ B.n * ((jac (-B.b) (12 * B.n + 1) : Int) : R) *

@@ -1,0 +1,63 @@
+# Lean: the cubic character, cubic reciprocity and Stickelberger
+
+This page continues [lean.md](lean.md), which states the conventions and the labels. It proves in core Lean, without Mathlib, the cubic inputs that [Classical inputs](lean.md#classical-inputs) left as hypotheses: the cubic residue symbol, cubic reciprocity for 2 and for two primary primes, and the reading of $`\varepsilon`$ in (11) and (12). Each file ends with `#print axioms` for each theorem and model; none uses `sorryAx`, `native_decide` or an axiom beyond `propext`, `Classical.choice` and `Quot.sound`.
+
+| Result | File | What follows |
+|---|---|---|
+| $`\mathbb Z[\omega]`$ as a commutative ring | [GWRing.lean](../lean/ThetaLaws/Congruent/GWRing.lean) | `GW` is a `CommRing` with no zero divisors (`eq_zero_of_mul`); `conj` is a ring map; `cube_roots`: $`u^3 = 1`$ gives $`1, \omega, \omega^2`$ |
+| Characters and Gauss sums over $`\mathbb Z[\omega]`$ | [CharSumW.lean](../lean/ThetaLaws/Congruent/CharSumW.lean), [GaussSumW.lean](../lean/ThetaLaws/Congruent/GaussSumW.lean) | `ChW`, `ChW.sum_zero`, `ChW.jac_sum`; `gauss_bar`, `gauss_sq` in `GA p GW` |
+| The cubic residue symbol | [CSymModel.lean](../lean/ThetaLaws/Congruent/CSymModel.lean) | `CSym.model`; `chi_euler`, `chi_mul`, `chi_zero_iff`, `chi_omega`, `exists_noncube` |
+| The cubic Jacobi sum | [CubicGauss.lean](../lean/ThetaLaws/Congruent/CubicGauss.lean) | `jac_norm`, `J_mod3`, `J_mod2`, `pi_dvd_J`, `J_eq_pi` |
+| Cubic reciprocity for 2 | [CubicTwo.lean](../lean/ThetaLaws/Congruent/CubicTwo.lean) | `chi_two_iff`, `x27_iff`; `cubic_two_proved`, `third_lines_proved` of [Law910.lean](../lean/ThetaLaws/Congruent/Law910.lean) |
+| Frobenius at a prime $`q`$ | [Frobenius.lean](../lean/ThetaLaws/Congruent/Frobenius.lean) | `binom_thm`, `prime_dvd_bn`, `add_pow_prime`, `frobq` |
+| Cubic reciprocity | [CubicRecip.lean](../lean/ThetaLaws/Congruent/CubicRecip.lean) | `g_pow_q`, `lemmaA`, `half`, `cubic_reciprocity` |
+| $`\varepsilon`$ in (11) and (12) | [Law1112Cubic.lean](../lean/ThetaLaws/Congruent/Law1112Cubic.lean) | `eps_value`, `eps_reading`, `law11_eps`, `law12_eps` |
+| Models | [CubicModels.lean](../lean/ThetaLaws/Congruent/CubicModels.lean) | the hypotheses hold at $`p = 7, 13, 19, 31`$ and in `modelC13`, `modelC73` |
+
+**The ring.** `GW` of [Law8.lean](../lean/ThetaLaws/Congruent/Law8.lean) and [Law910.lean](../lean/ThetaLaws/Congruent/Law910.lean) gets the instances of a `Lean.Grind.CommRing`, so `RSum.rsum` and the group algebra `GA p GW` of [GroupAlg.lean](../lean/ThetaLaws/Congruent/GroupAlg.lean) apply to it. [CharSumW.lean](../lean/ThetaLaws/Congruent/CharSumW.lean) and [GaussSumW.lean](../lean/ThetaLaws/Congruent/GaussSumW.lean) are the files of the quartic case with `GW` for `GI`; the permutations of $`[0, p)`$ and the generic sums are the ones of [CharSum.lean](../lean/ThetaLaws/Congruent/CharSum.lean).
+
+**The cubic symbol.** For $`\pi = a + b\omega`$ of prime norm $`p \equiv 1 \pmod 3`$, $`\varphi(x + y\omega) = x + y\kappa`$ with $`\kappa = -a\, b^{p-2}`$ is the reduction mod $`\pi`$, with $`\kappa^2 + \kappa + 1 \equiv 0 \pmod p`$. $`(\alpha/\pi)_3`$ is the one of $`1, \omega, \omega^2`$ with $`\varphi(u) \equiv \varphi(\alpha)^{(p-1)/3} \pmod p`$, and 0 if $`\pi \mid \alpha`$. It exists since $`z^{p-1} - 1`$ splits as $`(z - 1)(z - \kappa)(z + 1 + \kappa)`$, and is unique since $`\varphi`$ is injective on the cube roots of 1. `CSym.model` packs it as a structure: multiplicative, 0 exactly on multiples of $`\pi`$, a cube root of 1 elsewhere, and $`(\omega/\pi)_3 = \omega^{(p-1)/3}`$.
+
+**The Jacobi sum.** With $`g = \sum_x \chi(x) X^x`$ in `GA p GW`, $`D = p - \sum_x X^x`$ and $`J = \sum_t \chi(t)\chi(1-t)`$, the coefficientwise identities $`g \bar g = D`$ and $`g^2 = J \bar g`$ (as $`\chi^2 = \bar\chi`$) give $`J \bar J = p`$ and $`g^3 = J D`$. Frobenius mod 3 gives $`g^3 \equiv \sum_{x \ne 0} X^{3x}`$, so $`J \equiv -1 \pmod 3`$; Frobenius mod 2 gives $`g^2 \equiv \chi(2)\, \bar g`$, so $`J \equiv \chi(2) \pmod 2`$. The power sums $`\sum_t t^m (1-t)^m \equiv 0`$ give $`\pi \mid J`$, hence $`J = \pi \gamma`$ with $`\gamma`$ a unit, and $`\gamma = 1`$ when $`\pi \equiv 2 \pmod 3`$ is primary. So `J_eq_pi`: $`J(\chi, \chi) = \pi`$.
+
+**Cubic reciprocity for 2.** `chi_two_iff`: for primary $`\pi = a + b\omega`$ (or $`-\pi`$), $`(2/\pi)_3 = 1`$ exactly when $`a`$ is odd and $`b`$ is even, that is when $`\pi \equiv 1 \pmod 2`$. `x27_iff`: this holds exactly when $`p = x^2 + 27y^2`$, using that a primary element of norm $`p`$ is $`\pi`$ or $`\bar\pi`$ (`primary_unique`).
+
+| Theorem | Law910 | Hypotheses discharged | Left |
+|---|---|---|---|
+| `cubic_two_proved` | `cubic_two` | `hc` ($`(2/q)_3`$ is a cube root of 1), `hc2` ($`(2/q)_3 \equiv q \pmod 2`$) | $`q = u q^*`$ with $`u`$ a cube root of 1 and $`q^* \equiv 1 \pmod 2`$; $`q \equiv \pm 1 \pmod 3`$ of prime norm |
+| `third_lines_proved` | `third_lines` | `hc`, `hc2`, `hcq` (the Euler congruence of $`(2/q)_3`$) | the Euler congruence of $`e`$, `heq`, and `he` |
+
+**Frobenius.** `frobq`: for a prime $`q`$, $`(\sum_{x < n} F x)^q = \sum_{x < n} (F x)^q + q r`$ in any commutative ring. It is Pascal's triangle `bn`, the binomial theorem `binom_thm`, and $`q \mid \binom{q}{k}`$ for $`0 < k < q`$ from $`(k + 1) \binom{n+1}{k+1} = (n + 1) \binom{n}{k}`$.
+
+**Cubic reciprocity.** Let $`\pi`$ be primary of prime norm $`p`$, and $`q \ne p`$ a prime $`\equiv 1 \pmod 3`$. From $`g^3 = \pi D`$ and $`D g = p g`$, $`g^{3k+1} = (\pi p)^k g`$. Frobenius at $`q`$ and $`\chi^q = \chi`$ give $`g^q = \overline{\chi(q)}\, g + q r`$, and the coefficient of $`X`$ gives, with $`m = (q-1)/3`$,
+
+```math
+\pi^m p^m = \overline{(q/\pi)_3} + q\, r \qquad (r \in \mathbb Z[\omega]).
+```
+
+At $`\lambda`$ of norm $`q`$, `half` reduces this by $`\varphi_\lambda`$ and applies Euler's criterion: $`(\pi/\lambda)_3 (p/\lambda)_3 = \overline{(q/\pi)_3}`$. For two primary primes it holds both ways, and `cubic_reciprocity` follows: $`(\pi/\lambda)_3 = (\lambda/\pi)_3`$.
+
+**$`\varepsilon`$ in (11) and (12).** In [Law1112.lean](../lean/ThetaLaws/Congruent/Law1112.lean), $`\varepsilon = q^*/q = \bar u`$ where $`q = u q^*`$, and the chains used $`\omega^{e_3}`$ for its image at $`\mathfrak P`$ with $`\omega^{e_3} = 2^{4n}`$. `eps_value` proves that the image of $`\bar u`$ is $`2^{4n}`$: cubic reciprocity for 2 gives $`u = (2/q)_3`$, its Euler congruence conjugated gives $`\bar u \equiv 2^{4n} \pmod{\bar q}`$, and the reduction kills $`\bar q = \bar u\, \bar q^*`$. `eps_reading` states it as $`\varepsilon \mapsto \omega^e`$ for every $`e`$ with $`\omega^e = 2^{4n}`$, and `law11_eps` and `law12_eps` are `law11_classical` and `law12_classical` with the chains written in $`\varepsilon`$. [CubicModels.lean](../lean/ThetaLaws/Congruent/CubicModels.lean) applies `eps_reading` to `modelC13` ($`q = 1 - 3\omega`$) and `modelC73` ($`q = 1 + 9\omega`$).
+
+**Models.** [CubicModels.lean](../lean/ThetaLaws/Congruent/CubicModels.lean) builds the settings $`2 + 3\omega`$, $`-4 - 3\omega`$, $`5 + 3\omega`$ and $`5 + 6\omega`$. `decide` gives $`(2/\pi)_3 = 1`$ at $`p = 31 = 2^2 + 27`$ and not at 7, 13 and 19, and `x27_iff` converts them. `cubic_reciprocity` applies at the pairs $`(7, 13)`$, $`(13, 19)`$ and $`(7, 31)`$, and at $`(7, 13)`$ the common value is not 1.
+
+## Files
+
+Each file was checked with `leancheck.sh` after `--build` of its imports. The monitor samples once a second, so a time of 1 s or 2 s means under that, and a peak of 0 MB means the run ended before the first sample.
+
+| File | Time | Peak |
+|---|---|---|
+| GWRing.lean | 2 s | 505 MB |
+| CharSumW.lean | 2 s | 517 MB |
+| GaussSumW.lean | 1 s | not sampled |
+| CSymModel.lean | 2 s | 550 MB |
+| CubicGauss.lean | 2 s | 545 MB |
+| CubicTwo.lean | 2 s | 555 MB |
+| Frobenius.lean | 1 s | not sampled |
+| CubicRecip.lean | 2 s | 539 MB |
+| Law1112Cubic.lean | 1 s | not sampled |
+| CubicModels.lean | 1 s | not sampled |
+
+## Not proved
+
+Cubic reciprocity is proved for two primary primes of prime norm. The supplement at 3, $`(3/\pi)_3`$, and the case of a prime $`q \equiv 2 \pmod 3`$ (a rational prime, inert in $`\mathbb Z[\omega]`$, of norm $`q^2`$) are not. The Euler congruence of the twelfth-power symbol $`e = (2/\mathfrak P_0)_{12}^2`$, `heq` of `third_lines_proved`, stays a hypothesis, as do the statements that $`q = u q^*`$ with $`u`$ a cube root of 1 and $`q^* \equiv 1 \pmod 2`$. Stickelberger's congruence of [Cubic1315.lean](../lean/ThetaLaws/Cubic1315.lean) is not proved yet.
