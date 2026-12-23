@@ -15,3 +15,9 @@
   => H(g tau)=v_theta(g)^-1 (c tau+d)^{3/2} H = trivial char since v_theta^4=1. H(m)=sum over roots mu of c => =2c(-m) for (-m/d)=1,d odd m.
 - Hecke: SZ(5) at k=2 gives c(l^2 D)+(D/l)c(D)+l c(D/l^2)=a_l c(D).
 - Waldspurger cross-class: sign constant per 2-adic class by linear trick; a_3 vs a_7 (m=3,7 mod 8) needs dim W=1 -> mfinit at d=11,19 only.
+
+## 06:48 UTC
+- work/space.py d top: d=11 (top 3000, 158 s): dim S_{3/2}(484)=20, dim V=4 (T(p^2)=a_p, p<=23), plus-space (m=1,2 mod 4 vanish): 2; plus & (-m/d)!=-1 (d|m allowed): 1; plus & (-m/d)=1: 1; no plus & !=-1: 2.
+  => W = <g+> at d=11. d=19 running -> work/space19.out.
+- work/jacobi_test.py: numerical test of H in M_{k-1/2}(G0(4N)) trivial char on E41|V_N (N=1,9,2,3). Debugging Cohen number H(3,N) fundamental disc detection.
+## 07:05 UTC: wrote laws/inert_191_proof.py (steps hyp, char, space, data); testing; space19 running in bg
