@@ -1,8 +1,0 @@
-PARI stack size set to 1500000000 bytes, maximum size set to 1500000256
-Traceback (most recent call last):
-  File "/home/sprite/w20/laws/../work/kdata.py", line 28, in <module>
-    r = pari.ellrank([er, T])
-  File "cypari2/auto_instance.pxi", line 11885, in cypari2.pari_instance.Pari_auto.ellrank
-  File "cypari2/handle_error.pyx", line 218, in cypari2.handle_error._pari_err_handle
-cypari2.handle_error.PariError: the PARI stack overflows (current size: 1500000000; maximum size: 1500000256)
-You can use pari.allocatemem() to change the stack size and try again
