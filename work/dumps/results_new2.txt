@@ -1,0 +1,241 @@
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part normal --d 43 --qlo 1 --qhi 500000 --workers 3 --dump ../work/dumps/n_{d}_a.json
+d = 43, q in [1, 500000]: 10384 eligible q, 20724 inert; wall 296 s on 3 workers
+  classes of L(S_0, 2) positive with N_(L/Q) a square: [0, 6, 24, 30]; even valuation at the primes over d: [0, 24]; odd: [6, 30]; class of xi_E: 24; totally positive units mod squares: 4 of 16; unit with norm class z: {0: 0, 24: 10}
+  (ν(ξ''), class ζ of N(g) ξ'' for the totally positive g, factor applied, class after): count
+    (0, 0, '1', 0): 5153
+    (0, 24, '1', 24): 18
+    (1, 6, 'pi', 24): 5198
+    (1, 30, 'pi', 0): 15
+  ν(ξ'') = [β is a nonsquare at the prime of L of degree 2 over q] for β = class 2 = -5/13932*t^2 - 2/9*t + 271 (L = Q(t)): equal at 10384 of 10384 q; ν(ξ'') = 1 at 5213 q
+  the generator after the factor is admissible (N(α) ≡ ξ'' or ξ_E ξ'' by nffactor, even valuation outside S by idealfactor) at 10384 of 10384 q
+  κ = P_2 + [q ≡ 3 mod 4] + N_3@1(g) + N_3@2(g) + R_s(g) + R_2(g) at the normalized g: failures 0 of 10384 q; R_s(g) = 0 at every q (g totally positive)
+  controls, failures with one term dropped: P2 7755, q3 5200, N31 5138, N32 5179, R2 3957
+  control, the totally positive g without the factor: fit fails at 2597 of 5213 q where a factor is needed
+  control, a generator with unequal real signs (g times a unit of signs (1, 0)): fit fails at 3898 of 10384 q (1303 of 5171 where ν(ξ'') = 0)
+  the other totally positive generators g ε, ε a totally positive unit not a square (3 per q at every 4th q): 7896 generators, normalized the same way, admissible, fit failures 0
+  the four choices of the pair of primes over d (W_a, W_b) at the 1319 q with ν(ξ'') = 1 of every 4th q: 5276 generators, admissible, fit failures 0
+  shuffled κ on the same columns: no solution
+  d = 43: 296 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part normal --d 43 --qlo 500000 --qhi 1000000 --workers 3 --dump ../work/dumps/n_{d}_b.json
+d = 43, q in [500000, 1000000]: 9239 eligible q, 18507 inert; wall 271 s on 3 workers
+  classes of L(S_0, 2) positive with N_(L/Q) a square: [0, 6, 24, 30]; even valuation at the primes over d: [0, 24]; odd: [6, 30]; class of xi_E: 24; totally positive units mod squares: 4 of 16; unit with norm class z: {0: 0, 24: 10}
+  (ν(ξ''), class ζ of N(g) ξ'' for the totally positive g, factor applied, class after): count
+    (0, 0, '1', 0): 4720
+    (0, 24, '1', 24): 19
+    (1, 6, 'pi', 24): 4481
+    (1, 30, 'pi', 0): 19
+  ν(ξ'') = [β is a nonsquare at the prime of L of degree 2 over q] for β = class 2 = -5/13932*t^2 - 2/9*t + 271 (L = Q(t)): equal at 9239 of 9239 q; ν(ξ'') = 1 at 4500 q
+  the generator after the factor is admissible (N(α) ≡ ξ'' or ξ_E ξ'' by nffactor, even valuation outside S by idealfactor) at 9239 of 9239 q
+  κ = P_2 + [q ≡ 3 mod 4] + N_3@1(g) + N_3@2(g) + R_s(g) + R_2(g) at the normalized g: failures 0 of 9239 q; R_s(g) = 0 at every q (g totally positive)
+  controls, failures with one term dropped: P2 6892, q3 4633, N31 4770, N32 4576, R2 3474
+  control, the totally positive g without the factor: fit fails at 2216 of 4500 q where a factor is needed
+  control, a generator with unequal real signs (g times a unit of signs (1, 0)): fit fails at 3418 of 9239 q (1169 of 4739 where ν(ξ'') = 0)
+  the other totally positive generators g ε, ε a totally positive unit not a square (3 per q at every 4th q): 6951 generators, normalized the same way, admissible, fit failures 0
+  the four choices of the pair of primes over d (W_a, W_b) at the 1166 q with ν(ξ'') = 1 of every 4th q: 4664 generators, admissible, fit failures 0
+  shuffled κ on the same columns: no solution
+  d = 43: 271 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part share --d 11 --dumps ../work/dumps/n_{d}_a.json
+d = 11: 10449 eligible q in [13, 499979] from 1 dump(s)
+  equidistribution of the symbols of the normalized generator (N = 10449): shares of 1: N_3@1 50.13%, N_3@2 50.30%, N_3@1 + N_3@2 49.29%, κ 49.72%, κ + N_3@1 + N_3@2 (governed, control) 50.02%
+  χ² of one common share over the classes of a group (z of Wilson–Hilferty; groups of at most 12 bits), then the largest parity of at most 3 bits of the group (z) with the largest for a shuffle of the target
+    P_2..P_6                     N_3@1                                    χ² z  +0.7 (m = 6), purity z  +0.2; parity |z| 1.09 (shuffle 1.48)
+    P_2..P_6                     N_3@2                                    χ² z  +0.1 (m = 6), purity z  +1.2; parity |z| 1.63 (shuffle 1.22)
+    P_2..P_6                     N_3@1 + N_3@2                            χ² z  +0.9 (m = 6), purity z  +2.1; parity |z| 1.89 (shuffle 1.73)
+    P_2..P_6                     κ                                        χ² z  +1.5 (m = 6), purity z  +2.8; parity |z| 2.34 (shuffle 1.59)
+    P_2..P_6                     κ + N_3@1 + N_3@2 (governed, control)    χ² z +27.9 (m = 6), purity z +54.9; parity |z| 26.15 (shuffle 2.03)
+    q mod 64                     N_3@1                                    χ² z  -0.5 (m = 32), purity z  -0.5; parity |z| 2.48 (shuffle 3.47)
+    q mod 64                     N_3@2                                    χ² z  -0.6 (m = 32), purity z  -0.3; parity |z| 2.51 (shuffle 2.08)
+    q mod 64                     N_3@1 + N_3@2                            χ² z  +0.1 (m = 32), purity z  +0.5; parity |z| 2.14 (shuffle 2.03)
+    q mod 64                     κ                                        χ² z  -0.4 (m = 32), purity z  -0.3; parity |z| 2.44 (shuffle 1.83)
+    q mod 64                     κ + N_3@1 + N_3@2 (governed, control)    χ² z  +0.5 (m = 32), purity z  -0.5; parity |z| 2.24 (shuffle 1.99)
+    P_j, q mod 64                N_3@1                                    χ² z  +0.3 (m = 63), purity z  +0.5; parity |z| 2.48 (shuffle 2.71)
+    P_j, q mod 64                N_3@2                                    χ² z  -0.3 (m = 63), purity z  -0.1; parity |z| 2.79 (shuffle 1.97)
+    P_j, q mod 64                N_3@1 + N_3@2                            χ² z  +0.3 (m = 63), purity z  +1.1; parity |z| 2.40 (shuffle 2.44)
+    P_j, q mod 64                κ                                        χ² z  +0.3 (m = 63), purity z  +0.6; parity |z| 2.87 (shuffle 2.83)
+    P_j, q mod 64                κ + N_3@1 + N_3@2 (governed, control)    χ² z +41.6 (m = 63), purity z +41.8; parity |z| 26.15 (shuffle 2.03)
+    L(S_0,2) at q_1, q_2         N_3@1                                    χ² z  -1.0 (m = 8), purity z  -0.7; parity |z| 1.30 (shuffle 2.18)
+    L(S_0,2) at q_1, q_2         N_3@2                                    χ² z  +0.4 (m = 8), purity z  +0.3; parity |z| 2.51 (shuffle 1.42)
+    L(S_0,2) at q_1, q_2         N_3@1 + N_3@2                            χ² z  +0.5 (m = 8), purity z  +0.7; parity |z| 1.97 (shuffle 2.14)
+    L(S_0,2) at q_1, q_2         κ                                        χ² z  +1.0 (m = 8), purity z  +0.8; parity |z| 2.44 (shuffle 1.61)
+    L(S_0,2) at q_1, q_2         κ + N_3@1 + N_3@2 (governed, control)    χ² z  -1.6 (m = 8), purity z  -1.2; parity |z| 0.93 (shuffle 2.26)
+    F(S_0,2) at the four primes  N_3@1                                    χ² not used (more than 12 bits); parity |z| 2.40 (shuffle 2.89)
+    F(S_0,2) at the four primes  N_3@2                                    χ² not used (more than 12 bits); parity |z| 51.15 (shuffle 2.34)
+    F(S_0,2) at the four primes  N_3@1 + N_3@2                            χ² not used (more than 12 bits); parity |z| 1.97 (shuffle 2.18)
+    F(S_0,2) at the four primes  κ                                        χ² not used (more than 12 bits); parity |z| 2.44 (shuffle 1.93)
+    F(S_0,2) at the four primes  κ + N_3@1 + N_3@2 (governed, control)    χ² not used (more than 12 bits); parity |z| 2.48 (shuffle 1.97)
+    ray class bits of g          N_3@1                                    χ² not used (more than 12 bits); parity |z| 0.93 (shuffle 0.89)
+    ray class bits of g          N_3@2                                    χ² not used (more than 12 bits); parity |z| 0.62 (shuffle 2.26)
+    ray class bits of g          N_3@1 + N_3@2                            χ² not used (more than 12 bits); parity |z| 1.46 (shuffle 1.46)
+    ray class bits of g          κ                                        χ² not used (more than 12 bits); parity |z| 2.32 (shuffle 1.40)
+    ray class bits of g          κ + N_3@1 + N_3@2 (governed, control)    χ² not used (more than 12 bits); parity |z| 51.47 (shuffle 1.11)
+  any function of at most 3 governed bits (49 bits: P_j, q mod 64, the symbols of L(S_0,2) and F(S_0,2) at the primes over q): the largest χ² of the target against the joint value (df 7), purity of that triple, and the largest χ² for a shuffle of the target
+    N_3@1                                    χ²      19.7 at ['q64.3', 'F0@1', 'F1@3'], purity 0.5187; shuffle 20.5
+    N_3@2                                    χ²    5223.8 at ['F0@3', 'F1@3', 'F3@3'], purity 0.7585; shuffle 19.5
+    N_3@1 + N_3@2                            χ²      20.2 at ['q64.3', 'F1@1', 'F6@1'], purity 0.5178; shuffle 18.0
+    κ                                        χ²      20.6 at ['q64.3', 'F0@3', 'F1@0'], purity 0.5145; shuffle 14.5
+    κ + N_3@1 + N_3@2 (governed, control)    χ²    2594.5 at ['P2', 'F4@1', 'F6@1'], purity 0.6279; shuffle 16.6
+  d = 11: 21 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part share --d 67 --dumps ../work/dumps/n_{d}_a.json
+d = 67: 10454 eligible q in [11, 499957] from 1 dump(s)
+  equidistribution of the symbols of the normalized generator (N = 10454): shares of 1: N_3@1 49.44%, N_3@2 50.47%, N_3@1 + N_3@2 50.47%, κ 49.27%, κ + N_3@1 + N_3@2 (governed, control) 50.04%
+  χ² of one common share over the classes of a group (z of Wilson–Hilferty; groups of at most 12 bits), then the largest parity of at most 3 bits of the group (z) with the largest for a shuffle of the target
+    P_2..P_6                     N_3@1                                    χ² z  +0.8 (m = 6), purity z  -0.9; parity |z| 1.15 (shuffle 1.25)
+    P_2..P_6                     N_3@2                                    χ² z  +0.8 (m = 6), purity z  +0.7; parity |z| 1.62 (shuffle 1.02)
+    P_2..P_6                     N_3@1 + N_3@2                            χ² z  +0.3 (m = 6), purity z  -1.6; parity |z| 0.96 (shuffle 1.92)
+    P_2..P_6                     κ                                        χ² z  +1.7 (m = 6), purity z  +3.1; parity |z| 2.31 (shuffle 2.23)
+    P_2..P_6                     κ + N_3@1 + N_3@2 (governed, control)    χ² z +26.4 (m = 6), purity z +79.6; parity |z| 24.18 (shuffle 1.29)
+    q mod 64                     N_3@1                                    χ² z  -0.7 (m = 32), purity z  -0.7; parity |z| 1.82 (shuffle 2.09)
+    q mod 64                     N_3@2                                    χ² z  -0.8 (m = 32), purity z  -0.8; parity |z| 1.92 (shuffle 1.78)
+    q mod 64                     N_3@1 + N_3@2                            χ² z  +2.2 (m = 32), purity z  +3.2; parity |z| 2.13 (shuffle 3.15)
+    q mod 64                     κ                                        χ² z  +0.9 (m = 32), purity z  +1.2; parity |z| 3.99 (shuffle 1.76)
+    q mod 64                     κ + N_3@1 + N_3@2 (governed, control)    χ² z  +0.5 (m = 32), purity z  +1.1; parity |z| 2.43 (shuffle 2.91)
+    P_j, q mod 64                N_3@1                                    χ² z  +0.1 (m = 63), purity z  -0.4; parity |z| 1.82 (shuffle 2.46)
+    P_j, q mod 64                N_3@2                                    χ² z  +0.0 (m = 63), purity z  -1.3; parity |z| 2.29 (shuffle 2.76)
+    P_j, q mod 64                N_3@1 + N_3@2                            χ² z  +1.3 (m = 63), purity z  +2.6; parity |z| 2.13 (shuffle 2.58)
+    P_j, q mod 64                κ                                        χ² z  +1.0 (m = 63), purity z  +1.4; parity |z| 3.99 (shuffle 2.29)
+    P_j, q mod 64                κ + N_3@1 + N_3@2 (governed, control)    χ² z +41.7 (m = 63), purity z +46.6; parity |z| 26.43 (shuffle 2.13)
+    L(S_0,2) at q_1, q_2         N_3@1                                    χ² z  -0.3 (m = 8), purity z  -0.8; parity |z| 1.56 (shuffle 1.66)
+    L(S_0,2) at q_1, q_2         N_3@2                                    χ² z  -0.7 (m = 8), purity z  -1.2; parity |z| 1.53 (shuffle 0.96)
+    L(S_0,2) at q_1, q_2         N_3@1 + N_3@2                            χ² z  +1.0 (m = 8), purity z  +1.9; parity |z| 2.07 (shuffle 1.27)
+    L(S_0,2) at q_1, q_2         κ                                        χ² z  +2.9 (m = 8), purity z  +5.1; parity |z| 3.99 (shuffle 1.49)
+    L(S_0,2) at q_1, q_2         κ + N_3@1 + N_3@2 (governed, control)    χ² z  -0.2 (m = 8), purity z  -1.1; parity |z| 1.66 (shuffle 1.45)
+    F(S_0,2) at the four primes  N_3@1                                    χ² not used (more than 12 bits); parity |z| 1.90 (shuffle 2.84)
+    F(S_0,2) at the four primes  N_3@2                                    χ² not used (more than 12 bits); parity |z| 51.25 (shuffle 1.96)
+    F(S_0,2) at the four primes  N_3@1 + N_3@2                            χ² not used (more than 12 bits); parity |z| 2.19 (shuffle 3.13)
+    F(S_0,2) at the four primes  κ                                        χ² not used (more than 12 bits); parity |z| 3.99 (shuffle 1.70)
+    F(S_0,2) at the four primes  κ + N_3@1 + N_3@2 (governed, control)    χ² not used (more than 12 bits); parity |z| 2.27 (shuffle 1.96)
+    ray class bits of g          N_3@1                                    χ² not used (more than 12 bits); parity |z| 1.62 (shuffle 3.38)
+    ray class bits of g          N_3@2                                    χ² not used (more than 12 bits); parity |z| 0.96 (shuffle 0.96)
+    ray class bits of g          N_3@1 + N_3@2                            χ² not used (more than 12 bits); parity |z| 1.90 (shuffle 1.43)
+    ray class bits of g          κ                                        χ² not used (more than 12 bits); parity |z| 2.31 (shuffle 1.49)
+    ray class bits of g          κ + N_3@1 + N_3@2 (governed, control)    χ² not used (more than 12 bits); parity |z| 51.09 (shuffle 0.51)
+  any function of at most 3 governed bits (49 bits: P_j, q mod 64, the symbols of L(S_0,2) and F(S_0,2) at the primes over q): the largest χ² of the target against the joint value (df 7), purity of that triple, and the largest χ² for a shuffle of the target
+    N_3@1                                    χ²      16.1 at ['q64.3', 'F0@3', 'F4@1'], purity 0.5163; shuffle 15.5
+    N_3@2                                    χ²    5207.9 at ['q64.5', 'L3@q2', 'F1@3'], purity 0.7565; shuffle 27.0
+    N_3@1 + N_3@2                            χ²      21.7 at ['P5', 'F0@3', 'F4@1'], purity 0.5179; shuffle 17.0
+    κ                                        χ²      29.5 at ['q64.3', 'F3@1', 'F4@3'], purity 0.5220; shuffle 16.4
+    κ + N_3@1 + N_3@2 (governed, control)    χ²    2607.8 at ['P2', 'F2@0', 'F3@1'], purity 0.6309; shuffle 19.7
+  d = 67: 21 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part share --d 19 --dumps ../work/dumps/n_{d}_a.json
+d = 19: 19607 eligible q in [13, 999961] from 1 dump(s)
+  equidistribution of the symbols of the normalized generator (N = 19607): shares of 1: N_3@1 50.19%, N_3@2 49.75%, N_3@1 + N_3@2 49.83%, κ 49.60%, κ + N_3@1 + N_3@2 (governed, control) 49.99%
+  χ² of one common share over the classes of a group (z of Wilson–Hilferty; groups of at most 12 bits), then the largest parity of at most 3 bits of the group (z) with the largest for a shuffle of the target
+    P_2..P_6                     N_3@1                                    χ² z  -0.2 (m = 6), purity z  -0.5; parity |z| 1.06 (shuffle 1.38)
+    P_2..P_6                     N_3@2                                    χ² z  +1.3 (m = 6), purity z  +1.2; parity |z| 1.82 (shuffle 2.31)
+    P_2..P_6                     N_3@1 + N_3@2                            χ² z  +1.3 (m = 6), purity z  +0.1; parity |z| 1.35 (shuffle 1.09)
+    P_2..P_6                     κ                                        χ² z  +1.2 (m = 6), purity z  +0.6; parity |z| 1.56 (shuffle 1.41)
+    P_2..P_6                     κ + N_3@1 + N_3@2 (governed, control)    χ² z +49.2 (m = 6), purity z +149.6; parity |z| 69.34 (shuffle 0.75)
+    q mod 64                     N_3@1                                    χ² z  +0.8 (m = 32), purity z  +0.5; parity |z| 2.06 (shuffle 1.71)
+    q mod 64                     N_3@2                                    χ² z  +0.6 (m = 32), purity z  -0.3; parity |z| 1.76 (shuffle 2.05)
+    q mod 64                     N_3@1 + N_3@2                            χ² z  -0.4 (m = 32), purity z  -2.1; parity |z| 1.65 (shuffle 2.28)
+    q mod 64                     κ                                        χ² z  -1.4 (m = 32), purity z  -2.2; parity |z| 1.84 (shuffle 2.08)
+    q mod 64                     κ + N_3@1 + N_3@2 (governed, control)    χ² z  -0.7 (m = 32), purity z  -1.7; parity |z| 1.61 (shuffle 2.36)
+    P_j, q mod 64                N_3@1                                    χ² z  +0.0 (m = 63), purity z  -0.0; parity |z| 2.64 (shuffle 2.06)
+    P_j, q mod 64                N_3@2                                    χ² z  +1.0 (m = 63), purity z  -0.2; parity |z| 2.46 (shuffle 1.69)
+    P_j, q mod 64                N_3@1 + N_3@2                            χ² z  -0.5 (m = 63), purity z  -2.3; parity |z| 1.92 (shuffle 2.29)
+    P_j, q mod 64                κ                                        χ² z  -0.1 (m = 63), purity z  -1.1; parity |z| 1.84 (shuffle 2.56)
+    P_j, q mod 64                κ + N_3@1 + N_3@2 (governed, control)    χ² z +73.6 (m = 63), purity z +128.2; parity |z| 70.29 (shuffle 2.78)
+    L(S_0,2) at q_1, q_2         N_3@1                                    χ² z  +0.4 (m = 8), purity z  +1.0; parity |z| 2.06 (shuffle 1.65)
+    L(S_0,2) at q_1, q_2         N_3@2                                    χ² z  +1.6 (m = 8), purity z  +1.8; parity |z| 2.06 (shuffle 1.06)
+    L(S_0,2) at q_1, q_2         N_3@1 + N_3@2                            χ² z  -0.2 (m = 8), purity z  +0.4; parity |z| 1.65 (shuffle 1.82)
+    L(S_0,2) at q_1, q_2         κ                                        χ² z  -0.4 (m = 8), purity z  +0.1; parity |z| 1.28 (shuffle 1.24)
+    L(S_0,2) at q_1, q_2         κ + N_3@1 + N_3@2 (governed, control)    χ² z  -0.4 (m = 8), purity z  -0.2; parity |z| 1.38 (shuffle 1.71)
+    F(S_0,2) at the four primes  N_3@1                                    χ² not used (more than 12 bits); parity |z| 2.89 (shuffle 2.66)
+    F(S_0,2) at the four primes  N_3@2                                    χ² not used (more than 12 bits); parity |z| 70.18 (shuffle 2.38)
+    F(S_0,2) at the four primes  N_3@1 + N_3@2                            χ² not used (more than 12 bits); parity |z| 2.72 (shuffle 2.49)
+    F(S_0,2) at the four primes  κ                                        χ² not used (more than 12 bits); parity |z| 2.52 (shuffle 2.78)
+    F(S_0,2) at the four primes  κ + N_3@1 + N_3@2 (governed, control)    χ² not used (more than 12 bits); parity |z| 3.49 (shuffle 2.72)
+    ray class bits of g          N_3@1                                    χ² not used (more than 12 bits); parity |z| 2.62 (shuffle 3.48)
+    ray class bits of g          N_3@2                                    χ² not used (more than 12 bits); parity |z| 2.25 (shuffle 2.44)
+    ray class bits of g          N_3@1 + N_3@2                            χ² not used (more than 12 bits); parity |z| 2.95 (shuffle 2.74)
+    ray class bits of g          κ                                        χ² not used (more than 12 bits); parity |z| 2.66 (shuffle 2.78)
+    ray class bits of g          κ + N_3@1 + N_3@2 (governed, control)    χ² not used (more than 12 bits); parity |z| 70.92 (shuffle 2.66)
+  any function of at most 3 governed bits (53 bits: P_j, q mod 64, the symbols of L(S_0,2) and F(S_0,2) at the primes over q): the largest χ² of the target against the joint value (df 7), purity of that triple, and the largest χ² for a shuffle of the target
+    N_3@1                                    χ²      23.3 at ['q64.2', 'q64.5', 'F3@3'], purity 0.5139; shuffle 17.6
+    N_3@2                                    χ²    9784.0 at ['q64.4', 'F2@0', 'F3@3'], purity 0.7537; shuffle 24.0
+    N_3@1 + N_3@2                            χ²      18.7 at ['F4@1', 'F6@0', 'F6@3'], purity 0.5138; shuffle 16.2
+    κ                                        χ²      20.2 at ['P5', 'F1@0', 'F3@1'], purity 0.5133; shuffle 19.3
+    κ + N_3@1 + N_3@2 (governed, control)    χ²    9780.5 at ['P2', 'F6@3', 'F7@1'], purity 0.7544; shuffle 22.5
+  d = 19: 31 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part share --d 43 --dumps ../work/dumps/n_{d}_a.json ../work/dumps/n_{d}_b.json
+d = 43: 19623 eligible q in [19, 999983] from 2 dump(s)
+  equidistribution of the symbols of the normalized generator (N = 19623): shares of 1: N_3@1 50.49%, N_3@2 49.71%, N_3@1 + N_3@2 49.33%, κ 49.85%, κ + N_3@1 + N_3@2 (governed, control) 49.75%
+  χ² of one common share over the classes of a group (z of Wilson–Hilferty; groups of at most 12 bits), then the largest parity of at most 3 bits of the group (z) with the largest for a shuffle of the target
+    P_2..P_6                     N_3@1                                    χ² z  +0.1 (m = 6), purity z  -0.8; parity |z| 1.49 (shuffle 1.55)
+    P_2..P_6                     N_3@2                                    χ² z  -0.4 (m = 6), purity z  -2.2; parity |z| 1.05 (shuffle 1.25)
+    P_2..P_6                     N_3@1 + N_3@2                            χ² z  +1.3 (m = 6), purity z  +0.5; parity |z| 1.89 (shuffle 2.33)
+    P_2..P_6                     κ                                        χ² z  +1.8 (m = 6), purity z  -0.7; parity |z| 1.51 (shuffle 1.22)
+    P_2..P_6                     κ + N_3@1 + N_3@2 (governed, control)    χ² z +34.9 (m = 6), purity z +109.2; parity |z| 35.10 (shuffle 0.76)
+    q mod 64                     N_3@1                                    χ² z  -1.1 (m = 32), purity z  -1.6; parity |z| 2.25 (shuffle 2.59)
+    q mod 64                     N_3@2                                    χ² z  +0.4 (m = 32), purity z  +0.3; parity |z| 2.23 (shuffle 1.76)
+    q mod 64                     N_3@1 + N_3@2                            χ² z  -0.5 (m = 32), purity z  -0.4; parity |z| 2.03 (shuffle 1.86)
+    q mod 64                     κ                                        χ² z  +0.2 (m = 32), purity z  -1.1; parity |z| 2.36 (shuffle 2.12)
+    q mod 64                     κ + N_3@1 + N_3@2 (governed, control)    χ² z  +1.5 (m = 32), purity z  +1.1; parity |z| 2.73 (shuffle 2.81)
+    P_j, q mod 64                N_3@1                                    χ² z  +0.6 (m = 63), purity z  +0.5; parity |z| 2.91 (shuffle 2.68)
+    P_j, q mod 64                N_3@2                                    χ² z  -0.2 (m = 63), purity z  -0.6; parity |z| 3.69 (shuffle 3.05)
+    P_j, q mod 64                N_3@1 + N_3@2                            χ² z  +0.4 (m = 63), purity z  -0.8; parity |z| 2.53 (shuffle 2.35)
+    P_j, q mod 64                κ                                        χ² z  -0.1 (m = 63), purity z  -1.6; parity |z| 2.36 (shuffle 2.71)
+    P_j, q mod 64                κ + N_3@1 + N_3@2 (governed, control)    χ² z +55.4 (m = 63), purity z +83.7; parity |z| 36.83 (shuffle 2.16)
+    L(S_0,2) at q_1, q_2         N_3@1                                    χ² z  +0.6 (m = 8), purity z  +1.5; parity |z| 2.25 (shuffle 1.62)
+    L(S_0,2) at q_1, q_2         N_3@2                                    χ² z  -2.4 (m = 8), purity z  -2.3; parity |z| 0.81 (shuffle 1.65)
+    L(S_0,2) at q_1, q_2         N_3@1 + N_3@2                            χ² z  +0.1 (m = 8), purity z  +1.8; parity |z| 1.86 (shuffle 1.86)
+    L(S_0,2) at q_1, q_2         κ                                        χ² z  -0.2 (m = 8), purity z  -0.1; parity |z| 1.56 (shuffle 2.66)
+    L(S_0,2) at q_1, q_2         κ + N_3@1 + N_3@2 (governed, control)    χ² z  -1.4 (m = 8), purity z  -1.4; parity |z| 1.02 (shuffle 1.78)
+    F(S_0,2) at the four primes  N_3@1                                    χ² not used (more than 12 bits); parity |z| 2.51 (shuffle 2.91)
+    F(S_0,2) at the four primes  N_3@2                                    χ² not used (more than 12 bits); parity |z| 36.01 (shuffle 3.28)
+    F(S_0,2) at the four primes  N_3@1 + N_3@2                            χ² not used (more than 12 bits); parity |z| 3.03 (shuffle 3.02)
+    F(S_0,2) at the four primes  κ                                        χ² not used (more than 12 bits); parity |z| 3.21 (shuffle 3.25)
+    F(S_0,2) at the four primes  κ + N_3@1 + N_3@2 (governed, control)    χ² not used (more than 12 bits); parity |z| 35.94 (shuffle 4.09)
+    ray class bits of g          N_3@1                                    χ² not used (more than 12 bits); parity |z| 1.85 (shuffle 3.15)
+    ray class bits of g          N_3@2                                    χ² not used (more than 12 bits); parity |z| 9.96 (shuffle 2.42)
+    ray class bits of g          N_3@1 + N_3@2                            χ² not used (more than 12 bits); parity |z| 1.88 (shuffle 2.63)
+    ray class bits of g          κ                                        χ² not used (more than 12 bits); parity |z| 2.41 (shuffle 2.05)
+    ray class bits of g          κ + N_3@1 + N_3@2 (governed, control)    χ² not used (more than 12 bits); parity |z| 70.74 (shuffle 1.98)
+  any function of at most 3 governed bits (57 bits: P_j, q mod 64, the symbols of L(S_0,2) and F(S_0,2) at the primes over q): the largest χ² of the target against the joint value (df 7), purity of that triple, and the largest χ² for a shuffle of the target
+    N_3@1                                    χ²      24.1 at ['P2', 'F1@2', 'F6@1'], purity 0.5123; shuffle 20.2
+    N_3@2                                    χ²    5032.3 at ['F1@2', 'F1@3', 'F7@0'], purity 0.7531; shuffle 20.3
+    N_3@1 + N_3@2                            χ²      25.1 at ['P6', 'F2@0', 'F7@3'], purity 0.5158; shuffle 25.4
+    κ                                        χ²      25.0 at ['F0@1', 'F1@3', 'F2@0'], purity 0.5150; shuffle 23.6
+    κ + N_3@1 + N_3@2 (governed, control)    χ²    6701.6 at ['P2', 'F5@1', 'F6@1'], purity 0.7553; shuffle 24.1
+  d = 43: 41 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part share --d 163 --dumps ../work/dumps/n_{d}_a.json ../work/dumps/n_{d}_b.json
+d = 163: 19658 eligible q in [5, 999983] from 2 dump(s)
+  equidistribution of the symbols of the normalized generator (N = 19658): shares of 1: N_3@1 49.52%, N_3@2 50.01%, N_3@1 + N_3@2 49.05%, κ 50.30%, κ + N_3@1 + N_3@2 (governed, control) 49.59%
+  χ² of one common share over the classes of a group (z of Wilson–Hilferty; groups of at most 12 bits), then the largest parity of at most 3 bits of the group (z) with the largest for a shuffle of the target
+    P_2..P_6                     N_3@1                                    χ² z  +0.1 (m = 6), purity z  -0.5; parity |z| 1.51 (shuffle 1.54)
+    P_2..P_6                     N_3@2                                    χ² z  +1.0 (m = 6), purity z  +1.8; parity |z| 2.30 (shuffle 1.06)
+    P_2..P_6                     N_3@1 + N_3@2                            χ² z  -1.4 (m = 6), purity z  +3.1; parity |z| 2.74 (shuffle 2.67)
+    P_2..P_6                     κ                                        χ² z  -0.6 (m = 6), purity z  -0.8; parity |z| 1.37 (shuffle 0.90)
+    P_2..P_6                     κ + N_3@1 + N_3@2 (governed, control)    χ² z +34.8 (m = 6), purity z +98.6; parity |z| 35.15 (shuffle 1.51)
+    q mod 64                     N_3@1                                    χ² z  +1.7 (m = 32), purity z  +1.6; parity |z| 2.38 (shuffle 1.91)
+    q mod 64                     N_3@2                                    χ² z  +0.8 (m = 32), purity z  +0.8; parity |z| 2.41 (shuffle 2.61)
+    q mod 64                     N_3@1 + N_3@2                            χ² z  +0.7 (m = 32), purity z  +1.6; parity |z| 2.67 (shuffle 2.67)
+    q mod 64                     κ                                        χ² z  -0.3 (m = 32), purity z  +0.6; parity |z| 2.80 (shuffle 2.84)
+    q mod 64                     κ + N_3@1 + N_3@2 (governed, control)    χ² z  +0.1 (m = 32), purity z  -0.2; parity |z| 2.31 (shuffle 2.30)
+    P_j, q mod 64                N_3@1                                    χ² z  +1.2 (m = 63), purity z  +1.0; parity |z| 2.38 (shuffle 2.01)
+    P_j, q mod 64                N_3@2                                    χ² z  -0.5 (m = 63), purity z  -0.1; parity |z| 2.48 (shuffle 1.98)
+    P_j, q mod 64                N_3@1 + N_3@2                            χ² z  -0.1 (m = 63), purity z  +0.9; parity |z| 2.95 (shuffle 2.84)
+    P_j, q mod 64                κ                                        χ² z  +0.1 (m = 63), purity z  +1.1; parity |z| 2.92 (shuffle 2.44)
+    P_j, q mod 64                κ + N_3@1 + N_3@2 (governed, control)    χ² z +55.0 (m = 63), purity z +58.8; parity |z| 35.73 (shuffle 2.33)
+    L(S_0,2) at q_1, q_2         N_3@1                                    χ² z  -0.4 (m = 8), purity z  -1.1; parity |z| 1.61 (shuffle 1.36)
+    L(S_0,2) at q_1, q_2         N_3@2                                    χ² z  +1.6 (m = 8), purity z  +2.6; parity |z| 2.41 (shuffle 2.65)
+    L(S_0,2) at q_1, q_2         N_3@1 + N_3@2                            χ² z  -0.5 (m = 8), purity z  +1.4; parity |z| 2.67 (shuffle 2.67)
+    L(S_0,2) at q_1, q_2         κ                                        χ² z  -1.7 (m = 8), purity z  -3.0; parity |z| 0.93 (shuffle 2.25)
+    L(S_0,2) at q_1, q_2         κ + N_3@1 + N_3@2 (governed, control)    χ² z  -0.1 (m = 8), purity z  -0.2; parity |z| 1.51 (shuffle 1.26)
+    F(S_0,2) at the four primes  N_3@1                                    χ² not used (more than 12 bits); parity |z| 3.15 (shuffle 3.42)
+    F(S_0,2) at the four primes  N_3@2                                    χ² not used (more than 12 bits); parity |z| 35.36 (shuffle 2.90)
+    F(S_0,2) at the four primes  N_3@1 + N_3@2                            χ² not used (more than 12 bits); parity |z| 2.78 (shuffle 3.14)
+    F(S_0,2) at the four primes  κ                                        χ² not used (more than 12 bits); parity |z| 2.84 (shuffle 3.22)
+    F(S_0,2) at the four primes  κ + N_3@1 + N_3@2 (governed, control)    χ² not used (more than 12 bits); parity |z| 36.62 (shuffle 2.87)
+    ray class bits of g          N_3@1                                    χ² not used (more than 12 bits); parity |z| 2.30 (shuffle 3.22)
+    ray class bits of g          N_3@2                                    χ² not used (more than 12 bits); parity |z| 10.64 (shuffle 2.87)
+    ray class bits of g          N_3@1 + N_3@2                            χ² not used (more than 12 bits); parity |z| 2.67 (shuffle 2.67)
+    ray class bits of g          κ                                        χ² not used (more than 12 bits); parity |z| 2.41 (shuffle 3.38)
+    ray class bits of g          κ + N_3@1 + N_3@2 (governed, control)    χ² not used (more than 12 bits); parity |z| 69.24 (shuffle 3.10)
+  any function of at most 3 governed bits (57 bits: P_j, q mod 64, the symbols of L(S_0,2) and F(S_0,2) at the primes over q): the largest χ² of the target against the joint value (df 7), purity of that triple, and the largest χ² for a shuffle of the target
+    N_3@1                                    χ²      20.8 at ['F1@1', 'F1@2', 'F4@0'], purity 0.5148; shuffle 18.8
+    N_3@2                                    χ²    4901.3 at ['F1@3', 'F2@3', 'F3@3'], purity 0.7496; shuffle 24.1
+    N_3@1 + N_3@2                            χ²      20.1 at ['q64.2', 'F0@0', 'F1@1'], purity 0.5147; shuffle 17.9
+    κ                                        χ²      26.7 at ['P2', 'q64.4', 'F1@0'], purity 0.5154; shuffle 21.9
+    κ + N_3@1 + N_3@2 (governed, control)    χ²    6628.4 at ['P2', 'q64.2', 'F6@3'], purity 0.7549; shuffle 25.8
+  d = 163: 42 s

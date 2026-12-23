@@ -1,25 +1,15 @@
-# Notes task 46
-Wed Dec 23 05:01:59 PM UTC 2026 start: read pages.
+# NOTES task 44
 
-## 2026-12-23 17:04:28 item 1 plan
-- Read FIMR (arXiv 1110.6331) Sec 12 (Prop 12.1, Lemma 12.3, Cor 12.4, Lemma 12.5) in ~/dl/fimr.
-- Derivation (mine): x = Tr g, n = N g, (g) = Q2' * (S0 primes). N3@2(g) = (x/q2)_L = (x,n)_{q2}. For v not in S0∪∞, v != q2:
-  (x,n)_v = (x,-xiE)_v (n = -g^2 mod W when v | x; inert v gives extra -1 = (xiE/v)). Product formula twice:
-  N3@2(g) = sum_{v | 2 d inf} (Tr g, -xiE N g)_v. Split v: (Tr g,-N g)_v = (g1,g2)_v by Steinberg (g1/u + g2/u = 1).
-- TODO: local terms at 2 and d when F_W/L_w non-split; invariance under squares; data check.
-
-## 2026-12-23 17:08:06 item 1 findings
-- Theorem A verified numerically (60 q per d, all 5 d, g = totally positive generator, no pi): N3@2(g) = sum_{v|2 d inf} (Tr g, -xiE N g)_v. work/ex1.py.
-- Invariance under g -> g h^2 (units): 0 changes in ~90 trials per v (work/ex2.py). PROOF found: Tr g * Tr(g h^2) = Tr(gh)^2 + N(g)(h - sigma h)^2 = A^2 - N(sg) B^2 (A = Tr(gh), B = 2b, h=a+bs) so (Tr g Tr(gh^2), N(sg))_v = 1. 
-- Odd ramified v: phi_v(g) = (2/w)(g mod W / w); odd split: (g1,g2)_v (Steinberg); real: [g1<0][g2<0].
-- Next: tables at v|2 by enumeration of finite group V_v (functions local_tables in laws/inert_kappa_field.py), ANF degree.
-
-## 2026-12-23 17:13:33 progress
-- Theorem A proved+verified. Local tables at v|2,d by enumeration of V_v (work/ex3.py): phi_v exactly quadratic (ANF deg 2) at every v, verified at 100 random g each. At split v and v|2: polarization = (g, sigma h)_{E_v} (work/ex4.py, 0 mismatches of 150); odd ramified (d=11,19,67): phi = (2/w)(g/W) affine.
-- Pool of random elements must come from F.nf_get_zk() (small-coefficient powers of x lie in a non-maximal order: only even valuations of a-1 at 2).
-- Plan: code in laws/inert_kappa_field.py: parts spin (item1+2, dump rows), link (item3), bias (4a on kappa-only scan d=67 to 3e6), pair (4b d=163 to 3e6 using spin dump).
-
-## 2026-12-23 17:16:57 code state
-- laws/inert_kappa_field.py: added circ() (refactor of gen_row), over, rel_trace, phi_at, local_table, anf, r2_bit, swinit, ray_bits, spin_job. work/ex6.py: all five d pass (N32 = sum phi direct and via tables; R2 via lam_D; kappa = P2+q3+R2+Phi+N31) at q<=3000.
-- scan67 (kappa-only scan d=67 to 3e6, 2 workers) running in background -> work/dumps/scan67.txt, work/runs/scan67.log
-- TODO: spin() main + link() + bias() parts, run to 1e6 at 5 d (dumps in work/dumps), d=163 to 3e6, write pages inert-kappa-4.md, results blocks, REPORT.
+- 2026-12-23T15:45:50Z Read inert-kappa-2.md, inert-kappa.md, inert-base.md (Cor 4, Lemma Q), inert-h6.md, REPORT40. Next: read laws/inert_kappa_field.py (defect part), then d=19 proof.
+- 2026-12-23T15:51:10Z KEY FINDINGS (d=43,163,19): Z = {zeta in L(S_0,2): positive, N_{L/Q} square} = 4 classes {0,6,xiE,6+xiE} at d=43,163 (printed by work/ex3.py); at d=19 {0,6,8,14}. Class 6,30 (d=43) have ODD valuation at both primes over d; 0,24 even. For tot.pos. g (unit at d), val parity of zeta = nu(xi''). So zeta in {1,xiE} iff nu(xi'')=0. At nu(xi'')=1 (half of q at d=43!) zeta in {6,30}: TASK PREMISE for item 2 FAILS at half of q; fix = g*pi, pi tot.pos. generator of W_a W_b (primes over d). Data (work/ex2.py, q<3000, d=43): nu=1 <=> g^ has mixed signs; zeta in {14,22} then.
+  d=19: for g (equal signs automatically by (a)), nu(xi'')=0 so zeta even val, positive, square norm => zeta in {0,8} (class 8 trivial at d, nonsquare at 2). Simple proof, no local analysis at 2 needed. Need explicit bit b(g).
+- 2026-12-23T15:54:14Z Added nwinit/gen_row/normal_job to laws/inert_kappa_field.py (draft, no 'normal' part/printing yet). work/ex4.py tests: d=43 q<4000: nu=0 -> zeta(g0)=0, fit holds; nu=1 -> zeta(g0)=6 (odd), g0*pi (pi tot.pos. gen of W_a W_b) gives zeta=24=xi_E, admissible (nffactor), fit holds, 133/133.
+- 2026-12-23T15:55:35Z Added part 'normal' (nwinit, gen_row, normal_job, normal) to laws/inert_kappa_field.py; lint clean. d=19,163 small tests ok (fit holds at normalized g, 197 and 203 q). Running d=19 q<=2e5 dump to work/dumps/normal_19_2e5.json for the explicit bit b(g)=[zeta=8] analysis. Plan: explicit bit analysis -> full runs d=11,67 (5e5), 19,43,163 (1e6) -> pages -> item 4 (share) test -> REPORT.
+- 2026-12-23T15:57:14Z Added gov bits to normal_job, share() (item 4), --share flag. Waiting on d=19 2e5 dump (explicit bit analysis: work/an19.py). THEORY (for page kappa-3): Z_d={zeta in L(S_0,2) positive, N_{L/Q} square} finite; zeta=N(g)xi'' in Z_d for g tot.pos.; val parity at d = nu(xi''); proofs of items 1,2 only need this + Cor.4 (Thm 1 part 3 extended to zeta=xi_E). d=43/163 nu=1 needs g*pi.
+- 2026-12-23T16:00:40Z d=19 RESULT (dump work/dumps/normal_19_2e5.json, 4516 q, fit holds at normalized g, share() ran): explicit bit b(g)=[zeta=8] = [(N_{F/L}g, a0)_{w_2} = -1] = (g,a0)_{W1}+(g,a0)_{W2}, a0 = t-4 (L=Q(t), t^3-49248t+4210704), NO q mod 8 / flag terms. Reason: (class 8, a0)=-1 and (line of E^(D)(Q_2)/2, a0)=+1 for D=1,3,5,7 (work/ex6.py), so (xi'',a0)_{w_2}=1. eta0 = tot.pos. unit mask 5 (norm class 8). Added 'bk','bk1' to gen_row and a check in normal(). d=11,67: Z_even={0,8} too (need local line at 2 to kill 8: old Theorem 2). N_3@2 is correlated with F(S_0,2) symbols (parity z=33) = governed involution type; N_3@1 flat.
+- 2026-12-23T16:02:37Z Full runs launched: work/runall.sh (sequential; blocks -> work/dumps/results_new.txt, progress.txt; dumps n_{d}_a/b.json). Also added parts: share (reads dumps), line2_check (d=19 local lines), top-3-bit chi2 in share(). Next: draft proofs/inert-kappa-3.md (Lemma Z_d group of order 4, Thm 3 d=43/163 incl nu=1 factor pi, Thm 4 d=19 bit (N g, t-4)_{w_2}, Thm 5 all d), edit top of kappa-2, link kappa.md; then run share part on dumps, REPORT.
+- 2026-12-23T16:03:38Z Drafts: work/draft_kappa3_head.md, work/draft_kappa3_body.md (Z_d lemma, Prop 2, Thm 3 d=43/163). TODO: Thm 4 (d=19), Thm 5 all d, data tables, share section; top of kappa-2; link in kappa.md.
+- 2026-12-23T16:18:00Z Runs done: d=11 (5e5; 10449 q), d=67 (5e5; 10454), d=19 (1e6; 19607): fit at normalized g: 0 failures; bit (N g, t+k)_{w2}: k=-4,-3,-1,1,3 0 failures at 34298 generators, k=-2,0,2,4 and single-prime fail ~50%. Z_d: d=11 [0,8,22,30] ev [0,8] xiE 22; d=67 [0,6,8,14] ev [0,8] xiE 6; d=19 [0,6,8,14] ev [0,8] xiE 14; d=43 [0,6,24,30] ev [0,24] xiE 24; d=163 [0,6,8,14] ev [0,8] xiE 8. d=43,163 runs in progress (a,b ranges). Next: edit pages when done; run --part share with dumps; REPORT.
+- 2026-12-23T16:24:34Z FOUND: nu(xi'') at d=43 is an exact Frobenius bit: nu = [beta nonsquare at q_2] for beta in a coset of 16 classes of L(S_0,2) (ex8.py); proof by Hilbert reciprocity in L for (xi'',beta): needs beta orth. at w_2 to lines of E^(D)(Q_2)/2 (D=1,3,5,7) and <lambda_d,beta>_d nonzero. Added nu_beta() + nub check to normal(); needs rerun of d=43 a,b after runall (43b started before edit; 163 runs include it). kappa-2 top section inserted (line 5). Drafts in work/draft_kappa3_*.md.
+- 2026-12-23T16:49:14Z WROTE proofs/inert-kappa-3.md (full, has SHARE_SECTION placeholder). kappa-2 top section added. TODO: share section from share blocks (results_new2.txt), results file assembly, kappa-2 'what is proved' edits + files table + link at end, kappa.md link, math count, REPORT. Results blocks: results_new.txt (11,67,19,163a,b) + results_new2.txt (43a,b + shares); skip old 43 blocks in results_new.txt.
+- 2026-12-23T16:55:13Z All runs done; results appended to results/inert_kappa_field.txt (12 blocks); kappa-3 page complete incl. share section; kappa-2 top + edits; kappa.md link. Remaining: final lint, REPORT.md, ~/out44. Memory/time: runs fine.
