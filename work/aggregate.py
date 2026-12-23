@@ -23,7 +23,7 @@ def parse(path):
                              cases=cases, ctl=ctl, notau=int(mu.group(1)), par2=int(mu.group(2)), base=mu.group(3) == "True",
                              hil=(int(hl.group(1)), int(hl.group(2))), b2=ast.literal_eval(b2.group(1)),
                              nother=int(nl.group(1)), lawfail=int(nl.group(2)), sec=int(sec.group(1)) if sec else 0,
-                             second="a second solution of the norm equation True" in line, alphaprime="α·prime fails 1" in line))
+                             second="a second solution of the norm equation True" in line, alphaprime="α·p fails 1" in line))
         if re.match(r"d = \d+: bsd at", line):
             bsd.append(line.strip())
     return sets, bsd

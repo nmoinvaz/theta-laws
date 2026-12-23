@@ -14,3 +14,4 @@
 2026-12-23T02:19:49Z relaunched work/runall.sh with final code (tame, k3 d11..d163b, k4 d11..163); logs work/runs/*.txt, progress.txt
 2026-12-23T02:21:23Z waiting on production; wrote work/aggregate.py (partial) and work/assemble.sh (concats work/runs/*.txt into results/inert_262.txt)
 2026-12-23T02:27:56Z tame + k3_d11 done
+2026-12-23T02:35:19Z alpha*prime mutant crashed at d19/67/163 (bnfisprincipal t_COL); now alpha*p. relaunched all runs.

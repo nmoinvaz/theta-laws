@@ -23,7 +23,7 @@ The steps, each with a control (a mutant that must fail), printed one line per s
            after a PARI error, counted. Control: r + 2 in place of r.
   alpha    for every entry (i, j) a basis (ξ, ξ') of the plane ⟨ξ_i, ξ_j⟩ and α ∈ F_ξ(S, 2) with N(α) ≡ ξ', found by
            linear algebra over F₂ on the coordinates of norms in L(S, 2); α has even valuation outside S; symbols at
-           the cell primes by nfislocalpower. Controls: α times a prime element outside S; a second solution of the norm
+           the cell primes by nfislocalpower. Controls: α times a prime p outside S; a second solution of the norm
            equation gives symbols that differ by a character of the class.
   fit      one alternating M_c per class with rank(M_c + Σ N_p) = s at all twists of the class; each M_c(i, j) is a
            sum of local terms f(n mod 8) + Σ g_t((−n/q_t)) (separable) and affine in x; the law with M and N'_p.
@@ -454,9 +454,7 @@ def pipeline(en, pool, T, g, nmax, rng, cache_ns):
     for pr in prs[:1]:
         e, x, fld, al, part, kern = ent[pr]
         p0 = next(p for p in primes if p not in fld["S"])
-        prp = next(pp for pp in pari.idealprimedec(fld["F"], p0) if int(pp[3]) == 3)
-        gen = pari.lift(pari.nfbasistoalg(fld["F"], pari.bnfisprincipal(fld["F"], prp, 1)[1]))
-        al2 = pari.lift(pari.Mod(al * gen, fld["F"].nf_get_pol()))
+        al2 = pari.lift(pari.Mod(al * p0, fld["F"].nf_get_pol()))
         ok2, even2 = valid_alpha(en, T, fld, al2, tab[x][0])
         ctl_alpha_val += int(not even2)
         assert ctl_alpha_val == 1
@@ -657,7 +655,7 @@ def main():
                       f"{a.nmax4 if g['r'] == 4 else a.nmax}, m ≤ {res['maxm']}, ≥ {res['small']} per class; s hist "
                       f"{res['hist']}, ellrank(F) fallbacks {res['fb']}; one M_c per class, separable and affine "
                       f"{res['nsep']} of {res['nent']}; law failures 0; controls fail {dict(res['ctl'])}; a second "
-                      f"solution of the norm equation {res['second']}; α·prime fails {res['ctl_alpha']}; val: "
+                      f"solution of the norm equation {res['second']}; α·p fails {res['ctl_alpha']}; val: "
                       f"a_q = parity + τ at all, cases {dict(res['cases'])}, bases {dict(res['chosen'])}, three base "
                       f"matrices predict all, law at {res['nother']} twists of the others failures {res['other_law']}; "
                       f"mutants: no τ at {res['notau']}, degree-2 parity at {res['par2']}, flipped base "
