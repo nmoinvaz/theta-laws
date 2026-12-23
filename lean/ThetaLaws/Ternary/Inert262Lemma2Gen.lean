@@ -10,10 +10,9 @@ family exists exactly when `w ≤ 2`. At `k = m + 1 = 3` this is part 2 of Lemma
 `⇒` counts: with `S i` the weight of `y i`, the coordinates not covered by any `y i`, and `φ · y i = 0`, it shows
 `w ≤ 1 + (Σ S i - m) ≤ 2`. The proof of `⇐` is by induction on `m`, with an explicit family when `φ` begins with 1.
 
-Not formalized: that a family of `m` nonzero vectors with disjoint supports is independent and that `Y` has dimension
-`m`, so that the family is a basis of `Y`; this is standard. `Inert262Lemma2.lean` proves it at `k = 3` with the
-basis property stated. The `mutant_*` theorems show the statement fails with the bound `w ≤ 1`, with `w ≤ 3`, and
-with disjointness dropped.
+`Inert262Lemma2Basis.lean` proves that such a family is independent and spans `Y`, so it is a basis.
+`Inert262Lemma2.lean` proves it at `k = 3` with the basis property stated. The `mutant_*` theorems show
+the statement fails with the bound `w ≤ 1`, with `w ≤ 3`, and with disjointness dropped.
 -/
 
 namespace ThetaLaws.Ternary.Inert262Lemma2Gen
