@@ -18,13 +18,17 @@ The steps, each with controls (mutants that must fail), one printed line per d o
             at every q. Also, for each u ∈ ⟨−1, 2, q*⟩, the terms change by the Hilbert symbols (u, D)_v.
             Controls: each term dropped, D = −1 in place of D = −q*, 2α in the 2-adic term only, one prime of the
             pair 𝔔 exchanged, the term of the other half.
-  classes   k = 1, 3: M_c(i, j) of every class c from ellrank at the first twists of c, against the formula at a twist
-            of c, and s(D) = rank(M_c + Σ N_p) predicted from α alone at every twist. Controls: as above.
+  classes   k = 1, 2, 3: M_c(i, j) of every class c from ellrank at the first twists of c, against the formula at a
+            twist of c, and s(D) = rank(M_c + Σ N_p) predicted from α alone at every twist. Also at further α and at
+            −α. Controls: as above. At k = 2 (the pairs of (259) with ξ_E ∈ G_T, d = 43, 163) D is a nonsquare unit at d
+            and the term Φ_d(D) = [(D, α)_{𝔓_1} (D, α)_{𝔓_2} = −1] + λ_d(ξ') [H ∉ 2E(Q_d)] is added, H ∈ E(Q_d) a half
+            of P_E, 𝔓_1, 𝔓_2 the primes of F over d (e = 1, 2) aligned with H; controls: each part dropped, one prime
+            exchanged.
   b1        every entry used by inert_local2.py, k = 1, 2, 3: b_1 from ellrank at the classes x = 0, e_1 against
             ℓ_2(−1). Controls: ℓ_2(−d), ℓ_2(−1) + 1 in type B2, the symbol of 2α.
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_base.py --part sweep256 [--Q 1000]
-       [--d 11 ...] [--workers 3] | --part classes --k 1|3 [--Q 200] | --part b1 --k 1|2|3 [--Q 200] [--stretch]
+       [--d 11 ...] [--workers 3] | --part classes --k 1|2|3 [--Q 200] | --part b1 --k 1|2|3 [--Q 200] [--stretch]
 """
 
 import argparse
@@ -42,6 +46,7 @@ import inert_259_kappa as K
 import inert_256_q as Q56
 import inert_262 as Q
 import inert_local2 as LL
+from inert_255_proof import loc_sq
 from inert_256_fit import same_class
 from inert_257 import kummer_class
 
@@ -367,12 +372,92 @@ def sweep256(a):
             assert v > 0, k
 
 
+def d_data(en, fld, xi, PE, N=60):
+    """the term at d for even k: the points H ∈ E(Q_d) with 2H = P_E (d-adic roots of the duplication quartic, integers
+    mod d^N) with the flag H ∈ 2E(Q_d), and for each the primes of F over d aligned with H, by the residue of
+    √ξ_E / (r w) against ((X − θ)² − f'(θ)) / (2Y) as in eps_at; the primes are split by e = 1, 2"""
+    pari, d, F, R = en.pari, en.d, fld["F"], fld["R"]
+    A4, A6 = short_model(en)
+    E = en.E
+    x, y = PE[0], PE[1]
+    X = 36 * x + 3 * E[5]
+    Y = 108 * (2 * y + int(E[0]) * x + int(E[2]))
+    den = int(pari.denominator(X))
+    rx = int(pari.sqrtint(den))
+    assert rx * rx == den
+    u = int(pari.numerator(X))
+    poly = pari(f"{den}*(x^4 - 2*({A4})*x^2 - 8*({A6})*x + ({A4})^2) - 4*({u})*(x^3 + ({A4})*x + ({A6}))")
+    pad = f"O({d}^{N})"
+    Yp = pari(f"{Y} + {pad}")
+    Fpol = F.nf_get_pol()
+    xip = pari.lift(pari.Mod(den * (X - pari("t")), en.Lpol))
+    wsq = pari.lift(pari.Mod(xi, en.Lpol) / pari.Mod(xip, en.Lpol))
+    wl = pari.lift(pari.nfroots(en.Lnf, pari("x") ** 2 - wsq)[0])
+    t_abs = pari.Mod(pari.lift(pari.rnfeltreltoabs(R, pari(f"Mod(t, x^2 - ({xi}))"))), Fpol)
+    r_abs = pari.Mod(pari.lift(pari.rnfeltreltoabs(R, pari(f"Mod(x, x^2 - ({xi}))"))), Fpol)
+    w_abs = pari.Mod(pari.lift(pari.rnfeltreltoabs(R, pari.Mod(wl, pari(f"x^2 - ({xi})")))), Fpol)
+    prs = pari.idealprimedec(F, d)
+    e1 = [p for p in prs if int(p[2]) == 1]
+    e2 = [p for p in prs if int(p[2]) == 2]
+    assert len(e1) == 2 and len(e2) == 2 and all(int(p[3]) == 1 for p in prs), "ξ_E is not trivial at d"
+    wprs = pari.idealprimedec(en.Lnf, d)
+    out = []
+    for xr in pari.polrootspadic(poly, d, N):
+        fx = xr ** 3 + A4 * xr + A6
+        if not int(pari.issquare(fx)):
+            continue
+        y0 = pari.sqrt(fx)
+        lam = (3 * xr ** 2 + A4) / (2 * y0)
+        x2 = lam ** 2 - 2 * xr
+        if pari.valuation(lam * (xr - x2) - y0 - Yp, d) < N // 2:
+            y0 = -y0
+        assert pari.valuation(lam * (xr - x2) - y0 - Yp, d) >= N // 2 or pari.valuation(
+            (3 * xr ** 2 + A4) / (2 * y0) * (xr - x2) - y0 - Yp, d) >= N // 2
+        XN, YN = int(pari.truncate(xr)), int(pari.truncate(y0))
+        assert pari.valuation(YN ** 2 - (XN ** 3 + A4 * XN + A6), d) >= N - 4
+        in2 = all(int(pari.nfislocalpower(en.Lnf, w, pari.lift(pari.Mod(XN - pari("t"), en.Lpol)), 2)) for w in wprs)
+        num = r_abs / w_abs * 2 * YN
+        dn = rx * ((XN - t_abs) ** 2 - (3 * t_abs ** 2 + A4))
+        ratio = pari.lift(num / dn)
+        sg = []
+        for grp in (e1, e2):
+            sgn = []
+            for pr in grp:
+                assert int(pari.nfeltval(F, ratio, pr)) == 0, "precision"
+                v = pari.nfmodpr(F, ratio, pari.nfmodprinit(F, pr))
+                assert v in (1, -1), v
+                sgn.append(1 if v == 1 else -1)
+            assert sorted(sgn) == [-1, 1], sgn
+            sg.append(sgn.index(1))
+        out.append(dict(in2E=int(in2), i1=sg[0], i2=sg[1], X=XN, Y=YN))
+    assert len(out) == 2 and sorted(h["in2E"] for h in out) == [0, 1], out
+    return dict(e1=e1, e2=e2, halves=out)
+
+
+def d_term(pari, F, al, dval, dd, h, lam, mut=None):
+    """[(D, α)_{𝔓_1} (D, α)_{𝔓_2} = −1] + λ_d(ξ') [H ∉ 2E(Q_d)] at the primes aligned with the half h"""
+    i1, i2 = h["i1"], h["i2"]
+    if mut == "one prime of the pair exchanged at d":
+        i2 = 1 - i2
+    s1 = int(pari.nfhilbert(F, dval, al, dd["e1"][i1]) == -1)
+    s2 = int(pari.nfhilbert(F, dval, al, dd["e2"][i2]) == -1)
+    assert s1 == int(pari.nfeltval(F, al, dd["e1"][i1])) % 2 and s2 == int(pari.nfeltval(F, al, dd["e2"][i2])) % 2
+    sym = 0 if mut == "no symbols at d" else s1 ^ s2
+    return sym ^ (0 if mut == "no [H ∉ 2E(Q_d)] term" else lam * (1 - h["in2E"]))
+
+
 def entry_context(en, T, tab, engm, e, x, fld, xiE, PE):
     """what the formula for the entry (ξ_E, ξ') needs: the alignment data at each q of T and the types"""
     ctx = dict(T=tuple(T), tab=tab, e=e, x=x, fld=fld, xi=tab[e][0], triv2=bool(tab[e][1][0]), zc={}, align={})
     ctx["lam"] = [int(not tab[x][1][1 + t]) for t in range(len(T))]
     for q in T:
         ctx["align"][q] = align_data(en, fld, tab, e, xiE, PE, q)
+    if len(T) % 2 == 0:
+        ctx["dd"] = d_data(en, fld, ctx["xi"], PE)
+        ctx["lam_d"] = int(not loc_sq(en.pari, en.L, tab[x][0], en.d))
+        wd = en.pari.idealprimedec(en.Lnf, en.d)
+        vpar = {int(p[2]): int(en.pari.nfeltval(en.Lnf, tab[x][0], p)) % 2 for p in wd}
+        assert vpar == {1: ctx["lam_d"], 2: ctx["lam_d"]}, (en.d, T, vpar, ctx["lam_d"])
     return ctx
 
 
@@ -396,11 +481,15 @@ def predict(en, ctx, al, dval, hsel, mut=None):
             tot ^= sym_pair(pari, F, al, dval, d1, d2, i1, i2)
         if mut != "no [H ∉ 2E] term":
             tot ^= ctx["lam"][t] * (1 - h["in2E"])
+    if "dd" in ctx and mut not in ("no term at d",):
+        hd = hsel[len(ctx["T"])] if len(hsel) > len(ctx["T"]) else 0
+        tot ^= d_term(pari, F, al, dval, ctx["dd"], ctx["dd"]["halves"][hd], ctx["lam_d"], mut)
     return tot
 
 
 MUTANTS = ("no ∞ term", "no 2-adic term", "no term at q", "no [H ∉ 2E] term", "D = −1", "2α in the 2-adic term only",
            "one prime of the pair exchanged")
+MUTANTS_D = ("no term at d", "no symbols at d", "no [H ∉ 2E(Q_d)] term", "one prime of the pair exchanged at d")
 
 
 def xi_first(en, T, g, xiE):
@@ -521,7 +610,8 @@ def classes_set(en, pool, T, g, xiE, PE, a, cache_ns, tot):
         Mc = row_consistency(en, T, ctxs, chosen, by, data, raw, label, pk, ctl, r)
     for pr, ctx in ctxs.items():
         al = chosen[pr][3]
-        combos = list(itertools.product(*[range(len(ctx["align"][q][2])) for q in T]))
+        ranges = [range(len(ctx["align"][q][2])) for q in T] + ([range(2)] if "dd" in ctx else [])
+        combos = list(itertools.product(*ranges))
         for lab, nlist in by.items():
             m_fit = Mc[lab][pr]
             for n1 in nlist[:2]:
@@ -530,7 +620,7 @@ def classes_set(en, pool, T, g, xiE, PE, a, cache_ns, tot):
                     pred = predict(en, ctx, al, dval, hs)
                     assert pred == m_fit, (d, T, pr, lab, n1, hs, pred, m_fit)
                     if r == 2:
-                        for mut in MUTANTS:
+                        for mut in MUTANTS + (MUTANTS_D if "dd" in ctx else ()):
                             ctl[mut] += predict(en, ctx, al, dval, hs, mut) != m_fit
                         ctl["M + 1"] += (pred ^ 1) != m_fit
                         ctl["terms"] += 1
@@ -545,20 +635,27 @@ def classes_set(en, pool, T, g, xiE, PE, a, cache_ns, tot):
     if r == 2:
         part, kern = sols[(0, 1)]
         ctx = ctxs[(0, 1)]
+        als = []
         for c in range(1, min(1 << len(kern), a.nalpha)):
             bits = part
             for i, kv in enumerate(kern):
                 if c >> i & 1:
                     bits ^= kv
-            al2 = Q.alpha_of(pari, fld, bits)
+            als.append(Q.alpha_of(pari, fld, bits))
+        als.append(mul_alpha(pari, fld["F"], chosen[(0, 1)][3], -1))
+        for c, al2 in enumerate(als):
             ok, even = Q.valid_alpha(en, T, fld, al2, tab[ctx["x"]][0])
             assert ok and even
             raw2 = {(0, 1): Q.symbol_vec(pari, fld["F"], al2, primes)}
             _, Mc2, multi2 = P.fit_law(pari, data, label, Q.coord_of, None, 2, raw2)
             assert multi2 == 0
             for lab, nlist in by.items():
-                assert predict(en, ctx, al2, -pk * nlist[0], (0,) * k) == Mc2[lab][(0, 1)], (d, T, c, lab)
+                dv = -pk * nlist[0]
+                assert predict(en, ctx, al2, dv, (0,) * k) == Mc2[lab][(0, 1)], (d, T, c, lab)
                 tot["classes at another α"] += 1
+                if c == len(als) - 1:
+                    tot["classes at −α"] += 1
+                    tot["no ∞ term at −α"] += predict(en, ctx, al2, dv, (0,) * k, "no ∞ term") != Mc2[lab][(0, 1)]
             tot["other α"] += 1
     for key, v in ctl.items():
         tot[key] += v
@@ -593,6 +690,8 @@ def classes_part(a):
 
         if a.k == 1:
             sets = [(q,) for q in en.pool if q <= a.Q and len(en.sel((q,), 1)) >= 2]
+        elif a.k == 2:
+            sets, extra = LL.pick_pairs259(en), []
         else:
             sets, extra = Q.pick_sets(en, a.k, a.Q, a.r4)
             sets = sets + extra
@@ -600,20 +699,28 @@ def classes_part(a):
             for T in sets:
                 g = LL.group_info(en, T)
                 if g["r"] < 2 or xi_first(en, T, g, xiE) is None:
+                    tot["sets without ξ_E in G_T"] += 1
+                    tot["entries without ξ_E in the plane"] += g["r"] * (g["r"] - 1) // 2
                     continue
+                tot["entries in sets with ξ_E"] += g["r"] * (g["r"] - 1) // 2
                 classes_set(en, pool, T, g, xiE, PE, a, cache_ns, tot)
-    bad = ", ".join(f"{k_} {v}" for k_, v in tot.items() if k_ in MUTANTS or k_ == "M + 1")
+    bad = ", ".join(f"{k_} {v}" for k_, v in tot.items() if k_ in MUTANTS + MUTANTS_D or k_ == "M + 1")
     r4 = (f"; at r = 4: {tot['r = 4 classes consistent']} classes with a completion that fits all twists, one "
           f"predicted entry flipped still fits at {tot['r = 4 flipped entry still consistent']} of "
           f"{tot['r = 4 flipped entries']}") if tot["sets r = 4"] else ""
+    nw = tot["sets without ξ_E in G_T"]
+    print(f"k = {a.k}: {tot['sets'] + nw} sets, {nw} without ξ_E in G_T ({tot['entries without ξ_E in the plane']} "
+          f"entries), {tot['sets']} with ξ_E ∈ G_T "
+          f"({tot['entries in sets with ξ_E']} entries, of which {tot['entries']} hold ξ_E in the plane)")
     print(f"k = {a.k}: {tot['sets']} sets with ξ_E ∈ G_T ({tot['sets r = 2']} with r = 2, {tot['sets r = 4']} with "
           f"r = 4), {tot['entries']} entries, {tot['classes']} classes, {tot['twists']} twists, the law without "
           f"ellrank at {tot['law twists']}, the formula also at {tot['other α']} further solutions α "
-          f"({tot['classes at another α']} pairs (α, class)), failures 0; mutants fail at {bad} of {tot['terms']} "
+          f"({tot['classes at another α']} pairs (α, class), {tot['classes at −α']} at −α, where dropping the term "
+          f"at ∞ fails at {tot['no ∞ term at −α']}), failures 0; mutants fail at {bad} of {tot['terms']} "
           f"(entry, class, half) "
           f"triples{r4}; {time.time() - t0:.0f} s")
-    for key in MUTANTS + ("M + 1",):
-        assert tot[key] > 0, key
+    for key in MUTANTS + (MUTANTS_D[1:] if a.k % 2 == 0 else ()) + ("M + 1", "no ∞ term at −α"):
+        assert tot[key] > 0 or key in ("no ∞ term", "no ∞ term at −α") and a.k != 1, key
 
 
 def t0_element(en, fld, xi, rng):
@@ -867,6 +974,25 @@ def algebra_part():
                 mu = lambda z: dot(cc[z], act(z, vp))  # noqa: E731
                 bad["d(c ∪ v') = dc ∪ v' + c ∪ dv'"] += (mu(g) ^ mu(h) ^ mu(gh)) != lhs2
                 bad["control: d(c ∪ v') = c ∪ dv'"] += (mu(g) ^ mu(h) ^ mu(gh)) != dot(cc[g], act(g, dvp[h]))
+    def rnd0():
+        v = rnd()
+        return v if sum(v) % 2 == 0 else (v[0] ^ 1, v[1], v[2])
+
+    def qf(v):
+        return (sum(v) // 2) % 2
+
+    for _ in range(40):
+        v0, v = rnd0(), rnd0()
+        xi = {g: add(act(g, v0), v0) for g in G}
+        for g in G:
+            dvg = add(act(g, v), v)
+            beta = dot(xi[g], dvg) ^ dot(v, act(g, v))
+            bad["q(ξ + dv) = q(ξ) + e(ξ, gv + v) + e(v, gv)"] += qf(add(xi[g], dvg)) != qf(xi[g]) ^ beta
+            bad["control: q(ξ + dv) = q(ξ) + e(ξ, gv + v)"] += qf(add(xi[g], dvg)) != qf(xi[g]) ^ dot(xi[g], dvg)
+            for h in G:
+                gh = mul(g, h)
+                bad["d(q ∘ ξ) = ξ ∪ ξ"] += qf(xi[gh]) != qf(xi[g]) ^ qf(xi[h]) ^ dot(xi[g], act(g, xi[h]))
+                bad["control: d(q ∘ ξ) = 0"] += qf(xi[gh]) != qf(xi[g]) ^ qf(xi[h])
     for k_, v_ in bad.items():
         if k_.startswith("control"):
             assert v_ > 0

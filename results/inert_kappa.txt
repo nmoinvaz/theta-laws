@@ -1,0 +1,169 @@
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa.py --part identity --d 11 19 43 67 163 --qhi 300000
+d = 11, inert q in [1, 300000]: cyclic E(F_q) of order q + 1 13032; f'(θ_1) nonsquare mod q iff q = 1 mod 4 13032; q with P_E in 2E 6547; ξ' and ξ_E ξ': nonzero at q, (D, ξ')_{𝔮_1} = −1 iff q = 1 mod 4 13094; of which q = 1 mod 4 6596; ξ_E: symbol 0, trivial at q 6547; wall 22 s
+d = 19, inert q in [1, 300000]: cyclic E(F_q) of order q + 1 13036; f'(θ_1) nonsquare mod q iff q = 1 mod 4 13036; q with P_E in 2E 6538; ξ' and ξ_E ξ': nonzero at q, (D, ξ')_{𝔮_1} = −1 iff q = 1 mod 4 13076; of which q = 1 mod 4 6572; ξ_E: symbol 0, trivial at q 6538; wall 24 s
+d = 43, inert q in [1, 300000]: cyclic E(F_q) of order q + 1 12984; f'(θ_1) nonsquare mod q iff q = 1 mod 4 12984; q with P_E in 2E 6504; ξ_E: symbol 0, trivial at q 6504; ξ' and ξ_E ξ': nonzero at q, (D, ξ')_{𝔮_1} = −1 iff q = 1 mod 4 13008; of which q = 1 mod 4 6492; wall 29 s
+d = 67, inert q in [1, 300000]: cyclic E(F_q) of order q + 1 13068; f'(θ_1) nonsquare mod q iff q = 1 mod 4 13068; q with P_E in 2E 6604; ξ' and ξ_E ξ': nonzero at q, (D, ξ')_{𝔮_1} = −1 iff q = 1 mod 4 13208; of which q = 1 mod 4 6580; ξ_E: symbol 0, trivial at q 6604; wall 23 s
+d = 163, inert q in [1, 300000]: cyclic E(F_q) of order q + 1 12978; f'(θ_1) nonsquare mod q iff q = 1 mod 4 12978; q with P_E in 2E 6437; ξ_E: symbol 0, trivial at q 6437; ξ' and ξ_E ξ': nonzero at q, (D, ξ')_{𝔮_1} = −1 iff q = 1 mod 4 12874; of which q = 1 mod 4 6448; wall 33 s
+total 133 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa.py --part scan --d 11 19 43 67 163 --qhi 20000 --nalpha 8
+d = 11, inert q in [1, 20000]: 1134; with P_E ∈ 2E(F_q): 563 (49.6%); κ = 1 at 274 (48.67%), κ = 0 at 289; ξ_E trivial at 2 at 0; alignment undefined at 0 (all q ≡ 3 mod 4: True); mean time per q 28.9 ms; wall 5 s on 4 workers
+  terms, share of 1: ℓ_2 0.352, [α < 0] 0.501, symbols at q 0.503, [H ∉ 2E] 0.258
+  share of κ = 1 against the bound (cumulative):
+    q ≤ 1000: 42 q, κ = 1 at 19 = 45.24% (± 7.68)
+    q ≤ 3000: 107 q, κ = 1 at 53 = 49.53% (± 4.83)
+    q ≤ 10000: 309 q, κ = 1 at 149 = 48.22% (± 2.84)
+    q ≤ 20000: 563 q, κ = 1 at 274 = 48.67% (± 2.11)
+  by q mod 8: 1: 141 q, κ = 1 51.06%; 3: 130 q, κ = 1 50.00%; 5: 142 q, κ = 1 44.37%; 7: 150 q, κ = 1 49.33%
+  q ≡ 3 mod 4, [H ∉ 2E] = 0: 135 q, κ = 1 48.89%
+  q ≡ 3 mod 4, [H ∉ 2E] = 1: 145 q, κ = 1 50.34%
+  q ≡ 1 mod 4, [H ∉ 2E] = 0: 283 q, κ = 1 47.70%
+  by type of ξ_E at 2: trivial: 0 q, κ = 1 0.00%; not trivial: 563 q, κ = 1 48.67%
+  S = ℓ_2 + [α < 0] + symbols at q the same at up to 8 solutions α at every q
+d = 19, inert q in [1, 20000]: 1143; with P_E ∈ 2E(F_q): 565 (49.4%); κ = 1 at 286 (50.62%), κ = 0 at 279; ξ_E trivial at 2 at 565; alignment undefined at 0 (all q ≡ 3 mod 4: True); mean time per q 23.9 ms; wall 4 s on 4 workers
+  terms, share of 1: ℓ_2 0.235, [α < 0] 0.494, symbols at q 0.494, [H ∉ 2E] 0.239
+  share of κ = 1 against the bound (cumulative):
+    q ≤ 1000: 44 q, κ = 1 at 23 = 52.27% (± 7.53)
+    q ≤ 3000: 106 q, κ = 1 at 56 = 52.83% (± 4.85)
+    q ≤ 10000: 309 q, κ = 1 at 152 = 49.19% (± 2.84)
+    q ≤ 20000: 565 q, κ = 1 at 286 = 50.62% (± 2.10)
+  by q mod 8: 1: 140 q, κ = 1 53.57%; 3: 153 q, κ = 1 48.37%; 5: 140 q, κ = 1 49.29%; 7: 132 q, κ = 1 51.52%
+  q ≡ 3 mod 4, [H ∉ 2E] = 0: 150 q, κ = 1 54.00%
+  q ≡ 3 mod 4, [H ∉ 2E] = 1: 135 q, κ = 1 45.19%
+  q ≡ 1 mod 4, [H ∉ 2E] = 0: 280 q, κ = 1 51.43%
+  by type of ξ_E at 2: trivial: 565 q, κ = 1 50.62%; not trivial: 0 q, κ = 1 0.00%
+  S = ℓ_2 + [α < 0] + symbols at q the same at up to 8 solutions α at every q
+d = 43, inert q in [1, 20000]: 1143; with P_E ∈ 2E(F_q): 575 (50.3%); κ = 1 at 288 (50.09%), κ = 0 at 287; ξ_E trivial at 2 at 0; alignment undefined at 1 (all q ≡ 3 mod 4: True); mean time per q 30.5 ms; wall 5 s on 4 workers
+  terms, share of 1: ℓ_2 0.397, [α < 0] 0.508, symbols at q 0.470, [H ∉ 2E] 0.257
+  share of κ = 1 against the bound (cumulative):
+    q ≤ 1000: 39 q, κ = 1 at 22 = 56.41% (± 7.94)
+    q ≤ 3000: 105 q, κ = 1 at 57 = 54.29% (± 4.86)
+    q ≤ 10000: 328 q, κ = 1 at 175 = 53.35% (± 2.75)
+    q ≤ 20000: 575 q, κ = 1 at 288 = 50.09% (± 2.09)
+  by q mod 8: 1: 144 q, κ = 1 50.00%; 3: 144 q, κ = 1 50.69%; 5: 148 q, κ = 1 48.65%; 7: 139 q, κ = 1 51.08%
+  q ≡ 3 mod 4, [H ∉ 2E] = 0: 135 q, κ = 1 52.59%
+  q ≡ 3 mod 4, [H ∉ 2E] = 1: 148 q, κ = 1 49.32%
+  q ≡ 1 mod 4, [H ∉ 2E] = 0: 292 q, κ = 1 49.32%
+  by type of ξ_E at 2: trivial: 0 q, κ = 1 0.00%; not trivial: 575 q, κ = 1 50.09%
+  S = ℓ_2 + [α < 0] + symbols at q the same at up to 8 solutions α at every q
+d = 67, inert q in [1, 20000]: 1142; with P_E ∈ 2E(F_q): 589 (51.6%); κ = 1 at 291 (49.41%), κ = 0 at 298; ξ_E trivial at 2 at 0; alignment undefined at 0 (all q ≡ 3 mod 4: True); mean time per q 32.5 ms; wall 6 s on 4 workers
+  terms, share of 1: ℓ_2 0.390, [α < 0] 0.487, symbols at q 0.506, [H ∉ 2E] 0.217
+  share of κ = 1 against the bound (cumulative):
+    q ≤ 1000: 36 q, κ = 1 at 17 = 47.22% (± 8.32)
+    q ≤ 3000: 94 q, κ = 1 at 44 = 46.81% (± 5.15)
+    q ≤ 10000: 309 q, κ = 1 at 160 = 51.78% (± 2.84)
+    q ≤ 20000: 589 q, κ = 1 at 291 = 49.41% (± 2.06)
+  by q mod 8: 1: 150 q, κ = 1 55.33%; 3: 146 q, κ = 1 54.11%; 5: 159 q, κ = 1 47.17%; 7: 134 q, κ = 1 40.30%
+  q ≡ 3 mod 4, [H ∉ 2E] = 0: 152 q, κ = 1 47.37%
+  q ≡ 3 mod 4, [H ∉ 2E] = 1: 128 q, κ = 1 47.66%
+  q ≡ 1 mod 4, [H ∉ 2E] = 0: 309 q, κ = 1 51.13%
+  by type of ξ_E at 2: trivial: 0 q, κ = 1 0.00%; not trivial: 589 q, κ = 1 49.41%
+  S = ℓ_2 + [α < 0] + symbols at q the same at up to 8 solutions α at every q
+d = 163, inert q in [1, 20000]: 1142; with P_E ∈ 2E(F_q): 576 (50.4%); κ = 1 at 296 (51.39%), κ = 0 at 280; ξ_E trivial at 2 at 0; alignment undefined at 0 (all q ≡ 3 mod 4: True); mean time per q 32.6 ms; wall 6 s on 4 workers
+  terms, share of 1: ℓ_2 0.365, [α < 0] 0.474, symbols at q 0.535, [H ∉ 2E] 0.276
+  share of κ = 1 against the bound (cumulative):
+    q ≤ 1000: 45 q, κ = 1 at 22 = 48.89% (± 7.45)
+    q ≤ 3000: 114 q, κ = 1 at 59 = 51.75% (± 4.68)
+    q ≤ 10000: 319 q, κ = 1 at 167 = 52.35% (± 2.80)
+    q ≤ 20000: 576 q, κ = 1 at 296 = 51.39% (± 2.08)
+  by q mod 8: 1: 141 q, κ = 1 48.23%; 3: 143 q, κ = 1 59.44%; 5: 148 q, κ = 1 47.97%; 7: 144 q, κ = 1 50.00%
+  q ≡ 3 mod 4, [H ∉ 2E] = 0: 128 q, κ = 1 50.78%
+  q ≡ 3 mod 4, [H ∉ 2E] = 1: 159 q, κ = 1 57.86%
+  q ≡ 1 mod 4, [H ∉ 2E] = 0: 289 q, κ = 1 48.10%
+  by type of ξ_E at 2: trivial: 0 q, κ = 1 0.00%; not trivial: 576 q, κ = 1 51.39%
+  S = ℓ_2 + [α < 0] + symbols at q the same at up to 8 solutions α at every q
+total 27 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa.py --part sample --d 11 19 43 67 163 --qlo 1000 --qhi 200000 --ns 100
+d = 11: 100 random q in (1000, 200000] with P_E ∈ 2E(F_q) (of 4458), q from 1451 to 198637: formula = ellrank at 100, failures 0; κ = 1 at 49; ellrank(F) fallbacks 54; mean time per q: formula 18.2 ms, ellrank 9.54 s (max 15.6 s); controls fail at: no ∞ term 45, no 2-adic term 28, no term at q 48, no [H ∉ 2E] term 30, D = −1 in place of D = −q 55, 2α in the 2-adic term only 41, one prime of the pair exchanged 42, the term of the other half 42; wall 247 s
+d = 19: 100 random q in (1000, 200000] with P_E ∈ 2E(F_q) (of 4472), q from 1571 to 198083: formula = ellrank at 100, failures 0; κ = 1 at 44; ellrank(F) fallbacks 64; mean time per q: formula 17.1 ms, ellrank 10.26 s (max 15.1 s); controls fail at: no ∞ term 48, no 2-adic term 21, no term at q 47, no [H ∉ 2E] term 26, D = −1 in place of D = −q 42, 2α in the 2-adic term only 49, one prime of the pair exchanged 39, the term of the other half 39; wall 264 s
+d = 43: 100 random q in (1000, 200000] with P_E ∈ 2E(F_q) (of 4441), q from 1427 to 199523: formula = ellrank at 100, failures 0; κ = 1 at 46; ellrank(F) fallbacks 66; mean time per q: formula 19.8 ms, ellrank 9.99 s (max 15.0 s); controls fail at: no ∞ term 44, no 2-adic term 43, no term at q 52, no [H ∉ 2E] term 21, D = −1 in place of D = −q 59, 2α in the 2-adic term only 59, one prime of the pair exchanged 54, the term of the other half 54; wall 259 s
+d = 67: 100 random q in (1000, 200000] with P_E ∈ 2E(F_q) (of 4532), q from 1453 to 199909: formula = ellrank at 100, failures 0; κ = 1 at 57; ellrank(F) fallbacks 64; mean time per q: formula 20.0 ms, ellrank 10.15 s (max 14.7 s); controls fail at: no ∞ term 40, no 2-adic term 40, no term at q 50, no [H ∉ 2E] term 19, D = −1 in place of D = −q 41, 2α in the 2-adic term only 59, one prime of the pair exchanged 55, the term of the other half 55; wall 262 s
+d = 163: 100 random q in (1000, 200000] with P_E ∈ 2E(F_q) (of 4392), q from 1597 to 196051: formula = ellrank at 100, failures 0; κ = 1 at 52; ellrank(F) fallbacks 66; mean time per q: formula 21.4 ms, ellrank 10.53 s (max 15.8 s); controls fail at: no ∞ term 48, no 2-adic term 43, no term at q 63, no [H ∉ 2E] term 24, D = −1 in place of D = −q 55, 2α in the 2-adic term only 44, one prime of the pair exchanged 48, the term of the other half 48; wall 270 s
+total 1305 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa.py --part sample --d 11 --qlo 500000 --qhi 1000000 --ns 12 --seed 2
+d = 11: 12 random q in (500000, 1000000] with P_E ∈ 2E(F_q) (of 9283), q from 531071 to 878789: formula = ellrank at 12, failures 0; κ = 1 at 7; ellrank(F) fallbacks 12; mean time per q: formula 22.4 ms, ellrank 15.80 s (max 16.4 s); controls fail at: no ∞ term 5, no 2-adic term 5, no term at q 8, no [H ∉ 2E] term 1, D = −1 in place of D = −q 6, 2α in the 2-adic term only 5, one prime of the pair exchanged 7, the term of the other half 7; wall 49 s
+total 50 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa.py --part scan --d 11 --qhi 10000000
+d = 11, inert q in [1, 10000000]: 332458; with P_E ∈ 2E(F_q): 166358 (50.0%); κ = 1 at 82857 (49.81%), κ = 0 at 83501; ξ_E trivial at 2 at 0; alignment undefined at 0 (all q ≡ 3 mod 4: True); mean time per q 17.6 ms; wall 742 s on 4 workers
+  terms, share of 1: ℓ_2 0.376, [α < 0] 0.501, symbols at q 0.499, [H ∉ 2E] 0.250
+  share of κ = 1 against the bound (cumulative):
+    q ≤ 1000: 42 q, κ = 1 at 19 = 45.24% (± 7.68)
+    q ≤ 3000: 107 q, κ = 1 at 53 = 49.53% (± 4.83)
+    q ≤ 10000: 309 q, κ = 1 at 149 = 48.22% (± 2.84)
+    q ≤ 30000: 808 q, κ = 1 at 395 = 48.89% (± 1.76)
+    q ≤ 100000: 2409 q, κ = 1 at 1161 = 48.19% (± 1.02)
+    q ≤ 300000: 6547 q, κ = 1 at 3243 = 49.53% (± 0.62)
+    q ≤ 1000000: 19732 q, κ = 1 at 9671 = 49.01% (± 0.36)
+    q ≤ 3000000: 54191 q, κ = 1 at 26887 = 49.62% (± 0.21)
+    q ≤ 10000000: 166358 q, κ = 1 at 82857 = 49.81% (± 0.12)
+  by q mod 8: 1: 41583 q, κ = 1 49.57%; 3: 41549 q, κ = 1 49.65%; 5: 41585 q, κ = 1 50.33%; 7: 41641 q, κ = 1 49.67%
+  q ≡ 3 mod 4, [H ∉ 2E] = 0: 41535 q, κ = 1 49.82%
+  q ≡ 3 mod 4, [H ∉ 2E] = 1: 41655 q, κ = 1 49.50%
+  q ≡ 1 mod 4, [H ∉ 2E] = 0: 83168 q, κ = 1 49.95%
+  by type of ξ_E at 2: trivial: 0 q, κ = 1 0.00%; not trivial: 166358 q, κ = 1 49.81%
+total 743 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa.py --part scan --d 19 43 67 163 --qhi 3000000
+d = 19, inert q in [1, 3000000]: 108449; with P_E ∈ 2E(F_q): 54218 (50.0%); κ = 1 at 26967 (49.74%), κ = 0 at 27251; ξ_E trivial at 2 at 54218; alignment undefined at 0 (all q ≡ 3 mod 4: True); mean time per q 16.7 ms; wall 230 s on 4 workers
+  terms, share of 1: ℓ_2 0.247, [α < 0] 0.501, symbols at q 0.501, [H ∉ 2E] 0.250
+  share of κ = 1 against the bound (cumulative):
+    q ≤ 1000: 44 q, κ = 1 at 23 = 52.27% (± 7.53)
+    q ≤ 3000: 106 q, κ = 1 at 56 = 52.83% (± 4.85)
+    q ≤ 10000: 309 q, κ = 1 at 152 = 49.19% (± 2.84)
+    q ≤ 30000: 814 q, κ = 1 at 407 = 50.00% (± 1.75)
+    q ≤ 100000: 2417 q, κ = 1 at 1205 = 49.86% (± 1.02)
+    q ≤ 300000: 6538 q, κ = 1 at 3226 = 49.34% (± 0.62)
+    q ≤ 1000000: 19607 q, κ = 1 at 9725 = 49.60% (± 0.36)
+    q ≤ 3000000: 54218 q, κ = 1 at 26967 = 49.74% (± 0.21)
+  by q mod 8: 1: 13512 q, κ = 1 49.64%; 3: 13564 q, κ = 1 49.48%; 5: 13562 q, κ = 1 50.14%; 7: 13580 q, κ = 1 49.69%
+  q ≡ 3 mod 4, [H ∉ 2E] = 0: 13601 q, κ = 1 49.44%
+  q ≡ 3 mod 4, [H ∉ 2E] = 1: 13543 q, κ = 1 49.73%
+  q ≡ 1 mod 4, [H ∉ 2E] = 0: 27074 q, κ = 1 49.89%
+  by type of ξ_E at 2: trivial: 54218 q, κ = 1 49.74%; not trivial: 0 q, κ = 1 0.00%
+d = 43, inert q in [1, 3000000]: 108454; with P_E ∈ 2E(F_q): 54247 (50.0%); κ = 1 at 26998 (49.77%), κ = 0 at 27249; ξ_E trivial at 2 at 0; alignment undefined at 1 (all q ≡ 3 mod 4: True); mean time per q 18.3 ms; wall 251 s on 4 workers
+  terms, share of 1: ℓ_2 0.374, [α < 0] 0.500, symbols at q 0.501, [H ∉ 2E] 0.251
+  share of κ = 1 against the bound (cumulative):
+    q ≤ 1000: 39 q, κ = 1 at 22 = 56.41% (± 7.94)
+    q ≤ 3000: 105 q, κ = 1 at 57 = 54.29% (± 4.86)
+    q ≤ 10000: 328 q, κ = 1 at 175 = 53.35% (± 2.75)
+    q ≤ 30000: 824 q, κ = 1 at 424 = 51.46% (± 1.74)
+    q ≤ 100000: 2393 q, κ = 1 at 1203 = 50.27% (± 1.02)
+    q ≤ 300000: 6504 q, κ = 1 at 3231 = 49.68% (± 0.62)
+    q ≤ 1000000: 19623 q, κ = 1 at 9782 = 49.85% (± 0.36)
+    q ≤ 3000000: 54247 q, κ = 1 at 26998 = 49.77% (± 0.21)
+  by q mod 8: 1: 13602 q, κ = 1 49.64%; 3: 13548 q, κ = 1 50.53%; 5: 13506 q, κ = 1 49.42%; 7: 13591 q, κ = 1 49.48%
+  q ≡ 3 mod 4, [H ∉ 2E] = 0: 13519 q, κ = 1 49.91%
+  q ≡ 3 mod 4, [H ∉ 2E] = 1: 13620 q, κ = 1 50.10%
+  q ≡ 1 mod 4, [H ∉ 2E] = 0: 27108 q, κ = 1 49.53%
+  by type of ξ_E at 2: trivial: 0 q, κ = 1 0.00%; not trivial: 54247 q, κ = 1 49.77%
+d = 67, inert q in [1, 3000000]: 108475; with P_E ∈ 2E(F_q): 54298 (50.1%); κ = 1 at 27122 (49.95%), κ = 0 at 27176; ξ_E trivial at 2 at 0; alignment undefined at 0 (all q ≡ 3 mod 4: True); mean time per q 18.8 ms; wall 259 s on 4 workers
+  terms, share of 1: ℓ_2 0.376, [α < 0] 0.499, symbols at q 0.503, [H ∉ 2E] 0.249
+  share of κ = 1 against the bound (cumulative):
+    q ≤ 1000: 36 q, κ = 1 at 17 = 47.22% (± 8.32)
+    q ≤ 3000: 94 q, κ = 1 at 44 = 46.81% (± 5.15)
+    q ≤ 10000: 309 q, κ = 1 at 160 = 51.78% (± 2.84)
+    q ≤ 30000: 844 q, κ = 1 at 411 = 48.70% (± 1.72)
+    q ≤ 100000: 2411 q, κ = 1 at 1180 = 48.94% (± 1.02)
+    q ≤ 300000: 6604 q, κ = 1 at 3232 = 48.94% (± 0.62)
+    q ≤ 1000000: 19664 q, κ = 1 at 9821 = 49.94% (± 0.36)
+    q ≤ 3000000: 54298 q, κ = 1 at 27122 = 49.95% (± 0.21)
+  by q mod 8: 1: 13432 q, κ = 1 50.68%; 3: 13627 q, κ = 1 49.37%; 5: 13634 q, κ = 1 50.18%; 7: 13605 q, κ = 1 49.58%
+  q ≡ 3 mod 4, [H ∉ 2E] = 0: 13720 q, κ = 1 49.96%
+  q ≡ 3 mod 4, [H ∉ 2E] = 1: 13512 q, κ = 1 48.99%
+  q ≡ 1 mod 4, [H ∉ 2E] = 0: 27066 q, κ = 1 50.42%
+  by type of ξ_E at 2: trivial: 0 q, κ = 1 0.00%; not trivial: 54298 q, κ = 1 49.95%
+d = 163, inert q in [1, 3000000]: 108241; with P_E ∈ 2E(F_q): 54223 (50.1%); κ = 1 at 27200 (50.16%), κ = 0 at 27023; ξ_E trivial at 2 at 0; alignment undefined at 0 (all q ≡ 3 mod 4: True); mean time per q 19.8 ms; wall 271 s on 4 workers
+  terms, share of 1: ℓ_2 0.375, [α < 0] 0.502, symbols at q 0.500, [H ∉ 2E] 0.252
+  share of κ = 1 against the bound (cumulative):
+    q ≤ 1000: 45 q, κ = 1 at 22 = 48.89% (± 7.45)
+    q ≤ 3000: 114 q, κ = 1 at 59 = 51.75% (± 4.68)
+    q ≤ 10000: 319 q, κ = 1 at 167 = 52.35% (± 2.80)
+    q ≤ 30000: 812 q, κ = 1 at 413 = 50.86% (± 1.75)
+    q ≤ 100000: 2395 q, κ = 1 at 1217 = 50.81% (± 1.02)
+    q ≤ 300000: 6437 q, κ = 1 at 3256 = 50.58% (± 0.62)
+    q ≤ 1000000: 19658 q, κ = 1 at 9888 = 50.30% (± 0.36)
+    q ≤ 3000000: 54223 q, κ = 1 at 27200 = 50.16% (± 0.21)
+  by q mod 8: 1: 13516 q, κ = 1 50.47%; 3: 13645 q, κ = 1 49.92%; 5: 13474 q, κ = 1 50.56%; 7: 13588 q, κ = 1 49.72%
+  q ≡ 3 mod 4, [H ∉ 2E] = 0: 13577 q, κ = 1 49.66%
+  q ≡ 3 mod 4, [H ∉ 2E] = 1: 13656 q, κ = 1 49.97%
+  q ≡ 1 mod 4, [H ∉ 2E] = 0: 26990 q, κ = 1 50.51%
+  by type of ξ_E at 2: trivial: 0 q, κ = 1 0.00%; not trivial: 54223 q, κ = 1 50.16%
+total 1013 s
