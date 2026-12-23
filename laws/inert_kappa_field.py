@@ -372,6 +372,54 @@ def subset_scan(bits, y, maxsize=3, anyfn=False, names=None, top=3):
     return best[:top], len(best)
 
 
+def f2_solve(A, b):
+    """a solution x of A x = b over F_2 by elimination, or None"""
+    n, m = A.shape
+    M = np.concatenate([A, b[:, None]], axis=1).astype(np.uint8)
+    r, pivs = 0, []
+    for c in range(m):
+        piv = np.nonzero(M[r:, c])[0]
+        if len(piv) == 0:
+            continue
+        p = piv[0] + r
+        M[[r, p]] = M[[p, r]]
+        rows = np.nonzero(M[:, c])[0]
+        rows = rows[rows != r]
+        M[rows] ^= M[r]
+        pivs.append(c)
+        r += 1
+        if r == n:
+            break
+    if M[r:, m].any():
+        return None
+    x = np.zeros(m, dtype=np.uint8)
+    for i, c in enumerate(pivs):
+        x[c] = M[i, m]
+    return x
+
+
+def affine_fit(bits, names, y, cols, sample, drop_first=()):
+    """is y an F_2-affine function of the columns `cols`? solved on `sample` rows and checked on all rows; then the
+    columns are dropped one at a time (those of `drop_first` first) while the system stays solvable"""
+    one = np.ones((bits.shape[0], 1), dtype=np.uint8)
+
+    def solve(cs):
+        A = np.concatenate([bits[:, [names.index(c) for c in cs]], one], axis=1)
+        x = f2_solve(A[sample], y[sample])
+        return x, (None if x is None else float((((A @ x) % 2) == y).mean()))
+
+    x, fit = solve(cols)
+    if x is None:
+        return None
+    keep = list(cols)
+    for c in list(drop_first) + [c for c in cols if c not in drop_first]:
+        trial = [k for k in keep if k != c]
+        if solve(trial)[0] is not None:
+            keep = trial
+    x, fit = solve(keep)
+    return keep, [c for c, v in zip(keep + ["1"], x) if v], fit
+
+
 GROUPS = {
     "P_E": lambda nm: [x for x in nm if x.startswith("P") and x[1:].isdigit()],
     "P_E + q mod 64": lambda nm: [x for x in nm if x.startswith("P") and x[1:].isdigit() or x.startswith("qb")],
@@ -485,15 +533,36 @@ def test(a):
                     ctl = subset_scan(sub, meta["tq"], 3, anyfn)[0][0][0]
                     assert ctl > 3 * max(nulls)
                     print(f"    control [H ∉ 2E]: largest {ctl:.2f} (detected)")
+        sample = rng.choice(N, min(N, 4000), replace=False)
+        gnames = [names[k] for k in pools["governed bits (P_E, q, L and F symbols and quartic bits, L spin)"]]
+        cnames = [x for x in names if not x.startswith("Fspin")]
+        nsp = [x for x in names if x.startswith("Nspin")]
+        print("  exact F_2-affine fits (solved on 4000 random q, checked at every q):")
+        for label, y, cols, first in (
+                ("[H ∉ 2E], governed bits (control)", meta["tq"], gnames, ()),
+                ("shuffled κ, governed bits + normalized generator symbols (control)", shuf[0], cnames, nsp),
+                ("κ, governed bits", meta["kappa"], gnames, ()),
+                ("κ, governed bits + normalized generator symbols", meta["kappa"], cnames, nsp)):
+            out = affine_fit(bits, names, y.astype(np.uint8), cols, sample, first)
+            if out is None:
+                print(f"    {label}: no solution")
+            else:
+                keep, terms, fit = out
+                print(f"    {label}: exact on {100 * fit:.4f}% of the {N} q; after dropping columns while solvable: "
+                      + " + ".join(terms))
+            if "control" in label and "shuffled" in label:
+                assert out is None
+            if label.startswith("[H"):
+                assert out is not None and out[2] == 1.0
         gov = pools["governed bits (P_E, q, L and F symbols and quartic bits, L spin)"]
         vals, nul = [], []
         for k, nm in enumerate(names):
             if nm.startswith("Nspin"):
                 y = bits[:, k]
-                vals.append(subset_scan(bits[:, gov], y, 3, False)[0][0][0])
-                nul.append(subset_scan(bits[:, gov], rng.permutation(y), 3, False)[0][0][0])
-        print(f"  the {len(vals)} normalized generator symbols as targets: largest |z| of a parity of at most 3 "
-              f"governed bits {min(vals):.2f} to {max(vals):.2f}; for a shuffle of each: {min(nul):.2f} to "
+                vals.append(subset_scan(bits[:, gov], y, 2, True)[0][0][0])
+                nul.append(subset_scan(bits[:, gov], rng.permutation(y), 2, True)[0][0][0])
+        print(f"  the {len(vals)} normalized generator symbols as targets: largest χ² against the joint value of "
+              f"at most 2 governed bits {min(vals):.2f} to {max(vals):.2f}; for a shuffle of each: {min(nul):.2f} to "
               f"{max(nul):.2f}")
         print(f"  d = {d}: {time.time() - t0:.0f} s", flush=True)
 

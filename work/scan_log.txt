@@ -1,1 +1,2 @@
 d = 163, q in [1, 3000000]: 54223 eligible q, 108 bits, κ = 1 at 27200 (50.16%); wall 785 s on 3 workers
+d = 67, q in [1, 3000000]: 54298 eligible q, 98 bits, κ = 1 at 27122 (49.95%); wall 772 s on 3 workers
