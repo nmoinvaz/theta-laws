@@ -31,6 +31,7 @@ Controls, counted where they predict a different value from (263): π_p for π̄
 π_p for π̄_p there.
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/duodecic_sign.py {primes|pairs|triples} LO HI
+       uv run --with numpy --with sympy --with cypari2 python laws/duodecic_sign.py search FIT TOP
 """
 
 import functools
@@ -68,6 +69,13 @@ def eta(m):
     while m % (2 ** (v + 1)) == 0:
         v += 1
     return 1 if (m // (-2) ** v) % 4 == 1 else -1
+
+
+def eta3(m):
+    v = 0
+    while m % (3 ** (v + 1)) == 0:
+        v += 1
+    return 1 if (m // (-3) ** v) % 3 == 1 else -1
 
 
 def eps(p, w1):
@@ -153,10 +161,11 @@ def run(ps):
         f0, f1, f2, f3 = factors(ps, ex, w1)
         pred = f0 * f1 * f2 * f3
         c["law"] += pred == eta(B)
+        c["law3"] += pred == eta3(B)
         c["neg"] += B < 0
         c["pos"] += B > 0
         c["norm_shaped"] += odd_part_norm_shaped(abs(B))
-        rows.append((B, pred))
+        rows.append([B, pred, ex, w1, None])
         w1b = (w1 * w1)
         for key, alt in (("c_w2", f0 * f1 * math.prod(eps(p, w1b % p) for p, a in zip(ps, ex) if a % 2) * f3),
                          ("c_odd", f1 * f2 * f3), ("c_lam", f0 * f1 * f2), ("c_jac", f0 * f2 * f3)):
@@ -192,6 +201,7 @@ def run(ps):
             T5 = vals[2][0] * vals[3][0] / (vals[2][1] * Pi)
             x, y = (T + T5).real / 2, (T - T5).real / (2 * math.sqrt(3))
             if abs(x - round(x)) < 1e-6 and abs(y - round(y)) < 1e-6 and max(abs(T.imag), abs(T5.imag)) < 1e-6 * abs(T):
+                rows[-1][4] = (round(x), round(y))
                 B5 = Bof(ex5)
                 if B5:
                     c["T"] += 1
@@ -209,8 +219,129 @@ def jobs(mode, lo, hi):
     return [list(q) for q in itertools.combinations(PR, k) if lo <= math.prod(q) < hi and any(p % 12 == 1 for p in q)]
 
 
+ELEMENTS = {"i": lambda z: z(3), "ω": lambda z: z(4), "ζ": lambda z: z(1), "1+i": lambda z: 1 + z(3),
+            "√3": lambda z: z(1) + z(11), "2+√3": lambda z: 2 + z(1) + z(11), "1+√3": lambda z: 1 + z(1) + z(11),
+            "1−ω": lambda z: 1 - z(4), "1+ω": lambda z: 1 + z(4), "1+ζ": lambda z: 1 + z(1), "1−ζ": lambda z: 1 - z(1),
+            "i+ω": lambda z: z(3) + z(4), "1+2ω": lambda z: 1 + 2 * z(4), "2+i": lambda z: 2 + z(3),
+            "1+2i": lambda z: 1 + 2 * z(3), "3+√3": lambda z: 3 + z(1) + z(11), "ζ−i": lambda z: z(1) - z(3),
+            "2": lambda z: 2, "3": lambda z: 3, "5": lambda z: 5, "7": lambda z: 7, "11": lambda z: 11,
+            "13": lambda z: 13, "−1": lambda z: -1}
+
+
+def twelfth(p, w1):
+    """s of order 12 mod p with s⁴ ≡ w₁: ζ₁₂ ↦ s, and the discrete log of the 12th roots of unity"""
+    g = next(g for g in range(2, p) if all(pow(g, (p - 1) // q, p) != 1 for q in range(2, p)
+                                           if (p - 1) % q == 0 and isprime(q)))
+    s = next(x for x in (pow(g, (p - 1) // 12 * j, p) for j in (1, 5, 7, 11)) if pow(x, 4, p) == w1 % p)
+    return s, {pow(s, j, p): j for j in range(12)}
+
+
+def case_features(p, a, w1, xy, mp_arr):
+    s, dl = twelfth(p, w1)
+    z = lambda k: pow(s, k % 12, p)  # noqa: E731
+    F = {}
+    for name, f in ELEMENTS.items():
+        v = f(z) % p
+        if v == 0:
+            continue
+        j = dl[pow(v, (p - 1) // 12, p)]
+        F[f"({name})_12 mod 2"] = j & 1
+        F[f"({name})_12 bit 2"] = (j % 4) >> 1
+        F[f"({name})_12 j%4=1"] = int(j % 4 == 1)
+        F[f"({name})_12 3|j"] = int(j % 3 == 0)
+        F[f"({name})_12 j%3=1"] = int(j % 3 == 1)
+    if xy:
+        x, y = xy
+        F.update({"x<0": int(x < 0), "y<0": int(y < 0), "x=0": int(x == 0), "y=0": int(y == 0)})
+        for m in (2, 3, 4):
+            F[f"x%{m}=0"] = int(x % m == 0)
+            F[f"y%{m}=0"] = int(y % m == 0)
+    A, Bc = mp_arr
+    for m in (2, 3, 4, 8, 9):
+        for nm, v in (("a", A), ("b", Bc), ("a+b", A + Bc), ("a−b", A - Bc)):
+            F[f"π {nm}%{m}=0"] = int(v % m == 0)
+            F[f"π {nm}%{m}=1"] = int(v % m == 1)
+    for m in (8, 16, 24, 48, 72, 144):
+        F[f"p%{m} upper half"] = int(p % m >= m // 2)
+    F["p%9=1"] = int(p % 9 == 1)
+    F["p%27=1"] = int(p % 27 == 1)
+    F["p%36=1"] = int(p % 36 == 1)
+    F["a=5"] = int(a == 5)
+    return F
+
+
+def gf2_solve(M, y):
+    A = np.concatenate([M.astype(np.uint8), y.astype(np.uint8)[:, None]], 1)
+    n, m = M.shape
+    piv, r = [], 0
+    for c in range(m):
+        rows = np.nonzero(A[r:, c])[0]
+        if len(rows) == 0:
+            continue
+        k = rows[0] + r
+        A[[r, k]] = A[[k, r]]
+        for i in range(n):
+            if i != r and A[i, c]:
+                A[i] ^= A[r]
+        piv.append(c)
+        r += 1
+        if r == n:
+            break
+    if np.any(A[r:, m]):
+        return None
+    x = np.zeros(m, np.uint8)
+    for i, c in enumerate(piv):
+        x[c] = A[i, m]
+    return x
+
+
+def best_subsets(X, y, fit, hold, names):
+    out = []
+    pool = list(range(X.shape[1]))
+    top = sorted(pool, key=lambda c: -abs(np.mean(X[fit, c] == y[fit]) - 0.5))[:60]
+    for k, cols in ((1, pool), (2, pool), (3, top)):
+        best = []
+        for comb in itertools.combinations(cols, k):
+            ag = np.mean(X[fit][:, comb].sum(1) % 2 == y[fit])
+            best.append((max(ag, 1 - ag), comb, ag < 0.5))
+        best.sort(key=lambda t: -t[0])
+        for ag, comb, flip in best[:2]:
+            vh = X[hold][:, comb].sum(1) % 2 == y[hold]
+            out.append((k, [names[c] for c in comb], ag, np.mean(vh != flip)))
+    return out
+
+
+def search(fit_hi, top):
+    """Bits against the sign of B and against η(B), at the primes below fit_hi, held out on fit_hi to top"""
+    allrows = []
+    with mp_.get_context("spawn").Pool(4) as pool:
+        for [p], c in zip(jobs("primes", 13, top), pool.imap(run, jobs("primes", 13, top), chunksize=1)):
+            for B, pred, ex, w1, xy in c[1].pop("rows"):
+                if ex[0] in (1, 5):
+                    allrows.append((p, ex[0], B, w1, xy))
+    print(f"{len(allrows)} cases at the primes below {top:,}: fit below {fit_hi:,}, held out above")
+    for a in (1, 5):
+        cs = [r for r in allrows if r[1] == a]
+        F = [case_features(p, a, w1, xy, primary(p)) for p, a, B, w1, xy in cs]
+        names = sorted(set().union(*[f.keys() for f in F]))
+        X = np.array([[f.get(n, 0) for n in names] for f in F], np.uint8)
+        fit = [i for i, r in enumerate(cs) if r[0] < fit_hi]
+        hold = [i for i, r in enumerate(cs) if r[0] >= fit_hi]
+        for tname, y in (("the sign of B", np.array([int(r[2] < 0) for r in cs])),
+                         ("η(B)", np.array([int(eta(r[2]) < 0) for r in cs]))):
+            sol = gf2_solve(X[fit], y[fit])
+            lin = "no solution" if sol is None else \
+                f"solves the fit, right at {int(np.sum((X[hold] @ sol) % 2 == y[hold]))} of {len(hold)} held out"
+            print(f"\na = {a}, {tname}: {len(fit)} fit, {len(hold)} held out, {len(names)} bits; "
+                  f"all bits together: {lin}")
+            for k, nm, ag, agh in best_subsets(X, y, fit, hold, names):
+                print(f"  {k} bit{'s' * (k > 1)}: fit {ag:.3f}, held out {agh:.3f}: {', '.join(nm)}")
+
+
 def main():
     mode, lo, hi = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+    if mode == "search":
+        return search(lo, hi)
     jb = jobs(mode, lo, hi)
     tot = Counter()
     ns = []
@@ -221,7 +352,7 @@ def main():
             allrows += c.pop("rows")
             tot.update(c)
     t = tot
-    for i, (B, pred) in enumerate(allrows):
+    for i, (B, pred, *_) in enumerate(allrows):
         nxt = allrows[(i + 1) % len(allrows)][1]
         t["c_next_all"] += nxt == eta(B)
         if nxt != pred:
@@ -231,6 +362,7 @@ def main():
           f"B an integer at {t['int']}")
     print(f"\n(263) η(B) = (−1)^|n_o|·(n_e/n_o)·∏ ε_p·∏ λ_p at {t['law']} of {t['int']}; "
           f"B > 0 at {t['pos']}, B < 0 at {t['neg']}")
+    print(f"the same class of B/(−3)^v₃ mod 3: {t['law3']} of {t['int']}")
     print(f"B(ψ)·B(ψ⁵) = x² − 3y² at {t['TB']} of {t['T']}, with η(B(ψ)) = η(B(ψ⁵)) at {t['TB_eta']}")
     if t["o4"]:
         print(f"η(B(ψ)) = η(B(ψ³)), the integer of order 4: {t['o4_eta']} of {t['o4']}")
@@ -244,7 +376,7 @@ def main():
     print(f"  ψ̄ for ψ⁷: an integer cube at {t['c_bar']} of {t['c_bar_n']}, with the law at {t['c_bar_law']}")
     print(f"  π_p for π̄_p: a real cube at {t['c_pi']} of {t['int']}")
     assert t["int"] == t["nz"] > 0
-    assert t["law"] == t["int"]
+    assert t["law"] == t["int"] == t["law3"]
     assert t["TB"] == t["T"] and t["TB_eta"] == t["T"]
     assert t["norm_shaped"] == t["int"] and t["o4_eta"] == t["o4"]
     assert all(t[k] == 0 for k in ("c_w2", "c_odd", "c_lam", "c_jac", "c_raw", "c_next"))

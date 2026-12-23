@@ -2,6 +2,7 @@
 345 primes, up to 11,953: 1035 pairs ψ, ψ⁷, 662 with both U ≠ 0, B an integer at 662
 
 (263) η(B) = (−1)^|n_o|·(n_e/n_o)·∏ ε_p·∏ λ_p at 662 of 662; B > 0 at 331, B < 0 at 331
+the same class of B/(−3)^v₃ mod 3: 662 of 662
 B(ψ)·B(ψ⁵) = x² − 3y² at 537 of 537, with η(B(ψ)) = η(B(ψ⁵)) at 537
 η(B(ψ)) = η(B(ψ³)), the integer of order 4: 317 of 317
 |B| with no prime ≡ 5, 7 mod 12 to an odd power at 662 of 662

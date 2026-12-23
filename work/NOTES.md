@@ -19,3 +19,6 @@
 - 20:59Z laws/duodecic_sign.py written (lint-checking); comp_t.json (126 triples, 8517 cases) built
 - 21:00Z launched work/run_all.sh (5 commands -> results/duodecic_sign.txt, times in work/times.txt)
 - 21:02Z restarted run_all (added o4 check eta(B12)=eta(B4), control totals). Next: docs/cubes.md edits after results; REPORT
+- 21:06Z 3-adic form B/(-3)^v3 = eta mod 3 holds 18491/18491 (comp data); added to script; relaunched run_all. Also found: A=U1U7 = c*B*omega^k*g(chi^8)^2/p^(2/3) with g cubic Gauss sum (a=1, 11/12 phase 0) - sign of B = relative sign of A vs g^2.
+- 21:08Z clean relaunch of run_all (earlier killed runs left junk in results file)
+- 21:10Z added search mode to script (F2 bits search, fit<FIT held out to TOP); relaunched run_all with 6 commands
