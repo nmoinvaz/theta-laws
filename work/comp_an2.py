@@ -13,7 +13,7 @@ for d in data:
     groups[tuple(d["ex"])].append(d)
 res = []
 for ex, ds in sorted(groups.items()):
-    if len(ds) < 25 or not any(e in (2, 6, 10) for e in ex): continue
+    if len(ds) < 8: continue
     Fs = [feats(d) for d in ds]
     names = sorted(set().union(*[f.keys() for f in Fs]))
     X = np.array([[f.get(n, 0) for n in names] for f in Fs], np.uint8)

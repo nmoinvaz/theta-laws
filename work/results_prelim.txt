@@ -1,0 +1,61 @@
+## uv run --with numpy --with sympy --with cypari2 python laws/duodecic_sign.py primes 13 12000
+345 primes, up to 11,953: 1035 pairs ψ, ψ⁷, 662 with both U ≠ 0, B an integer at 662
+
+(263) η(B) = (−1)^|n_o|·(n_e/n_o)·∏ ε_p·∏ λ_p at 662 of 662; B > 0 at 331, B < 0 at 331
+the same class of B/(−3)^v₃ mod 3: 662 of 662
+B(ψ)·B(ψ⁵) = x² − 3y² at 537 of 537, with η(B(ψ)) = η(B(ψ⁵)) at 537
+η(B(ψ)) = η(B(ψ³)), the integer of order 4: 317 of 317
+|B| with no prime ≡ 5, 7 mod 12 to an odd power at 662 of 662
+
+controls, right where they predict another value:
+  w₁² for w₁ in ε_p: right at 0 of the 403 cases where it differs, and at 259 of 662
+  without (−1)^|n_o|: right at 0 of the 662 cases where it differs, and at 0 of 662
+  without ∏ λ_p: right at 0 of the 0 cases where it differs, and at 662 of 662
+  without (n_e/n_o): right at 0 of the 0 cases where it differs, and at 662 of 662
+  the raw sign of B: right at 0 of the 298 cases where it differs, and at 364 of 662
+  the η of the next n: right at 0 of the 172 cases where it differs, and at 490 of 662
+  ψ̄ for ψ⁷: an integer cube at 0 of 202, with the law at 0
+  π_p for π̄_p: a real cube at 0 of 662
+
+## uv run --with numpy --with sympy --with cypari2 python laws/duodecic_sign.py primes 12000 50000
+919 primes, up to 49,993: 2757 pairs ψ, ψ⁷, 1788 with both U ≠ 0, B an integer at 1788
+
+(263) η(B) = (−1)^|n_o|·(n_e/n_o)·∏ ε_p·∏ λ_p at 1788 of 1788; B > 0 at 883, B < 0 at 905
+the same class of B/(−3)^v₃ mod 3: 1788 of 1788
+B(ψ)·B(ψ⁵) = x² − 3y² at 1476 of 1476, with η(B(ψ)) = η(B(ψ⁵)) at 1476
+η(B(ψ)) = η(B(ψ³)), the integer of order 4: 865 of 865
+|B| with no prime ≡ 5, 7 mod 12 to an odd power at 1788 of 1788
+
+controls, right where they predict another value:
+  w₁² for w₁ in ε_p: right at 0 of the 1042 cases where it differs, and at 746 of 1788
+  without (−1)^|n_o|: right at 0 of the 1788 cases where it differs, and at 0 of 1788
+  without ∏ λ_p: right at 0 of the 0 cases where it differs, and at 1788 of 1788
+  without (n_e/n_o): right at 0 of the 0 cases where it differs, and at 1788 of 1788
+  the raw sign of B: right at 0 of the 820 cases where it differs, and at 968 of 1788
+  the η of the next n: right at 0 of the 450 cases where it differs, and at 1338 of 1788
+  ψ̄ for ψ⁷: an integer cube at 0 of 570, with the law at 0
+  π_p for π̄_p: a real cube at 0 of 1788
+
+## uv run --with numpy --with sympy --with cypari2 python laws/duodecic_sign.py pairs 0 12000
+240 pairs, up to 11,947: 5382 pairs ψ, ψ⁷, 2765 with both U ≠ 0, B an integer at 2765
+
+(263) η(B) = (−1)^|n_o|·(n_e/n_o)·∏ ε_p·∏ λ_p at 2765 of 2765; B > 0 at 1414, B < 0 at 1351
+the same class of B/(−3)^v₃ mod 3: 2765 of 2765
+B(ψ)·B(ψ⁵) = x² − 3y² at 1813 of 1813, with η(B(ψ)) = η(B(ψ⁵)) at 1813
+|B| with no prime ≡ 5, 7 mod 12 to an odd power at 2765 of 2765
+
+controls, right where they predict another value:
+  w₁² for w₁ in ε_p: right at 0 of the 2004 cases where it differs, and at 761 of 2765
+  without (−1)^|n_o|: right at 0 of the 2276 cases where it differs, and at 489 of 2765
+  without ∏ λ_p: right at 0 of the 945 cases where it differs, and at 1820 of 2765
+  without (n_e/n_o): right at 0 of the 1240 cases where it differs, and at 1525 of 2765
+  the raw sign of B: right at 0 of the 1291 cases where it differs, and at 1474 of 2765
+  the η of the next n: right at 0 of the 1100 cases where it differs, and at 1665 of 2765
+  ψ̄ for ψ⁷: an integer cube at 0 of 1420, with the law at 0
+  π_p for π̄_p: a real cube at 0 of 2765
+
+## uv run --with numpy --with sympy --with cypari2 python laws/duodecic_sign.py pairs 12000 40000
+Process SpawnPoolWorker-4:
+Traceback (most recent call last):
+/.sprite/languages/python/pyenv/versions/3.13.17/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-2cwiu1_r', '/mp-nyb1woc9', '/mp-lxp3174l', '/mp-ap1ym_kb', '/mp-qdzj0y42', '/mp-8bb39fkh'}
+  warnings.warn(

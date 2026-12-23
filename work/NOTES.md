@@ -22,3 +22,5 @@
 - 21:06Z 3-adic form B/(-3)^v3 = eta mod 3 holds 18491/18491 (comp data); added to script; relaunched run_all. Also found: A=U1U7 = c*B*omega^k*g(chi^8)^2/p^(2/3) with g cubic Gauss sum (a=1, 11/12 phase 0) - sign of B = relative sign of A vs g^2.
 - 21:08Z clean relaunch of run_all (earlier killed runs left junk in results file)
 - 21:10Z added search mode to script (F2 bits search, fit<FIT held out to TOP); relaunched run_all with 6 commands
+- 21:16Z run_all in progress (primes 12000-50000 running). Draft: work/sec263.md (fix eta backtick), delta_p=(-1)^((p-1)/12)((1+s)/p), s^4=w1 (345/345). Gauss: A=cB w^k g(chi^8)^f/p^(f/3) k in Z/3 (a=1,5, ~80 primes) -> B sign meaningful rel. to cubic Gauss sum. Literature: Berndt-Evans PDF URL 404, skipped.
+- 21:23Z renamed eps->delta, added dp_s check, new docstring; clean relaunch of run_all (6 commands); prelim results copy in work/results_prelim.txt (all counts same expected)

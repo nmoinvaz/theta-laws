@@ -1,34 +1,42 @@
 """Law (263): the sign of B in law (194), at characters of order 4 and 12 over Q(√−3).
 
-Let n, π̄_p, b′, U_ψ, c and ψ = ∏ χ_p^(a_p) be as in (194), with some a_p odd, and B the integer of
-(U_ψ·U_ψ⁷)³ = c³·B³·∏ π̄_p^(f_p). At every a_p, the p of n fall in three sets:
+Let n, π̄_p, b′, U_ψ, c and ψ = ∏ χ_p^(a_p) be as in (194), with some a_p odd, and B the integer with
+(U_ψ·U_ψ⁷)³ = c³·B³·∏ π̄_p^(f_p), a real cube root, so B has a sign. The primes of n fall in three sets:
 
-    n_o  the primes with a_p odd, where ψ_p has order 4 or 12; they are ≡ 1 mod 12
-    n_s  the primes with a_p = 2, 6 or 10, where ψ_p has order 2 or 6
-    n_e  the other primes of n: those with a_p = 4 or 8, and n_s, as one product n_e = n/n_o
+    n_o  the p with a_p odd, where ψ_p has order 4 or 12 and p ≡ 1 mod 12
+    n_s  the p with a_p = 2, 6 or 10, where ψ_p has order 2 or 6
+    n_e  the product of the p outside n_o, the p with a_p = 4 or 8 among them
 
-Let w₁ ≡ ω mod π_p, i² ≡ −1 mod p, ε_p = ((w₁ + i)/p) the Legendre symbol, the same at either i, and λ_p the sign of
-(184). With η(m) = ±1 the class mod 4 of m/(−2)^v at v = v₂(m):
+Let w₁ ≡ ω mod π_p, i² ≡ −1 mod p, δ_p = ((w₁ + i)/p) the Legendre symbol, which is the same at either i, and λ_p the
+sign of (184). For an integer m ≠ 0 let η(m) = ±1 be the class mod 4 of m/(−2)^v, v = v₂(m). Then
 
-    (263) η(B) = (−1)^|n_o| · (n_e/n_o) · ∏_(p ∈ n_o) ε_p · ∏_(p ∈ n_s) λ_p
+    (263) η(B) = (−1)^|n_o| · (n_e/n_o) · ∏_(p ∈ n_o) δ_p · ∏_(p ∈ n_s) λ_p
 
-where (n_e/n_o) is the Jacobi symbol. B is ± a norm from Z[√3], and (263) fixes the sign: B = η·N(γ), γ in Z[√3].
+with (n_e/n_o) the Jacobi symbol. At a prime it reads B/(−2)^v ≡ −δ_p mod 4. In the checks B/(−3)^v₃ is also ≡ η mod 3,
+and |B| has no prime ≡ 5, 7 mod 12 to an odd power, so B = η·N(γ) for a γ in Z[√3], which has class number 1.
+With s of order 12 mod p and s⁴ ≡ w₁, δ_p = (−1)^((p−1)/12)·((1 + s)/p), as i + ω = ζ³(1 + ζ) at ζ = s.
 
-Proved here, from (194): ψ⁵ has U_ψ⁵·U_ψ¹¹ = c·B′·π̄^(f′), and since f + f′ = 6 at every p,
+Proved from (194): U_ψ·U_ψ⁷ and U_ψ⁵·U_ψ¹¹ have the product (U_ψ·U_ψ¹¹)(U_ψ⁵·U_ψ⁷) = c²·Π̄²·T_ψ·T_ψ⁵, and the
+exponents f of ψ and ψ⁵ add to 6 at every p, so
 
-    B(ψ)·B(ψ⁵) = N(T_ψ) = x² − 3y²,   T_ψ = x + y√3,
+    B(ψ)·B(ψ⁵) = N(T_ψ) = x² − 3y²,   T_ψ = x + y√3
 
-and every x² − 3y² ≠ 0 has η = 1. So η(B(ψ)) = η(B(ψ⁵)), and the sign of B is one bit for the pair {ψ, ψ⁵}.
+as integers. Every x² − 3y² ≠ 0 has η = 1, since mod 8 an odd value of x² − 3y² is 1 mod 4 and an even value with x and
+y odd is 6 mod 8, and a common factor 2 of x and y gives 4. So η(B(ψ)) = η(B(ψ⁵)): the sign is one bit for {ψ, ψ⁵}.
 
-Checks: every prime ≡ 1 mod 12 in a range, every n with two or three primes ≡ 1 mod 6 in a range, one of them
-≡ 1 mod 12, at every ψ with U_ψ·U_ψ⁷ ≠ 0 and an integral B. The law was read off the primes below 12,000 and the n below
-12,000, and holds at the primes up to 50,000, the n up to 40,000 and the n with three primes up to 45,000.
-The statistics counted, not asserted: |B| has no prime ≡ 5, 7 mod 12 to an odd power, and the ≡ 1 mod 12 symbol is
-read off the same w₁ as (194).
+Checks, at every ψ with U_ψ·U_ψ⁷ ≠ 0 and an integral B: every prime ≡ 1 mod 12 in a range, and every n with two or
+three primes ≡ 1 mod 6, one of them ≡ 1 mod 12, in a range. At a prime the law was fit below 12,000 and holds up to
+50,000. The form at n was read off the n below 40,000 with two primes ≡ 1 mod 12, and holds at the n with a prime ≡ 7
+mod 12 and at the n with three primes up to 45,000. At the prime ψ³ has order 4, and η(B(ψ)) = η(B(ψ³)): the order 12
+bit is the order 4 bit, where (212) gives β_ψ = B(ψ³).
 
-Controls, counted where they predict a different value from (263): π_p for π̄_p, as w₁² for w₁ in ε_p; each factor of
-(263) left out; the raw sign of B for η(B); the η of the next n in the list; ψ̄ for ψ⁷ in the cube of (194), and
-π_p for π̄_p there.
+The search mode reads the bits of a prime against the sign of B and against η(B): the 12th power residue symbols
+modulo P of 24 elements of Z[ζ₁₂] (ζ ↦ s), the coordinates of π_p mod 2, 3, 4, 8 and 9, the signs and residues of x
+and y, and p mod 8, 16, 24, 48, 72 and 144, fit below FIT and held out up to TOP.
+
+Controls, counted where they predict a different value from (263), and over all cases: w₁² for w₁ in δ_p, which is π_p
+for π̄_p; each factor of (263) left out; the raw sign of B for η(B); the η of the next n in the list; ψ̄ for ψ⁷ in the
+cube of (194); π_p for π̄_p in that cube.
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/duodecic_sign.py {primes|pairs|triples} LO HI
        uv run --with numpy --with sympy --with cypari2 python laws/duodecic_sign.py search FIT TOP
@@ -78,15 +86,15 @@ def eta3(m):
     return 1 if (m // (-3) ** v) % 3 == 1 else -1
 
 
-def eps(p, w1):
+def delta(p, w1):
     return legendre(w1 + sqrt_m1(p), p)
 
 
 def factors(ps, ex, w1):
-    """the factors of (263), in the order: (−1)^|n_o|, (n_e/n_o), ∏ ε_p, ∏ λ_p"""
+    """the factors of (263), in the order: (−1)^|n_o|, (n_e/n_o), ∏ δ_p, ∏ λ_p"""
     no = [p for p, a in zip(ps, ex) if a % 2]
     ne = math.prod(p for p, a in zip(ps, ex) if a % 2 == 0)
-    return ((-1) ** len(no), math.prod(legendre(ne, p) for p in no), math.prod(eps(p, w1 % p) for p in no),
+    return ((-1) ** len(no), math.prod(legendre(ne, p) for p in no), math.prod(delta(p, w1 % p) for p in no),
             math.prod(SC.local_sign(p) for p, a in zip(ps, ex) if a in (2, 6, 10)))
 
 
@@ -146,6 +154,11 @@ def run(ps):
 
     exs = [ex for ex in itertools.product(*choices) if any(e % 2 for e in ex)]
     rows = []
+    for p in ps:
+        if p % 12 == 1:
+            s12 = twelfth(p, w1 % p)[0]
+            c["dp"] += 1
+            c["dp_s"] += delta(p, w1 % p) == (-1) ** ((p - 1) // 12) * legendre(1 + s12, p)
     for ex in exs:
         ex7 = tuple(7 * e % 12 for e in ex)
         if ex7 < ex:
@@ -167,7 +180,7 @@ def run(ps):
         c["norm_shaped"] += odd_part_norm_shaped(abs(B))
         rows.append([B, pred, ex, w1, None])
         w1b = (w1 * w1)
-        for key, alt in (("c_w2", f0 * f1 * math.prod(eps(p, w1b % p) for p, a in zip(ps, ex) if a % 2) * f3),
+        for key, alt in (("c_w2", f0 * f1 * math.prod(delta(p, w1b % p) for p, a in zip(ps, ex) if a % 2) * f3),
                          ("c_odd", f1 * f2 * f3), ("c_lam", f0 * f1 * f2), ("c_jac", f0 * f2 * f3)):
             c[key + "_all"] += alt == eta(B)
             if alt != pred:
@@ -360,15 +373,16 @@ def main():
             t["c_next"] += nxt == eta(B)
     print(f"{len(ns)} {mode}, up to {max(ns):,}: {t['pairs']} pairs ψ, ψ⁷, {t['nz']} with both U ≠ 0, "
           f"B an integer at {t['int']}")
-    print(f"\n(263) η(B) = (−1)^|n_o|·(n_e/n_o)·∏ ε_p·∏ λ_p at {t['law']} of {t['int']}; "
+    print(f"\n(263) η(B) = (−1)^|n_o|·(n_e/n_o)·∏ δ_p·∏ λ_p at {t['law']} of {t['int']}; "
           f"B > 0 at {t['pos']}, B < 0 at {t['neg']}")
+    print(f"δ_p = (−1)^((p−1)/12)·((1 + s)/p), s of order 12 with s⁴ ≡ w₁: {t['dp_s']} of {t['dp']} primes")
     print(f"the same class of B/(−3)^v₃ mod 3: {t['law3']} of {t['int']}")
     print(f"B(ψ)·B(ψ⁵) = x² − 3y² at {t['TB']} of {t['T']}, with η(B(ψ)) = η(B(ψ⁵)) at {t['TB_eta']}")
     if t["o4"]:
         print(f"η(B(ψ)) = η(B(ψ³)), the integer of order 4: {t['o4_eta']} of {t['o4']}")
     print(f"|B| with no prime ≡ 5, 7 mod 12 to an odd power at {t['norm_shaped']} of {t['int']}")
     print("\ncontrols, right where they predict another value:")
-    for key, name in (("c_w2", "w₁² for w₁ in ε_p"), ("c_odd", "without (−1)^|n_o|"), ("c_lam", "without ∏ λ_p"),
+    for key, name in (("c_w2", "w₁² for w₁ in δ_p"), ("c_odd", "without (−1)^|n_o|"), ("c_lam", "without ∏ λ_p"),
                       ("c_jac", "without (n_e/n_o)"), ("c_raw", "the raw sign of B"),
                       ("c_next", "the η of the next n")):
         print(f"  {name}: right at {t[key]} of the {t[key + '_n']} cases where it differs, and at {t[key + '_all']} "
@@ -376,7 +390,7 @@ def main():
     print(f"  ψ̄ for ψ⁷: an integer cube at {t['c_bar']} of {t['c_bar_n']}, with the law at {t['c_bar_law']}")
     print(f"  π_p for π̄_p: a real cube at {t['c_pi']} of {t['int']}")
     assert t["int"] == t["nz"] > 0
-    assert t["law"] == t["int"] == t["law3"]
+    assert t["law"] == t["int"] == t["law3"] and t["dp_s"] == t["dp"]
     assert t["TB"] == t["T"] and t["TB_eta"] == t["T"]
     assert t["norm_shaped"] == t["int"] and t["o4_eta"] == t["o4"]
     assert all(t[k] == 0 for k in ("c_w2", "c_odd", "c_lam", "c_jac", "c_raw", "c_next"))
