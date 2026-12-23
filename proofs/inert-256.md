@@ -1,18 +1,31 @@
 # Proof: the 4-part of Ш on twists by one inert prime, law (256)
 
-The statement is on [sha-inert.md](../docs/sha-inert.md#twists-by-one-inert-prime), and the notation is that of [inert-255.md](inert-255.md). The finite steps are in [inert_256_proof.py](../laws/inert_256_proof.py), with output in [inert_256_proof.txt](../results/inert_256_proof.txt), and $`P_{d,q}`$ is derived in [inert_256_fit.py](../laws/inert_256_fit.py).
+The statement is on [sha-inert.md](../docs/sha-inert.md#twists-by-one-inert-prime), and the notation is that of [inert-255.md](inert-255.md). The finite steps are in [inert_256_q.py](../laws/inert_256_q.py), with output in [inert_256_q.txt](../results/inert_256_q.txt). [inert_256_kappa.py](../laws/inert_256_kappa.py) ([output](../results/inert_256_kappa.txt)) analyzes the constant $`\kappa`$ of Step 7. The earlier form of the proof, with $`\mathcal S`$ cut out by a fitted polynomial $`P_{d,q}`$ at 15 pairs, is in [inert_256_proof.py](../laws/inert_256_proof.py) and [inert_256_fit.py](../laws/inert_256_fit.py) and is kept as a remark at the end of Step 7.
 
-Let $`(d, q)`$ be one of the 15 pairs of Step 7, the first three $`q`$ inert in $`K`$ with 2-Selmer rank 2 at each $`d`$, $`K = \mathbb Q(\sqrt{-d})`$, $`E`$ the curve of conductor $`d^2`$ with CM by $`\mathcal O_K`$ of [inert_weighted.py](../laws/inert_weighted.py), and $`E^{(D)}: y^2 = x^3 + a_4 D^2 x + a_6 D^3`$. Let $`L = \mathbb Q(\theta) = \mathbb Q(E[2])`$ and $`V = E[2]`$. The prime $`q`$ is inert in $`K`$. Let $`\mathcal F_q`$ be the set of fundamental $`D = -m`$ with
+Let $`d \in \{11, 19, 43, 67, 163\}`$, $`K = \mathbb Q(\sqrt{-d})`$, $`E`$ the curve of conductor $`d^2`$ with CM by $`\mathcal O_K`$ of [inert_weighted.py](../laws/inert_weighted.py), $`E^{(D)}: y^2 = x^3 + a_4 D^2 x + a_6 D^3`$, $`L = \mathbb Q(\theta) = \mathbb Q(E[2])`$ and $`V = E[2]`$. Let $`q \le 200`$ be a prime inert in $`K`$ with $`P_E \in 2E(\mathbb F_q)`$, where $`P_E`$ generates $`E(\mathbb Q)/2E(\mathbb Q)`$. By [(257)](inert-257.md) these are the inert $`q`$ with $`\mathrm{Sel}_2(E^{(D)})`$ of rank 2 on the $`q`$-family below. The 48 pairs $`(d, q)`$ are:
+
+| $`d`$ | $`q`$ |
+|---|---|
+| 11 | 13, 19, 29, 41, 61, 73, 127, 167, 193 |
+| 19 | 13, 31, 53, 67, 79, 89, 97, 109, 193 |
+| 43 | 19, 37, 71, 113, 131, 137, 149, 157, 191, 199 |
+| 67 | 11, 41, 79, 97, 113, 137, 179 |
+| 163 | 5, 11, 23, 67, 79, 89, 103, 107, 127, 139, 149, 157, 181 |
+
+The first three $`q`$ at each $`d`$ are the 15 pairs of the earlier form. Let $`\mathcal F_q`$ be the set of fundamental $`D = -m`$ with
 
 ```math
 m = q n \ \text{or}\ 4 q n, \qquad n \text{ odd and squarefree}, \qquad \text{every } p \mid n \text{ split in } K \text{ with } a_p \text{ odd},\ p \nmid dq .
 ```
 
-Exactly one of $`qn`$, $`4qn`$ is $`-D`$ for a fundamental $`D`$, so each $`n`$ gives one twist. Let $`S = \{2, d, q, \infty\}`$ and $`\mathcal S`$ the set of primes $`p`$ at which $`P_{d,q} \bmod p`$ is two sextics, $`n_{\mathcal S}(m) = \#\{p \mid n : p \in \mathcal S\}`$.
+Exactly one of $`qn`$, $`4qn`$ is $`-D`$ for a fundamental $`D`$, so each $`n`$ gives one twist. Let $`S = \{2, d, q, \infty\}`$, $`\xi_E`$ the Kummer class of $`P_E`$ in $`H^1(\mathbb Q, V)`$ and $`F = L(\sqrt{\xi_E})`$, which does not depend on $`q`$. Let $`G_q \subset H^1(G_S, V)`$ be the group of Step 1, $`\xi_1 = \xi_E`$ and $`\xi_2 \in G_q`$ a class other than $`0`$ and $`\xi_E`$. For $`p`$ a cell prime and $`\mathfrak P_p`$ a prime of $`F`$ of degree 3 over $`p`$, call $`\alpha \in F^\times`$ **admissible** if
 
-Let $`q^*`$ be $`q`$ or $`4q`$, the $`m`$ with $`n = 1`$, and $`\kappa = [s(q^*) = 2]`$.
+1. $`(\alpha)`$ is supported on the primes over 2, $`d`$, $`q`$, so that $`F(\sqrt\alpha)/F`$ is unramified outside $`S`$;
+2. $`N_{F/L}(\alpha) \equiv \xi_2 \bmod L^{\times 2}`$.
 
-**Theorem.** For every $`D = -m \in \mathcal F_q`$, $`\mathrm{Sel}_2(E^{(D)}) \cong (\mathbb Z/2)^2`$, the same group for all $`D`$, and the Cassels–Tate pairing on it is nondegenerate exactly where $`\kappa + n_{\mathcal S}(m)`$ is odd. With $`s`$ the rank of $`Ш[2]/2Ш[4]`$ of `ellrank`, $`[s = 2] \equiv \kappa + n_{\mathcal S}(m) \pmod 2`$.
+For admissible $`\alpha`$ let $`\mathcal S(\alpha)`$ be the set of cell primes $`p \nmid 2dq`$ at which $`\alpha`$ is a nonsquare mod $`\mathfrak P_p`$, $`n_{\mathcal S}(m) = \#\{p \mid n : p \in \mathcal S(\alpha)\}`$, $`q^*`$ the $`m`$ with $`n = 1`$ ($`q`$ or $`4q`$) and $`\kappa = [s(q^*) = 2]`$, with $`s`$ the rank of $`Ш[2]/2Ш[4]`$ of `ellrank`. Let $`\kappa_c(\alpha) = [s(m) = 2] + n_{\mathcal S}(m)`$ for the least $`m`$ of the class $`c`$ of Step 1.
+
+**Theorem.** At each of the 48 pairs there is an admissible $`\alpha_q`$ with $`\kappa_c(\alpha_q) = \kappa`$ in all eight classes $`c`$. For every $`D = -m \in \mathcal F_q`$, $`\mathrm{Sel}_2(E^{(D)}) = G_q \cong (\mathbb Z/2)^2`$, and the Cassels–Tate pairing on it is nondegenerate exactly where $`\kappa + n_{\mathcal S}(m)`$ is odd, with $`\mathcal S = \mathcal S(\alpha_q)`$. That is, $`[s = 2] \equiv \kappa + n_{\mathcal S}(m) \pmod 2`$.
 
 **Corollary.** Where $`s(m) = 2`$, $`E^{(-m)}`$ has rank 0, $`Ш(E^{(-m)})[2^\infty] \cong (\mathbb Z/2)^2`$ and $`L(E^{(-m)}, 1) \ne 0`$. Elsewhere $`L(E^{(-m)}, 1) = 0`$ or $`16 \mid \#Ш`$. With $`\Omega`$ the real period of $`E`$, for every $`-m \in \mathcal F_q`$:
 
@@ -20,36 +33,35 @@ Let $`q^*`$ be $`q`$ or $`4q`$, the $`m`$ with $`n = 1`$, and $`\kappa = [s(q^*)
 \frac{\sqrt{dm}\, L(E^{(-m)}, 1)}{\Omega} = 4\, \#Ш(E^{(-m)}) = 16u \text{ with } u \text{ odd where } s(m) = 2, \text{ and } 0 \text{ or } 64u \text{ elsewhere.}
 ```
 
-## What changes from (255)
+## What changes from (255) and from the earlier form
 
-| Step | (255), $`q`$ absent | here | why |
+| Step | (255), $`q`$ absent | earlier form, 15 pairs | here, 48 pairs |
 |---|---|---|---|
-| 1 | $`S = \{2, d, \infty\}`$; $`D`$ a nonsquare unit at $`d`$; four classes of $`D`$ | $`S = \{2, d, q, \infty\}`$; $`D`$ a square at $`d`$; eight classes of $`D`$ | $`q \mid D`$ and $`H^1(\mathbb Q_q, V) \ne 0`$; the class at $`q`$ is $`(-n/q)`$ |
-| 1 | $`\mathrm{Sel}_2 = H^1(G_S, V)`$ | $`\mathrm{Sel}_2`$ is 3 of the 7 nonzero classes, and is not inside $`H^1(G_{\{2,d\}}, V)`$ | local conditions at $`q`$ |
-| 3 | $`D, D_0`$ in the same class at 2 | $`D, D_0`$ in the same class of the eight | $`D' = D/D_0`$ must be a square at $`q`$ as well |
-| 6 | $`F(\sqrt\alpha)/F`$ unramified outside 2 and $`\infty`$ | unramified outside $`S`$, ramified at $`d`$ or $`q`$ in each pair | $`\alpha \in F(S, 2)`$ only |
-| 7 | four base cases, $`t = 1 + n(m)`$ | eight base cases, $`t = \kappa + n_{\mathcal S}(m)`$ | eight classes; $`\kappa`$ is read off them |
+| 1 | $`S = \{2, d, \infty\}`$; four classes of $`D`$, nonsquare at $`d`$ | $`S = \{2, d, q, \infty\}`$; eight classes, $`D`$ a square at $`d`$ | same, at all 48; with (257), the group is the same for every $`D`$ and every inert $`q`$ |
+| 3 | $`D, D_0`$ in one class at 2 | one class of the eight | same |
+| 6 | $`\alpha`$ from a factor of $`P_d`$, ramified only at 2 | $`\alpha`$ from a quadratic factor of a fitted $`P_{d,q}`$ over $`F`$; $`\xi_1`$ the class with $`L(\sqrt{\xi_1}) \subset \mathbb Q[y]/(P)`$; $`P`$ not canonical; no index prime inert in $`L`$ to check | $`\xi_1 = \xi_E`$; $`\alpha_q`$ solves the norm equation in $`F(S, 2)`$; no polynomial, so no index primes; the two primes of $`F`$ over $`p`$ are checked to agree |
+| 7 | four base cases, $`t = 1 + n(m)`$ | eight base cases, $`\kappa`$ read off | eight base cases select $`\alpha_q`$ among the solutions; $`\kappa`$ is the value at $`n = 1`$ |
 
-Steps 2, 4 and 5 are unchanged. The family has $`8 \nmid m`$ and $`n`$ odd, so the class of $`D`$ at 2 is one of the same four.
+Steps 2, 4 and 5 are unchanged, and Step 3 is as in the earlier form. The family has $`8 \nmid m`$ and $`n`$ odd, so the class of $`D`$ at 2 is one of four.
 
 ## Step 1: the Selmer group
 
-$`E(\mathbb Q)[2] = 0`$ and $`\mathrm{Gal}(\bar{\mathbb Q}/\mathbb Q)`$ acts on $`V`$ through $`S_3`$. Twisting keeps $`V`$. As in (255), every odd $`p \mid n`$ is inert in $`L`$, so $`H^1(\mathbb Q_p, V) = 0`$ and every Selmer class is trivial at $`p`$. The script checks that every prime of the cell to $`X/q`$ is inert in $`L`$, by its prime ideals in $`L`$.
+$`E(\mathbb Q)[2] = 0`$ and $`\mathrm{Gal}(\bar{\mathbb Q}/\mathbb Q)`$ acts on $`V`$ through $`S_3`$. Twisting keeps $`V`$. As in (255), every odd $`p \mid n`$ is inert in $`L`$, so $`H^1(\mathbb Q_p, V) = 0`$ and every Selmer class is trivial at $`p`$. The script checks that each of the first 3000 cell primes (to about $`10^5`$) is inert in $`L`$, by its prime ideals in $`L`$.
 
 The class of $`D`$ at each place of $`S`$:
 
-- At $`d`$: $`(-m/d) = (-1/d)(q/d)(n/d)`$. With $`d \equiv 3 \pmod 4`$, $`(p/d) = (-d/p)`$ for every prime $`p`$. So $`(-1/d) = -1`$, $`(q/d) = (-d/q) = -1`$ and $`(n/d) = 1`$. $`D`$ is a square at $`d`$, and $`E^{(D)} \cong E`$ over $`\mathbb Q_d`$. The script checks $`(-m/d) = 1`$ at every twist.
+- At $`d`$: $`(-m/d) = (-1/d)(q/d)(n/d)`$. With $`d \equiv 3 \pmod 4`$, $`(p/d) = (-d/p)`$ for every odd prime $`p`$. So $`(-1/d) = -1`$, $`(q/d) = (-d/q) = -1`$ and $`(n/d) = 1`$. $`D`$ is a square at $`d`$, and $`E^{(D)} \cong E`$ over $`\mathbb Q_d`$. The script checks $`(-m/d) = 1`$ at every twist.
 - At 2: the four classes $`m \equiv 3, 7 \pmod 8`$ and $`m = 4n'`$ with $`n' = qn \equiv 1, 5 \pmod 8`$.
 - At $`q`$: $`q \parallel m`$, so $`D = q \cdot (-n)`$ up to a square, and its class is $`(-n/q) = \pm 1`$.
 - At $`\infty`$: $`D`$ is negative.
 
-$`q`$ is inert in $`K`$, so $`\mathrm{Frob}_q`$ is a transposition on $`V`$, and $`q = \mathfrak q_1 \mathfrak q_2`$ in $`L`$ with degrees 1 and 2. Then $`L \otimes \mathbb Q_q = \mathbb Q_q \times \mathbb Q_{q^2}`$, and $`H^1(\mathbb Q_q, V)`$, the kernel of the norm on its square classes, has dimension 2. The image of $`E^{(D)}(\mathbb Q_q)/2`$ has dimension $`\dim E^{(D)}(\mathbb Q_q)[2] = 1`$. This is the new place: $`\mathrm{Sel}_2(E^{(D)})`$ lies in $`H^1(G_S, V)`$, the classes of $`L(S, 2)`$ with square norm, which now has 7 nonzero classes.
+$`q`$ is inert in $`K`$, so $`\mathrm{Frob}_q`$ is a transposition on $`V`$, and $`q = \mathfrak q_1 \mathfrak q_2`$ in $`L`$ with degrees 1 and 2. Then $`L \otimes \mathbb Q_q = \mathbb Q_q \times \mathbb Q_{q^2}`$, and $`H^1(\mathbb Q_q, V)`$, the kernel of the norm on its square classes, has dimension 2. The image of $`E^{(D)}(\mathbb Q_q)/2`$ has dimension $`\dim E^{(D)}(\mathbb Q_q)[2] = 1`$. So $`\mathrm{Sel}_2(E^{(D)})`$ lies in $`H^1(G_S, V)`$, the classes of $`L(S, 2)`$ with square norm.
 
-The script finds, at each pair, that $`L(S, 2)`$ has rank 7 with the class group of $`L`$ trivial and certified. In each of the eight classes it samples the local images at 2, $`d`$ and $`q`$ to their full dimension $`\dim E(\mathbb Q_v)[2] + [v = 2]`$, 1 at each place. The classes of $`L(S, 2)`$ with square norm that lie in all three, and are positive at $`\infty`$ where $`H^1(\mathbb R, V) = 0`$, are three nonzero classes, the same three in all eight classes. So $`\mathrm{Sel}_2(E^{(D)}) \cong (\mathbb Z/2)^2`$ for every $`D \in \mathcal F_q`$, the same subgroup $`\langle \xi_1, \xi_2 \rangle`$ of $`L^\times / L^{\times 2}`$.
+At each of the 48 pairs the script finds that $`L(S, 2)`$ has rank 7, with the class group of $`L`$ trivial and certified by `bnfcertify`, so that $`H^1(G_S, V)`$ has 7 nonzero classes. In each of the eight classes it samples the local images at 2, $`d`$ and $`q`$ to their full dimension $`\dim E(\mathbb Q_v)[2] + [v = 2]`$, 1 at each place. The classes with square norm that lie in all three, and are positive at $`\infty`$ where $`H^1(\mathbb R, V) = 0`$, are three nonzero classes, the same three in all eight classes. They hold $`\xi_E`$. So $`\mathrm{Sel}_2(E^{(D)}) = G_q \cong (\mathbb Z/2)^2`$ for every $`D \in \mathcal F_q`$. This agrees with (257), whose Steps 1 to 4 prove for every inert $`q`$ that the group is the same for all $`D`$ and has rank 2 exactly when $`P_E \in 2E(\mathbb F_q)`$.
 
-**Control.** $`\mathrm{Sel}_2`$ is not inside $`H^1(G_{\{2,d\}}, V)`$, which has 3 nonzero classes: only one of the three Selmer classes is among them at every pair. So the proof of (255) with $`S = \{2, d\}`$ does not apply, and $`q`$ must be in $`S`$.
+**Control.** $`G_q`$ is not inside $`H^1(G_{\{2,d\}}, V)`$, which has 3 nonzero classes. So the proof of (255) with $`S = \{2, d\}`$ does not apply, and $`q`$ must be in $`S`$.
 
-The script also finds that no nonzero class of $`L(S, 2)`$ with square norm is trivial at 2, $`d`$, $`q`$ and $`\infty`$, and that no $`u \ne 1`$ in $`\langle -1, 2, d, q \rangle`$ has $`\mathbb Q(\sqrt u)`$ split at all four. So $`Ш^1_S(V) = Ш^1_S(\mathbb Z/2) = 0`$, and by Poitou–Tate duality, with $`V`$ and $`\mathbb Z/2`$ self-dual, so are the $`Ш^2`$. The same holds with any primes inert in $`L`$ added to $`S`$.
+The script also finds that no nonzero class of $`L(S, 2)`$ with square norm is trivial at 2, $`d`$, $`q`$ and $`\infty`$, and that no $`u \ne 1`$ in $`\langle -1, 2, d, q \rangle`$ has $`\mathbb Q(\sqrt u)`$ split at all four. So $`Ш^1_S(V) = Ш^1_S(\mathbb Z/2) = 0`$, and by Poitou–Tate duality, with $`V`$ and $`\mathbb Z/2`$ self-dual, so are the $`Ш^2`$. The same holds with any primes inert in $`L`$ added to $`S`$. This is checked at the 48 pairs, and is open for a general $`q`$.
 
 ## Step 2: the pairing is one bit
 
@@ -67,37 +79,33 @@ So $`t(D) + t(D_0) = \sum_{p \mid D'} \mathrm{inv}_p M`$ as in (255), with $`q`$
 
 ## Steps 4 and 5
 
-Unchanged. They use only the odd primes $`p \mid D'`$, all inert in $`L`$ and different from $`q`$, and the transfer identity on $`\Gamma_0 = (V \oplus V) \rtimes S_3`$, which does not see $`q`$. The script checks the identity at all 9,216 pairs and that $`\xi_1 \cup \xi_2`$ is no coboundary on $`\Gamma_0`$. In Step 5, $`b = \mathrm{Cor}\, b'_L`$ is unramified outside $`S`$ because $`F(\sqrt\alpha, \sqrt{\xi_2})`$ is, and now $`S`$ holds $`q`$. So
+Unchanged. They use only the odd primes $`p \mid D'`$, all inert in $`L`$ and different from $`q`$, and the transfer identity on $`\Gamma_0 = (V \oplus V) \rtimes S_3`$, which does not see $`q`$. The script checks the identity at all 9,216 pairs and that $`\xi_1 \cup \xi_2`$ is no coboundary on $`\Gamma_0`$. In Step 5, $`b = \mathrm{Cor}\, b'_L`$ is unramified outside $`S`$ because $`F(\sqrt\alpha, \sqrt{\xi_2})`$ is, which holds for admissible $`\alpha`$. The two primes of $`F`$ of degree 3 over $`p`$ give the same symbol, as their symbols multiply to that of $`N_{F/L}(\alpha) \equiv \xi_2`$, trivial at $`p`$. The script checks this at the first 200 cell primes for $`\alpha_q`$. So for every admissible $`\alpha`$
 
 ```math
 t(D) + t(D_0) \equiv \#\{p \mid D' : \mathfrak P_p \text{ is inert in } F(\sqrt\alpha)\} \pmod 2 .
 ```
 
-## Step 6: the field of $`P_{d,q}`$
+## Step 6: the admissible $`\alpha`$
 
-Take for $`\xi_1`$ the Selmer class with $`L(\sqrt{\xi_1}) \subset \mathbb Q[y]/(P_{d,q})`$. The script finds exactly one of the three at every pair. The fit chose it as the class of a point of a twist of the family, the first in the order of the generators of $`L(S, 2)`$ that is one, but the proof does not use that. Let $`F = L(\sqrt{\xi_1})`$. Over $`F`$, $`P_{d,q}`$ factors as degrees 2, 2, 8. Take a quadratic factor $`y^2 + a y + b`$ and $`\alpha = a^2 - 4b`$. Then $`\mathbb Q[y]/(P_{d,q}) \cong F(\sqrt\alpha)`$. The script finds:
+$`\xi_1 = \xi_E`$ is in $`G_q`$, and $`F`$ does not depend on $`q`$. At each pair the 128 elements of $`F(S, 2)`$ with square norm to $`\mathbb Q`$ split into 64 with $`N_{F/L} \equiv \xi_2`$ and 64 with $`N_{F/L}`$ a square, so the admissible $`\alpha`$ in $`F(S, 2)`$ are 64 classes, a coset of a group of rank 6. The script solves it with the $`S`$-units of $`F`$ (PARI's class group and units of $`F`$, not certified: only the elements found are used, and their properties are checked exactly). For its chosen $`\alpha_q`$ it checks at each pair:
 
-| $`(d, q)`$ | conductor of $`F(\sqrt\alpha)/F`$ | real places | $`N_{F/L}(\alpha)`$, index in the list | primes ramified in $`\mathbb Q[y]/(P)`$ | index primes inert in $`L`$ |
-|---|---|---|---|---|---|
-| (11, 13) | $`3455881 = 11^2 13^2`$ | unramified | class 2 | 2, 11, 13 | none |
-| (19, 13) | $`2704 = 2^4 13^2`$ | both ramified | class 4 | 2, 13, 19 | none |
-| (43, 19) | $`667489 = 19^2 43^2`$ | both ramified | class 5 | 2, 19, 43 | none |
-| (67, 11) | $`1936 = 2^4 11^2`$ | unramified | class 4 | 2, 11, 67 | none |
-| (163, 5) | $`27206656 = 2^{10} 163^2`$ | unramified | class 1 | 2, 5, 163 | none |
+- $`(\alpha_q)`$ is supported on the primes over 2, $`d`$ and $`q`$ (`idealfactor`), and the conductor of $`F(\sqrt{\alpha_q})/F`$ has prime factors in $`\{2, d, q\}`$. The conductors, norm and primes, are in the output; $$`q`$ divides it at all 48 pairs.
+- $`N_{F/L}(\alpha_q)`$ is a class of $`G_q`$ other than $`\xi_E`$, by `nffactor` on $`y^2 - uw`$ for $`u`$ the norm and $`w`$ each class.
+- The primes of degree 3 over a cell prime give the same symbol.
 
-In each pair $`N_{F/L}(\alpha)`$ is a Selmer class other than $`\xi_1`$, so it serves as $`\xi_2`$, and every prime ramified in $`F(\sqrt\alpha)`$ lies in $`\{2, d, q\}`$. So at an odd $`p \nmid 2dq`$ inert in $`L`$, $`P_{d,q} \bmod p`$ is squarefree and factors as $`p`$ does in $`F(\sqrt\alpha)`$: four cubics or two sextics, and $`\mathfrak P_p`$ is inert in $`F(\sqrt\alpha)`$ exactly when $`p \in \mathcal S`$, as in (255).
+The script takes $`\alpha_q`$ with even valuation at the two primes of degree 1 of $`F`$ over $`q`$, which leaves 32 of the 64 solutions, in 4 symbol vectors at the first 300 cell primes. This condition is not used by the proof, and Step 7 explains it. $`\alpha_q`$ is the element of least conductor in the vector that passes Step 7. The symbol vectors differ by the characters $`(-1/p)`$, $`(2/p)`$ and $`(q/p)`$: $`\alpha \mapsto \alpha u`$ with $`u \in \langle -1, 2, q \rangle \subset F(S, 2)`$ keeps $`N_{F/L}(\alpha) = \xi_2 u^2`$ and multiplies the symbol at $`\mathfrak P_p`$ by $`(u/p)`$.
 
-**$`P_{d,q}`$ is not canonical.** The symbols of $`\alpha`$ at the primes of the cell fix it only up to the kernel of the symbol map, of dimension 3 or 4 at the five pairs. The fit has 8 or 16 solutions and 4 or 8 distinct fields $`F(\sqrt\alpha)`$ among them, with different conductors, and all of them split alike at the first 300 primes of the cell. For each of $`\chi = \pm 1, \pm 2`$ the solutions of "$`\chi\beta`$ has the right symbols" are the same set, as $`\chi \in F(S, 2)`$ has square norm. The stored $`P_{d,q}`$ is one of them. It has the least conductor norm among them at $`(19, 13)`$, $`(43, 19)`$ and $`(67, 11)`$, and not at $`(11, 13)`$ ($`1936`$ is least) or $`(163, 5)`$ ($`1024`$ is least). The system has two equations per prime $`p`$, one for each prime of $`F`$ over $`p`$: for an element of the kernel whose norm to $`L`$ is not a Selmer class the two symbols differ. The proof needs only that the pattern is that of some field $`F(\sqrt\alpha)`$ with the properties above.
+**Controls.** $`\alpha_q`$ times a rational prime outside $`S`$ is supported outside $`S`$. $`\alpha_q`$ times a generator of a prime of $`F`$ outside $`S`$ gives different symbols at the two primes over $`p`$. An $`\alpha`$ with $`N_{F/L}(\alpha)`$ a square, in place of $`\xi_2`$, has no class of $`G_q`$ as its norm.
 
 ## Step 7: eight base cases
 
-For $`D, D_0 \in \mathcal F_q`$ in the same class of the eight, $`D'`$ is $`n n_0`$ up to squares. Primes dividing both cancel, $`q`$ and 2 do not appear. So by Steps 3–6
+For $`D, D_0 \in \mathcal F_q`$ in the same class of the eight, $`D'`$ is $`n n_0`$ up to squares. Primes dividing both cancel, $`q`$ and 2 do not appear. So by Steps 3–6, for every admissible $`\alpha`$
 
 ```math
 t(-m) + t(-m_0) \equiv n_{\mathcal S}(m) + n_{\mathcal S}(m_0) \pmod 2 .
 ```
 
-With $`t = [s = 2]`$, the least $`m_c`$ of each class $`c`$ gives $`\kappa_c = t(-m_c) + n_{\mathcal S}(m_c)`$ and $`t(-m) \equiv \kappa_c + n_{\mathcal S}(m)`$ on the class. The base cases, $`m\ (t,\ n_{\mathcal S})`$:
+The script checks this at every twist: $`[s = 2] + n_{\mathcal S}(m)`$ takes one value in each class, at all 21,876 twists with $`m \le 5 \cdot 10^5`$. With $`t = [s = 2]`$, the least $`m_c`$ of each class $`c`$ gives $`\kappa_c = t(-m_c) + n_{\mathcal S}(m_c)`$ and $`t(-m) \equiv \kappa_c + n_{\mathcal S}(m)`$ on the class. **The eight $`\kappa_c`$ of $`\alpha_q`$ are equal at all 48 pairs**, by `ellrank` at the eight base cases, and they equal $`\kappa = [s(q^*) = 2]`$, since $`m = q^*`$ ($`n = 1`$, count 0) is the least $`m`$ of its class. So $`t(-m) \equiv \kappa + n_{\mathcal S}(m)`$ on the whole of $`\mathcal F_q`$, and the theorem follows. The base cases at the 15 pairs of the earlier form, $`m\ (t,\ n_{\mathcal S})`$, with $`\mathcal S`$ as in the remark below:
 
 | $`(d, q)`$ | $`m \equiv 3`$, $`(-n/q) = -1`$ | $`m \equiv 3`$, $`(-n/q) = +1`$ | $`m \equiv 7`$, $`(-n/q) = -1`$ | $`m \equiv 7`$, $`(-n/q) = +1`$ | $`n' \equiv 1`$, $`(-n/q) = -1`$ | $`n' \equiv 1`$, $`(-n/q) = +1`$ | $`n' \equiv 5`$, $`(-n/q) = -1`$ | $`n' \equiv 5`$, $`(-n/q) = +1`$ | $`\kappa`$ |
 |---|---|---|---|---|---|---|---|---|---|
@@ -117,46 +125,52 @@ With $`t = [s = 2]`$, the least $`m_c`$ of each class $`c`$ gives $`\kappa_c = t
 | (163, 11) | 11 (0, 0) | 451 (0, 0) | 583 (1, 1) | 671 (1, 1) | 11044 (1, 1) | 1892 (0, 0) | 2068 (0, 0) | 6644 (1, 1) | 0 |
 | (163, 23) | 3979 (0, 1) | 1219 (1, 0) | 23 (1, 0) | 2231 (1, 0) | 4324 (1, 0) | 33764 (1, 0) | 12052 (1, 0) | 3956 (0, 1) | 1 |
 
-In all 40 cases of the first five rows, and in the other ten rows, $`\kappa_c`$ is the same within a pair, and $`\mathrm{ellrank}`$ gives $`r_2 + s = 2`$. So $`t(-m) \equiv \kappa + n_{\mathcal S}(m)`$ on the whole of $`\mathcal F_q`$ and the theorem follows.
+The other 33 pairs have the same form in the [output](../results/inert_256_q.txt), which lists the eight $`m`$ and $`s`$ at each pair. $`\kappa`$ at the 48 pairs:
 
-**Where $`\kappa`$ comes from.** $`\kappa`$ is not a fit: it is $`\kappa_c`$, read off each class. The eight values agree in every pair, which is a finite check and the only place where the eight classes meet. Since $`n = 1`$ is in the family, $`\kappa = t(-m_1)`$ with $`m_1 = q`$ or $`4q`$ and $`n_{\mathcal S} = 0`$. So $`\kappa = 1`$ exactly where `ellrank` gives $`s = 2`$ at $`m_1`$, which is $`[0, 0, 2]`$ at all five pairs but $`(163, 5)`$: rank 0 and $`Ш[2] \cong (\mathbb Z/2)^2`$ with a nondegenerate pairing. At $`(163, 5)`$, $`m_1 = 20`$ gives $`[2, 2, 0]`$: two independent points, which put the classes in the kernel, so $`t = 0`$ and $`\kappa = 0`$. In the ten other pairs $`\kappa = 0`$ has the same two sources: $`[2, 2, 0]`$ at $`m_1 = 19, 116, 71, 79`$ and $`[0, 2, 0]`$ at $`m_1 = 164, 11`$, which is $`Ш[2] \subset 2Ш[4]`$ with no point found. Why the eight classes agree, and which $`q`$ give $`\kappa = 0`$, is open.
+| $`d`$ | $`q : \kappa`$ |
+|---|---|
+| 11 | 13:1, 19:0, 29:0, 41:1, 61:1, 73:1, 127:1, 167:0, 193:0 |
+| 19 | 13:1, 31:1, 53:1, 67:0, 79:0, 89:1, 97:0, 109:0, 193:0 |
+| 43 | 19:1, 37:1, 71:0, 113:1, 131:1, 137:1, 149:1, 157:1, 191:1, 199:0 |
+| 67 | 11:1, 41:0, 79:0, 97:0, 113:1, 137:1, 179:1 |
+| 163 | 5:0, 11:0, 23:1, 67:1, 79:0, 89:1, 103:1, 107:0, 127:1, 139:0, 149:1, 157:0, 181:0 |
+
+**What the eight base cases cover.** $`\kappa = [s(q^*) = 2]`$ is the value of `ellrank` at $`n = 1`$: $`[0, 0, 2]`$ where $`\kappa = 1`$, and $`s = 0`$, $`r_2 = 2`$ where $`\kappa = 0`$. Why the eight $`\kappa_c`$ agree is not proved on this page. What is established:
+
+- Within a class, $`\kappa_c`$ is the constant of the identity, which is Steps 3 to 6.
+- For every admissible $`\alpha`$ the eight $`\kappa_c(\alpha)`$ are an affine function $`A + b \cdot x`$ of the class $`x = ([n \equiv 3 \bmod 4], [n \equiv \pm 3 \bmod 8], [(n/q) = -1])`$. This is data at the 48 pairs, for all 64 solutions at each ([inert_256_kappa.py](../laws/inert_256_kappa.py)); the 8 vectors $`b`$ occur 8 times each, and $`A = \kappa`$ for all.
+- $`\alpha \mapsto \alpha u`$ with $`u \in \langle -1, 2, q^* \rangle`$, $`q^* = \pm q \equiv 1 \pmod 4`$, adds to $`b`$ the characters $`(-1/\cdot)`$, $`(2/\cdot)`$, $`(q^*/\cdot)`$, which are the three coordinates of $`x`$. So the affine form gives an $`\alpha`$ with $`b = 0`$, which is how $`\alpha_q`$ exists, and it is the reason that $`\alpha_q`$ is unique up to 8 elements per pair. The valuation condition of Step 6 is $`b_3 = 0`$: $`b_3`$ is the parity of the valuation of $`\alpha`$ at the primes of degree 1 over $`q`$, for all 64 solutions at the 48 pairs.
+- The four base cases $`(n \bmod 8, (n/q)) = (1, +), (7, +), (5, +), (1, -)`$ give $`A`$ and $`b`$, and $`\alpha u^*`$ then has equal $`\kappa_c`$ at the other four, as the script confirms against `ellrank` at all 48 pairs, and satisfies the law at all twists.
+
+**The earlier form.** At the 15 pairs of the earlier form, with $`P_{d,q}`$ of degree 12 stored or fitted by [inert_256_fit.py](../laws/inert_256_fit.py), the primes at which $`P_{d,q} \bmod p`$ is two sextics are exactly the cell primes at which $`\alpha_q`$ is a nonsquare mod $`\mathfrak P_p`$, at every cell prime to $`20000`$, with the same $`\kappa`$. The two sets are equal on that range, so the base case table above and the law are those of the earlier form. The fields $`F(\sqrt{\alpha_q})`$ and $`\mathbb Q[y]/(P_{d,q})`$ can differ (conductors differ at some pairs), as $`P_{d,q}`$ was fixed only up to the symbols at the cell primes. The earlier form needs a fit, the check that no index prime of $`P`$ is inert in $`L`$, and $`\xi_1`$ chosen from $`P`$; none of them is used here. Its theorem is the case $`\mathcal S = \{p : P_{d,q} \bmod p \text{ is two sextics}\}`$, proved at 15 pairs by the same steps.
 
 ## The corollary
 
 Where $`s(m) = 2`$ the pairing is nondegenerate, and the argument of [inert-255.md](inert-255.md#the-corollary) gives rank 0, $`Ш[2^\infty] \cong (\mathbb Z/2)^2`$ and, by Burungale and Tian, $`L(E^{(-m)}, 1) \ne 0`$. Where $`s(m) = 0`$ and $`L \ne 0`$, the same argument gives $`Ш[2] \subset 2Ш[4]`$, so $`16 \mid \#Ш`$.
 
-For the BSD side, Steps 1–4 of [inert-254.md](inert-254.md) apply with $`I = 1`$ and $`s = 0`$. The local terms, checked by [inert_sha.py](../laws/inert_sha.py) in all 16 classes, are $`R = \sqrt{dm}\, \Omega(E^{(-m)})/\Omega = 1`$, $`c_2 = 1`$, $`c_d = 2`$, $`c_q = 2`$ and $`c_p = 1`$ at the primes of $`n`$, with no torsion. So $`\sqrt{dm}\, L/\Omega = 4\,\#Ш`$, and $`\#Ш[2^\infty]`$ is 4 where $`s(m) = 2`$ and a square of at least 16 elsewhere. At the least 14 twists of each of the five first families, $`\sqrt{dm}\, L/\Omega`$ equals 4 times PARI's BSD quotient, with 2-adic valuation 4, 6 or 8, or $`L = 0`$.
+For the BSD side, Steps 1–4 of [inert-254.md](inert-254.md) apply with $`I = 1`$ and $`s = 0`$. The local terms, checked by [inert_sha.py](../laws/inert_sha.py) in all 16 classes, are $`R = \sqrt{dm}\, \Omega(E^{(-m)})/\Omega = 1`$, $`c_2 = 1`$, $`c_d = 2`$ and $`c_p = 1`$ at the primes of $`n`$, with no torsion. At $`q`$ the fiber of $`E^{(D)}`$ is $`\mathrm{I}_0^*`$ and $`c_q = 2`$ for every inert $`q`$, as the cubic has one root mod $`q`$ ($`\mathrm{Frob}_q`$ is a transposition). So $`\sqrt{dm}\, L/\Omega = 4\,\#Ш`$, and $`\#Ш[2^\infty]`$ is 4 where $`s(m) = 2`$ and a square of at least 16 elsewhere.
 
 ## The check
 
-The script runs `ellrank` at every twist of $`\mathcal F_q`$ with $`m \le X`$ and checks $`r_2 + s = 2`$, which is the Selmer rank of Step 1 at that twist, and $`[s = 2] \equiv \kappa + n_{\mathcal S}(m)`$. 
+The script runs `ellrank` at every twist of $`\mathcal F_q`$ with $`m \le 5 \cdot 10^5`$ at the 48 pairs, with `ellrankinit(E)` and, where PARI 2.19.1 raises "bug in ellrank", directly on the twist (no twist needed it). It checks $`r_2 + s = 2`$, which is the Selmer rank of Step 1 at that twist, and $`[s = 2] \equiv \kappa + n_{\mathcal S}(m)`$.
 
-| $`(d, q)`$ | twists | $`m \le`$ | $`s = 2`$ at | $`s = 0`$ at |
+| $`d`$ | pairs | twists | $`s = 2`$ at | $`s = 0`$ at |
 |---|---|---|---|---|
-| (11, 13) | 6597 | 2000000 | 3309 | 3288 |
-| (19, 13) | 6096 | 2000000 | 3108 | 2988 |
-| (43, 19) | 3619 | 2000000 | 1803 | 1816 |
-| (67, 11) | 5494 | 2000000 | 2801 | 2693 |
-| (163, 5) | 9507 | 2000000 | 4766 | 4741 |
-| (11, 19) | 2427 | 1000000 | 1203 | 1224 |
-| (11, 29) | 1627 | 1000000 | 829 | 798 |
-| (19, 31) | 1407 | 1000000 | 714 | 693 |
-| (19, 53) | 861 | 1000000 | 414 | 447 |
-| (43, 37) | 1013 | 1000000 | 502 | 511 |
-| (43, 71) | 547 | 1000000 | 298 | 249 |
-| (67, 41) | 850 | 1000000 | 439 | 411 |
-| (67, 79) | 455 | 1000000 | 231 | 224 |
-| (163, 11) | 2326 | 1000000 | 1167 | 1159 |
-| (163, 23) | 1156 | 1000000 | 591 | 565 |
+| 11 | 9 | 5907 | 2971 | 2936 |
+| 19 | 9 | 4418 | 2212 | 2206 |
+| 43 | 10 | 2875 | 1481 | 1394 |
+| 67 | 7 | 2871 | 1496 | 1375 |
+| 163 | 13 | 5805 | 2907 | 2898 |
+| all | 48 | 21876 | 11067 | 10809 |
 
-The first five rows are the five pairs of the theorem, to $`m \le 2 \cdot 10^6`$. The other ten, to $`m \le 10^6`$, have $`P_{d,q}`$ derived by the fit script, the field of least conductor among those that pass, and $`\kappa`$ from the base cases. The same finite checks pass at them.
+The earlier form was checked to $`m \le 2 \cdot 10^6`$ at the first five pairs and to $`m \le 10^6`$ at the other ten, with the same law. Each step has a changed input that fails it, at all 48 pairs: a twist that is a nonsquare at $`d`$; a prime of $`n`$ not inert in $`L`$; a local image sampled to one dimension above its bound; $`S = \{2, d\}`$; $`D`$ a nonsquare at $`d`$; the unramified line of $`E`$ at $`q`$; classes trivial at $`q`$ and $`\infty`$ only; quadratic fields split at $`q`$ only; $`\alpha_q`$ times a rational prime outside $`S`$; $`\alpha_q`$ times a generator of a prime of $`F`$; an $`\alpha`$ of square norm in place of $`\xi_2`$; $`\alpha_q`$ divided by its odd prime of degree 2 over $`q`$, in the identity; $`\alpha_q`$ times $`-1`$, 2 or $`q`$, at the eight base cases; $`\kappa + 1`$ at the base cases and in the law; $`\omega`$ without the action of $`g`$ on $`\Gamma_0`$; $`P_{d,q} + 1`$ in the comparison with the earlier form.
 
 ## What the proof rests on
 
 - The Weil pairing definition of the Cassels–Tate pairing (Poonen and Stoll, §12.2), its alternation (Cassels), Poitou–Tate duality and Hilbert reciprocity.
 - For the corollary, Theorem 1.1 of [Burungale and Tian](https://arxiv.org/abs/2506.03465), Coates and Wiles, Rubin's finiteness of Ш, and the BSD formula of Burungale and Flach.
-- PARI, in exact steps: the class group and units of $`L`$, certified by `bnfcertify`; local squares by `nfislocalpower`; the factorization of $`P_{d,q}`$ over $`F`$, the conductor and `nfisisom`.
+- PARI, in exact steps: the class group and units of $`L`$, certified by `bnfcertify`; local squares by `nfislocalpower`; the support of $`(\alpha_q)`$, the norm class, the symbols and `nfisisom`. The conductor of $`F(\sqrt{\alpha_q})/F`$ uses the class group of $`F`$, which is not certified, and is not needed given the support.
 - `ellrank`'s $`s`$ at the base cases, which PARI computes unconditionally.
 - The local images at $`v \in S`$: the points found give independent classes up to the dimension $`\dim E(\mathbb Q_v)[2] + [v = 2]`$ of $`E^{(D)}(\mathbb Q_v)/2`$, which is the upper bound, so the spans are the images.
-- The identity $`\xi_1 \cup \xi_2 = \mathrm{Cor}(y_1 \cup y_2)`$ on $`\Gamma_0`$, which does not see $`q`$, is checked in core Lean in [Inert255.lean](../lean/ThetaLaws/Ternary/Inert255.lean). The eight classes, $`(nn_0)^{(q-1)/2} \equiv 1`$ within a class, and the assembly of Step 7 at all 15 pairs are checked in [Inert256.lean](../lean/ThetaLaws/Ternary/Inert256.lean).
-- Not covered: $`8 \mid m`$, the family of $`q = 2`$, with a different class at 2.
+- The identity $`\xi_1 \cup \xi_2 = \mathrm{Cor}(y_1 \cup y_2)`$ on $`\Gamma_0`$, which does not see $`q`$, is checked in core Lean in [Inert255.lean](../lean/ThetaLaws/Ternary/Inert255.lean). The eight classes, $`(nn_0)^{(q-1)/2} \equiv 1`$ within a class, and the assembly of Step 7 at the 15 pairs of the earlier form are checked in [Inert256.lean](../lean/ThetaLaws/Ternary/Inert256.lean); the other 33 pairs are checked by the script only.
+- Not covered: $`8 \mid m`$, the family of $`q = 2`$, with a different class at 2; $`q \gt 200`$ and the inert $`q`$ with $`P_E \notin 2E(\mathbb F_q)`$, where $`\mathrm{Sel}_2 = 0`$ by (257); the proof of Step 1's $`Ш^1_S(V) = 0`$ for a general $`q`$.
