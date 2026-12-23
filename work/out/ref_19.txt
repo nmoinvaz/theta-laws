@@ -1,0 +1,4 @@
+T2 d=19: Sel_2(E^(s n p_1)) = A_s at 104 twists (inert-in-L p_1 < 400, n = 1 or a cell prime), a = 1, 0
+T3-5 d=19: dim S^T = a - v + k at 253 sets; (R) at 5060 random pairs; C(y,y) = 0 at 2187 vectors y of N (all of N, not a basis)
+T6 d=19: dim Sel_2(E^(D)) = law(T, s = eps (-1)^k) at D = eps m, both signs: 283 twists, failures 0
+done 8s
