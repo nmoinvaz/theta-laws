@@ -89,11 +89,13 @@ d = 67: 54298 eligible q in [11, 2999999], 102 bits; share of κ = 1 49.95%; [H 
   governed bits + normalized generator symbols: all 121575 sets of at most 3 of 90 bits, |z| of the correlation with a parity: largest 118.15 at ['P2', 'Nspin0@1', 'Nspin0@3'], 117.86 at ['P5', 'Nspin0@1', 'Nspin0@3'], 117.84 at ['P6', 'Nspin0@1', 'Nspin0@3']; for 3 shuffle(s) of κ: 4.03, 3.80, 4.37
   governed bits + normalized generator symbols: all 121575 sets of at most 3 of 90 bits, χ² of κ against the joint value: largest 27156.13 at ['F4_2@a2', 'eps@2', 'Nspin1@3'], 27156.13 at ['F4@b2', 'F4_2@a2', 'Nspin1@3'], 27156.13 at ['F4@a2', 'F4_2@a2', 'Nspin1@3']; for 1 shuffle(s) of κ: 28.18
   all bits, with the generator symbols of PARI: all 176953 sets of at most 3 of 102 bits, |z| of the correlation with a parity: largest 132.13 at ['P2', 'Fspin0@3', 'Fspin2@3'], 131.30 at ['P2', 'Fspin0@3', 'Fspin3@2'], 130.68 at ['P2', 'Fspin1@2', 'Fspin3@2']; for 3 shuffle(s) of κ: 4.17, 3.80, 4.37
-  exact F_2-affine fits (solved on 4000 random q, checked at every q):
-    [H ∉ 2E], governed bits (control): exact on 100.0000% of the 54298 q; after dropping columns while solvable: F1@b2 + F4_2@a2 + spin_chi0
-    shuffled κ, governed bits + normalized generator symbols (control): no solution
+  exact F_2-affine fits (solved on 4000 random q, checked at every q; columns dropped while solvable, the symbols of generators first, then the governed bits other than P_E and q):
+    [H ∉ 2E], governed bits (control): exact at 100.0000% of the 54298 q: P2 + 1
+    shuffled κ, all canonical bits (control): no solution
     κ, governed bits: no solution
-    κ, governed bits + normalized generator symbols: exact on 100.0000% of the 54298 q; after dropping columns while solvable: L4_1@2 + F1@b2 + F4_2@a2 + F4_4@a2 + spin_chi0 + Nspin1@3 + Nspin3@2
-  the 12 normalized generator symbols as targets: largest χ² against the joint value of at most 2 governed bits 17.31 to 27226.13; for a shuffle of each: 9.42 to 18.87
-  d = 67: 114 s
-nice -n 10 uv run --with numpy --with sympy --with cypari2 python  --part tes  114.37s user 0.42s system 100% cpu 1:54.53 total
+    κ, governed + generator symbols of the pairs swapped by the conjugation of F/L: no solution
+    κ, governed + generator symbols of the other pairs: no solution
+    κ, governed + all normalized generator symbols: exact at 100.0000% of the 54298 q: P2 + L4_1@2 + F4_4@a2 + Nspin1@3 + Nspin3@2 + 1
+  the normalized generator symbols as targets, largest χ² (df 3) against the joint value of at most 2 governed bits (for a shuffle of each: 9.4 to 18.9): Nspin0@1 11180.1, Nspin0@2 19.8, Nspin0@3 17.3, Nspin1@0 11017.7, Nspin1@2 20.4, Nspin1@3 23.4, Nspin2@0 19.8, Nspin2@1 18.4, Nspin2@3 27226.1, Nspin3@0 18.4, Nspin3@1 19.8, Nspin3@2 27226.1
+  d = 67: 113 s
+nice -n 10 uv run --with numpy --with sympy --with cypari2 python  --part tes  113.80s user 0.44s system 100% cpu 1:54.15 total

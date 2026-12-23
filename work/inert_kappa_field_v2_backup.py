@@ -1,0 +1,594 @@
+"""Is κ(q) of the law (256) a function of the Frobenius of q in an explicit finite extension? Data at every eligible q.
+
+Notation of inert_kappa.py and proofs/inert-kappa.md. For d in {11, 19, 43, 67, 163} and q inert in K = Q(√−d) with
+P_E ∈ 2E(F_q), κ(q) is evaluated by the formula of inert_kappa.py. For each such q the script also records bits that
+are computable at q:
+
+  P_j      [P_E ∈ 2^j E(F_q)], j = 2..6 (E(F_q) is cyclic of order q + 1)
+  q64      q mod 64
+  L_i, L4_i  [β_i nonsquare], [β_i not a 4th power] at the primes 𝔮_1, 𝔮_2 of L over q (degrees 1, 2), for a basis β_i
+           of L(S_0, 2), S_0 = {2, d}: Frobenius of q in the Kummer extension L̃(√L(S_0, 2)) and its quartic layer
+  F_i, F4_i  the same at the four primes of F = L(√ξ_E) over q, in the order (aligned of degree 1, other of degree 1,
+           aligned of degree 2, other of degree 2), for a basis of F(S_0, 2); at q ≡ 3 mod 4 there is no alignment
+           (and the bits at the pair are only used through their sum)
+  Fspin_i@j  the symbol of a generator of the i-th prime of F over q (order above) at the j-th prime; Nspin_i@j the
+           same for the generator times the unit that makes four Hilbert symbols at primes over 2 and d vanish (fixed
+           up to squares, so a function of the prime)
+  spin     (π_q / 𝔮_2), π_q a generator of 𝔮_1 (L has class number 1), and the same with π_q replaced by π_q ε^{χ(π_q)}
+           for the characters χ of L^× (Hilbert symbols at the primes over 2 and d) with χ(ε) = 1, χ(−1) = 0, which
+           fix the generator up to squares: the spin of FIMR for the cyclic cubic L̃/K, as 𝔮_1 L̃ = 𝔓_1 is inert and
+           its conjugates under the 3-cycle are the two primes of L̃ over 𝔮_2
+
+Parts:
+  scan   κ and the bits at every eligible q in [QLO, QHI]; one line per q to --dump
+  test   from dumps: the classes of q by the joint value of a group of bits, the count and share of κ = 1 per class,
+         a χ² test that the share is the same in all classes (a governed bit has share 0 or 1 in every class), the same
+         for the controls (a governed bit, the shuffled κ), and the maximum over all sets of at most 3 bits of the
+         correlation with κ and of the χ² of κ against the set
+
+usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part scan --d 11
+       --qlo 1 --qhi 3000000 --dump work/field_11.txt [--workers 4]
+       uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part test --d 11 19 43 67 163
+       --dump work/field
+"""
+
+import argparse
+import math
+import time
+from multiprocessing import get_context
+
+import numpy as np
+
+import inert_kappa as KK
+from inert_256_fit import f2_space
+from inert_weighted import CURVES
+
+_w = {}
+
+
+def winit(d):
+    c = KK.init(d)
+    pari, en, d = c["pari"], c["en"], c["d"]
+    Lb = pari.bnfinit(en.Lpol, 1)
+    assert int(Lb.bnf_get_no()) == 1
+    lb = f2_space(pari, Lb, [2, d])
+    fb = f2_space(pari, c["F"], [2, d])
+    eps = pari.lift(Lb.bnf_get_fu()[0])
+    prs = [pr for p in (2, d) for pr in pari.idealprimedec(Lb, p)]
+    chis, seen = [], set()
+    for pr in prs:
+        for a in list(lb) + [pari(f"t + {k}") for k in range(-6, 7)]:
+            if not (int(pari.nfhilbert(Lb, eps, a, pr)) == -1 and int(pari.nfhilbert(Lb, -1, a, pr)) == 1):
+                continue
+            sig = (int(pr[0]),) + tuple(int(pari.nfhilbert(Lb, x, a, pr)) for x in lb)
+            if sig not in seen:
+                seen.add(sig)
+                chis.append((pr, a))
+    c.update(Lb=Lb, lb=lb, fb=fb, eps=eps, chis=chis[:4])
+    norm_setup(c)
+    _w.clear()
+    _w.update(c)
+    return c
+
+
+def column(c, x, col):
+    pari, F = c["pari"], c["F"]
+    if col[0] == "leg":
+        return 1 - int(pari.nfislocalpower(F, col[1], x, 2))
+    return int(pari.nfhilbert(F, x, col[2], col[1]) == -1)
+
+
+def norm_setup(c):
+    """units of F and columns (Legendre symbols at the primes over d, Hilbert symbols with an element of B at the
+    primes over 2 and d) on which the symbols of the units are independent: a generator times a unit is normalized by
+    killing these symbols, which fixes it up to squares"""
+    pari, F = c["pari"], c["F"]
+    units = [pari(-1)] + [pari.lift(u) if pari.type(u) == "t_POLMOD" else u for u in F.bnf_get_fu()]
+    prd = list(pari.idealprimedec(F, c["d"]))
+    prs = [pr for p in (2, c["d"]) for pr in pari.idealprimedec(F, p)]
+    bs = list(c["fb"]) + [pari("x"), pari("x + 1"), pari("x - 1"), pari("x + 2"), pari("2*x + 1")]
+    cols = [("leg", pr) for pr in prd] + [("hil", pr, b) for pr in prs for b in bs]
+    k = len(units)
+    J, rows = [], [[] for _ in units]
+    for col in cols:
+        new = [r + [column(c, u, col)] for r, u in zip(rows, units)]
+        if f2_rank(new) == len(J) + 1:
+            rows, J = new, J + [col]
+        if len(J) == k:
+            break
+    assert len(J) == k, "the units are not independent in the symbols"
+    table = {}
+    for e in range(1 << k):
+        key = tuple(sum(rows[i][j] * (e >> i & 1) for i in range(k)) % 2 for j in range(k))
+        table[key] = e
+    assert len(table) == 1 << k
+    c.update(units=units, ncols=J, ntable=table)
+
+
+def f2_rank(rows):
+    rows = [int("".join(str(b) for b in r), 2) for r in rows]
+    rk = 0
+    for _ in range(len(rows)):
+        piv = max(rows, default=0)
+        if piv == 0:
+            break
+        rk += 1
+        top = piv.bit_length() - 1
+        rows = [r ^ piv if r >> top & 1 else r for r in rows if r != piv]
+    return rk
+
+
+def normalized(c, gen):
+    """gen times the unit that makes its symbols at the columns of norm_setup 0"""
+    pari, F = c["pari"], c["F"]
+    key = tuple(column(c, gen, col) for col in c["ncols"])
+    e = c["ntable"][key]
+    out = gen
+    for i, u in enumerate(c["units"]):
+        if e >> i & 1:
+            out = pari.lift(pari.Mod(out * u, F.nf_get_pol()))
+    return out
+
+
+def nonsq(pari, nf, pr, x, n):
+    return 1 - int(pari.nfislocalpower(nf, pr, x, n))
+
+
+def p_bits(c, q):
+    pari, d = c["pari"], c["d"]
+    PE = c["PE"]
+    if int(pari.denominator(PE[0])) % q == 0:
+        return [1] * 5
+    Eq = pari.ellinit(CURVES[d], q)
+    P = pari([pari.Mod(PE[0], q), pari.Mod(PE[1], q)])
+    n = q + 1
+    out = []
+    for j in range(2, 7):
+        g = math.gcd(n, 2 ** j)
+        out.append(int(len(pari.ellmul(Eq, P, n // g)) == 1))
+    return out
+
+
+def spin_bits(c, q):
+    pari, Lb = c["pari"], c["Lb"]
+    prs = sorted(pari.idealprimedec(Lb, q), key=lambda p: int(p[3]))
+    q1, q2 = prs
+    gen = pari.bnfisprincipal(Lb, q1, 1)[1]
+    pi = pari.lift(pari.nfbasistoalg(Lb, gen))
+    sp0 = nonsq(pari, Lb, q2, pi, 2)
+    se = nonsq(pari, Lb, q2, c["eps"], 2)
+    out = [sp0, se]
+    for pr, a in c["chis"]:
+        k = int(pari.nfhilbert(Lb, pi, a, pr) == -1)
+        out.append(sp0 ^ (k & se))
+    return out, prs
+
+
+def bit_names(c):
+    nl, nf, nc = len(c["lb"]), len(c["fb"]), len(c["chis"])
+    names = [f"P{j}" for j in range(2, 7)] + ["q64"]
+    names += [f"L{i}@{t}" for i in range(nl) for t in (1, 2)] + [f"L4_{i}@{t}" for i in range(nl) for t in (1, 2)]
+    names += [f"F{i}@{t}" for i in range(nf) for t in ("a1", "b1", "a2", "b2")]
+    names += [f"F4_{i}@{t}" for i in range(nf) for t in ("a1", "a2")]
+    names += ["spin0", "eps@2"] + [f"spin_chi{j}" for j in range(nc)]
+    names += [f"Fspin{i}@{j}" for i in range(4) for j in range(4) if i != j]
+    names += [f"Nspin{i}@{j}" for i in range(4) for j in range(4) if i != j]
+    return names
+
+
+def features(c, q):
+    pari = c["pari"]
+    r = KK.kappa_q(c, q, 1, keep=True)
+    fb, lb, Lb, F = c["fb"], c["lb"], c["Lb"], c["F"]
+    pb = p_bits(c, q)
+    sb, lprs = spin_bits(c, q)
+    q1, q2 = lprs
+    bits = list(pb) + [q % 64]
+    bits += [nonsq(pari, Lb, pr, x, 2) for x in lb for pr in (q1, q2)]
+    bits += [nonsq(pari, Lb, pr, x, 4) for x in lb for pr in (q1, q2)]
+    d1, d2, i1, i2 = r["d1"], r["d2"], r["i1"], r["i2"]
+    order = [d1[i1], d1[1 - i1], d2[i2], d2[1 - i2]]
+    bits += [nonsq(pari, F, pr, x, 2) for x in fb for pr in order]
+    bits += [nonsq(pari, F, pr, x, 4) for x in fb for pr in (order[0], order[2])]
+    bits += sb
+    gens = []
+    for i in range(4):
+        gen = pari.lift(pari.nfbasistoalg(F, pari.bnfisprincipal(F, order[i], 1)[1]))
+        bits += [nonsq(pari, F, order[j], gen, 2) for j in range(4) if j != i]
+        gens.append(normalized(c, gen))
+    for i in range(4):
+        bits += [nonsq(pari, F, order[j], gens[i], 2) for j in range(4) if j != i]
+    al = r["al"]
+    odd = [int(pari.nfeltval(F, al, pr)) % 2 for pr in order]
+    row = dict(q=q, kappa=r["kappa"], l2=r["l2"], li=r["li"], sp=r["sp"], tq=r["tq"], aligned=int(r["aligned"]),
+               in2E=r["in2E"], odd=sum(b << i for i, b in enumerate(odd)))
+    return row, bits
+
+
+def scan_job(qs):
+    c = _w
+    out = []
+    for q in qs:
+        if not KK.eligible(c, q):
+            continue
+        row, bits = features(c, q)
+        out.append((row, bits))
+    return out
+
+
+def dump_line(d, row, bits):
+    return (f"{d} {row['q']} {row['kappa']} {row['l2']} {row['li']} {row['sp']} {row['tq']} {row['aligned']} "
+            f"{row['in2E']} {row['odd']} " + " ".join(str(b) for b in bits))
+
+
+def scan(a):
+    for d in a.d:
+        t0 = time.time()
+        qs = KK.qlist(d, a.qlo, a.qhi)
+        with get_context("spawn").Pool(a.workers, initializer=winit, initargs=(d,)) as pool:
+            rows = []
+            for out in pool.imap_unordered(scan_job, KK.chunks(qs, a.chunk)):
+                rows += out
+        rows.sort(key=lambda t: t[0]["q"])
+        c = winit(d)
+        names = bit_names(c)
+        with open(a.dump, "a") as fh:
+            fh.write(f"# d {d} q [{a.qlo}, {a.qhi}] bits: " + " ".join(names) + "\n")
+            for row, bits in rows:
+                fh.write(dump_line(d, row, bits) + "\n")
+        n = len(rows)
+        k1 = sum(r[0]["kappa"] for r in rows)
+        print(f"d = {d}, q in [{a.qlo}, {a.qhi}]: {n} eligible q, {len(names)} bits, κ = 1 at {k1} "
+              f"({100 * k1 / max(1, n):.2f}%); wall {time.time() - t0:.0f} s on {a.workers} workers", flush=True)
+
+
+def load(prefix, d):
+    """the dumps of d: names, κ and its terms, the bits (q64 replaced by the bits 1 to 5 of q)"""
+    rows, names = [], None
+    for line in open(f"{prefix}_{d}.txt"):
+        if line.startswith("#"):
+            names = line.split("bits:")[1].split()
+            continue
+        rows.append(line.split())
+    arr = np.array(rows, dtype=np.int64)
+    assert arr.shape[0] and (arr[:, 0] == d).all()
+    q = arr[:, 1]
+    meta = dict(q=q, kappa=arr[:, 2], l2=arr[:, 3], li=arr[:, 4], sp=arr[:, 5], tq=arr[:, 6], aligned=arr[:, 7],
+                in2E=arr[:, 8], odd=arr[:, 9])
+    assert (meta["kappa"] == (meta["l2"] ^ meta["li"] ^ meta["sp"] ^ meta["tq"])).all()
+    raw = arr[:, 10:]
+    assert raw.shape[1] == len(names), (raw.shape, len(names))
+    cols, out_names = [], []
+    for j, nm in enumerate(names):
+        if nm == "q64":
+            assert (raw[:, j] == q % 64).all()
+            for b in range(1, 6):
+                cols.append((q >> b) & 1)
+                out_names.append(f"qb{b}")
+        else:
+            cols.append(raw[:, j])
+            out_names.append(nm)
+    bits = np.stack(cols, axis=1).astype(np.uint8)
+    assert bits.max() <= 1
+    return meta, bits, out_names
+
+
+def classes_of(bits, idx):
+    """the joint value of the columns idx as one integer per q"""
+    key = np.zeros(bits.shape[0], dtype=np.int64)
+    for j in idx:
+        key = key * 2 + bits[:, j]
+    return key
+
+
+def class_counts(key, y):
+    u, inv = np.unique(key, return_inverse=True)
+    n = np.bincount(inv)
+    k = np.bincount(inv, weights=y).astype(np.int64)
+    return u, n, k
+
+
+def wh_z(chi, df):
+    if df < 1:
+        return 0.0
+    return ((chi / df) ** (1 / 3) - (1 - 2 / (9 * df))) / math.sqrt(2 / (9 * df))
+
+
+def chi2_stat(n, k, minn=10):
+    """χ² of the shares against one common share, classes with n < minn pooled; returns (χ², df, classes used)"""
+    N, K = n.sum(), k.sum()
+    p = K / N
+    big = n >= minn
+    nn, kk = list(n[big]), list(k[big])
+    rn, rk = n[~big].sum(), k[~big].sum()
+    if rn >= minn:
+        nn.append(rn)
+        kk.append(rk)
+    nn, kk = np.array(nn, dtype=float), np.array(kk, dtype=float)
+    chi = float((((kk - nn * p) ** 2) / (nn * p * (1 - p))).sum())
+    return chi, len(nn) - 1, len(nn)
+
+
+def purity(n, k):
+    return float(np.maximum(k, n - k).sum() / n.sum())
+
+
+def group_stats(key, y, shuf):
+    u, n, k = class_counts(key, y)
+    chi, df, used = chi2_stat(n, k)
+    pur = purity(n, k)
+    nulls = []
+    for yy in shuf:
+        _, n2, k2 = class_counts(key, yy)
+        nulls.append(purity(n2, k2))
+    mu, sd = float(np.mean(nulls)), float(np.std(nulls)) or 1e-9
+    big = n >= 30
+    pure = int(((k == 0) | (k == n))[big].sum())
+    return dict(m=len(u), avg=n.sum() / len(u), chi=chi, df=df, z=wh_z(chi, df), pur=pur, null=mu, zp=(pur - mu) / sd,
+                pure=pure, big=int(big.sum()), lo=float((k / n)[big].min()) if big.any() else float("nan"),
+                hi=float((k / n)[big].max()) if big.any() else float("nan"))
+
+
+def pack(col):
+    pad = (-len(col)) % 64
+    v = np.packbits(np.concatenate([col, np.zeros(pad, dtype=col.dtype)]).astype(np.uint8))
+    return v.view(np.uint64)
+
+
+def subset_scan(bits, y, maxsize=3, anyfn=False, names=None, top=3):
+    """over all sets of at most `maxsize` columns: the largest |z| of the correlation of y with the parity of the set
+    (anyfn False), or the largest χ² (df = 2^size − 1) of y against the joint value (anyfn True)"""
+    N, nb = bits.shape
+    P = [pack(bits[:, j]) for j in range(nb)]
+    Y = pack(y)
+    ones = np.uint64(0xFFFFFFFFFFFFFFFF)
+    valid = pack(np.ones(N, dtype=np.uint8))
+    pc = lambda v: int(np.bitwise_count(v).sum())  # noqa: E731
+    best = []
+    import itertools as it
+    for size in range(1, maxsize + 1):
+        for S in it.combinations(range(nb), size):
+            if not anyfn:
+                par = P[S[0]].copy()
+                for j in S[1:]:
+                    par ^= P[j]
+                c = pc((par ^ Y) & valid)
+                z = abs(N - 2 * c) / math.sqrt(N)
+                best.append((z, S))
+            else:
+                chi = 0.0
+                p = y.sum() / N
+                for pat in range(1 << size):
+                    m = valid.copy()
+                    for t, j in enumerate(S):
+                        m &= P[j] if pat >> t & 1 else ~P[j] & ones
+                    n_ = pc(m)
+                    if n_ == 0:
+                        continue
+                    k_ = pc(m & Y)
+                    chi += (k_ - n_ * p) ** 2 / (n_ * p * (1 - p))
+                best.append((chi, S))
+    best.sort(reverse=True)
+    return best[:top], len(best)
+
+
+def f2_solve(A, b):
+    """a solution x of A x = b over F_2 by elimination, or None"""
+    n, m = A.shape
+    M = np.concatenate([A, b[:, None]], axis=1).astype(np.uint8)
+    r, pivs = 0, []
+    for c in range(m):
+        piv = np.nonzero(M[r:, c])[0]
+        if len(piv) == 0:
+            continue
+        p = piv[0] + r
+        M[[r, p]] = M[[p, r]]
+        rows = np.nonzero(M[:, c])[0]
+        rows = rows[rows != r]
+        M[rows] ^= M[r]
+        pivs.append(c)
+        r += 1
+        if r == n:
+            break
+    if M[r:, m].any():
+        return None
+    x = np.zeros(m, dtype=np.uint8)
+    for i, c in enumerate(pivs):
+        x[c] = M[i, m]
+    return x
+
+
+def affine_fit(bits, names, y, cols, sample, drop_first=()):
+    """is y an F_2-affine function of the columns `cols`? solved on `sample` rows and checked on all rows; then the
+    columns are dropped one at a time (those of `drop_first` first) while the system stays solvable"""
+    one = np.ones((bits.shape[0], 1), dtype=np.uint8)
+
+    def solve(cs):
+        A = np.concatenate([bits[:, [names.index(c) for c in cs]], one], axis=1)
+        x = f2_solve(A[sample], y[sample])
+        return x, (None if x is None else float((((A @ x) % 2) == y).mean()))
+
+    x, fit = solve(cols)
+    if x is None:
+        return None
+    keep = list(cols)
+    for c in list(drop_first) + [c for c in cols if c not in drop_first]:
+        trial = [k for k in keep if k != c]
+        if solve(trial)[0] is not None:
+            keep = trial
+    x, fit = solve(keep)
+    return keep, [c for c, v in zip(keep + ["1"], x) if v], fit
+
+
+GROUPS = {
+    "P_E": lambda nm: [x for x in nm if x.startswith("P") and x[1:].isdigit()],
+    "P_E + q mod 64": lambda nm: [x for x in nm if x.startswith("P") and x[1:].isdigit() or x.startswith("qb")],
+    "L quad at 𝔮_1": lambda nm: [x for x in nm if x.startswith("L") and x.endswith("@1") and "4" not in x],
+    "L quad at 𝔮_2": lambda nm: [x for x in nm if x.startswith("L") and x.endswith("@2") and "4" not in x],
+    "L quad at 𝔮_1, 𝔮_2": lambda nm: [x for x in nm if x.startswith("L") and "4" not in x],
+    "L quartic": lambda nm: [x for x in nm if x.startswith("L4")],
+    "F quad aligned deg 1": lambda nm: [x for x in nm if x.startswith("F") and x.endswith("@a1") and "4" not in x],
+    "F quad other deg 1": lambda nm: [x for x in nm if x.startswith("F") and x.endswith("@b1") and "4" not in x],
+    "F quad aligned deg 2": lambda nm: [x for x in nm if x.startswith("F") and x.endswith("@a2") and "4" not in x],
+    "F quad other deg 2": lambda nm: [x for x in nm if x.startswith("F") and x.endswith("@b2") and "4" not in x],
+    "F quartic aligned": lambda nm: [x for x in nm if x.startswith("F4")],
+    "spin": lambda nm: [x for x in nm if x.startswith("spin") or x == "eps@2"],
+    "F generators of the primes over q": lambda nm: [x for x in nm if x.startswith("Fspin")],
+    "F normalized generators": lambda nm: [x for x in nm if x.startswith("Nspin")],
+    "q mod 64 + spin": lambda nm: [x for x in nm if x.startswith("qb") or x.startswith("spin") or x == "eps@2"],
+}
+
+
+def show_table(meta, bits, names, cols, targets, minn=1):
+    idx = [names.index(c) for c in cols]
+    key = classes_of(bits, idx)
+    u = np.unique(key)
+    print("    class (" + ", ".join(cols) + ")  count  " + "  ".join(f"share {t}" for t in targets))
+    for v in u:
+        sel = key == v
+        lab = format(int(v), f"0{len(idx)}b")
+        shares = "  ".join(f"{100 * meta[t][sel].mean():7.2f}%" for t in targets)
+        print(f"    {lab:>12}  {int(sel.sum()):6d}  {shares}")
+
+
+def test(a):
+    rng = np.random.default_rng(11)
+    for d in a.d:
+        t0 = time.time()
+        meta, bits, names = load(a.dump, d)
+        N = len(meta["q"])
+        q = meta["q"]
+        i2 = names.index("P2")
+        assert (meta["tq"][q % 4 == 3] == 1 - bits[q % 4 == 3, i2]).all()
+        assert (meta["tq"][q % 4 == 1] == 0).all()
+        print(f"d = {d}: {N} eligible q in [{q.min()}, {q.max()}], {bits.shape[1]} bits; share of κ = 1 "
+              f"{100 * meta['kappa'].mean():.2f}%; [H ∉ 2E] = 1 at {100 * meta['tq'].mean():.2f}%")
+        um, cm = np.unique(meta["odd"], return_counts=True)
+        print("  parity of v(α) at the primes of F over q, order (aligned deg 1, other deg 1, aligned deg 2, other "
+              "deg 2): " + ", ".join(f"{format(int(m), '04b')[::-1]}: {int(c)}" for m, c in zip(um, cm)))
+        shuf = [rng.permutation(meta["kappa"]) for _ in range(20)]
+        S3 = meta["l2"] ^ meta["li"] ^ meta["sp"]
+        targets = {"κ": meta["kappa"], "ℓ_2 + [α<0] + symbols (α-free)": S3, "[H ∉ 2E] (control, governed)": meta["tq"],
+                   "shuffled κ (control)": shuf[0]}
+        print("  per group: classes m, mean count, χ² test of one common share (z of Wilson–Hilferty), purity "
+              "Σ max(k, n−k)/N against the mean of 20 shuffles (z), classes (n ≥ 30) with share exactly 0 or 1, "
+              "range of the shares (n ≥ 30)")
+        for tname, y in targets.items():
+            print(f"  target {tname}")
+            for gname, fn in GROUPS.items():
+                cols = fn(names)
+                if not cols:
+                    continue
+                idx = [names.index(c) for c in cols]
+                key = classes_of(bits, idx)
+                ysh = shuf if tname != "shuffled κ (control)" else shuf[1:]
+                g = group_stats(key, y, ysh)
+                print(f"    {gname:24s} {len(cols):2d} bits, m = {g['m']:6d}, mean {g['avg']:8.1f}, χ²/df "
+                      f"{g['chi'] / max(1, g['df']):6.3f} (z {g['z']:+5.1f}), purity {g['pur']:.4f} vs {g['null']:.4f} "
+                      f"(z {g['zp']:+5.1f}), pure classes {g['pure']}/{g['big']}, shares "
+                      f"[{100 * g['lo']:.1f}, {100 * g['hi']:.1f}]%")
+        print("  the classes of the first group, with the share of κ = 1 and of the governed control [H ∉ 2E]:")
+        show_table(meta, bits, names, ["P2", "P3", "qb1", "qb2"], ["kappa", "tq"])
+        small = classes_of(bits, [names.index(c) for c in ("P2", "P3", "qb1", "qb2")])
+        gk = group_stats(small, meta["kappa"], shuf)
+        gt = group_stats(small, meta["tq"], shuf)
+        gs = group_stats(small, shuf[0], shuf[1:])
+        assert gt["pur"] == 1.0 and gt["pure"] == gt["big"] >= 6, "the governed control is not detected"
+        assert abs(gs["zp"]) < 4 and gs["pure"] == 0, "the shuffled control is detected"
+        print(f"  controls on these {gt['m']} classes: [H ∉ 2E] has purity 1 and share 0 or 1 in {gt['pure']} of "
+              f"{gt['big']} classes (detected); shuffled κ has purity {gs['pur']:.4f} (z {gs['zp']:+.1f}), "
+              f"{gs['pure']} pure classes (not detected); κ has purity {gk['pur']:.4f} (z {gk['zp']:+.1f}), "
+              f"{gk['pure']} pure classes")
+        print("  spin (π_q / 𝔮_2) and its normalizations against κ: share of κ = 1 where the bit is 0 / 1, z of the "
+              "correlation")
+        for nm in [x for x in names if x.startswith("spin") or x == "eps@2"]:
+            b = bits[:, names.index(nm)].astype(bool)
+            k0, k1 = meta["kappa"][~b].mean(), meta["kappa"][b].mean()
+            pk = meta["kappa"].mean()
+            nb = max(1, int(b.sum()))
+            z = (meta["kappa"][b].sum() - nb * pk) / math.sqrt(nb * pk * (1 - pk) * (1 - nb / len(b)))
+            print(f"    {nm:12s} bit = 1 at {100 * b.mean():5.2f}%; κ = 1: {100 * k0:.2f}% / {100 * k1:.2f}%, "
+                  f"z {z:+.2f}")
+        pools = {
+            "governed bits (P_E, q, L and F symbols and quartic bits, L spin)":
+                [k for k, x in enumerate(names) if not x.startswith(("Fspin", "Nspin"))],
+            "governed bits + normalized generator symbols":
+                [k for k, x in enumerate(names) if not x.startswith("Fspin")],
+            "all bits, with the generator symbols of PARI": list(range(len(names))),
+        }
+        for pname, idx in pools.items():
+            sub = bits[:, idx]
+            snames = [names[k] for k in idx]
+            for anyfn, nsh in ((False, 3), (True, 1)):
+                if anyfn and pname.startswith("all"):
+                    continue
+                y = meta["kappa"]
+                res, nsub = subset_scan(sub, y, 3, anyfn)
+                nulls = [subset_scan(sub, shuf[i], 3, anyfn)[0][0][0] for i in range(nsh)]
+                kind = "χ² of κ against the joint value" if anyfn else "|z| of the correlation with a parity"
+                print(f"  {pname}: all {nsub} sets of at most 3 of {len(idx)} bits, {kind}: largest "
+                      + ", ".join(f"{v:.2f} at {[snames[j] for j in S]}" for v, S in res)
+                      + f"; for {nsh} shuffle(s) of κ: " + ", ".join(f"{v:.2f}" for v in nulls))
+                if pname.startswith("governed bits ("):
+                    ctl = subset_scan(sub, meta["tq"], 3, anyfn)[0][0][0]
+                    assert ctl > 3 * max(nulls)
+                    print(f"    control [H ∉ 2E]: largest {ctl:.2f} (detected)")
+        sample = rng.choice(N, min(N, 4000), replace=False)
+        gnames = [names[k] for k in pools["governed bits (P_E, q, L and F symbols and quartic bits, L spin)"]]
+        cnames = [x for x in names if not x.startswith("Fspin")]
+        nsp = [x for x in names if x.startswith("Nspin")]
+        invol = ["Nspin0@1", "Nspin1@0", "Nspin2@3", "Nspin3@2"]
+        cross = [x for x in nsp if x not in invol]
+        pq = [x for x in gnames if x.startswith(("P", "qb"))]
+        print("  exact F_2-affine fits (solved on 4000 random q, checked at every q; columns dropped while solvable, "
+              "the symbols of generators first, then the governed bits other than P_E and q):")
+        for label, y, cols, firsts in (
+                ("[H ∉ 2E], governed bits (control)", meta["tq"], gnames, ()),
+                ("shuffled κ, all canonical bits (control)", shuf[0], cnames, ()),
+                ("κ, governed bits", meta["kappa"], gnames, ()),
+                ("κ, governed + generator symbols of the pairs swapped by the conjugation of F/L", meta["kappa"],
+                 gnames + invol, invol),
+                ("κ, governed + generator symbols of the other pairs", meta["kappa"], gnames + cross, cross),
+                ("κ, governed + all normalized generator symbols", meta["kappa"], cnames, nsp)):
+            first = list(firsts) + [c for c in cols if c not in pq and c not in firsts]
+            out = affine_fit(bits, names, y.astype(np.uint8), cols, sample, first)
+            if out is None:
+                print(f"    {label}: no solution")
+            else:
+                keep, terms, fit = out
+                print(f"    {label}: exact at {100 * fit:.4f}% of the {N} q: " + " + ".join(terms))
+            if "control" in label and "shuffled" in label:
+                assert out is None
+            if label.startswith("[H"):
+                assert out is not None and out[2] == 1.0
+        gov = pools["governed bits (P_E, q, L and F symbols and quartic bits, L spin)"]
+        vals, nul = {}, []
+        for k, nm in enumerate(names):
+            if nm.startswith("Nspin"):
+                y = bits[:, k]
+                vals[nm] = subset_scan(bits[:, gov], y, 2, True)[0][0][0]
+                nul.append(subset_scan(bits[:, gov], rng.permutation(y), 2, True)[0][0][0])
+        print("  the normalized generator symbols as targets, largest χ² (df 3) against the joint value of at most 2 "
+              f"governed bits (for a shuffle of each: {min(nul):.1f} to {max(nul):.1f}): "
+              + ", ".join(f"{nm} {v:.1f}" for nm, v in vals.items()))
+        print(f"  d = {d}: {time.time() - t0:.0f} s", flush=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--part", choices=("scan", "test"), required=True)
+    ap.add_argument("--d", type=int, nargs="*", default=[11])
+    ap.add_argument("--qlo", type=int, default=1)
+    ap.add_argument("--qhi", type=int, default=100000)
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--chunk", type=int, default=40)
+    ap.add_argument("--dump", default="")
+    a = ap.parse_args()
+    if a.part == "scan":
+        scan(a)
+    else:
+        test(a)
+
+
+if __name__ == "__main__":
+    main()

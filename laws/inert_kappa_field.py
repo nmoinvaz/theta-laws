@@ -11,6 +11,9 @@ are computable at q:
   F_i, F4_i  the same at the four primes of F = L(√ξ_E) over q, in the order (aligned of degree 1, other of degree 1,
            aligned of degree 2, other of degree 2), for a basis of F(S_0, 2); at q ≡ 3 mod 4 there is no alignment
            (and the bits at the pair are only used through their sum)
+  Rd_i@k, Rs_i@k, R2_i  for the normalized generator of the i-th prime: its Legendre symbol at the k-th prime of F
+           over d, its sign at the k-th real place, and the 2-adic symbol ℓ_2(·) of the formula (it depends on q mod 8):
+           the Frobenius of the prime in the ray class field of F of conductor 8d∞ as far as the formula uses it
   Fspin_i@j  the symbol of a generator of the i-th prime of F over q (order above) at the j-th prime; Nspin_i@j the
            same for the generator times the unit that makes four Hilbert symbols at primes over 2 and d vanish (fixed
            up to squares, so a function of the prime)
@@ -40,6 +43,7 @@ from multiprocessing import get_context
 import numpy as np
 
 import inert_kappa as KK
+import inert_base as B
 from inert_256_fit import f2_space
 from inert_weighted import CURVES
 
@@ -66,6 +70,8 @@ def winit(d):
                 chis.append((pr, a))
     c.update(Lb=Lb, lb=lb, fb=fb, eps=eps, chis=chis[:4])
     norm_setup(c)
+    c["prd"] = list(pari.idealprimedec(c["F"], d))
+    c["r1"] = len(pari.nfeltsign(c["F"], pari(1)))
     _w.clear()
     _w.update(c)
     return c
@@ -173,6 +179,8 @@ def bit_names(c):
     names += ["spin0", "eps@2"] + [f"spin_chi{j}" for j in range(nc)]
     names += [f"Fspin{i}@{j}" for i in range(4) for j in range(4) if i != j]
     names += [f"Nspin{i}@{j}" for i in range(4) for j in range(4) if i != j]
+    for i in range(4):
+        names += [f"Rd{i}@{k}" for k in range(len(c["prd"]))] + [f"Rs{i}@{k}" for k in range(c["r1"])] + [f"R2_{i}"]
     return names
 
 
@@ -198,6 +206,10 @@ def features(c, q):
         gens.append(normalized(c, gen))
     for i in range(4):
         bits += [nonsq(pari, F, order[j], gens[i], 2) for j in range(4) if j != i]
+    for i in range(4):
+        bits += [nonsq(pari, F, pr, gens[i], 2) for pr in c["prd"]]
+        bits += [int(int(v) < 0) for v in pari.nfeltsign(F, gens[i])]
+        bits.append(B.ell2(r["en"], r["fld"], r["xi"], bool(r["triv2"]), gens[i], KK.class_rep(q), c["zc"]))
     al = r["al"]
     odd = [int(pari.nfeltval(F, al, pr)) % 2 for pr in order]
     row = dict(q=q, kappa=r["kappa"], l2=r["l2"], li=r["li"], sp=r["sp"], tq=r["tq"], aligned=int(r["aligned"]),
@@ -537,33 +549,40 @@ def test(a):
         gnames = [names[k] for k in pools["governed bits (P_E, q, L and F symbols and quartic bits, L spin)"]]
         cnames = [x for x in names if not x.startswith("Fspin")]
         nsp = [x for x in names if x.startswith("Nspin")]
-        print("  exact F_2-affine fits (solved on 4000 random q, checked at every q):")
-        for label, y, cols, first in (
+        invol = ["Nspin0@1", "Nspin1@0", "Nspin2@3", "Nspin3@2"]
+        cross = [x for x in nsp if x not in invol]
+        pq = [x for x in gnames if x.startswith(("P", "qb"))]
+        print("  exact F_2-affine fits (solved on 4000 random q, checked at every q; columns dropped while solvable, "
+              "the symbols of generators first, then the governed bits other than P_E and q):")
+        for label, y, cols, firsts in (
                 ("[H ∉ 2E], governed bits (control)", meta["tq"], gnames, ()),
-                ("shuffled κ, governed bits + normalized generator symbols (control)", shuf[0], cnames, nsp),
+                ("shuffled κ, all canonical bits (control)", shuf[0], cnames, ()),
                 ("κ, governed bits", meta["kappa"], gnames, ()),
-                ("κ, governed bits + normalized generator symbols", meta["kappa"], cnames, nsp)):
+                ("κ, governed + generator symbols of the pairs swapped by the conjugation of F/L", meta["kappa"],
+                 gnames + invol, invol),
+                ("κ, governed + generator symbols of the other pairs", meta["kappa"], gnames + cross, cross),
+                ("κ, governed + all normalized generator symbols", meta["kappa"], cnames, nsp)):
+            first = list(firsts) + [c for c in cols if c not in pq and c not in firsts]
             out = affine_fit(bits, names, y.astype(np.uint8), cols, sample, first)
             if out is None:
                 print(f"    {label}: no solution")
             else:
                 keep, terms, fit = out
-                print(f"    {label}: exact on {100 * fit:.4f}% of the {N} q; after dropping columns while solvable: "
-                      + " + ".join(terms))
+                print(f"    {label}: exact at {100 * fit:.4f}% of the {N} q: " + " + ".join(terms))
             if "control" in label and "shuffled" in label:
                 assert out is None
             if label.startswith("[H"):
                 assert out is not None and out[2] == 1.0
         gov = pools["governed bits (P_E, q, L and F symbols and quartic bits, L spin)"]
-        vals, nul = [], []
+        vals, nul = {}, []
         for k, nm in enumerate(names):
             if nm.startswith("Nspin"):
                 y = bits[:, k]
-                vals.append(subset_scan(bits[:, gov], y, 2, True)[0][0][0])
+                vals[nm] = subset_scan(bits[:, gov], y, 2, True)[0][0][0]
                 nul.append(subset_scan(bits[:, gov], rng.permutation(y), 2, True)[0][0][0])
-        print(f"  the {len(vals)} normalized generator symbols as targets: largest χ² against the joint value of "
-              f"at most 2 governed bits {min(vals):.2f} to {max(vals):.2f}; for a shuffle of each: {min(nul):.2f} to "
-              f"{max(nul):.2f}")
+        print("  the normalized generator symbols as targets, largest χ² (df 3) against the joint value of at most 2 "
+              f"governed bits (for a shuffle of each: {min(nul):.1f} to {max(nul):.1f}): "
+              + ", ".join(f"{nm} {v:.1f}" for nm, v in vals.items()))
         print(f"  d = {d}: {time.time() - t0:.0f} s", flush=True)
 
 
