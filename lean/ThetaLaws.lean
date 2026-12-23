@@ -36,16 +36,7 @@ import ThetaLaws.Ternary.InertBaseBoth
 import ThetaLaws.Ternary.InertBaseLines
 import ThetaLaws.Ternary.InertBaseHilb
 import ThetaLaws.Ternary.InertBaseTerm
-import ThetaLaws.Ternary.InertBaseClass
-import ThetaLaws.Ternary.InertBaseVal
-import ThetaLaws.Ternary.InertBaseClassModel
 import ThetaLaws.Ternary.InertBaseEven
-import ThetaLaws.Ternary.InertKappaFormula
-import ThetaLaws.Ternary.InertKappaPlane
-import ThetaLaws.Ternary.InertKappaZd
-import ThetaLaws.Ternary.InertKappa19
-import ThetaLaws.Ternary.InertKappaCases
-import ThetaLaws.Ternary.InertKappaSix
 import ThetaLaws.Ternary.Inert257Dim
 import ThetaLaws.Ternary.Inert257
 import ThetaLaws.Ternary.Inert257Join
@@ -81,7 +72,6 @@ import ThetaLaws.Congruences.QuarticLinesModel
 import ThetaLaws.Congruences.Wilson
 import ThetaLaws.Congruences.HexagonalClassical
 import ThetaLaws.Congruences.QuarticLinesClassical
-import ThetaLaws.Congruences.PropQSign
 import ThetaLaws.PsiClasses
 import ThetaLaws.PsiReciprocity
 import ThetaLaws.Pairing
@@ -95,7 +85,6 @@ import ThetaLaws.Congruent.Law1112
 import ThetaLaws.Congruent.JacobiModel
 import ThetaLaws.Congruent.JacobiLaws
 import ThetaLaws.Congruent.SymbolModels
-import ThetaLaws.Congruent.SymbolModelsFree
 import ThetaLaws.Congruent.WSymModel
 import ThetaLaws.Congruent.Law1112Classical
 import ThetaLaws.Congruent.QSymModel
@@ -120,7 +109,6 @@ import ThetaLaws.Congruent.CubicModels
 import ThetaLaws.Congruent.CubicStick
 import ThetaLaws.Congruent.SexticTwo
 import ThetaLaws.Congruent.CubicSupp
-import ThetaLaws.Congruent.CubicSuppProof
 import ThetaLaws.Cubic1315Stick
 import ThetaLaws.Sqrt2
 import ThetaLaws.Sqrt2.Law174
