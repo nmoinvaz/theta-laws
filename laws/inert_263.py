@@ -9,6 +9,7 @@ P_E a generator of E(Q)/2E(Q), ξ_E its Kummer class, q ∤ 2d a prime inert in 
            "bug in ellrank" or overflows its stack, directly on the twist; the number of those is printed and none is
            skipped. Checks: r₂ + s = 2 (the 2-Selmer rank of E^(−q*) is 2), s ∈ {0, 2}, and κ equals the κ of the 48
            pairs of (256) at q ≤ 200.
+  xi       whether ξ_E, the Kummer class of P_E, is trivial at 2, d and ∞.
   local    the facts of Lemma 2: the cubic of L has one root mod q (Frob_q is a transposition, q = 𝔮₁𝔮₂ with degrees 1
            and 2); ξ_E is a square at 𝔮₁ exactly where P_E ∈ 2E(F_q); E^(−q*) has Kodaira type I₀* at q with c_q = 2.
   sha      Ш¹_S(V) = Ш¹_S(Z/2) = 0 for S = {2, d, q, ∞}: L(S, 2) has rank 7 with 7 nonzero classes of square norm, none
@@ -39,7 +40,7 @@ import cypari2
 from inert_255_proof import loc_sq
 from inert_256_fit import setup
 from inert_256_q import fixed_field
-from inert_257 import inert_primes
+from inert_257 import inert_primes, kummer_class
 from inert_weighted import CURVES
 
 DS = (11, 19, 43, 67, 163)
@@ -161,6 +162,9 @@ def data_step(d, qmax, workers, pool):
     """κ(q) at the inert q ≤ qmax with P_E ∈ 2E(F_q), with the local and sha facts"""
     pari = PARI
     st = state(d)
+    xi, _ = kummer_class(pari, d, st["Lpol"])
+    triv = {v: bool(loc_sq(pari, st["L"], xi, v)) for v in (2, d, 0)}
+    print(f"xi, d = {d}: ξ_E is trivial at 2: {triv[2]}, at {d}: {triv[d]}, at ∞: {triv[0]}", flush=True)
     inert = inert_primes(pari, d, qmax)
     both = Counter((xi_square(pari, st, q), in_2E(pari, d, st["P"], q)) for q in inert)
     assert set(both) <= {(True, True), (False, False)}, both
@@ -185,6 +189,8 @@ def data_step(d, qmax, workers, pool):
     print(f"data, d = {d}: {len(kap)} inert q ≤ {qmax} with P_E ∈ 2E(F_q); κ = 1 at {sum(kap.values())}, κ = 0 at "
           f"{len(kap) - sum(kap.values())}; r₂ + s = 2 and s ∈ {{0, 2}} at all; ellrank direct at {fb[1]} twists "
           f"(bug) and {fb[2]} (stack), none skipped; the {len(KAPPA256[d])} κ of (256) at q ≤ 200 agree", flush=True)
+    print(f"kappa, d = {d}: κ = 1 at q = {[q for q in sorted(kap) if kap[q]]}", flush=True)
+    print(f"kappa, d = {d}: κ = 0 at q = {[q for q in sorted(kap) if not kap[q]]}", flush=True)
     print(f"local, d = {d}: at all {len(inert)} inert q ≤ {qmax}, ξ_E is a square at 𝔮₁ exactly where P_E ∈ 2E(F_q), "
           f"{len(rows)} of them; at those {len(rows)}: one root of the cubic mod q and "
           f"E^(−q*) of type I₀* with c_q = 2", flush=True)
