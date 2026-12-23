@@ -255,6 +255,14 @@ def check_q(en, d, q, xiE, PE, kappa, ctl):
             sums.setdefault((i1, i2), set()).add(l2 ^ li ^ sym_pair(pari, F, al, dval, d1, d2, i1, i2))
         if first is None:
             first = al
+        if d in (43, 163):
+            ad = ell2(en, fld, xi, triv2, al, -d, zc) ^ li ^ sym_pair(pari, F, al, -d, d1, d2, 0, 0)
+            prd = pari.idealprimedec(F, d)
+            sb = {int(pari.nfhilbert(F, -d, al, pr) == -1) for pr in prd if int(pr[2]) == 1}
+            sa = {int(pari.nfhilbert(F, -d, al, pr) == -1) for pr in prd if int(pr[2]) == 2}
+            assert len(sb) == 1 and sb == {ad}, (d, q, sb, ad)
+            ctl["a_d = (−d, α) at the primes of degree 1 over d (d = 43, 163)"] += 1
+            ctl["control: the primes with e = 2 over d"] += sa != {ad}
     assert all(len(v) == 1 for v in sums.values()), (d, q, sums)
     S = {k: next(iter(v)) for k, v in sums.items()}
     if q % 4 == 3:
@@ -342,7 +350,11 @@ def sweep256(a):
               f"halves at {ctl['pairs']} of {2 * len(qs)} (q, H), S the same at all 64 α at every q, failures 0; "
               f"{deg} q with P_E ≡ 2-torsion mod q (alignment not needed, q ≡ 3 mod 4); α ↦ αu, u ∈ ⟨−1, 2, q*⟩: each "
               f"term moves by (u, D)_v and Σ_v a_v moves by [(u/d) = −1] at {ctl['u-changes']}; "
-              f"controls, failing at (q, H): " + ", ".join(f"{k} {v}" for k, v in ctl.items()
+              + (f"a_d = a_2 + Σ a_q + a_∞ = (−d, α) at the primes of degree 1 over d at "
+                 f"{ctl['a_d = (−d, α) at the primes of degree 1 over d (d = 43, 163)']} of {64 * len(qs)} (q, α) "
+                 f"(the primes with e = 2: {ctl['control: the primes with e = 2 over d']} differ); " if d in (43, 163)
+                 else "") +
+              "controls, failing at (q, H): " + ", ".join(f"{k} {v}" for k, v in ctl.items()
                                                            if k in MUTANTS_Q) +
               f"; {time.time() - t0:.0f} s", flush=True)
         assert ctl["pairs"] == 2 * len(qs)
@@ -463,7 +475,7 @@ def classes_set(en, pool, T, g, xiE, PE, a, cache_ns, tot):
     fcache = {}
     fld = LL.det_field(en, T, tab, 1, fcache)
     prs = list(itertools.combinations(range(r), 2))
-    chosen, ctxs = {}, {}
+    chosen, ctxs, sols = {}, {}, {}
     for pr in prs:
         if pr[0] == 0:
             plane = (1 << pr[1], (1 << pr[1]) ^ 1)
@@ -478,6 +490,7 @@ def classes_set(en, pool, T, g, xiE, PE, a, cache_ns, tot):
             assert ok and even
             chosen[pr] = (1, x, fld, al)
             ctxs[pr] = entry_context(en, T, tab, engm, 1, x, fld, xiE, PE)
+            sols[pr] = sol
         else:
             got_o = LL.entry_basis(en, T, tab, engm, fcache, *pr)
             assert got_o is not None
@@ -529,6 +542,24 @@ def classes_set(en, pool, T, g, xiE, PE, a, cache_ns, tot):
             sp = 2 * ((pred + sum(raw[(0, 1)][p] for p in factorint(n))) % 2)
             law += 1
             assert sp == s, (d, T, n, sp, s)
+    if r == 2:
+        part, kern = sols[(0, 1)]
+        ctx = ctxs[(0, 1)]
+        for c in range(1, min(1 << len(kern), a.nalpha)):
+            bits = part
+            for i, kv in enumerate(kern):
+                if c >> i & 1:
+                    bits ^= kv
+            al2 = Q.alpha_of(pari, fld, bits)
+            ok, even = Q.valid_alpha(en, T, fld, al2, tab[ctx["x"]][0])
+            assert ok and even
+            raw2 = {(0, 1): Q.symbol_vec(pari, fld["F"], al2, primes)}
+            _, Mc2, multi2 = P.fit_law(pari, data, label, Q.coord_of, None, 2, raw2)
+            assert multi2 == 0
+            for lab, nlist in by.items():
+                assert predict(en, ctx, al2, -pk * nlist[0], (0,) * k) == Mc2[lab][(0, 1)], (d, T, c, lab)
+                tot["classes at another α"] += 1
+            tot["other α"] += 1
     for key, v in ctl.items():
         tot[key] += v
     tot["sets"] += 1
@@ -577,7 +608,9 @@ def classes_part(a):
           f"{tot['r = 4 flipped entries']}") if tot["sets r = 4"] else ""
     print(f"k = {a.k}: {tot['sets']} sets with ξ_E ∈ G_T ({tot['sets r = 2']} with r = 2, {tot['sets r = 4']} with "
           f"r = 4), {tot['entries']} entries, {tot['classes']} classes, {tot['twists']} twists, the law without "
-          f"ellrank at {tot['law twists']}, failures 0; mutants fail at {bad} of {tot['terms']} (entry, class, half) "
+          f"ellrank at {tot['law twists']}, the formula also at {tot['other α']} further solutions α "
+          f"({tot['classes at another α']} pairs (α, class)), failures 0; mutants fail at {bad} of {tot['terms']} "
+          f"(entry, class, half) "
           f"triples{r4}; {time.time() - t0:.0f} s")
     for key in MUTANTS + ("M + 1",):
         assert tot[key] > 0, key
@@ -592,6 +625,19 @@ def t0_element(en, fld, xi, rng):
         t0 = pari.lift(sum(rng.randint(-6, 6) * theta ** i for i in range(3)))
         if t0 != 0 and int(pari.nfhilbert(L, xi, t0, w)) == -1:
             return pari.rnfeltreltoabs(fld["R"], pari(f"Mod({t0}, x^2 - ({xi}))"))
+
+
+def beta_symbols(en, fld, al, u):
+    """{[(u, Tr α + 2η)_{L_w} = −1]} over the primes of L(√N(α)) over 2, η² = N_{F/L}(α), for the type B1"""
+    pari, L0, Lpol = en.pari, en.L, en.Lpol
+    R = fld["R"]
+    nrm = pari.lift(pari.rnfeltnorm(R, pari.rnfeltabstorel(R, al)))
+    tr = pari.lift(pari.rnfelttrace(R, pari.rnfeltabstorel(R, al)))
+    pol = pari("x") ** 2 - nrm
+    F2 = pari.nfinit(pari.rnfequation(L0, pol, 1)[0])
+    R2 = pari.rnfinit(L0, pol)
+    beta = pari.lift(pari.rnfeltreltoabs(R2, pari.Mod(pari.Mod(tr, Lpol) + 2 * pari.Mod(pari("x"), pol), pol)))
+    return {int(pari.nfhilbert(F2, u, beta, pr) == -1) for pr in pari.idealprimedec(F2, 2)}
 
 
 def b1_entry(en, T, tab, fld, e, x, al, b1, ctl, kind, rng):
@@ -611,6 +657,9 @@ def b1_entry(en, T, tab, fld, e, x, al, b1, ctl, kind, rng):
         z2 = pari.lift(pari.Mod(z * t0_element(en, fld, xi, rng), F.nf_get_pol()))
         pr = pari.idealprimedec(F, 2)[0]
         ctl[f"{kind}: z t_0 in place of z"] += int(pari.nfhilbert(F, al, z2, pr) == -1) != b1
+    if kind.endswith("B1"):
+        assert beta_symbols(en, fld, al, -1) == {b1}, (d, T, kind)
+        ctl[f"{kind}: b_1 = (−1, Tr α + 2η)"] += 1
     ctl[f"{kind}: bases"] += 1
     ctl[f"{kind}: b_1 = 1"] += b1
 
@@ -639,13 +688,14 @@ def b1_set(en, pool, T, g, a, cache_ns, ctl, stretch):
     label = lambda n: Q.label_of(n, T)  # noqa: E731
     fcache = {}
     prs = list(itertools.combinations(range(r), 2))
-    chosen, raw = {}, {}
+    chosen, raw, sols = {}, {}, {}
     rng = random.Random(1)
     for pr in prs:
         got_o = LL.entry_basis(en, T, tab, engm, fcache, *pr)
         assert got_o is not None
         e, x, fld, al, part, kern = got_o
         chosen[pr] = (e, x, fld, al)
+        sols[pr] = (part, kern)
         raw[pr] = Q.symbol_vec(pari, fld["F"], al, primes)
     classes, Mc, multi = P.fit_law(pari, data, label, Q.coord_of, chosen, r, raw)
     assert multi == 0 and c0 in Mc and c1 in Mc and c2 in Mc, (T, multi)
@@ -656,6 +706,24 @@ def b1_set(en, pool, T, g, a, cache_ns, ctl, stretch):
         b1_entry(en, T, tab, fld, e, x, al, b1, b_entry, "A", rng)
         for kk, v in b_entry.items():
             ctl[kk] += v
+    if r == 2:
+        e, x, fld, al = chosen[prs[0]]
+        part, kern = sols[prs[0]]
+        for c in range(min(1 << len(kern), a.maxalpha)):
+            bits = part
+            for i, kv in enumerate(kern):
+                if c >> i & 1:
+                    bits ^= kv
+            alc = Q.alpha_of(pari, fld, bits)
+            ok, even = Q.valid_alpha(en, T, fld, alc, tab[x][0])
+            assert ok and even
+            rawc = {prs[0]: Q.symbol_vec(pari, fld["F"], alc, primes)}
+            _, Mcc, multic = P.fit_law(pari, data, label, Q.coord_of, None, 2, rawc)
+            assert multic == 0
+            b1c = Mcc[c0][prs[0]] ^ Mcc[c1][prs[0]]
+            assert b1c == ell2(en, fld, tab[e][0], True, alc, -1, {}), (T, c)
+            ctl["other α: b_1 = ℓ_2(−1)"] += 1
+            ctl["other α: b_1 = 1"] += b1c
     e, x, fld, al = chosen[prs[0]]
     al_m = mul_alpha(pari, fld["F"], al, -1)
     raw2 = dict(raw)
@@ -728,10 +796,13 @@ def b1_part(a):
                    f"{ctl[kind + ': ℓ_2(−d) in place of ℓ_2(−1)']}, ℓ_2(−1) + 1 {ctl[kind + ': ℓ_2(−1) + 1']}")
             if kind.endswith(("B1", "B2")):
                 txt += f", z t_0 {ctl[kind + ': z t_0 in place of z']}"
+            if kind.endswith("B1"):
+                txt += f"; b_1 = (−1, Tr α + 2η)_{{L_w}} at {ctl[kind + ': b_1 = (−1, Tr α + 2η)']}"
             parts.append(txt + ")")
         print(f"d = {d}, k = {a.k}: {ctl['sets']} sets, {ctl['entries']} entries, {ctl['twists']} twists, ellrank(F) "
               f"fallbacks {ctl['fb']}; b_1 = ℓ_2(−1) at every basis, failures 0; " + "; ".join(parts) +
-              f"; bases without α {ctl['bases without α']}; −α moves b_1 at {ctl['−α: b_1 changes']} sets; "
+              f"; solutions α tried at r = 2: {ctl['other α: b_1 = ℓ_2(−1)']} (b_1 = 1 at {ctl['other α: b_1 = 1']}); "
+              f"bases without α {ctl['bases without α']}; −α moves b_1 at {ctl['−α: b_1 changes']} sets; "
               f"{time.time() - t0:.0f} s", flush=True)
         assert ctl["A: bases"] == ctl["entries"]
         assert ctl["A: ℓ_2(−d) in place of ℓ_2(−1)"] > 0 or ctl["entries"] < 10
@@ -817,6 +888,8 @@ def main():
     ap.add_argument("--nmax4", type=int, default=16000)
     ap.add_argument("--ntw", type=int, default=6)
     ap.add_argument("--ntw4", type=int, default=10)
+    ap.add_argument("--nalpha", type=int, default=4)
+    ap.add_argument("--maxalpha", type=int, default=16)
     ap.add_argument("--r4", type=int, default=0)
     ap.add_argument("--skip", type=int, default=0)
     ap.add_argument("--limit", type=int, default=0)

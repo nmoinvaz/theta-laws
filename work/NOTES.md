@@ -53,3 +53,7 @@
 - 2026-12-23 07:15 UTC: proofs/inert-base.md drafted (Theorems 0-3, Cor 4, Lemma G, Steps 0-5); placeholder @@TABLES@@ to fill from results/inert_base.txt after run_final finishes
   (classes k=3 --r4 2 still running). TODO after: fill tables, fix typos (stray backtick at ε̄, "so given", product notation for symbol pair), cite V^{G_Q}=0 via E(Q)[2]=0 (Step 1 of 256),
   state Φ_2(1,D)=Φ_2(D0',D) for D0' square at 2, REPORT.md in ~/out25. NOTE earlier NOTES entry stamped 08:30 is wrong (real time ~07:05).
+- 2026-12-23 07:35 UTC: results/inert_base.txt complete (run_final done). proofs/inert-base.md filled with tables, typos fixed (symbol pair as product, ς for complex conj, a_v section). 
+  b1 totals: k=1 48 sets/48 entries; k=2 47/97; k=3 219/294 (439 entries); stretch bases A 522, B1 318, B2 384 (as local2). classes: k=1 48 sets 384 classes 2304 twists; k=3 6 r=2 sets (192 classes,1152 twists) + 10 r=4 sets (30 entries, 320 classes).
+  Now: optional test of a_d as a symbol at d (d=43,163), then REPORT.md.
+- 07:22 UTC: reran final (added a_d check d=43,163; other-α tests in classes and b1).
