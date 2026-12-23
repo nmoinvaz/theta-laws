@@ -1,0 +1,36 @@
+# NOTES (task 22)
+
+## 2026-12-23 04:3x UTC
+- Read inert-255/256/259/262 proofs. Plan: H6 <=> xi cup xi' = 0 in H^2(G_{L,S}, Z/2) by the exact sequence
+  H^1(F_xi,S) -cor-> H^1(L,S) -(cup xi)-> H^2(L,S) (index-2 subgroup, Z/2 coefficients). Poitou-Tate:
+  Sha^2_S(L,mu2) = Sha^1_S(L,Z/2)^dual = Hom(Cl(L)...) = 0 since Cl(L)=1. So H6 <=> (xi,xi')_w = 1 at w | S.
+  Places: w|inf (1 real), w|2 (1, totally ramified), w|q (deg 1 and 2; deg 1 unit-unit; deg 2 by sum rule),
+  w|d (ramified w_a, unramified w_b; need v(a) even at w_b: finite check at the 5 d).
+  So Cl_S(F_xi) should NOT matter. To be verified by data (existence of alpha with exact valuations).
+
+## 2026-12-23 (later; see `date -u` in next entry)
+- Infrastructure: laws/inert_261.py Engine (G_T from masks), inert_262.field/norm_solutions (F(S,2), norm map linear),
+  inert_256_fit.f2_space/h1_classes. Plan: laws/inert_h6.py imports these, tests (i) Cl(L)=1, places of L over S,
+  (ii) symbols nfhilbert at every w|S for all independent pairs in G_T, (iii) alpha by linear algebra + exact check,
+  (iv) Cl_S(F)[2] record, (v) controls: non-Selmer pair, wrong place, dropped units, field with even class number.
+- Next: quick experiment on one (d,q) in work/exp1.py.
+
+## 2026-12-23 04:3x UTC  (exp1: d=11, T={13})
+- KEY FINDING: not every ordered pair works. Pair (88,25)=(xi, xi*xi_E)... symbols at both places over d are -1, no alpha.
+  Reason: Selmer class at d is 0 or lambda (line of the 2-torsion point); lambda has ODD valuation at w_b (the
+  unramified degree-1 place over d), so (lambda,lambda)_{w_b} = (lambda,-1)_{w_b} = -1. So H6 for (xi,xi') holds iff
+  NOT (nu(xi)=nu(xi')=1), nu = parity of valuation at w_b. In a plane nu has a kernel, so a basis (xi,xi') with alpha always
+  exists (alternation: <xi,xi'> = <xi,xi xi'>). This matches 259: "2 only with xi_i xi_j".
+- At 2, infinity, q: symbols trivial for all pairs (one place at 2, inf; at q deg-1 place unit-unit, deg-2 by sum rule).
+- Cl_S(F) was trivial in this case; need data where Cl_S(F)[2] != 0.
+
+## 2026-12-23 04:5x UTC
+- Simplification: no isotropy needed. Selmer class at each v in S is in a group of order <= 2 ({0,lambda_v}); symbol
+  (xi,xi')_w with both nonzero = (lambda,lambda)_w = (lambda,-1)_w. At w|q deg 1: unit-unit => 1; deg 2: -1 is a square in
+  Q_{q^2} => 1. At 2 (one place) and d: compute (finite, 5 d). At d = -1 at both places (lambda odd valuation at w_b).
+  At inf: image 0. So alpha exists iff NOT(nu(xi)=nu(xi')=1), nu = [xi nonzero at d] = parity of v_{w_b}.
+- Theorem uses only: Cl(L)=1 (certified), Poitou-Tate Sha^2_S(mu2)=Sha^1_S(Z/2)^dual (MR Lemma 3.2 proof cites [Mi, I.4.10]), the cor/cup LES.
+- bnfcertify on F (deg 6) at q=1987 takes > 60 s; at q=23 about 1 s. Use pari("(F)->alarm(T, bnfcertify(F))") and catch
+  cysignals AlarmInterrupt. Plan: certify only with a budget; report counts.
+- Engine init for pool of 162 inert q is fast (<1 s). en.sel(T, sgn(k)) gives G_T masks.
+- Next: write laws/inert_h6.py (steps: base, exact, sweep256 q<=2000, sweep259/262 q<=60, controls), then proofs/inert-h6.md, results, REPORT.
