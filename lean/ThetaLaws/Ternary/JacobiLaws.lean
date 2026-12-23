@@ -12,7 +12,8 @@ the Jacobi symbol in `ThetaLaws.Congruent.JacobiModel`:
 * `secondSupplement`: `SecondSupplement`, from Euler's criterion and `leg_two`;
 * `eulerCriterion_leg`: `EulerCriterion` again, with the Legendre symbol as the sign.
 
-`BiquadraticReciprocity` stays a hypothesis. See the section `The Jacobi symbol` of `docs/lean.md`.
+`BiquadraticReciprocity` stays a hypothesis of `Law26Hyp`; its case `λ = -3` with `π` of prime norm, the only case the theorems
+use, is proved in `BiquadraticNeg3.lean`. See the section `The Jacobi symbol` of `docs/lean.md`.
 -/
 
 namespace ThetaLaws.Ternary

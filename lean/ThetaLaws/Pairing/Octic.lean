@@ -7,7 +7,7 @@
   `(σ/𝔓) ≡ r^((p-1)/2) = (r⁴)^((p-1)/8) ≡ (-2)^((p-1)/8) = -2^((p-1)/8) ≡ -(2/p)₈ (mod p)`,
 
 as `(p - 1)/8` is odd. Hilbert reciprocity in `L` then gives `(σ/𝔓) = (σ, β)_w`. The congruences are proved here;
-Euler's criterion, the definition of `(2/p)₈` and Hilbert reciprocity are hypotheses.
+Euler's criterion, the definition of `(2/p)₈` and Hilbert reciprocity are hypotheses; `OcticClassical.lean` models the first two for every prime `p ≡ 9 (mod 16)`.
 -/
 
 namespace ThetaLaws.Pairing
