@@ -4,11 +4,13 @@ counts: d = 11, auxiliary prime q = 7, L(E^(−7), 1) = 2.189147
     coefficients ['-1/4']
   class -1: g = combination of 1 classes; N₀ = 23716 = [2, 2; 7, 2; 11, 2]; character trivial at every residue: True; equal to g at every m ≤ 5545, past the Sturm bound 5544: True
     coefficients ['1/2']
+  [counts: 100 s, peak memory 295 MB]
 hecke: S_3/2(484) has dimension 20; T(p²) = a_p(E) at p in [3, 5, 7, 13]: dimension 4; M_2(242), Eisenstein series included, where T(p) = a_p(E) at those p: dimension 2, so only f(z) and f(2z)
   g of class +1, to m = 1588, in that part: True
   g|U(4) of class +1, to m = 397, in that part: True
   g of class -1, to m = 1588, in that part: True
   g|U(4) of class -1, to m = 397, in that part: True
+  [hecke: 31 s, peak memory 295 MB]
 classes: ω₂/ω₁ − (d − √−d)/(2d) = 0.0e+00; L(E^(D), 1) √|D| / (s(D) Im ω₂) = {2.0}
   class (('4n', 1), -1): m = 4, √(dm) L/Ω = 2, g(m) = 1, constant 2
   class (('4n', 1), 1): m = 68, √(dm) L/Ω = 4, g(m) = 1, constant 4
@@ -27,3 +29,5 @@ classes: ω₂/ω₁ − (d − √−d)/(2d) = 0.0e+00; L(E^(D), 1) √|D| / (s
   class (('n', 7), -1): m = 15, √(dm) L/Ω = 2, g(m) = -1, constant 2
   class (('n', 7), 1): m = 7, √(dm) L/Ω = 4, g(m) = -1, constant 4
   16 classes, the constant c± of (190) at 16
+  control, c± doubled: at 0 of the 16
+  [classes: 19 s, peak memory 295 MB]

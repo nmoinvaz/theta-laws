@@ -1,0 +1,31 @@
+weil: d = 19, q = 31: 8 forms of the proof's combinations
+  8 forms: level of K₀ = 44764 = 31·1444, 1444 | 1444; det K₀ = 2^5 19^5 31^3; Σ e(Q/q) = √29791 e(6/8); v_q fixed by ρ(S) and ρ(T)
+  controls on the first form, v_q = cone indicator, ω with one sign changed, (⟨u, x⟩/31) on the cone, u not isotropic: fixed by ρ(S): (False, False, False)
+  all 44 classes of the genus of level 4d² and rank 1 mod d, with their own μ and an isotropic v: the same conditions hold; levels of K₀: {44764: 44}; controls fixed at 0
+  [weil: 97 s, peak memory 137 MB]
+numeric: d = 19, q = 31, γ = (963 2; 1444 3), z = -2.078e-03+6.925e-04j, γz = 6.669e-01+6.925e-04j, series to m = 7508, 2839796 lattice points, G = [[8, -4, -4], [-4, 154, -36], [-4, -36, 192]]
+  ω: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.000000000000+0.000000000000j   (|F(z)| = 7.551)
+  (⟨u, x⟩/q) on the cone: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.013253750920-0.001616887282j   (|F(z)| = 5.027)
+  ω, one sign changed: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.920553944568-0.235048051749j   (|F(z)| = 8.787)
+numeric: d = 19, q = 31, γ = (963 2; 1444 3), z = -2.078e-03+6.925e-04j, γz = 6.669e-01+6.925e-04j, series to m = 7508, 2839250 lattice points, G = [[58, -8, -6], [-8, 64, -28], [-6, -28, 74]]
+  ω: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.000000000000+0.000000000000j   (|F(z)| = 6.609)
+  (⟨u, x⟩/q) on the cone: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.428269046523-0.608529277742j   (|F(z)| = 24.58)
+  ω, one sign changed: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.060039025897-0.126376931521j   (|F(z)| = 4.784)
+numeric: d = 19, q = 31, γ = (963 1; 2888 3), z = -1.039e-03+3.463e-04j, γz = 3.334e-01+3.463e-04j, series to m = 15017, 8032464 lattice points, G = [[8, -4, -4], [-4, 154, -36], [-4, -36, 192]]
+  ω: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.000000000000+0.000000000000j   (|F(z)| = 4.653)
+  (⟨u, x⟩/q) on the cone: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.157416157698+0.165980160059j   (|F(z)| = 14.19)
+  ω, one sign changed: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.742612115239+0.496907606568j   (|F(z)| = 5.637)
+numeric: d = 19, q = 31, γ = (963 1; 2888 3), z = -1.039e-03+3.463e-04j, γz = 3.334e-01+3.463e-04j, series to m = 15017, 8032678 lattice points, G = [[58, -8, -6], [-8, 64, -28], [-6, -28, 74]]
+  ω: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.000000000001-0.000000000000j   (|F(z)| = 2.78)
+  (⟨u, x⟩/q) on the cone: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.288707047948+1.312519260179j   (|F(z)| = 8.704)
+  ω, one sign changed: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.438868906624+0.271969903685j   (|F(z)| = 3.939)
+numeric: d = 19, q = 31, γ = (1733 2; 4332 5), z = -1.154e-03+2.308e-04j, γz = 4.000e-01+2.308e-04j, series to m = 22526, 14757234 lattice points, G = [[8, -4, -4], [-4, 154, -36], [-4, -36, 192]]
+  ω: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.000000000000+0.000000000000j   (|F(z)| = 12.28)
+  (⟨u, x⟩/q) on the cone: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = -0.779790680154+2.942110094601j   (|F(z)| = 18.97)
+  ω, one sign changed: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.632141261941-0.001835627549j   (|F(z)| = 14.02)
+numeric: d = 19, q = 31, γ = (1733 2; 4332 5), z = -1.154e-03+2.308e-04j, γz = 4.000e-01+2.308e-04j, series to m = 22526, 14757324 lattice points, G = [[58, -8, -6], [-8, 64, -28], [-6, -28, 74]]
+  ω: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.000000000001-0.000000000000j   (|F(z)| = 4.931)
+  (⟨u, x⟩/q) on the cone: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.407432154011+0.094101126396j   (|F(z)| = 11.46)
+  ω, one sign changed: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.435082773444+0.177418287682j   (|F(z)| = 4.574)
+  [numeric: 28 s, peak memory 5373 MB]
+character: q = 31 skipped, D_q has 29791 elements

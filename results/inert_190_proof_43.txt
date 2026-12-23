@@ -1,0 +1,48 @@
+counts: d = 43, auxiliary prime q = 7, L(E^(−7), 1) = 0.666432
+  g± of inert_weighted.py to m = 1420, from all the classes of the genus: 199 s
+  class +1: g = combination of 17 classes, equal to g± of inert_weighted.py to m = 1420: True; each form's split counts equal its direct counts to m = 300: True; N₀ = 362404 = [2, 2; 7, 2; 43, 2]; character trivial at every residue: True; supported on the class to m = 35500
+    T(p²) g = a_p g to m = 3944 at p = 3, 1420 at p = 5, past the Sturm bound 1419 of Γ0(7396); controls, T(p²) = a_p g with one coefficient raised by 1, and T(p²) = (a_p + 2) g, hold at p = 3: False, False, p = 5: False, False
+    g|U(4) (n ↦ g(4n)) has T(p²) = a_p at p = 3, 5 to the same bounds: True; control, (a_p + 2): False
+    coefficients ['1/2', '-1', '-1/2', '1/2', '-1/2', '1', '-1/2', '-1/2', '-1/2', '1/2', '-1', '1/2', '1', '-1/2', '-1', '1/2', '-1/2']
+    consequence of the level 4d², where T(7²) is an operator: g(49n) + (−n/7) g(n) + 7 g(n/49) = a₇ g(n) at every n ≤ 724: True
+  class -1: g = combination of 33 classes, equal to g± of inert_weighted.py to m = 1420: True; each form's split counts equal its direct counts to m = 300: True; N₀ = 362404 = [2, 2; 7, 2; 43, 2]; character trivial at every residue: True; supported on the class to m = 35500
+    T(p²) g = a_p g to m = 3944 at p = 3, 1420 at p = 5, past the Sturm bound 1419 of Γ0(7396); controls, T(p²) = a_p g with one coefficient raised by 1, and T(p²) = (a_p + 2) g, hold at p = 3: False, False, p = 5: False, False
+    g|U(4) (n ↦ g(4n)) has T(p²) = a_p at p = 3, 5 to the same bounds: True; control, (a_p + 2): False
+    coefficients ['-1/2', '1/4', '1/4', '1/2', '1/4', '1/4', '1/4', '1/4', '-1/2', '1/4', '1/4', '-1/4', '-1/2', '-1/2', '-1/4', '1/2', '-1/2', '-1/4', '-1/4', '1/2', '1/4', '1/4', '-1/4', '1/4', '-1/2', '1/4', '-1/2', '-1/4', '1/4', '1/4', '-1/4', '1/2', '1/4']
+    consequence of the level 4d², where T(7²) is an operator: g(49n) + (−n/7) g(n) + 7 g(n/49) = a₇ g(n) at every n ≤ 724: True
+  [counts: 204 s, peak memory 2348 MB]
+hecke: M_2(3698), Eisenstein series included, has dimension 517
+  T(p) = a_p(E) at p in [3]: dimension 2; with a_p + 2: dimension 2
+  T(p) = a_p(E) at p in [3, 5]: dimension 2; with a_p + 2: dimension 0
+  f(z) and f(2z) lie in that part, to m = 709, past the Sturm bound of Γ0(3698): rank 2, so it is their span, on which T(p) = a_p(E) at every p ∤ 86
+  [weight 2 by mfinit: 208 s, peak memory 2348 MB]
+  plus modular symbols of Γ0(3698), dimension 475: common eigenspace T(p) = a_p(E) at p in [3, 5]: dimension at most 2; with a_p + 2: at most 0
+  E_2(Γ0(3698)) has dimension 87, the number of cusps less 1, and T(3) is invertible on it, as a₃ = 0; control, T(3) − 4 is singular: True. So M_2 = S_2 ⊕ E_2 has the same eigenspace as S_2
+  [weight 2 by modular symbols: 5 s, peak memory 2348 MB]
+  S_3/2(7396) is not computed (step mftime). By inert_190_level.py, G± lie in S_3/2(Γ0(7396)); with T(9) = a₃ and T(25) = a₅ on G± (step counts) and the eigenspace above, the eigenform argument of proofs/inert-190.md puts G± in Waldspurger's space
+  [hecke, weight 2: 212 s, peak memory 2348 MB]
+classes: ω₂/ω₁ − (d − √−d)/(2d) = 0.0e+00; L(E^(D), 1) √|D| / (s(D) Im ω₂) = {2.0}
+  class (('4n', 1), -1): m = 4, √(dm) L/Ω = 8, g(m) = 1, constant 8
+  class (('4n', 1), 1): m = 132, √(dm) L/Ω = 100, g(m) = 5, constant 4
+  class (('4n', 2), -1): m = 520, √(dm) L/Ω = 8, g(m) = 1, constant 8
+  class (('4n', 2), 1): m = 8, √(dm) L/Ω = 4, g(m) = 1, constant 4
+  class (('4n', 5), -1): m = 84, √(dm) L/Ω = 72, g(m) = -3, constant 8
+  class (('4n', 5), 1): m = 20, √(dm) L/Ω = 4, g(m) = -1, constant 4
+  class (('4n', 6), -1): m = 152, √(dm) L/Ω = 72, g(m) = 3, constant 8
+  class (('4n', 6), 1): m = 88, √(dm) L/Ω = 36, g(m) = -3, constant 4
+  class (('4n', 10), -1): m = 40, √(dm) L/Ω = 8, g(m) = 1, constant 8
+  class (('4n', 10), 1): m = 104, √(dm) L/Ω = 4, g(m) = 1, constant 4
+  class (('4n', 14), -1): m = 56, √(dm) L/Ω = 72, g(m) = -3, constant 8
+  class (('4n', 14), 1): m = 120, √(dm) L/Ω = 144, g(m) = 6, constant 4
+  class (('n', 3), -1): m = 35, √(dm) L/Ω = 32, g(m) = -2, constant 8
+  class (('n', 3), 1): m = 3, √(dm) L/Ω = 4, g(m) = 1, constant 4
+  class (('n', 7), -1): m = 15, √(dm) L/Ω = 8, g(m) = -1, constant 8
+  class (('n', 7), 1): m = 7, √(dm) L/Ω = 4, g(m) = -1, constant 4
+  16 classes, the constant c± of (190) at 16
+  control, c± doubled: at 0 of the 16
+  [classes: 0 s, peak memory 2348 MB]
+mftime: mfinit([484, 3/2], 1): dimension 20, 1 s, peak memory so far 109 MB; T(9): 0 s
+mftime: mfinit([1444, 3/2], 1): dimension 72, 32 s, peak memory so far 877 MB; T(9): 2 s
+mftime: mfinit([2116, 3/2], 1): dimension 110, 74 s, peak memory so far 2235 MB; T(9): 7 s
+  exponents in the dimension from the last two points: time 1.94, memory 2.21; at 4·43² (dimension about 377): about 0.2 h and 33 GB
+  [mftime: 116 s, peak memory 2235 MB]

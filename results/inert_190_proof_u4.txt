@@ -1,0 +1,3 @@
+u4: d = 11: dim S_3/2(Γ0(484)) = 20; with the images under U(4) to m = 397, past the Sturm bound of Γ0(1936), the rank is 20; control, with the images under U(2): 40
+u4: d = 19: dim S_3/2(Γ0(1444)) = 72; with the images under U(4) to m = 1141, past the Sturm bound of Γ0(5776), the rank is 72; control, with the images under U(2): 144
+  [u4: 71 s, peak memory 883 MB]

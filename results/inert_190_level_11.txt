@@ -1,0 +1,41 @@
+weil: d = 11, q = 7: 2 forms of the proof's combinations
+  2 forms: level of K₀ = 3388 = 7·484, 484 | 484; det K₀ = 2^5 7^3 11^5; Σ e(Q/q) = √343 e(6/8); v_q fixed by ρ(S) and ρ(T)
+  controls on the first form, v_q = cone indicator, ω with one sign changed, (⟨u, x⟩/7) on the cone, u not isotropic: fixed by ρ(S): (False, False, False)
+  all 20 classes of the genus of level 4d² and rank 1 mod d, with their own μ and an isotropic v: the same conditions hold; levels of K₀: {3388: 20}; controls fixed at 0
+  [weil: 0 s, peak memory 54 MB]
+numeric: d = 11, q = 7, γ = (323 2; 484 3), z = -6.198e-03+2.066e-03j, γz = 6.674e-01+2.066e-03j, series to m = 2516, 134162 lattice points, G = [[8, 0, -4], [0, 66, -22], [-4, -22, 90]]
+  ω: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.000000000000+0.000000000000j   (|F(z)| = 11.31)
+  (⟨u, x⟩/q) on the cone: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.256825154010-0.034106321608j   (|F(z)| = 12.23)
+  ω, one sign changed: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.366632443170+0.103643740016j   (|F(z)| = 6.883)
+numeric: d = 11, q = 7, γ = (323 2; 484 3), z = -6.198e-03+2.066e-03j, γz = 6.674e-01+2.066e-03j, series to m = 2516, 134134 lattice points, G = [[26, -6, -4], [-6, 42, -16], [-4, -16, 48]]
+  ω: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.000000000000-0.000000000000j   (|F(z)| = 6.685)
+  (⟨u, x⟩/q) on the cone: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = -0.710571320529-1.256178584107j   (|F(z)| = 5.837)
+  ω, one sign changed: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.507462922900-0.622079098899j   (|F(z)| = 5.446)
+numeric: d = 11, q = 7, γ = (323 1; 968 3), z = -3.099e-03+1.033e-03j, γz = 3.337e-01+1.033e-03j, series to m = 5033, 379446 lattice points, G = [[8, 0, -4], [0, 66, -22], [-4, -22, 90]]
+  ω: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.000000000000-0.000000000000j   (|F(z)| = 16.16)
+  (⟨u, x⟩/q) on the cone: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.652978967021-0.533993989591j   (|F(z)| = 7.206)
+  ω, one sign changed: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.913311544638-0.253555564154j   (|F(z)| = 18.5)
+numeric: d = 11, q = 7, γ = (323 1; 968 3), z = -3.099e-03+1.033e-03j, γz = 3.337e-01+1.033e-03j, series to m = 5033, 379810 lattice points, G = [[26, -6, -4], [-6, 42, -16], [-4, -16, 48]]
+  ω: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.000000000000+0.000000000000j   (|F(z)| = 11.56)
+  (⟨u, x⟩/q) on the cone: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = -0.324494526154+0.138665368564j   (|F(z)| = 27.86)
+  ω, one sign changed: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.338654242401-0.323408987865j   (|F(z)| = 10.97)
+numeric: d = 11, q = 7, γ = (581 2; 1452 5), z = -3.444e-03+6.887e-04j, γz = 4.001e-01+6.887e-04j, series to m = 7550, 697482 lattice points, G = [[8, 0, -4], [0, 66, -22], [-4, -22, 90]]
+  ω: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.000000000000-0.000000000000j   (|F(z)| = 35.89)
+  (⟨u, x⟩/q) on the cone: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = -8.103318667570+5.806798549033j   (|F(z)| = 6.441)
+  ω, one sign changed: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.841651196729-0.133205793914j   (|F(z)| = 36.1)
+numeric: d = 11, q = 7, γ = (581 2; 1452 5), z = -3.444e-03+6.887e-04j, γz = 4.001e-01+6.887e-04j, series to m = 7550, 697416 lattice points, G = [[26, -6, -4], [-6, 42, -16], [-4, -16, 48]]
+  ω: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.000000000000-0.000000000000j   (|F(z)| = 16.61)
+  (⟨u, x⟩/q) on the cone: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = -0.046577601633-0.191046786228j   (|F(z)| = 38.6)
+  ω, one sign changed: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.793766221078-0.553569447830j   (|F(z)| = 17.12)
+  [numeric: 1 s, peak memory 342 MB]
+character: d = 11, q = 7, G = [[8, 0, -4], [0, 66, -22], [-4, -22, 90]]: det K₀ = 2^5 · q³ · d^5, Jordan exponents at d [1, 2, 2]; 7 matrices A ∈ Γ0(4d²) with c in [-484, 484, 968, 1452, 3388]: v is an eigenvector of ρ(Ã)ᵀ in all three parts and |ψ(A) − 1| ≤ 2.5e-13
+character: d = 11, q = 7, G = [[26, -6, -4], [-6, 42, -16], [-4, -16, 48]]: det K₀ = 2^5 · q³ · d^5, Jordan exponents at d [1, 2, 2]; 7 matrices A ∈ Γ0(4d²) with c in [-484, 484, 968, 1452, 3388]: v is an eigenvector of ρ(Ã)ᵀ in all three parts and |ψ(A) − 1| ≤ 2.3e-13
+  control v_q = cone indicator: eigenvector False, ψ = -0.0000+0.0540j
+  control v_q with one sign changed: eigenvector False, ψ = 0.9167+0.0045j
+  control v_q = linear character on the cone: eigenvector False, ψ = -0.1429-0.0000j
+  control dual representation: eigenvector True, ψ = -1.0000+0.0000j
+  control weight (k/d) replaced by 1: eigenvector True, ψ = -1.0000-0.0000j
+  control A ∈ Γ0(2d²) ∖ Γ0(4d²), A = (… 2d² 3): eigenvector False, ψ = 0.0000+0.0000j
+  controls at A = (415, 6, 484, 7), δ = 7 a non-residue mod d, unless stated
+  all classes of the genus, three matrices each, by (2-exponent of det K₀, Jordan exponents at d): {(1, (1, 2, 2)): 10, (5, (1, 2, 2)): 10}: all pass
+  [character: 1 s, peak memory 342 MB]

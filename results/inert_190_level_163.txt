@@ -1,0 +1,26 @@
+weil: d = 163, q = 7: 20 forms of the proof's combinations
+  20 forms: level of K₀ = 743932 = 7·106276, 106276 | 106276; det K₀ = 2^5 7^3 163^5; Σ e(Q/q) = √343 e(6/8); v_q fixed by ρ(S) and ρ(T)
+  controls on the first form, v_q = cone indicator, ω with one sign changed, (⟨u, x⟩/7) on the cone, u not isotropic: fixed by ρ(S): (False, False, False)
+  all 2300 classes of the genus of level 4d² and rank 1 mod d, with their own μ and an isotropic v: the same conditions hold; levels of K₀: {743932: 2300}; controls fixed at 0
+  [weil: 113 s, peak memory 64 MB]
+numeric: d = 163, q = 7, γ = (70851 2; 106276 3), z = -2.823e-05+9.409e-06j, γz = 6.667e-01+9.409e-06j, series to m = 552635, 7657286 lattice points, G = [[610, -292, -300], [-292, 640, -316], [-300, -316, 1024]]
+  ω: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.000000000009+0.000000000006j   (|F(z)| = 35.14)
+  (⟨u, x⟩/q) on the cone: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.445436333906-0.268934497383j   (|F(z)| = 79.51)
+  ω, one sign changed: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.938100246384+0.094570183651j   (|F(z)| = 32.61)
+numeric: d = 163, q = 7, γ = (70851 2; 106276 3), z = -2.823e-05+9.409e-06j, γz = 6.667e-01+9.409e-06j, series to m = 552635, 7657428 lattice points, G = [[538, -114, -134], [-114, 538, -134], [-134, -134, 586]]
+  the counts of this class are zero: skipped
+numeric: d = 163, q = 7, γ = (70851 2; 106276 3), z = -2.823e-05+9.409e-06j, γz = 6.667e-01+9.409e-06j, series to m = 552635, 7657146 lattice points, G = [[544, -248, -220], [-248, 650, -312], [-220, -312, 880]]
+  ω: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 1.000000000001+0.000000000008j   (|F(z)| = 41.35)
+  (⟨u, x⟩/q) on the cone: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.268559777202+0.410446599629j   (|F(z)| = 58.22)
+  ω, one sign changed: F(γz)/θ(γz)³ ÷ F(z)/θ(z)³ = 0.746842154255-0.299812594680j   (|F(z)| = 38.09)
+  [numeric: 12 s, peak memory 2704 MB]
+character: d = 163, q = 7, G = [[610, -292, -300], [-292, 640, -316], [-300, -316, 1024]]: det K₀ = 2^5 · q³ · d^5, Jordan exponents at d [1, 2, 2]; 7 matrices A ∈ Γ0(4d²) with c in [-106276, 106276, 212552, 318828, 743932]: v is an eigenvector of ρ(Ã)ᵀ in all three parts and |ψ(A) − 1| ≤ 5.8e-11
+character: d = 163, q = 7, G = [[610, -292, -292], [-292, 640, -12], [-292, -12, 640]]: det K₀ = 2^5 · q³ · d^5, Jordan exponents at d [1, 2, 2]; 7 matrices A ∈ Γ0(4d²) with c in [-106276, 106276, 212552, 318828, 743932]: v is an eigenvector of ρ(Ã)ᵀ in all three parts and |ψ(A) − 1| ≤ 5.8e-11
+  control v_q = cone indicator: eigenvector False, ψ = 0.0000+0.0540j
+  control v_q with one sign changed: eigenvector False, ψ = 0.9167+0.0045j
+  control v_q = linear character on the cone: eigenvector False, ψ = -0.1429-0.0000j
+  control dual representation: eigenvector True, ψ = -1.0000+0.0000j
+  control weight (k/d) replaced by 1: eigenvector True, ψ = -1.0000-0.0000j
+  control A ∈ Γ0(2d²) ∖ Γ0(4d²), A = (… 2d² 3): eigenvector False, ψ = 0.0000-0.0000j
+  controls at A = (70851, 2, 106276, 3), δ = 3 a non-residue mod d, unless stated
+  [character: 117 s, peak memory 2757 MB]

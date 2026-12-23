@@ -1,6 +1,6 @@
-# Proof: the weighted counts where 2 is inert, law (190) at d = 11 and 19
+# Proof: the weighted counts where 2 is inert, law (190) at d = 11, 19 and 43, at 67 given one identification, and the level at 163
 
-The statement is on [inert-2.md](../docs/inert-2.md), and the notation is on [notation.md](../docs/notation.md). The finite steps are in [inert_190_proof.py](../laws/inert_190_proof.py), output in [inert_190_proof.txt](../results/inert_190_proof.txt).
+The statement is on [inert-2.md](../docs/inert-2.md), and the notation is on [notation.md](../docs/notation.md). The finite steps are in [inert_190_proof.py](../laws/inert_190_proof.py), output in [inert_190_proof.txt](../results/inert_190_proof.txt), and those of the level $`4d^2`$ in [inert_190_level.py](../laws/inert_190_level.py).
 
 Let $`d = 11`$, $`K = \mathbb Q(\sqrt{-11})`$, $`E = [0, -1, 1, -7, 10]`$ the curve of conductor 121 with CM by $`\mathcal O_K`$, $`f`$ its newform and $`\Omega`$ its real period. Let $`g_\pm \in S_{3/2}(\Gamma_0(484))`$ be the forms of Kohnen's plus space that [inert_weighted.py](../laws/inert_weighted.py) builds from PARI's basis, with the eigenvalues of $`E`$ and supported on $`(-m/11) = \pm 1`$. The claim has two parts:
 
@@ -30,7 +30,7 @@ by quadratic reciprocity, as $`7 \equiv 11 \equiv 3 \pmod 4`$. Both forms give $
 
 ## Step 2: the counts are $`g_\pm`$
 
-$`H_+ = -\tfrac14 \Theta_{w_+} \vert U(7) - g_+`$ and $`H_- = \tfrac12 \Theta_{w_-} \vert U(7) - g_-`$ lie in $`M_{3/2}(\Gamma_0(N_0))`$, as $`484 \mid N_0`$. $`H^4`$ has weight 6 and trivial character, so by Sturm's theorem $`H = 0`$ once its first coefficients vanish past $`\tfrac18 [\mathrm{SL}_2(\mathbb Z) : \Gamma_0(N_0)] = 5{,}544`$. The script finds $`H_\pm(m) = 0`$ at every $`m \le 5{,}545`$.
+$`H_+ = -\tfrac14 \Theta_{w_+} \vert U(7) - g_+`$ and $`H_- = \tfrac12 \Theta_{w_-} \vert U(7) - g_-`$ lie in $`M_{3/2}(\Gamma_0(N_0))`$, as $`484 \mid N_0`$. $`H^4`$ has weight 6 and trivial character, as $`\theta^{12}`$ has multiplier $`v_\theta^{12} = 1`$ on $`\Gamma_0(4)`$, so by Sturm's theorem $`H = 0`$ once its first coefficients vanish past $`\tfrac18 [\mathrm{SL}_2(\mathbb Z) : \Gamma_0(N_0)] = 5{,}544`$. The script finds $`H_\pm(m) = 0`$ at every $`m \le 5{,}545`$.
 
 ## Step 3: the eigenvalues of $`g_\pm`$ at every prime
 
@@ -124,10 +124,198 @@ So $`\kappa = c_\pm`$ on every class, which proves (190) at $`d = 19`$.
 
 [Inert190At19.lean](../lean/ThetaLaws/Ternary/Inert190At19.lean) checks this step in core Lean, as at $`d = 11`$. Sums of squares bound each coordinate of a point of each of the eight forms, so the counts are complete over their boxes. The 16 rows give $`g_\pm(m_0)`$ from the counts and $`\kappa = c_\pm`$, and the law follows from Waldspurger's corollary and the 16 values $`\Lambda`$, both stated as hypotheses. Twelve mutants fail, in [lean_ternary.txt](../results/lean_ternary.txt).
 
+## The level $`4d^2`$ of the counts
+
+This section proves that each count $`F = \Theta_w \vert U(q)`$ of Step 1 is a cusp form of level $`4d^2`$, not only of level $`N_0 = 4 d^2 q^2`$. Its finite checks are in [inert_190_level.py](../laws/inert_190_level.py), output in [inert_190_level_11.txt](../results/inert_190_level_11.txt) and the files for the other $`d`$.
+
+**The lattice.** Let $`K_0 = \{y \in qL : \mu(y) \equiv 0 \pmod d\}`$ with the form $`Q/q`$, which is $`qQ(x)`$ at $`y = qx`$: an even lattice of rank 3 with discriminant group $`D = K_0'/K_0`$ and $`\mathsf q(\gamma) = Q(\gamma)/q \bmod 1`$. As $`K_0 \subset L \subset K_0'`$, the group $`\Lambda = L/K_0`$ of order $`q^3 d`$ lies in $`D`$. $`w`$ is constant on its cosets, so it defines $`v : D \to \mathbb C`$, zero off $`\Lambda`$, and
+
+```math
+F(z) = \sum_{x \in L,\ q \mid Q(x)} w(x)\, e\bigl(\tfrac{Q(x)}{q} z\bigr) = \sum_{\gamma \in D} v(\gamma)\, \theta_{K_0 + \gamma}(z).
+```
+
+The script finds $`\det K_0 = 2^5 q^3 d^5`$ at the forms of the proof, and $`2^a q^3 d^b`$ at every class, so $`D = D_q \oplus D''`$ orthogonally, with $`D_q`$ of order $`q^3`$ and $`D''`$ the rest. Then $`D_q = \Lambda_q \cong (L/qL, Q/q)`$ and $`\Lambda = \Lambda_q \oplus \Lambda_d`$ with $`\Lambda_d = qL/K_0 \cong \mathbb Z/d`$ by $`\mu`$. The class of $`x \in L`$ has $`q`$-part $`x \bmod qL`$ and $`d`$-part $`\mu(x)`$, so $`v = v_q \otimes v_d`$ with
+
+```math
+v_q(x) = \omega(x)\, [\,Q(x) \equiv 0 \bmod q\,], \qquad v_d(k) = (k/d) \text{ on } \Lambda_d, \quad 0 \text{ elsewhere in } D''.
+```
+
+**The Weil representation.** For an even lattice $`M`$ of signature $`(b^+, b^-)`$, [Borcherds](https://arxiv.org/abs/alg-geom/9609022) §4 defines $`\rho_M`$ of $`\mathrm{Mp}_2(\mathbb Z)`$ on $`\mathbb C[M'/M]`$ by $`\rho_M(\tilde T) e_\gamma = e(\mathsf q(\gamma)) e_\gamma`$ and $`\rho_M(\tilde S) e_\gamma = \sqrt i^{\,b^- - b^+} \lvert M'/M \rvert^{-1/2} \sum_\delta e(-(\gamma, \delta)) e_\delta`$, and Theorem 4.1 gives $`\Theta_M(A\tau) = (c\tau + \delta)^{b^+/2} \rho_M(\tilde A) \Theta_M(\tau)`$ for $`\Theta_M = \sum_\gamma e_\gamma \theta_{M + \gamma}`$ and $`\tilde A = (A, \sqrt{c\tau + \delta})`$. Comparing coefficients, with $`b^+ = 3`$,
+
+```math
+F(A\tau) = (c\tau + \delta)^{3/2} \sum_\gamma \bigl(\rho_D(\tilde A)^{\mathsf T} v\bigr)(\gamma)\, \theta_{K_0 + \gamma}(\tau). \tag{L1}
+```
+
+$`\rho_D = \rho_{D_q} \otimes \rho_{D''}`$, as the formulas for $`\tilde T`$ and $`\tilde S`$ are multiplicative and the signature is additive mod 8 (Milgram's formula).
+
+**The $`q`$-part is fixed.** $`\mathrm{Mp}_2(\mathbb Z)`$ is generated by $`\tilde S`$ and $`\tilde T`$ ([Strömberg](https://arxiv.org/abs/1108.0202) §4). $`\rho_{D_q}(\tilde T)`$ is diagonal and $`v_q`$ is supported where $`\mathsf q = 0`$, so it is fixed by $`\rho_{D_q}(\tilde T)`$. $`\rho_{D_q}(\tilde S)`$ is symmetric. With $`\zeta = e(1/q)`$ and $`g = \sum_x \zeta^{Q(x)}`$, $`\rho_{D_q}(\tilde S) v_q = v_q`$ is the identity $`\bar g \sum_\delta \zeta^{-x^{\mathsf T} G \delta} v_q(\delta) = q^3 v_q(x)`$ in $`\mathbb Z[\zeta]`$ for all $`x \in (\mathbb Z/q)^3`$, which the script checks exactly (polynomials mod $`X^q - 1`$, equal in $`\mathbb Z[\zeta]`$ up to a multiple of $`1 + X + \dots + X^{q-1}`$). The elements $`\tilde A`$ with $`\rho(\tilde A)^{\mathsf T} v_q = v_q`$ form a subgroup, so it is all of $`\mathrm{Mp}_2(\mathbb Z)`$.
+
+**The prime-to-$`q`$ part is monomial.** The script finds the level of $`K_0`$ to be $`q\, l''`$ with $`q \nmid l''`$ and $`l'' \mid 4d^2`$ at every class (in fact $`l'' = 4d^2`$), so $`D''`$ has level $`l'' \mid 4d^2`$. [Strömberg](https://arxiv.org/abs/1108.0202), Lemma 5.13: for $`A = \left(\begin{smallmatrix} a & b \\ c & \delta \end{smallmatrix}\right) \in \Gamma_0(l'')`$ and any $`\alpha \in D''`$, $`\rho_{D''}(\tilde A) e_\alpha = e(b\delta\, \mathsf q(\alpha))\, \chi(A)\, e_{\delta\alpha}`$ with $`\chi(A)`$ independent of $`\alpha`$. For $`A \in \Gamma_0(4d^2)`$, $`(\rho_{D''}^{\mathsf T} v_d)(\alpha) = \chi(A)\, e(b\delta\, \mathsf q(\alpha))\, v_d(\delta\alpha)`$. On $`\Lambda_d`$, $`\mathsf q = 0`$ (it lies in the even lattice $`qL`$) and $`v_d(\delta\alpha) = (\delta/d) v_d(\alpha)`$. Off $`\Lambda_d`$, $`\delta\alpha \notin \Lambda_d`$ as $`\delta`$ is prime to $`2d`$, so both sides vanish. So $`v`$ is an eigenvector of $`\rho_D(\tilde A)^{\mathsf T}`$ for every $`A \in \Gamma_0(4d^2)`$, and by (L1) $`F(A\tau) = (c\tau + \delta)^{3/2} \lambda(A) F(\tau)`$ with $`\lvert \lambda(A) \rvert = 1`$.
+
+**The character is trivial.** On $`\Gamma_0(4)`$, $`\theta(A\tau) = v_\theta(A) \sqrt{c\tau + \delta}\, \theta(\tau)`$ with $`\theta = \sum e(n^2 \tau)`$ (Strömberg Remark 5.11), so $`f = F/\theta^3`$ has $`f(A\tau) = \psi(A) f(\tau)`$ with $`\psi(A) = \lambda(A) v_\theta(A)^{-3}`$ constant. As $`f \ne 0`$, $`\psi`$ is a homomorphism on $`H = \Gamma_0(4d^2)`$. By Step 1, $`\psi = 1`$ on $`\Gamma_0(N_0)`$. $`H \to \mathrm{SL}_2(\mathbb Z/q^2)`$ is onto as $`q \nmid 4d^2`$, with kernel in $`\Gamma_0(N_0)`$, and the image of $`\Gamma_0(N_0)`$ is the upper triangular group, whose conjugates contain all upper and lower unipotent matrices, which generate $`\mathrm{SL}_2(\mathbb Z/q^2)`$. So the normal closure of $`\Gamma_0(N_0)`$ in $`H`$ is $`H`$, and $`\psi = 1`$: $`F \in M_{3/2}(\Gamma_0(4d^2), 1)`$, holomorphic at the cusps of $`\Gamma_0(4d^2)`$ as those are cusps of $`\Gamma_0(N_0)`$.
+
+**The character, directly.** The step `character` of the script computes the character without Lemma 5.13: it builds $`\rho_D`$ from the Jordan decomposition of $`D`$ (dense on $`D_q`$ and $`D_2`$, by FFT on the pieces $`\mathbb Z/d^e`$ of $`D_d`$, $`e \le 2`$), writes $`A \in \Gamma_0(4d^2)`$ as a word in $`\tilde S, \tilde T`$ (Strömberg §4) and applies the word to $`v`$ with the branch $`\varphi_A`$ tracked along it. For 6 or 7 matrices $`A`$ with $`c = \pm 4d^2, 2 \cdot 4d^2, 3 \cdot 4d^2, 4d^2 q`$, at the forms of the proof and at every class of the genus ($`a = 1`$ and $`a = 5`$ both occur), $`\rho(\tilde A)^{\mathsf T} v = \lambda(A) v`$ in all three parts, $`D_d`$ acts monomially, and $`\psi(A) = \lambda(A) \varphi_A(\tau)^3 / (\theta(A\tau)/\theta(\tau))^3 = 1`$ to $`10^{-12}`$. Controls at a $`\delta`$ that is a non-residue mod $`d`$: $`v_q`$ replaced by the cone indicator, by $`\omega`$ with one sign changed, or by a linear character on the cone is not an eigenvector; the dual representation and the weight $`(k/d)`$ replaced by 1 give $`\psi = -1`$; $`A \in \Gamma_0(2d^2) \setminus \Gamma_0(4d^2)`$ is not monomial on $`D_2`$.
+
+**The condition on $`q`$.** $`\rho(\tilde S) v_q = v_q`$ is a condition on $`q`$, not a consequence of Step 1, which gives the trivial character for $`q \equiv d \equiv 3 \pmod 4`$ alone. The script checks it for $`(d, q) = (11, 7), (19, 3), (19, 31), (43, 7), (67, 7), (163, 7)`$, all with $`(d/q) = 1`$.
+
+**$`F`$ is a cusp form.** At the cusp $`g\infty`$, $`g \in \mathrm{SL}_2(\mathbb Z)`$, (L1) with $`A = g`$ expands $`F \vert g`$ in the $`\theta_{K_0 + \gamma}`$, which have no constant term except $`\theta_{K_0}`$ (constant 1) as $`K_0`$ is positive definite. Its coefficient is $`(\rho(\tilde g)^{\mathsf T} v)(0) = v_q(0)\, (\rho_{D''}(\tilde g)^{\mathsf T} v_d)(0) = 0`$, because $`\rho_{D_q}(\tilde g)^{\mathsf T} v_q = v_q`$ and $`\omega(0) = 0`$.
+
+**Checks.** For every class of the genus of level $`4d^2`$ and rank 1 mod $`d`$ (so for every form in every combination, and with its own $`\mu`$ and an isotropic $`v`$), and for the forms of the proof: $`\det K_0`$, the level $`q\, l''`$ and $`\rho(\tilde S) v_q = v_q`$. Controls: the cone indicator $`1_{Q \equiv 0}`$, $`\omega`$ with one sign changed, and a linear character $`(\langle u, x \rangle / q)`$ on the cone for a non-isotropic $`u`$ are not fixed. Without the theory: the script evaluates $`F(\gamma z)/\theta(\gamma z)^3`$ and $`F(z)/\theta(z)^3`$ from the series at $`z = -\delta/4d^2 + i/4d^2`$ for $`\gamma = \left(\begin{smallmatrix} a & b \\ 4d^2 & \delta \end{smallmatrix}\right) \in \Gamma_0(4d^2) \setminus \Gamma_0(N_0)`$, where $`\mathrm{Im} z = \mathrm{Im} \gamma z = 1/4d^2`$ is the largest possible: the ratio is 1 to $`3 \cdot 10^{-11}`$ in the table below, for two forms at each $`d`$, and both controls give other values. At $`d \le 67`$ the same is done for $`c = 2 \cdot 4d^2`$ and $`3 \cdot 4d^2`$ where $`q`$ does not divide the factor; the table gives the extremes over all of them.
+
+| $`d`$ | $`q`$ | forms of the proof | classes of the genus | level of $`K_0`$ | $`\lvert \text{ratio} - 1 \rvert`$ at $`\gamma z`$ | tested |
+|---|---|---|---|---|---|---|
+| 11 | 7 | 2 | 20 | $`7 \cdot 484`$ | $`\lt 10^{-12}`$ | 2 forms at 3 matrices, least control distance 0.21 |
+| 19 | 3 | 8 | 44 | $`3 \cdot 1444`$ | $`\lt 10^{-12}`$ | 2 forms at 2 matrices, least control distance 0.48 |
+| 19 | 31 | 8 | 44 | $`31 \cdot 1444`$ | $`2 \cdot 10^{-12}`$ | 2 forms at 3 matrices, least control distance 0.14 |
+| 43 | 7 | 50 | 180 | $`7 \cdot 7396`$ | $`3 \cdot 10^{-11}`$ | 2 forms at 3 matrices, least control distance 0.19 |
+| 67 | 7 | 128 | 412 | $`7 \cdot 17956`$ | $`3 \cdot 10^{-11}`$ | 2 forms at 3 matrices, least control distance 0.19 |
+| 163 | 7 | 20 | 2,300 | $`7 \cdot 106276`$ | $`2 \cdot 10^{-11}`$ | 2 forms at 1 matrix, least control distance 0.11 |
+
+## At d = 43 and 67
+
+(190) is proved at $`d = 43`$, and at 67 given one identification of PARI's modular symbols, the fourth point of [What the proof rests on](#what-the-proof-rests-on). At 43, $`E = [0, 0, 1, -860, 9707]`$ has conductor 1,849 and CM by $`\mathcal O_K`$, $`K = \mathbb Q(\sqrt{-43})`$, with $`q = 7`$, $`L(E^{(-7)}, 1) = 0.666432`$ and $`(c_+, c_-) = (4, 8)`$. At 67, $`E = [0, 0, 1, -7370, 243528]`$, conductor 4,489, $`q = 7`$, $`L(E^{(-7)}, 1) = 0.389506`$ and $`(c_+, c_-) = (4, 2)`$.
+
+The steps are those of $`d = 19`$, except that Step 3 does not use PARI's plus space of weight 3/2: its level $`4d^2`$ is 7,396 and 17,956, out of reach of `mfinit` (step `mftime`). It uses the level $`4d^2`$ of the counts, proved above, and the eigenform argument below. Steps `counts`, `hecke` and `classes` run with `--d 43|67`, and step `symbols` with any `--d`. Output, in parts of under 20 minutes each: [inert_190_proof_43.txt](../results/inert_190_proof_43.txt), [inert_190_proof_67.txt](../results/inert_190_proof_67.txt), and [inert_190_level_43.txt](../results/inert_190_level_43.txt), [inert_190_level_67.txt](../results/inert_190_level_67.txt) for the level.
+
+**The combinations.** `genus` in [inert_weighted.py](../laws/inert_weighted.py) gives 180 classes of level $`4d^2`$ and discriminant $`16d^3`$ or $`d^3`$ that are rank 1 mod 43, 132 with nonzero counts. With the classes named by their Gram matrices $`A`$, $`\mu`$ and $`v`$ as there, the common kernel of $`T(9) - a_3`$ and $`T(25) - a_5`$ on the counts, supported on one class $`(-m/43) = \pm 1`$, is $`2 g_+ = \sum a_Q S_Q(7m)`$ over 17 forms and $`4 g_- = \sum b_Q S_Q(7m)`$ over 33, with integer $`a_Q`$ and $`b_Q`$ (`COMBOS[43]` in the script):
+
+```
+g+: 2 g = sum of coefficient * S over
+  +1  [[112, -28, -20], [-28, 136, 48], [-20, 48, 194]]  mu=(26, 15, 23)  v=(1, 0, 0)
+  -2  [[106, -42, -26], [-42, 114, 46], [-26, 46, 266]]  mu=(20, 1, 17)  v=(0, 0, 1)
+  -1  [[106, -36, -48], [-36, 168, 52], [-48, 52, 184]]  mu=(20, 7, 38)  v=(0, 1, 0)
+  +1  [[104, -28, -16], [-28, 120, 44], [-16, 44, 234]]  mu=(18, 15, 27)  v=(1, 0, 3)
+  -1  [[98, -38, -4], [-38, 106, -16], [-4, -16, 288]]  mu=(12, 5, 39)  v=(1, 0, 0)
+  +2  [[98, -8, -6], [-8, 120, 4], [-6, 4, 218]]  mu=(12, 35, 37)  v=(1, 0, 0)
+  -1  [[82, -32, -20], [-32, 88, 12], [-20, 12, 416]]  mu=(39, 11, 23)  v=(1, 0, 2)
+  -1  [[80, -36, -20], [-36, 128, 52], [-20, 52, 306]]  mu=(37, 7, 23)  v=(1, 0, 4)
+  -1  [[50, -16, -24], [-16, 184, -68], [-24, -68, 328]]  mu=(7, 27, 19)  v=(1, 1, 6)
+  +1  [[48, -8, -12], [-8, 202, 88], [-12, 88, 304]]  mu=(5, 35, 31)  v=(1, 0, 4)
+  -2  [[42, -18, -20], [-18, 106, -16], [-20, -16, 632]]  mu=(42, 25, 23)  v=(1, 0, 0)
+  +1  [[42, -14, -20], [-14, 234, 64], [-20, 64, 288]]  mu=(42, 29, 23)  v=(1, 0, 0)
+  +2  [[34, -8, -6], [-8, 184, 52], [-6, 52, 426]]  mu=(34, 35, 37)  v=(1, 0, 1)
+  -1  [[26, -2, -10], [-2, 106, 14], [-10, 14, 930]]  mu=(26, 41, 33)  v=(1, 0, 4)
+  -2  [[26, -6, -12], [-6, 266, 16], [-12, 16, 376]]  mu=(26, 37, 31)  v=(0, 1, 0)
+  +1  [[18, -6, -8], [-6, 346, 60], [-8, 60, 424]]  mu=(18, 37, 35)  v=(1, 1, 3)
+  -1  [[8, -4, 0], [-4, 346, -86], [0, -86, 946]]  mu=(8, 39, 0)  v=(1, 1, 1)
+g-: 4 g = sum of coefficient * S over
+  -2  [[144, -44, -60], [-44, 152, 4], [-60, 4, 154]]  mu=(15, 42, 26)  v=(0, 0, 1)
+  +1  [[138, -32, -58], [-32, 152, -4], [-58, -4, 154]]  mu=(9, 11, 28)  v=(0, 0, 1)
+  +1  [[138, -58, -8], [-58, 154, -44], [-8, -44, 160]]  mu=(9, 28, 35)  v=(0, 1, 0)
+  +2  [[122, -30, -16], [-30, 154, -44], [-16, -44, 160]]  mu=(36, 13, 27)  v=(0, 1, 0)
+  +1  [[122, -16, -42], [-16, 160, 76], [-42, 76, 178]]  mu=(36, 27, 1)  v=(1, 1, 5)
+  +1  [[96, -32, -36], [-32, 154, -74], [-36, -74, 250]]  mu=(10, 11, 7)  v=(0, 1, 0)
+  +1  [[96, -32, -4], [-32, 154, -56], [-4, -56, 208]]  mu=(10, 11, 39)  v=(0, 1, 0)
+  +1  [[90, -10, -42], [-10, 154, 62], [-42, 62, 226]]  mu=(4, 33, 1)  v=(0, 1, 0)
+  -2  [[90, -10, -12], [-10, 154, -56], [-12, -56, 208]]  mu=(4, 33, 31)  v=(0, 1, 0)
+  +1  [[74, -34, -26], [-34, 90, -2], [-26, -2, 474]]  mu=(31, 9, 17)  v=(1, 3, 4)
+  +1  [[74, -10, -16], [-10, 178, 44], [-16, 44, 208]]  mu=(31, 33, 27)  v=(1, 1, 2)
+  -1  [[74, -2, -16], [-2, 186, -60], [-16, -60, 208]]  mu=(31, 41, 27)  v=(1, 1, 2)
+  -2  [[64, -28, -12], [-28, 66, 16], [-12, 16, 744]]  mu=(21, 15, 31)  v=(1, 0, 1)
+  -2  [[64, -16, -28], [-16, 90, -36], [-28, -36, 496]]  mu=(21, 27, 15)  v=(1, 0, 1)
+  -1  [[64, -24, -12], [-24, 138, 26], [-12, 26, 314]]  mu=(21, 19, 31)  v=(1, 1, 0)
+  +2  [[64, -24, -4], [-24, 138, -20], [-4, -20, 312]]  mu=(21, 19, 39)  v=(1, 1, 0)
+  -2  [[58, -8, -14], [-8, 96, -4], [-14, -4, 466]]  mu=(15, 35, 29)  v=(1, 3, 1)
+  -1  [[58, -26, -18], [-26, 154, 14], [-18, 14, 314]]  mu=(15, 17, 25)  v=(0, 1, 0)
+  -1  [[58, -26, -10], [-26, 154, 46], [-10, 46, 322]]  mu=(15, 17, 33)  v=(0, 1, 0)
+  +2  [[58, -12, -6], [-12, 216, -64], [-6, -64, 226]]  mu=(15, 31, 37)  v=(1, 0, 2)
+  +1  [[56, -12, -16], [-12, 64, 28], [-16, 28, 754]]  mu=(13, 31, 27)  v=(1, 0, 0)
+  +1  [[56, -16, -12], [-16, 66, 28], [-12, 28, 752]]  mu=(13, 27, 31)  v=(1, 0, 0)
+  -1  [[40, -16, -12], [-16, 58, 22], [-12, 22, 1242]]  mu=(40, 27, 31)  v=(1, 1, 6)
+  +1  [[40, -8, -12], [-8, 122, 54], [-12, 54, 554]]  mu=(40, 35, 31)  v=(1, 1, 1)
+  -2  [[40, -4, -8], [-4, 138, 18], [-8, 18, 466]]  mu=(40, 39, 35)  v=(1, 0, 1)
+  +1  [[24, -4, -4], [-4, 58, -28], [-4, -28, 1864]]  mu=(24, 39, 39)  v=(1, 1, 5)
+  -2  [[24, -4, -4], [-4, 144, -28], [-4, -28, 746]]  mu=(24, 39, 39)  v=(1, 0, 4)
+  -1  [[24, -8, -4], [-8, 146, 30], [-4, 30, 746]]  mu=(24, 35, 39)  v=(1, 0, 4)
+  +1  [[16, -4, -4], [-4, 130, 44], [-4, 44, 1248]]  mu=(16, 39, 39)  v=(1, 1, 4)
+  +1  [[16, -4, -8], [-4, 216, -84], [-8, -84, 778]]  mu=(16, 39, 35)  v=(1, 1, 0)
+  -1  [[10, -2, -2], [-2, 138, -34], [-2, -34, 1858]]  mu=(10, 41, 41)  v=(1, 0, 2)
+  +2  [[10, -4, -4], [-4, 208, 36], [-4, 36, 1240]]  mu=(10, 39, 39)  v=(1, 1, 0)
+  +1  [[10, -2, -4], [-2, 482, 104], [-4, 104, 552]]  mu=(10, 41, 39)  v=(1, 1, 5)
+```
+
+At $`d = 67`$ the same kernel gives 43 forms for $`g_+`$ and 85 for $`g_-`$, in `COMBOS[67]` of the script. In both cases they equal the $`g_\pm`$ of `inert_weighted.py` at every $`m`$ to the Sturm bound of $`\Gamma_0(4d^2)`$, $`m \le 1{,}420`$ at 43 and $`m \le 3{,}418`$ at 67, in both classes, recomputed from all classes of the genus (180 at 43, 412 at 67) by `--step counts`. Every count of the genus lies in $`S_{3/2}(\Gamma_0(4d^2), 1)`$ by the section on the level, so the combinations are the $`g_\pm`$ of [inert-2.md](../docs/inert-2.md). Write $`G_\pm`$ for them.
+
+- Step 1: each form has $`N_0 = 4 d^2 \cdot 7^2`$ ($`362{,}404`$ at 43, $`879{,}844`$ at 67), and the character of the count is trivial at every residue prime to $`N_0`$, by the reciprocity step of Step 1 with $`7 \equiv d \equiv 3 \pmod 4`$. So each count, and $`G_\pm`$, is in $`M_{3/2}(\Gamma_0(N_0), 1)`$.
+- Step 2, the level. By the section above, each count and so $`G_\pm`$ lies in $`S_{3/2}(\Gamma_0(4d^2), 1)`$: cusp form, level $`4d^2`$, trivial character. $`T(p^2)`$ for $`p \nmid 2d`$, 7 included, is then an operator on the space.
+- Step 2, the eigenvalues at 3 and 5, in place of the comparison with PARI's $`g_\pm`$: $`T(p^2) G_\pm - a_p G_\pm`$ lies in $`S_{3/2}(\Gamma_0(4d^2), 1)`$, and its fourth power in $`M_6(\Gamma_0(4d^2), 1)`$, as $`\theta^{12}`$ has multiplier $`v_\theta^{12} = 1`$. By Sturm's theorem it vanishes once its coefficients do up to $`\tfrac18 [\mathrm{SL}_2(\mathbb Z) : \Gamma_0(4d^2)]`$, which is 1,419 at 43 and 3,417 at 67. The script counts $`G_\pm`$ to $`m = 25 \cdot 1{,}420`$ at 43 and $`25 \cdot 3{,}418`$ at 67 and finds $`T(9) G_\pm = a_3 G_\pm`$ and $`T(25) G_\pm = a_5 G_\pm`$ to the bound, with $`a_3 = a_5 = 0`$. Controls: one coefficient raised by 1 in a combination, and the eigenvalue $`a_p + 2`$, fail at both primes. Also $`G_\pm \vert U(4)`$, the series $`n \mapsto G_\pm(4n)`$, has the same eigenvalues to the same bounds. It lies in $`S_{3/2}(\Gamma_0(4d^2), 1)`$ by the lemma below.
+- Step 3, weight 2. $`M_2(\Gamma_0(2d^2))`$, Eisenstein series included, has a joint eigenspace of $`T(3) = a_3`$ and $`T(5) = a_5`$ of dimension 2, spanned by $`f(z)`$ and $`f(2z)`$: at 43 by PARI's `mfinit([3698, 2], 4)` (dimension 517), where $`f(z)`$ and $`f(2z)`$ lie in it to the Sturm bound; at 67 by the plus modular symbols of $`\Gamma_0(8978)`$ (`msinit`, dimension 1,141) and the Eisenstein space (next item). With $`a_p + 2`$ the dimension is not 2. The symbols bound the dimension of the joint eigenspace of $`S_2`$ from above by the rank of the stacked $`T(p) - a_p`$ mod 1,000,003, as their entries are integers (checked). By the Eichler–Shimura isomorphism of Hecke modules $`H_1(X_0(N), \mathbb C) \cong S_2 \oplus \overline{S_2}`$ (Stein, *Modular Forms: A Computational Approach*, Appendix A.2, (A.2.1), and Theorem 3.4), in which complex conjugation swaps the two summands, the plus part of the cuspidal symbols is $`S_2`$ as a Hecke module. That PARI's cuspidal plus symbols are that part is not read from a source: step `symbols` finds the same dimension and the same characteristic polynomials of $`T(3)`$ and $`T(5)`$ as on $`S_2`$ at $`d = 11`$ and 19, and at 43 both routes give 2. **The route by symbols is data, not a proof.** At 67 it is the only route.
+- Step 3, the Eisenstein part, needed at 67 only. $`E_2(\Gamma_0(8978))`$ from `mfinit([8978, 2], 3)` has dimension 135, the number of cusps less 1, and $`T(3)`$ is invertible on it, as $`a_3 = 0`$ (control: $`T(3) - 4`$ is singular, as $`4 = 1 + 3`$ is the eigenvalue of the Eisenstein series). So a form of $`M_2`$ with $`T(3) = 0`$ lies in $`S_2`$.
+- Step 3, weight 3/2, by the eigenform argument. Let $`V \subset S_{3/2}(\Gamma_0(4d^2), 1)`$ be the part where $`T(9) = a_3`$ and $`T(25) = a_5`$. The $`T(p^2)`$ with $`p \nmid 2d`$ commute and are self-adjoint on cusp forms, so $`V`$ has a basis of common eigenforms $`h`$, with eigenvalues $`\lambda_p`$, $`\lambda_3 = a_3`$ and $`\lambda_5 = a_5`$. As at $`d = 19`$, some $`h(t) \ne 0`$ with $`t`$ squarefree, and by Shimura's Main Theorem and Niwa the lift $`\mathrm{Sh}_t(h)/h(t)`$ is a nonzero form of $`M_2(\Gamma_0(2d^2))`$ with $`T(p) = \lambda_p`$ at every $`p \nmid 2d`$. In particular $`T(3) = a_3`$ and $`T(5) = a_5`$, so it lies in the span of $`f(z)`$ and $`f(2z)`$, on which $`T(p) = a_p(E)`$ at every $`p \nmid 2d`$. So $`\lambda_p = a_p(E)`$ at every $`p \nmid 2d`$ and $`V`$ lies in Waldspurger's $`S_{3/2}(4d^2, f)`$. $`G_\pm \in V`$ by Step 2, and so is $`G_\pm \vert U(4)`$ by the lemma.
+- Step 4 as at $`d = 11`$, with $`(-m/d)`$ for $`(-m/11)`$, for $`h = G_\pm`$ and $`G_\pm \vert U(4)`$.
+- Step 5, the constants. $`\omega_2/\omega_1 = (d - \sqrt{-d})/(2d)`$ exactly, and $`\kappa = c_\pm`$ on all 16 classes, with $`g`$ taken from $`G_\pm`$. The control $`c_\pm`$ doubled fails at all 16. At $`d = 43`$:
+
+| class | $`m_0`$ | $`-s(-m_0)`$ | $`g(m_0)`$ | $`\kappa`$ |
+|---|---|---|---|---|
+| $`m \equiv 3 \pmod 8`$, + | 3 | 4 | $`1`$ | 4 |
+| $`m \equiv 7 \pmod 8`$, + | 7 | 4 | $`-1`$ | 4 |
+| $`n \equiv 1 \pmod 8`$, + | 132 | 100 | $`5`$ | 4 |
+| $`n \equiv 5 \pmod 8`$, + | 20 | 4 | $`-1`$ | 4 |
+| $`n/2 \equiv 1 \pmod 8`$, + | 8 | 4 | $`1`$ | 4 |
+| $`n/2 \equiv 3 \pmod 8`$, + | 88 | 36 | $`-3`$ | 4 |
+| $`n/2 \equiv 5 \pmod 8`$, + | 104 | 4 | $`1`$ | 4 |
+| $`n/2 \equiv 7 \pmod 8`$, + | 120 | 144 | $`6`$ | 4 |
+| $`m \equiv 3 \pmod 8`$, − | 35 | 32 | $`-2`$ | 8 |
+| $`m \equiv 7 \pmod 8`$, − | 15 | 8 | $`-1`$ | 8 |
+| $`n \equiv 1 \pmod 8`$, − | 4 | 8 | $`1`$ | 8 |
+| $`n \equiv 5 \pmod 8`$, − | 84 | 72 | $`-3`$ | 8 |
+| $`n/2 \equiv 1 \pmod 8`$, − | 520 | 8 | $`1`$ | 8 |
+| $`n/2 \equiv 3 \pmod 8`$, − | 152 | 72 | $`3`$ | 8 |
+| $`n/2 \equiv 5 \pmod 8`$, − | 40 | 8 | $`1`$ | 8 |
+| $`n/2 \equiv 7 \pmod 8`$, − | 56 | 72 | $`-3`$ | 8 |
+
+At $`d = 67`$, with $`c_+ = 4`$ and $`c_- = 2`$:
+
+| class | $`m_0`$ | $`-s(-m_0)`$ | $`g(m_0)`$ | $`\kappa`$ |
+|---|---|---|---|---|
+| $`m \equiv 3 \pmod 8`$, + | 3 | 4 | 1 | 4 |
+| $`m \equiv 7 \pmod 8`$, + | 7 | 4 | 1 | 4 |
+| $`n \equiv 1 \pmod 8`$, + | 164 | 64 | 4 | 4 |
+| $`n \equiv 5 \pmod 8`$, + | 20 | 36 | $`-3`$ | 4 |
+| $`n/2 \equiv 1 \pmod 8`$, + | 8 | 4 | $`-1`$ | 4 |
+| $`n/2 \equiv 3 \pmod 8`$, + | 152 | 4 | $`-1`$ | 4 |
+| $`n/2 \equiv 5 \pmod 8`$, + | 168 | 144 | $`-6`$ | 4 |
+| $`n/2 \equiv 7 \pmod 8`$, + | 120 | 144 | 6 | 4 |
+| $`m \equiv 3 \pmod 8`$, − | 19 | 18 | $`-3`$ | 2 |
+| $`m \equiv 7 \pmod 8`$, − | 15 | 32 | $`-4`$ | 2 |
+| $`n \equiv 1 \pmod 8`$, − | 4 | 2 | 1 | 2 |
+| $`n \equiv 5 \pmod 8`$, − | 84 | 32 | $`-4`$ | 2 |
+| $`n/2 \equiv 1 \pmod 8`$, − | 328 | 72 | $`-6`$ | 2 |
+| $`n/2 \equiv 3 \pmod 8`$, − | 24 | 8 | 2 | 2 |
+| $`n/2 \equiv 5 \pmod 8`$, − | 40 | 32 | 4 | 2 |
+| $`n/2 \equiv 7 \pmod 8`$, − | 56 | 32 | 4 | 2 |
+
+**Lemma ($`U(4)`$).** If $`f \in M_{3/2}(\Gamma_0(4N), 1)`$ then $`f \vert U(4) \in M_{3/2}(\Gamma_0(4N), 1)`$, and cusp forms go to cusp forms. Here $`f(\gamma z) = j(\gamma, z)^3 f(z)`$ with $`j(\gamma, z) = \theta(\gamma z)/\theta(z) = \varepsilon_\delta^{-1} (c/\delta) \sqrt{cz + \delta}`$.
+
+*Proof.* Let $`\gamma = \left(\begin{smallmatrix} a & b \\ c & \delta \end{smallmatrix}\right) \in \Gamma_0(4N)`$ with $`c \gt 0`$, and $`F = f \vert U(4) = \tfrac14 \sum_{j=0}^{3} f((z + j)/4)`$. For each $`j`$ let $`j' \in \{0, \dots, 3\}`$ with $`a j' \equiv b + j\delta \pmod 4`$; $`j \mapsto j'`$ is a bijection, as $`\delta`$ is odd. Then $`\gamma'_j = \left(\begin{smallmatrix} a + jc & b' \\ 4c & \delta - c j' \end{smallmatrix}\right)`$ with $`4b' = b + j\delta - (a + jc) j'`$ has determinant 1, lies in $`\Gamma_0(4N)`$, and $`(\gamma z + j)/4 = \gamma'_j ((z + j')/4)`$. With $`w = (z + j')/4`$, $`4c\, w + \delta' = cz + \delta`$ for $`\delta' = \delta - cj'`$. As $`4 \mid c`$, $`\delta' \equiv \delta \pmod c`$, so $`\varepsilon_{\delta'} = \varepsilon_\delta`$ and $`(4c/\delta') = (c/\delta') = (c/\delta)`$, the symbol $`(c/\cdot)`$ being even and periodic mod $`c`$ for $`c \gt 0`$ with $`4 \mid c`$. So $`j(\gamma'_j, w) = j(\gamma, z)`$ and $`f((\gamma z + j)/4) = j(\gamma, z)^3 f((z + j')/4)`$. Summing over $`j`$ gives $`F(\gamma z) = j(\gamma, z)^3 F(z)`$. For $`c = 0`$ it is the translation invariance of $`F`$. The expansions of $`F`$ at the cusps are combinations of those of $`f`$. $`\square`$
+
+$`U(4)`$ commutes with $`T(p^2)`$ for odd $`p`$, as $`(-4n/p) = (-n/p)`$. Step `u4` confirms the lemma on PARI's $`S_{3/2}(\Gamma_0(4d^2))`$: at $`d = 11`$ and 19 the images under $`U(4)`$ lie in the span of the basis to $`m = 397`$ and $`1{,}141`$, past the Sturm bounds of $`\Gamma_0(16d^2)`$, while those under $`U(2)`$ do not (control).
+
+| step at $`d = 43`$ | status | time | peak memory |
+|---|---|---|---|
+| `counts`, with the reference $`g_\pm`$ to $`m = 1{,}420`$ | passes | 204 s | 2,348 MB |
+| level, `inert_190_level.py` | passes | 21 s | 2,014 MB |
+| `hecke`, weight 2, `mfinit` and modular symbols | passes | 212 s (5 s by symbols) | 2,348 MB |
+| `classes` | passes | 0 s | 2,348 MB |
+
+| step at $`d = 67`$ | status | time | peak memory |
+|---|---|---|---|
+| `counts`, with the reference $`g_\pm`$ to $`m = 3{,}418`$ | passes | 755 s | 4,382 MB |
+| level | passes | 184 s | 3,644 MB |
+| `hecke`, weight 2, by symbols and the Eisenstein space | passes, data route | 65 s | 4,382 MB |
+| `classes` | passes | 2 s | 4,382 MB |
+
+## At d = 163
+
+The level holds at $`d = 163`$ too: `inert_190_level.py --d 163` checks all 2,300 classes of the genus and the transformation of one form numerically, see [inert_190_level_163.txt](../results/inert_190_level_163.txt). Its step `character` also passes at the first two forms of the genus, 7 matrices each, $`\lvert \psi(A) - 1 \rvert \le 6 \cdot 10^{-11}`$, in the same file; the other $`d`$ are in their `inert_190_level` files. (190) is **not proved** at 163, for one reason: the weight 2 side. $`M_2(\Gamma_0(53138))`$ has a plus space of modular symbols of dimension about 6,700, and `msinit(53138, 2, 1)` overflows a 4 GB PARI stack after 22 s, peak 3,860 MB. The combinations at $`d = 163`$ (267 and 533 forms, `inert_190_proof.py --d 163 --step classes`, 985 s, 5,958 MB) pass the 16 constants of Step 5, which assume Step 4. The count side now needs $`T(9)`$ and $`T(25)`$ only to the Sturm bound of $`\Gamma_0(106276)`$, about 20,000 times 25 coefficients, not run.
+
 ## What the proof rests on
 
-- Shimura's Proposition 2.1 and Main Theorem, Niwa's level, Sturm's theorem and Waldspurger's Corollaire 2, all published.
-- PARI's Hecke matrices on $`S_{3/2}(\Gamma_0(4d^2))`$ and $`M_2(\Gamma_0(2d^2))`$, its basis for $`g_\pm`$, and the normalization of its modular symbols, which the script confirms against $`L`$-values.
-- The proof covers the auxiliary prime 7 of the table at $`d = 11`$, and 3 at $`d = 19`$. Step 1 needs $`q \equiv 3 \pmod 4`$, for the character; the other steps do not involve $`q`$.
+- Shimura's Proposition 2.1 and Main Theorem, Niwa's level, Sturm's theorem and Waldspurger's Corollaire 2, all published and cited as stated. Pacetti and Tornaría (arXiv 1005.5135, Introduction) state that the Shimura correspondence takes an eigenform of weight $`k/2`$, level $`4N`$ and character $`\psi`$ to a form of weight $`k-1`$, level $`2N`$ and character $`\psi^2`$. Their Theorem 4.12 restates Corollaire 2 for $`\Theta_p(e_f) \in S_{3/2}(4p^2, \kappa_p)`$ with $`\kappa_p(n) = (p/n)`$ and the index $`d_i`$ for the field $`\mathbb Q(\sqrt{-p d_i})`$, not for trivial character, so Step 4 rests on Corollaire 2 itself.
+- At $`d = 43`$ and 67, Borcherds' Theorem 4.1 and Strömberg's Lemma 5.13 for the level $`4d^2`$ of the counts, with the exact checks of `inert_190_level.py`.
+- PARI's Hecke matrices on $`S_{3/2}(\Gamma_0(4d^2))`$ at $`d = 11`$ and 19 and on $`M_2(\Gamma_0(2d^2))`$ at 11, 19 and 43, its basis for $`g_\pm`$ at 11 and 19, and the normalization of its modular symbols, which the script confirms against $`L`$-values.
+- At $`d = 67`$ the weight 2 eigenspace rests on PARI's plus modular symbols. Sources: PARI's manual for `msinit` (the space $`\mathrm{Hom}_G(\Delta_0, V)`$ is "canonically isomorphic to $`H^1_c(X(G), V)`$", with no statement on `mscuspidal`, `mshecke` or the plus part in terms of $`S_2`$); Stein, Theorem 3.4 (the pairing of $`S_2(\Gamma_0(N))`$ with $`H_1(X_0(N), \mathbb Z)`$ is nondegenerate and Hecke equivariant) and (A.2.1) (an isomorphism of Hecke modules $`H_1(X_0(N), \mathbb C) \cong S_2 \oplus \overline{S_2}`$), for the dual space of homology; Buzzard's notes on modular symbols, §3, which report without proof that Ash and Stevens identify $`H^1_c(\Gamma, E)`$ with $`\mathrm{Hom}_\Gamma(\Delta_0, E)`$ when the torsion orders of $`\Gamma`$ are invertible in $`E`$. No source found says that `mscuspidal(msinit(N, 2, 1))` with `mshecke` is $`S_2(\Gamma_0(N))`$ as a Hecke module. The data: equal dimensions and characteristic polynomials of $`T(3)`$, $`T(5)`$ at $`d = 11`$ and 19, equal joint eigenspace at 43, and at 43 and 67 the dimension of PARI's plus space is $`\dim S_2`$ from `mfdim` plus one more than half the number of cusps (475 = 430 + 45 with 88 cusps, 1,141 = 1,072 + 69 with 136). That is the one part of the proof at 67 that is not a theorem or an exact computation on the space itself.
+- At $`d = 43`$ and 67 the combinations $`G_\pm`$ are defined by the kernel of $`T(9) - a_3`$ and $`T(25) - a_5`$ on the counts. Their equality with the $`g_\pm`$ of `inert_weighted.py` is proved by Sturm's bound, as both lie in $`S_{3/2}(\Gamma_0(4d^2), 1)`$.
+- The proof covers the auxiliary prime 7 of the table at $`d = 11`$, 43 and 67, and 3 at $`d = 19`$. Step 1 needs $`q \equiv 3 \pmod 4`$, for the character, and the level $`4d^2`$ needs $`\rho(\tilde S) v_q = v_q`$, which the script checks at each $`q`$ used.
 
-Mao, Rodriguez Villegas and Tornaría state the modularity of such weighted theta series at prime level and defer its proof; Step 1 proves it here from Shimura's formula.
+Mao, Rodriguez Villegas and Tornaría state the modularity of such weighted theta series at prime level and defer its proof; Step 1 proves it here from Shimura's formula, and the level $`4d^2`$ they state for them (arXiv math/0606762, §3.3) from the Weil representation.
