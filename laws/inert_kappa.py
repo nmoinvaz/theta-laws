@@ -18,7 +18,7 @@ Parts:
   identity (D, ξ')_{𝔮_1} = [q ≡ 1 mod 4] and the cyclic E(F_q), at every such q of the range.
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa.py --part scan|sample|identity --d 11
-       --qlo 1 --qhi 100000 [--workers 4] [--ns 100]
+       --qlo 1 --qhi 100000 [--workers 4] [--ns 100] [--nalpha 1] [--dump FILE]
 """
 
 import argparse
@@ -33,7 +33,7 @@ import inert_261 as J
 import inert_262 as Q
 import inert_259_kappa as K
 import inert_base as B
-from inert_256_fit import f2_space, same_class
+from inert_256_fit import f2_space, same_class, setup
 from inert_257 import inert_primes, kummer_class
 from inert_weighted import CURVES
 
@@ -140,10 +140,10 @@ def solve_q(c, q, nalpha=1):
     return en, T, tab, e, x, fld, sol
 
 
-def kappa_q(c, q, nalpha=1):
-    """κ(q) from the formula, with the terms and the number of solutions α compared"""
+def kappa_q(c, q, nalpha=1, keep=False):
+    """κ(q) from the formula, with the terms; at nalpha > 1 the sum of the terms must agree at further solutions α"""
     t0 = time.time()
-    pari, d = c["pari"], c["d"]
+    pari = c["pari"]
     en, T, tab, e, x, fld, sol = solve_q(c, q)
     F = fld["F"]
     xi = tab[e][0]
@@ -155,6 +155,7 @@ def kappa_q(c, q, nalpha=1):
     i1, i2 = (h["i1"], h["i2"]) if h["i1"] is not None else (0, 0)
     lam = int(not tab[x][1][1])
     tq = lam * (1 - h["in2E"])
+    drep = class_rep(q)
     res = None
     for ci in range(min(1 << len(kern), nalpha)):
         bits = part
@@ -162,16 +163,239 @@ def kappa_q(c, q, nalpha=1):
             if ci >> i & 1:
                 bits ^= kv
         al = Q.alpha_of(pari, fld, bits)
-        drep = class_rep(q)
         l2 = B.ell2(en, fld, xi, triv2, al, drep, c["zc"])
         li = B.ell_inf(pari, F, al)
         sp = B.sym_pair(pari, F, al, -q, d1, d2, i1, i2)
         k_ = l2 ^ li ^ sp ^ tq
-        row = dict(q=q, kappa=k_, l2=l2, li=li, sp=sp, tq=tq, lam=lam, in2E=h["in2E"], aligned=h["i1"] is not None,
-                   triv2=int(triv2), al=al, tab=tab, fld=fld, en=en, e=e, x=x)
         if res is None:
-            res = row
+            res = dict(q=q, kappa=k_, l2=l2, li=li, sp=sp, tq=tq, lam=lam, in2E=h["in2E"], aligned=h["i1"] is not None,
+                       triv2=int(triv2))
+            if keep:
+                res.update(al=al, fld=fld, en=en, xi=xi, d1=d1, d2=d2, i1=i1, i2=i2, info=info, h=h, tab=tab, e=e, x=x)
         else:
-            assert res["kappa"] == k_ and res["l2"] ^ res["li"] ^ res["sp"] == l2 ^ li ^ sp, (d, q, ci)
+            assert res["kappa"] == k_ and res["l2"] ^ res["li"] ^ res["sp"] == l2 ^ li ^ sp, (c["d"], q, ci)
     res["secs"] = time.time() - t0
+    res["nalpha"] = min(1 << len(kern), nalpha)
     return res
+
+
+def mutants(c, r):
+    """the predictions of the formula with one input changed, for the controls"""
+    pari, fld, en, F = c["pari"], r["fld"], r["en"], r["fld"]["F"]
+    q, al, xi, triv2 = r["q"], r["al"], r["xi"], bool(r["triv2"])
+    base = r["l2"] ^ r["li"] ^ r["sp"] ^ r["tq"]
+    out = {"no ∞ term": base ^ r["li"], "no 2-adic term": base ^ r["l2"], "no term at q": base ^ r["sp"],
+           "no [H ∉ 2E] term": base ^ r["tq"]}
+    out["D = −1 in place of D = −q"] = (B.ell2(en, fld, xi, triv2, al, 7, c["zc"]) ^ r["li"]
+                                         ^ B.sym_pair(pari, F, al, -1, r["d1"], r["d2"], r["i1"], r["i2"]) ^ r["tq"])
+    a2 = B.mul_alpha(pari, F, al, 2)
+    out["2α in the 2-adic term only"] = base ^ r["l2"] ^ B.ell2(en, fld, xi, triv2, a2, class_rep(q), c["zc"])
+    if r["aligned"]:
+        sp2 = B.sym_pair(pari, F, al, -q, r["d1"], r["d2"], r["i1"], 1 - r["i2"])
+        out["one prime of the pair exchanged"] = base ^ r["sp"] ^ sp2
+    other = [h for h in r["info"] if h is not r["h"]]
+    if other:
+        out["the term of the other half"] = base ^ r["tq"] ^ r["lam"] * (1 - other[0]["in2E"])
+    return out
+
+
+def ellrank_kappa(c, q):
+    """κ(q) = [s(q*) = 2] from ellrank at the twist by −q*, q* = q or 4q, with ellrank(F) after a PARI error"""
+    pari, E = c["pari"], c["en"].E
+    t0 = time.time()
+    F = pari.ellinit(pari.elltwist(E, -Q.fund(q)))
+    fb = 0
+    try:
+        rk = pari.ellrank([c["er"], F])
+    except cypari2.PariError:
+        rk = pari.ellrank(F)
+        fb = 1
+    r1, s = int(rk[1]), int(rk[2])
+    assert r1 + s == 2, (c["d"], q, rk)
+    return int(s == 2), fb, time.time() - t0
+
+
+def winit(d):
+    c = init(d)
+    c["er"] = c["pari"].ellrankinit(c["en"].E)
+
+
+def eligible(c, q):
+    return bool(J.in_2e(c["pari"], c["d"], c["PE"], q))
+
+
+def scan_job(args):
+    qs, nalpha = args
+    c = _ctx
+    out, n_in = [], 0
+    for q in qs:
+        n_in += 1
+        if not eligible(c, q):
+            continue
+        r = kappa_q(c, q, nalpha)
+        out.append((q, r["kappa"], r["l2"], r["li"], r["sp"], r["tq"], r["lam"], r["in2E"], int(r["aligned"]),
+                    r["triv2"], r["secs"]))
+    return n_in, out
+
+
+def sample_job(args):
+    q, nalpha = args
+    c = _ctx
+    r = kappa_q(c, q, nalpha, keep=True)
+    ek, fb, te = ellrank_kappa(c, q)
+    mu = mutants(c, r)
+    return dict(q=q, f=r["kappa"], e=ek, fb=fb, tf=r["secs"], te=te, mut={k: int(v != ek) for k, v in mu.items()},
+                lam=r["lam"], tq=r["tq"], aligned=r["aligned"], triv2=r["triv2"])
+
+
+def identity_job(args):
+    qs, = args
+    c = _ctx
+    pari, en, d = c["pari"], c["en"], c["d"]
+    out = Counter()
+    for q in qs:
+        Eq = pari.ellinit(CURVES[d], q)
+        cyc = [int(u) for u in pari.ellgroup(Eq)]
+        assert cyc == [q + 1], (d, q, cyc)
+        out["cyclic E(F_q) of order q + 1"] += 1
+        use_q(en, q)
+        mq = en.m[q]
+        assert mq == int(q % 4 == 1), (d, q, mq)
+        out["f'(θ_1) nonsquare mod q iff q = 1 mod 4"] += 1
+        if not eligible(c, q):
+            continue
+        out["q with P_E in 2E"] += 1
+        T = (q,)
+        G = en.sel(T, 1)
+        xs = [en.element(m, T) for m in G]
+        tab = K.class_table(pari, en.L, en.Lpol, xs, (2,) + T)
+        q1 = sorted(pari.idealprimedec(en.L, q), key=lambda p: int(p[3]))[0]
+        for cm, (u, flags, par) in tab.items():
+            sym = int(pari.nfhilbert(en.L, -q, u, q1) == -1)
+            nz = not flags[1]
+            if same_class(pari, en.Lnf, u, c["xiE"]):
+                assert not nz and sym == 0, (d, q, cm)
+                out["ξ_E: symbol 0, trivial at q"] += 1
+            else:
+                assert nz and sym == int(q % 4 == 1), (d, q, cm, sym)
+                out["ξ' and ξ_E ξ': nonzero at q, (D, ξ')_{𝔮_1} = −1 iff q = 1 mod 4"] += 1
+                out["of which q = 1 mod 4"] += int(q % 4 == 1)
+    return out
+
+
+def qlist(d, qlo, qhi):
+    pari = cypari2.Pari()
+    return [q for q in inert_primes(pari, d, qhi) if q >= qlo]
+
+
+def chunks(xs, n):
+    return [xs[i:i + n] for i in range(0, len(xs), n)]
+
+
+def bounds(qhi):
+    out, b = [], 1000
+    while b < qhi:
+        out.append(b)
+        out.append(3 * b)
+        b *= 10
+    return sorted({x for x in out if x < qhi} | {qhi})
+
+
+def pct(sub):
+    return 100 * sum(r[1] for r in sub) / max(1, len(sub))
+
+
+def stats(d, rows, n_in, qlo, qhi, secs, workers):
+    n = len(rows)
+    k1 = sum(r[1] for r in rows)
+    print(f"d = {d}, inert q in [{qlo}, {qhi}]: {n_in}; with P_E ∈ 2E(F_q): {n} ({100 * n / n_in:.1f}%); κ = 1 at {k1} "
+          f"({pct(rows):.2f}%), κ = 0 at {n - k1}; ξ_E trivial at 2 at {sum(r[9] for r in rows)}; alignment "
+          f"undefined at {sum(1 - r[8] for r in rows)} (all q ≡ 3 mod 4: "
+          f"{all(r[0] % 4 == 3 for r in rows if not r[8])}); mean time per q {sum(r[10] for r in rows) / n * 1000:.1f}"
+          f" ms; wall {secs:.0f} s on {workers} workers")
+    print("  terms, share of 1: ℓ_2 {:.3f}, [α < 0] {:.3f}, symbols at q {:.3f}, [H ∉ 2E] {:.3f}".format(
+        *(sum(r[i] for r in rows) / n for i in (2, 3, 4, 5))))
+    print("  share of κ = 1 against the bound (cumulative):")
+    for b in bounds(qhi):
+        sub = [r for r in rows if r[0] <= b]
+        if sub:
+            p = pct(sub) / 100
+            print(f"    q ≤ {b}: {len(sub)} q, κ = 1 at {sum(r[1] for r in sub)} = {100 * p:.2f}% "
+                  f"(± {100 * (p * (1 - p) / len(sub)) ** .5:.2f})")
+    cls = [[r for r in rows if r[0] % 8 == c] for c in (1, 3, 5, 7)]
+    print("  by q mod 8: " + "; ".join(
+        f"{c}: {len(sub)} q, κ = 1 {pct(sub):.2f}%" for c, sub in zip((1, 3, 5, 7), cls)))
+    for c4 in (3, 1):
+        for t in (0, 1):
+            sub = [r for r in rows if r[0] % 4 == c4 and r[5] == t]
+            if sub:
+                print(f"  q ≡ {c4} mod 4, [H ∉ 2E] = {t}: {len(sub)} q, κ = 1 {pct(sub):.2f}%")
+    ty = [[r for r in rows if r[9] == t] for t in (1, 0)]
+    print("  by type of ξ_E at 2: " + "; ".join(
+        f"{name}: {len(sub)} q, κ = 1 {pct(sub):.2f}%" for name, sub in zip(("trivial", "not trivial"), ty)),
+        flush=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--part", choices=("scan", "sample", "identity"), required=True)
+    ap.add_argument("--d", type=int, nargs="*", default=[11])
+    ap.add_argument("--qlo", type=int, default=1)
+    ap.add_argument("--qhi", type=int, default=100000)
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--ns", type=int, default=100)
+    ap.add_argument("--nalpha", type=int, default=1)
+    ap.add_argument("--chunk", type=int, default=40)
+    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--dump", default="")
+    a = ap.parse_args()
+    for d in a.d:
+        t0 = time.time()
+        qs = qlist(d, a.qlo, a.qhi)
+        with get_context("spawn").Pool(a.workers, initializer=winit, initargs=(d,)) as pool:
+            if a.part == "scan":
+                rows, n_in = [], 0
+                for ni, out in pool.imap_unordered(scan_job, [(ch, a.nalpha) for ch in chunks(qs, a.chunk)]):
+                    n_in += ni
+                    rows += out
+                rows.sort()
+                stats(d, rows, n_in, a.qlo, a.qhi, time.time() - t0, a.workers)
+                if a.nalpha > 1:
+                    print(f"  S = ℓ_2 + [α < 0] + symbols at q the same at up to {a.nalpha} solutions α at every q")
+                if a.dump:
+                    with open(a.dump, "a") as fh:
+                        for r in rows:
+                            fh.write(f"{d} " + " ".join(str(v) for v in r) + "\n")
+            elif a.part == "sample":
+                pari = cypari2.Pari()
+                PE = kummer_class(pari, d, setup(pari, d)[3])[1]
+                el = [q for q in qs if q > 1000 and J.in_2e(pari, d, PE, q)]
+                rng = random.Random(a.seed)
+                pick = sorted(rng.sample(el, min(a.ns, len(el))))
+                res = pool.map(sample_job, [(q, a.nalpha) for q in pick], chunksize=1)
+                nm = sum(r["f"] == r["e"] for r in res)
+                assert nm == len(res), [r for r in res if r["f"] != r["e"]]
+                mt = Counter()
+                for r in res:
+                    for k_, v in r["mut"].items():
+                        mt[k_] += v
+                print(f"d = {d}: {len(res)} random q in ({max(1000, a.qlo)}, {a.qhi}] with P_E ∈ 2E(F_q) "
+                      f"(of {len(el)}), q from {pick[0]} to {pick[-1]}: formula = ellrank at {nm}, failures "
+                      f"{len(res) - nm}; κ = 1 at "
+                      f"{sum(r['e'] for r in res)}; ellrank(F) fallbacks {sum(r['fb'] for r in res)}; mean time per q: "
+                      f"formula {1000 * sum(r['tf'] for r in res) / len(res):.1f} ms, ellrank "
+                      f"{sum(r['te'] for r in res) / len(res):.2f} s (max {max(r['te'] for r in res):.1f} s); "
+                      f"controls fail at: " + ", ".join(f"{k_} {v}" for k_, v in mt.items())
+                      + f"; wall {time.time() - t0:.0f} s", flush=True)
+                for k_, v in mt.items():
+                    assert v > 0, k_
+            else:
+                tot = Counter()
+                for out in pool.imap_unordered(identity_job, [(ch,) for ch in chunks(qs, a.chunk)]):
+                    tot.update(out)
+                print(f"d = {d}, inert q in [{a.qlo}, {a.qhi}]: " + "; ".join(f"{k_} {v}" for k_, v in tot.items())
+                      + f"; wall {time.time() - t0:.0f} s", flush=True)
+
+
+if __name__ == "__main__":
+    main()
