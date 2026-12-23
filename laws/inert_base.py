@@ -446,6 +446,48 @@ def d_term(pari, F, al, dval, dd, h, lam, mut=None):
     return sym ^ (0 if mut == "no [H ∉ 2E(Q_d)] term" else lam * (1 - h["in2E"]))
 
 
+def coset_d(en, ctx, fld, sol, dval, tot, cap=8):
+    """Φ_d over the coset of admissible α: the kernel of the norm acts by the bits ν(κ) = v_{𝔓_1}(κ) + v_{𝔓_2}(κ), and
+    Φ_d(ακ) = Φ_d(α) + ν(κ) (enumerated over the whole coset, or over 2^cap random elements)"""
+    pari, F, dd = en.pari, fld["F"], ctx["dd"]
+    part, kern = sol
+    rng = random.Random(7)
+    nk = len(kern)
+    cs = list(range(1 << nk)) if nk <= cap else [0] + [rng.getrandbits(nk) for _ in range(1 << cap)]
+    nu = {}
+    for hd, h in enumerate(dd["halves"]):
+        for i, kv in enumerate(kern):
+            kel = Q.alpha_of(pari, fld, kv)
+            nu[hd, i] = d_term(pari, F, kel, dval, dd, h, 0)
+    ones = {0: 0, 1: 0}
+    base = {}
+    for c in cs:
+        bits = part
+        lin = {0: 0, 1: 0}
+        for i, kv in enumerate(kern):
+            if c >> i & 1:
+                bits ^= kv
+                for hd in (0, 1):
+                    lin[hd] ^= nu[hd, i]
+        al = Q.alpha_of(pari, fld, bits)
+        for hd, h in enumerate(dd["halves"]):
+            ph = d_term(pari, F, al, dval, dd, h, ctx["lam_d"])
+            base.setdefault(hd, ph if c == 0 else None)
+            if c == 0:
+                base[hd] = ph
+            assert ph == base[hd] ^ lin[hd], "Φ_d is not Φ_d(α) + ν(κ)"
+            ones[hd] += ph
+    tot["coset α"] += len(cs)
+    tot["coset entries"] += 1
+    tot["coset Φ_d = 1 (both halves)"] += ones[0] + ones[1]
+    tot["coset entries with ν ≠ 0"] += any(nu.values())
+    if nk <= cap:
+        assert any(nu[0, i] for i in range(nk)) and ones[0] * 2 == len(cs) and ones[1] * 2 == len(cs)
+        tot["coset entries exactly half"] += 1
+    tot["coset stored α with Φ_d = 0"] += base[0] == 0 and base[1] == 0
+
+
+
 def entry_context(en, T, tab, engm, e, x, fld, xiE, PE):
     """what the formula for the entry (ξ_E, ξ') needs: the alignment data at each q of T and the types"""
     ctx = dict(T=tuple(T), tab=tab, e=e, x=x, fld=fld, xi=tab[e][0], triv2=bool(tab[e][1][0]), zc={}, align={})
@@ -643,6 +685,9 @@ def classes_set(en, pool, T, g, xiE, PE, a, cache_ns, tot):
                     bits ^= kv
             als.append(Q.alpha_of(pari, fld, bits))
         als.append(mul_alpha(pari, fld["F"], chosen[(0, 1)][3], -1))
+        n_neg = len(als) - 1
+        if "dd" in ctx:
+            als.append(mul_alpha(pari, fld["F"], chosen[(0, 1)][3], d))
         for c, al2 in enumerate(als):
             ok, even = Q.valid_alpha(en, T, fld, al2, tab[ctx["x"]][0])
             assert ok and even
@@ -653,10 +698,16 @@ def classes_set(en, pool, T, g, xiE, PE, a, cache_ns, tot):
                 dv = -pk * nlist[0]
                 assert predict(en, ctx, al2, dv, (0,) * k) == Mc2[lab][(0, 1)], (d, T, c, lab)
                 tot["classes at another α"] += 1
-                if c == len(als) - 1:
+                if c == n_neg:
                     tot["classes at −α"] += 1
                     tot["no ∞ term at −α"] += predict(en, ctx, al2, dv, (0,) * k, "no ∞ term") != Mc2[lab][(0, 1)]
+                if c > n_neg:
+                    tot["classes at dα"] += 1
+                    tot["no term at d at dα"] += predict(en, ctx, al2, dv, (0,) * k, "no term at d") != Mc2[lab][(0, 1)]
             tot["other α"] += 1
+    for pr, ctx in ctxs.items():
+        if "dd" in ctx:
+            coset_d(en, ctx, fld, sols[pr], -pk * next(iter(by.values()))[0], tot)
     for key, v in ctl.items():
         tot[key] += v
     tot["sets"] += 1
@@ -716,7 +767,8 @@ def classes_part(a):
           f"r = 4), {tot['entries']} entries, {tot['classes']} classes, {tot['twists']} twists, the law without "
           f"ellrank at {tot['law twists']}, the formula also at {tot['other α']} further solutions α "
           f"({tot['classes at another α']} pairs (α, class), {tot['classes at −α']} at −α, where dropping the term "
-          f"at ∞ fails at {tot['no ∞ term at −α']}), failures 0; mutants fail at {bad} of {tot['terms']} "
+          f"at ∞ fails at {tot['no ∞ term at −α']}; at dα, {tot['classes at dα']} pairs, dropping Φ_d fails at "
+          f"{tot['no term at d at dα']}), failures 0; mutants fail at {bad} of {tot['terms']} "
           f"(entry, class, half) "
           f"triples{r4}; {time.time() - t0:.0f} s")
     for key in MUTANTS + (MUTANTS_D[1:] if a.k % 2 == 0 else ()) + ("M + 1", "no ∞ term at −α"):
