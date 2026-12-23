@@ -38,13 +38,24 @@ structure Setting where
   m : Int
   x_odd : x % 2 = 1
   y_even : y % 2 = 0
-  re : b = gg x y * r - ff x y * s
-  im : 1 = gg x y * s + ff x y * r
+  dvd : (⟨b, 1⟩ : GaussHensel.GI) = (⟨x, -y⟩ * ⟨x, -y⟩ : GaussHensel.GI) * ⟨r, s⟩
   hm : b * b + 1 = nn x y * nn x y * m
 
 namespace Setting
 
 variable (S : Setting)
+
+/-- the real part of `b + i = π̄_n² (r + si)` -/
+theorem re : S.b = gg S.x S.y * S.r - ff S.x S.y * S.s := by
+  have := congrArg GaussHensel.GI.re S.dvd
+  simp only [GaussHensel.GI.mul_re, GaussHensel.GI.mul_im] at this
+  unfold gg ff; grind
+
+/-- the imaginary part -/
+theorem im : 1 = gg S.x S.y * S.s + ff S.x S.y * S.r := by
+  have := congrArg GaussHensel.GI.im S.dvd
+  simp only [GaussHensel.GI.mul_re, GaussHensel.GI.mul_im] at this
+  unfold gg ff; grind
 
 theorem sq_odd (a : Int) (h : a % 2 = 1) : (a * a) % 8 = 1 := by
   have : a % 8 = 1 ∨ a % 8 = 3 ∨ a % 8 = 5 ∨ a % 8 = 7 := by omega
@@ -348,8 +359,7 @@ def inst5 : Setting where
   m := 2
   x_odd := by decide
   y_even := by decide
-  re := by decide
-  im := by decide
+  dvd := GaussHensel.GI.ext (by decide) (by decide)
   hm := by decide
 
 theorem inst5_f : ff inst5.x inst5.y = -4 := by decide
@@ -413,9 +423,12 @@ theorem mutant_f_mod4 : ¬ ((-(2 * (1 : Int) * 1)) % 4 = 0) := by decide
 /-- the sign `(2/n)` at `n = 13` (`x = 3`, `y = 2`) is `-1`, and `(-1)^{f/4}` with `f = -12` is `-1`; `+1` would be wrong -/
 theorem mutant_sign : sgn (ff 3 2 / 4) = jac2 (nn 3 2) ∧ jac2 (nn 3 2) = -1 := by decide
 
-/-- a symbol with `(ι/p) ≠ (2/p)`: at `p = 5`, `ι = 2` has `sym5 2 = -1 = sym5 2`, but the symbol `sym5` composed with
-`a ↦ 2a` sends `2` to `1`, not `(2/5) = -1`... checked: `sym5 (ι) = sym5 2` at `ι = 2, 3` -/
-theorem mutant_iota : sym5 2 = sym5 2 ∧ sym5 3 = sym5 2 ∧ sym5 1 ≠ sym5 2 := by decide
+/-- `(a/13)` by the list of squares `1, 3, 4, 9, 10, 12` -/
+def sym13 (a : Int) : Int :=
+  if a % 13 = 0 then 0 else if a % 13 = 1 ∨ a % 13 = 3 ∨ a % 13 = 4 ∨ a % 13 = 9 ∨ a % 13 = 10 ∨ a % 13 = 12 then 1 else -1
+
+/-- at `p = 13`, `ι = 5` (`ι² + 1 = 26`): `(ι/p) = (2/p) = -1`, and `(3/p) = 1` is not `(2/p)`, so the identity singles out 2 -/
+theorem mutant_iota : sym13 5 = sym13 2 ∧ sym13 3 ≠ sym13 2 := by decide
 
 end ThetaLaws.Congruences.QuarticLinesM
 

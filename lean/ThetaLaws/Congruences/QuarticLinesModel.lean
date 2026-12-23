@@ -9,7 +9,8 @@ import ThetaLaws.Congruences.QuarticLines
 `g = -3`, `e = 1`, `m = 2`, `F = 4`, `ε = -1`, `16F = 64`, `ē = 1`, `n̄ = 13`.
 
 Proved: every numeric hypothesis of `K_sq` holds, among them the value of the Gauss sum `H(0)² = 2i(-4/εe)·64`, the
-square root `c`, and that `256 f²` is not a zero divisor; so does every hypothesis of `thmP` and `corF`, with `S` nonzero.
+square root `c`, and that `256 f²` is not a zero divisor; `-w̄` is the one solution of the relation that defines `Mw`
+(`mobius_model`); so does every hypothesis of `thmP` and `corF`, with `S` nonzero.
 Mutants fail: `H(0)² = -2i·64` fails, `K² n²` with `i^b` for `i^{-b}` fails, and `G(φ)²` with `π̄` for `π` has no root.
 -/
 
@@ -156,6 +157,30 @@ theorem K_model : ((nn inst5.x inst5.y * nn inst5.x inst5.y : Int) : Cq) * (KC *
   K_sq (R := Cq) inst5 (-1) 4 (by decide) (by decide) phase 1 13 0 1 (by decide) (by decide) wC sxC cC KC
     (by decide +kernel) (by decide +kernel) (by decide +kernel) hBEW_model (by decide +kernel) hcan_model
 
+/-! ## `Mw = -w̄` -/
+
+theorem hcan400 : ∀ z : Cq, ((16 * nn inst5.x inst5.y * nn inst5.x inst5.y : Int) : Cq) * z = 0 → z = 0 := by
+  have h : ((16 * nn inst5.x inst5.y * nn inst5.x inst5.y : Int) : Cq) = ⟨400, 400⟩ := by decide +kernel
+  have h2 : ∀ a : Fin 641, (400 : Fin 641) * a = 0 → a = 0 := by decide +kernel
+  rintro ⟨u, v⟩ hz
+  rw [h] at hz
+  rw [h2 u (congrArg Cq.u hz), h2 v (congrArg Cq.v hz)]; rfl
+
+/-- `-w̄` satisfies the relation `16 (c w + a) Mw = 16 a w - (2be + mf)` that defines `Mw` -/
+theorem mobius_sat :
+    16 * (((16 * nn inst5.x inst5.y * nn inst5.x inst5.y * ff inst5.x inst5.y : Int) : Cq) * wC
+        + ((nn inst5.x inst5.y * nn inst5.x inst5.y * inst5.s : Int) : Cq)) * (-(conj wC))
+      = 16 * ((nn inst5.x inst5.y * nn inst5.x inst5.y * inst5.s : Int) : Cq) * wC
+        - (((2 * inst5.b * inst5.s + inst5.m * ff inst5.x inst5.y : Int)) : Cq) := by decide +kernel
+
+/-- and it is the only one: `mobius` at `n = 5`, `b = 7` -/
+theorem mobius_model (Mw : Cq)
+    (h : 16 * (((16 * nn inst5.x inst5.y * nn inst5.x inst5.y * ff inst5.x inst5.y : Int) : Cq) * wC
+        + ((nn inst5.x inst5.y * nn inst5.x inst5.y * inst5.s : Int) : Cq)) * Mw
+      = 16 * ((nn inst5.x inst5.y * nn inst5.x inst5.y * inst5.s : Int) : Cq) * wC
+        - (((2 * inst5.b * inst5.s + inst5.m * ff inst5.x inst5.y : Int)) : Cq)) : Mw = -(conj wC) :=
+  mobius inst5 phase.I wC (conj wC) Mw phase.sq (by decide +kernel) (by decide +kernel) h hcan400
+
 /-! ## Corollary F′ and Theorem P′ with `S ≠ 0` -/
 
 def d5 : PrimeD Cq := ⟨5, 1, 1 + 2 * Ic, 1 - 2 * Ic, ⟨84, 84⟩⟩
@@ -258,6 +283,7 @@ end Model
 end ThetaLaws.Congruences.QuarticLinesModel
 
 #print axioms ThetaLaws.Congruences.QuarticLinesModel.Model.K_model
+#print axioms ThetaLaws.Congruences.QuarticLinesModel.Model.mobius_model
 #print axioms ThetaLaws.Congruences.QuarticLinesModel.Model.corF_model
 #print axioms ThetaLaws.Congruences.QuarticLinesModel.Model.thmP_model
 #print axioms ThetaLaws.Congruences.QuarticLinesModel.Model.thmP_model_nonzero

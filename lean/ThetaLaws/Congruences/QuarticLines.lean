@@ -12,15 +12,17 @@ model `QuarticLinesModel.lean` takes `R = 𝔽₆₄₁ × 𝔽₆₄₁`. The i
 * `K_sq`: `n² K(w)² = i^{-b}(-1)^{mf/4} π̄_n²`, from `c² = -128 i n² f² s` (`K_core`: `c² = -8 i f π̄_n²`), the value of
   the Gauss sum `H(0)² = 2i(-4/εe)·16F` and `e^{-2πiX/(8f)} = i^b(-1)^{mf/4}`; `QuarticLinesM.sign_mf` gives
   `(-1)^{mf/4}` as 1 at `b` odd and `(2/n)` at `b` even.
+* `mobius_R`, `mobius`: Lemma M′ (2) in the ring: `Mw = -w̄` from `16 n² w = b + i`, `16 n² w̄ = b - i` and the relation
+  `16 (c w + a) Mw = 16 a w - (2be + mf)` that defines `Mw`, `n²` not a zero divisor.
 * `thmP`: Theorem P′, `conj S_φ(w) = K(w) G(φ̄) φ̄(-8f) S_φ(w)`, from `S_ψ(Mw) = conj S_ψ̄(w)` and Lemma A′ at `φ̄`.
 * `corF`: Corollary F′ and the fourth power of each factor `S_ψ(w)` (the table's (193), (195), (197)): from `thmP`, `K_sq`,
   `G(φ)² = φ(-1) ε_φ ∏ √p π_p ∏ √p π̄_p ∏ p`, `G(φ̄) = φ(-1) conj G(φ)` and `φ̄(-8f)² = φ(-1)`,
   `S⁴ ∏ p^{(4-a_p)/2} = i^b (-1)^{mf/4} ε_φ |S|⁴ ∏ π_p^{4-a_p}`. Its algebra is `V`: at each prime `PP·TT = π_p²·QQ`.
 
-The cited inputs are hypotheses: Lemma A′ (Poisson summation, `hA`), `S_ψ(Mw) = conj S_ψ̄(w)` (`hconj`), `Mw = -w̄`
-(`hMw`, Lemma M′ (2), whose integer form is `QuarticLinesM.mobius_cond`), the quadratic Gauss sum [BEW, Theorem 1.5.4]
+The cited inputs are hypotheses: Lemma A′ (Poisson summation, `hA`), `S_ψ(Mw) = conj S_ψ̄(w)` (`hconj`), the quadratic Gauss sum
+[BEW, Theorem 1.5.4]
 (`hBEW`), the evaluation of `G(φ)²` (Corollary F of `twist-phases.md`), and that `256 f²` and `n²` are not zero divisors of
-`R`. Not formalized: the Poisson summation itself, the existence of `K` and `c` as analytic functions, and the orbit
+`R`; `hMw` of `thmP` is `mobius`. Not formalized: the Poisson summation itself, the existence of `K` and `c` as analytic functions, and the orbit
 products of (193), (195), (197).
 -/
 
@@ -267,6 +269,64 @@ theorem K_sq (S : Setting) (ε : Int) (F : Nat) (hε : ε = 1 ∨ ε = -1) (hfF 
   exact eq_of_sub_zero' (hcan _ hcore)
 
 
+/-- Lemma M′ (2), `Mw = -w̄`, in the ring: with `16 n² w = b + i`, `16 n² w̄ = b - i`, and `Mw` the image of `w` under
+`M = (n²e, -(2be+mf)/16; 16n²f, n²e)`, that is `16 (c w + a)\, Mw = 16 a w - (2be + mf)` with `a = n²e`, `c = 16 n² f`, `Mw = -w̄`.
+`n²` is not a zero divisor, so neither is `c w + a = g + f i`, whose norm is `n²`. -/
+theorem mobius_R (nR fR gR bR eR mR I w wb Mw : R) (hI : I * I = -1)
+    (hw : 16 * nR * nR * w = bR + I) (hwb : 16 * nR * nR * wb = bR - I)
+    (he : gR - fR * bR = nR * nR * eR) (hm : bR * bR + 1 = nR * nR * mR) (hN : gR * gR + fR * fR = nR * nR)
+    (hM : 16 * ((16 * nR * nR * fR) * w + nR * nR * eR) * Mw = 16 * (nR * nR * eR) * w - (2 * bR * eR + mR * fR))
+    (hcan : ∀ z : R, (16 * nR * nR) * z = 0 → z = 0) : Mw = -wb := by
+  have hPi : (16 * nR * nR * fR) * w + nR * nR * eR = gR + fR * I := by
+    have h1 : fR * (16 * nR * nR * w) = fR * (bR + I) := by rw [hw]
+    clear hM hcan hwb hm hN
+    grind
+  rw [hPi] at hM
+  have hY : 16 * (gR + fR * I) * (-wb) = 16 * (nR * nR * eR) * w - (2 * bR * eR + mR * fR) := by
+    have hz : (16 * nR * nR) * (16 * (gR + fR * I) * (-wb) - (16 * (nR * nR * eR) * w - (2 * bR * eR + mR * fR))) = 0 := by
+      have h1 : (gR + fR * I) * (16 * nR * nR * wb) = (gR + fR * I) * (bR - I) := by rw [hwb]
+      have h2 : (nR * nR * eR) * (16 * nR * nR * w) = (nR * nR * eR) * (bR + I) := by rw [hw]
+      have e1 : (16 * nR * nR) * (16 * (gR + fR * I) * (-wb)) = -16 * ((gR + fR * I) * (16 * nR * nR * wb)) := by
+        clear hM hcan hw hwb hPi hm hN he hI h1 h2; grind
+      have e2 : (16 * nR * nR) * (16 * (nR * nR * eR) * w - (2 * bR * eR + mR * fR))
+          = 16 * ((nR * nR * eR) * (16 * nR * nR * w)) - 16 * (nR * nR) * (2 * bR * eR + mR * fR) := by
+        clear hM hcan hw hwb hPi hm hN he hI h1 h2; grind
+      have e3 : -16 * ((gR + fR * I) * (bR - I)) - (16 * ((nR * nR * eR) * (bR + I)) - 16 * (nR * nR) * (2 * bR * eR + mR * fR)) = 0 := by
+        clear hM hcan hw hwb hPi hN h1 h2 e1 e2; grind
+      have e4 : (16 * nR * nR) * (16 * (gR + fR * I) * (-wb) - (16 * (nR * nR * eR) * w - (2 * bR * eR + mR * fR)))
+          = (16 * nR * nR) * (16 * (gR + fR * I) * (-wb)) - (16 * nR * nR) * (16 * (nR * nR * eR) * w - (2 * bR * eR + mR * fR)) := by
+        clear hM hcan hw hwb hPi hm hN he hI h1 h2 e1 e2 e3; grind
+      rw [e4, e1, e2, h1, h2]
+      exact e3
+    exact eq_of_sub_zero' (hcan _ hz)
+  have h3 : 16 * (gR + fR * I) * (Mw + wb) = 0 := by
+    clear hcan hw hwb hPi hm hN he
+    grind
+  have h4 : (16 * nR * nR) * (Mw + wb) = 0 := by
+    have : (gR - fR * I) * (16 * (gR + fR * I) * (Mw + wb)) = 0 := by rw [h3]; grind
+    clear hcan hw hwb hPi hm he hM hY h3
+    grind
+  have := hcan _ h4
+  clear hcan hw hwb hPi hm hN he hM hY h3 h4
+  grind
+
+/-- `mobius_R` at a `Setting`: `a = n²e`, `c = 16 n² f`, `e = s` -/
+theorem mobius (S : Setting) (I w wb Mw : R) (hI : I * I = -1)
+    (hw : ((16 * nn S.x S.y * nn S.x S.y : Int) : R) * w = (S.b : R) + I)
+    (hwb : ((16 * nn S.x S.y * nn S.x S.y : Int) : R) * wb = (S.b : R) - I)
+    (hM : 16 * (((16 * nn S.x S.y * nn S.x S.y * ff S.x S.y : Int) : R) * w + ((nn S.x S.y * nn S.x S.y * S.s : Int) : R)) * Mw
+      = 16 * ((nn S.x S.y * nn S.x S.y * S.s : Int) : R) * w - (((2 * S.b * S.s + S.m * ff S.x S.y : Int)) : R))
+    (hcan : ∀ z : R, ((16 * nn S.x S.y * nn S.x S.y : Int) : R) * z = 0 → z = 0) : Mw = -wb := by
+  have he' := cast_eq (R := R) S.e_eq
+  have hm' := cast_eq (R := R) S.hm
+  have hN' := cast_eq (R := R) S.norm_sq
+  exact mobius_R (nn S.x S.y : R) (ff S.x S.y : R) (gg S.x S.y : R) (S.b : R) (S.s : R) (S.m : R) I w wb Mw hI
+    (by grind) (by grind)
+    (by simp only [Lean.Grind.Ring.intCast_sub, Lean.Grind.Ring.intCast_mul] at he'; exact he')
+    (by simp only [Lean.Grind.Ring.intCast_add, Lean.Grind.Ring.intCast_mul, Lean.Grind.Ring.intCast_one] at hm'; exact hm')
+    (by simp only [Lean.Grind.Ring.intCast_add, Lean.Grind.Ring.intCast_mul] at hN'; exact hN')
+    (by grind) (fun z hz => hcan z (by grind))
+
 /-! ## Theorem P′ -/
 
 /-- Theorem P′, first identity: `conj S_φ(w) = K(w) G(φ̄) φ̄(-8f) S_φ(w)`. `Mw = -w̄` is Lemma M′ (2), whose integer form is
@@ -417,5 +477,6 @@ end ThetaLaws.Congruences.QuarticLines
 
 #print axioms ThetaLaws.Congruences.QuarticLines.phase_int
 #print axioms ThetaLaws.Congruences.QuarticLines.K_sq
+#print axioms ThetaLaws.Congruences.QuarticLines.mobius
 #print axioms ThetaLaws.Congruences.QuarticLines.thmP
 #print axioms ThetaLaws.Congruences.QuarticLines.corF

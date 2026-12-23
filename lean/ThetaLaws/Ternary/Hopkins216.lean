@@ -19,7 +19,8 @@ proof has three steps:
 
 Cited, as hypotheses of `law216`: Hopkins's Theorem 3.6 (`h36`), that `c` is a constant of the class of `Λ_Q` and even
 (`hcL`, `heven`), the classification of `Λ_{Q₀}` (`hcls`), `c = 0` at `𝒪_K²` and `c₂` at the other lattice, the lattice
-step (`hlat`), and the structure of the classes of discriminant `-p` (`hcl`: `Q₀` and `h - 1` others in pairs `Q, Q⁻¹`).
+step (`hlat`; `Lattice214.lattice_step` proves it from the primality of the elements of norm `p` and the unimodularity of
+the form on `Λ_Q`), and the structure of the classes of discriminant `-p` (`hcl`: `Q₀` and `h - 1` others in pairs `Q, Q⁻¹`).
 Not proved: those, and the value of `c₂`. The models `modelA` (`d = 11`, `p = 47 = 6² + 11`) and `modelB` (`p = 7`) meet every
 hypothesis; mutants fail without evenness, with a second ambiguous class, and at `d = 7`.
 -/

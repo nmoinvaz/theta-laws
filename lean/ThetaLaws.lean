@@ -53,6 +53,7 @@ import ThetaLaws.Ternary.Inert191
 import ThetaLaws.Ternary.ThetaRatios
 import ThetaLaws.Ternary.Zero214
 import ThetaLaws.Ternary.Hopkins216
+import ThetaLaws.Ternary.Lattice214
 import ThetaLaws.Ternary.Hopkins217
 import ThetaLaws.Ternary.ClassTwo
 import ThetaLaws.Congruences.GaussHensel

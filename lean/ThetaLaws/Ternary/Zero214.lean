@@ -4,7 +4,8 @@
 `docs/inert-2.md`, "Hopkins's sum" (the proof of (214) is written there, in the bullets under the statement; there is no
 page in `proofs/`). The proof has these steps:
 
-1. `u, v` as in (214) exist exactly when the hermitian lattice `Λ_Q` is `𝒪_K²` (the `Γ`-structure, not formalized);
+1. `u, v` as in (214) exist exactly when the hermitian lattice `Λ_Q` is `𝒪_K²` (`Lattice214.lattice_step`, from the primality of the
+   elements of norm `p` and the unimodularity of the form on `Λ_Q`);
 2. (`⇐`) on `𝒪_K/2` the form `q(z) = N(z) mod 2` is `x² + xy + c₀y²` in `z = x + yω`, `c₀ = (d+1)/4`; where `c₀` is odd
    it is 1 at every `z ≠ 0`, so `q` is odd, the characteristic of `𝒪_K²` is `q ⊕ q`, and the theta constant vanishes;
    at `d = 7`, `c₀` is even and `q` is even;
@@ -17,8 +18,9 @@ is even at a nonzero class (3 zeros, `zeros_even`); `c0_parity`: `c₀ = (d+1)/4
 `d = 11, 19, 43, 67, 163` and not at `d = 7` (`six_fields`); and the skeleton `law214`: with the cited steps as hypotheses,
 `θ_Q = 0` exactly when `u, v` exist, where `⇐` uses `c₀` odd.
 
-Not proved: the lattice step 1, the vanishing of the theta constant at an odd characteristic, Igusa's `χ₁₀`, Malmendier–Shaska
-and the splitting of `Λ_Q`: they are the hypotheses of `law214`.
+Not proved: the vanishing of the theta constant at an odd characteristic, Igusa's `χ₁₀`, Malmendier–Shaska and the splitting of
+`Λ_Q`: they are the hypotheses of `law214`. The lattice step is proved in `Lattice214.lean` from two hypotheses (the unimodularity
+of the form on `Λ_Q` and the primality of the elements of norm `p`).
 -/
 
 namespace ThetaLaws.Ternary.Zero214
