@@ -209,4 +209,4 @@ The route is: (a) write $`\kappa(q) = G(\mathrm{Frob}_q) + N_{3@1}(q)`$ with $`G
 
 So the share of $`\kappa = 1`$ remains data ($`49.7\%`$ to $`50.2\%`$ in the scans, within 1.6 standard errors of 1/2 at every $`d`$; 49.50% and 49.94% at the 46,059 and 49,229 further $`q`$ at $`d = 11`$ and 67 of the previous section).
 
-Continued in [inert-kappa-2.md](inert-kappa-2.md): the proof of the fit and its correction at every $`d`$.
+Continued in [inert-kappa-2.md](inert-kappa-2.md): the proof of the fit and its correction at every $`d`$, and in [inert-kappa-3.md](inert-kappa-3.md): a normalized generator at each $`d`$ for which the fit is a theorem, and the test of the share $`\tfrac12`$ on its symbols.
