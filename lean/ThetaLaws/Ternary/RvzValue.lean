@@ -400,7 +400,7 @@ theorem two_ne [IsCharP V 0] : (2 : V) ≠ 0 := by
   intro h; apply this; rw [← h]; grind
 
 /-- `ι(2)^{2p+1} / 4^{p+1} = 1/2` -/
-theorem zeta_two [IsCharP V 0] {F : Fld} (ω : V) (hdl : F.dl * 0 = 0) (ε : Int) (hN : normK F (2, 0) = 4)
+theorem zeta_two [IsCharP V 0] {F : Fld} (ω : V) (_hdl : F.dl * 0 = 0) (ε : Int) (hN : normK F (2, 0) = 4)
     (p : Nat) : zeta F ω ε (2, 0) p = iota ω (ε, 0) / 2 := by
   unfold zeta
   have hc : iota ω (conjK F (2, 0)) = 2 := by simp only [iota, conjK]; grind
