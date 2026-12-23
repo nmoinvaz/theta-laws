@@ -1,45 +1,15 @@
-# NOTES (task 47)
-
-## 17:10 UTC start
-Read docs, both proof pages, InertBaseSum, InertBaseEven (head). Plan of files under lean/ThetaLaws/Ternary/:
-- InertKappaFormula.lean  item 1 (Theorem 1, Prop 2 formula core): FHyp structure, uses corollary4
-- InertKappaPlane.lean    item 2 (orth of isotropic vector in plane, zeta = 1)
-- InertKappaZd.lean       Lemma 1, Theorem 3 (valuation argument, Z_d, pi at 43/163)
-- InertKappa19.lean       Theorem 4 (eta_0, b(g))
-- InertKappaCases.lean    Prop 2, Theorem 5 case split; Lemma 6 if time
-Each: structure of named hypotheses, model, mutants, #print axioms.
-Check with ~/leancheck.sh from ~/w47/lean only.
-
-## 17:11 UTC
-InertKappaFormula.lean DONE: checks, 0 warnings, 538 MB peak (~1 min). Contains C4/C4.concl (corollary4), KDat/KHyp, core,
-theorem1 (+_adm,_zero,_gu), fit_of_adm, prop2 (needs only zeta in {0,xiE}, chi xiE=0), model/model2, 5 mutants.
-Defines AGrp Bool & product instances (do not import InertBaseQ together with it). f2 macro = xor cancel/sort.
-Next: InertKappaPlane.lean (item 2).
-
-## 17:25 UTC
-InertKappaPlane.lean DONE (Plane.orth/third, ZDat/ZHyp, loc_in_line, zeta_one, model, mutants dot/norm/fin); 0 warnings, 496 MB.
-(Classical.choice appears in axioms of orth: by_cases.) Next: InertKappaZd.lean (Lemma 1, Thm 3 Z-part): use N : A -> Qc hom for "norm square".
-Model at d=43 with B5 masks: sgn=a0, N=(a0,a1+a2,a3+a4), va=a1, vb=a1+a0, Z={0,6,24,30}, Zev={0,24}, xiE=24.
-
-## 17:40 UTC (approx, see date)
-InertKappaZd.lean DONE: ZdDat/ZdHyp (A = L(S_q,2) with vq; Z_d = {vq=0,sgn=0,N=0}; par: N a = 0 -> va=vb), lemma1_Z/v/ev/pi,
-thm3_even/odd/notadm/g2(_cases), model d=43 (A6 = B5 x Bool), 4 mutants. 0 warnings, 1.8 GB peak (set_option synthInstance.maxSize 1024).
-Next: InertKappa19.lean (Theorem 4) with D19Dat linking ZdDat and KDat; then InertKappaCases (Thm 5, Prop 2 via Formula, Thm 2 fit, Lemma 6).
-
-## 17:50 UTC (see date)
-InertKappa19.lean DONE (thm4_1/2/3, D19Dat/D19Hyp, model on X3=B3xBool^2, 4 mutants), 0 warnings. Zd file split: ZdHyp (base) + ZdPi (pi, eps, g2).
-Next: InertKappaCases.lean: Branch inductive (two/nineteen/split) + theorem5 case split; then InertKappaSix.lean (Lemma 6); then docs (lean-ternary-2 rows, ThetaLaws.lean imports, ## Lean section), REPORT.
-
-## 17:40 UTC (date -u says 17:3x)
-InertKappaCases.lean DONE (Fit5, two_fit, fit5_of_zeta, split_fit, nineteen_fit, Row/Kind/Prem, theorem5, models modelTwo/Nineteen/Split, mutants) 0 warnings 530 MB.
-InertKappaSix.lean DONE (Lemma 6 via ssum reciprocity; model, 3 mutants) 0 warnings.
-All 7 files compile individually. TODO: fix docstrings (Formula: 'all terms nonzero' wrong; remove prop2 mutant claim; Zd: vq/ZdPi), add imports to ThetaLaws.lean,
-docs/lean-ternary-2.md rows, ## Lean in proofs/inert-kappa-3.md (<=60 math), final timing run of every file, REPORT in ~/out47/REPORT.md.
-
-## 17:40 UTC
-ThetaLaws.lean imports added (6). docs/lean-ternary-2.md: 6 rows added. Final timings: Formula 6s/539MB, Plane 2s/499MB, Zd 44s/1799MB, 19 9s/829MB, Cases 3s/531MB, Six 1s/<1MB (0 warnings).
-TODO: ## Lean section in proofs/inert-kappa-3.md (<=60 math exprs), REPORT.md, final review of docstrings; maybe strengthen.
-
-## 17:45 UTC
-REPORT written to ~/out47/REPORT.md. ## Lean section added to proofs/inert-kappa-3.md (24 math). All six files re-checked with the per-theorem #print axioms lines: 0 warnings, no sorryAx/ofReduceBool.
-Remaining: final sanity pass.
+# NOTES task 43
+- 2026-12-23T15:38:59Z: started. Read docs, inert-base-3.md. Next: read InertBaseQ/Both/Sum, Law910, CubicTwo, QSymModel.
+- 15:39:43: read InertBaseQ, Sum. Plan: item1 file Ternary/InertBaseD.lean (Lemma8, Prop7), item2 InertBaseEven.lean (Thm6 via theorem2 w/ dummy designated place), item3 Congruent/..., item4 stretch
+- 15:42:22: item3 SexticTwo.lean compiles (sext2, sext2_euler, sext2_unique, third_lines_sext). Next: model p=13 + mutants, then item1 InertBaseD.lean
+- 15:43:28: item3 DONE (SexticTwo.lean, 0 warnings except none; model13, mutants, third_lines_13). leancheck peak prints 0 MB: check timing
+- 15:46:57: item1 part Lemma 8 done: Ternary/InertBaseLines.lean (LHyp, lemma8_*, modelK, 3 mutants). Next: InertBaseHilb.lean (Hilbert 90 over Lean.Grind.Field), InertBaseTerm.lean (Prop 7 + half), InertBaseEven.lean (Thm 6)
+- 15:48:28: InertBaseHilb.lean done (hilbert90, sq_class, Rat model, mutants). Next InertBaseTerm.lean (Prop 7)
+- 15:50:32: writing InertBaseTerm.lean (Prop 7); building Lines+Hilb oleans
+- 15:52:46: InertBaseTerm.lean done (h90_class, PHyp, shift, prop7, half, prop7_pairs, modelP, 3 mutants; peak 1 GB). Next InertBaseEven.lean (Theorem 6)
+- 15:55:13: writing InertBaseEven.lean (Thm 6: HypE, moveD, theorem6_places/one_q, PlaneHyp, DHalf, alignment, phi_d_value); models/mutants/theorem6 still to add
+- 15:56:50: InertBaseEven.lean DONE (theorem6, theorem6_places/one_q, alignment, models, mutants; peak 520MB). Remaining: item 4 stretch (supplement at 3), docs (lean-ternary-2.md rows, lean-2.md rows, inert-base-3.md ## Lean), ThetaLaws.lean imports, docstring edit where it says hypothesis, REPORT
+- 15:59:19: item4: NOT proved. CubicSupp.lean checks chi(1-w)=w^{2m}, chi(3)=w^{2n} by decide at 14 primes p<=127 + 2 mutants. Next: docs, ThetaLaws.lean imports, docstring edits, REPORT
+- 16:02:42: docs done: lean.md cell, lean-2.md (rows+sections), lean-ternary-2.md (3 rows), ThetaLaws.lean imports. Next: inert-base-3.md ## Lean, final recheck all files, REPORT.md
+- 16:05:14: all 6 files recheck clean; docs done; writing REPORT
+- 16:06:00: DONE. REPORT at ~/out43/REPORT.md. Nothing committed.
