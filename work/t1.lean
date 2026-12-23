@@ -1,0 +1,12 @@
+#check @Fin.cons
+#check @Fin.cons_self_tail
+#check @Fin.tail
+#check @Fin.cons_zero
+#check @Fin.cons_succ
+#check @Bool.xor_assoc
+#check @Bool.and_xor_distrib_left
+#check @Bool.xor_comm
+#check @Fin.induction
+#check @funext
+#check @Fin.eq_zero
+#check @List.finRange
