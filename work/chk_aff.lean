@@ -36,6 +36,12 @@ theorem cons_eta {n : Nat} (x : Vec (n + 1)) : cons (x 0) (tail x) = x := by
 
 theorem vec_zero_eq {x y : Vec 0} : x = y := funext fun i => i.elim0
 
+theorem zero_cons (n : Nat) : zero (n + 1) = cons false (zero n) := by
+  funext j
+  match j with
+  | ⟨0, _⟩ => rfl
+  | ⟨j + 1, _⟩ => rfl
+
 theorem fin_cases {n : Nat} (i : Fin (n + 1)) : i = 0 ∨ ∃ j : Fin n, i = j.succ := by
   match i with
   | ⟨0, _⟩ => exact Or.inl rfl
@@ -213,10 +219,6 @@ theorem flipAt_cons_succ {n : Nat} (b : Bool) (y : Vec n) (i : Fin n) :
     · simp [h]
     · have : j.succ ≠ i.succ := fun e => h (succ_inj' e)
       simp [h, this]
-
-theorem zero_cons (n : Nat) : zero (n + 1) = cons false (zero n) := by
-  funext j
-  rcases fin_cases j with rfl | ⟨j, rfl⟩ <;> rfl
 
 theorem ev_zero (n : Nat) : ev (0 : Fin (n + 1)) = cons true (zero n) := by
   funext j
@@ -429,13 +431,11 @@ theorem mutant_no_isog₂ (k : Nat) :
     ?_, fun u => by dsimp only; cases u.1 <;> cases u.2 <;> rfl, fun _ _ => rfl, fun _ _ => rfl, ?_⟩
   · exact cross_of_sep (fun u => u.1 && u.2) (fun _ _ => false) (fun x => by simp [cls2, xsum_false])
   · intro a₂ h
-    have n : Fin.succ (0 : Fin (k + 1)) ≠ 0 := succ_ne_zero' _
-    have n' : (0 : Fin (k + 2)) ≠ Fin.succ 0 := fun e => n e.symm
     cases a₂
     · have := h (fun i => decide (i = 0 ∨ i = Fin.succ 0))
-      simp [aff, zero, ev, n, n', xsum_false] at this
+      simp [aff, zero, ev, xsum_false] at this
     · have := h (ev (Fin.succ 0))
-      simp [aff, zero, ev, n, n', xsum_false] at this
+      simp [aff, zero, ev, xsum_false] at this
 
 /-- mutant: the shift `(1, 1, …, 1)` in place of `(0, 1, …, 1)` breaks `shift_rel` already for `κ = x₁` -/
 theorem mutant_shift (k : Nat) :
@@ -455,14 +455,13 @@ theorem mutant_no_e₂ (k : Nat) :
       (a₂ a₂' : Bool), Cross κ Φ₂ Φ ∧ IsogK Φ₂ Φ a₂ (fun _ => false) ∧ Cross κ' Φ₂' Φ' ∧
       IsogK Φ₂' Φ' a₂' (fun _ => false) ∧ κ (zero (k + 2)) = κ' (zero (k + 2)) ∧ κ (ev 0) = κ' (ev 0) ∧
       ¬ ∀ x, κ x = κ' x := by
-  have n : Fin.succ (0 : Fin (k + 1)) ≠ 0 := succ_ne_zero' _
   refine ⟨fun _ => false, fun x => x (Fin.succ 0), fun _ _ => false, fun u u' => (u.2 ^^ u'.2), fun t e e' => (false ^^ false),
     fun t e e' => (false ^^ false), false, true, ?_, ?_, ?_, ?_, rfl, ?_, ?_⟩
-  · exact cross_of_sep (fun _ => false) (fun _ _ => false) (fun x => by simp [cls2, xsum_false])
+  · exact cross_of_sep (fun _ => false) (fun _ _ => false) (fun x => by simp [xsum_false])
   · exact ⟨fun _ => rfl, fun _ _ => rfl, fun _ _ => rfl, fun _ _ => rfl⟩
   · exact cross_of_sep (fun u => u.2) (fun _ _ => false) (fun x => by simp [cls2, xsum_false])
   · exact ⟨fun u => by cases u.2 <;> rfl, fun _ _ => rfl, fun p q => by cases q <;> rfl, fun _ _ => rfl⟩
-  · simp [ev, n]
+  · simp [ev]
   · intro h
     have := h (ev (Fin.succ 0))
     simp [ev] at this
@@ -473,11 +472,10 @@ theorem mutant_no_a {k : Nat} (t : Fin k) :
       (a a' : Fin k → Bool), Cross κ Φ₂ Φ ∧ IsogK Φ₂ Φ false a ∧ Cross κ' Φ₂' Φ' ∧ IsogK Φ₂' Φ' false a' ∧
       κ (zero (k + 2)) = κ' (zero (k + 2)) ∧ κ (ev 0) = κ' (ev 0) ∧ κ (ev (Fin.succ 0)) = κ' (ev (Fin.succ 0)) ∧
       ¬ ∀ x, κ x = κ' x := by
-  have n : Fin.succ (0 : Fin (k + 1)) ≠ 0 := succ_ne_zero' _
   refine ⟨fun _ => false, fun x => x t.succ.succ, fun u u' => (false ^^ false), fun u u' => (false ^^ false),
     fun s e e' => (false ^^ false), fun s e e' => ((if s = t then e else false) ^^ (if s = t then e' else false)),
     fun _ => false, fun s => decide (s = t), ?_, ?_, ?_, ?_, rfl, ?_, ?_, ?_⟩
-  · exact cross_of_sep (fun _ => false) (fun _ _ => false) (fun x => by simp [cls2, xsum_false])
+  · exact cross_of_sep (fun _ => false) (fun _ _ => false) (fun x => by simp [xsum_false])
   · exact ⟨fun _ => rfl, fun _ _ => rfl, fun _ _ => rfl, fun _ _ => rfl⟩
   · refine cross_of_sep (fun _ => false) (fun s e => if s = t then e else false) (fun x => ?_)
     rw [xsum_single k _ t]

@@ -36,6 +36,12 @@ theorem cons_eta {n : Nat} (x : Vec (n + 1)) : cons (x 0) (tail x) = x := by
 
 theorem vec_zero_eq {x y : Vec 0} : x = y := funext fun i => i.elim0
 
+theorem zero_cons (n : Nat) : zero (n + 1) = cons false (zero n) := by
+  funext j
+  match j with
+  | ⟨0, _⟩ => rfl
+  | ⟨j + 1, _⟩ => rfl
+
 theorem fin_cases {n : Nat} (i : Fin (n + 1)) : i = 0 ∨ ∃ j : Fin n, i = j.succ := by
   match i with
   | ⟨0, _⟩ => exact Or.inl rfl
