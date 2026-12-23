@@ -108,7 +108,7 @@ x_q \in \ell_q \iff u_q(x) = 0, \qquad x_q \in H^1_{\mathrm{ur}} \iff \lambda_q(
 
 The script checks at every inert $`q \le 200`$ and the five $`d`$ that the image of $`E^{(D)}(\mathbb Q_q)/2`$ for $`D = q`$ and $`q \eta`$ ($`\eta`$ a nonsquare mod $`q`$) is one line with $`\lambda_q = 1`$, $`\mu_q = m_q`$, and that the image for $`D = 1`$ and $`\eta`$ has $`\lambda_q = 0`$, $`\mu_q = 1`$.
 
-**Control.** With $`u_q = \mu_q`$ ($`m_q`$ dropped) the group $`\{u = 0\}`$ on $`S^T`$ has the wrong rank against `ellrank` at 31 of the 66 sets of $`k \le 2`$ primes at $`d = 11`$, and at the sets with $`m_q = 1`$ at the other $`d`$. The reciprocity sum of Step 5 does not see $`m_q`$: it is unchanged by $`u \mapsto u + c \lambda`$. So $`m_q`$ enters only through the line $`\ell_q`$, in the dimension and in the diagonal of $`C`$.
+**Control.** With $`u_q = \mu_q`$ ($`m_q`$ dropped) the group $`\{u = 0\}`$ on $`S^T`$ has the wrong rank against `ellrank` at 135 of the 276 sets of $`k \le 2`$ primes at $`d = 11`$, and at 65 to 139 sets per $`d`$ in the table below. The reciprocity sum of Step 5 does not see $`m_q`$: it is unchanged by $`u \mapsto u + c \lambda`$. So $`m_q`$ enters only through the line $`\ell_q`$, in the dimension and in the diagonal of $`C`$.
 
 ## Step 4: the comparison and the relaxed group
 
@@ -240,25 +240,200 @@ The proof rests on the local terms of 254 Step 4, checked by PARI in all classes
 
 [inert_261.py](../laws/inert_261.py), output [inert_261.txt](../results/inert_261.txt), run as `uv run --with numpy --with sympy --with cypari2 python laws/inert_261.py --step <step> [--d ...] [--k ...] [--Q ..] [--nsample ..] [--zonly] [--workers 4]`. Each block of the output file is headed by its command. Each step has a control (a mutant that must fail).
 
-<<STEPS_TABLE>>
+| step | what it checks | control (fails) |
+|---|---|---|
+| `arith` | $`L`$ has one real place, one prime over 2, $`d = \mathfrak P_1^2 \mathfrak P_2`$; class group of $`L`$ trivial, certified; $`\mathrm{Gal}(M/\mathbb Q) = S_3`$; every inert $`q`$ is $`\mathfrak q_1 \mathfrak q_2`$; $`W`$ has 3 nonzero classes; least $`p_1`$ in each class mod 8 | the primes split in $`K`$ are not $`\mathfrak q_1 \mathfrak q_2`$ |
+| `base` | $`a_\pm`$, $`\xi_E`$; $`\varphi_q(\xi_E) = 0 \iff P_E \in 2E(\mathbb F_q)`$ | the line at 2 for $`D = \pm 2, \pm 6, \pm 10`$; $`A_+ \ne A_-`$ |
+| `local` | the line $`\ell_q`$ in the coordinates $`(\lambda_q, \mu_q)`$, $`D = q, q\eta, 1, \eta`$, $`q \le 200`$; $`\{u = 0\}`$ against `ellrank` at the sets of $`k \le 2`$ primes | $`u = \mu`$ (no $`m_q`$) |
+| `compare` | $`\mathrm{Sel}_2(E^{(s n p_1)}) = A_s`$; $`q'`$, $`p_1`$, $`D q' \sim s n p_1`$; $`\dim S^T = a - v + k`$; $`a - v \le \dim \le a + k - 2v`$ and parity | $`s`$ reversed in $`E_0`$; $`p_1 \equiv q_1 \cdots q_k`$; $`\dim S^T = a + k`$ |
+| `recip` | (R) on pairs of a basis of $`S^T`$; $`\lambda(S^T) = Y`$; $`u(x_y + a) = u(x_y) + \varphi(a)`$; $`C(y,y) = 0`$ at every $`y \in Y`$ | the form with $`\lambda\lambda'`$ added |
+| `law` | $`G_{T,s}`$ as $`\ker u`$ on $`S^T`$, as $`a - v + k - \mathrm{rank}\,\mathcal M`$ and as $`\mathrm{corank}\, B`$, against `ellrank` at $`n = 1`$, $`n \ne 1`$ and $`D = +m`$; $`C`$ symmetric with zero diagonal; parity; (257), (258) | one entry of $`\mathcal M`$ flipped; diagonal set to 1; (258) on the first two primes |
+| `sign` | $`W_2 = A_+ + A_-`$; $`c^+ = c^-`$; law at $`D = \epsilon m`$ with $`s = \epsilon (-1)^k`$ against `ellrank` | $`A_+ \cap A_-`$; $`c^+(q,q')`$ against $`c^-(q,q'')`$; $`s`$ reversed |
+| `bsd` | Step 10 against PARI: $`L`$, $`L/\mathrm{bsd}`$, local terms, torsion, $`R`$, $`\sqrt{dm}\, L/\Omega = 2^{k+1}\, L/\mathrm{bsd}`$ | $`2^k`$ in place of $`2^{k+1}`$; the twists of rank 2 |
+| `stats` | the law against the model and Poonen–Rains; $`c`$ against random symmetric matrices | the null draws |
+| `stretch` | $`c`$ against features and residue classes; splitting of $`q'`$ in $`L(\sqrt{x^{(q)}})`$ | permuted labels |
 
-`ellrank([ellrankinit(E), F])` raised the PARI error at <<FALLBACKS>> twists of the `law` step, so `ellrank(F)` was not needed there. The `compare`, `local` and `sign` steps call `ellrank(F)` directly.
+`ellrank([ellrankinit(E), F])` raised the PARI error at 0 twists of the `law` step, so `ellrank(F)` was not needed there. The `compare`, `local` and `sign` steps call `ellrank(F)` directly.
 
 ## Results (data)
 
 ### Comparison with `ellrank`
 
-<<DATA_INTRO>>
+`ellrank` ($`r_2 + s`$) agrees with the law at all 49324 sets of the runs below, at all 144066 twists at $`n \ne 1`$ (three per set, $`n`$ a prime or a product of two primes of the cell below 400), and at all 14619 twists by $`D = +m`$ at the other parity: 0 failures at $`-m`$ and 0 at $`+m`$. The columns *flip*, *diagonal* and *(258) on 2 primes* count the sets at which the control prediction differs from `ellrank`: one entry of $`\mathcal M`$ flipped; the diagonal of $`C`$ set to 1; the law of (258) at the first two primes of the set. Each run is headed by its command; sets are all sets of primes $`q \le Q`$, or at most `--nsample` random ones, and `--zonly` keeps the primes with $`\varphi_q = 0`$.
 
-<<DATA_TABLES>>
+`--step law --k 1 2 3 4 5 6 --Q 100 --workers 3`
+
+| $`d`$ | $`k`$ | sets | twists at $`n \ne 1`$ | $`\dim \mathrm{Sel}_2`$: 0 / 2 / 4 / 6 | $`\max v`$ | $`\max \lvert\sigma\rvert`$ | flip | diagonal | (258) on 2 primes |
+|---|---|---|---|---|---|---|---|---|---|
+| 11 | 1 | 11 | 33 | 5 / 6 / 0 / 0 | 1 | 1 | 11 | 6 | n/a |
+| 11 | 2 | 55 | 162 | 34 / 21 / 0 / 0 | 0 | 1 | 55 | 55 | n/a |
+| 11 | 3 | 165 | 483 | 89 / 76 / 0 / 0 | 1 | 2 | 119 | 160 | 79 |
+| 11 | 4 | 330 | 973 | 164 / 166 / 0 / 0 | 0 | 1 | 200 | 253 | 164 |
+| 11 | 5 | 462 | 1356 | 238 / 223 / 1 / 0 | 1 | 2 | 334 | 346 | 239 |
+| 11 | 6 | 462 | 1356 | 222 / 240 / 0 / 0 | 0 | 1 | 281 | 346 | 242 |
+| 19 | 1 | 13 | 39 | 6 / 7 / 0 / 0 | 1 | 1 | 13 | 7 | n/a |
+| 19 | 2 | 78 | 231 | 43 / 35 / 0 / 0 | 0 | 1 | 78 | 78 | n/a |
+| 19 | 3 | 286 | 830 | 140 / 145 / 1 / 0 | 1 | 2 | 145 | 274 | 135 |
+| 19 | 4 | 715 | 2082 | 370 / 342 / 3 / 0 | 0 | 1 | 423 | 527 | 312 |
+| 19 | 5 | 1287 | 3760 | 669 / 614 / 4 / 0 | 1 | 2 | 707 | 912 | 613 |
+| 19 | 6 | 1500 | 4386 | 755 / 740 / 5 / 0 | 0 | 1 | 846 | 1082 | 736 |
+| 43 | 1 | 10 | 30 | 7 / 3 / 0 / 0 | 1 | 1 | 10 | 3 | n/a |
+| 43 | 2 | 45 | 134 | 26 / 19 / 0 / 0 | 2 | 2 | 33 | 19 | n/a |
+| 43 | 3 | 120 | 351 | 59 / 61 / 0 / 0 | 1 | 2 | 99 | 119 | 70 |
+| 43 | 4 | 210 | 620 | 119 / 91 / 0 / 0 | 2 | 3 | 149 | 208 | 99 |
+| 43 | 5 | 252 | 732 | 112 / 139 / 1 / 0 | 1 | 2 | 175 | 186 | 154 |
+| 43 | 6 | 210 | 616 | 106 / 104 / 0 / 0 | 2 | 3 | 137 | 154 | 103 |
+| 67 | 1 | 12 | 36 | 8 / 4 / 0 / 0 | 1 | 1 | 12 | 4 | n/a |
+| 67 | 2 | 66 | 193 | 36 / 30 / 0 / 0 | 0 | 1 | 66 | 66 | n/a |
+| 67 | 3 | 220 | 649 | 107 / 113 / 0 / 0 | 1 | 2 | 145 | 218 | 130 |
+| 67 | 4 | 495 | 1439 | 236 / 256 / 3 / 0 | 0 | 1 | 363 | 371 | 223 |
+| 67 | 5 | 792 | 2329 | 346 / 435 / 11 / 0 | 1 | 2 | 418 | 559 | 401 |
+| 67 | 6 | 924 | 2696 | 382 / 529 / 13 / 0 | 0 | 1 | 540 | 665 | 425 |
+| 163 | 1 | 16 | 47 | 10 / 6 / 0 / 0 | 1 | 1 | 16 | 6 | n/a |
+| 163 | 2 | 120 | 350 | 65 / 55 / 0 / 0 | 2 | 2 | 80 | 55 | n/a |
+| 163 | 3 | 560 | 1628 | 298 / 262 / 0 / 0 | 1 | 2 | 372 | 554 | 269 |
+| 163 | 4 | 1500 | 4357 | 731 / 759 / 10 / 0 | 2 | 3 | 1061 | 1472 | 753 |
+| 163 | 5 | 1500 | 4377 | 699 / 790 / 11 / 0 | 1 | 2 | 1008 | 1129 | 757 |
+| 163 | 6 | 1500 | 4379 | 667 / 811 / 22 / 0 | 2 | 3 | 913 | 1106 | 763 |
+
+`--step law --k 3 --Q 300 --nsample 2500 --workers 3`
+
+| $`d`$ | $`k`$ | sets | twists at $`n \ne 1`$ | $`\dim \mathrm{Sel}_2`$: 0 / 2 / 4 / 6 | $`\max v`$ | $`\max \lvert\sigma\rvert`$ | flip | diagonal | (258) on 2 primes |
+|---|---|---|---|---|---|---|---|---|---|
+| 11 | 3 | 2500 | 7322 | 1204 / 1279 / 17 / 0 | 1 | 2 | 1690 | 2435 | 1143 |
+| 19 | 3 | 2500 | 7300 | 1274 / 1216 / 10 / 0 | 1 | 2 | 1776 | 2466 | 1217 |
+| 43 | 3 | 2500 | 7344 | 1108 / 1355 / 37 / 0 | 1 | 2 | 1595 | 2371 | 1197 |
+| 67 | 3 | 2500 | 7306 | 1160 / 1334 / 6 / 0 | 1 | 2 | 1840 | 2455 | 1259 |
+| 163 | 3 | 2500 | 7265 | 1109 / 1352 / 39 / 0 | 1 | 2 | 1542 | 2389 | 1216 |
+
+`--step law --d 43 163 --k 2 --Q 1000 --nsample 4000 --workers 3`
+
+| $`d`$ | $`k`$ | sets | twists at $`n \ne 1`$ | $`\dim \mathrm{Sel}_2`$: 0 / 2 / 4 / 6 | $`\max v`$ | $`\max \lvert\sigma\rvert`$ | flip | diagonal | (258) on 2 primes |
+|---|---|---|---|---|---|---|---|---|---|
+| 43 | 2 | 3321 | 9728 | 1316 / 1923 / 82 / 0 | 2 | 2 | 2264 | 2005 | n/a |
+| 163 | 2 | 4000 | 11620 | 1646 / 2270 / 84 / 0 | 2 | 2 | 2788 | 2354 | n/a |
+
+`--step law --d 11 19 67 --k 3 5 --zonly --Q 400 --nsample 1500 --workers 3`
+
+| $`d`$ | $`k`$ | sets | twists at $`n \ne 1`$ | $`\dim \mathrm{Sel}_2`$: 0 / 2 / 4 / 6 | $`\max v`$ | $`\max \lvert\sigma\rvert`$ | flip | diagonal | (258) on 2 primes |
+|---|---|---|---|---|---|---|---|---|---|
+| 11 | 3 | 816 | 2404 | 0 / 730 / 86 / 0 | 0 | 1 | 410 | 542 | 526 |
+| 11 | 5 | 1500 | 4390 | 0 / 1293 / 206 / 1 | 0 | 1 | 656 | 987 | 966 |
+| 19 | 3 | 816 | 2377 | 0 / 738 / 78 / 0 | 0 | 1 | 410 | 531 | 530 |
+| 19 | 5 | 1500 | 4375 | 0 / 1331 / 169 / 0 | 0 | 1 | 633 | 990 | 944 |
+| 67 | 3 | 455 | 1338 | 0 / 411 / 44 / 0 | 0 | 1 | 243 | 308 | 282 |
+| 67 | 5 | 1500 | 4389 | 0 / 1288 / 211 / 1 | 0 | 1 | 614 | 1065 | 919 |
+
+`--step law --d 43 --k 3 4 5 --zonly --Q 1000 --nsample 1500 --workers 3`
+
+| $`d`$ | $`k`$ | sets | twists at $`n \ne 1`$ | $`\dim \mathrm{Sel}_2`$: 0 / 2 / 4 / 6 | $`\max v`$ | $`\max \lvert\sigma\rvert`$ | flip | diagonal | (258) on 2 primes |
+|---|---|---|---|---|---|---|---|---|---|
+| 43 | 3 | 1500 | 4395 | 0 / 1329 / 171 / 0 | 0 | 1 | 738 | 936 | 256 |
+| 43 | 4 | 1500 | 4400 | 0 / 662 / 822 / 16 | 0 | 1 | 948 | 1161 | 696 |
+| 43 | 5 | 1500 | 4392 | 0 / 1261 / 239 / 0 | 0 | 1 | 648 | 968 | 337 |
+
+`--step law --d 163 --k 3 4 5 --zonly --Q 1000 --nsample 1500 --workers 3`
+
+| $`d`$ | $`k`$ | sets | twists at $`n \ne 1`$ | $`\dim \mathrm{Sel}_2`$: 0 / 2 / 4 / 6 | $`\max v`$ | $`\max \lvert\sigma\rvert`$ | flip | diagonal | (258) on 2 primes |
+|---|---|---|---|---|---|---|---|---|---|
+| 163 | 3 | 1500 | 4356 | 0 / 1326 / 174 / 0 | 0 | 1 | 737 | 972 | 240 |
+| 163 | 4 | 1500 | 4364 | 0 / 699 / 790 / 11 | 0 | 1 | 991 | 1135 | 698 |
+| 163 | 5 | 1500 | 4347 | 0 / 1238 / 261 / 1 | 0 | 1 | 684 | 1006 | 353 |
+
+The other steps, counts per $`d`$ (all assert-checked; the controls fail where counted):
+
+| $`d`$ | `local`: primes $`q`$ / $`m_q = 1`$ / sets $`k \le 2`$ / control fails | `compare`: $`E_0`$ twists / sets / $`s`$ reversed fails / $`p_1`$ fails / $`S^T`$ fails | `recip`: sets / pairs / $`y`$ / control fails | `sign`: pairs of $`c`$ / twists $`\pm m`$ / control $`c^+(q,q'')`$ / $`s`$ reversed fails |
+|---|---|---|---|---|
+| 11 | 23 / 12 / 276 / 135 | 108 / 246 / 108 / 131 / 117 | 246 / 1230 / 2199 / 199 | 1260 / 280 / 610 of 1224 / 280 |
+| 19 | 24 / 12 / 300 / 139 | 108 / 253 / 108 / 133 / 117 | 253 / 1242 / 2223 / 189 | 1260 / 398 / 630 of 1224 / 398 |
+| 43 | 20 / 10 / 210 / 74 | 120 / 235 / 120 / 130 / 232 | 235 / 1238 / 1294 / 136 | 930 / 176 / 426 of 899 / 176 |
+| 67 | 20 / 11 / 210 / 107 | 108 / 252 / 108 / 132 / 127 | 252 / 1207 / 2168 / 193 | 930 / 438 / 416 of 899 / 438 |
+| 163 | 28 / 14 / 406 / 65 | 92 / 256 / 92 / 136 / 250 | 256 / 1296 / 1334 / 127 | 702 / 502 / 342 of 675 / 502 |
+
+At every run all asserts pass, with no failures at the twists and the controls failing at the counts shown.
 
 ### Rank 0 and the 2-part of BSD
 
-<<BSD_TABLE>>
+At every twist of rank 0 by the law, $`L(E^{(-m)}, 1) \ne 0`$, and the corollary of Step 10 holds against PARI: $`L/\mathrm{bsd}`$ is an odd integer (a square), the local terms are $`R = 1`$, $`c_2 = 1`$, $`c_d = 2`$, $`c_q = 2`$ at $`q \in T`$, $`c_p = 1`$ at $`p \mid n`$, there is no torsion, and $`\sqrt{dm}\, L/\Omega = 2^{k+1}\, L/\mathrm{bsd}`$ exactly, at 579 twists. At the 213 twists of rank 2 the quotient is never an odd integer. $`\Omega`$ is the real period of $`E`$ (`E.omega()[0]`, $`E(\mathbb R)`$ connected). The twists have $`m \le \min(10^5, 2.8 \cdot 10^6 / d)`$, where PARI's stack of 1.1 GB suffices for `ellL1`.
+
+| $`d`$ | $`k`$ | $`\dim \mathrm{Sel}_2`$ | twists | $`L \ne 0`$ | $`L/\mathrm{bsd}`$ odd integer | a square | largest $`m`$ | control |
+|---|---|---|---|---|---|---|---|---|
+| 11 | 1 | 0 | 14 | 14 | 14 | 14 | 70132 | $`2^k`$: fails at 14 of 14 |
+| 11 | 1 | 2 | 9 | 6 | 0 | 6 | 49403 | odd integer at 0 of 9 |
+| 11 | 2 | 0 | 52 | 52 | 52 | 52 | 94615 | $`2^k`$: fails at 52 of 52 |
+| 11 | 2 | 2 | 14 | 9 | 0 | 9 | 56068 | odd integer at 0 of 14 |
+| 11 | 3 | 0 | 33 | 33 | 33 | 33 | 98515 | $`2^k`$: fails at 33 of 33 |
+| 11 | 3 | 2 | 14 | 10 | 0 | 10 | 49623 | odd integer at 0 of 14 |
+| 11 | 4 | 0 | 2 | 2 | 2 | 2 | 97223 | $`2^k`$: fails at 2 of 2 |
+| 11 | 4 | 2 | 2 | 1 | 0 | 1 | 94367 | odd integer at 0 of 2 |
+| 19 | 1 | 0 | 15 | 15 | 15 | 15 | 20687 | $`2^k`$: fails at 15 of 15 |
+| 19 | 1 | 2 | 9 | 6 | 0 | 6 | 58724 | odd integer at 0 of 9 |
+| 19 | 2 | 0 | 52 | 52 | 52 | 52 | 89311 | $`2^k`$: fails at 52 of 52 |
+| 19 | 2 | 2 | 14 | 10 | 0 | 10 | 73927 | odd integer at 0 of 14 |
+| 19 | 3 | 0 | 45 | 45 | 45 | 45 | 96015 | $`2^k`$: fails at 45 of 45 |
+| 19 | 3 | 2 | 14 | 11 | 0 | 11 | 96276 | odd integer at 0 of 14 |
+| 19 | 4 | 0 | 2 | 2 | 2 | 2 | 95511 | $`2^k`$: fails at 2 of 2 |
+| 19 | 4 | 2 | 2 | 0 | 0 | 0 | 84747 | odd integer at 0 of 2 |
+| 43 | 1 | 0 | 10 | 10 | 10 | 10 | 54931 | $`2^k`$: fails at 10 of 10 |
+| 43 | 1 | 2 | 10 | 8 | 0 | 8 | 48199 | odd integer at 0 of 10 |
+| 43 | 2 | 0 | 52 | 52 | 52 | 52 | 56855 | $`2^k`$: fails at 52 of 52 |
+| 43 | 2 | 2 | 14 | 12 | 0 | 12 | 61451 | odd integer at 0 of 14 |
+| 43 | 3 | 0 | 45 | 45 | 45 | 45 | 62335 | $`2^k`$: fails at 45 of 45 |
+| 43 | 3 | 2 | 14 | 12 | 0 | 12 | 54327 | odd integer at 0 of 14 |
+| 43 | 4 | 0 | 10 | 10 | 10 | 10 | 64815 | $`2^k`$: fails at 10 of 10 |
+| 43 | 4 | 2 | 3 | 3 | 0 | 3 | 62715 | odd integer at 0 of 3 |
+| 67 | 1 | 0 | 13 | 13 | 13 | 13 | 25019 | $`2^k`$: fails at 13 of 13 |
+| 67 | 1 | 2 | 7 | 6 | 0 | 6 | 32399 | odd integer at 0 of 7 |
+| 67 | 2 | 0 | 52 | 52 | 52 | 52 | 40963 | $`2^k`$: fails at 52 of 52 |
+| 67 | 2 | 2 | 14 | 12 | 0 | 12 | 37271 | odd integer at 0 of 14 |
+| 67 | 3 | 0 | 52 | 52 | 52 | 52 | 38335 | $`2^k`$: fails at 52 of 52 |
+| 67 | 3 | 2 | 14 | 11 | 0 | 11 | 40467 | odd integer at 0 of 14 |
+| 67 | 4 | 0 | 6 | 6 | 6 | 6 | 34980 | $`2^k`$: fails at 6 of 6 |
+| 67 | 4 | 2 | 11 | 9 | 0 | 9 | 21255 | odd integer at 0 of 11 |
+| 163 | 1 | 0 | 15 | 15 | 15 | 15 | 8251 | $`2^k`$: fails at 15 of 15 |
+| 163 | 1 | 2 | 12 | 11 | 0 | 11 | 12319 | odd integer at 0 of 12 |
+| 163 | 2 | 0 | 52 | 52 | 52 | 52 | 17119 | $`2^k`$: fails at 52 of 52 |
+| 163 | 2 | 2 | 14 | 14 | 0 | 14 | 9844 | odd integer at 0 of 14 |
+| 163 | 3 | 0 | 52 | 52 | 52 | 52 | 16555 | $`2^k`$: fails at 52 of 52 |
+| 163 | 3 | 2 | 14 | 13 | 0 | 13 | 12324 | odd integer at 0 of 14 |
+| 163 | 4 | 0 | 5 | 5 | 5 | 5 | 10815 | $`2^k`$: fails at 5 of 5 |
+| 163 | 4 | 2 | 8 | 8 | 0 | 8 | 15295 | odd integer at 0 of 8 |
 
 ### Statistics and the symbol $`c`$
 
-<<STATS>>
+The model: $`\varphi_q`$ uniform in $`A_s^*`$, independent over $`q`$, and $`C`$ a uniform alternating matrix on $`Y`$. For $`a = 1`$ it is the corank of a uniform alternating $`(k+1) \times (k+1)`$ matrix (script assert), for $`a = 0`$ that of a uniform alternating $`k \times k`$ matrix. The entries are the fractions of sets of $`k`$ primes $`q \le 200`$ with each dimension, $`\pm`$ the jackknife error over the primes, and the model value in parentheses:
+
+| $`d`$ | $`k`$ | $`a`$ | sets | dim 0 (model) | dim 2 (model) | dim 4 (model) |
+|---|---|---|---|---|---|---|
+| 11 | 3 | 1 | 1771 | 0.479 ± 0.042 (0.438) | 0.516 ± 0.038 (0.547) | 0.005 ± 0.006 (0.016) |
+| 11 | 4 | 0 | 6000 | 0.475 ± 0.035 (0.438) | 0.517 ± 0.029 (0.547) | 0.008 ± 0.007 (0.016) |
+| 19 | 3 | 1 | 2024 | 0.472 ± 0.034 (0.438) | 0.523 ± 0.030 (0.547) | 0.005 ± 0.005 (0.016) |
+| 19 | 4 | 0 | 6000 | 0.457 ± 0.042 (0.438) | 0.533 ± 0.034 (0.547) | 0.011 ± 0.008 (0.016) |
+| 67 | 3 | 1 | 1140 | 0.470 ± 0.036 (0.438) | 0.529 ± 0.035 (0.547) | 0.001 ± 0.002 (0.016) |
+| 67 | 4 | 0 | 4845 | 0.451 ± 0.044 (0.438) | 0.538 ± 0.036 (0.547) | 0.011 ± 0.009 (0.016) |
+| 43 | 3 | 1 | 1140 | 0.431 ± 0.065 (0.438) | 0.552 ± 0.050 (0.547) | 0.018 ± 0.016 (0.016) |
+| 43 | 4 | 2 | 4845 | 0.458 ± 0.069 (0.410) | 0.526 ± 0.053 (0.566) | 0.017 ± 0.017 (0.024) |
+| 163 | 3 | 1 | 3276 | 0.485 ± 0.033 (0.438) | 0.509 ± 0.029 (0.547) | 0.006 ± 0.005 (0.016) |
+| 163 | 4 | 2 | 6000 | 0.465 ± 0.025 (0.410) | 0.526 ± 0.022 (0.566) | 0.009 ± 0.005 (0.024) |
+
+Poonen and Rains, Proposition 2.6(c): for $`Z`$ uniform among the maximal isotropic subspaces of a hyperbolic space of dimension $`2n`$ and $`W`$ fixed, $`\dim (Z \cap W)`$ is a sum of independent Bernoulli variables with $`\Pr(B_i = 1) = 1/(2^{i-1} + 1)`$. At $`k = 4`$ it gives $`0.474, 0.519, 0.007`$ for dimensions 0, 2, 4 against $`0.438, 0.547, 0.016`$ for a random alternating $`4 \times 4`$ matrix. They differ because for $`a = 0`$ the Lagrangian $`\Lambda`$ is transverse to $`\mathcal L_{\mathrm{ur}}`$ ($`v = 0`$). The fit is data, not proof: the isotropy used in Step 7 is for the bilinear form, and the independence of the $`\varphi_q`$ and of the entries of $`C`$ is not proved.
+
+The matrix $`c`$ on the primes with $`\varphi_q = 0`$ ($`q \le 600`$ for $`d = 11, 19, 67`$, $`q \le 1500`$ for 43 and 163): the density of $`c = 1`$ and the $`z`$-score of the fraction of $`k`$-subsets with the smallest corank, against 200 random symmetric matrices with zero diagonal:
+
+| $`d`$ | parity | $`\lvert Z \rvert`$ | density of $`c = 1`$ | $`z`$ of the corank-minimal fraction, $`k = 2, 3, 4`$ |
+|---|---|---|---|---|
+| 11 | even | 56 | 0.531 | +2.3, +2.6, +2.6 |
+| 11 | odd | 30 | 0.554 | +2.1, +1.9, +1.8 |
+| 19 | even | 54 | 0.508 | +0.5, +0.8, +0.8 |
+| 19 | odd | 28 | 0.508 | +0.3, +0.4, +0.4 |
+| 67 | even | 52 | 0.508 | +0.5, +0.6, +0.6 |
+| 67 | odd | 24 | 0.518 | +0.6, +0.4, +0.1 |
+| 43 | even | 31 | 0.492 | -0.2, -0.7, -0.8 |
+| 43 | odd | 61 | 0.501 | +0.1, +0.0, +0.0 |
+| 163 | even | 27 | 0.530 | +1.1, +1.1, +0.9 |
+| 163 | odd | 59 | 0.513 | +1.1, +1.1, +1.1 |
+
+$`c`$ has no closed form that the script finds: the best affine combination over $`\mathbb F_2`$ of 13 symmetric features agrees with $`c`$ no better than for permuted labels, and the classes of $`(q, q')`$ modulo $`4, 8, 24, d, 8d`$ are no purer than for permuted labels. The splitting of the degree-1 prime over $`q'`$ in $`L(\sqrt{x^{(q)}})`$ is $`c(q, q')`$ at all 120 tested pairs per $`d`$ and parity, which is the definition checked a second way.
 
 ## What the proof rests on
 

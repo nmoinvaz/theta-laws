@@ -63,6 +63,25 @@ def stats_tables():
     flush()
     return "\n".join(t1), "\n".join(t2)
 
+
+def other_table():
+    rows = {}
+    def add(d, key, val): rows.setdefault(int(d), {})[key] = val
+    for l in lines:
+        m = re.match(r"local, d = (\d+): at the (\d+) inert q ≤ (\d+),.*m_q = 1 at (\d+); the group.*at all (\d+) sets of k ≤ 2.*wrong rank at (\d+) of them", l)
+        if m: add(m[1], "local", f"{m[2]} / {m[4]} / {m[5]} / {m[6]}")
+        m = re.match(r"compare, d = (\d+): .* at (\d+) twists .* at (\d+) sets .*E₀ with s reversed has the wrong rank at (\d+) of (\d+); .* at (\d+) of the odd-k sets; dim S\^T = a \+ k fails at (\d+) of (\d+)", l)
+        if m: add(m[1], "compare", f"{m[2]} / {m[3]} / {m[4]} / {m[6]} / {m[7]}")
+        m = re.match(r"recip, d = (\d+): at (\d+) sets .* all (\d+) pairs .* at (\d+) \(y, a, q\), and C\(y, y\) = 0 at all (\d+) y .* at (\d+) of the", l)
+        if m: add(m[1], "recip", f"{m[2]} / {m[3]} / {m[5]} / {m[6]}")
+        m = re.match(r"sign, d = (\d+): .* at all (\d+) pairs of (\d+) primes .* at (\d+) twists, both signs, failures (\d+); controls: .* differ at (\d+) of (\d+) pairs; s reversed fails at (\d+) of (\d+)", l)
+        if m: add(m[1], "sign", f"{m[2]} / {m[4]} / {m[6]} of {m[7]} / {m[8]}")
+    out = ["| $`d`$ | `local`: primes $`q`$ / $`m_q = 1`$ / sets $`k \\le 2`$ / control fails | `compare`: $`E_0`$ twists / sets / $`s`$ reversed fails / $`p_1`$ fails / $`S^T`$ fails | `recip`: sets / pairs / $`y`$ / control fails | `sign`: pairs of $`c`$ / twists $`\\pm m`$ / control $`c^+(q,q'')`$ / $`s`$ reversed fails |", "|---|---|---|---|---|"]
+    for d in sorted(rows):
+        r = rows[d]
+        out.append(f"| {d} | {r['local']} | {r['compare']} | {r['recip']} | {r['sign']} |")
+    return "\n".join(out)
+
 def law_tables():
     out = []
     names = {}
@@ -79,7 +98,7 @@ if __name__ == "__main__":
     page = page.replace("<<STEPS_TABLE>>", fmt_steps())
     page = page.replace("<<FALLBACKS>>", str(tot["fb"]))
     page = page.replace("<<DATA_INTRO>>", f"`ellrank` ($`r_2 + s`$) agrees with the law at all {tot['sets']} sets of the runs below, at all {tot['twists']} twists at $`n \\ne 1`$ (three per set, $`n`$ a prime or a product of two primes of the cell below 400), and at all {tot['plus']} twists by $`D = +m`$ at the other parity: {tot['fail']} failures at $`-m`$ and {tot['plusfail']} at $`+m`$. The columns *flip*, *diagonal* and *(258) on 2 primes* count the sets at which the control prediction differs from `ellrank`: one entry of $`\\mathcal M`$ flipped; the diagonal of $`C`$ set to 1; the law of (258) at the first two primes of the set. Each run is headed by its command; sets are all sets of primes $`q \\le Q`$, or at most `--nsample` random ones, and `--zonly` keeps the primes with $`\\varphi_q = 0`$.")
-    page = page.replace("<<DATA_TABLES>>", law_tables())
+    page = page.replace("<<DATA_TABLES>>", law_tables() + "\n\nThe other steps, counts per $`d`$ (all assert-checked; the controls fail where counted):\n\n" + other_table() + "\n\nAt every run all asserts pass, with no failures at the twists and the controls failing at the counts shown.")
     page = page.replace("<<BSD_TABLE>>", f"At every twist of rank 0 by the law, $`L(E^{{(-m)}}, 1) \\ne 0`$, and the corollary of Step 10 holds against PARI: $`L/\\mathrm{{bsd}}`$ is an odd integer (a square), the local terms are $`R = 1`$, $`c_2 = 1`$, $`c_d = 2`$, $`c_q = 2`$ at $`q \\in T`$, $`c_p = 1`$ at $`p \\mid n`$, there is no torsion, and $`\\sqrt{{dm}}\\, L/\\Omega = 2^{{k+1}}\\, L/\\mathrm{{bsd}}`$ exactly, at {t0} twists. At the {t2} twists of rank 2 the quotient is never an odd integer. $`\\Omega`$ is the real period of $`E`$ (`E.omega()[0]`, $`E(\\mathbb R)`$ connected). The twists have $`m \\le \\min(10^5, 2.8 \\cdot 10^6 / d)`$, where PARI's stack of 1.1 GB suffices for `ellL1`.\n\n" + bt)
     page = page.replace("<<STATS>>", "The model: $`\\varphi_q`$ uniform in $`A_s^*`$, independent over $`q`$, and $`C`$ a uniform alternating matrix on $`Y`$. For $`a = 1`$ it is the corank of a uniform alternating $`(k+1) \\times (k+1)`$ matrix (script assert), for $`a = 0`$ that of a uniform alternating $`k \\times k`$ matrix. The entries are the fractions of sets of $`k`$ primes $`q \\le 200`$ with each dimension, $`\\pm`$ the jackknife error over the primes, and the model value in parentheses:\n\n" + s1 + "\n\nPoonen and Rains, Proposition 2.6(c): for $`Z`$ uniform among the maximal isotropic subspaces of a hyperbolic space of dimension $`2n`$ and $`W`$ fixed, $`\\dim (Z \\cap W)`$ is a sum of independent Bernoulli variables with $`\\Pr(B_i = 1) = 1/(2^{i-1} + 1)`$. At $`k = 4`$ it gives $`0.474, 0.519, 0.007`$ for dimensions 0, 2, 4 against $`0.438, 0.547, 0.016`$ for a random alternating $`4 \\times 4`$ matrix. They differ because for $`a = 0`$ the Lagrangian $`\\Lambda`$ is transverse to $`\\mathcal L_{\\mathrm{ur}}`$ ($`v = 0`$). The fit is data, not proof: the isotropy used in Step 7 is for the bilinear form, and the independence of the $`\\varphi_q`$ and of the entries of $`C`$ is not proved.\n\nThe matrix $`c`$ on the primes with $`\\varphi_q = 0`$ ($`q \\le 600`$ for $`d = 11, 19, 67`$, $`q \\le 1500`$ for 43 and 163): the density of $`c = 1`$ and the $`z`$-score of the fraction of $`k`$-subsets with the smallest corank, against 200 random symmetric matrices with zero diagonal:\n\n" + s2 + "\n\n$`c`$ has no closed form that the script finds: the best affine combination over $`\\mathbb F_2`$ of 13 symmetric features agrees with $`c`$ no better than for permuted labels, and the classes of $`(q, q')`$ modulo $`4, 8, 24, d, 8d`$ are no purer than for permuted labels. The splitting of the degree-1 prime over $`q'`$ in $`L(\\sqrt{x^{(q)}})`$ is $`c(q, q')`$ at all 120 tested pairs per $`d`$ and parity, which is the definition checked a second way.")
     open("work/out/inert-261-filled.md", "w").write(page)

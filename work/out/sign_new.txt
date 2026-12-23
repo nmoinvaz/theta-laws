@@ -1,0 +1,11 @@
+# python laws/inert_261.py --step sign --d 11 19 67 --Q 800
+sign, d = 11: W₂ = A₊ + A₋ (dimensions 1 = 1 + 0 − 0); c⁺ = c⁻ at all 1260 pairs of 36 primes q ≤ 800 with φ = 0 at both parities; dim Sel₂ of E^(ε m) is the law with s = ε(−1)^k at 280 twists, both signs, failures 0; controls: A₊ ∩ A₋ has dimension 0 ≠ 1; c⁺(q, q') and c⁻(q, q'') differ at 610 of 1224 pairs; s reversed fails at 280 of 280
+sign, d = 19: W₂ = A₊ + A₋ (dimensions 1 = 1 + 0 − 0); c⁺ = c⁻ at all 1260 pairs of 36 primes q ≤ 800 with φ = 0 at both parities; dim Sel₂ of E^(ε m) is the law with s = ε(−1)^k at 398 twists, both signs, failures 0; controls: A₊ ∩ A₋ has dimension 0 ≠ 1; c⁺(q, q') and c⁻(q, q'') differ at 630 of 1224 pairs; s reversed fails at 398 of 398
+sign, d = 67: W₂ = A₊ + A₋ (dimensions 1 = 1 + 0 − 0); c⁺ = c⁻ at all 930 pairs of 31 primes q ≤ 800 with φ = 0 at both parities; dim Sel₂ of E^(ε m) is the law with s = ε(−1)^k at 438 twists, both signs, failures 0; controls: A₊ ∩ A₋ has dimension 0 ≠ 1; c⁺(q, q') and c⁻(q, q'') differ at 416 of 899 pairs; s reversed fails at 438 of 438
+total 29 s
+
+# python laws/inert_261.py --step sign --d 43 163 --Q 1500
+sign, d = 43: W₂ = A₊ + A₋ (dimensions 2 = 1 + 2 − 1); c⁺ = c⁻ at all 930 pairs of 31 primes q ≤ 1500 with φ = 0 at both parities; dim Sel₂ of E^(ε m) is the law with s = ε(−1)^k at 176 twists, both signs, failures 0; controls: A₊ ∩ A₋ has dimension 1 ≠ 2; c⁺(q, q') and c⁻(q, q'') differ at 426 of 899 pairs; s reversed fails at 176 of 176
+sign, d = 163: W₂ = A₊ + A₋ (dimensions 2 = 1 + 2 − 1); c⁺ = c⁻ at all 702 pairs of 27 primes q ≤ 1500 with φ = 0 at both parities; dim Sel₂ of E^(ε m) is the law with s = ε(−1)^k at 502 twists, both signs, failures 0; controls: A₊ ∩ A₋ has dimension 1 ≠ 2; c⁺(q, q') and c⁻(q, q'') differ at 342 of 675 pairs; s reversed fails at 502 of 502
+total 24 s
+

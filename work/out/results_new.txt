@@ -301,3 +301,200 @@ d = 43 done, 465 s
 total 465 s
 
 # python laws/inert_261.py --step law --d 163 --k 3 4 5 --zonly --Q 1000 --nsample 1500 --workers 3
+check, d = 163, k = 3: 1500 sets of primes q ≤ 1000, φ_q = 0 at each prime, parity odd: law = kernel on S^T = r₂ + s at all but 0; (v, dimension): [((0, 2), 1326), ((0, 4), 174)]; classes x_σ used have |σ| ≤ 1; the corank of the alternating matrix (0 Φ; Φᵀ C) of size a + k is the dimension at all of them; 4356 twists by n ≠ 1 (n a prime or a product of two primes of the cell), failures 0; ellrank fallbacks 0
+both signs, d = 163, k = 3: the twists by D = +m (m or 4m, D fundamental) of 400 of these sets have the dimension of the law at the other parity (−s): failures 0
+controls, d = 163, k = 3, failures of 1500 sets: one entry of M flipped 737, diagonal set to 1 972, (258) applied to the first two primes 240
+check, d = 163, k = 4: 1500 sets of primes q ≤ 1000, φ_q = 0 at each prime, parity even: law = kernel on S^T = r₂ + s at all but 0; (v, dimension): [((0, 2), 699), ((0, 4), 790), ((0, 6), 11)]; classes x_σ used have |σ| ≤ 1; the corank of the alternating matrix (0 Φ; Φᵀ C) of size a + k is the dimension at all of them; 4364 twists by n ≠ 1 (n a prime or a product of two primes of the cell), failures 0; ellrank fallbacks 0
+both signs, d = 163, k = 4: the twists by D = +m (m or 4m, D fundamental) of 400 of these sets have the dimension of the law at the other parity (−s): failures 0
+controls, d = 163, k = 4, failures of 1500 sets: one entry of M flipped 991, diagonal set to 1 1135, (258) applied to the first two primes 698
+check, d = 163, k = 5: 1500 sets of primes q ≤ 1000, φ_q = 0 at each prime, parity odd: law = kernel on S^T = r₂ + s at all but 0; (v, dimension): [((0, 2), 1238), ((0, 4), 261), ((0, 6), 1)]; classes x_σ used have |σ| ≤ 1; the corank of the alternating matrix (0 Φ; Φᵀ C) of size a + k is the dimension at all of them; 4347 twists by n ≠ 1 (n a prime or a product of two primes of the cell), failures 0; ellrank fallbacks 0
+both signs, d = 163, k = 5: the twists by D = +m (m or 4m, D fundamental) of 400 of these sets have the dimension of the law at the other parity (−s): failures 0
+controls, d = 163, k = 5, failures of 1500 sets: one entry of M flipped 684, diagonal set to 1 1006, (258) applied to the first two primes 353
+d = 163 done, 473 s
+total 473 s
+
+# python laws/inert_261.py --step stats --d 11 --Q 600 --k 3 4 --nsample 6000
+stats PR, k = 3: Poonen–Rains Prop. 2.6(c) finite law of dim(Z ∩ W), conditioned on parity 1: 1: 0.9333, 3: 0.0667; random alternating matrix, corank: 1: 0.8750, 3: 0.1250
+stats PR, k = 4: Poonen–Rains Prop. 2.6(c) finite law of dim(Z ∩ W), conditioned on parity 0: 0: 0.4741, 2: 0.5185, 4: 0.0074; random alternating matrix, corank: 0: 0.4375, 2: 0.5469, 4: 0.0156
+stats PR, limit k → ∞, parity 0 (Prop. 2.6(f) conditioned): 0: 0.4194, 2: 0.5592, 4: 0.0213, 6: 0.0000
+stats PR, limit k → ∞, parity 1 (Prop. 2.6(f) conditioned): 1: 0.8388, 3: 0.1598, 5: 0.0014
+stats, d = 11: pool of 56 inert q ≤ 600
+stats, d = 11, k = 3, a = 1: 1771 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.479 ± 0.042 (model 0.438); 2: 0.516 ± 0.038 (model 0.547); 4: 0.005 ± 0.006 (model 0.016); dimension 4 needs φ = 0 at all three primes and C = 0: 9 of the 23 primes have φ_q(ξ_E) = 0, C(9, 3) / 8 = 10.5 sets expected, 9 observed
+stats, d = 11, k = 4, a = 0: 6000 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.475 ± 0.035 (model 0.438); 2: 0.517 ± 0.029 (model 0.547); 4: 0.008 ± 0.007 (model 0.016)
+stats c, d = 11, parity even: |Z| = 56 primes q ≤ 593, c symmetric, density of c = 1 0.531
+stats c, d = 11, k = 2, 1540 subsets: corank 0: 0.531 (alt. 0.500, null 0.500 ± 0.014, z = +2.3); corank 2: 0.469 (alt. 0.500, null 0.500 ± 0.014, z = -2.3)
+stats c, d = 11, k = 3, 27720 subsets: corank 1: 0.899 (alt. 0.875, null 0.875 ± 0.009, z = +2.6); corank 3: 0.101 (alt. 0.125, null 0.125 ± 0.009, z = -2.6)
+stats c, d = 11, k = 4, 367290 subsets: corank 0: 0.464 (alt. 0.438, null 0.437 ± 0.010, z = +2.6); corank 2: 0.527 (alt. 0.547, null 0.547 ± 0.008, z = -2.6); corank 4: 0.010 (alt. 0.016, null 0.016 ± 0.003, z = -2.3)
+stats c, d = 11, parity odd: |Z| = 30 primes q ≤ 593, c symmetric, density of c = 1 0.554
+stats c, d = 11, k = 2, 435 subsets: corank 0: 0.554 (alt. 0.500, null 0.500 ± 0.026, z = +2.1); corank 2: 0.446 (alt. 0.500, null 0.500 ± 0.026, z = -2.1)
+stats c, d = 11, k = 3, 4060 subsets: corank 1: 0.912 (alt. 0.875, null 0.877 ± 0.018, z = +1.9); corank 3: 0.088 (alt. 0.125, null 0.123 ± 0.018, z = -1.9)
+stats c, d = 11, k = 4, 27405 subsets: corank 0: 0.476 (alt. 0.438, null 0.440 ± 0.019, z = +1.8); corank 2: 0.517 (alt. 0.547, null 0.545 ± 0.015, z = -1.9); corank 4: 0.007 (alt. 0.016, null 0.015 ± 0.005, z = -1.6)
+total 53 s
+
+# python laws/inert_261.py --step stats --d 19 --Q 600 --k 3 4 --nsample 6000
+stats PR, k = 3: Poonen–Rains Prop. 2.6(c) finite law of dim(Z ∩ W), conditioned on parity 1: 1: 0.9333, 3: 0.0667; random alternating matrix, corank: 1: 0.8750, 3: 0.1250
+stats PR, k = 4: Poonen–Rains Prop. 2.6(c) finite law of dim(Z ∩ W), conditioned on parity 0: 0: 0.4741, 2: 0.5185, 4: 0.0074; random alternating matrix, corank: 0: 0.4375, 2: 0.5469, 4: 0.0156
+stats PR, limit k → ∞, parity 0 (Prop. 2.6(f) conditioned): 0: 0.4194, 2: 0.5592, 4: 0.0213, 6: 0.0000
+stats PR, limit k → ∞, parity 1 (Prop. 2.6(f) conditioned): 1: 0.8388, 3: 0.1598, 5: 0.0014
+stats, d = 19: pool of 54 inert q ≤ 600
+stats, d = 19, k = 3, a = 1: 2024 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.472 ± 0.034 (model 0.438); 2: 0.523 ± 0.030 (model 0.547); 4: 0.005 ± 0.005 (model 0.016); dimension 4 needs φ = 0 at all three primes and C = 0: 9 of the 24 primes have φ_q(ξ_E) = 0, C(9, 3) / 8 = 10.5 sets expected, 10 observed
+stats, d = 19, k = 4, a = 0: 6000 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.457 ± 0.042 (model 0.438); 2: 0.533 ± 0.034 (model 0.547); 4: 0.011 ± 0.008 (model 0.016)
+stats c, d = 19, parity even: |Z| = 54 primes q ≤ 599, c symmetric, density of c = 1 0.508
+stats c, d = 19, k = 2, 1431 subsets: corank 0: 0.508 (alt. 0.500, null 0.500 ± 0.014, z = +0.5); corank 2: 0.492 (alt. 0.500, null 0.500 ± 0.014, z = -0.5)
+stats c, d = 19, k = 3, 24804 subsets: corank 1: 0.883 (alt. 0.875, null 0.875 ± 0.010, z = +0.8); corank 3: 0.117 (alt. 0.125, null 0.125 ± 0.010, z = -0.8)
+stats c, d = 19, k = 4, 316251 subsets: corank 0: 0.447 (alt. 0.438, null 0.437 ± 0.011, z = +0.8); corank 2: 0.540 (alt. 0.547, null 0.547 ± 0.008, z = -0.8); corank 4: 0.013 (alt. 0.016, null 0.016 ± 0.003, z = -0.9)
+stats c, d = 19, parity odd: |Z| = 28 primes q ≤ 599, c symmetric, density of c = 1 0.508
+stats c, d = 19, k = 2, 378 subsets: corank 0: 0.508 (alt. 0.500, null 0.501 ± 0.027, z = +0.3); corank 2: 0.492 (alt. 0.500, null 0.499 ± 0.027, z = -0.3)
+stats c, d = 19, k = 3, 3276 subsets: corank 1: 0.882 (alt. 0.875, null 0.875 ± 0.020, z = +0.4); corank 3: 0.118 (alt. 0.125, null 0.125 ± 0.020, z = -0.4)
+stats c, d = 19, k = 4, 20475 subsets: corank 0: 0.446 (alt. 0.438, null 0.437 ± 0.023, z = +0.4); corank 2: 0.541 (alt. 0.547, null 0.547 ± 0.017, z = -0.4); corank 4: 0.013 (alt. 0.016, null 0.016 ± 0.006, z = -0.5)
+total 46 s
+
+# python laws/inert_261.py --step stats --d 67 --Q 600 --k 3 4 --nsample 6000
+stats PR, k = 3: Poonen–Rains Prop. 2.6(c) finite law of dim(Z ∩ W), conditioned on parity 1: 1: 0.9333, 3: 0.0667; random alternating matrix, corank: 1: 0.8750, 3: 0.1250
+stats PR, k = 4: Poonen–Rains Prop. 2.6(c) finite law of dim(Z ∩ W), conditioned on parity 0: 0: 0.4741, 2: 0.5185, 4: 0.0074; random alternating matrix, corank: 0: 0.4375, 2: 0.5469, 4: 0.0156
+stats PR, limit k → ∞, parity 0 (Prop. 2.6(f) conditioned): 0: 0.4194, 2: 0.5592, 4: 0.0213, 6: 0.0000
+stats PR, limit k → ∞, parity 1 (Prop. 2.6(f) conditioned): 1: 0.8388, 3: 0.1598, 5: 0.0014
+stats, d = 67: pool of 52 inert q ≤ 600
+stats, d = 67, k = 3, a = 1: 1140 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.470 ± 0.036 (model 0.438); 2: 0.529 ± 0.035 (model 0.547); 4: 0.001 ± 0.002 (model 0.016); dimension 4 needs φ = 0 at all three primes and C = 0: 7 of the 20 primes have φ_q(ξ_E) = 0, C(7, 3) / 8 = 4.4 sets expected, 1 observed
+stats, d = 67, k = 4, a = 0: 4845 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.451 ± 0.044 (model 0.438); 2: 0.538 ± 0.036 (model 0.547); 4: 0.011 ± 0.009 (model 0.016)
+stats c, d = 67, parity even: |Z| = 52 primes q ≤ 599, c symmetric, density of c = 1 0.508
+stats c, d = 67, k = 2, 1326 subsets: corank 0: 0.508 (alt. 0.500, null 0.501 ± 0.014, z = +0.5); corank 2: 0.492 (alt. 0.500, null 0.499 ± 0.014, z = -0.5)
+stats c, d = 67, k = 3, 22100 subsets: corank 1: 0.882 (alt. 0.875, null 0.875 ± 0.011, z = +0.6); corank 3: 0.118 (alt. 0.125, null 0.125 ± 0.011, z = -0.6)
+stats c, d = 67, k = 4, 270725 subsets: corank 0: 0.445 (alt. 0.438, null 0.438 ± 0.011, z = +0.6); corank 2: 0.541 (alt. 0.547, null 0.547 ± 0.009, z = -0.6); corank 4: 0.014 (alt. 0.016, null 0.016 ± 0.003, z = -0.6)
+stats c, d = 67, parity odd: |Z| = 24 primes q ≤ 599, c symmetric, density of c = 1 0.518
+stats c, d = 67, k = 2, 276 subsets: corank 0: 0.518 (alt. 0.500, null 0.498 ± 0.033, z = +0.6); corank 2: 0.482 (alt. 0.500, null 0.502 ± 0.033, z = -0.6)
+stats c, d = 67, k = 3, 2024 subsets: corank 1: 0.885 (alt. 0.875, null 0.877 ± 0.023, z = +0.4); corank 3: 0.115 (alt. 0.125, null 0.123 ± 0.023, z = -0.4)
+stats c, d = 67, k = 4, 10626 subsets: corank 0: 0.443 (alt. 0.438, null 0.441 ± 0.025, z = +0.1); corank 2: 0.544 (alt. 0.547, null 0.544 ± 0.019, z = -0.0); corank 4: 0.013 (alt. 0.016, null 0.015 ± 0.006, z = -0.2)
+total 37 s
+
+# python laws/inert_261.py --step stats --d 43 --Q 1500 --k 3 4 --nsample 6000
+stats PR, k = 3: Poonen–Rains Prop. 2.6(c) finite law of dim(Z ∩ W), conditioned on parity 1: 1: 0.9333, 3: 0.0667; random alternating matrix, corank: 1: 0.8750, 3: 0.1250
+stats PR, k = 4: Poonen–Rains Prop. 2.6(c) finite law of dim(Z ∩ W), conditioned on parity 0: 0: 0.4741, 2: 0.5185, 4: 0.0074; random alternating matrix, corank: 0: 0.4375, 2: 0.5469, 4: 0.0156
+stats PR, limit k → ∞, parity 0 (Prop. 2.6(f) conditioned): 0: 0.4194, 2: 0.5592, 4: 0.0213, 6: 0.0000
+stats PR, limit k → ∞, parity 1 (Prop. 2.6(f) conditioned): 1: 0.8388, 3: 0.1598, 5: 0.0014
+stats, d = 43: pool of 125 inert q ≤ 1500
+stats, d = 43, k = 3, a = 1: 1140 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.431 ± 0.065 (model 0.438); 2: 0.552 ± 0.050 (model 0.547); 4: 0.018 ± 0.016 (model 0.016); dimension 4 needs φ = 0 at all three primes and C = 0: 10 of the 20 primes have φ_q(ξ_E) = 0, C(10, 3) / 8 = 15.0 sets expected, 20 observed
+stats, d = 43, k = 4, a = 2: 4845 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.458 ± 0.069 (model 0.410); 2: 0.526 ± 0.053 (model 0.566); 4: 0.017 ± 0.017 (model 0.024); 6: 0.000 ± 0.000 (model 0.000)
+stats c, d = 43, parity even: |Z| = 31 primes q ≤ 1499, c symmetric, density of c = 1 0.492
+stats c, d = 43, k = 2, 465 subsets: corank 0: 0.492 (alt. 0.500, null 0.497 ± 0.025, z = -0.2); corank 2: 0.508 (alt. 0.500, null 0.503 ± 0.025, z = +0.2)
+stats c, d = 43, k = 3, 4495 subsets: corank 1: 0.865 (alt. 0.875, null 0.877 ± 0.017, z = -0.7); corank 3: 0.135 (alt. 0.125, null 0.123 ± 0.017, z = +0.7)
+stats c, d = 43, k = 4, 31465 subsets: corank 0: 0.424 (alt. 0.438, null 0.439 ± 0.018, z = -0.8); corank 2: 0.557 (alt. 0.547, null 0.546 ± 0.014, z = +0.8); corank 4: 0.019 (alt. 0.016, null 0.015 ± 0.004, z = +0.7)
+stats c, d = 43, parity odd: |Z| = 61 primes q ≤ 1499, c symmetric, density of c = 1 0.501
+stats c, d = 43, k = 2, 1830 subsets: corank 0: 0.501 (alt. 0.500, null 0.500 ± 0.011, z = +0.1); corank 2: 0.499 (alt. 0.500, null 0.500 ± 0.011, z = -0.1)
+stats c, d = 43, k = 3, 35990 subsets: corank 1: 0.875 (alt. 0.875, null 0.874 ± 0.009, z = +0.0); corank 3: 0.125 (alt. 0.125, null 0.126 ± 0.009, z = -0.0)
+stats c, d = 43, k = 4, 521855 subsets: corank 0: 0.437 (alt. 0.438, null 0.437 ± 0.011, z = +0.0); corank 2: 0.547 (alt. 0.547, null 0.547 ± 0.008, z = +0.0); corank 4: 0.016 (alt. 0.016, null 0.016 ± 0.003, z = -0.1)
+total 75 s
+
+# python laws/inert_261.py --step stats --d 163 --Q 1500 --k 3 4 --nsample 6000
+stats PR, k = 3: Poonen–Rains Prop. 2.6(c) finite law of dim(Z ∩ W), conditioned on parity 1: 1: 0.9333, 3: 0.0667; random alternating matrix, corank: 1: 0.8750, 3: 0.1250
+stats PR, k = 4: Poonen–Rains Prop. 2.6(c) finite law of dim(Z ∩ W), conditioned on parity 0: 0: 0.4741, 2: 0.5185, 4: 0.0074; random alternating matrix, corank: 0: 0.4375, 2: 0.5469, 4: 0.0156
+stats PR, limit k → ∞, parity 0 (Prop. 2.6(f) conditioned): 0: 0.4194, 2: 0.5592, 4: 0.0213, 6: 0.0000
+stats PR, limit k → ∞, parity 1 (Prop. 2.6(f) conditioned): 1: 0.8388, 3: 0.1598, 5: 0.0014
+stats, d = 163: pool of 123 inert q ≤ 1500
+stats, d = 163, k = 3, a = 1: 3276 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.485 ± 0.033 (model 0.438); 2: 0.509 ± 0.029 (model 0.547); 4: 0.006 ± 0.005 (model 0.016); dimension 4 needs φ = 0 at all three primes and C = 0: 13 of the 28 primes have φ_q(ξ_E) = 0, C(13, 3) / 8 = 35.8 sets expected, 19 observed
+stats, d = 163, k = 4, a = 2: 6000 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.465 ± 0.025 (model 0.410); 2: 0.526 ± 0.022 (model 0.566); 4: 0.009 ± 0.005 (model 0.024); 6: 0.000 ± 0.000 (model 0.000)
+stats c, d = 163, parity even: |Z| = 27 primes q ≤ 1499, c symmetric, density of c = 1 0.530
+stats c, d = 163, k = 2, 351 subsets: corank 0: 0.530 (alt. 0.500, null 0.499 ± 0.028, z = +1.1); corank 2: 0.470 (alt. 0.500, null 0.501 ± 0.028, z = -1.1)
+stats c, d = 163, k = 3, 2925 subsets: corank 1: 0.897 (alt. 0.875, null 0.876 ± 0.019, z = +1.1); corank 3: 0.103 (alt. 0.125, null 0.124 ± 0.019, z = -1.1)
+stats c, d = 163, k = 4, 17550 subsets: corank 0: 0.458 (alt. 0.438, null 0.439 ± 0.022, z = +0.9); corank 2: 0.532 (alt. 0.547, null 0.546 ± 0.017, z = -0.8); corank 4: 0.010 (alt. 0.016, null 0.015 ± 0.005, z = -1.0)
+stats c, d = 163, parity odd: |Z| = 59 primes q ≤ 1499, c symmetric, density of c = 1 0.513
+stats c, d = 163, k = 2, 1711 subsets: corank 0: 0.513 (alt. 0.500, null 0.500 ± 0.012, z = +1.1); corank 2: 0.487 (alt. 0.500, null 0.500 ± 0.012, z = -1.1)
+stats c, d = 163, k = 3, 32509 subsets: corank 1: 0.884 (alt. 0.875, null 0.874 ± 0.009, z = +1.1); corank 3: 0.116 (alt. 0.125, null 0.126 ± 0.009, z = -1.1)
+stats c, d = 163, k = 4, 455126 subsets: corank 0: 0.446 (alt. 0.438, null 0.436 ± 0.009, z = +1.1); corank 2: 0.540 (alt. 0.547, null 0.548 ± 0.007, z = -1.1); corank 4: 0.014 (alt. 0.016, null 0.016 ± 0.002, z = -1.0)
+total 67 s
+
+# python laws/inert_261.py --step stretch --d 11 --Q 800
+stretch, d = 11: the classes of W with the condition at 2 only have dimension 1, the dimension of A_+ + A_- (1 and 0)
+stretch, d = 11, parity even: the degree-1 prime over q' splits in the sextic L(√x^(q)) exactly where c(q, q') = 0, at 120 pairs of Z, exceptions 0
+stretch, d = 11, parity even: 2346 pairs of Z, c = 1 at 0.521; best F₂-combination of 13 symmetric features agrees at 0.534 (["(2/q)·(2/q)'", "(3/q)+(3/q)'", "(3/q)·(3/q)'", "(5/q)+(5/q)'", "g+g'", "g·g'"]), permuted labels 0.537 ± 0.003; best single features (3/q)+(3/q)' 0.517, (5/q)·(5/q)' 0.512, (2/q)·(2/q)' 0.512
+stretch, d = 11, parity even: classes of (q, q') mod 4: 3 classes, purity 0.521, permuted 0.522 ± 0.002, z = -0.4
+stretch, d = 11, parity even: classes of (q, q') mod 8: 10 classes, purity 0.525, permuted 0.529 ± 0.005, z = -0.9
+stretch, d = 11, parity even: classes of (q, q') mod 24: 36 classes, purity 0.539, permuted 0.551 ± 0.006, z = -2.0
+stretch, d = 11, parity even: classes of (q, q') mod 11: 15 classes, purity 0.530, permuted 0.535 ± 0.006, z = -0.8
+stretch, d = 11, parity even: classes of (q, q') mod 88: 210 classes, purity 0.611, permuted 0.615 ± 0.007, z = -0.7
+stretch, d = 11, parity odd: the degree-1 prime over q' splits in the sextic L(√x^(q)) exactly where c(q, q') = 0, at 120 pairs of Z, exceptions 0
+stretch, d = 11: c at parity odd and parity even on the 630 pairs of primes q, q' ≤ 800 with φ = 0 at both parities: equal at 630
+stretch, d = 11, parity odd: 630 pairs of Z, c = 1 at 0.538; best F₂-combination of 13 symmetric features agrees at 0.556 (["(q*/q')", "m+m'", "(2/q)+(2/q)'", "(5/q)+(5/q)'"]), permuted labels 0.562 ± 0.007; best single features (5/q)·(5/q)' 0.543, g+g' 0.538, g·g' 0.538
+stretch, d = 11, parity odd: classes of (q, q') mod 4: 3 classes, purity 0.538, permuted 0.540 ± 0.004, z = -0.4
+stretch, d = 11, parity odd: classes of (q, q') mod 8: 10 classes, purity 0.543, permuted 0.556 ± 0.010, z = -1.3
+stretch, d = 11, parity odd: classes of (q, q') mod 24: 36 classes, purity 0.597, permuted 0.597 ± 0.011, z = +0.0
+stretch, d = 11, parity odd: classes of (q, q') mod 11: 15 classes, purity 0.554, permuted 0.566 ± 0.010, z = -1.2
+stretch, d = 11, parity odd: classes of (q, q') mod 88: 183 classes, purity 0.690, permuted 0.707 ± 0.012, z = -1.3
+total 9 s
+
+# python laws/inert_261.py --step stretch --d 19 --Q 800
+stretch, d = 19: the classes of W with the condition at 2 only have dimension 1, the dimension of A_+ + A_- (1 and 0)
+stretch, d = 19, parity even: the degree-1 prime over q' splits in the sextic L(√x^(q)) exactly where c(q, q') = 0, at 120 pairs of Z, exceptions 0
+stretch, d = 19, parity even: 2211 pairs of Z, c = 1 at 0.509; best F₂-combination of 13 symmetric features agrees at 0.538 (["m+m'", "m·m'", "(2/q)+(2/q)'", "(3/q)+(3/q)'", "(3/q)·(3/q)'", "(5/q)+(5/q)'", "(5/q)·(5/q)'", "g+g'"]), permuted labels 0.537 ± 0.003; best single features g+g' 0.517, m+m' 0.512, q%4+q%4' 0.512
+stretch, d = 19, parity even: classes of (q, q') mod 4: 3 classes, purity 0.512, permuted 0.514 ± 0.005, z = -0.3
+stretch, d = 19, parity even: classes of (q, q') mod 8: 10 classes, purity 0.530, permuted 0.526 ± 0.006, z = +0.6
+stretch, d = 19, parity even: classes of (q, q') mod 24: 44 classes, purity 0.555, permuted 0.555 ± 0.007, z = -0.0
+stretch, d = 19, parity even: classes of (q, q') mod 19: 45 classes, purity 0.552, permuted 0.555 ± 0.006, z = -0.5
+stretch, d = 19, parity even: classes of (q, q') mod 152: 623 classes, purity 0.699, permuted 0.696 ± 0.007, z = +0.4
+stretch, d = 19, parity odd: the degree-1 prime over q' splits in the sextic L(√x^(q)) exactly where c(q, q') = 0, at 120 pairs of Z, exceptions 0
+stretch, d = 19: c at parity odd and parity even on the 630 pairs of primes q, q' ≤ 800 with φ = 0 at both parities: equal at 630
+stretch, d = 19, parity odd: 630 pairs of Z, c = 1 at 0.503; best F₂-combination of 13 symmetric features agrees at 0.556 (["m+m'", "(2/q)·(2/q)'"]), permuted labels 0.561 ± 0.008; best single features m+m' 0.537, q%4+q%4' 0.537, q%4·q%4' 0.524
+stretch, d = 19, parity odd: classes of (q, q') mod 4: 3 classes, purity 0.537, permuted 0.522 ± 0.012, z = +1.3
+stretch, d = 19, parity odd: classes of (q, q') mod 8: 10 classes, purity 0.562, permuted 0.545 ± 0.012, z = +1.4
+stretch, d = 19, parity odd: classes of (q, q') mod 24: 36 classes, purity 0.614, permuted 0.588 ± 0.012, z = +2.2
+stretch, d = 19, parity odd: classes of (q, q') mod 19: 45 classes, purity 0.583, permuted 0.602 ± 0.012, z = -1.7
+stretch, d = 19, parity odd: classes of (q, q') mod 152: 334 classes, purity 0.783, permuted 0.788 ± 0.012, z = -0.4
+total 8 s
+
+# python laws/inert_261.py --step stretch --d 67 --Q 800
+stretch, d = 67: the classes of W with the condition at 2 only have dimension 1, the dimension of A_+ + A_- (1 and 0)
+stretch, d = 67, parity even: the degree-1 prime over q' splits in the sextic L(√x^(q)) exactly where c(q, q') = 0, at 120 pairs of Z, exceptions 0
+stretch, d = 67, parity even: 2211 pairs of Z, c = 1 at 0.500; best F₂-combination of 13 symmetric features agrees at 0.539 (["m+m'", "m·m'", "(2/q)+(2/q)'", "(2/q)·(2/q)'", "(3/q)+(3/q)'", "(5/q)+(5/q)'", "(5/q)·(5/q)'", "g·g'"]), permuted labels 0.538 ± 0.004; best single features (5/q)+(5/q)' 0.522, g+g' 0.513, m+m' 0.512
+stretch, d = 67, parity even: classes of (q, q') mod 4: 3 classes, purity 0.512, permuted 0.512 ± 0.007, z = +0.1
+stretch, d = 67, parity even: classes of (q, q') mod 8: 10 classes, purity 0.524, permuted 0.525 ± 0.007, z = -0.2
+stretch, d = 67, parity even: classes of (q, q') mod 24: 44 classes, purity 0.549, permuted 0.553 ± 0.007, z = -0.6
+stretch, d = 67, parity even: classes of (q, q') mod 67: 518 classes, purity 0.682, permuted 0.682 ± 0.007, z = +0.1
+stretch, d = 67, parity even: classes of (q, q') mod 536: 1719 classes, purity 0.893, permuted 0.892 ± 0.005, z = +0.2
+stretch, d = 67, parity odd: the degree-1 prime over q' splits in the sextic L(√x^(q)) exactly where c(q, q') = 0, at 120 pairs of Z, exceptions 0
+stretch, d = 67: c at parity odd and parity even on the 465 pairs of primes q, q' ≤ 800 with φ = 0 at both parities: equal at 465
+stretch, d = 67, parity odd: 465 pairs of Z, c = 1 at 0.503; best F₂-combination of 13 symmetric features agrees at 0.589 (["m+m'", "m·m'", "(2/q)+(2/q)'", "(2/q)·(2/q)'", "(3/q)+(3/q)'", "(3/q)·(3/q)'", "(5/q)+(5/q)'", "(5/q)·(5/q)'"]), permuted labels 0.573 ± 0.007; best single features (5/q)+(5/q)' 0.551, (2/q)·(2/q)' 0.529, (5/q)·(5/q)' 0.523
+stretch, d = 67, parity odd: classes of (q, q') mod 4: 3 classes, purity 0.508, permuted 0.527 ± 0.013, z = -1.5
+stretch, d = 67, parity odd: classes of (q, q') mod 8: 10 classes, purity 0.563, permuted 0.553 ± 0.013, z = +0.8
+stretch, d = 67, parity odd: classes of (q, q') mod 24: 36 classes, purity 0.600, permuted 0.604 ± 0.015, z = -0.2
+stretch, d = 67, parity odd: classes of (q, q') mod 67: 260 classes, purity 0.794, permuted 0.800 ± 0.013, z = -0.5
+stretch, d = 67, parity odd: classes of (q, q') mod 536: 436 classes, purity 0.974, permuted 0.968 ± 0.005, z = +1.1
+total 8 s
+
+# python laws/inert_261.py --step stretch --d 43 --Q 1500
+stretch, d = 43: the classes of W with the condition at 2 only have dimension 2, the dimension of A_+ + A_- (1 and 2)
+stretch, d = 43, parity even: the degree-1 prime over q' splits in the sextic L(√x^(q)) exactly where c(q, q') = 0, at 120 pairs of Z, exceptions 0
+stretch, d = 43, parity even: 465 pairs of Z, c = 1 at 0.492; best F₂-combination of 13 symmetric features agrees at 0.563 (["(3/q)·(3/q)'", "(5/q)·(5/q)'"]), permuted labels 0.577 ± 0.009; best single features (3/q)+(3/q)' 0.535, (3/q)·(3/q)' 0.535, (q*/q') 0.518
+stretch, d = 43, parity even: classes of (q, q') mod 4: 3 classes, purity 0.508, permuted 0.524 ± 0.013, z = -1.3
+stretch, d = 43, parity even: classes of (q, q') mod 8: 10 classes, purity 0.540, permuted 0.553 ± 0.013, z = -1.0
+stretch, d = 43, parity even: classes of (q, q') mod 24: 36 classes, purity 0.585, permuted 0.605 ± 0.014, z = -1.4
+stretch, d = 43, parity even: classes of (q, q') mod 43: 147 classes, purity 0.695, permuted 0.711 ± 0.015, z = -1.1
+stretch, d = 43, parity even: classes of (q, q') mod 344: 355 classes, purity 0.869, permuted 0.886 ± 0.011, z = -1.5
+stretch, d = 43, parity odd: the degree-1 prime over q' splits in the sextic L(√x^(q)) exactly where c(q, q') = 0, at 120 pairs of Z, exceptions 0
+stretch, d = 43: c at parity odd and parity even on the 465 pairs of primes q, q' ≤ 1500 with φ = 0 at both parities: equal at 465
+stretch, d = 43, parity odd: 1830 pairs of Z, c = 1 at 0.501; best F₂-combination of 13 symmetric features agrees at 0.539 (["m+m'", "(2/q)+(2/q)'", "(2/q)·(2/q)'", "(3/q)+(3/q)'", "(3/q)·(3/q)'", "(5/q)·(5/q)'"]), permuted labels 0.536 ± 0.003; best single features m+m' 0.521, q%4+q%4' 0.521, q%4·q%4' 0.517
+stretch, d = 43, parity odd: classes of (q, q') mod 4: 3 classes, purity 0.521, permuted 0.512 ± 0.007, z = +1.3
+stretch, d = 43, parity odd: classes of (q, q') mod 8: 10 classes, purity 0.524, permuted 0.527 ± 0.007, z = -0.4
+stretch, d = 43, parity odd: classes of (q, q') mod 24: 36 classes, purity 0.553, permuted 0.554 ± 0.007, z = -0.1
+stretch, d = 43, parity odd: classes of (q, q') mod 43: 207 classes, purity 0.626, permuted 0.625 ± 0.007, z = +0.1
+stretch, d = 43, parity odd: classes of (q, q') mod 344: 1049 classes, purity 0.799, permuted 0.806 ± 0.006, z = -1.0
+total 9 s
+
+# python laws/inert_261.py --step stretch --d 163 --Q 1500
+stretch, d = 163: the classes of W with the condition at 2 only have dimension 2, the dimension of A_+ + A_- (1 and 2)
+stretch, d = 163, parity even: the degree-1 prime over q' splits in the sextic L(√x^(q)) exactly where c(q, q') = 0, at 120 pairs of Z, exceptions 0
+stretch, d = 163, parity even: 351 pairs of Z, c = 1 at 0.530; best F₂-combination of 13 symmetric features agrees at 0.564 (["(q*/q')", "m·m'", "(2/q)·(2/q)'", "(5/q)·(5/q)'"]), permuted labels 0.580 ± 0.010; best single features (q*/q') 0.538, (3/q)+(3/q)' 0.536, (3/q)·(3/q)' 0.536
+stretch, d = 163, parity even: classes of (q, q') mod 4: 3 classes, purity 0.530, permuted 0.539 ± 0.013, z = -0.7
+stretch, d = 163, parity even: classes of (q, q') mod 8: 10 classes, purity 0.550, permuted 0.566 ± 0.015, z = -1.1
+stretch, d = 163, parity even: classes of (q, q') mod 24: 35 classes, purity 0.624, permuted 0.622 ± 0.015, z = +0.1
+stretch, d = 163, parity even: classes of (q, q') mod 163: 351 classes, purity 1.000, permuted 1.000 ± 0.000, z = +0.0
+stretch, d = 163, parity even: classes of (q, q') mod 1304: 351 classes, purity 1.000, permuted 1.000 ± 0.000, z = +0.0
+stretch, d = 163, parity odd: the degree-1 prime over q' splits in the sextic L(√x^(q)) exactly where c(q, q') = 0, at 120 pairs of Z, exceptions 0
+stretch, d = 163: c at parity odd and parity even on the 351 pairs of primes q, q' ≤ 1500 with φ = 0 at both parities: equal at 351
+stretch, d = 163, parity odd: 1711 pairs of Z, c = 1 at 0.513; best F₂-combination of 13 symmetric features agrees at 0.531 (["(q*/q')", "m+m'", "(2/q)·(2/q)'", "(3/q)+(3/q)'", "(5/q)·(5/q)'"]), permuted labels 0.537 ± 0.003; best single features (2/q)+(2/q)' 0.521, (5/q)·(5/q)' 0.520, g+g' 0.513
+stretch, d = 163, parity odd: classes of (q, q') mod 4: 3 classes, purity 0.513, permuted 0.517 ± 0.005, z = -0.8
+stretch, d = 163, parity odd: classes of (q, q') mod 8: 10 classes, purity 0.530, permuted 0.531 ± 0.007, z = -0.2
+stretch, d = 163, parity odd: classes of (q, q') mod 24: 36 classes, purity 0.551, permuted 0.556 ± 0.008, z = -0.6
+stretch, d = 163, parity odd: classes of (q, q') mod 163: 1283 classes, purity 0.880, permuted 0.879 ± 0.006, z = +0.3
+stretch, d = 163, parity odd: classes of (q, q') mod 1304: 1598 classes, purity 0.970, permuted 0.967 ± 0.003, z = +1.1
+total 9 s
+
