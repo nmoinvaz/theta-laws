@@ -1,0 +1,17 @@
+import ThetaLaws.Hex182Def
+
+/-!
+# Law (182): `expansion` for `51 ≤ N ≤ 100`
+
+`expOk` at the 50 values of `N`, by kernel evaluation. `Hex182.lean` joins the blocks into `expansion`; see `docs/lean-2.md`.
+-/
+
+namespace ThetaLaws.Hex182
+
+open ThetaLaws (ZW)
+
+theorem exp_blk_1 : ∀ j, j < 50 → expOk (50 + j) = true := by decide +kernel
+
+end ThetaLaws.Hex182
+
+#print axioms ThetaLaws.Hex182.exp_blk_1

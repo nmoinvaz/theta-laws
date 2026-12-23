@@ -1,4 +1,16 @@
-import ThetaLaws.Hex181
+import ThetaLaws.Hex182Def
+import ThetaLaws.Hex182Tab
+import ThetaLaws.Hex182Exp0
+import ThetaLaws.Hex182Exp1
+import ThetaLaws.Hex182Exp2
+import ThetaLaws.Hex182Exp3
+import ThetaLaws.Hex182Van0
+import ThetaLaws.Hex182Van1
+import ThetaLaws.Hex182Van2
+import ThetaLaws.Hex182Van3
+import ThetaLaws.Hex182Van4
+import ThetaLaws.Hex182Van5
+import ThetaLaws.Hex182Mod
 
 /-!
 # Law (182): the lines of `y² = x³ + 4` over `ℚ(√-3)`
@@ -52,12 +64,6 @@ theorem cube_class {m n1 x j k : Int} (hm : m % 6 = 1) (hn : n1 % 6 = 1) (hx : x
   rw [e1, e2, e3]
   omega
 
-/-- the cube root `ζ ≡ β (mod 2)` as an exponent: `1, ω, ω²` at `(a, b) ≡ (1, 0), (0, 1), (1, 1)` -/
-def zidx (a b : Int) : Int := if a % 2 = 1 ∧ b % 2 = 0 then 0 else if a % 2 = 0 ∧ b % 2 = 1 then 1 else 2
-
-/-- `j(β)` with `β ≡ ω^j (mod 3)`, at `(a, b) ≡ (1, 0), (0, 1), (2, 2) (mod 3)` -/
-def jidx (a b : Int) : Int := if a % 3 = 1 ∧ b % 3 = 0 then 0 else if a % 3 = 0 ∧ b % 3 = 1 then 1 else 2
-
 /-- **Rotation.** For `β = a + bω` prime to 2 with `β ≡ 1 (mod √-3)`, `ωβ = -b + (a - b)ω` has the same property,
 and its `ζ` and `j` are those of `β` moved by one. So the weight `ζ̄^c ω^{ej}/β̄` gains `ω^{-c} ω^e ω`. -/
 theorem rotation : (List.range 6).all (fun a => (List.range 6).all fun b =>
@@ -69,48 +75,12 @@ theorem rotation : (List.range 6).all (fun a => (List.range 6).all fun b =>
 
 /-! ## The expansion -/
 
-/-- `ω^k` -/
-def wpow (k : Int) : ZW := if k % 3 = 0 then ⟨1, 0⟩ else if k % 3 = 1 then ⟨0, 1⟩ else ⟨-1, -1⟩
-
-/-- `ζ₆^k` with `ζ₆ = 1 + ω = e^{πi/3}` -/
-def zeta6 (k : Int) : ZW :=
-  if k % 6 = 0 then ⟨1, 0⟩ else if k % 6 = 1 then ⟨1, 1⟩ else if k % 6 = 2 then ⟨0, 1⟩
-  else if k % 6 = 3 then ⟨-1, 0⟩ else if k % 6 = 4 then ⟨-1, -1⟩ else ⟨0, -1⟩
-
-/-- the weight `ζ^c ω^{-ek}` of `1/(j + kz)` at `j = a`, for `β ≡ (a + kx) + kω (mod 2)` prime to 2 and
-`a ≡ 1 (mod 3)`: the conjugate of the weight of `1/β̄` -/
-def weight (c e x a k : Int) : ZW :=
-  if a % 3 = 1 ∧ ¬((a + k * x) % 2 = 0 ∧ k % 2 = 0) then wpow (c * zidx (a + k * x) k) * wpow (-e * k) else ⟨0, 0⟩
-
-/-- `Σ_{a mod 6} weight(a, k) ζ₆^{ra} - weight(a, -k) ζ₆^{-ra}`, Lipschitz's coefficient of `e(rkz/6)` over
-`-2πi/6` -/
-def tab (c e x r k : Int) : ZW :=
-  (List.range 6).foldl (fun acc (a : Nat) =>
-    let a : Int := a
-    acc + (weight c e x a k * zeta6 (r * a) - weight c e x a (-k) * zeta6 (-r * a))) ⟨0, 0⟩
-
-/-- `ψ(r) = 2 sin(πr/3)/√3` -/
-def psi (r : Int) : Int := if r % 6 = 1 ∨ r % 6 = 2 then 1 else if r % 6 = 4 ∨ r % 6 = 5 then -1 else 0
-
-/-- the claimed coefficient, halved, as an element of `ℤ[ω]` with `√-3 = 1 + 2ω` -/
-def hform (c e x r k : Int) : ZW :=
-  psi (r - 2 * e * k) •
-    (if k % 2 = 0 then (⟨1, 0⟩ : ZW)
-    else if r % 2 = 0 then (if c = 0 then ⟨2, 0⟩ else ⟨-1, 0⟩)
-    else if c = 0 then ⟨0, 0⟩
-    else ((if (c + x) % 2 = 0 then 1 else -1 : Int) • (⟨1, 2⟩ : ZW)))
-
 /-- **Lipschitz's table.** `(2√3/π)(-2πi/6) tab = 2 hform` for `c, x, r, k` mod their periods and `e = 1, 2`, that
 is `3 hform = -√-3 tab` in `ℤ[ω]`. -/
 theorem table : [0, 1, 2].all (fun c => [1, 2].all fun e => [0, 1].all fun x =>
     (List.range 6).all fun r => (List.range 6).all fun k =>
-      (3 : Int) • hform c e x r k == -((⟨1, 2⟩ : ZW) * tab c e x r k)) = true := by decide +kernel
-
-/-- `Σ_{a=1}^{5} (3 - a) Σ_j weight(j, a)`, which is `-9/(√-3)` times Hecke's correction in units of `2√3/π` -/
-def heckeSum (c e x : Int) : ZW :=
-  (List.range 5).foldl (fun acc (a : Nat) =>
-    let a : Int := a + 1
-    acc + (3 - a) • (List.range 6).foldl (fun s (j : Nat) => s + weight c e x j a) ⟨0, 0⟩) ⟨0, 0⟩
+      (3 : Int) • hform c e x r k == -((⟨1, 2⟩ : ZW) * tab c e x r k)) = true :=
+  table_blk
 
 /-- **Constants.** The column `k = 0` has weight 1 at `j ≡ 1` and 0 elsewhere mod 6, which gives
 `(π/6) cot(π/6) = π/(2√3)`, so `1`. Hecke's correction `-(√-3/9) heckeSum` is `1` for `E_1, E_2` and `-1` for
@@ -120,23 +90,8 @@ theorem hecke_constant :
       (List.range 6).all fun a => weight c e x a 0 == (if a = 1 then ⟨1, 0⟩ else ⟨0, 0⟩)) = true ∧
     [1, 2].all (fun c => [0, 1].all fun x => -((⟨1, 2⟩ : ZW) * heckeSum c 1 x) == ⟨9, 0⟩) = true ∧
     [0, 1].all (fun x => -((⟨1, 2⟩ : ZW) * heckeSum 0 1 x) == ⟨-9, 0⟩ &&
-      -((⟨1, 2⟩ : ZW) * heckeSum 1 2 x) == ⟨-9, 0⟩ && -((⟨1, 2⟩ : ZW) * heckeSum 2 2 x) == ⟨-9, 0⟩) = true := by
-  decide +kernel
-
-/-- `Σ_{rk = N} hform(r, k)` -/
-def lip (c e x : Int) (N : Nat) : ZW :=
-  (List.range (N + 1)).foldl (fun acc r =>
-    if r ≠ 0 ∧ N % r = 0 then acc + hform c e x r (N / r) else acc) ⟨0, 0⟩
-
-/-- `2` times the coefficient of `B` at `N`, or of `B₁` when `odd`: `Σ_γ (2 if √-3 ∣ γ else -1)`, as
-`ω^{-r} + ω^{r} = 2` or `-1` -/
-def bTwice (odd : Bool) (N : Nat) : Int :=
-  (List.range 35).foldl (fun acc (a : Nat) => (List.range 35).foldl (fun acc (b : Nat) =>
-    let a : Int := a - 17
-    let b : Int := b - 17
-    if a * a - a * b + b * b = N ∧ (!odd || (a % 2 = 1 ∧ b % 2 = 0)) then
-      acc + (if (a + b) % 3 = 0 then 2 else -1)
-    else acc) acc) 0
+      -((⟨1, 2⟩ : ZW) * heckeSum 1 2 x) == ⟨-9, 0⟩ && -((⟨1, 2⟩ : ZW) * heckeSum 2 2 x) == ⟨-9, 0⟩) = true :=
+  hecke_blk
 
 /-- **Expansion.** For `1 ≤ N ≤ 200`, `c = 1, 2` and `x` mod 2, twice the coefficient of `e(Nz/6)` is
 `2 B(N/4)` at `4 ∣ N`, `(-1)^{c+x} 2√3 B₁(N)` at odd `N`, and 0 at `N ≡ 2 (mod 4)`. -/
@@ -146,12 +101,56 @@ theorem expansion : (List.range 200).all (fun N =>
       (2 : Int) • lip c 1 x N ==
         (⟨if N % 4 = 0 then bTwice false (N / 4) else 0, 0⟩ : ZW) +
           (if N % 2 = 1 then ((if (c + x) % 2 = 0 then 1 else -1 : Int) * bTwice true N) • (⟨1, 2⟩ : ZW)
-          else ⟨0, 0⟩)) = true := by decide +kernel
+          else ⟨0, 0⟩)) = true := by
+  rw [List.all_eq_true]
+  intro N hN
+  rw [List.mem_range] at hN
+  by_cases h0 : N < 50
+  · have := exp_blk_0 (N - 0) (by omega)
+    rw [show 0 + (N - 0) = N by omega] at this
+    exact this
+  by_cases h1 : N < 100
+  · have := exp_blk_1 (N - 50) (by omega)
+    rw [show 50 + (N - 50) = N by omega] at this
+    exact this
+  by_cases h2 : N < 150
+  · have := exp_blk_2 (N - 100) (by omega)
+    rw [show 100 + (N - 100) = N by omega] at this
+    exact this
+  have := exp_blk_3 (N - 150) (by omega)
+  rw [show 150 + (N - 150) = N by omega] at this
+  exact this
 
 /-- **Vanishing.** For `1 ≤ N ≤ 300`, the coefficients of `E_0` and of `E¹⁶_1`, `E¹⁶_2` are 0. -/
 theorem vanishing : (List.range 300).all (fun N =>
     [0, 1].all fun x => lip 0 1 x (N + 1) == ⟨0, 0⟩ && lip 1 2 x (N + 1) == ⟨0, 0⟩ &&
-      lip 2 2 x (N + 1) == ⟨0, 0⟩) = true := by decide +kernel
+      lip 2 2 x (N + 1) == ⟨0, 0⟩) = true := by
+  rw [List.all_eq_true]
+  intro N hN
+  rw [List.mem_range] at hN
+  by_cases h0 : N < 50
+  · have := van_blk_0 (N - 0) (by omega)
+    rw [show 0 + (N - 0) = N by omega] at this
+    exact this
+  by_cases h1 : N < 100
+  · have := van_blk_1 (N - 50) (by omega)
+    rw [show 50 + (N - 50) = N by omega] at this
+    exact this
+  by_cases h2 : N < 150
+  · have := van_blk_2 (N - 100) (by omega)
+    rw [show 100 + (N - 100) = N by omega] at this
+    exact this
+  by_cases h3 : N < 200
+  · have := van_blk_3 (N - 150) (by omega)
+    rw [show 150 + (N - 150) = N by omega] at this
+    exact this
+  by_cases h4 : N < 250
+  · have := van_blk_4 (N - 200) (by omega)
+    rw [show 200 + (N - 200) = N by omega] at this
+    exact this
+  have := van_blk_5 (N - 250) (by omega)
+  rw [show 250 + (N - 250) = N by omega] at this
+  exact this
 
 /-! ## The Poisson step -/
 
@@ -217,22 +216,9 @@ theorem phase {m n1 h B x C M t s K H : Int} (hs : s = -h * n1 * t + m * K) (hH 
 
 /-! ## Models -/
 
-/-- the hypotheses of `phase` and `norm_alpha` at the line of `u`, with `x` and `h` as in (19) and
-`B ≡ 3 (mod 6)`, `B ≡ b (mod n²)` -/
-def lineOk (n b w u : Nat) : Bool :=
-  let m := (List.range (n + 1)).foldl (fun acc p =>
-    if Hex181.isPrime p && n % p == 0 && (u - 1) % p != 0 then acc * p else acc) 1
-  let n1 := n / m
-  let x := Hex181.first (3 * m) fun x => x % 3 == 2 &&
-    (((x : Int) * (1 - (u : Int)) - ((u * w : Nat) - (w * w : Nat) : Int)) % m == 0)
-  let h := Hex181.first (2 * m) fun h => h % 2 == 1 && (((h : Int) * (1 - (u : Int)) - (1 + (u : Int))) % m == 0)
-  let B := Hex181.first (6 * n * n) fun B => B % 6 == 3 && ((B : Int) - b) % (n * n) == 0
-  let B1 := B / 3
-  m % 6 == 1 && n1 % 6 == 1 && x < 3 * m && h < 2 * m && B < 6 * n * n && B1 % 2 == 1 &&
-    (3 * B1 * B1 + 1) % (4 * n * n) == 0 && ((h : Int) - (1 - 2 * (x : Int)) * B1) % m == 0
-
 /-- **Models.** The hypotheses hold at every line of `n = 7`, 13, 19 and 91. -/
 theorem models : [(7, 37, 4), (13, 45, 9), (19, 137, 11), (91, 10523, 74)].all (fun (n, b, w) =>
-    (List.range n).all fun u => Nat.gcd (u + 1) n != 1 || lineOk n b w (u + 1)) = true := by decide +kernel
+    (List.range n).all fun u => Nat.gcd (u + 1) n != 1 || lineOk n b w (u + 1)) = true :=
+  models_blk
 
 end ThetaLaws.Hex182

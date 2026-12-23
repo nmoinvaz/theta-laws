@@ -2,3 +2,16 @@ ThetaLaws.Composite19Def 1s :: leancheck: ThetaLaws.Composite19Def exit 0, peak 
 ThetaLaws.Composite19P7A 19s :: leancheck: ThetaLaws.Composite19P7A exit 0, peak 2457 MB|
 ThetaLaws.Composite19P7B 18s :: leancheck: ThetaLaws.Composite19P7B exit 0, peak 2469 MB|
 ThetaLaws.Composite19P7C 19s :: leancheck: ThetaLaws.Composite19P7C exit 0, peak 2467 MB|
+ThetaLaws.Composite19P13A 19s :: leancheck: ThetaLaws.Composite19P13A exit 0, peak 2464 MB|
+ThetaLaws.Composite19P13B 19s :: leancheck: ThetaLaws.Composite19P13B exit 0, peak 2469 MB|
+ThetaLaws.Composite19P13C 19s :: leancheck: ThetaLaws.Composite19P13C exit 0, peak 2469 MB|
+ThetaLaws.Composite19P19A 19s :: leancheck: ThetaLaws.Composite19P19A exit 0, peak 2463 MB|
+ThetaLaws.Composite19P19B 19s :: leancheck: ThetaLaws.Composite19P19B exit 0, peak 2469 MB|
+ThetaLaws.Composite19P19C 20s :: leancheck: ThetaLaws.Composite19P19C exit 0, peak 2469 MB|
+ThetaLaws.Composite19P73A 19s :: leancheck: ThetaLaws.Composite19P73A exit 0, peak 2466 MB|
+ThetaLaws.Composite19P73B 19s :: leancheck: ThetaLaws.Composite19P73B exit 0, peak 2468 MB|
+ThetaLaws.Composite19P73C 21s :: leancheck: ThetaLaws.Composite19P73C exit 0, peak 2467 MB|
+ThetaLaws.Composite19Const 12s :: leancheck: ThetaLaws.Composite19Const exit 0, peak 1625 MB|
+ThetaLaws.Composite19 4s :: leancheck: ThetaLaws.Composite19 exit 0, peak 557 MB|
+ThetaLaws.Hex181 25s :: leancheck: ThetaLaws.Hex181 exit 0, peak 2465 MB|
+DONE

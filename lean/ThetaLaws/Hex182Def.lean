@@ -70,6 +70,20 @@ def bTwice (odd : Bool) (N : Nat) : Int :=
       acc + (if (a + b) % 3 = 0 then 2 else -1)
     else acc) acc) 0
 
+/-- the check of `expansion` at `N = i + 1` -/
+def expOk (i : Nat) : Bool :=
+  let N := i + 1
+  [1, 2].all fun c => [0, 1].all fun x =>
+    (2 : Int) • lip c 1 x N ==
+      (⟨if N % 4 = 0 then bTwice false (N / 4) else 0, 0⟩ : ZW) +
+        (if N % 2 = 1 then ((if (c + x) % 2 = 0 then 1 else -1 : Int) * bTwice true N) • (⟨1, 2⟩ : ZW)
+        else ⟨0, 0⟩)
+
+/-- the check of `vanishing` at `N = i + 1` -/
+def vanOk (i : Nat) : Bool :=
+  [0, 1].all fun x => lip 0 1 x (i + 1) == ⟨0, 0⟩ && lip 1 2 x (i + 1) == ⟨0, 0⟩ &&
+    lip 2 2 x (i + 1) == ⟨0, 0⟩
+
 /-- the hypotheses of `phase` and `norm_alpha` at the line of `u`, with `x` and `h` as in (19) and
 `B ≡ 3 (mod 6)`, `B ≡ b (mod n²)` -/
 def lineOk (n b w u : Nat) : Bool :=

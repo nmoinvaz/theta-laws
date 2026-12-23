@@ -1,0 +1,26 @@
+ThetaLaws.Hex182Def 1s :: leancheck: ThetaLaws.Hex182Def exit 0, peak 0 MB|
+ThetaLaws.Hex182Tab 6s :: leancheck: ThetaLaws.Hex182Tab exit 0, peak 772 MB|
+ThetaLaws.Hex182Exp0 13s :: leancheck: ThetaLaws.Hex182Exp0 exit 0, peak 1760 MB|
+ThetaLaws.Hex182Exp1 15s :: leancheck: ThetaLaws.Hex182Exp1 exit 0, peak 1932 MB|
+ThetaLaws.Hex182Exp2 15s :: leancheck: ThetaLaws.Hex182Exp2 exit 0, peak 2036 MB|
+ThetaLaws.Hex182Exp3 16s :: leancheck: ThetaLaws.Hex182Exp3 exit 0, peak 2220 MB|
+ThetaLaws.Hex182Van0 2s :: leancheck: ThetaLaws.Hex182Van0 exit 0, peak 584 MB|
+ThetaLaws.Hex182Van1 4s :: leancheck: ThetaLaws.Hex182Van1 exit 0, peak 836 MB|
+ThetaLaws.Hex182Van2 6s :: leancheck: ThetaLaws.Hex182Van2 exit 0, peak 1028 MB|
+ThetaLaws.Hex182Van3 7s :: leancheck: ThetaLaws.Hex182Van3 exit 0, peak 1213 MB|
+ThetaLaws.Hex182Van4 8s :: leancheck: ThetaLaws.Hex182Van4 exit 0, peak 1405 MB|
+ThetaLaws.Hex182Van5 9s :: leancheck: ThetaLaws.Hex182Van5 exit 0, peak 1592 MB|
+ThetaLaws.Hex182Mod 17s :: leancheck: ThetaLaws.Hex182Mod exit 0, peak 1998 MB|
+ThetaLaws.Hex182 2s :: error: ThetaLaws/Hex182.lean:109:4: Tactic `assumption` failed|error: ThetaLaws/Hex182.lean:112:4: Tactic `assumption` failed|error: ThetaLaws/Hex182.lean:115:4: Tactic `assumption` failed|error: ThetaLaws/Hex182.lean:117:2: Tactic `assumption` failed|error: ThetaLaws/Hex182.lean:127:4: Tactic `assumption` failed|error: ThetaLaws/Hex182.lean:130:4: Tactic `assumption` failed|error: ThetaLaws/Hex182.lean:133:4: Tactic `assumption` failed|error: ThetaLaws/Hex182.lean:136:4: Tactic `assumption` failed|error: ThetaLaws/Hex182.lean:139:4: Tactic `assumption` failed|error: ThetaLaws/Hex182.lean:141:2: Tactic `assumption` failed|error: build failed|leancheck: ThetaLaws.Hex182 exit 1, peak 547 MB|
+error: ThetaLaws/Hex182.lean:109:4: Tactic `assumption` failed
+error: ThetaLaws/Hex182.lean:112:4: Tactic `assumption` failed
+error: ThetaLaws/Hex182.lean:115:4: Tactic `assumption` failed
+error: ThetaLaws/Hex182.lean:117:2: Tactic `assumption` failed
+error: ThetaLaws/Hex182.lean:127:4: Tactic `assumption` failed
+error: ThetaLaws/Hex182.lean:130:4: Tactic `assumption` failed
+error: ThetaLaws/Hex182.lean:133:4: Tactic `assumption` failed
+error: ThetaLaws/Hex182.lean:136:4: Tactic `assumption` failed
+error: ThetaLaws/Hex182.lean:139:4: Tactic `assumption` failed
+error: ThetaLaws/Hex182.lean:141:2: Tactic `assumption` failed
+error: build failed
+DONE
