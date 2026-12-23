@@ -294,7 +294,7 @@ theorem theta_eq (P : Prime82) (I : Inputs82 P) : I.F.theta nuE nuE = -I.symI.oc
 
 /-- **Law (82)**: `V₁(𝔭) ≡ 8 (mod 16) ⟺ (2/p)₈ = 1`, for `p` in class B with `k = 1`, `u = 1`. Formalized with the
 hypotheses of `Inputs82` (Fisher's Theorem 2.1 and formula, Cassels, Burungale–Flach, Burungale–Tian, Lemma 13,
-Euler's criterion, the octic symbol, Hilbert reciprocity in `L` and `L'`) and of `Local` (the 2-adic model). -/
+Euler's criterion, the octic symbol, Hilbert reciprocity in `L` and `L'`; the first two are proved in `Law82Proved.lean`) and of `Local` (the 2-adic model). -/
 theorem law82 (P : Prime82) (I : Inputs82 P) : I.S.V1 % 16 = 8 ↔ I.symI.oct = 1 := by
   rw [sha_iff I.F I.S, theta_eq P I]
   rcases I.symI.oct_pm with h | h <;> rw [h] <;> decide

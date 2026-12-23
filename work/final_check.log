@@ -1,0 +1,7 @@
+Ternary/Twists45Proved 1s 0 warn/err; leancheck: ThetaLaws/Ternary/Twists45Proved.lean exit 0, peak 0 MB
+Weights/PAdicClassical 1s 0 warn/err; leancheck: ThetaLaws/Weights/PAdicClassical.lean exit 0, peak 0 MB
+Congruences/TheoremCWilson 1s 0 warn/err; leancheck: ThetaLaws/Congruences/TheoremCWilson.lean exit 0, peak 0 MB
+Congruent/Law7Model 1s 0 warn/err; leancheck: ThetaLaws/Congruent/Law7Model.lean exit 0, peak 0 MB
+Congruent/Law16Quartic 1s 0 warn/err; leancheck: ThetaLaws/Congruent/Law16Quartic.lean exit 0, peak 0 MB
+Ternary/Inert256Euler 1s 0 warn/err; leancheck: ThetaLaws/Ternary/Inert256Euler.lean exit 0, peak 0 MB
+Pairing/Law82Proved 1s 0 warn/err; leancheck: ThetaLaws/Pairing/Law82Proved.lean exit 0, peak 0 MB

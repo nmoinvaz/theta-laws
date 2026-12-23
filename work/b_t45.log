@@ -1,0 +1,4 @@
+✔ [6/7] Built ThetaLaws.Ternary.Forms45 (14s)
+✔ [7/7] Built ThetaLaws.Ternary.Twists45 (5.1s)
+Build completed successfully (7 jobs).
+leancheck: ThetaLaws.Ternary.Twists45 exit 0, peak 1325 MB
