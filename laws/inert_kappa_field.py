@@ -35,6 +35,14 @@ Parts:
          idealfactor), the fit of the page at ĝ, the correction Γ, the affine fit at ĝ u, and the exact finite facts of
          proofs/inert-kappa-2.md at d (h(F), h⁺(F), the discriminant of FK, norms of units, the classes allowed);
          controls: terms dropped, shuffled κ, the governed [H ∉ 2E]
+  normal for each q: the generator g of proofs/inert-kappa-3.md (a totally positive generator of the other prime of
+         degree 2, times a totally positive generator of a prime over each prime of L over d where ξ'' has odd
+         valuation at d at d = 43, 163, times a unit at d = 19), its class ζ, admissibility by nffactor and
+         idealfactor, the fit at g, the bit of g at d = 19, ν(ξ'') as a Frobenius bit at d = 43, 163, other totally
+         positive generators, and the controls (terms dropped, no factor, a generator with unequal real signs)
+  share  the symbols N_3@1(g), N_3@2(g) of the normalized generators against the governed bits, from the dumps of
+         normal: χ² over the classes of a group, parities of at most 3 bits, any function of at most 3 bits, and the
+         controls κ + N_3@1 + N_3@2 (governed) and a shuffled target
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part scan --d 11
        --qlo 1 --qhi 3000000 --dump PREFIX_11.txt [--workers 3]
@@ -44,6 +52,10 @@ usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_f
        --qlo 10000000 --qhi 11500000 --workers 3
        uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part defect --d 19
        --qlo 1 --qhi 1000000 --workers 3
+       uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part normal --d 43
+       --qlo 1 --qhi 500000 --workers 3 --dump 'DUMP_{d}_a.json'
+       uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part share --d 43
+       --dumps 'DUMP_{d}_a.json' 'DUMP_{d}_b.json'
 """
 
 import argparse
@@ -1339,6 +1351,14 @@ def share(rows, c, d, rng):
     targets = {"N_3@1": N1, "N_3@2": N2, "N_3@1 + N_3@2": (N1 + N2) % 2, "κ": kap,
                "κ + N_3@1 + N_3@2 (governed, control)": G}
     shuf = [rng.permutation(N1) for _ in range(20)]
+    cell = [[int(((N1 == i) & (N2 == j)).sum()) for j in (0, 1)] for i in (0, 1)]
+    ex = [[(cell[i][0] + cell[i][1]) * (cell[0][j] + cell[1][j]) / N for j in (0, 1)] for i in (0, 1)]
+    chi = sum((cell[i][j] - ex[i][j]) ** 2 / ex[i][j] for i in (0, 1) for j in (0, 1))
+    n2 = rng.permutation(N2)
+    cs = [[int(((N1 == i) & (n2 == j)).sum()) for j in (0, 1)] for i in (0, 1)]
+    es = [[(cs[i][0] + cs[i][1]) * (cs[0][j] + cs[1][j]) / N for j in (0, 1)] for i in (0, 1)]
+    chis = sum((cs[i][j] - es[i][j]) ** 2 / es[i][j] for i in (0, 1) for j in (0, 1))
+    print(f"  the pair (N_3@1, N_3@2): counts {cell}, χ² of independence {chi:.2f} (df 1; shuffled N_3@2: {chis:.2f})")
     print(f"  equidistribution of the symbols of the normalized generator (N = {N}): shares of 1: "
           + ", ".join(f"{k_} {100 * v.mean():.2f}%" for k_, v in targets.items()))
     print("  χ² of one common share over the classes of a group (z of Wilson–Hilferty; groups of at most 12 bits), "
