@@ -1079,11 +1079,34 @@ def nwinit(d):
     unit_of = {}
     for e in [0] + upos:
         unit_of.setdefault(lclass(c, rel_norm(c, elts[e])), e)
+    c["beta"] = nu_beta(c) if pis else None
     c.update(xiEc=lclass(c, c["xiE"]), sgn_tab=tab, sgn_elts=elts, upos=upos, pis=pis, Z=Z,
              Zeven=[m for m in Z if even[m]], Zodd=[m for m in Z if not even[m]], unit_of=unit_of,
              mix=next((e for s, e in tab.items() if s[0] != s[1]), None))
     _w.update(c)
     return c
+
+
+def nu_beta(c):
+    """the least class β of L(S_0, 2) that is orthogonal at w_2 to the image of E^(D)(Q_2)/2 for D = 1, 3, 5, 7 and
+    not orthogonal at the primes over d to the image of E(Q_d)/2 (the sum of the two symbols at w_a, w_b is nonzero):
+    then ν(ξ'') = [β is a nonsquare at the prime of L of degree 2 over q]"""
+    import random
+    import inert_256_fit as FIT
+    pari, Lb, d = c["pari"], c["Lb"], c["d"]
+    _, a4, a6, _ = FIT.setup(pari, d)
+    rng = random.Random(3)
+    w2 = [p_ for p_ in c["lprs"] if int(p_[0]) == 2][0]
+    dp = [p_ for p_ in c["lprs"] if int(p_[0]) == d]
+    l2 = [g for D in (1, 3, 5, 7) for g in FIT.local_image(pari, Lb, a4, a6, D, 2, rng)]
+    ld = [g for D in (1, 4) for g in FIT.local_image(pari, Lb, a4, a6, D, d, rng)]
+    assert len(l2) == 4 and len(ld) == 2
+    for m in sorted(c["lelts"]):
+        e = c["lelts"][m]
+        if m and all(int(pari.nfhilbert(Lb, g, e, w2)) == 1 for g in l2) and all(
+                int(pari.nfhilbert(Lb, g, e, dp[0])) * int(pari.nfhilbert(Lb, g, e, dp[1])) == -1 for g in ld):
+            return m
+    raise AssertionError("no β")
 
 
 def generator_of(c, ideal):
@@ -1149,6 +1172,9 @@ def normal_job(qs):
         row = dict(q=q, kappa=r["kappa"], tq=r["tq"], P2=p_bits(c, q)[0], q3=int(q % 4 == 3), nu=nu,
                    x2=int(not r["tab"][r["x"]][1][0]), triv2=r["triv2"])
         row["g"] = gen_row(c, r, q, order, xp, g0)
+        if c["beta"] is not None:
+            q2 = [pr for pr in pari.idealprimedec(Lb, q) if int(pr[3]) == 2][0]
+            row["nub"] = nonsq(pari, Lb, q2, c["lelts"][c["beta"]], 2)
         row["h"] = [int(pari.nfhilbert(F, g0, a, W) == -1) for W in c["fprs"] for a in c["asetF"]]
         lq = sorted(pari.idealprimedec(Lb, q), key=lambda p_: int(p_[3]))
         gv = list(p_bits(c, q)) + [q % 64 >> j & 1 for j in range(6)]
@@ -1202,6 +1228,12 @@ def normal(a):
         assert all(r["g"]["z0"] in c["Zeven"] + c["Zodd"] for r in rows)
         assert all((r["g"]["z0"] in c["Zodd"]) == bool(r["nu"]) for r in rows)
         assert all(r["g"]["adm"] for r in rows)
+        if c["beta"] is not None:
+            nb = sum(r["nub"] == r["nu"] for r in rows)
+            print(f"  ν(ξ'') = [β is a nonsquare at the prime of L of degree 2 over q] for β = class {c['beta']} "
+                  f"= {c['lelts'][c['beta']]} (L = Q(t)): equal at {nb} of {N} q; ν(ξ'') = 1 at "
+                  f"{sum(r['nu'] for r in rows)} q")
+            assert nb == N
         print(f"  the generator after the factor is admissible (N(α) ≡ ξ'' or ξ_E ξ'' by nffactor, even valuation "
               f"outside S by idealfactor) at {sum(r['g']['adm'] for r in rows)} of {N} q")
         col = lambda f: np.array([f(r) for r in rows], dtype=np.int64)  # noqa: E731

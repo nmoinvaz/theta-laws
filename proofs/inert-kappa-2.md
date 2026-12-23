@@ -2,6 +2,22 @@
 
 [inert-kappa.md](inert-kappa.md) finds an exact affine fit of $`\kappa(q)`$ in the symbols of one normalized generator of a prime of $`F`$ at $`d = 11`$ and $`67`$, and no affine fit at $`d = 19`$, $`43`$, $`163`$. This page proves that the fit is the formula of that page with $`\alpha`$ replaced by the generator, in full at $`d = 11, 67`$, and finds the correction at the other $`d`$. It also says what is data. The scripts are the parts `oor` and `defect` of [inert_kappa_field.py](../laws/inert_kappa_field.py), with output in [inert_kappa_field.txt](../results/inert_kappa_field.txt). Notation of [inert-kappa.md](inert-kappa.md), [inert-base.md](inert-base.md) and [inert-h6.md](inert-h6.md).
 
+## The fit at a normalized generator, at every $`d`$
+
+[inert-kappa-3.md](inert-kappa-3.md) proves that the fit holds at one explicit generator at each $`d`$ (its Theorem 5, with Theorems 3 and 4 and the proofs). Here $`g`$ is a totally positive element of $`F`$ whose ideal is $`\mathfrak Q_2'`$ times primes over $`d`$, with $`N_{F/L}(g)\,\xi''`$ a square (a power of $`\xi_E`$ at $`d = 43, 163`$), chosen by the rule of the table. For every eligible $`q`$:
+
+```math
+\kappa(q) = P_2 + [q \equiv 3 \bmod 4] + N_{3@1}(g) + N_{3@2}(g) + R_s(g) + R_2(g), \qquad R_s(g) = 0 .
+```
+
+| $`d`$ | rule for $`g`$ |
+|---|---|
+| 11, 67 | any totally positive generator of $`\mathfrak Q_2'`$ (Theorem 2 below: every generator of $`\mathfrak Q_2'`$ works, with its own $`R_s`$) |
+| 19 | a totally positive generator $`g_0`$ of $`\mathfrak Q_2'`$, times a fixed totally positive unit $`\eta_0`$ if $`(N_{F/L}(g_0), t - 4)_{w_2} = -1`$ |
+| 43, 163 | a totally positive generator of $`\mathfrak Q_2'`$ if $`\nu(\xi'') = 0`$, of $`\mathfrak Q_2' \mathfrak W_a \mathfrak W_b`$ if $`\nu(\xi'') = 1`$, where $`\nu(\xi'')`$ is a Frobenius bit of $`q`$ ([inert-kappa-3.md](inert-kappa-3.md), Lemma 6) |
+
+At $`d = 43, 163`$ a totally positive generator of $`\mathfrak Q_2'`$ alone is admissible at the $`q`$ with $`\nu(\xi'') = 0`$ only, one half of them.
+
 Let $`d \in \{11, 19, 43, 67, 163\}`$, $`q`$ an eligible prime (inert in $`K`$, $`P_E \in 2E(\mathbb F_q)`$), $`S_0 = \{2, d\}`$, $`\sigma`$ the non-trivial automorphism of $`F / L`$, and $`\nu(x) = [x \text{ is nonzero at } d]`$ as in [inert-h6.md](inert-h6.md). $`F`$ has class number 1 (PARI, certified at the five $`d`$ in [inert-h6.md](inert-h6.md)), so $`F(S_0, 2)`$ is the group of $`S_0`$-units modulo squares, of rank 7, 8, 9, 7, 9 at the five $`d`$. $`L(S_0, 2)`$ has rank 5. $`F/L`$ splits at $`\mathfrak q_1`$ and at $`\mathfrak q_2`$, and $`\sigma`$ exchanges the two primes over each. Let $`\mathfrak Q_1, \mathfrak Q_1'`$ be the primes of $`F`$ of degree 1 over $`q`$ and $`\mathfrak Q_2, \mathfrak Q_2'`$ those of degree 2, with $`\mathfrak Q_1, \mathfrak Q_2`$ aligned with $`H`$ as in the formula, and $`\varpi`$ a generator of $`\mathfrak Q_2'`$. Let $`\xi''`$ be the class of $`G_q \setminus \langle \xi_E \rangle`$ used for $`\alpha`$: the one with $`\nu(\xi'') = 0`$ where $`\nu(\xi_E) = 1`$ ($`d = 11, 19, 67`$, the only one that has an $`\alpha`$, [inert-h6.md](inert-h6.md)), either one at $`d = 43, 163`$. The bits of the fit, at a generator $`g`$ of $`\mathfrak Q_2'`$ (the script takes $`g = \hat\varpi`$, the generator of PARI times a unit of $`F`$):
 
 - $`N_{3@j}(g)`$ is the quadratic symbol of $`g`$ at the $`j`$-th prime in the order $`\mathfrak Q_1, \mathfrak Q_1', \mathfrak Q_2, \mathfrak Q_2'`$ ($`j = 0, 1, 2`$).
