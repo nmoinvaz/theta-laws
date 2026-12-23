@@ -1,0 +1,7 @@
+# Lean: ternary forms and twists, continued
+
+This page continues [lean-ternary.md](lean-ternary.md), which has the conventions, the rows and the labels.
+
+| Law | Step | Status | Hypotheses |
+|---|---|---|---|
+| (214) | the lattice step of [inert-2.md](inert-2.md#hopkinss-sum), in [Lattice214.lean](../lean/ThetaLaws/Ternary/Lattice214.lean), with $`\mathcal O_K`$ a ring of pairs: for $`Q = [a, b, c]`$, $`p = 4ac - b^2`$, $`\delta = u_1 v_2 - u_2 v_1`$ and $`\Lambda_Q = \mathbb Z^2 + \tau M_Q \mathbb Z^2`$ scaled by $`p`$: $`\delta\bar\delta = p`$, $`2a u + b v = \delta(\bar v_2, -\bar v_1)`$ and $`b u + 2c v = \delta(-\bar u_2, \bar u_1)`$ (`lagrange`, `col1`, `col2`); $`P = (u\ v)`$ is an isometry (`pap_herm`); one of $`(u, v)`$ and its conjugate has $`p\varepsilon = \pi_1\delta`$ (`orientation`), so $`P\Lambda_Q \subset \mathcal O_K^2`$; $`u, v`$ exist exactly when $`\Lambda_Q \cong \mathcal O_K^2`$ (`lattice_step`), and at $`Q_0 = [1, 1, (p+1)/4]`$ exactly when $`p = X^2 + dY^2`$ (`iso_iff_rep`) | formalized with hypotheses, at every $`d`$ and $`p`$; the conclusion is checked directly at $`d = 11`$, $`p = 47`$ (`iso47`), but the hypotheses are not shown consistent; two mutants fail (the sign of $`b`$, the root $`t = 41`$) | the elements of norm $`p`$ are prime (class number 1) and the unimodularity of the form on $`\Lambda_Q`$ (its dual lies in $`\Lambda_Q`$), as the page states it; the vanishing of an odd theta characteristic and Igusa's $`\chi_{10}`$ of (214) are not formalized |

@@ -141,6 +141,10 @@ Let $`D = \prod_p p^{a_p}`$, $`E_D: y^2 = x^3 - Dx`$ and $`E_{-2D}: y^2 = x^3 + 
 | $`E_{-2D}`$ at 2: type III, $`c_2 = 2`$, torsion 2, every $`D \equiv 1 \pmod 4`$ below 400 | all | |
 | $`c_p`$ of $`E_{-2D}`$ | 147 of 147 | $`3 + (Dp^{-2}/p)`$ at $`p \equiv 5 \pmod 8`$: 0 of 36 |
 
+## Lean
+
+[QuarticLinesM.lean](../lean/ThetaLaws/Congruences/QuarticLinesM.lean) proves Lemma M′ in integers: $`n^2e^2 + 2bef + mf^2 = 1`$, $`e \equiv 1`$ and $`f \equiv 0 \pmod 4`$, $`(-1)^{f/4} = (2/n)`$, $`\det M = n^2`$, the sign $`(-1)^{mf/4}`$, and $`(f/p) = 1`$ from a Legendre symbol. [QuarticLines.lean](../lean/ThetaLaws/Congruences/QuarticLines.lean) proves $`Mw = -\bar w`$ in a commutative ring, $`n^2 K(w)^2 = i^{-b}(-1)^{mf/4}\,\bar\pi_n^2`$, Theorem P′ and Corollary F′ in any commutative ring, with Lemma A′, the Gauss sum of [BEW], $`G(\varphi)^2`$ of [twist-phases.md](twist-phases.md#corollary-f-the-fourth-powers) and the symmetry $`S_\psi(Mw) = \overline{S_{\bar\psi}(w)}`$ as hypotheses. [QuarticLinesModel.lean](../lean/ThetaLaws/Congruences/QuarticLinesModel.lean) meets them at $`(n, b) = (5, 7)`$ in $`\mathbb F_{641} \times \mathbb F_{641}`$ with $`S \ne 0`$, and its mutants fail. The row is in [lean-ternary.md](../docs/lean-ternary.md). Lean does not check Poisson summation, the orbit products of (193), (195) and (197), or Theorem B′.
+
 ## What remains
 
 - **The orbits, (193), (195) and (197).** Theorem P′ holds at every order, so each factor has $`S_\psi(w)^4 = \lvert S_\psi(w) \rvert^4/\kappa_\psi^2`$ with $`\kappa_\psi^2 = K(w)^2\, G(\bar\psi)^2\, \bar\psi(64f^2)`$. The orbit products then need $`\prod_c G(\bar\psi^c)^2`$ exactly. Stickelberger gives its ideal, which is the $`\prod_p \pi_p^{e_p}`$ of (195), but not its root of unity, which carries the sign $`s_\psi`$. That $`B`$ and $`T`$ are integers needs the Birch and Swinnerton-Dyer formula for the CM abelian variety of the orbit, not only for elliptic curves.
