@@ -1,1 +1,35 @@
 d = 163, q in [1, 3000000]: 54223 eligible q, 136 bits, κ = 1 at 27200 (50.16%); wall 952 s on 3 workers
+d = 43, q in [1, 3000000]: 54247 eligible q, 136 bits, κ = 1 at 26998 (49.77%); wall 703 s on 3 workers
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/.sprite/languages/python/pyenv/versions/3.13.17/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/home/sprite/w34/laws/inert_kappa_field.py", line 226, in scan_job
+    row, bits = features(c, q)
+                ~~~~~~~~^^^^^^
+  File "/home/sprite/w34/laws/inert_kappa_field.py", line 212, in features
+    bits.append(B.ell2(r["en"], r["fld"], r["xi"], bool(r["triv2"]), gens[i], KK.class_rep(q), c["zc"]))
+                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w34/laws/inert_base.py", line 105, in ell2
+    assert len(out) == 1, "the two primes over 2 disagree"
+           ^^^^^^^^^^^^^
+AssertionError: the two primes over 2 disagree
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/sprite/w34/laws/inert_kappa_field.py", line 606, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/w34/laws/inert_kappa_field.py", line 600, in main
+    scan(a)
+    ~~~~^^^
+  File "/home/sprite/w34/laws/inert_kappa_field.py", line 242, in scan
+    for out in pool.imap_unordered(scan_job, KK.chunks(qs, a.chunk)):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/.sprite/languages/python/pyenv/versions/3.13.17/lib/python3.13/multiprocessing/pool.py", line 873, in next
+    raise value
+AssertionError: the two primes over 2 disagree

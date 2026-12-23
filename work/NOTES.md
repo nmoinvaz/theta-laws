@@ -33,3 +33,4 @@
 - 11:03 KEY: d=67 kappa = 1+P2+L4_1@2+F4_4@a2+Nspin1@3+Nspin3@2 EXACTLY at all 54298 q (explore_lin2.py, F2 linear solve); governed-only inconsistent
 - 11:09 test part now has exact affine fit section; d=67: kappa = 1+P2+L4_1@2+F4_4@a2+Nspin1@3+Nspin3@2 exact; involution Nspin governed (chi2 11k-27k), cross-degree Nspin not (chi2 ~20); d=163 no exact affine fit with canonical bits
 - 11:18 old dumps renamed old_field_*.txt; started run_scans2.sh (new features: ray bits Rd/Rs/R2, order 163,43,19,67,11) log scan_log2.txt
+- 11:40 run_scans3.sh waits for d=43 then runs 19, 11 (new features); field_67.txt = old dump (exact fit exists, no ray bits)
