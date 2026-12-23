@@ -10,7 +10,7 @@ without importing `Inert256.lean`:
 * `euler_eq_one_iff`: for `q ∤ a`, `euler q a = 1` exactly when `leg a q = 1`;
 * `euler_of_sq`: if `a ≡ s²` and `q ∤ a`, then `euler q a = 1`, so `leg` and `euler` agree on squares.
 
-The converse of `euler_of_sq`, that `euler q a = 1` gives a root of `s² ≡ a`, is not proved here.
+The converse of `euler_of_sq`, that `euler q a = 1` gives a root of `s² ≡ a`, is `euler_one_sq` of `Inert256Sq.lean`.
 
 See `docs/lean-2.md`, the section "Classical inputs in the law tables".
 -/
