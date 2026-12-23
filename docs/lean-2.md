@@ -1,6 +1,6 @@
 # Lean: the cubic character, cubic reciprocity and Stickelberger
 
-This page continues [lean.md](lean.md), which states the conventions and the labels. It proves in core Lean, without Mathlib, the cubic inputs that [Classical inputs](lean.md#classical-inputs) left as hypotheses: the cubic residue symbol, cubic reciprocity for 2 and for two primary primes, the reading of $`\varepsilon`$ in (11) and (12), Stickelberger's congruence of (15), and the supplement at 3. [The converse of Euler's criterion](#the-converse-of-eulers-criterion), [the gcd hypothesis of (3) and the sign of Lemma J](#the-gcd-hypothesis-of-3-and-the-sign-of-lemma-j) are more classical inputs it proves. Each file ends with `#print axioms` for each theorem and model; none uses `sorryAx`, `native_decide` or an axiom beyond `propext`, `Classical.choice` and `Quot.sound`.
+This page continues [lean.md](lean.md), which states the conventions and the labels. It proves in core Lean, without Mathlib, the cubic inputs that [Classical inputs](lean.md#classical-inputs) left as hypotheses: the cubic residue symbol, cubic reciprocity for 2 and for two primary primes, the reading of $`\varepsilon`$ in (11) and (12), Stickelberger's congruence of (15), and the supplement at 3. [The gcd hypothesis of (3) and the sign of Lemma J](#the-gcd-hypothesis-of-3-and-the-sign-of-lemma-j) are two more classical inputs it proves. Each file ends with `#print axioms` for each theorem and model; none uses `sorryAx`, `native_decide` or an axiom beyond `propext`, `Classical.choice` and `Quot.sound`.
 
 | Result | File | What follows |
 |---|---|---|
@@ -16,7 +16,6 @@ This page continues [lean.md](lean.md), which states the conventions and the lab
 | Stickelberger's congruence | [CubicStick.lean](../lean/ThetaLaws/Congruent/CubicStick.lean), [Cubic1315Stick.lean](../lean/ThetaLaws/Cubic1315Stick.lean) | `bn_fac`, `T_eval`, `stick_int`; `stick_ring`, `Hyp15.ofStick`, `stick19`, `stick73` |
 | Models | [CubicModels.lean](../lean/ThetaLaws/Congruent/CubicModels.lean) | the hypotheses hold at $`p = 7, 13, 19, 31`$ and in `modelC13`, `modelC73` |
 | The supplement at 3 | [CubicSupp.lean](../lean/ThetaLaws/Congruent/CubicSupp.lean), [CubicSuppProof.lean](../lean/ThetaLaws/Congruent/CubicSuppProof.lean) | `Supp`, `supp7` to `supp127`: checked at 14 primes; `supp_proved`: `Supp S m n` for every primary $`\pi`$ of prime norm |
-| The converse of Euler's criterion | [EulerConverse.lean](../lean/ThetaLaws/Congruent/EulerConverse.lean), [Inert256Sq.lean](../lean/ThetaLaws/Ternary/Inert256Sq.lean) | `lagrange`; `exists_sq_of_euler`, `euler_one_sq`, `leg_one_iff_sq`; `euler_one_iff_sq`: the symbol 1 of (256) is a square |
 
 **The ring.** `GW` of [Law8.lean](../lean/ThetaLaws/Congruent/Law8.lean) and [Law910.lean](../lean/ThetaLaws/Congruent/Law910.lean) gets the instances of a `Lean.Grind.CommRing`, so `RSum.rsum` and the group algebra `GA p GW` of [GroupAlg.lean](../lean/ThetaLaws/Congruent/GroupAlg.lean) apply to it. [CharSumW.lean](../lean/ThetaLaws/Congruent/CharSumW.lean) and [GaussSumW.lean](../lean/ThetaLaws/Congruent/GaussSumW.lean) are the files of the quartic case with `GW` for `GI`; the permutations of $`[0, p)`$ and the generic sums are the ones of [CharSum.lean](../lean/ThetaLaws/Congruent/CharSum.lean).
 
@@ -55,17 +54,6 @@ At $`\lambda`$ of norm $`q`$, `half` reduces this by $`\varphi_\lambda`$ and app
 ```
 The $`\omega`$-coordinate gives $`3 \mid n + e(3)`$ (`n_plus_e`), that is $`\chi(3) = \omega^{2n}`$ (`chi3_eq`). As $`(1-\omega)^2 = -3\omega`$ and $`(p-1)/3 \equiv m + n \pmod 3`$, $`\chi(1-\omega)^2 = \chi(3)\,\omega^{(p-1)/3}`$ leaves one cube root of 1, $`\omega^{2m}`$ (`chi_lam_sq`, `cube_sq`). `supp7_proved` and `supp127_proved` apply it at the first and last primes of the table above. The routes by Stickelberger's congruence with Gauss's multiplication formula and by an elementary proof were not needed.
 
-## The converse of Euler's criterion
-
-For an odd prime $`q`$ and $`a^{(q-1)/2} \equiv 1 \pmod q`$, $`a`$ is a square mod $`q`$. [EulerConverse.lean](../lean/ThetaLaws/Congruent/EulerConverse.lean) proves it in core Lean from Fermat's little theorem and Lagrange's bound, with no primitive root.
-
-* Polynomials are lists of integer coefficients, constant term first. `pev` is Horner's rule and `pquo` divides by $`X - r`$: $`f(x) = f(r) + (x - r)\, (f/(X - r))(x)`$ (`pev_pquo`), and a list whose quotient and value at $`r`$ vanish mod $`q`$ vanishes (`zq_of_pquo`).
-* `lagrange`: if $`q`$ is prime and a list $`f`$ has as many pairwise incongruent roots mod $`q`$ as its length, every coefficient of $`f`$ is divisible by $`q`$. The proof is by induction on the roots: a root $`r`$ gives the quotient $`f/(X - r)`$, which has one coefficient fewer and the other roots, since $`q \nmid s - r`$.
-* `exists_sq_of_euler`: with $`m = (q-1)/2`$, the squares $`1^2, \dots, m^2`$ are incongruent (`squares_incongruent`, as $`0 \lt i + j + 2 \lt q`$) and are roots of $`X^m - 1`$ by Fermat. A root $`a`$ that is not a square mod $`q`$ would be a further root, so the list of $`X^m - 1`$, of length $`m + 1`$ with last coefficient 1, would vanish mod $`q`$.
-* `euler_one_sq` is the same for naturals, $`a^m \bmod q = 1`$ gives $`x`$ with $`x^2 \bmod q = a \bmod q`$, and `leg_one_iff_sq`: $`(a/q) = 1`$ exactly when $`q \nmid a`$ and $`a`$ is a square mod $`q`$.
-
-[Inert256Sq.lean](../lean/ThetaLaws/Ternary/Inert256Sq.lean) states these for the symbol `euler q a` $`= a^{(q-1)/2} \bmod q`$ of [Inert256.lean](../lean/ThetaLaws/Ternary/Inert256.lean), `twist_q` of which ends in `euler q (npart q m * npart q m₀) = 1`: `euler_one_sq` gives a square, and `sq_euler_one` and `euler_one_iff_sq` the converse for $`q \nmid a`$. That is the hypothesis "Euler's criterion that symbol 1 is a square" of the (256) row of [lean-ternary.md](lean-ternary.md). Inert256Sq.lean does not import Inert256.lean, which needs the large Inert255.lean, so `twist_q` keeps its statement.
-
 ## The gcd hypothesis of (3) and the sign of Lemma J
 
 **The gcd hypothesis.** [SymbolModelsFree.lean](../lean/ThetaLaws/Congruent/SymbolModelsFree.lean) shows that the hypothesis $`\gcd(x, y) = 1`$, which [lean.md](lean.md#the-jacobi-symbol) says `GSym.model` needs, follows from the hypotheses that `law3_odd_symbol`, `law3_even_f` and `twist_f` already have. If $`\nu\bar\pi^2 = b + i`$ with $`\pi = x + yi`$ and $`g = \gcd(x, y)`$, then $`g^2`$ divides both parts of $`\nu\bar\pi^2`$, so $`g^2 \mid 1`$ (`coprime_of_nu`). In `twist_f`, $`\pi = \varpi\kappa`$, and a common factor of the parts of $`\varpi`$ divides $`x`$ and $`y`$, so $`\varpi`$ is coprime too (`coprime_of_dvd`). The statements are true as they stand, so no corrected form is needed.
@@ -84,16 +72,11 @@ For an odd prime $`q`$ and $`a^{(q-1)/2} \equiv 1 \pmod q`$, $`a`$ is a square m
 * `quartic_neg_one`: $`\chi(-1) = (-1)^{(p-1)/4}`$ for the quartic symbol of [QSymModel.lean](../lean/ThetaLaws/Congruent/QSymModel.lean), as $`-1 = i^2`$.
 * `lemmaP_split_proved` and `lemmaP_inert_proved` are `lemmaP_split` and `lemmaP_inert` without `euler_m1` ($`s_1 = s_D`$, from $`(-1/\pi)_2 = 1`$ at $`N\pi \equiv 1 \pmod 4`$, `quad_sign_free`), and, in the split case, without $`\mathrm{cm1} = s_2`$ and $`s_2^2 = 1`$: `s1`, `sD`, `s2` and `cm1` are images in the ring of `IsQuad` symbols and of $`\chi(-1)`$. `lemmaP_split_proved` still takes $`g^2`$ as `lemmaJ_gauss` gives it, Tate's formula, the tame formula and the trace of the character; `lemmaP_inert_proved` takes the same three.
 
-PropQSign.lean does not import [PropQ.lean](../lean/ThetaLaws/Congruences/PropQ.lean), so that it builds without [Quartic.lean](../lean/ThetaLaws/Congruences/Quartic.lean), which PropQ imports. [PropQJoin.lean](../lean/ThetaLaws/Congruences/PropQJoin.lean) imports both and applies the PropQ theorems to the symbols of PropQSign.
-
-* `lemmaJ_sign_joined` is `PropQ.lemmaJ_sign` at $`\mathrm{leg}\, x = (x/p)`$ and $`\mathrm{jac}\, x = (x/\lvert A \rvert)`$ of `Jacobi.model`. The seven hypotheses `irelandRosen_residue`, `legendre_mul`, `euler_m1`, `supplement_2`, `jacobi_reciprocity`, `jacobi_mod` and `jacobi_sq` are proved. `IsQuad` of $`-\bar\pi`$ at $`\pi`$ is the only input. `sign_joined_eq` says that its proof is that of `lemmaJ_sign_proved`, and `sign_five_joined` runs it at $`\pi = 1 + 2i`$.
-* `lemmaP_split_joined` and `lemmaP_inert_joined` are `PropQ.lemmaP_split` and `PropQ.lemmaP_inert` with `euler_m1`, $`\mathrm{cm1} = s_2`$ and $`s_2^2 = 1`$ taken from the `IsQuad` symbols, from $`\chi(-1)`$ and from `lemmaJ_sign_joined`. Their conclusions are those of `lemmaP_split_proved` and `lemmaP_inert_proved`; the other hypotheses are as there.
-
-[Quartic.lean](../lean/ThetaLaws/Congruences/Quartic.lean) keeps its statements and names. Its definitions are in [QuarticDef.lean](../lean/ThetaLaws/Congruences/QuarticDef.lean), the 2,048 triples in [QuarticM01.lean](../lean/ThetaLaws/Congruences/QuarticM01.lean) and [QuarticM23.lean](../lean/ThetaLaws/Congruences/QuarticM23.lean) ($`m = 0, 1`$ and $`m = 2, 3`$), and the two controls in [QuarticCtl1.lean](../lean/ThetaLaws/Congruences/QuarticCtl1.lean) and [QuarticCtl2.lean](../lean/ThetaLaws/Congruences/QuarticCtl2.lean), at one theorem per $`m`$. `quartic_control` adds their counts. No file peaks above 2.5 GB. Of the files that import Quartic, PropQ, QuarticElemJoin and PropQJoin build. [Models.lean](../lean/ThetaLaws/Congruences/Models.lean) and [Axioms.lean](../lean/ThetaLaws/Congruences/Axioms.lean) do not fit under the cap, for reasons of their own: the check `hom0` of Models alone is killed at 4.4 GB, and Axioms imports RootInert, which is killed at 4.4 GB. With its five `decide +kernel` proofs replaced by `sorry`, Models elaborates against the new Quartic, and Axioms only prints the axioms of `law127_finite`, `quartic_control` and `primary_sq`, which keep their names.
+PropQSign.lean does not import [PropQ.lean](../lean/ThetaLaws/Congruences/PropQ.lean). The three lemmas are restated in PropQSign.lean with the hypotheses replaced by proofs, so that they build without [Quartic.lean](../lean/ThetaLaws/Congruences/Quartic.lean), which PropQ imports and whose check is large; Lean does not join them to the PropQ versions.
 
 ## Files
 
-Each file was checked with `leancheck.sh` after `--build` of its imports. The cap of 4.5 GB counts every running Lean process, so the Quartic files were checked one at a time. The monitor samples once a second, so a time of 1 s or 2 s means under that, and a peak of 0 MB means the run ended before the first sample.
+Each file was checked with `leancheck.sh` after `--build` of its imports. The monitor samples once a second, so a time of 1 s or 2 s means under that, and a peak of 0 MB means the run ended before the first sample.
 
 | File | Time | Peak |
 |---|---|---|
@@ -114,17 +97,7 @@ Each file was checked with `leancheck.sh` after `--build` of its imports. The ca
 | SymbolModelsFree.lean | 1 s | not sampled |
 | PropQSign.lean | 2 s | 547 MB |
 | Cubic1315Stick.lean | 1 s | not sampled |
-| EulerConverse.lean | 2 s | 514 MB |
-| Inert256Sq.lean | 1 s | not sampled |
-| QuarticDef.lean | 1 s | 485 MB |
-| QuarticM01.lean | 37 s | 2405 MB |
-| QuarticM23.lean | 38 s | 2414 MB |
-| QuarticCtl1.lean | 70 s | 2273 MB |
-| QuarticCtl2.lean | 78 s | 2430 MB |
-| Quartic.lean | 3 s | 589 MB |
-| PropQ.lean | 2 s | 535 MB |
-| PropQJoin.lean | 2 s | 530 MB |
 
 ## Not proved
 
-Cubic reciprocity is proved for two primary primes of prime norm, and the supplement at 3 for every primary prime. The case of a rational prime $`q \equiv 2 \pmod 3`$, inert in $`\mathbb Z[\omega]`$ and of norm $`q^2`$, is not. The Euler congruence of the twelfth-power symbol $`e = (2/\mathfrak P_0)_{12}^2`$, `heq` of `third_lines_proved`, is proved in [SexticTwo.lean](../lean/ThetaLaws/Congruent/SexticTwo.lean) (`third_lines_sext`); $`q = u q^*`$ with $`u`$ a cube root of 1 and $`q^* \equiv 1 \pmod 2`$ stays a hypothesis. Of (15), only `step4b` is proved: the other steps of `Hyp15` are as in [lean.md](lean.md). Of Lemma J, the sign is proved; $`\lvert J \rvert^2 = p`$, $`\pi \mid J`$, $`g(\chi)^2 = J\, g(\rho)`$, Gauss's sign and the Tate and tame inputs of Lemma P stay hypotheses of [PropQ.lean](../lean/ThetaLaws/Congruences/PropQ.lean), of `lemmaP_split_proved` and `lemmaP_inert_proved`, and of their joined forms. PropQSign.lean is joined to PropQ.lean by [PropQJoin.lean](../lean/ThetaLaws/Congruences/PropQJoin.lean): the PropQ theorems hold with the symbol hypotheses discharged.
+Cubic reciprocity is proved for two primary primes of prime norm, and the supplement at 3 for every primary prime. The case of a rational prime $`q \equiv 2 \pmod 3`$, inert in $`\mathbb Z[\omega]`$ and of norm $`q^2`$, is not. The Euler congruence of the twelfth-power symbol $`e = (2/\mathfrak P_0)_{12}^2`$, `heq` of `third_lines_proved`, is proved in [SexticTwo.lean](../lean/ThetaLaws/Congruent/SexticTwo.lean) (`third_lines_sext`); $`q = u q^*`$ with $`u`$ a cube root of 1 and $`q^* \equiv 1 \pmod 2`$ stays a hypothesis. Of (15), only `step4b` is proved: the other steps of `Hyp15` are as in [lean.md](lean.md). Of Lemma J, the sign is proved; $`\lvert J \rvert^2 = p`$, $`\pi \mid J`$, $`g(\chi)^2 = J\, g(\rho)`$, Gauss's sign and the Tate and tame inputs of Lemma P stay hypotheses of [PropQ.lean](../lean/ThetaLaws/Congruences/PropQ.lean) and of `lemmaP_split_proved` and `lemmaP_inert_proved`. PropQSign.lean is not joined to PropQ.lean.
