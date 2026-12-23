@@ -1,0 +1,11 @@
+# NOTES task 51 (times are `date -u`)
+
+- 2026-12-23 19:31Z start. Read inert-256, base, h6, kappa-2, kappa-3, 257 (partly), base-2.
+- 19:36Z (clock): plan alpha* = g° (-1)^b1 2^b2, b1=l2(-1), b2=l2(-d) at g°, b3=0 (g° has valuation 0 at degree-1
+  primes of F over q). kappa from kappa-3 Thm 5 (P2 + [q=3 mod 4] + N3@1 + N3@2 + R2).
+- Checked: den(x(P_E)) in minimal model = 1 or 2^k at all five d (x = 5/4, 0, 41/4, 201/4, 850): no odd q has
+  P_E = O mod q, so alignment (base Step 4) is defined at every eligible q. q=3 inert at d=19,43,67,163 but not eligible.
+- Reuse: kappa_field nwinit(d) (units, pis, beta, lelts), KK.init, B.align_data (alignment), B.ell2 (type B needs find_zd).
+- Alignment undecided only where P_E mod q is 2-torsion (q=3 mod 4): there both primes of each degree give the same symbol.
+- 19:37Z wrote laws/inert_256_every_q.py (predict from local data; d=11 small test passes 0 failures). Next: test all d, timing, full runs, page.
+- 19:41Z BT arXiv:2506.03465 read (pypdf in ~/dl/bt-2506-03465): Thm 1.1 (Sec 1): E/K CM, any prime p, corank_Zp Sel_p^inf(E/K)=0 => ord_{s=1}L=0; E over Q ok. Key math: formula (star) from base Cor 4 holds for ANY admissible alpha; alpha*=g°(-1)^b1 2^b2 gives constant bracket via (u*,-1)_2=b1 [(2,-1)=1,(-1,-1)=-1], (u*,5)_2=b2 [(-1,5)=1,(2,5)=-1]; b3=0 as g° unit at deg-1 primes.
