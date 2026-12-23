@@ -62,7 +62,5 @@ def countOk (a k : Nat) : Bool :=
 
 
 set_option maxRecDepth 100000
-theorem c05 : countOk 0 5 = true := by decide +kernel
-theorem c15 : countOk 1 5 = true := by decide +kernel
-theorem c24 : countOk 2 4 = true := by decide +kernel
+theorem c23 : countOk 2 3 = true := by decide +kernel
 end ThetaLaws.Ternary.Inert261B

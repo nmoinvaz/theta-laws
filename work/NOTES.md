@@ -14,3 +14,4 @@
 2026-12-23T02:56:47Z Inert259Tame.lean: all lemmas + tame_all pass with heavy decides sorried; running full check (bg, ~6min) -> work/tame_full.log
 2026-12-23T02:57:46Z Wrote Inert261B.lean draft (bordered matrix count identity: #kerB = #kerPhiT * #radN(C), finite by bitmask). Tame full check running in bg; waiting before running 261 test (leancheck caps sum of lean procs).
 2026-12-23T03:01:16Z Inert259Tame.lean FULL check passes (exit 0, peak 3257MB, tame_all proven). Next: 261 test, then #print axioms, mutants, docs, pages, ThetaLaws.lean imports, report.
+2026-12-23T03:04:59Z Inert261B.lean passes (peak 3.3GB, 10 sizes). Now mutants -> work/mut/*.lean

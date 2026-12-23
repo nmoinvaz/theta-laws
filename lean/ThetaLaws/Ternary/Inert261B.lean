@@ -2,11 +2,13 @@
 # Law (261): the bordered matrix
 
 `inert-261.md`, claim 5 of the Statement and the proof of the bordered matrix. `Φ` is an `a × k` matrix over `𝔽₂`,
-`N = ker Φ`, `v = rank Φ`, and `C` a symmetric `k × k` matrix with zero diagonal (an alternating matrix). The bordered
+`N = ker Φ`, `v = rank Φ`, and `C` a `k × k` matrix, alternating on the page. The bordered
 matrix `B = (0 Φ; Φᵀ C)` has kernel `{(α, y) : Φy = 0, Φᵀα + Cy = 0}`. The page shows
 `dim ker B = (a - v) + corank(C|_N)`, that is `#ker B = #ker Φᵀ · #rad_N(C)` with
-`rad_N(C) = {y ∈ N : y'ᵀ C y = 0 for all y' ∈ N}`. `count_ok` checks this identity for every `Φ` and every alternating `C`
-at the sizes `(a, k)` listed in `sizes`, as `Bool` bitmasks and by `decide`. Vectors are `Nat` bitmasks, the rows of `Φ`
+`rad_N(C) = {y ∈ N : y'ᵀ C y = 0 for all y' ∈ N}`. `countOk` checks this identity for every `Φ` and every alternating `C`
+at the sizes `(a, k)` of the theorems below, as `Bool` bitmasks and by `decide`. The identity does not use symmetry: `Bx = 0` is solvable in `α` exactly when
+`Cy ⊥ N`. These are `a = 0` and `a = 1` with `k ≤ 4`,
+and `a = 2` with `k ≤ 3`; the page's script meets `a ≤ 2` and `k ≤ 6`, so larger sizes stay in Python. Vectors are `Nat` bitmasks, the rows of `Φ`
 and `C` are masks, and `C` is given by the bits of one code, `k(k - 1)/2` of them.
 -/
 
@@ -59,5 +61,19 @@ def radN (a k p c : Nat) : Nat :=
 def countOk (a k : Nat) : Bool :=
   (List.range (2 ^ (a * k))).all fun p => (List.range (2 ^ (k * (k - 1) / 2))).all fun c =>
     kerB a k p c == kerT a k p * radN a k p c
+
+
+set_option maxRecDepth 100000
+
+theorem bordered_0_2 : countOk 0 2 = true := by decide +kernel
+theorem bordered_0_3 : countOk 0 3 = true := by decide +kernel
+theorem bordered_0_4 : countOk 0 4 = true := by decide +kernel
+theorem bordered_1_1 : countOk 1 1 = true := by decide +kernel
+theorem bordered_1_2 : countOk 1 2 = true := by decide +kernel
+theorem bordered_1_3 : countOk 1 3 = true := by decide +kernel
+theorem bordered_1_4 : countOk 1 4 = true := by decide +kernel
+theorem bordered_2_1 : countOk 2 1 = true := by decide +kernel
+theorem bordered_2_2 : countOk 2 2 = true := by decide +kernel
+theorem bordered_2_3 : countOk 2 3 = true := by decide +kernel
 
 end ThetaLaws.Ternary.Inert261B
