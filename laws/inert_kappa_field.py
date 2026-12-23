@@ -1077,7 +1077,7 @@ def nwinit(d):
         even[m] = all(int(pari.nfeltval(Lb, e, pr)) % 2 == 0 for pr in dp)
     Z = sorted(m for m in c["lelts"] if pos[m] and sq[m])
     unit_of = {}
-    for e in range(1 << len(units)):
+    for e in [0] + upos:
         unit_of.setdefault(lclass(c, rel_norm(c, elts[e])), e)
     c.update(xiEc=lclass(c, c["xiE"]), sgn_tab=tab, sgn_elts=elts, upos=upos, pis=pis, Z=Z,
              Zeven=[m for m in Z if even[m]], Zodd=[m for m in Z if not even[m]], unit_of=unit_of,
@@ -1113,6 +1113,11 @@ def gen_row(c, r, q, order, xp, g, pi=0):
     pari, F, en = c["pari"], c["F"], c["en"]
     z0 = lclass(c, pari.lift(pari.Mod(rel_norm(c, g) * xp, en.Lpol)))
     out = dict(z0=z0, fac="1", pre=dict(N=[nonsq(pari, F, order[j], g, 2) for j in range(3)], R2=ell2_bit(c, r, g, q)))
+    w2 = [pr for pr in c["fprs"] if int(pr[0]) == 2]
+    if len(w2) == 2:
+        sym = [[int(pari.nfhilbert(F, g, a, W) == -1) for a in c["asetF"][5:]] for W in w2]
+        out["bk"] = [x ^ y for x, y in zip(*sym)]
+        out["bk1"] = sym[0]
     if z0 in c["Zodd"]:
         g = totpos(c, times(c, g, c["pis"][pi]))
         out["fac"] = "pi"
@@ -1145,6 +1150,11 @@ def normal_job(qs):
                    x2=int(not r["tab"][r["x"]][1][0]), triv2=r["triv2"])
         row["g"] = gen_row(c, r, q, order, xp, g0)
         row["h"] = [int(pari.nfhilbert(F, g0, a, W) == -1) for W in c["fprs"] for a in c["asetF"]]
+        lq = sorted(pari.idealprimedec(Lb, q), key=lambda p_: int(p_[3]))
+        gv = list(p_bits(c, q)) + [q % 64 >> j & 1 for j in range(6)]
+        gv += [nonsq(pari, Lb, pr, x, 2) for x in c["lb"] for pr in lq]
+        gv += [nonsq(pari, F, pr, x, 2) for x in c["fb"] for pr in order]
+        row["gov"] = gv
         if c["mix"] is not None:
             gm = times(c, g0, c["sgn_elts"][c["mix"]])
             row["mixed"] = dict(N=[nonsq(pari, F, order[j], gm, 2) for j in range(3)],
@@ -1213,6 +1223,18 @@ def normal(a):
                            % 2 != r["kappa"] for r in pre])
             print(f"  control, the totally positive g without the factor: fit fails at {int(pp.sum())} of {len(pre)} q "
                   f"where a factor is needed")
+        if "bk" in rows[0]["g"]:
+            gens = [r["g"] for r in rows] + [g_ for r in rows for g_ in r.get("alt", [])]
+            tgt = np.array([int(g_["z0"] != 0) for g_ in gens])
+            both = np.array([g_["bk"] for g_ in gens])
+            one = np.array([g_["bk1"] for g_ in gens])
+            fails = [int((both[:, k] != tgt).sum()) for k in range(both.shape[1])]
+            alone = [int((one[:, k] != tgt).sum()) for k in range(one.shape[1])]
+            print(f"  the bit b(g) = [ζ(g) = 8] against (N(g), t + k)_(w_2) = (g, t + k)_(W_1) + (g, t + k)_(W_2),"
+                  f" k = -4..4, at {len(gens)} generators (every q, and the 3 others at every 4th q): failures per k: "
+                  f"{fails}; against (g, t + k)_(W_1) alone: {alone}")
+            assert fails[0] == 0 and 0 < min(fails[k] for k in range(len(fails)) if fails[k]) < len(gens)
+            print("  " + line2_check(c))
         mx = [r for r in rows if "mixed" in r]
         if mx:
             mm = np.array([(r["P2"] + r["q3"] + r["mixed"]["N"][1] + r["mixed"]["N"][2] + r["mixed"]["rs"][1]
@@ -1240,18 +1262,108 @@ def normal(a):
         xs = f2_system(cols, rng.permutation(kap), rng)
         assert xs is None
         print("  shuffled κ on the same columns: no solution")
+        if a.share:
+            share(rows, c, d, rng)
+        print(f"  d = {d}: {time.time() - t0:.0f} s", flush=True)
+
+
+def line2_check(c):
+    """the image of E^(D)(Q_2)/2 in L_(w_2)^×/□ for the four classes D = 1, 3, 5, 7 of −q mod squares: it is a line, and
+    the Hilbert symbol with t − 4 is 1 on it and −1 on the class 8"""
+    import random
+    import inert_256_fit as FIT
+    pari, Lb = c["pari"], c["Lb"]
+    _, a4, a6, Lpol = FIT.setup(pari, c["d"])
+    assert str(Lpol) == str(c["en"].Lpol)
+    w2 = [p_ for p_ in c["lprs"] if int(p_[0]) == 2][0]
+    a0 = pari("t - 4")
+    rng = random.Random(3)
+    m8 = c["lelts"][8]
+    out = {}
+    for D in (1, 3, 5, 7):
+        gens = FIT.local_image(pari, Lb, a4, a6, D, 2, rng)
+        assert len(gens) == 1
+        out[D] = (int(pari.nfhilbert(Lb, gens[0], a0, w2)), int(pari.nfhilbert(Lb, gens[0], m8, w2)))
+    assert all(v == (1, -1) for v in out.values()) and int(pari.nfhilbert(Lb, m8, a0, w2)) == -1
+    return (f"L = Q(t), t^3 + ({a4}) t + ({a6}) = 0: the image of E^(D)(Q_2)/2 is spanned by one class for "
+            f"D = 1, 3, 5, 7; its symbols (with t − 4, with the class 8) at w_2 are {out}; (class 8, t − 4)_(w_2) = -1")
+
+
+def share(rows, c, d, rng):
+    """N_3@1(g) and N_3@2(g) of the normalized generator, and their sum, against the governed bits: P_j, q mod 64, the
+    quadratic symbols of L(S_0, 2) at the primes of L over q, those of F(S_0, 2) at the primes of F over q, and the
+    ray class bits of g (its 2-adic symbol and its Hilbert symbols at the primes over 2 and d)"""
+    N = len(rows)
+    nl, nf = len(c["lb"]), len(c["fb"])
+    gv = np.array([r["gov"] for r in rows], dtype=np.int64)
+    off = [0, 5, 11, 11 + 2 * nl, 11 + 2 * nl + 4 * nf]
+    pj, q64, lb_, fb_ = (gv[:, off[i]:off[i + 1]] for i in range(4))
+    ray = np.array([[r["g"]["R2"]] + r["h"] for r in rows], dtype=np.int64)
+    N1, N2 = (np.array([r["g"]["N"][j] for r in rows], dtype=np.int64) for j in (1, 2))
+    kap = np.array([r["kappa"] for r in rows], dtype=np.int64)
+    G = (kap + N1 + N2) % 2
+    groups = {"P_2..P_6": pj, "q mod 64": q64, "P_j, q mod 64": np.concatenate([pj, q64], 1),
+              "L(S_0,2) at q_1, q_2": lb_, "F(S_0,2) at the four primes": fb_, "ray class bits of g": ray}
+    targets = {"N_3@1": N1, "N_3@2": N2, "N_3@1 + N_3@2": (N1 + N2) % 2, "κ": kap,
+               "κ + N_3@1 + N_3@2 (governed, control)": G}
+    shuf = [rng.permutation(N1) for _ in range(20)]
+    print(f"  equidistribution of the symbols of the normalized generator (N = {N}): shares of 1: "
+          + ", ".join(f"{k_} {100 * v.mean():.2f}%" for k_, v in targets.items()))
+    print("  χ² of one common share over the classes of a group (z of Wilson–Hilferty; groups of at most 12 bits), "
+          "then the largest parity of at most 3 bits of the group (z) with the largest for a shuffle of the target")
+    for gname, M in groups.items():
+        for tname, y in targets.items():
+            if M.shape[1] <= 12:
+                g = group_stats(classes_of(M, range(M.shape[1])), y, shuf)
+                head = f"χ² z {g['z']:+5.1f} (m = {g['m']}), purity z {g['zp']:+5.1f}"
+            else:
+                head = "χ² not used (more than 12 bits)"
+            top, _ = subset_scan(M, y, 3)
+            nul = subset_scan(M, rng.permutation(y), 3)[0][0][0]
+            print(f"    {gname:28s} {tname:40s} {head}; parity |z| {top[0][0]:.2f} (shuffle {nul:.2f})")
+    pool = np.concatenate([pj, q64, lb_, fb_], 1)
+    names = ([f"P{j}" for j in range(2, 7)] + [f"q64.{j}" for j in range(6)] + [f"L{i}@q{k}" for i in range(nl)
+             for k in (1, 2)] + [f"F{i}@{k}" for i in range(nf) for k in range(4)])
+    print(f"  any function of at most 3 governed bits ({pool.shape[1]} bits: P_j, q mod 64, the symbols of L(S_0,2) "
+          "and F(S_0,2) at the primes over q): the largest χ² of the target against the joint value (df 7), purity "
+          "of that triple, and the largest χ² for a shuffle of the target")
+    for tname, y in targets.items():
+        top, _ = subset_scan(pool, y, 3, True)
+        chi, S = top[0]
+        _, n_, k_ = class_counts(classes_of(pool, S), y)
+        nul = subset_scan(pool, rng.permutation(y), 3, True)[0][0][0]
+        print(f"    {tname:40s} χ² {chi:9.1f} at {[names[j] for j in S]}, purity {purity(n_, k_):.4f}; "
+              f"shuffle {nul:.1f}")
+    return dict(kap=kap, G=G, N1=N1, N2=N2)
+
+
+def share_part(a):
+    """share() on the rows of the dumps of --part normal at d, several ranges together"""
+    rng = np.random.default_rng(13)
+    for d in a.d:
+        t0 = time.time()
+        rows = []
+        for f in a.dumps:
+            with open(f.replace("{d}", str(d))) as fh:
+                rows += json.load(fh)
+        rows.sort(key=lambda r: r["q"])
+        c = nwinit(d)
+        print(f"d = {d}: {len(rows)} eligible q in [{rows[0]['q']}, {rows[-1]['q']}] from {len(a.dumps)} dump(s)")
+        share(rows, c, d, rng)
         print(f"  d = {d}: {time.time() - t0:.0f} s", flush=True)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", choices=("scan", "test", "oor", "defect", "normal"), required=True)
+    ap.add_argument("--part", choices=("scan", "test", "oor", "defect", "normal", "share"), required=True)
     ap.add_argument("--d", type=int, nargs="*", default=[11])
     ap.add_argument("--qlo", type=int, default=1)
     ap.add_argument("--qhi", type=int, default=100000)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--chunk", type=int, default=40)
     ap.add_argument("--dump", default="")
+    ap.add_argument("--share", action="store_true")
+    ap.add_argument("--dumps", nargs="*", default=[])
     ap.add_argument("--sections", default="groups,scans,fits")
     a = ap.parse_args()
     if a.part == "scan":
@@ -1262,6 +1374,8 @@ def main():
         defect(a)
     elif a.part == "normal":
         normal(a)
+    elif a.part == "share":
+        share_part(a)
     else:
         test(a)
 

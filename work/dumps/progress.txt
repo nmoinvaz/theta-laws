@@ -1,0 +1,1 @@
+done: --part normal --d 11 --qlo 1 --qhi 500000 --workers 3 --dump ../work/dumps/n_{d}_a.json
