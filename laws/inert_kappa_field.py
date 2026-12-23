@@ -485,6 +485,16 @@ def test(a):
                     ctl = subset_scan(sub, meta["tq"], 3, anyfn)[0][0][0]
                     assert ctl > 3 * max(nulls)
                     print(f"    control [H ∉ 2E]: largest {ctl:.2f} (detected)")
+        gov = pools["governed bits (P_E, q, L and F symbols and quartic bits, L spin)"]
+        vals, nul = [], []
+        for k, nm in enumerate(names):
+            if nm.startswith("Nspin"):
+                y = bits[:, k]
+                vals.append(subset_scan(bits[:, gov], y, 3, False)[0][0][0])
+                nul.append(subset_scan(bits[:, gov], rng.permutation(y), 3, False)[0][0][0])
+        print(f"  the {len(vals)} normalized generator symbols as targets: largest |z| of a parity of at most 3 "
+              f"governed bits {min(vals):.2f} to {max(vals):.2f}; for a shuffle of each: {min(nul):.2f} to "
+              f"{max(nul):.2f}")
         print(f"  d = {d}: {time.time() - t0:.0f} s", flush=True)
 
 

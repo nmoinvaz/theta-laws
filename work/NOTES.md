@@ -29,3 +29,4 @@
 - 10:20 restarted scans again (odd-prime mask column added, dump col 10)
 - 10:21 wrote Literature section in inert-kappa.md (needs anchor fix after data section title)
 - 10:34 restarted scans with Nspin (normalized generators), 35 ms/q; field_163_v1 was previous run (kept in work/ as field_163_v1.txt - deleted by rm?)
+- 10:50 test on d=163: governed pool nothing (z 4.05 vs null 4.0), +Nspin: z 59.9 (P2,F,Nspin0@3), chi2 6942 vs 30; kappa purity 0.85 on Nspin+P2,q16 (416 classes) vs null .53; scans for 67,43,19,11 still running (13 min each, d=11 ~45)
