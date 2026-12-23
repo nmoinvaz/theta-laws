@@ -1,0 +1,20 @@
+leancheck: ThetaLaws.Ternary.Inert255Def exit 0, peak 0 MB
+  build Def 1 s
+leancheck: ThetaLaws.Ternary.Inert255Grp0 exit 0, peak 913 MB
+  build Grp0 6 s
+leancheck: ThetaLaws.Ternary.Inert255Grp1 exit 0, peak 912 MB
+  build Grp1 6 s
+leancheck: ThetaLaws.Ternary.Inert255Cup0 exit 0, peak 2286 MB
+  build Cup0 20 s
+leancheck: ThetaLaws.Ternary.Inert255Cup1 exit 0, peak 2291 MB
+  build Cup1 21 s
+leancheck: ThetaLaws.Ternary.Inert255Cup2 exit 0, peak 2290 MB
+  build Cup2 22 s
+leancheck: ThetaLaws.Ternary.Inert255Cup3 exit 0, peak 2286 MB
+  build Cup3 22 s
+leancheck: ThetaLaws.Ternary.Inert255Cup4 exit 0, peak 2290 MB
+  build Cup4 22 s
+leancheck: ThetaLaws.Ternary.Inert255Cup5 exit 0, peak 2291 MB
+  build Cup5 21 s
+leancheck: ThetaLaws/Ternary/Inert255.lean exit 0, peak 517 MB
+  check Inert255 2 s

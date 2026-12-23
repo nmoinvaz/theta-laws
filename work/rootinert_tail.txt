@@ -1,0 +1,54 @@
+/-- The finite facts behind `Symbol2.checkWith_eq`, at the five fields: the coordinates, the Gram form, and the
+classes the check uses. -/
+theorem data_inert :
+    [F11, F19, F43, F67, F163].all (fun F => F.coordOK && F.gramOK && F.unitsOK && F.domOK) = true := by
+  decide +kernel
+
+theorem check_d11 : F11.check = true := by decide +kernel
+theorem check_d19 : F19.check = true := by decide +kernel
+theorem check_d43 : F43.check = true := by decide +kernel
+theorem check_d67 : F67.check = true := by decide +kernel
+theorem check_d163 : F163.check = true := by decide +kernel
+
+theorem data_of (F : Inert) (h : F ∈ [F11, F19, F43, F67, F163]) :
+    F.coordOK = true ∧ F.gramOK = true ∧ F.unitsOK = true ∧ F.domOK = true := by
+  have := List.all_eq_true.1 data_inert F h
+  simp only [Bool.and_eq_true] at this
+  exact ⟨this.1.1.1, this.1.1.2, this.1.2, this.2⟩
+
+/-- **(131) and (136) at the inert fields.** Let `S` be the quadratic Hilbert symbol at 2, with the properties of
+`Symbol2`. At `d = 11, 19, 43, 67, 163`, at each of the 48 classes of `π_𝔫` mod 8, each of the 8 units `u` and
+`j = 0, 1, 2`, the right side of Proposition T times `(ūw̄/|uw|)^{2j+1}`, computed from `S` by Tate's local
+constants with exact Gauss sums, is `(-1)^j (-d/2) (-1)^{[d ∣ N(D)]}`. Every Gauss sum at 2 is `2^a ζ₈^k`.
+
+This is the finite step of (131) and (136) in `proofs/root-numbers.md`: the class check of `local.py` and the
+reduction of Lemma C at 2 to the class mod 8. Weaker than the page: the statement is the identity of the
+exponents of `ζ₈` that the computation encodes. The evaluation of each local phase as `ξ^u(c) τ/|τ|` (Tate
+(3.2.6.1), (3.2.6.2)), the phase of `τ = 2^a ζ₈^k` as `ζ₈^k`, the phase `((2/d) i)^e` of the Gauss sum at `√-d`,
+which rests on Gauss's sign [IR, Ch. 6 §4], and the tame symbols at `√-d` [Neukirch V (3.4)] are written into
+`lhsWith`, not derived from a model of `ℂ`. -/
+theorem law131_inert (F : Inert) (hF : F ∈ [F11, F19, F43, F67, F163]) (S : F.Symbol2) :
+    F.checkWith S.hb = true := by
+  obtain ⟨hc, hg, hu, hd⟩ := data_of F hF
+  rw [S.checkWith_eq hc hg hu hd]
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hF
+  rcases hF with rfl | rfl | rfl | rfl | rfl
+  · exact check_d11
+  · exact check_d19
+  · exact check_d43
+  · exact check_d67
+  · exact check_d163
+
+/-- `Symbol2` has a model at each of the five fields, the Gram form of `Inert.model`, so `law131_inert` is not
+vacuous. -/
+theorem model_inert : [F11, F19, F43, F67, F163].all Inert.modelOK = true := by decide +kernel
+
+theorem symbol2_nonempty (F : Inert) (hF : F ∈ [F11, F19, F43, F67, F163]) : Nonempty F.Symbol2 := by
+  obtain ⟨hc, _, hu, _⟩ := data_of F hF
+  exact ⟨F.model hc hu (List.all_eq_true.1 model_inert F hF)⟩
+
+/-- The control: without `(-1)^{[d ∣ N(D)]}` the identity holds at 288 of the 1,152 cases, as in `local.py`. -/
+theorem law131_control :
+    [F11, F19, F43, F67, F163].map Inert.control1 = [288, 288, 288, 288, 288] := by decide +kernel
+
+end ThetaLaws.Congruences.RootInert

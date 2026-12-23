@@ -1,0 +1,16 @@
+leancheck: ThetaLaws/Ternary/Inert255Grp0.lean exit 0, peak 912 MB
+  Grp0 6 s
+leancheck: ThetaLaws/Ternary/Inert255Grp1.lean exit 0, peak 911 MB
+  Grp1 5 s
+leancheck: ThetaLaws/Ternary/Inert255Cup0.lean exit 0, peak 2286 MB
+  Cup0 20 s
+leancheck: ThetaLaws/Ternary/Inert255Cup1.lean exit 0, peak 2291 MB
+  Cup1 19 s
+leancheck: ThetaLaws/Ternary/Inert255Cup2.lean exit 0, peak 2291 MB
+  Cup2 21 s
+leancheck: ThetaLaws/Ternary/Inert255Cup3.lean exit 0, peak 2286 MB
+  Cup3 20 s
+leancheck: ThetaLaws/Ternary/Inert255Cup4.lean exit 0, peak 2290 MB
+  Cup4 20 s
+leancheck: ThetaLaws/Ternary/Inert255Cup5.lean exit 0, peak 2291 MB
+  Cup5 20 s
