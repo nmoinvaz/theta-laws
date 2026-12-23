@@ -1,0 +1,16 @@
+#check @Fin.add_comm
+#check @Fin.add_assoc
+#check @Fin.sub_add_cancel
+#check @Fin.add_sub_cancel
+#check @Fin.neg_add_cancel
+#check @Fin.add_neg_cancel
+#check @Fin.sub_sub
+#check @Fin.add_sub_add_right_cancel
+#check @Fin.sub_eq_iff_eq_add
+#check @Fin.add_left_cancel
+#check @Fin.val_add
+#check @Fin.val_sub
+#check @Nat.mod_add_mod
+#check @Nat.add_mod_mod
+#check @List.finRange
+#check @Nat.choose
