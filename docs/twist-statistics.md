@@ -2,7 +2,7 @@
 
 Notation is on [notation.md](notation.md), and $`E`$, $`g_\pm`$, $`c_\pm`$, $`I`$, $`s`$, $`k`$ and (254) on [inert-2.md](inert-2.md#ш-of-the-twists). What is checked and the scripts are on [status3.md](status3.md).
 
-(254) gives the order of Ш at every imaginary twist of the five curves with $`L \ne 0`$. It is proved at $`d = 11`$ and 19 and rests on (190) at 43, 67 and 163. [inert_sha.py](../laws/inert_sha.py) computes it at every $`m`$ to $`10^7`$ at 11, $`10^6`$ at 19 and 163, $`2 \cdot 10^6`$ at 43 and $`5 \cdot 10^6`$ at 67. This page tests models of $`L`$-values and of Ш against these twists.
+(254) gives the order of Ш at every imaginary twist of the five curves with $`L \ne 0`$. It is proved at $`d = 11`$, 19 and 43 and rests on (190) at 67 and 163. [inert_sha.py](../laws/inert_sha.py) computes it at every $`m`$ to $`10^7`$ at 11, $`10^6`$ at 19 and 163, $`2 \cdot 10^6`$ at 43 and $`5 \cdot 10^6`$ at 67. This page tests models of $`L`$-values and of Ш against these twists.
 
 ## Vanishing
 

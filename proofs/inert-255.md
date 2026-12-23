@@ -12,7 +12,7 @@ Let $`d = 43`$ or 163, $`K = \mathbb Q(\sqrt{-d})`$, and $`E: y^2 = x^3 + a_4 x 
 v_2\Bigl(\frac{\sqrt{dm}\, L(E^{(-m)}, 1)}{\Omega}\Bigr) \begin{cases} = 3 & n(m) \text{ even} \\ \ge 5 & n(m) \text{ odd} \end{cases}
 ```
 
-with $`v_2(0) = \infty`$. (190) gives the left side as $`8 g_-(m)^2`$, so with (190) this is (255). (190) is checked only at 43 and 163, so (255) as stated, with $`g_-`$, rests on it; the form above does not.
+with $`v_2(0) = \infty`$. (190) gives the left side as $`8 g_-(m)^2`$, so with (190) this is (255). (190) is proved at 43 on [inert-190.md](inert-190.md) and checked only at 163, so (255) as stated, with $`g_-`$, is proved at 43 and rests on (190) at 163; the form above does not.
 
 ## Step 1: the Selmer group
 
