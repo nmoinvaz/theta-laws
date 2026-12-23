@@ -217,7 +217,7 @@ stats PR, k = 4: Poonen–Rains Prop. 2.6(c) finite law of dim(Z ∩ W), conditi
 stats PR, limit k → ∞, parity 0 (Prop. 2.6(f) conditioned): 0: 0.4194, 2: 0.5592, 4: 0.0213, 6: 0.0000
 stats PR, limit k → ∞, parity 1 (Prop. 2.6(f) conditioned): 1: 0.8388, 3: 0.1598, 5: 0.0014
 stats, d = 11: pool of 56 inert q ≤ 600
-stats, d = 11, k = 3, a = 1: 1771 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.479 ± 0.042 (model 0.438); 2: 0.516 ± 0.038 (model 0.547); 4: 0.005 ± 0.006 (model 0.016)
+stats, d = 11, k = 3, a = 1: 1771 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.479 ± 0.042 (model 0.438); 2: 0.516 ± 0.038 (model 0.547); 4: 0.005 ± 0.006 (model 0.016); dimension 4 needs φ = 0 at all three primes and C = 0: 9 of the 23 primes have φ_q(ξ_E) = 0, C(9, 3) / 8 = 10.5 sets expected, 9 observed
 stats, d = 11, k = 4, a = 0: 6000 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.475 ± 0.035 (model 0.438); 2: 0.517 ± 0.029 (model 0.547); 4: 0.008 ± 0.007 (model 0.016)
 stats c, d = 11, parity even: |Z| = 56 primes q ≤ 593, c symmetric, density of c = 1 0.531
 stats c, d = 11, k = 2, 1540 subsets: corank 0: 0.531 (alt. 0.500, null 0.500 ± 0.014, z = +2.3); corank 2: 0.469 (alt. 0.500, null 0.500 ± 0.014, z = -2.3)
@@ -228,7 +228,7 @@ stats c, d = 11, k = 2, 435 subsets: corank 0: 0.554 (alt. 0.500, null 0.500 ± 
 stats c, d = 11, k = 3, 4060 subsets: corank 1: 0.912 (alt. 0.875, null 0.877 ± 0.018, z = +1.9); corank 3: 0.088 (alt. 0.125, null 0.123 ± 0.018, z = -1.9)
 stats c, d = 11, k = 4, 27405 subsets: corank 0: 0.476 (alt. 0.438, null 0.440 ± 0.019, z = +1.8); corank 2: 0.517 (alt. 0.547, null 0.545 ± 0.015, z = -1.9); corank 4: 0.007 (alt. 0.016, null 0.015 ± 0.005, z = -1.6)
 stats, d = 19: pool of 54 inert q ≤ 600
-stats, d = 19, k = 3, a = 1: 2024 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.472 ± 0.034 (model 0.438); 2: 0.523 ± 0.030 (model 0.547); 4: 0.005 ± 0.005 (model 0.016)
+stats, d = 19, k = 3, a = 1: 2024 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.472 ± 0.034 (model 0.438); 2: 0.523 ± 0.030 (model 0.547); 4: 0.005 ± 0.005 (model 0.016); dimension 4 needs φ = 0 at all three primes and C = 0: 9 of the 24 primes have φ_q(ξ_E) = 0, C(9, 3) / 8 = 10.5 sets expected, 10 observed
 stats, d = 19, k = 4, a = 0: 6000 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.457 ± 0.042 (model 0.438); 2: 0.533 ± 0.034 (model 0.547); 4: 0.011 ± 0.008 (model 0.016)
 stats c, d = 19, parity even: |Z| = 54 primes q ≤ 599, c symmetric, density of c = 1 0.508
 stats c, d = 19, k = 2, 1431 subsets: corank 0: 0.508 (alt. 0.500, null 0.500 ± 0.014, z = +0.5); corank 2: 0.492 (alt. 0.500, null 0.500 ± 0.014, z = -0.5)
@@ -239,7 +239,7 @@ stats c, d = 19, k = 2, 378 subsets: corank 0: 0.508 (alt. 0.500, null 0.501 ± 
 stats c, d = 19, k = 3, 3276 subsets: corank 1: 0.882 (alt. 0.875, null 0.875 ± 0.020, z = +0.4); corank 3: 0.118 (alt. 0.125, null 0.125 ± 0.020, z = -0.4)
 stats c, d = 19, k = 4, 20475 subsets: corank 0: 0.446 (alt. 0.438, null 0.437 ± 0.023, z = +0.4); corank 2: 0.541 (alt. 0.547, null 0.547 ± 0.017, z = -0.4); corank 4: 0.013 (alt. 0.016, null 0.016 ± 0.006, z = -0.5)
 stats, d = 67: pool of 52 inert q ≤ 600
-stats, d = 67, k = 3, a = 1: 1140 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.470 ± 0.036 (model 0.438); 2: 0.529 ± 0.035 (model 0.547); 4: 0.001 ± 0.002 (model 0.016)
+stats, d = 67, k = 3, a = 1: 1140 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.470 ± 0.036 (model 0.438); 2: 0.529 ± 0.035 (model 0.547); 4: 0.001 ± 0.002 (model 0.016); dimension 4 needs φ = 0 at all three primes and C = 0: 7 of the 20 primes have φ_q(ξ_E) = 0, C(7, 3) / 8 = 4.4 sets expected, 1 observed
 stats, d = 67, k = 4, a = 0: 4845 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.451 ± 0.044 (model 0.438); 2: 0.538 ± 0.036 (model 0.547); 4: 0.011 ± 0.009 (model 0.016)
 stats c, d = 67, parity even: |Z| = 52 primes q ≤ 599, c symmetric, density of c = 1 0.508
 stats c, d = 67, k = 2, 1326 subsets: corank 0: 0.508 (alt. 0.500, null 0.501 ± 0.014, z = +0.5); corank 2: 0.492 (alt. 0.500, null 0.499 ± 0.014, z = -0.5)
@@ -250,7 +250,7 @@ stats c, d = 67, k = 2, 276 subsets: corank 0: 0.518 (alt. 0.500, null 0.498 ± 
 stats c, d = 67, k = 3, 2024 subsets: corank 1: 0.885 (alt. 0.875, null 0.877 ± 0.023, z = +0.4); corank 3: 0.115 (alt. 0.125, null 0.123 ± 0.023, z = -0.4)
 stats c, d = 67, k = 4, 10626 subsets: corank 0: 0.443 (alt. 0.438, null 0.441 ± 0.025, z = +0.1); corank 2: 0.544 (alt. 0.547, null 0.544 ± 0.019, z = -0.0); corank 4: 0.013 (alt. 0.016, null 0.015 ± 0.006, z = -0.2)
 stats, d = 43: pool of 125 inert q ≤ 1500
-stats, d = 43, k = 3, a = 1: 1140 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.431 ± 0.065 (model 0.438); 2: 0.552 ± 0.050 (model 0.547); 4: 0.018 ± 0.016 (model 0.016)
+stats, d = 43, k = 3, a = 1: 1140 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.431 ± 0.065 (model 0.438); 2: 0.552 ± 0.050 (model 0.547); 4: 0.018 ± 0.016 (model 0.016); dimension 4 needs φ = 0 at all three primes and C = 0: 10 of the 20 primes have φ_q(ξ_E) = 0, C(10, 3) / 8 = 15.0 sets expected, 20 observed
 stats, d = 43, k = 4, a = 2: 4845 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.458 ± 0.069 (model 0.410); 2: 0.526 ± 0.053 (model 0.566); 4: 0.017 ± 0.017 (model 0.024); 6: 0.000 ± 0.000 (model 0.000)
 stats c, d = 43, parity even: |Z| = 31 primes q ≤ 1499, c symmetric, density of c = 1 0.492
 stats c, d = 43, k = 2, 465 subsets: corank 0: 0.492 (alt. 0.500, null 0.497 ± 0.025, z = -0.2); corank 2: 0.508 (alt. 0.500, null 0.503 ± 0.025, z = +0.2)
@@ -261,7 +261,7 @@ stats c, d = 43, k = 2, 1830 subsets: corank 0: 0.501 (alt. 0.500, null 0.500 ±
 stats c, d = 43, k = 3, 35990 subsets: corank 1: 0.875 (alt. 0.875, null 0.874 ± 0.009, z = +0.0); corank 3: 0.125 (alt. 0.125, null 0.126 ± 0.009, z = -0.0)
 stats c, d = 43, k = 4, 521855 subsets: corank 0: 0.437 (alt. 0.438, null 0.437 ± 0.011, z = +0.0); corank 2: 0.547 (alt. 0.547, null 0.547 ± 0.008, z = +0.0); corank 4: 0.016 (alt. 0.016, null 0.016 ± 0.003, z = -0.1)
 stats, d = 163: pool of 123 inert q ≤ 1500
-stats, d = 163, k = 3, a = 1: 3276 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.485 ± 0.033 (model 0.438); 2: 0.509 ± 0.029 (model 0.547); 4: 0.006 ± 0.005 (model 0.016)
+stats, d = 163, k = 3, a = 1: 3276 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.485 ± 0.033 (model 0.438); 2: 0.509 ± 0.029 (model 0.547); 4: 0.006 ± 0.005 (model 0.016); dimension 4 needs φ = 0 at all three primes and C = 0: 13 of the 28 primes have φ_q(ξ_E) = 0, C(13, 3) / 8 = 35.8 sets expected, 19 observed
 stats, d = 163, k = 4, a = 2: 6000 sets, dim Sel_2 (observed ± jackknife over primes, model): 0: 0.465 ± 0.025 (model 0.410); 2: 0.526 ± 0.022 (model 0.566); 4: 0.009 ± 0.005 (model 0.024); 6: 0.000 ± 0.000 (model 0.000)
 stats c, d = 163, parity even: |Z| = 27 primes q ≤ 1499, c symmetric, density of c = 1 0.530
 stats c, d = 163, k = 2, 351 subsets: corank 0: 0.530 (alt. 0.500, null 0.499 ± 0.028, z = +1.1); corank 2: 0.470 (alt. 0.500, null 0.501 ± 0.028, z = -1.1)

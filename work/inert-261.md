@@ -12,7 +12,7 @@ Let $`W = H^1(G_{\{2,d\}}, V)`$, the three nonzero classes of $`L(\{2,d\}, 2)`$ 
 A_s = \{x \in W : x_2 \in \lambda_2,\ x_d \in \lambda_d^{s}\}, \qquad a = \dim A_s ,
 ```
 
-so $`A_+ = \langle \xi_E \rangle`$ ($`\xi_E`$ the Kummer class of $`P_E \in E(\mathbb Q) \setminus 2E(\mathbb Q)`$) for $`k`$ odd, and $`A_- = A^-`$ of (258) for $`k`$ even. At a prime $`q`$ inert in $`K`$, $`q = \mathfrak q_1 \mathfrak q_2`$ in $`L`$ with degrees 1 and 2, and $`H^1(\mathbb Q_q, V) \subset L_q^\times / L_q^{\times 2} = (\mathbb Q_q^\times / \square) \times (\mathbb Q_{q^2}^\times / \square)$ is the group of classes $`(x_1, x_2)`$ with $`x_1 N(x_2)`$ a square. For such a class put
+so $`A_+ = \langle \xi_E \rangle`$ ($`\xi_E`$ the Kummer class of $`P_E \in E(\mathbb Q) \setminus 2E(\mathbb Q)`$) for $`k`$ odd, and $`A_- = A^-`$ of (258) for $`k`$ even. At a prime $`q`$ inert in $`K`$, $`q = \mathfrak q_1 \mathfrak q_2`$ in $`L`$ with degrees 1 and 2, and $`H^1(\mathbb Q_q, V) \subset L_q^\times / L_q^{\times 2} = (\mathbb Q_q^\times / \square) \times (\mathbb Q_{q^2}^\times / \square)`$ is the group of classes $`(x_1, x_2)`$ with $`x_1 N(x_2)`$ a square. For such a class put
 
 ```math
 \lambda_q(x) = \mathrm{ord}_{\mathfrak q_2}(x) \bmod 2, \qquad \mu_q(x) = [x_1 \text{ is a nonsquare unit at } \mathfrak q_1], \qquad u_q(x) = \mu_q(x) + m_q \lambda_q(x),
@@ -36,10 +36,7 @@ with $`m_q = [f'(\theta_1) \text{ is a nonsquare in } \mathbb Q_q]`$ for the roo
 \dim \mathrm{Sel}_2(E^{(D)}) = a - v + \mathrm{corank}\, C \equiv a + k \pmod 2 .
 ```
 
-5. Let $`C`$ also denote any alternating $`k \times k`$ matrix over $`\mathbb F_2`$ whose form restricts to the form of claim 4 on $`N`$ (one exists, and it is unique where $`v = 0`$). Then
-   ```math
-   \dim \mathrm{Sel}_2(E^{(D)}) = \mathrm{corank}_{\mathbb F_2} B, \qquad B = \begin{pmatrix} 0_{a \times a} & \Phi \\ \Phi^{\mathsf T} & C \end{pmatrix} \in \mathrm{Alt}_{a+k}(\mathbb F_2).
-   ```
+5. Let $`C`$ also denote any alternating $`k \times k`$ matrix over $`\mathbb F_2`$ whose form restricts to the form of claim 4 on $`N`$ (one exists, and it is unique where $`v = 0`$). Then $`\dim \mathrm{Sel}_2(E^{(D)}) = \mathrm{corank}_{\mathbb F_2} B`$ for the alternating matrix $`B = \begin{pmatrix} 0_{a \times a} & \Phi \\ \Phi^{\mathsf T} & C \end{pmatrix}`$ of size $`a + k`$.
 6. $`a = 1`$ for $`k`$ odd. For $`k`$ even, $`a = 0`$ at $`d = 11, 19, 67`$ and $`a = 2`$ at $`d = 43, 163`$.
 
 **Where $`v = 0`$:** $`N = \mathbb F_2^k`$, $`x_y`$ for $`y = e_i`$ is the class $`x^{(q_i)}`$ of (258) (ramified at $`q_i`$ only), and $`C = (c(q_i, q_j))`$ is the symmetric $`k \times k`$ matrix with zero diagonal of (258): $`\dim \mathrm{Sel}_2 = a + \mathrm{corank}\, C`$.
@@ -199,23 +196,182 @@ and the two differ by $`a_{-s} - a_s`$: for $`k`$ odd, $`-1`$ at $`d = 11, 19, 6
 
 ## The check
 
-[inert_261.py](../laws/inert_261.py) (output [inert_261.txt](../results/inert_261.txt)):
+[inert_261.py](../laws/inert_261.py), output [inert_261.txt](../results/inert_261.txt), run as `uv run --with numpy --with sympy --with cypari2 python laws/inert_261.py [--step check|stats|app|stretch]`. Each block of the output file is headed by its command.
 
 | step | what it computes |
 |---|---|
 | arith | the class group of $`L`$ (trivial, certified), $`\mathrm{Gal}(M/\mathbb Q) = S_3`$, every inert $`q`$ is $`\mathfrak q_1 \mathfrak q_2`$ (degrees 1, 2), the least prime inert in $`L`$ in each class mod 8 |
-| base | $`a`$ for both parities, $`\xi_E`$; the lines at $`q`$ in the coordinates $`(\lambda_q, \mu_q)`$ for $`D = q, q\varepsilon, 1, \varepsilon`$; $`\varphi_q(\xi_E) = 0 \iff P_E \in 2E(\mathbb F_q)`$ |
-| gens | $`L(S, 2) = \mathbb F_2^g`$ from $`-1`$, the fundamental unit and a generator of each prime of $`L`$ over 2, $`d`$ and each $`q`$; the norm, the image modulo the lines at 2 and $`d`$, and $`(\lambda_q, \mu_q)`$ are linear functionals |
-| law | $`G_T`$ as the kernel of $`u`$ on $`S^T`$ ("direct"), and $`a - v + k - \mathrm{rank}\, M`$ from the classes $`x_\sigma`$ of the subsets $`\sigma`$ ("law"); asserts that $`C`$ is symmetric with zero diagonal |
-| check | `ellrank`, $`r_2 + s`$, at the twist by $`-m`$ for the sets of $`k`$ primes $`q \le 100`$, at $`n = 1`$ and at $`n \ne 1`$ |
+| base | $`a`$ for both parities, $`\xi_E`$; the lines at $`q`$ in the coordinates $`(\lambda_q, \mu_q)`$ for $`D = q, q\varepsilon, 1, \varepsilon`$ against $`m_q`$; $`\varphi_q(\xi_E) = 0 \iff P_E \in 2E(\mathbb F_q)`$ |
+| gens | $`L(S, 2) = \mathbb F_2^g`$ from $`-1`$, the fundamental unit and a generator of each prime of $`L`$ over 2, $`d`$ and each $`q`$; the norm, the image modulo the lines at 2 and $`d`$ (by membership), and $`(\lambda_q, \mu_q)`$ are linear functionals |
+| law | $`G_T`$ as the kernel of $`u`$ on $`S^T`$ ("direct"); $`a - v + k - \mathrm{rank}\, M`$ from the classes $`x_\sigma`$ of the subsets $`\sigma`$ ("law"); $`\mathrm{corank}\, B`$; asserts that $`C`$ is symmetric with zero diagonal |
+| check | `ellrank` ($`r_2 + s`$) at the twist by $`-m`$ at $`n = 1`$ and at three $`n \ne 1`$ per set; at $`D = +m`$ with the other parity; (257) at $`k = 1`$ and the table of (258) at $`k = 2`$; three controls |
+| stats | the dimension over the sets against the model, the matrix $`c`$ against random symmetric matrices, the Poonen–Rains laws |
+| app | $`L(E^{(-m)}, 1)`$, $`L / \mathrm{bsd}`$ and $`\sqrt{dm}\, L / \Omega`$ from PARI |
+| stretch | $`W_2 = A_+ + A_-`$; $`c`$ at both parities; $`c`$ against features and residue classes; the splitting of $`q'`$ in $`L(\sqrt{x^{(q)}})`$ |
 
-RESULTS_PLACEHOLDER
+## Results (data)
+
+### Comparison with `ellrank`
+
+`ellrank` ($`r_2 + s`$) agrees with the law at all 49324 sets of the three runs below, at all 144066 twists at $`n \ne 1`$ (three per set, $`n`$ a prime or a product of two primes of the cell below 400), and at all 14619 twists by $`D = +m`$ at the other parity: 0 failures. `ellrank([ellrankinit(E), F])` raised the PARI error at 0 twists, so `ellrank(F)` was not needed.
+
+Sets of primes $`q \le 100`$, $`k = 1, \dots, 6`$ (at most 1500 sets per $`(d, k)`$, chosen at random above that):
+
+| $`d`$ | $`k`$ | sets | twists at $`n \ne 1`$ | $`\dim \mathrm{Sel}_2`$: 0 / 2 / 4 / 6 | $`\max v`$ | $`\max |\sigma|`$ | flip | diagonal | (258) on 2 primes |
+|---|---|---|---|---|---|---|---|---|---|
+| 11 | 1 | 11 | 33 | 5 / 6 / 0 / 0 | 1 | 1 | 11 | 6 | n/a |
+| 11 | 2 | 55 | 162 | 34 / 21 / 0 / 0 | 0 | 1 | 55 | 55 | n/a |
+| 11 | 3 | 165 | 483 | 89 / 76 / 0 / 0 | 1 | 2 | 119 | 160 | 79 |
+| 11 | 4 | 330 | 973 | 164 / 166 / 0 / 0 | 0 | 1 | 200 | 253 | 164 |
+| 11 | 5 | 462 | 1356 | 238 / 223 / 1 / 0 | 1 | 2 | 334 | 346 | 239 |
+| 11 | 6 | 462 | 1356 | 222 / 240 / 0 / 0 | 0 | 1 | 281 | 346 | 242 |
+| 19 | 1 | 13 | 39 | 6 / 7 / 0 / 0 | 1 | 1 | 13 | 7 | n/a |
+| 19 | 2 | 78 | 231 | 43 / 35 / 0 / 0 | 0 | 1 | 78 | 78 | n/a |
+| 19 | 3 | 286 | 830 | 140 / 145 / 1 / 0 | 1 | 2 | 145 | 274 | 135 |
+| 19 | 4 | 715 | 2082 | 370 / 342 / 3 / 0 | 0 | 1 | 423 | 527 | 312 |
+| 19 | 5 | 1287 | 3760 | 669 / 614 / 4 / 0 | 1 | 2 | 707 | 912 | 613 |
+| 19 | 6 | 1500 | 4386 | 755 / 740 / 5 / 0 | 0 | 1 | 846 | 1082 | 736 |
+| 43 | 1 | 10 | 30 | 7 / 3 / 0 / 0 | 1 | 1 | 10 | 3 | n/a |
+| 43 | 2 | 45 | 134 | 26 / 19 / 0 / 0 | 2 | 2 | 33 | 19 | n/a |
+| 43 | 3 | 120 | 351 | 59 / 61 / 0 / 0 | 1 | 2 | 99 | 119 | 70 |
+| 43 | 4 | 210 | 620 | 119 / 91 / 0 / 0 | 2 | 3 | 149 | 208 | 99 |
+| 43 | 5 | 252 | 732 | 112 / 139 / 1 / 0 | 1 | 2 | 175 | 186 | 154 |
+| 43 | 6 | 210 | 616 | 106 / 104 / 0 / 0 | 2 | 3 | 137 | 154 | 103 |
+| 67 | 1 | 12 | 36 | 8 / 4 / 0 / 0 | 1 | 1 | 12 | 4 | n/a |
+| 67 | 2 | 66 | 193 | 36 / 30 / 0 / 0 | 0 | 1 | 66 | 66 | n/a |
+| 67 | 3 | 220 | 649 | 107 / 113 / 0 / 0 | 1 | 2 | 145 | 218 | 130 |
+| 67 | 4 | 495 | 1439 | 236 / 256 / 3 / 0 | 0 | 1 | 363 | 371 | 223 |
+| 67 | 5 | 792 | 2329 | 346 / 435 / 11 / 0 | 1 | 2 | 418 | 559 | 401 |
+| 67 | 6 | 924 | 2696 | 382 / 529 / 13 / 0 | 0 | 1 | 540 | 665 | 425 |
+| 163 | 1 | 16 | 47 | 10 / 6 / 0 / 0 | 1 | 1 | 16 | 6 | n/a |
+| 163 | 2 | 120 | 350 | 65 / 55 / 0 / 0 | 2 | 2 | 80 | 55 | n/a |
+| 163 | 3 | 560 | 1628 | 298 / 262 / 0 / 0 | 1 | 2 | 372 | 554 | 269 |
+| 163 | 4 | 1500 | 4357 | 731 / 759 / 10 / 0 | 2 | 3 | 1061 | 1472 | 753 |
+| 163 | 5 | 1500 | 4377 | 699 / 790 / 11 / 0 | 1 | 2 | 1008 | 1129 | 757 |
+| 163 | 6 | 1500 | 4379 | 667 / 811 / 22 / 0 | 2 | 3 | 913 | 1106 | 763 |
+
+Sets of 3 primes $`q \le 300`$ (2500 random sets per $`d`$):
+
+| $`d`$ | $`k`$ | sets | twists at $`n \ne 1`$ | $`\dim \mathrm{Sel}_2`$: 0 / 2 / 4 / 6 | $`\max v`$ | $`\max |\sigma|`$ | flip | diagonal | (258) on 2 primes |
+|---|---|---|---|---|---|---|---|---|---|
+| 11 | 3 | 2500 | 7322 | 1204 / 1279 / 17 / 0 | 1 | 2 | 1690 | 2435 | 1143 |
+| 19 | 3 | 2500 | 7300 | 1274 / 1216 / 10 / 0 | 1 | 2 | 1776 | 2466 | 1217 |
+| 43 | 3 | 2500 | 7344 | 1108 / 1355 / 37 / 0 | 1 | 2 | 1595 | 2371 | 1197 |
+| 67 | 3 | 2500 | 7306 | 1160 / 1334 / 6 / 0 | 1 | 2 | 1840 | 2455 | 1259 |
+| 163 | 3 | 2500 | 7265 | 1109 / 1352 / 39 / 0 | 1 | 2 | 1542 | 2389 | 1216 |
+
+Sets with $`\varphi_q = 0`$ at every prime ($`v = 0`$), and pairs at $`d = 43, 163`$ up to 1000:
+
+| $`d`$ | $`k`$ | sets | twists at $`n \ne 1`$ | $`\dim \mathrm{Sel}_2`$: 0 / 2 / 4 / 6 | $`\max v`$ | $`\max |\sigma|`$ | flip | diagonal | (258) on 2 primes |
+|---|---|---|---|---|---|---|---|---|---|
+| 43 | 2 | 3321 | 9728 | 1316 / 1923 / 82 / 0 | 2 | 2 | 2264 | 2005 | n/a |
+| 163 | 2 | 4000 | 11620 | 1646 / 2270 / 84 / 0 | 2 | 2 | 2788 | 2354 | n/a |
+| 11 | 3 | 816 | 2404 | 0 / 730 / 86 / 0 | 0 | 1 | 410 | 542 | 526 |
+| 11 | 5 | 1500 | 4390 | 0 / 1293 / 206 / 1 | 0 | 1 | 656 | 987 | 966 |
+| 19 | 3 | 816 | 2377 | 0 / 738 / 78 / 0 | 0 | 1 | 410 | 531 | 530 |
+| 19 | 5 | 1500 | 4375 | 0 / 1331 / 169 / 0 | 0 | 1 | 633 | 990 | 944 |
+| 67 | 3 | 455 | 1338 | 0 / 411 / 44 / 0 | 0 | 1 | 243 | 308 | 282 |
+| 67 | 5 | 1500 | 4389 | 0 / 1288 / 211 / 1 | 0 | 1 | 614 | 1065 | 919 |
+| 43 | 3 | 1500 | 4395 | 0 / 1329 / 171 / 0 | 0 | 1 | 738 | 936 | 256 |
+| 43 | 4 | 1500 | 4400 | 0 / 662 / 822 / 16 | 0 | 1 | 948 | 1161 | 696 |
+| 43 | 5 | 1500 | 4392 | 0 / 1261 / 239 / 0 | 0 | 1 | 648 | 968 | 337 |
+| 163 | 3 | 1500 | 4356 | 0 / 1326 / 174 / 0 | 0 | 1 | 737 | 972 | 240 |
+| 163 | 4 | 1500 | 4364 | 0 / 699 / 790 / 11 | 0 | 1 | 991 | 1135 | 698 |
+| 163 | 5 | 1500 | 4347 | 0 / 1238 / 261 / 1 | 0 | 1 | 684 | 1006 | 353 |
+
+The columns flip, diagonal and (258) on 2 primes count the sets at which the control prediction differs from `ellrank` (one entry of $`M`$ flipped; the diagonal of $`C`$ set to 1; the law at the first two primes of the set, parity of (258)).
+
+### Statistics
+
+The model: $`\varphi_q`$ uniform in $`A_s^*`$, independent over $`q`$, and $`C`$ a uniform alternating matrix on $`N`$. For $`a = 1`$ it is the corank of a uniform alternating $`(k+1) \times (k+1)`$ matrix (script assert), for $`a = 0`$ that of a uniform alternating $`k \times k`$ matrix. The entries are the fractions of sets of $`k`$ primes $`q \le 200`$ with each dimension, $`\pm`$ the jackknife error over the primes (the sets share primes), and the model value in parentheses:
+
+| $`d`$ | $`k`$ | $`a`$ | sets | dim 0 (model) | dim 2 (model) | dim 4 (model) |
+|---|---|---|---|---|---|---|
+| 11 | 3 | 1 | 1771 | 0.479 ± 0.042 (0.438) | 0.516 ± 0.038 (0.547) | 0.005 ± 0.006 (0.016) |
+| 11 | 4 | 0 | 6000 | 0.475 ± 0.035 (0.438) | 0.517 ± 0.029 (0.547) | 0.008 ± 0.007 (0.016) |
+| 19 | 3 | 1 | 2024 | 0.472 ± 0.034 (0.438) | 0.523 ± 0.030 (0.547) | 0.005 ± 0.005 (0.016) |
+| 19 | 4 | 0 | 6000 | 0.457 ± 0.042 (0.438) | 0.533 ± 0.034 (0.547) | 0.011 ± 0.008 (0.016) |
+| 43 | 3 | 1 | 1140 | 0.431 ± 0.065 (0.438) | 0.552 ± 0.050 (0.547) | 0.018 ± 0.016 (0.016) |
+| 43 | 4 | 2 | 4845 | 0.458 ± 0.069 (0.410) | 0.526 ± 0.053 (0.566) | 0.017 ± 0.017 (0.024) |
+| 67 | 3 | 1 | 1140 | 0.470 ± 0.036 (0.438) | 0.529 ± 0.035 (0.547) | 0.001 ± 0.002 (0.016) |
+| 67 | 4 | 0 | 4845 | 0.451 ± 0.044 (0.438) | 0.538 ± 0.036 (0.547) | 0.011 ± 0.009 (0.016) |
+| 163 | 3 | 1 | 3276 | 0.485 ± 0.033 (0.438) | 0.509 ± 0.029 (0.547) | 0.006 ± 0.005 (0.016) |
+| 163 | 4 | 2 | 6000 | 0.465 ± 0.025 (0.410) | 0.526 ± 0.022 (0.566) | 0.009 ± 0.005 (0.024) |
+
+Poonen and Rains, Proposition 2.6(c): for $`Z`$ uniform among the maximal isotropic subspaces of a hyperbolic space of dimension $`2n`$ and $`W`$ fixed, $`\dim (Z \cap W)`$ is a sum of independent Bernoulli variables $`B_i`$ with $`\Pr(B_i = 1) = 1/(2^{i-1} + 1)`$, $`i = 1, \dots, n`$. The script prints it at $`n = k`$ conditioned on the parity: at $`k = 4`$ it gives $`0.474, 0.519, 0.007`$ for dimensions $`0, 2, 4`$, against $`0.438, 0.547, 0.016`$ for a random alternating $`4 \times 4`$ matrix. The two differ because for $`a = 0`$ the Lagrangian $`\Lambda`$ is transverse to $`\mathcal L_{\mathrm{ur}}`$ ($`v = 0`$), and the corank is that of a graph of an alternating map, not of a uniform Lagrangian. As $`k \to \infty`$ the alternating corank tends to the parity-conditioned limit of Proposition 2.6(f), $`0.419, 0.559, 0.021, \dots`$ for even dimensions and $`0.839, 0.160, 0.001`$ for odd ones.
+
+The matrix $`c`$ itself, on the primes $`q \le 600`$ ($`d = 11, 19, 67`$) or $`q \le 1500`$ ($`d = 43, 163`$) with $`\varphi_q = 0`$ ($`Z`$): the density of $`c = 1`$, and the $`z`$-score of the fraction of $`k`$-subsets whose principal submatrix has the smallest corank, against 200 random symmetric matrices with zero diagonal of the same size:
+
+| $`d`$ | parity | $`|Z|`$ | density of $`c = 1`$ | $`z`$ of the corank-minimal fraction, $`k = 2, 3, 4`$ |
+|---|---|---|---|---|
+| 11 | even | 56 | 0.531 | +2.3, +2.6, +2.6 |
+| 11 | odd | 30 | 0.554 | +2.1, +1.9, +1.8 |
+| 19 | even | 54 | 0.508 | +0.5, +0.8, +0.8 |
+| 19 | odd | 28 | 0.508 | +0.3, +0.4, +0.4 |
+| 43 | even | 31 | 0.492 | -0.2, -0.7, -0.8 |
+| 43 | odd | 61 | 0.501 | +0.1, +0.0, +0.0 |
+| 67 | even | 52 | 0.508 | +0.5, +0.6, +0.6 |
+| 67 | odd | 24 | 0.518 | +0.6, +0.4, +0.1 |
+| 163 | even | 27 | 0.530 | +1.1, +1.1, +0.9 |
+| 163 | odd | 59 | 0.513 | +1.1, +1.1, +1.1 |
+
+### Rank 0 and the central value
+
+At every twist of rank 0 by the law, $`L(E^{(-m)}, 1) \ne 0`$ (as BT Theorem 1.1 gives, Step 9), the quotient $`L / \mathrm{bsd}`$ of PARI is an odd integer, and $`v_2(\sqrt{dm}\, L / \Omega) = k + 1`$; at the twists of rank 2 the quotient is never an odd integer (either $`L = 0`$, or $`L \ne 0`$ with an even square). $`\Omega`$ is the real period of $`E`$ (`E.omega()[0]`, $`E(\mathbb R)`$ connected). The twists have $`|D| \le \min(10^5, 2.8 \cdot 10^6 / d)`$, where PARI's stack of 1.1 GB suffices for `ellL1`.
+
+| $`d`$ | $`k`$ | $`\dim \mathrm{Sel}_2`$ | twists | $`L \ne 0`$ | $`L / \mathrm{bsd}`$ odd integer | $`v_2(\sqrt{dm}\, L / \Omega)`$: value (count) | largest $`m`$ |
+|---|---|---|---|---|---|---|---|
+| 11 | 1 | 0 | 14 | 14 | 14 | [(2, 14)] | 70132 |
+| 11 | 1 | 2 | 6 | 4 | 0 | [(4, 3), (6, 1), (L = 0, 2)] | 24163 |
+| 11 | 2 | 0 | 20 | 20 | 20 | [(3, 20)] | 82999 |
+| 11 | 2 | 2 | 6 | 5 | 0 | [(5, 3), (7, 1), (9, 1), (L = 0, 1)] | 92852 |
+| 11 | 3 | 0 | 20 | 20 | 20 | [(4, 20)] | 98623 |
+| 11 | 3 | 2 | 6 | 5 | 0 | [(6, 4), (8, 1), (L = 0, 1)] | 78767 |
+| 11 | 4 | 0 | 2 | 2 | 2 | [(5, 2)] | 97223 |
+| 11 | 4 | 2 | 3 | 2 | 0 | [(7, 1), (9, 1), (L = 0, 1)] | 94367 |
+| 19 | 1 | 0 | 15 | 15 | 15 | [(2, 15)] | 20687 |
+| 19 | 1 | 2 | 6 | 3 | 0 | [(6, 3), (L = 0, 3)] | 58724 |
+| 19 | 2 | 0 | 20 | 20 | 20 | [(3, 20)] | 76708 |
+| 19 | 2 | 2 | 6 | 3 | 0 | [(5, 2), (7, 1), (L = 0, 3)] | 44255 |
+| 19 | 3 | 0 | 20 | 20 | 20 | [(4, 20)] | 89835 |
+| 19 | 3 | 2 | 6 | 4 | 0 | [(6, 3), (8, 1), (L = 0, 2)] | 80031 |
+| 19 | 4 | 0 | 6 | 6 | 6 | [(5, 6)] | 95511 |
+| 19 | 4 | 2 | 4 | 1 | 0 | [(7, 1), (L = 0, 3)] | 84747 |
+| 43 | 1 | 0 | 10 | 10 | 10 | [(2, 10)] | 54931 |
+| 43 | 1 | 2 | 6 | 4 | 0 | [(4, 2), (6, 1), (8, 1), (L = 0, 2)] | 48199 |
+| 43 | 2 | 0 | 20 | 20 | 20 | [(3, 20)] | 58404 |
+| 43 | 2 | 2 | 6 | 5 | 0 | [(5, 2), (7, 3), (L = 0, 1)] | 55759 |
+| 43 | 3 | 0 | 20 | 20 | 20 | [(4, 20)] | 59015 |
+| 43 | 3 | 2 | 6 | 4 | 0 | [(6, 2), (8, 2), (L = 0, 2)] | 61239 |
+| 43 | 4 | 0 | 20 | 20 | 20 | [(5, 20)] | 64815 |
+| 43 | 4 | 2 | 6 | 6 | 0 | [(11, 3), (7, 3)] | 62715 |
+| 67 | 1 | 0 | 13 | 13 | 13 | [(2, 13)] | 25019 |
+| 67 | 1 | 2 | 6 | 5 | 0 | [(4, 3), (6, 1), (8, 1), (L = 0, 1)] | 32399 |
+| 67 | 2 | 0 | 20 | 20 | 20 | [(3, 20)] | 41107 |
+| 67 | 2 | 2 | 6 | 5 | 0 | [(5, 2), (7, 3), (L = 0, 1)] | 38964 |
+| 67 | 3 | 0 | 20 | 20 | 20 | [(4, 20)] | 40299 |
+| 67 | 3 | 2 | 6 | 4 | 0 | [(10, 1), (6, 2), (8, 1), (L = 0, 2)] | 29876 |
+| 67 | 4 | 0 | 20 | 20 | 20 | [(5, 20)] | 40260 |
+| 67 | 4 | 2 | 6 | 5 | 0 | [(7, 5), (L = 0, 1)] | 40740 |
+| 163 | 1 | 0 | 15 | 15 | 15 | [(2, 15)] | 8251 |
+| 163 | 1 | 2 | 6 | 5 | 0 | [(4, 4), (6, 1), (L = 0, 1)] | 12319 |
+| 163 | 2 | 0 | 20 | 20 | 20 | [(3, 20)] | 13243 |
+| 163 | 2 | 2 | 6 | 6 | 0 | [(5, 4), (7, 1), (9, 1)] | 15355 |
+| 163 | 3 | 0 | 20 | 20 | 20 | [(4, 20)] | 16891 |
+| 163 | 3 | 2 | 6 | 5 | 0 | [(6, 3), (8, 2), (L = 0, 1)] | 15879 |
+| 163 | 4 | 0 | 20 | 20 | 20 | [(5, 20)] | 16995 |
+| 163 | 4 | 2 | 6 | 5 | 0 | [(11, 2), (7, 2), (9, 1), (L = 0, 1)] | 17043 |
+
+### The symbol $`c`$
+
+No closed form. See the results file, one line per $`d`$ and parity: the best affine combination over $`\mathbb F_2`$ of 13 symmetric features (Legendre symbols $`(q^*/q')`$, $`(2/\cdot)`$, $`(3/\cdot)`$, $`(5/\cdot)`$, $`q \bmod 4`$, $`m_q`$, $`g_q`$, as sums and products over the pair) agrees with $`c`$ no better than the best combination for permuted labels, and the classes of $`(q, q')`$ modulo $`4, 8, 24, d, 8d`$ are no purer than for permuted labels. The splitting of the degree-1 prime over $`q'`$ in the sextic $`L(\sqrt{x^{(q)}})`$ is $`c(q, q')`$ at all 120 tested pairs per $`d`$ and parity (`rnfidealprimedec`): this is the definition, now checked in a second way.
+
 
 ## What the proof rests on
 
 - MR Theorem 2.7 (Kramer), Lemmas 2.2, 2.10, 2.11 and 3.2 and the argument of Proposition 3.3, read. Kramer's theorem and Mazur's Corollaries 4.4 and 4.6 (under 2.10(v) and 2.11) are cited through MR and not read.
-- PR Proposition 4.10 (the images of local Kummer maps are maximal isotropic) and the reciprocity of the Brauer group as used in the proof of PR Theorem 4.13(a), read. Local duality and the Euler characteristic formula (Steps 3 and 5), and Chebotarev (Step 4): standard, not re-read.
-- BT Theorem 1.1 for the Corollary of Step 8.
+- PR Proposition 4.10 (the images of local Kummer maps are maximal isotropic), the reciprocity of the Brauer group as used in the proof of Theorem 4.13(a), and Proposition 2.6(c) and (f) for the comparison laws, read. Local duality and the Euler characteristic formula (Steps 3 and 5), and Chebotarev (Step 4): standard, not re-read.
+- BT Theorem 1.1 for the Corollary of Step 9.
 - Steps 1 and 3 of [inert-257.md](inert-257.md) for the lines at 2 and $`q`$.
-- The finite steps of the script: the class group of $`L`$, $`W`$, the lines at 2 and $`d`$, $`a`$, $`m_q`$ and $`\varphi_q`$ per $`q`$; the linear algebra over $`\mathbb F_2`$.
-- Data only: the comparisons with `ellrank` (ranges above), the statistics and the BSD quotients.
+- The finite steps of the script: the class group of $`L`$, $`W`$, the lines at 2 and $`d`$, $`a`$, $`W_2 = A_+ + A_-`$, $`m_q`$ and $`\varphi_q`$ per $`q`$; the linear algebra over $`\mathbb F_2`$.
+- Proved without the data: Theorem (261), the symmetry and zero diagonal of $`C`$, the bordered matrix, the twists by $`+m`$, the equality of $`c`$ at both parities, and the corollary of Step 9. Data only: the comparisons with `ellrank` (ranges in the tables), the statistics, the BSD quotients and $`v_2 = k + 1`$, and the absence of a closed form for $`c`$.

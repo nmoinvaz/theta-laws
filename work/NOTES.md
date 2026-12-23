@@ -31,3 +31,5 @@
 - 2026-12-22 23:58:28 F at d=163 k=4,5 remaining; C stats then (~5 min). Found dim 6 occurs (16 sets d=43 k=4, a few at k=5), ellrank agrees.
 - 2026-12-23 00:06:33 F done; C stats running (last step). Then: assemble results, fill doc, write REPORT, lint, final git status
 - 2026-12-23 00:09:54 all main runs done and assembled; rerunning stats step (added conditional dim-4 expectation C(z,3)/8) -> /tmp/fin2/C_stats_new.txt; then replace, regenerate results/report/doc
+- 2026-12-23 00:14:24 stats rerun finishing (d=163 last). build_doc.py/make_report2.py/assemble.sh ready to run
+- 2026-12-23 00:17:43 DONE: laws/inert_261.py (ruff clean), results/inert_261.txt (400 lines), work/inert-261.md (proof draft + results), ~/out14/REPORT.md written. 49324 sets / 144066 n!=1 twists / 14619 D=+m twists: 0 failures, 0 fallbacks. Nothing committed.
