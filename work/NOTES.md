@@ -36,3 +36,4 @@
 - 11:40 run_scans3.sh waits for d=43 then runs 19, 11 (new features); field_67.txt = old dump (exact fit exists, no ray bits)
 - 11:55 d=43 test: parity z 117.8 (null 4.2) with Nspin, chi2 14330 (null 31); no exact affine fit; d=163 same type (z 59.9, chi2 7027). d=67 exact fit. Involution Nspin partially governed (chi2 ~7k-27k vs 2 gov bits) not exact affine; cross Nspin chi2~20 (null).
   Docs: inert-kappa.md has Literature section + data-section header text (needs per-d table + interpretation); inert-base.md done (Lemma 8, Prop 7). TODO after scans: assemble results/inert_kappa_field.txt, run tests all d, fill table, REPORT.
+- 12:16 d=19 crashed on R2 (type A) -> fixed (ell2_bit); d=11 running; run_scans4.sh will rerun 19 and 67 after d=11 (log scan_log4.txt). inert_base.py: Lemma 8 assert added, k=2 block respliced.

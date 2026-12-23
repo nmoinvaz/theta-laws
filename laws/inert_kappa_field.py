@@ -184,6 +184,15 @@ def bit_names(c):
     return names
 
 
+def ell2_bit(c, r, g, q):
+    """ℓ_2 of the formula at g; where ξ_E is trivial at 2 (type A) the two primes over 2 need not agree for g, and the
+    first one is taken"""
+    pari, F = c["pari"], c["F"]
+    if bool(r["triv2"]):
+        return int(pari.nfhilbert(F, KK.class_rep(q), g, pari.idealprimedec(F, 2)[0]) == -1)
+    return B.ell2(r["en"], r["fld"], r["xi"], False, g, KK.class_rep(q), c["zc"])
+
+
 def features(c, q):
     pari = c["pari"]
     r = KK.kappa_q(c, q, 1, keep=True)
@@ -209,7 +218,7 @@ def features(c, q):
     for i in range(4):
         bits += [nonsq(pari, F, pr, gens[i], 2) for pr in c["prd"]]
         bits += [int(int(v) < 0) for v in pari.nfeltsign(F, gens[i])]
-        bits.append(B.ell2(r["en"], r["fld"], r["xi"], bool(r["triv2"]), gens[i], KK.class_rep(q), c["zc"]))
+        bits.append(ell2_bit(c, r, gens[i], q))
     al = r["al"]
     odd = [int(pari.nfeltval(F, al, pr)) % 2 for pr in order]
     row = dict(q=q, kappa=r["kappa"], l2=r["l2"], li=r["li"], sp=r["sp"], tq=r["tq"], aligned=int(r["aligned"]),

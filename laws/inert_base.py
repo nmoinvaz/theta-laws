@@ -401,6 +401,8 @@ def d_data(en, fld, xi, PE, N=60):
     e2 = [p for p in prs if int(p[2]) == 2]
     assert len(e1) == 2 and len(e2) == 2 and all(int(p[3]) == 1 for p in prs), "ξ_E is not trivial at d"
     wprs = pari.idealprimedec(en.Lnf, d)
+    wb = [w for w in wprs if int(w[2]) == 1][0]
+    assert int(pari.nfeltval(en.Lnf, pari.lift(pari.Mod(3 * pari("t") ** 2 + A4, en.Lpol)), wb)) % 2 == 1, "Lemma 8"
     out = []
     for xr in pari.polrootspadic(poly, d, N):
         fx = xr ** 3 + A4 * xr + A6
