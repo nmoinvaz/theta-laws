@@ -11,3 +11,7 @@
 - 04:04:03 started work/local2/run_all.sh (k1 allalpha+stretch, k2 pairs259, k3 all) -> work/local2/results.txt
 - 04:05:53 restarted run_all (fixed group_info, added 2alpha variant so b_2=1 occurs; main alpha has parity 0 always!). Note: with chosen alpha, b_2=0 at all entries; 2*alpha and all 64 alphas at k=1 exercise b_2=1
 - 04:12:28 local2 results done (work/local2/results.txt): k1 48 sets, k2 47 pairs 97 entries, k3 219 sets 294 entries, all A-formula ok; b_2=1 at 0 entries for pipeline alpha (vacuous!), 2alpha and 64 alphas give b_2=1; B1 formula 318/318; B2 data only (246 at k3). exploring B2 via nu=xi+u rho (cyclic quartic twist)
+- 04:15:03 B2 data rule found: b_2=[v_w(Tr(alpha nu)+2eta') odd], nu=xi+u rho, xi=u^2+v^2, u nonunit (26/26 at k1 d11,19); rerunning run_all to regenerate work/local2/results.txt (~5min)
+- 04:16:36 wrote proofs/inert-local2.md draft (RESULTS_PLACEHOLDER to fill from work/local2/results.txt); next: review_262.md, edit proofs/inert-262.md, copy results to results/inert_local2.txt, REPORT
+- 04:18:26 edited proofs/inert-262.md (MR removed, Lemma1 inflation, Lemma2 remark, local formula at 2 proved ref, BF Cor2 for finiteness, vacuity note, every-k corollary), laws/inert_262.py (assert ctl or cs or len(T)<3). TODO: results file local2, fill md results, review_262.md, REPORT
+- 04:23:17 rerunning run_all with final script (alphas totals); results will be copied to results/inert_local2.txt

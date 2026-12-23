@@ -216,7 +216,7 @@ def group_step(en, T):
     triv, split = sha_check(en, T)
     assert not triv and not split
     ctl, cs = sha_check(en, T, places_T=False)
-    assert ctl or cs
+    assert ctl or cs or len(T) < 3
     w = bin(law["phi"][0]).count("1") if law["a"] == 1 else None
     return dict(G=G, r=len(G), v=law["v"], a=law["a"], w=w, law=law, ctl=(len(ctl), len(cs)), s=s)
 

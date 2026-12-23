@@ -21,8 +21,8 @@ The steps, each with a control (a mutant that must fail), one printed line per s
           b_2 = M_{e_2}(i, j) + M_0(i, j). Check: b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at every entry.
           Controls: (−1, α)_𝔓, (d, α)_𝔓, (2, α)_𝔓 in place of (−d, α)_𝔓; b_2 + 1.
   stretch (--stretch, r = 2) every ordered basis of the plane with an α: types A, B1, B2 at 2. B1: the formula
-          above; B2: the parity of v_𝔓(α) and the type of F_𝔓/L_w against b_2, printed as data. Controls: the
-          parity of v_𝔓(α) on the entries of type B1 and B2.
+          above. B2, as data: b_2 = [v_w(Tr(αν) + 2η') odd], ν = ξ + uρ, ρ² = ξ = u² + v² in L_w with u a nonunit,
+          η'² = N(αν). Controls: the parity of v_𝔓(α) on the entries of type B1 and B2.
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_local2.py --k 3 [--d 11 ...] [--Q 60]
        [--r4 3] [--nmax 8000] [--nmax4 16000] [--ntw 12] [--workers 3] [--stretch] [--pairs259] [--limit N]
@@ -109,6 +109,26 @@ def b1_parity(en, fld, al):
         out.add(int(pari.nfeltval(F2, pari.lift(beta), pr)) % 2)
     assert len(out) == 1, "the two primes of L(√e) over 2 disagree"
     return out.pop()
+
+
+def b2_parity(en, fld, tab, e, al, rng, tries=4000):
+    """type B2, as data: [v_w(Tr(αν) + 2η') odd] with ν = ξ + uρ, ρ² = ξ, ξ = u² + v² in L_w and u a nonunit"""
+    pari, L, Lpol = en.pari, en.L, en.Lpol
+    xi = tab[e][0]
+    w = pari.idealprimedec(L, 2)[0]
+    theta = pari.Mod(pari("t"), Lpol)
+    for _ in range(tries):
+        u = pari.lift(sum(rng.randint(-20, 20) * theta ** i for i in range(3))) / 2 ** rng.choice([0, 1, 2, 3])
+        if u == 0 or int(pari.nfeltval(L, u, w)) <= 0:
+            continue
+        t = pari.lift(pari.Mod(xi - u * u, Lpol))
+        if t != 0 and int(pari.nfeltval(L, t, w)) % 2 == 0 and int(pari.nfislocalpower(L, w, t, 2)):
+            break
+    else:
+        return None
+    F = fld["F"]
+    nu = pari.rnfeltreltoabs(fld["R"], pari(f"Mod(({xi}) + ({u})*x, x^2 - ({xi}))"))
+    return b1_parity(en, fld, pari.lift(pari.Mod(al, F.nf_get_pol()) * pari.Mod(pari.lift(nu), F.nf_get_pol())))
 
 
 def pick_pairs259(en, qmax=300):
@@ -277,6 +297,8 @@ def stretch_set(en, T, tab, engm, fcache, data, primes, label, c0, c2):
                    for _, e_, f_ in pv})), naive=hilb_at2(pari, F, -d, al)[0])
         if typ == "B1":
             row["b1"] = b1_parity(en, fld, al)
+        if typ == "B2":
+            row["b2f"] = b2_parity(en, fld, tab, e, al, random.Random(1))
         rows.append(row)
     return rows
 
@@ -359,9 +381,13 @@ def main():
             tot[key] += dt[key]
         if dt["entries"] >= 20:
             assert all(dt[f"({m}, α)_𝔓 in place of (−d, α)_𝔓"] > 0 for m in ("−1", "d", "2")), dt
+        assert dt["alphas"] == dt["alphas with b_2 = parity"]
+        alls = (f"; all {dt['alphas']} solutions α: b_2 = parity at {dt['alphas with b_2 = parity']}"
+                if dt["alphas"] else "")
         print(f"d = {d}: {dt['sets']} sets, {dt['entries']} entries, {dt['twists']} twists, failures 0, "
               f"ellrank(F) fallbacks {dt['fb']}, b_2 = 1 at {dt['par=b2=1']}; α → 2α changes b_2 and the parity "
-              f"together at {dt['entries with 2α']} entries, b_2 = 1 at {dt['2α with b_2 = 1']}; controls fail at "
+              f"together at {dt['entries with 2α']} entries, b_2 = 1 at {dt['2α with b_2 = 1']}"
+              f"{alls}; controls fail at "
               f"{ {k_: v for k_, v in dt.items() if 'α)' in k_ or k_ == 'b_2 + 1'} }; {time.time() - t0:.0f} s",
               flush=True)
     print(f"all: {tot['sets']} sets, {tot['entries']} entries, {tot['twists']} twists, failures 0")
@@ -378,7 +404,8 @@ def main():
               f"parity of v_𝔓(α) agrees at {sum(r_['b2'] == r_['par'] for r_ in b1)}")
         b2s = [r_ for r_ in typed if r_["type"] == "B2"]
         print(f"stretch B2: the parity of v_𝔓(α) agrees with b_2 at {sum(r_['b2'] == r_['par'] for r_ in b2s)} of "
-              f"{len(b2s)}")
+              f"{len(b2s)}; data: b_2 = [v_w(Tr(αν) + 2η') odd] at {sum(r_['b2'] == r_['b2f'] for r_ in b2s)} of "
+              f"{len(b2s)} ({sum(r_['b2f'] is None for r_ in b2s)} without a u)")
     print(f"total {time.time() - t0:.0f} s")
 
 
