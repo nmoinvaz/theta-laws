@@ -57,3 +57,4 @@
   b1 totals: k=1 48 sets/48 entries; k=2 47/97; k=3 219/294 (439 entries); stretch bases A 522, B1 318, B2 384 (as local2). classes: k=1 48 sets 384 classes 2304 twists; k=3 6 r=2 sets (192 classes,1152 twists) + 10 r=4 sets (30 entries, 320 classes).
   Now: optional test of a_d as a symbol at d (d=43,163), then REPORT.md.
 - 07:22 UTC: reran final (added a_d check d=43,163; other-α tests in classes and b1).
+- 07:36 UTC: reran final with classes k=3 --r4 3 (all 15 r=4 sets of local2). After it: update tables in page (k=3 r=4 rows), write ~/out25/REPORT.md
