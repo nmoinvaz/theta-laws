@@ -170,3 +170,9 @@ end ChW
 
 end ThetaLaws.Congruent.CharSumW
 
+#print axioms ThetaLaws.Congruent.CharSumW.ChW
+#print axioms ThetaLaws.Congruent.CharSumW.ChW.bar
+#print axioms ThetaLaws.Congruent.CharSumW.ChW.one
+#print axioms ThetaLaws.Congruent.CharSumW.ChW.sum_zero
+#print axioms ThetaLaws.Congruent.CharSumW.ChW.jac_term
+#print axioms ThetaLaws.Congruent.CharSumW.ChW.jac_sum

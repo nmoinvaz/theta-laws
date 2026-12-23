@@ -1,0 +1,10 @@
+import Init.Grind.Ring.Basic
+open Lean.Grind
+#check @Ring.intCast_pow
+#check @Ring.intCast_sub
+#check @Ring.intCast_mul
+#check @Ring.intCast_add
+#check @Ring.intCast_neg
+#check @Ring.intCast_zero
+#check @Semiring.natCast_pow
+#check @Ring.intCast_natCast

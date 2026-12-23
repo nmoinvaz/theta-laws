@@ -442,3 +442,47 @@ def CSym.model {π : GW} {p : Nat} (hp : IsPrime p) (hn : π.norm = p) (h3 : p %
     omega := by rw [hna]; exact chi_omega S }
 
 end ThetaLaws.Congruent
+
+#print axioms ThetaLaws.Congruent.CModel.Setting
+#print axioms ThetaLaws.Congruent.CModel.Setting.pi
+#print axioms ThetaLaws.Congruent.CModel.Setting.P
+#print axioms ThetaLaws.Congruent.CModel.Setting.kap
+#print axioms ThetaLaws.Congruent.CModel.Setting.phi
+#print axioms ThetaLaws.Congruent.CModel.Setting.m
+#print axioms ThetaLaws.Congruent.CModel.p_ge
+#print axioms ThetaLaws.Congruent.CModel.pi_norm
+#print axioms ThetaLaws.Congruent.CModel.prime_sq_form
+#print axioms ThetaLaws.Congruent.CModel.not_dvd_b
+#print axioms ThetaLaws.Congruent.CModel.kap_mul
+#print axioms ThetaLaws.Congruent.CModel.kap_sq
+#print axioms ThetaLaws.Congruent.CModel.kap_cube
+#print axioms ThetaLaws.Congruent.CModel.phi_mul
+#print axioms ThetaLaws.Congruent.CModel.phi_pi
+#print axioms ThetaLaws.Congruent.CModel.phi_ofInt
+#print axioms ThetaLaws.Congruent.CModel.phi_pow
+#print axioms ThetaLaws.Congruent.CModel.unit_diff
+#print axioms ThetaLaws.Congruent.CModel.unit_inj
+#print axioms ThetaLaws.Congruent.CModel.three_roots
+#print axioms ThetaLaws.Congruent.CModel.Setting.chi
+#print axioms ThetaLaws.Congruent.CModel.chi_zero
+#print axioms ThetaLaws.Congruent.CModel.z_three
+#print axioms ThetaLaws.Congruent.CModel.chi_spec
+#print axioms ThetaLaws.Congruent.CModel.IsCube.cube
+#print axioms ThetaLaws.Congruent.CModel.IsCube.mul
+#print axioms ThetaLaws.Congruent.CModel.IsCube.norm
+#print axioms ThetaLaws.Congruent.CModel.IsCube.conj_mul
+#print axioms ThetaLaws.Congruent.CModel.dvd_phi_mul
+#print axioms ThetaLaws.Congruent.CModel.zero_mul_gw
+#print axioms ThetaLaws.Congruent.CModel.mul_zero_gw
+#print axioms ThetaLaws.Congruent.CModel.chi_mul
+#print axioms ThetaLaws.Congruent.CModel.chi_congr
+#print axioms ThetaLaws.Congruent.CModel.chi_euler
+#print axioms ThetaLaws.Congruent.CModel.phi_omega
+#print axioms ThetaLaws.Congruent.CModel.chi_omega
+#print axioms ThetaLaws.Congruent.CModel.pi_dvd_phi
+#print axioms ThetaLaws.Congruent.CModel.phi_dvd_iff
+#print axioms ThetaLaws.Congruent.CModel.chi_zero_iff
+#print axioms ThetaLaws.Congruent.CModel.exists_noncube
+#print axioms ThetaLaws.Congruent.CModel.ofInt_mul'
+#print axioms ThetaLaws.Congruent.CSym
+#print axioms ThetaLaws.Congruent.CSym.model

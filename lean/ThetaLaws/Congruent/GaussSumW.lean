@@ -259,3 +259,21 @@ theorem gauss_sq (hp : IsPrime p) (ψ : ChW p) (hS2 : rsum (fun x => ψ.f (x : N
 
 end ThetaLaws.Congruent.GaussSumW
 
+#print axioms ThetaLaws.Congruent.GaussSumW.gauss
+#print axioms ThetaLaws.Congruent.GaussSumW.gauss_co
+#print axioms ThetaLaws.Congruent.GaussSumW.gauss_co'
+#print axioms ThetaLaws.Congruent.GaussSumW.gauss_congr
+#print axioms ThetaLaws.Congruent.GaussSumW.gauss_mul_co
+#print axioms ThetaLaws.Congruent.GaussSumW.C_mul_co
+#print axioms ThetaLaws.Congruent.GaussSumW.Nel
+#print axioms ThetaLaws.Congruent.GaussSumW.Nel_co
+#print axioms ThetaLaws.Congruent.GaussSumW.Dd
+#print axioms ThetaLaws.Congruent.GaussSumW.Dd_co
+#print axioms ThetaLaws.Congruent.GaussSumW.ChW.f_zero
+#print axioms ThetaLaws.Congruent.GaussSumW.ChW.neg_one
+#print axioms ThetaLaws.Congruent.GaussSumW.sum_unit
+#print axioms ThetaLaws.Congruent.GaussSumW.ch_unit_mul
+#print axioms ThetaLaws.Congruent.GaussSumW.gauss_bar
+#print axioms ThetaLaws.Congruent.CharSumW.ChW.sq
+#print axioms ThetaLaws.Congruent.GaussSumW.jacobiSum
+#print axioms ThetaLaws.Congruent.GaussSumW.gauss_sq

@@ -137,11 +137,24 @@ end GW
 
 end ThetaLaws.Congruent
 
-#print axioms ThetaLaws.Congruent.GW.instCommRing
+#print axioms ThetaLaws.Congruent.GW.npow
+#print axioms ThetaLaws.Congruent.GW.pow_succ'
+#print axioms ThetaLaws.Congruent.GW.neg_a
+#print axioms ThetaLaws.Congruent.GW.neg_b
+#print axioms ThetaLaws.Congruent.GW.natCast_a
+#print axioms ThetaLaws.Congruent.GW.natCast_b
+#print axioms ThetaLaws.Congruent.GW.zero_a
+#print axioms ThetaLaws.Congruent.GW.zero_b
+#print axioms ThetaLaws.Congruent.GW.one_a
+#print axioms ThetaLaws.Congruent.GW.one_b
 #print axioms ThetaLaws.Congruent.GW.eq_zero_of_norm
 #print axioms ThetaLaws.Congruent.GW.eq_zero_of_mul
 #print axioms ThetaLaws.Congruent.GW.conj_mul'
 #print axioms ThetaLaws.Congruent.GW.conj_add'
+#print axioms ThetaLaws.Congruent.GW.conj_conj'
 #print axioms ThetaLaws.Congruent.GW.mul_conj
+#print axioms ThetaLaws.Congruent.GW.conj_ofInt
 #print axioms ThetaLaws.Congruent.GW.norm_pow
+#print axioms ThetaLaws.Congruent.GW.om
 #print axioms ThetaLaws.Congruent.GW.cube_roots
+#print axioms ThetaLaws.Congruent.GW.instCommRing
