@@ -214,3 +214,38 @@ d = 163, q in [1500001, 2000000]: 8595 eligible q, 17350 inert; wall 496 s on 3 
   controls, failures: drop the term at ∞ (mixed-sign generators) 4326, N g in place of −ξ_E N g 4382, shuffled N_3@2 4320, G without R_2 3219, G without P_2 6380, G without Σφ 4293, drop the term at the place over 2 (#0) 4292, drop the term at the place over 163 (#1) 2149, drop the term at the place over 163 (#2) 2170
   d = 163: 496 s
 ## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part spin --d 163 --qlo 2000001 --qhi 2500000 --workers 3 --dump 'SPIN_{d}_e.json'
+d = 163, q in [2000001, 2500000]: 8579 eligible q, 17044 inert; wall 498 s on 3 workers
+  place of L over 2 (e = 3), 1 prime(s) of F (e, f) = [(6, 1)]: group of order 2^7, φ = x1 + x1x2 + x3 + x1x3 + x4 + x1x4 + x5 + x4x5 + x3x6 + x5x6 over F_2, x_k = [(g, t_k)_W = -1] (degree 2)
+  place of L over 163 (e = 2), 2 prime(s) of F (e, f) = [(2, 1), (2, 1)]: group of order 2^4, φ = x1x2 + x0x3 over F_2, x_k = [(g, t_k)_W = -1] (degree 2)
+  place of L over 163 (e = 1), 2 prime(s) of F (e, f) = [(1, 1), (1, 1)]: group of order 2^4, φ = x1x2 + x0x3 over F_2, x_k = [(g, t_k)_W = -1] (degree 2)
+  place over 2 (e = 3): φ(1) = 0; φ(gh) + φ(g) + φ(h) + φ(1) = Σ_(W | v) (g, σh)_W on all 21 pairs of basis elements: mismatches 0
+  place over 163 (e = 2): φ(1) = 0; φ(gh) + φ(g) + φ(h) + φ(1) = Σ_(W | v) (g, σh)_W on all 6 pairs of basis elements: mismatches 0
+  place over 163 (e = 1): φ(1) = 0; φ(gh) + φ(g) + φ(h) + φ(1) = Σ_(W | v) (g, σh)_W on all 6 pairs of basis elements: mismatches 0
+  generators g°: ν(ξ'') = 1 at 4319; factor applied: 1 4260, pi 4319, eta 0; admissible at 8579 of 8579
+  N_3@2(g°) = Σ_v (Tr g°, −ξ_E N g°)_v over the places over 2, d, ∞: failures 0 of 8579 q; by the tables of the group at each place (two independent choices of the basis): failures 0 and 0; the term at ∞ is 0 at 8579 q (g° totally positive)
+  share of the local terms = 1: 50.6%, 25.5%, 24.9%; of N_3@2: 50.4%
+  d = 163, F/L split at both primes over d: the term at w is (g°, σg°)_W, W | w, at 8579 of 8579 q, both w
+  second choice of the generator (g_0 ε, ε the first totally positive unit that is not a square, normalized): κ = G + N_3@1 and N_3@2 = Σ_v φ_v from the tables hold at 8579 of 8579 q; N_3@1 changes at 4330, N_3@2 at 0 q
+  other generators: 6447 normalized g° ε (ε totally positive units) and 10745 generators g_0 u of every sign pattern (the term at ∞ is 1 at 4298 of them): N_3@2 = Σ_v (direct, tables): failures 0
+  R_2(g°) = λ_D · x(g°), D = −q mod 8, λ_1, λ_3, λ_5, λ_7 = [0, 1, 0, 0, 0, 1, 0], [0, 1, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 1, 0], [1, 1, 1, 1, 0, 0, 0] (x the bits at the place over 2): failures 0 of 8579 q
+  κ = G + N_3@1(g°), G = P_2 + [q ≡ 3 mod 4] + R_2(g°) + Σ_v φ_v(g°) from the tables: failures 0 of 8579 q; shares of 1: G 52.88%, N_3@1 50.08%, κ 50.46%
+  controls, failures: drop the term at ∞ (mixed-sign generators) 4298, N g in place of −ξ_E N g 4259, shuffled N_3@2 4256, G without R_2 3200, G without P_2 6413, G without Σφ 4327, drop the term at the place over 2 (#0) 4343, drop the term at the place over 163 (#1) 2184, drop the term at the place over 163 (#2) 2132
+  d = 163: 498 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part spin --d 163 --qlo 2500001 --qhi 3000000 --workers 3 --dump 'SPIN_{d}_f.json'
+d = 163, q in [2500001, 3000000]: 8472 eligible q, 16828 inert; wall 499 s on 3 workers
+  place of L over 2 (e = 3), 1 prime(s) of F (e, f) = [(6, 1)]: group of order 2^7, φ = x1 + x1x2 + x3 + x1x3 + x4 + x1x4 + x5 + x4x5 + x3x6 + x5x6 over F_2, x_k = [(g, t_k)_W = -1] (degree 2)
+  place of L over 163 (e = 2), 2 prime(s) of F (e, f) = [(2, 1), (2, 1)]: group of order 2^4, φ = x1x2 + x0x3 over F_2, x_k = [(g, t_k)_W = -1] (degree 2)
+  place of L over 163 (e = 1), 2 prime(s) of F (e, f) = [(1, 1), (1, 1)]: group of order 2^4, φ = x1x2 + x0x3 over F_2, x_k = [(g, t_k)_W = -1] (degree 2)
+  place over 2 (e = 3): φ(1) = 0; φ(gh) + φ(g) + φ(h) + φ(1) = Σ_(W | v) (g, σh)_W on all 21 pairs of basis elements: mismatches 0
+  place over 163 (e = 2): φ(1) = 0; φ(gh) + φ(g) + φ(h) + φ(1) = Σ_(W | v) (g, σh)_W on all 6 pairs of basis elements: mismatches 0
+  place over 163 (e = 1): φ(1) = 0; φ(gh) + φ(g) + φ(h) + φ(1) = Σ_(W | v) (g, σh)_W on all 6 pairs of basis elements: mismatches 0
+  generators g°: ν(ξ'') = 1 at 4237; factor applied: 1 4235, pi 4237, eta 0; admissible at 8472 of 8472
+  N_3@2(g°) = Σ_v (Tr g°, −ξ_E N g°)_v over the places over 2, d, ∞: failures 0 of 8472 q; by the tables of the group at each place (two independent choices of the basis): failures 0 and 0; the term at ∞ is 0 at 8472 q (g° totally positive)
+  share of the local terms = 1: 49.0%, 25.2%, 24.4%; of N_3@2: 49.3%
+  d = 163, F/L split at both primes over d: the term at w is (g°, σg°)_W, W | w, at 8472 of 8472 q, both w
+  second choice of the generator (g_0 ε, ε the first totally positive unit that is not a square, normalized): κ = G + N_3@1 and N_3@2 = Σ_v φ_v from the tables hold at 8472 of 8472 q; N_3@1 changes at 4241, N_3@2 at 0 q
+  other generators: 6441 normalized g° ε (ε totally positive units) and 10735 generators g_0 u of every sign pattern (the term at ∞ is 1 at 4294 of them): N_3@2 = Σ_v (direct, tables): failures 0
+  R_2(g°) = λ_D · x(g°), D = −q mod 8, λ_1, λ_3, λ_5, λ_7 = [0, 1, 0, 0, 0, 1, 0], [0, 1, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 1, 0], [1, 1, 1, 1, 0, 0, 0] (x the bits at the place over 2): failures 0 of 8472 q
+  κ = G + N_3@1(g°), G = P_2 + [q ≡ 3 mod 4] + R_2(g°) + Σ_v φ_v(g°) from the tables: failures 0 of 8472 q; shares of 1: G 52.76%, N_3@1 50.22%, κ 50.08%
+  controls, failures: drop the term at ∞ (mixed-sign generators) 4294, N g in place of −ξ_E N g 4169, shuffled N_3@2 4168, G without R_2 3174, G without P_2 6272, G without Σφ 4177, drop the term at the place over 2 (#0) 4152, drop the term at the place over 163 (#1) 2135, drop the term at the place over 163 (#2) 2070
+  d = 163: 499 s

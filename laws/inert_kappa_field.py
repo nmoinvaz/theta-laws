@@ -1888,7 +1888,8 @@ def bias_part(a):
     """κ against the parity of the bits 1, 2 of q mod 8 at d, from the lean scan of inert_kappa.py (dump a.dumps[0])"""
     rng = np.random.default_rng(37)
     for d in a.d:
-        rows = np.array([[int(v) for v in line.split()] for line in open(a.dumps[0]) if line.split()[0] == str(d)])
+        rows = np.array([[int(v) for v in line.split()[:3]] for line in open(a.dumps[0])
+                         if line.split()[0] == str(d)])
         q, kap = rows[:, 1], rows[:, 2]
         print(f"d = {d}: {len(q)} eligible q in [{q.min()}, {q.max()}] from the scan of inert_kappa.py")
         ranges = [("q ≤ 5·10^5", 0, 500000), ("5·10^5 < q ≤ 3·10^6", 500000, 3 * 10 ** 6), ("all", 0, 3 * 10 ** 6)]

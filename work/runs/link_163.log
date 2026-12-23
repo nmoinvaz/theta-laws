@@ -1,0 +1,99 @@
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part link --d 163 --dumps 'SPIN_{d}_a.json' 'SPIN_{d}_b.json'
+d = 163: 19658 eligible q in [5, 999983] from 2 dump(s)
+  g° of Theorem 5: 19658 eligible q; shares of 1: N_3@1 49.52%, N_3@2 50.01%; bits: g° at 2: 7, at d: 6, ray class k = 1..4: [7, 13, 16, 17]; the symbols of F(S_0, 2): 36
+  χ² of one common share over the classes of a group (z of Wilson–Hilferty; groups of at most 12 bits), largest parity |z| of at most 3 bits, with the same for a shuffle of the target
+    g° at 2                      N_3@1                      χ² z   -0.7 (m = 32, df 31), purity z   -0.4; parity |z|   2.57 (shuffle 1.98)
+    g° at 2                      N_3@2 (control)            χ² z  +51.2 (m = 32, df 31), purity z  +74.2; parity |z|  34.48 (shuffle 2.58)
+    g° at 2                      κ + N_3@1 = G (control)    χ² z  +19.8 (m = 32, df 31), purity z  +17.8; parity |z|  10.71 (shuffle 9.23)
+    g° at d                      N_3@1                      χ² z   +0.3 (m = 8, df 7), purity z   +0.2; parity |z|   1.71 (shuffle 1.95)
+    g° at d                      N_3@2 (control)            χ² z   -1.6 (m = 8, df 7), purity z   -2.3; parity |z|   1.14 (shuffle 1.45)
+    g° at d                      κ + N_3@1 = G (control)    χ² z  +19.4 (m = 8, df 7), purity z  +32.4; parity |z|  10.38 (shuffle 9.23)
+    g° at 2 and d                N_3@1                      χ² not used (more than 12 bits); parity |z|   2.57 (shuffle 2.31)
+    g° at 2 and d                N_3@2 (control)            χ² not used (more than 12 bits); parity |z|  35.95 (shuffle 2.44)
+    g° at 2 and d                κ + N_3@1 = G (control)    χ² not used (more than 12 bits); parity |z|  10.71 (shuffle 9.23)
+    ray class bits, 2^1 d∞       N_3@1                      χ² z   -0.7 (m = 28, df 27), purity z   -0.9; parity |z|   1.90 (shuffle 2.55)
+    ray class bits, 2^1 d∞       N_3@2 (control)            χ² z   -0.7 (m = 28, df 27), purity z   -1.1; parity |z|   2.08 (shuffle 2.92)
+    ray class bits, 2^1 d∞       κ + N_3@1 = G (control)    χ² z  +29.1 (m = 28, df 27), purity z  +35.2; parity |z|  18.49 (shuffle 9.23)
+    ray class bits, 2^2 d∞       N_3@1                      χ² not used (more than 12 bits); parity |z|   2.77 (shuffle 2.87)
+    ray class bits, 2^2 d∞       N_3@2 (control)            χ² not used (more than 12 bits); parity |z|  35.11 (shuffle 2.37)
+    ray class bits, 2^2 d∞       κ + N_3@1 = G (control)    χ² not used (more than 12 bits); parity |z|  18.50 (shuffle 9.23)
+    ray class bits, 2^3 d∞       N_3@1                      χ² not used (more than 12 bits); parity |z|   3.11 (shuffle 3.71)
+    ray class bits, 2^3 d∞       N_3@2 (control)            χ² not used (more than 12 bits); parity |z|  35.55 (shuffle 2.88)
+    ray class bits, 2^3 d∞       κ + N_3@1 = G (control)    χ² not used (more than 12 bits); parity |z|  18.50 (shuffle 9.23)
+    ray class bits, 2^4 d∞       N_3@1                      χ² not used (more than 12 bits); parity |z|   3.11 (shuffle 3.49)
+    ray class bits, 2^4 d∞       N_3@2 (control)            χ² not used (more than 12 bits); parity |z|  35.36 (shuffle 3.25)
+    ray class bits, 2^4 d∞       κ + N_3@1 = G (control)    χ² not used (more than 12 bits); parity |z|  18.50 (shuffle 9.23)
+    P_2..P_6                     N_3@1                      χ² z   +0.1 (m = 6, df 5), purity z   -0.8; parity |z|   1.51 (shuffle 1.40)
+    P_2..P_6                     N_3@2 (control)            χ² z   +1.0 (m = 6, df 5), purity z   +1.7; parity |z|   2.30 (shuffle 1.07)
+    P_2..P_6                     κ + N_3@1 = G (control)    χ² z   +5.9 (m = 6, df 5), purity z  +25.0; parity |z|   9.89 (shuffle 9.30)
+    q mod 64                     N_3@1                      χ² z   +1.7 (m = 32, df 31), purity z   +1.3; parity |z|   2.38 (shuffle 1.87)
+    q mod 64                     N_3@2 (control)            χ² z   +0.8 (m = 32, df 31), purity z   +0.6; parity |z|   2.41 (shuffle 1.47)
+    q mod 64                     κ + N_3@1 = G (control)    χ² z  +12.0 (m = 32, df 31), purity z  +13.0; parity |z|  10.13 (shuffle 2.04)
+    L(S_0,2) at q_1, q_2         N_3@1                      χ² z   -0.4 (m = 8, df 7), purity z   -0.3; parity |z|   1.61 (shuffle 2.68)
+    L(S_0,2) at q_1, q_2         N_3@2 (control)            χ² z   +1.6 (m = 8, df 7), purity z   +1.7; parity |z|   2.41 (shuffle 1.48)
+    L(S_0,2) at q_1, q_2         κ + N_3@1 = G (control)    χ² z  +19.6 (m = 8, df 7), purity z  +13.1; parity |z|  10.13 (shuffle 9.23)
+    F(S_0,2) at the four primes  N_3@1                      χ² not used (more than 12 bits); parity |z|   3.15 (shuffle 3.30)
+    F(S_0,2) at the four primes  N_3@2 (control)            χ² not used (more than 12 bits); parity |z|  35.36 (shuffle 2.61)
+    F(S_0,2) at the four primes  κ + N_3@1 = G (control)    χ² not used (more than 12 bits); parity |z|  10.13 (shuffle 9.23)
+  any function of at most 3 of the 24 bits (g° at 2 and d, P_2..P_6, bits 1, 2 of q, the symbols of 4 elements of L(S_0,2) at q_1, q_2): the largest χ² (df 7) of the target against the joint value, and for a shuffle
+    N_3@1                      χ²      15.0, shuffle 17.5
+    N_3@2 (control)            χ²    2489.0, shuffle 23.9
+    κ + N_3@1 = G (control)    χ²     697.0, shuffle 18.2
+  exact F_2 fits on 4,000 random rows, checked at all 19658 (the share of rows fitted, - if no solution); the columns of the quadratic family: 172
+    affine in the bits of g° at 2, d                               (14 columns): N_3@1 -, N_3@2 -, G -, shuffled N_3@1 -
+    affine in those and the bits of q mod 64, P_2..P_6             (24 columns): N_3@1 -, N_3@2 -, G -, shuffled N_3@1 -
+    affine in the ray class bits, 2^1 d∞                           (8 columns): N_3@1 -, N_3@2 -, G -, shuffled N_3@1 -
+    affine in the ray class bits, 2^2 d∞                           (14 columns): N_3@1 -, N_3@2 -, G -, shuffled N_3@1 -
+    affine in the ray class bits, 2^3 d∞                           (17 columns): N_3@1 -, N_3@2 -, G -, shuffled N_3@1 -
+    affine in the ray class bits, 2^4 d∞                           (18 columns): N_3@1 -, N_3@2 -, G -, shuffled N_3@1 -
+    affine in all governed bits (P_j, q mod 64, L, F)              (57 columns): N_3@1 -, N_3@2 -, G -, shuffled N_3@1 -
+    quadratic in the bits of g° at 2, d, q mod 8 (one-hot), P_2    (172 columns): N_3@1 -, N_3@2 1.0000, G 1.0000, shuffled N_3@1 -
+  second choice of g°: 19658 eligible q; shares of 1: N_3@1 49.79%, N_3@2 50.01%; bits: g° at 2: 7, at d: 6, ray class k = 1..4: [7, 13, 16, 17]; the symbols of F(S_0, 2): 36
+  χ² of one common share over the classes of a group (z of Wilson–Hilferty; groups of at most 12 bits), largest parity |z| of at most 3 bits, with the same for a shuffle of the target
+    g° at 2                      N_3@1                      χ² z   -0.5 (m = 32, df 31), purity z   -0.8; parity |z|   1.88 (shuffle 2.27)
+    g° at 2                      N_3@2 (control)            χ² z  +51.2 (m = 32, df 31), purity z  +86.7; parity |z|  34.48 (shuffle 2.54)
+    g° at 2                      κ + N_3@1 = G (control)    χ² z  +18.0 (m = 32, df 31), purity z  +19.0; parity |z|   9.14 (shuffle 8.90)
+    g° at d                      N_3@1                      χ² z   -1.2 (m = 8, df 7), purity z   -0.5; parity |z|   1.16 (shuffle 1.33)
+    g° at d                      N_3@2 (control)            χ² z   -1.6 (m = 8, df 7), purity z   -1.0; parity |z|   1.14 (shuffle 1.51)
+    g° at d                      κ + N_3@1 = G (control)    χ² z  +18.3 (m = 8, df 7), purity z  +26.0; parity |z|   9.90 (shuffle 8.90)
+    g° at 2 and d                N_3@1                      χ² not used (more than 12 bits); parity |z|   2.27 (shuffle 2.45)
+    g° at 2 and d                N_3@2 (control)            χ² not used (more than 12 bits); parity |z|  35.95 (shuffle 1.97)
+    g° at 2 and d                κ + N_3@1 = G (control)    χ² not used (more than 12 bits); parity |z|  10.56 (shuffle 8.90)
+    ray class bits, 2^1 d∞       N_3@1                      χ² z   -0.4 (m = 28, df 27), purity z   -0.8; parity |z|   2.87 (shuffle 2.28)
+    ray class bits, 2^1 d∞       N_3@2 (control)            χ² z   -1.2 (m = 28, df 27), purity z   -1.6; parity |z|   1.85 (shuffle 2.54)
+    ray class bits, 2^1 d∞       κ + N_3@1 = G (control)    χ² z  +27.2 (m = 28, df 27), purity z  +23.2; parity |z|  18.44 (shuffle 8.90)
+    ray class bits, 2^2 d∞       N_3@1                      χ² not used (more than 12 bits); parity |z|   3.14 (shuffle 2.88)
+    ray class bits, 2^2 d∞       N_3@2 (control)            χ² not used (more than 12 bits); parity |z|  35.86 (shuffle 2.74)
+    ray class bits, 2^2 d∞       κ + N_3@1 = G (control)    χ² not used (more than 12 bits); parity |z|  18.44 (shuffle 8.90)
+    ray class bits, 2^3 d∞       N_3@1                      χ² not used (more than 12 bits); parity |z|   2.82 (shuffle 3.59)
+    ray class bits, 2^3 d∞       N_3@2 (control)            χ² not used (more than 12 bits); parity |z|  36.47 (shuffle 3.11)
+    ray class bits, 2^3 d∞       κ + N_3@1 = G (control)    χ² not used (more than 12 bits); parity |z|  19.26 (shuffle 8.90)
+    ray class bits, 2^4 d∞       N_3@1                      χ² not used (more than 12 bits); parity |z|   2.92 (shuffle 3.07)
+    ray class bits, 2^4 d∞       N_3@2 (control)            χ² not used (more than 12 bits); parity |z|  35.86 (shuffle 2.82)
+    ray class bits, 2^4 d∞       κ + N_3@1 = G (control)    χ² not used (more than 12 bits); parity |z|  19.26 (shuffle 8.90)
+    P_2..P_6                     N_3@1                      χ² z   +0.5 (m = 6, df 5), purity z   +0.6; parity |z|   1.40 (shuffle 0.78)
+    P_2..P_6                     N_3@2 (control)            χ² z   +1.0 (m = 6, df 5), purity z   +2.6; parity |z|   2.30 (shuffle 1.13)
+    P_2..P_6                     κ + N_3@1 = G (control)    χ² z   +4.7 (m = 6, df 5), purity z  +18.1; parity |z|   9.29 (shuffle 9.09)
+    q mod 64                     N_3@1                      χ² z   +1.8 (m = 32, df 31), purity z   +1.1; parity |z|   2.38 (shuffle 2.21)
+    q mod 64                     N_3@2 (control)            χ² z   +0.8 (m = 32, df 31), purity z   +0.6; parity |z|   2.41 (shuffle 1.78)
+    q mod 64                     κ + N_3@1 = G (control)    χ² z  +12.2 (m = 32, df 31), purity z  +10.7; parity |z|  10.13 (shuffle 1.65)
+    L(S_0,2) at q_1, q_2         N_3@1                      χ² z   +0.0 (m = 8, df 7), purity z   -0.1; parity |z|   1.61 (shuffle 1.67)
+    L(S_0,2) at q_1, q_2         N_3@2 (control)            χ² z   +1.6 (m = 8, df 7), purity z   +2.7; parity |z|   2.41 (shuffle 1.08)
+    L(S_0,2) at q_1, q_2         κ + N_3@1 = G (control)    χ² z  +19.7 (m = 8, df 7), purity z  +18.2; parity |z|  10.13 (shuffle 8.90)
+    F(S_0,2) at the four primes  N_3@1                      χ² not used (more than 12 bits); parity |z|   3.15 (shuffle 2.70)
+    F(S_0,2) at the four primes  N_3@2 (control)            χ² not used (more than 12 bits); parity |z|  35.36 (shuffle 2.87)
+    F(S_0,2) at the four primes  κ + N_3@1 = G (control)    χ² not used (more than 12 bits); parity |z|  10.13 (shuffle 8.90)
+  any function of at most 3 of the 24 bits (g° at 2 and d, P_2..P_6, bits 1, 2 of q, the symbols of 4 elements of L(S_0,2) at q_1, q_2): the largest χ² (df 7) of the target against the joint value, and for a shuffle
+    N_3@1                      χ²      14.3, shuffle 16.4
+    N_3@2 (control)            χ²    2489.0, shuffle 18.9
+    κ + N_3@1 = G (control)    χ²     628.9, shuffle 15.3
+  exact F_2 fits on 4,000 random rows, checked at all 19658 (the share of rows fitted, - if no solution); the columns of the quadratic family: 172
+    affine in the bits of g° at 2, d                               (14 columns): N_3@1 -, N_3@2 -, G -, shuffled N_3@1 -
+    affine in those and the bits of q mod 64, P_2..P_6             (24 columns): N_3@1 -, N_3@2 -, G -, shuffled N_3@1 -
+    affine in the ray class bits, 2^1 d∞                           (8 columns): N_3@1 -, N_3@2 -, G -, shuffled N_3@1 -
+    affine in the ray class bits, 2^2 d∞                           (14 columns): N_3@1 -, N_3@2 -, G -, shuffled N_3@1 -
+    affine in the ray class bits, 2^3 d∞                           (17 columns): N_3@1 -, N_3@2 -, G -, shuffled N_3@1 -
+    affine in the ray class bits, 2^4 d∞                           (18 columns): N_3@1 -, N_3@2 -, G -, shuffled N_3@1 -
+    affine in all governed bits (P_j, q mod 64, L, F)              (57 columns): N_3@1 -, N_3@2 -, G -, shuffled N_3@1 -
+    quadratic in the bits of g° at 2, d, q mod 8 (one-hot), P_2    (172 columns): N_3@1 -, N_3@2 1.0000, G 1.0000, shuffled N_3@1 -
+  d = 163: 6 s

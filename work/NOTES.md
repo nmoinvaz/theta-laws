@@ -40,3 +40,4 @@ Wed Dec 23 05:01:59 PM UTC 2026 start: read pages.
 - d=43 [1,5e5] 545 s (3 workers): 10384 q; Theorem A direct/tables/second table 0 failures; kappa=G+N31 0 failures; second choice: N31 changes at 5189, N32 at 0. Remaining 13 runs in seqC (~9 min each).
 - proofs/inert-kappa-4.md drafted (theory part; data/item 3/4 sections to add). Foreground waits: use Bash until-loop (no leading sleep), Monitor events do not wake a finished turn.
 - 2026-12-23 18:23:03 waiting for seqC: runs done 7/14
+- 2026-12-23 19:20:48 all 14 spin runs done, bias (4a) and pair (4b) done: logs work/runs/bias.log pair163.log; link.sh running (4 parallel)
