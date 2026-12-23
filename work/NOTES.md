@@ -9,3 +9,4 @@ Wed Dec 23 06:59:05 PM UTC 2026 wrote Models.lean/RootInert.lean rewritten, Root
 Wed Dec 23 07:02:47 PM UTC 2026 Hom0-15 all pass (~1.9-2.1GB, 16s each). item4 docstrings edited. next: build Models, RootInert C*
 Wed Dec 23 07:06:50 PM UTC 2026 RootInert split done: Def, C11..C163 (~840MB 4s), D11..D163 (1370MB 8s), Data (join), Model 2802MB 26s, Ctl 2466MB 21s; Models checks 505MB 3s; RootInert check ok. Next: SignsInert, Axioms, Models build, docs, report
 Wed Dec 23 07:09:28 PM UTC 2026 docs edited (lean-2, lean-ternary, lean-ternary-2). Remaining: verify warnings on all new files, final check, REPORT
+Wed Dec 23 07:22:42 PM UTC 2026 DONE: report written ~/out50/REPORT.md

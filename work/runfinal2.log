@@ -1,0 +1,12 @@
+leancheck: ThetaLaws.Ternary.Inert255Def exit 0, peak 0 MB
+leancheck: ThetaLaws.Ternary.Inert255Grp0 exit 0, peak 912 MB
+leancheck: ThetaLaws.Ternary.Inert255Grp1 exit 0, peak 911 MB
+leancheck: ThetaLaws.Ternary.Inert255Cup0 exit 0, peak 2287 MB
+leancheck: ThetaLaws.Ternary.Inert255Cup1 exit 0, peak 2291 MB
+leancheck: ThetaLaws.Ternary.Inert255Cup2 exit 0, peak 2291 MB
+leancheck: ThetaLaws.Ternary.Inert255Cup3 exit 0, peak 2285 MB
+leancheck: ThetaLaws.Ternary.Inert255Cup4 exit 0, peak 2290 MB
+leancheck: ThetaLaws.Ternary.Inert255Cup5 exit 0, peak 2291 MB
+leancheck: ThetaLaws.Ternary.Inert255 exit 0, peak 515 MB
+leancheck: ThetaLaws.Ternary.Inert256 exit 0, peak 560 MB
+leancheck: ThetaLaws.Ternary.Inert256Square exit 0, peak 0 MB

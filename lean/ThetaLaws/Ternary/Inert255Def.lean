@@ -3,8 +3,8 @@
 
 The definitions of `Inert255.lean`: the group `Γ₀ = (V ⊕ V) ⋊ S₃` of order 96 as the numbers `g < 96`, the cup
 product `cup` of `ξ₁, ξ₂` and the corestriction `cor` of `y₁ ∪ y₂`. The finite checks are split over
-`Inert255Grp0.lean` to `Inert255Grp3.lean` (`group_ok`, `hcos_stab`) and `Inert255Cup0.lean` onward (`cup_eq_cor`),
-one block of `g` per file, and `Inert255.lean` joins them. See `docs/lean-2.md`.
+`Inert255Grp0.lean` and `Inert255Grp1.lean` (`group_ok`, `hcos_stab`) and `Inert255Cup0.lean` to `Inert255Cup5.lean`
+(`cup_eq_cor`), one block of `g` per file, and `Inert255.lean` joins them. See `docs/lean-2.md`.
 -/
 
 namespace ThetaLaws.Ternary.Inert255
