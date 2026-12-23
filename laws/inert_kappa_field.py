@@ -11,6 +11,7 @@ are computable at q:
   F_i, F4_i  the same at the four primes of F = L(√ξ_E) over q, in the order (aligned of degree 1, other of degree 1,
            aligned of degree 2, other of degree 2), for a basis of F(S_0, 2); at q ≡ 3 mod 4 there is no alignment
            (and the bits at the pair are only used through their sum)
+  Fspin_i@j  the symbol of a generator of the i-th prime of F over q (order above) at the j-th prime
   spin     (π_q / 𝔮_2), π_q a generator of 𝔮_1 (L has class number 1), and the same with π_q replaced by π_q ε^{χ(π_q)}
            for the characters χ of L^× (Hilbert symbols at the primes over 2 and d) with χ(ε) = 1, χ(−1) = 0, which
            fix the generator up to squares: the spin of FIMR for the cyclic cubic L̃/K, as 𝔮_1 L̃ = 𝔓_1 is inert and
@@ -108,6 +109,7 @@ def bit_names(c):
     names += [f"F{i}@{t}" for i in range(nf) for t in ("a1", "b1", "a2", "b2")]
     names += [f"F4_{i}@{t}" for i in range(nf) for t in ("a1", "a2")]
     names += ["spin0", "eps@2"] + [f"spin_chi{j}" for j in range(nc)]
+    names += [f"Fspin{i}@{j}" for i in range(4) for j in range(4) if i != j]
     return names
 
 
@@ -126,8 +128,13 @@ def features(c, q):
     bits += [nonsq(pari, F, pr, x, 2) for x in fb for pr in order]
     bits += [nonsq(pari, F, pr, x, 4) for x in fb for pr in (order[0], order[2])]
     bits += sb
+    for i in range(4):
+        gen = pari.lift(pari.nfbasistoalg(F, pari.bnfisprincipal(F, order[i], 1)[1]))
+        bits += [nonsq(pari, F, order[j], gen, 2) for j in range(4) if j != i]
+    al = r["al"]
+    odd = [int(pari.nfeltval(F, al, pr)) % 2 for pr in order]
     row = dict(q=q, kappa=r["kappa"], l2=r["l2"], li=r["li"], sp=r["sp"], tq=r["tq"], aligned=int(r["aligned"]),
-               in2E=r["in2E"])
+               in2E=r["in2E"], odd=sum(b << i for i, b in enumerate(odd)))
     return row, bits
 
 
@@ -144,7 +151,7 @@ def scan_job(qs):
 
 def dump_line(d, row, bits):
     return (f"{d} {row['q']} {row['kappa']} {row['l2']} {row['li']} {row['sp']} {row['tq']} {row['aligned']} "
-            f"{row['in2E']} " + " ".join(str(b) for b in bits))
+            f"{row['in2E']} {row['odd']} " + " ".join(str(b) for b in bits))
 
 
 def scan(a):
@@ -180,9 +187,9 @@ def load(prefix, d):
     assert arr.shape[0] and (arr[:, 0] == d).all()
     q = arr[:, 1]
     meta = dict(q=q, kappa=arr[:, 2], l2=arr[:, 3], li=arr[:, 4], sp=arr[:, 5], tq=arr[:, 6], aligned=arr[:, 7],
-                in2E=arr[:, 8])
+                in2E=arr[:, 8], odd=arr[:, 9])
     assert (meta["kappa"] == (meta["l2"] ^ meta["li"] ^ meta["sp"] ^ meta["tq"])).all()
-    raw = arr[:, 9:]
+    raw = arr[:, 10:]
     assert raw.shape[1] == len(names), (raw.shape, len(names))
     cols, out_names = [], []
     for j, nm in enumerate(names):
@@ -311,6 +318,7 @@ GROUPS = {
     "F quad other deg 2": lambda nm: [x for x in nm if x.startswith("F") and x.endswith("@b2") and "4" not in x],
     "F quartic aligned": lambda nm: [x for x in nm if x.startswith("F4")],
     "spin": lambda nm: [x for x in nm if x.startswith("spin") or x == "eps@2"],
+    "F generators of the primes over q": lambda nm: [x for x in nm if x.startswith("Fspin")],
     "q mod 64 + spin": lambda nm: [x for x in nm if x.startswith("qb") or x.startswith("spin") or x == "eps@2"],
 }
 
@@ -339,6 +347,9 @@ def test(a):
         assert (meta["tq"][q % 4 == 1] == 0).all()
         print(f"d = {d}: {N} eligible q in [{q.min()}, {q.max()}], {bits.shape[1]} bits; share of κ = 1 "
               f"{100 * meta['kappa'].mean():.2f}%; [H ∉ 2E] = 1 at {100 * meta['tq'].mean():.2f}%")
+        um, cm = np.unique(meta["odd"], return_counts=True)
+        print("  parity of v(α) at the primes of F over q, order (aligned deg 1, other deg 1, aligned deg 2, other "
+              "deg 2): " + ", ".join(f"{format(int(m), '04b')[::-1]}: {int(c)}" for m, c in zip(um, cm)))
         shuf = [rng.permutation(meta["kappa"]) for _ in range(20)]
         S3 = meta["l2"] ^ meta["li"] ^ meta["sp"]
         targets = {"κ": meta["kappa"], "ℓ_2 + [α<0] + symbols (α-free)": S3, "[H ∉ 2E] (control, governed)": meta["tq"],
@@ -362,21 +373,23 @@ def test(a):
                       f"[{100 * g['lo']:.1f}, {100 * g['hi']:.1f}]%")
         print("  the classes of the first group, with the share of κ = 1 and of the governed control [H ∉ 2E]:")
         show_table(meta, bits, names, ["P2", "P3", "qb1", "qb2"], ["kappa", "tq"])
-        kpq = classes_of(bits, [names.index(c) for c in GROUPS["P_E + q mod 64"](names)])
-        gk = group_stats(kpq, meta["kappa"], shuf)
-        gt = group_stats(kpq, meta["tq"], shuf)
-        assert gt["pur"] == 1.0 and gt["pure"] == gt["big"], "the governed control is not detected"
-        gs = group_stats(kpq, shuf[0], shuf[1:])
-        assert abs(gs["zp"]) < 4 and gs["pur"] < 0.6, "the shuffled control is detected"
-        print(f"  controls: [H ∉ 2E] is detected by P_E + q mod 64 (purity 1, every class pure); shuffled κ is not "
-              f"(purity {gs['pur']:.4f}, z {gs['zp']:+.1f}); κ: purity {gk['pur']:.4f}, z {gk['zp']:+.1f}")
+        small = classes_of(bits, [names.index(c) for c in ("P2", "P3", "qb1", "qb2")])
+        gk = group_stats(small, meta["kappa"], shuf)
+        gt = group_stats(small, meta["tq"], shuf)
+        gs = group_stats(small, shuf[0], shuf[1:])
+        assert gt["pur"] == 1.0 and gt["pure"] == gt["big"] == 16, "the governed control is not detected"
+        assert abs(gs["zp"]) < 4 and gs["pure"] == 0, "the shuffled control is detected"
+        print(f"  controls on these 16 classes: [H ∉ 2E] has purity 1 and share 0 or 1 in {gt['pure']} of {gt['big']} "
+              f"classes (detected); shuffled κ has purity {gs['pur']:.4f} (z {gs['zp']:+.1f}), {gs['pure']} pure "
+              f"classes (not detected); κ has purity {gk['pur']:.4f} (z {gk['zp']:+.1f}), {gk['pure']} pure classes")
         print("  spin (π_q / 𝔮_2) and its normalizations against κ: share of κ = 1 where the bit is 0 / 1, z of the "
               "correlation")
         for nm in [x for x in names if x.startswith("spin") or x == "eps@2"]:
             b = bits[:, names.index(nm)].astype(bool)
             k0, k1 = meta["kappa"][~b].mean(), meta["kappa"][b].mean()
-            z = (meta["kappa"][b].sum() - b.sum() * meta["kappa"].mean()) / math.sqrt(
-                max(1, b.sum()) * 0.25 * (1 - b.mean()))
+            pk = meta["kappa"].mean()
+            nb = max(1, int(b.sum()))
+            z = (meta["kappa"][b].sum() - nb * pk) / math.sqrt(nb * pk * (1 - pk) * (1 - nb / len(b)))
             print(f"    {nm:12s} bit = 1 at {100 * b.mean():5.2f}%; κ = 1: {100 * k0:.2f}% / {100 * k1:.2f}%, "
                   f"z {z:+.2f}")
         for tname, y, anyfn, maxsize, nsh in (("κ", meta["kappa"], False, 3, 5), ("κ", meta["kappa"], True, 3, 2)):

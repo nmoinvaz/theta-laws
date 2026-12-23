@@ -24,3 +24,7 @@
 - 10:20 laws/inert_kappa_field.py scan part written (features per q, 17ms/q); test part TODO
 - 10:14 started work/run_scans.sh (d=163,67,43,19 to 3e6, then 11 to 1e7; dumps work/field_<d>.txt, log work/scan_log.txt)
 - 10:15 restarted scans with 3 workers
+- 10:17 lit: also read KP 2201.13424 (Intro, Sec 8 remark: no gov fields for 16-rank, ref [26,Thm 3]); CKMP 1908.01752 intro; Smith 1702.02325 Thm 1.1
+- 10:18 restarted scans (3 workers) with Fspin features (86 bits)
+- 10:20 restarted scans again (odd-prime mask column added, dump col 10)
+- 10:21 wrote Literature section in inert-kappa.md (needs anchor fix after data section title)
