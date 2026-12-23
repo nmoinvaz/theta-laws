@@ -42,46 +42,55 @@ theorem hEps_mod4 (eps : Form → Int) (heps : ∀ Q, eps Q = 1 ∨ eps Q = -1) 
   unfold hEps
   omega
 
+/-- the sum of a list in a commutative ring -/
+def lsum {R : Type} [CommRing R] : List R → R
+  | [] => 0
+  | a :: l => a + lsum l
+
+@[simp] theorem lsum_nil {R : Type} [CommRing R] : lsum ([] : List R) = 0 := rfl
+@[simp] theorem lsum_cons {R : Type} [CommRing R] (a : R) (l : List R) : lsum (a :: l) = a + lsum l := rfl
+
+theorem lsum_append {R : Type} [CommRing R] (l m : List R) : lsum (l ++ m) = lsum l + lsum m := by
+  induction l with
+  | nil => simp only [List.nil_append, lsum_nil]; grind
+  | cons a l ih => simp only [List.cons_append, lsum_cons]; rw [ih]; grind
+
 theorem cast_sum {R : Type} [CommRing R] (eps : Form → Int) : ∀ rs : List Form,
-    (((rs.map eps).sum : Int) : R) = (rs.map fun Q => (eps Q : R)).sum
+    (((rs.map eps).sum : Int) : R) = lsum (rs.map fun Q => (eps Q : R))
   | [] => by simp [Ring.intCast_zero]
   | Q :: l => by
-    simp only [List.map_cons, List.sum_cons]
+    simp only [List.map_cons, List.sum_cons, lsum_cons]
     rw [Ring.intCast_add, cast_sum eps l]
 
-theorem sum_theta {R : Type} [CommRing R] (θ : Form → R) (hsym : ∀ Q, θ Q.inv = θ Q) (rs : List Form) :
-    (rs.map fun Q => θ Q.inv).sum = (rs.map θ).sum := by
-  congr 1
-  apply List.map_congr_left
-  intro Q _; exact hsym Q
+theorem lsum_map_congr {R : Type} [CommRing R] (f g : Form → R) (rs : List Form) (h : ∀ Q ∈ rs, f Q = g Q) :
+    lsum (rs.map f) = lsum (rs.map g) := by
+  rw [List.map_congr_left h]
 
-theorem sum_mul_left {R : Type} [CommRing R] (e : Form → R) (a : R) : ∀ rs : List Form,
-    (rs.map fun Q => e Q * a).sum = (rs.map e).sum * a
-  | [] => by simp [Lean.Grind.Semiring.zero_mul]
+theorem lsum_mul_left {R : Type} [CommRing R] (e : Form → R) (a : R) : ∀ rs : List Form,
+    lsum (rs.map fun Q => e Q * a) = lsum (rs.map e) * a
+  | [] => by simp only [List.map_nil, lsum_nil]; grind
   | Q :: l => by
-    simp only [List.map_cons, List.sum_cons]
-    rw [sum_mul_left e a l]; grind
+    simp only [List.map_cons, lsum_cons]
+    rw [lsum_mul_left e a l]; grind
 
 /-- (217): `Σ_Q θ_Q = h^ε θ_{Q₀}`, `h^ε ≡ h (mod 4)` -/
 theorem law217 {R : Type} [CommRing R] (Q0 : Form) (rs : List Form) (θ : Form → R) (eps : Form → Int)
     (heps : ∀ Q, eps Q = 1 ∨ eps Q = -1) (hsym : ∀ Q, θ Q.inv = θ Q)
     (h39 : ∀ Q ∈ rs, θ Q = (eps Q : R) * θ Q0) :
-    ((Q0 :: (rs ++ rs.map Form.inv)).map θ).sum = (hEps eps rs : R) * θ Q0 ∧
+    lsum ((Q0 :: (rs ++ rs.map Form.inv)).map θ) = (hEps eps rs : R) * θ Q0 ∧
       hEps eps rs % 4 = ((Q0 :: (rs ++ rs.map Form.inv)).length : Int) % 4 := by
   constructor
-  · have h1 : (rs.map θ) = rs.map fun Q => (eps Q : R) * θ Q0 := List.map_congr_left h39
-    have h2 : ((rs ++ rs.map Form.inv).map θ).sum = 2 * (rs.map θ).sum := by
-      rw [List.map_append, List.sum_append, List.map_map]
-      have : (θ ∘ Form.inv) = θ ∘ Form.inv := rfl
-      have h3 : (rs.map (θ ∘ Form.inv)).sum = (rs.map θ).sum := sum_theta θ hsym rs
+  · have h2 : lsum ((rs ++ rs.map Form.inv).map θ) = 2 * lsum (rs.map θ) := by
+      rw [List.map_append, lsum_append, List.map_map]
+      have h3 : lsum (rs.map (θ ∘ Form.inv)) = lsum (rs.map θ) := lsum_map_congr _ _ rs (fun Q _ => hsym Q)
       rw [h3]; grind
-    simp only [List.map_cons, List.sum_cons]
-    rw [h2, h1, sum_mul_left (fun Q => (eps Q : R)) (θ Q0) rs]
+    have h1 : lsum (rs.map θ) = lsum (rs.map fun Q => (eps Q : R)) * θ Q0 := by
+      rw [← lsum_mul_left]; exact lsum_map_congr _ _ rs h39
+    simp only [List.map_cons, lsum_cons]
+    rw [h2, h1]
     unfold hEps
-    rw [Ring.intCast_add, Ring.intCast_mul, cast_sum eps rs]
-    simp only [Ring.intCast_one]
-    have : ((2 : Int) : R) = 2 := Ring.intCast_ofNat 2
-    rw [this]; grind
+    rw [Ring.intCast_add, Ring.intCast_mul, cast_sum eps rs, Ring.intCast_one, Ring.intCast_ofNat]
+    grind
   · have := hEps_mod4 eps heps rs
     simp only [List.length_cons, List.length_append, List.length_map]
     omega
@@ -102,12 +111,13 @@ def epsM (Q : Form) : Int := if Q.a = 3 then -1 else 1
 
 /-- `p = 47`, `h = 5`, `rs = [[2,1,6], [3,1,4]]`, `θ_Q = ε_Q`: `Σ θ = 1 = h^ε θ_{Q₀}`, `h^ε = 1 + 2(1 - 1) = 1 ≡ 5` -/
 theorem modelA :
-    (((⟨1, 1, 12⟩ : Form) :: ([⟨2, 1, 6⟩, ⟨3, 1, 4⟩] ++ [⟨2, 1, 6⟩, ⟨3, 1, 4⟩].map Form.inv)).map epsM).sum
+    lsum (((⟨1, 1, 12⟩ : Form) :: ([⟨2, 1, 6⟩, ⟨3, 1, 4⟩] ++ [⟨2, 1, 6⟩, ⟨3, 1, 4⟩].map Form.inv)).map epsM)
       = (hEps epsM [⟨2, 1, 6⟩, ⟨3, 1, 4⟩] : Int) * epsM ⟨1, 1, 12⟩ ∧
     hEps epsM [⟨2, 1, 6⟩, ⟨3, 1, 4⟩] % 4 = 5 % 4 :=
   law217 (R := Int) ⟨1, 1, 12⟩ [⟨2, 1, 6⟩, ⟨3, 1, 4⟩] epsM epsM
     (fun Q => by unfold epsM; split <;> simp) (fun Q => by unfold epsM Form.inv; rfl)
-    (fun Q _ => by simp [Lean.Grind.Ring.intCast_ofNat]; unfold epsM; simp)
+    (fun Q _ => by have : epsM ⟨1, 1, 12⟩ = 1 := by decide
+                   rw [this]; simp)
 
 /-- `p = 23`, `h = 3`, `h^* = -3`, `H^* = 1`: `h = -h^*`, `h^ε = -1 = -H^*` -/
 theorem modelB : second_form (-1) 3 (-3) 1 (Or.inr (by decide)) (by decide) (by decide) (by decide) (by decide)

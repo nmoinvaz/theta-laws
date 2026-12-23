@@ -52,9 +52,15 @@ import ThetaLaws.Ternary.Inert260
 import ThetaLaws.Ternary.Inert191
 import ThetaLaws.Ternary.ThetaRatios
 import ThetaLaws.Ternary.Zero214
+import ThetaLaws.Ternary.Hopkins216
+import ThetaLaws.Ternary.Hopkins217
+import ThetaLaws.Ternary.ClassTwo
 import ThetaLaws.Congruences.GaussHensel
 import ThetaLaws.Congruences.QuarticElem
 import ThetaLaws.Congruences.QuarticElemJoin
+import ThetaLaws.Congruences.QuarticLinesM
+import ThetaLaws.Congruences.QuarticLines
+import ThetaLaws.Congruences.QuarticLinesModel
 import ThetaLaws.PsiClasses
 import ThetaLaws.PsiReciprocity
 import ThetaLaws.Pairing
