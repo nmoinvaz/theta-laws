@@ -86,7 +86,31 @@ def step_hyp(pari, d):
         tested += 1
         hits += len(forms)
     print(f"  Heegner forms of the script of (191): h(−m) primitive forms with N | A, B ≡ β (2N) at {tested} odd "
-          f"fundamental m < 400, {hits} forms in all; u_Q = 1 except at m = 3 (u = 3, GKZ p. 499: weight 1/3)")
+          f"fundamental m < 400, {hits} forms in all, with weight 1/3 at D = −3 (GKZ p. 499)")
+    degs = 0
+    for m in range(3, 400, 4):
+        if m % d == 0 or legendre(-m, d) != 1:
+            continue
+        total = Fraction(0)
+        for f in range(1, math.isqrt(m) + 1):
+            if m % (f * f) == 0 and (-m // (f * f)) % 4 in (0, 1):
+                total += Fraction(int(pari.qfbclassno(-m // (f * f))), {3: 3, 4: 2}.get(m // (f * f), 1))
+        assert total == Fraction(str(pari.qfbhclassno(m)))
+        degs += 1
+    print(f"  weights of the script, summed over f² | m with the weights 1/3, 1/2 at the discriminants −3, −4: "
+          f"the Hurwitz class number H(m), the degree of P_(D,r) (GKZ p. 542), at {degs} odd m < 400")
+    IH.setup(pari, d)
+    worst = 0.0
+    for delta in (1, 3, 5):
+        a = pow(delta, -1, N)
+        b = (a * delta - 1) // N
+        pari(f"t = (-{delta} + I) / {N}")
+        diff = pari(f"phi(({a} * t + {b}) / ({N} * t + {delta})) - phi(t)")
+        x = pari("coords")(diff)
+        worst = max(worst, max(abs(float(x[i, 0] - pari.round(x[i, 0]))) for i in range(2)))
+    assert worst < 1e-20
+    print(f"  periods: φ(γτ) − φ(τ) lies in the period lattice of E to {worst:.0e} at three γ ∈ Γ0({N}) "
+          f"(Manin constant 1 on this test)")
     done("hyp", t0)
 
 
@@ -289,13 +313,16 @@ def step_data(pari, d, top):
     g, _ = IH.forms(pari, d, top)
     IH.setup(pari, d)
     rows = {3: [], 7: []}
+    nonfund = 0
     for m in range(3, top + 1):
-        if m % 4 != 3 or m % d == 0 or not pari.isfundamental(-m) or legendre(-m, d) != 1:
+        if m % 4 != 3 or m % d == 0 or legendre(-m, d) != 1:
             continue
         beta = next(b for b in range(2 * N) if (b * b + m) % (4 * N) == 0)
         rows[m % 8].append((m, IH.trace(pari, d, -m, beta), Fraction(g[m])))
+        nonfund += not pari.isfundamental(-m)
     allrows = rows[3] + rows[7]
-    print(f"d = {d}, P = {pari('P')}: odd fundamental m ≤ {top} with d ∤ m and (−m/{d}) = 1: {len(allrows)}")
+    print(f"d = {d}, P = {pari('P')}: odd m ≤ {top} with d ∤ m and (−m/{d}) = 1: {len(allrows)}, {nonfund} not "
+          f"fundamental")
     consts = set()
     for cl in (3, 7):
         r = rows[cl]

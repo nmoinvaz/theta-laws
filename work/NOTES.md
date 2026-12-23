@@ -33,3 +33,12 @@
 - Design for proof page: Thm C -> y_{-m}=phi_*(y_{D,r}) in E(Q)=ZP (phi∘w=phi because w=+1 and phi(0)=0 since L(E,1)=0, Galois conj P^c=w P);
   H=sum h_mu(4N tau) in S_{3/2}(G0(4N),1) via u-vector argument; b(m)=2c(D); Hecke SZ(5); W=<g+> at d=11,19; d>=43: Waldspurger+linear trick => a_3,a_7 constants, one bit left (P(d)).
 - Jacobi T_2 (a_2=0): H(4m) = -(-m/2) H(m) for odd m, same pattern as g+|U(4) => explains why plus cond needed.
+
+## 07:03 UTC
+- data67 done (58 m<=600, ratio -2 both classes, 298 s, 626 MB). hyp passes for 11,19,43 (67,163 pending; AL only <=43). space d=11 passes in script (58 s); d=19 running (work/out/space.txt).
+- GKZ p.558 (Chap V sect 2): Thm C eq (2) remains true for D non-fundamental but prime to 2N (via T_m, formula (3) p.542, Jacobi T_m same formula) => covers ALL odd m, d∤m, (-m/d)=1. D with (D,2N)!=1 "doubtless true" but not proved (needs main thm of [9] w/o (D,2N)=1 or Thm B w/o (D0,D1)=1). p.558 also: Thm A holds w/o coprimality (Chap II).
+- Remaining: run hyp 67,163; wait space19; write proofs/inert-191.md; results/inert_191_proof.txt (concatenate step outputs); REPORT.
+
+## 07:20 UTC
+- proofs/inert-191.md written (draft complete). Waiting for space d=19 (work/out/space.txt). Then: assemble results/inert_191_proof.txt (hyp all d, char, space 11/19, data 11,19,43,67), fill time in Files table, REPORT in ~/out27/REPORT.md.
+## 07:15 UTC: data step now includes non-fundamental odd m; rerunning 43 and 67 (bg), 11/19 done (work/out/data1119.txt). space19 still running (monitor b1vi3mkbq).

@@ -1,0 +1,11 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+d = 11, P = [4, 5]: odd m ≤ 800 with d ∤ m and (−m/11) = 1: 91, 13 not fundamental
+  m ≡ 3 mod 8: 45 values, y/g₊ = -2, y = 0 exactly where g₊ = 0: True, zero at 10; least m with g₊ ≠ 0: m = 35, y = -2 P, g₊ = 1
+  m ≡ 7 mod 8: 46 values, y/g₊ = -2, y = 0 exactly where g₊ = 0: True, zero at 11; least m with g₊ ≠ 0: m = 7, y = 2 P, g₊ = -1
+  control, g₊ with the sign of m mod 8 (the pattern of g₊|U(4)): y = -2·(±g₊) P at 35 of the 70 nonzero values
+  [data: 5 s, peak memory 103 MB]
+d = 19, P = [0, 9]: odd m ≤ 500 with d ∤ m and (−m/19) = 1: 58, 9 not fundamental
+  m ≡ 3 mod 8: 29 values, y/g₊ = -2, y = 0 exactly where g₊ = 0: True, zero at 6; least m with g₊ ≠ 0: m = 3, y = 2 P, g₊ = -1
+  m ≡ 7 mod 8: 29 values, y/g₊ = -2, y = 0 exactly where g₊ = 0: True, zero at 6; least m with g₊ ≠ 0: m = 15, y = 2 P, g₊ = -1
+  control, g₊ with the sign of m mod 8 (the pattern of g₊|U(4)): y = -2·(±g₊) P at 23 of the 46 nonzero values
+  [data: 6 s, peak memory 134 MB]

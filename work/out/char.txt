@@ -1,0 +1,9 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+ϑ(γw, z/(cw+δ)) = v_θ(γ) (cw+δ)^(1/2) e(c z²/(4(cw+δ))) ϑ(w, z) at 40 random γ ∈ Γ0(4): relative error 1.3e-13; control, e(−c z²/…): least error 0.01
+θ_μ(−1/τ, z/τ) = (τ/2Ni)^(1/2) e(N z²/τ) Σ_ν e(−μν/2N) θ_ν(τ, z) at N = 3, 5, 9: relative error 2.6e-10; control, e(+μν/2N): least error 0.84; v_θ⁴ = 1 at the 40 γ above (largest error in the first line)
+  E_{4,1}|V_1: H(γτ) / ((cτ+δ)^(7/2) H(τ)) = v_θ(γ)⁻¹ at γ ∈ Γ0(4) with δ = 1, 5, 7, …: largest error 3.2e-15; control v_θ(γ): largest error 2.00
+  E_{4,1}|V_9: H(γτ) / ((cτ+δ)^(7/2) H(τ)) = v_θ(γ)⁻¹ at γ ∈ Γ0(36) with δ = 1, 5, 7, …: largest error 2.3e-13; control v_θ(γ): largest error 2.00
+  E_{4,1}|V_2: H(γτ) / ((cτ+δ)^(7/2) H(τ)) = v_θ(γ)⁻¹ at γ ∈ Γ0(8) with δ = 1, 5, 7, …: largest error 6.5e-15; control v_θ(γ): largest error 2.00
+  E_{4,1}|V_3: H(γτ) / ((cτ+δ)^(7/2) H(τ)) = v_θ(γ)⁻¹ at γ ∈ Γ0(12) with δ = 1, 5, 7, …: largest error 8.9e-14; control v_θ(γ): largest error 2.00
+  Hecke relation c(ℓ²D) + (D/ℓ) ℓ^(k−2) c(D) + ℓ^(2k−3) c(D/ℓ²) = (1 + ℓ^5) c(D) for E_{4,1} (k = 4), ℓ = 2, 3, 5 and −400 < D < 0: 0 failures
+  [char: 9 s, peak memory 43 MB]

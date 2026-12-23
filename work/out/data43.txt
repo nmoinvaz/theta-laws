@@ -1,6 +1,1 @@
 PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
-d = 43, P = [17, 0]: odd fundamental m ≤ 600 with d ∤ m and (−m/43) = 1: 58
-  m ≡ 3 mod 8: 30 values, y/g₊ = 2, y = 0 exactly where g₊ = 0: True, zero at 1; least m with g₊ ≠ 0: m = 3, y = 2 P, g₊ = 1
-  m ≡ 7 mod 8: 28 values, y/g₊ = 2, y = 0 exactly where g₊ = 0: True, zero at 2; least m with g₊ ≠ 0: m = 7, y = -2 P, g₊ = -1
-  control, g₊ with the sign of m mod 8 (the pattern of g₊|U(4)): y = 2·(±g₊) P at 29 of the 55 nonzero values
-  [data: 224 s, peak memory 659 MB]

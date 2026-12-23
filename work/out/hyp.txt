@@ -1,0 +1,29 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+d = 11: conductor 121, j = -32768 (CM by Q(√−11)), E(Q) torsion free, root number -1, analytic rank 1 with L'(E,1) = 0.862372, P = [4, 5], height 0.089785
+  newform of E in S₂(Γ0(121)): Atkin–Lehner eigenvalue of w_N is 1, sign of the functional equation is −w = -1: f ∈ S₂(Γ0*(121))
+  Heegner forms of the script of (191): h(−m) primitive forms with N | A, B ≡ β (2N) at 38 odd fundamental m < 400, 252 forms in all, with weight 1/3 at D = −3 (GKZ p. 499)
+  weights of the script, summed over f² | m with the weights 1/3, 1/2 at the discriminants −3, −4: the Hurwitz class number H(m), the degree of P_(D,r) (GKZ p. 542), at 45 odd m < 400
+  periods: φ(γτ) − φ(τ) lies in the period lattice of E to 4e-64 at three γ ∈ Γ0(121) (Manin constant 1 on this test)
+  [hyp: 0 s, peak memory 111 MB]
+d = 19: conductor 361, j = -884736 (CM by Q(√−19)), E(Q) torsion free, root number -1, analytic rank 1 with L'(E,1) = 1.519424, P = [0, 9], height 0.181292
+  newform of E in S₂(Γ0(361)): Atkin–Lehner eigenvalue of w_N is 1, sign of the functional equation is −w = -1: f ∈ S₂(Γ0*(361))
+  Heegner forms of the script of (191): h(−m) primitive forms with N | A, B ≡ β (2N) at 39 odd fundamental m < 400, 249 forms in all, with weight 1/3 at D = −3 (GKZ p. 499)
+  weights of the script, summed over f² | m with the weights 1/3, 1/2 at the discriminants −3, −4: the Hurwitz class number H(m), the degree of P_(D,r) (GKZ p. 542), at 47 odd m < 400
+  periods: φ(γτ) − φ(τ) lies in the period lattice of E to 1e-63 at three γ ∈ Γ0(361) (Manin constant 1 on this test)
+  [hyp: 1 s, peak memory 134 MB]
+d = 43: conductor 1849, j = -884736000 (CM by Q(√−43)), E(Q) torsion free, root number -1, analytic rank 1 with L'(E,1) = 2.459461, P = [17, 0], height 0.425433
+  newform of E in S₂(Γ0(1849)): Atkin–Lehner eigenvalue of w_N is 1, sign of the functional equation is −w = -1: f ∈ S₂(Γ0*(1849))
+  Heegner forms of the script of (191): h(−m) primitive forms with N | A, B ≡ β (2N) at 39 odd fundamental m < 400, 263 forms in all, with weight 1/3 at D = −3 (GKZ p. 499)
+  weights of the script, summed over f² | m with the weights 1/3, 1/2 at the discriminants −3, −4: the Hurwitz class number H(m), the degree of P_(D,r) (GKZ p. 542), at 49 odd m < 400
+  periods: φ(γτ) − φ(τ) lies in the period lattice of E to 4e-63 at three γ ∈ Γ0(1849) (Manin constant 1 on this test)
+  [hyp: 18 s, peak memory 228 MB]
+d = 67: conductor 4489, j = -147197952000 (CM by Q(√−67)), E(Q) torsion free, root number -1, analytic rank 1 with L'(E,1) = 2.899589, P = [201/4, 63/8], height 0.687490
+  Heegner forms of the script of (191): h(−m) primitive forms with N | A, B ≡ β (2N) at 37 odd fundamental m < 400, 228 forms in all, with weight 1/3 at D = −3 (GKZ p. 499)
+  weights of the script, summed over f² | m with the weights 1/3, 1/2 at the discriminants −3, −4: the Hurwitz class number H(m), the degree of P_(D,r) (GKZ p. 542), at 49 odd m < 400
+  periods: φ(γτ) − φ(τ) lies in the period lattice of E to 7e-63 at three γ ∈ Γ0(4489) (Manin constant 1 on this test)
+  [hyp: 2 s, peak memory 229 MB]
+d = 163: conductor 26569, j = -262537412640768000 (CM by Q(√−163)), E(Q) torsion free, root number -1, analytic rank 1 with L'(E,1) = 3.636936, P = [850, 68], height 2.291280
+  Heegner forms of the script of (191): h(−m) primitive forms with N | A, B ≡ β (2N) at 34 odd fundamental m < 400, 218 forms in all, with weight 1/3 at D = −3 (GKZ p. 499)
+  weights of the script, summed over f² | m with the weights 1/3, 1/2 at the discriminants −3, −4: the Hurwitz class number H(m), the degree of P_(D,r) (GKZ p. 542), at 47 odd m < 400
+  periods: φ(γτ) − φ(τ) lies in the period lattice of E to 3e-62 at three γ ∈ Γ0(26569) (Manin constant 1 on this test)
+  [hyp: 8 s, peak memory 231 MB]
