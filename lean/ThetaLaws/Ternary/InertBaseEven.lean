@@ -24,9 +24,10 @@ Everything is mod 2 (`Bool`), as in `InertBaseSum.lean`.
     have the same parity);
   - `phi_d_value`: `T_d + inv_d = Φ_d(α)` of `InertBaseTerm.lean`.
 * Part 3: `theorem6` joins them.
-* Part 4: `modelE` meets every hypothesis of `HypE` with `Φ₂`, `Φ_∞`, `Φ_q`, `Φ_d` and `N_p` all 1; the old `theorem2` (no term at `d`) fails on it
-  (`mutant_no_d`), as do `HypE` with the hypothesis `hpsi` at `d` forced (`mutant_psi_d`), dropping the flip (`mutant_noflip`)
-  and `T_d = λ_d` without the factor `[H ∉ 2E]` (`mutant_Td`).
+* Part 4: `modelE` meets every hypothesis of `HypE` with `Φ₂`, `Φ_∞`, `Φ_q`, `Φ_d` and `N_p` all 1, and `theorem6_model` applies `theorem6` to it
+  with `modelK`, `modelP`, a hyperbolic plane and `ℤ/2`. Seven mutants fail: `mutant_no_d` (the old `theorem2` with no term at `d`),
+  `mutant_psi_d` (`T_d = inv_d` forced, as at odd `k`), `mutant_no_N`, `mutant_recip`, `mutant_disj`, `mutant_noflip` (`T₁ ∈ 2E(ℚ_d)`: no
+  flip of `[H ∉ 2E]`) and `mutant_same_line` (`U_d = Λ_d`: `b(u, u) = 0`).
 
 Cited and not proved: reciprocity, the PS formula, the local values of Steps 2 to 5, `c_d = 2` and the triviality of `ξ_E` at `d`
 (they enter as `DHalf`, as the nonzero classes of `LHyp`, and as `d ∉ B`), and the values of `LHyp`, `PHyp`.

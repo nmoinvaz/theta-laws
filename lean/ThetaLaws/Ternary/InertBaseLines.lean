@@ -27,8 +27,8 @@ The proof of the page:
 * `lemma8_lam`: for a class `ξ'` of `G_T` at `d`, which lies in `Λ_d` (`cls`), `λ_d(ξ') = [ξ' ≠ 0]` is 1 exactly where
   `v_{w_b}(ξ')` is odd and exactly where `v_{w_a}(ξ')` is odd, and the two valuations have the same parity.
 
-`modelK m β` (`m` is `[-1` nonsquare in `ℚ_d]`, so `emb (d) = u^m`; `β = π` or `uπ`) meets every hypothesis, at the
-four combinations. Three mutants drop one hypothesis on a model and the conclusion fails: `mutant_noTD` (the class of
+`modelK m b lam` (`m = [-1 nonsquare in ℚ_d]`, so `emb d = u^m`; `β = π` for `b = 0` and `uπ` for `b = 1`; `lam` is `λ_d(ξ')`) meets every
+hypothesis, at all eight combinations. Three mutants drop one hypothesis on a model and the conclusion fails: `mutant_noTD` (the class of
 `T₁^{(D)}` allowed to be 0, `β = u`), `mutant_noT1` (the class of `T₁` allowed to be 0, `β = 1`) and `mutant_split`
 (`u` a square in `K_d`, `emb u = 1`). Not proved: the hypotheses themselves, `tU_ne` and `tL_ne` in particular.
 -/

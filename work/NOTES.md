@@ -9,3 +9,7 @@
 - 15:52:46: InertBaseTerm.lean done (h90_class, PHyp, shift, prop7, half, prop7_pairs, modelP, 3 mutants; peak 1 GB). Next InertBaseEven.lean (Theorem 6)
 - 15:55:13: writing InertBaseEven.lean (Thm 6: HypE, moveD, theorem6_places/one_q, PlaneHyp, DHalf, alignment, phi_d_value); models/mutants/theorem6 still to add
 - 15:56:50: InertBaseEven.lean DONE (theorem6, theorem6_places/one_q, alignment, models, mutants; peak 520MB). Remaining: item 4 stretch (supplement at 3), docs (lean-ternary-2.md rows, lean-2.md rows, inert-base-3.md ## Lean), ThetaLaws.lean imports, docstring edit where it says hypothesis, REPORT
+- 15:59:19: item4: NOT proved. CubicSupp.lean checks chi(1-w)=w^{2m}, chi(3)=w^{2n} by decide at 14 primes p<=127 + 2 mutants. Next: docs, ThetaLaws.lean imports, docstring edits, REPORT
+- 16:02:42: docs done: lean.md cell, lean-2.md (rows+sections), lean-ternary-2.md (3 rows), ThetaLaws.lean imports. Next: inert-base-3.md ## Lean, final recheck all files, REPORT.md
+- 16:05:14: all 6 files recheck clean; docs done; writing REPORT
+- 16:06:00: DONE. REPORT at ~/out43/REPORT.md. Nothing committed.

@@ -20,6 +20,7 @@ of norm 1 are distinct mod `q`.
 * `sext2_unique`: any unit `e'` of norm 1 with the same congruence equals `e`, so `e` is the symbol;
 * `model13` (`p = 13`, `q = 1 - 3ω`, `(2/p) = -1`, `(2/q)₃ = ω²`) gives `e = -ω ≡ 4 = 2²`; `mutant_sign` (the sign of `(2/p)`
   flipped) and `mutant_cube` (`(2/q)₃` alone) are not `≡ 4`;
+* `third_lines_13` applies `third_lines_sext` at `q = 1 - 3ω`, `u = ω²`, `q* = 3 + 4ω`;
 * `third_lines_sext`: `third_lines_proved` of `CubicTwo.lean` without `e`, `he` and `heq`, for `e = sext2`.
 
 See `docs/lean-2.md`.
