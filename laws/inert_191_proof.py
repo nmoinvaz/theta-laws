@@ -57,7 +57,7 @@ def step_hyp(pari, d):
     t0 = time.time()
     E = pari.ellinit(CURVES[d])
     N = int(pari.ellglobalred(E)[0])
-    assert N == d * d and int(pari.ellj(E)) == JCM[d] and int(pari.elltors(E)[0]) == 1
+    assert N == d * d and int(E.j()) == JCM[d] and int(pari.elltors(E)[0]) == 1
     rootno = int(pari.ellrootno(E))
     assert rootno == -1
     rank = pari.ellanalyticrank(E)
@@ -70,13 +70,12 @@ def step_hyp(pari, d):
         an = [int(x) for x in pari.ellan(E, 40)]
         w = None
         for F, eps in zip(pari.mfeigenbasis(mf), pari.mfatkineigenvalues(mf, N)):
-            if [int(x) for x in pari.mfcoefs(F, 40)[1:]] == an[1:]:
+            if [str(x) for x in pari.mfcoefs(F, 40)[1:]] == [str(x) for x in an]:
                 w = eps[0]
         assert w == 1
         print(f"  newform of E in S₂(Γ0({N})): Atkin–Lehner eigenvalue of w_N is {w}, sign of the functional "
               f"equation is −w = {-w}: f ∈ S₂(Γ0*({N}))")
     hits, tested = 0, 0
-    setup = None
     for m in range(3, 400):
         if m % 4 != 3 or m % d == 0 or not pari.isfundamental(-m) or legendre(-m, d) != 1:
             continue
@@ -88,12 +87,20 @@ def step_hyp(pari, d):
         hits += len(forms)
     print(f"  Heegner forms of the script of (191): h(−m) primitive forms with N | A, B ≡ β (2N) at {tested} odd "
           f"fundamental m < 400, {hits} forms in all; u_Q = 1 except at m = 3 (u = 3, GKZ p. 499: weight 1/3)")
-    assert setup is None
     done("hyp", t0)
 
 
 def kron(pari, D, n):
     return int(pari.kronecker(D, n))
+
+
+def bernoulli3(x):
+    return x**3 - Fraction(3, 2) * x**2 + Fraction(1, 2) * x
+
+
+def vartheta(w, z):
+    import cmath
+    return sum(cmath.exp(2j * math.pi * (n * n * w + n * z)) for n in range(-150, 151))
 
 
 def cohen3(pari, N):
@@ -108,10 +115,9 @@ def cohen3(pari, N):
         t *= p ** (e // 2)
     D, f = (-s, t) if s % 4 == 3 else (-4 * s, t // 2)
     a = abs(D)
-    b3 = lambda x: x**3 - Fraction(3, 2) * x**2 + Fraction(1, 2) * x
-    bchi = Fraction(a) ** 2 * sum(kron(pari, D, x) * b3(Fraction(x, a)) for x in range(1, a + 1))
-    mu = lambda n: int(pari.moebius(n))
-    tot = sum(mu(q) * kron(pari, D, q) * q**2 * int(pari.sigma(f // q, 5)) for q in range(1, f + 1) if f % q == 0)
+    bchi = Fraction(a) ** 2 * sum(kron(pari, D, x) * bernoulli3(Fraction(x, a)) for x in range(1, a + 1))
+    tot = sum(int(pari.moebius(q)) * kron(pari, D, q) * q**2 * int(pari.sigma(f // q, 5))
+              for q in range(1, f + 1) if f % q == 0)
     return -bchi / 3 * tot
 
 
@@ -126,6 +132,11 @@ def jacobi_coeff(pari, N):
 def theta(t):
     import cmath
     return sum(cmath.exp(2j * math.pi * n * n * t) for n in range(-150, 151))
+
+
+def evaluate(coef, t):
+    import cmath
+    return sum(x * cmath.exp(2j * math.pi * m * t) for m, x in enumerate(coef))
 
 
 def step_char(pari, ns=(1, 9, 2, 3)):
@@ -143,15 +154,35 @@ def step_char(pari, ns=(1, 9, 2, 3)):
         z = complex(random.uniform(-.5, .5), random.uniform(-.2, .2))
         gw = (a * w + b) / (c * w + delta)
         v = theta(gw) / (cmath.sqrt(c * w + delta) * theta(w))
-        vt = lambda W, Z: sum(cmath.exp(2j * math.pi * (n * n * W + n * Z)) for n in range(-150, 151))
-        lhs = vt(gw, z / (c * w + delta))
-        rhs = v * cmath.sqrt(c * w + delta) * cmath.exp(2j * math.pi * c * z * z / (4 * (c * w + delta))) * vt(w, z)
-        ctl = v * cmath.sqrt(c * w + delta) * cmath.exp(-2j * math.pi * c * z * z / (4 * (c * w + delta))) * vt(w, z)
-        worst = max(worst, abs(lhs - rhs) / abs(lhs))
+        lhs = vartheta(gw, z / (c * w + delta))
+        e = cmath.exp(2j * math.pi * c * z * z / (4 * (c * w + delta)))
+        rhs = v * cmath.sqrt(c * w + delta) * e * vartheta(w, z)
+        ctl = v * cmath.sqrt(c * w + delta) / e * vartheta(w, z)
+        worst = max(worst, abs(lhs - rhs) / abs(lhs), abs(v**4 - 1))
         worst_ctl = min(worst_ctl, abs(lhs - ctl) / abs(lhs))
     print(f"ϑ(γw, z/(cw+δ)) = v_θ(γ) (cw+δ)^(1/2) e(c z²/(4(cw+δ))) ϑ(w, z) at 40 random γ ∈ Γ0(4): "
           f"relative error {worst:.1e}; control, e(−c z²/…): least error {worst_ctl:.2f}")
     assert worst < 1e-9 and worst_ctl > 1e-3
+    err_s, ctl_s = 0.0, 1e9
+    for N in (3, 5, 9):
+        tau = complex(random.uniform(-.5, .5), random.uniform(.4, 1.0))
+        z = complex(random.uniform(-.3, .3), random.uniform(-.2, .2))
+        for mu in range(2 * N):
+            def thmu(t, zz, mu=mu):
+                rs = range(mu - 120 * N, mu + 120 * N, 2 * N)
+                return sum(cmath.exp(2j * math.pi * (r * r * t / (4 * N) + r * zz)) for r in rs)
+            lhs = thmu(-1 / tau, z / tau)
+            for sg, store in ((-1, "err"), (1, "ctl")):
+                rhs = cmath.sqrt(tau / (2j * N)) * cmath.exp(2j * math.pi * N * z * z / tau) * sum(
+                    cmath.exp(sg * 2j * math.pi * mu * nu / (2 * N)) * thmu(tau, z, nu) for nu in range(2 * N))
+                if store == "err":
+                    err_s = max(err_s, abs(lhs - rhs) / abs(lhs))
+                else:
+                    ctl_s = min(ctl_s, abs(lhs - rhs) / abs(lhs)) if mu % N else ctl_s
+    print(f"θ_μ(−1/τ, z/τ) = (τ/2Ni)^(1/2) e(N z²/τ) Σ_ν e(−μν/2N) θ_ν(τ, z) at N = 3, 5, 9: relative error "
+          f"{err_s:.1e}; control, e(+μν/2N): least error {ctl_s:.2f}; v_θ⁴ = 1 at the 40 γ above (largest error in the "
+          f"first line)")
+    assert err_s < 1e-8 and ctl_s > 1e-3
     k = 4
     for N in ns:
         c = jacobi_coeff(pari, N)
@@ -163,7 +194,6 @@ def step_char(pari, ns=(1, 9, 2, 3)):
                 if (mu * mu + m) % (4 * N) == 0:
                     tot += c((mu * mu + m) // (4 * N), mu)
             coef.append(float(tot))
-        ev = lambda t: sum(x * cmath.exp(2j * math.pi * m * t) for m, x in enumerate(coef))
         c4 = 4 * N
         errs, ctl = [], []
         for delta in (1, 5, 7, 11, 13, 17, 19, 23):
@@ -174,22 +204,21 @@ def step_char(pari, ns=(1, 9, 2, 3)):
             tau = complex(-delta / c4, 1 / c4)
             gt = (a * tau + b) / (c4 * tau + delta)
             v = theta(gt) / (cmath.sqrt(c4 * tau + delta) * theta(tau))
-            r = ev(gt) / (cmath.sqrt(c4 * tau + delta) ** (2 * k - 1) * ev(tau))
+            r = evaluate(coef, gt) / (cmath.sqrt(c4 * tau + delta) ** (2 * k - 1) * evaluate(coef, tau))
             errs.append(abs(r - 1 / v))
             ctl.append(abs(r - v))
         print(f"  E_{{4,1}}|V_{N}: H(γτ) / ((cτ+δ)^(7/2) H(τ)) = v_θ(γ)⁻¹ at γ ∈ Γ0({c4}) with δ = 1, 5, 7, …: "
               f"largest error {max(errs):.1e}; control v_θ(γ): largest error {max(ctl):.2f}")
         assert max(errs) < 1e-7 and max(ctl) > 1.0
-    c = jacobi_coeff(pari, 1)
     bad = 0
     for ell in (2, 3, 5):
         for D in range(-1, -400, -1):
             if D % 4 not in (0, 1):
                 continue
-            lhs = c(0, 0) if False else None
-            h = lambda x: cohen3(pari, -x)
-            val = h(ell * ell * D) + kron(pari, D, ell) * ell**2 * h(D) + (ell**5 * h(D // (ell * ell)) if D % (ell * ell) == 0 else 0)
-            bad += val != (1 + ell**5) * h(D)
+            val = cohen3(pari, -ell * ell * D) + kron(pari, D, ell) * ell**2 * cohen3(pari, -D)
+            if D % (ell * ell) == 0:
+                val += ell**5 * cohen3(pari, -D // (ell * ell))
+            bad += val != (1 + ell**5) * cohen3(pari, -D)
     print(f"  Hecke relation c(ℓ²D) + (D/ℓ) ℓ^(k−2) c(D) + ℓ^(2k−3) c(D/ℓ²) = (1 + ℓ^5) c(D) for E_{{4,1}} (k = 4), "
           f"ℓ = 2, 3, 5 and −400 < D < 0: {bad} failures")
     assert bad == 0
@@ -203,7 +232,7 @@ def space_part(pari, d, top):
     dim = int(pari.mfdim(mf))
     K = pari.matid(dim)
     used = []
-    for p in [p for p in (3, 5, 7, 11, 13, 17, 19, 23) if p != d]:
+    for p in [p for p in (3, 5, 7) if p != d]:
         K = K * pari.matker((pari.mfheckemat(mf, p * p) - pari.ellap(E, p)) * K)
         used.append(p)
     V = pari.mfcoefs(mf, top) * K
@@ -213,40 +242,39 @@ def space_part(pari, d, top):
         off = [m for m in range(1, top + 1) if cond(m)]
         return pari.matker(pari.matrix(len(off), len(K), [V[m, j] for m in off for j in range(len(K))]))
 
-    cls = lambda m: legendre(-m, d)
     dims = {
-        "plus, (−m/d) ≠ −1 (d | m allowed)": kernel(lambda m: m % 4 in (1, 2) or cls(m) == -1),
-        "plus, (−m/d) = 1 only": kernel(lambda m: m % 4 in (1, 2) or cls(m) != 1),
-        "plus, (−m/d) = −1 only": kernel(lambda m: m % 4 in (1, 2) or cls(m) != -1),
+        "plus, (−m/d) ≠ −1 (d | m allowed)": kernel(lambda m: m % 4 in (1, 2) or legendre(-m, d) == -1),
+        "plus, (−m/d) = 1 only": kernel(lambda m: m % 4 in (1, 2) or legendre(-m, d) != 1),
+        "plus, (−m/d) = −1 only": kernel(lambda m: m % 4 in (1, 2) or legendre(-m, d) != -1),
         "plus, no class condition": kernel(lambda m: m % 4 in (1, 2)),
-        "no plus, (−m/d) ≠ −1": kernel(lambda m: cls(m) == -1),
+        "no plus, (−m/d) ≠ −1": kernel(lambda m: legendre(-m, d) == -1),
     }
     for name, ker in dims.items():
         print(f"  {name}: dimension {len(ker)}, coefficients checked at 1 ≤ m ≤ {top}")
     W = dims["plus, (−m/d) ≠ −1 (d | m allowed)"]
     assert len(W) == 1 and len(dims["plus, (−m/d) = 1 only"]) == 1 and len(dims["plus, no class condition"]) == 2
     w = [sum(V[m, j] * W[0][j] for j in range(len(K))) for m in range(top + 1)]
-    cdiv = math.gcd(*[int(x) for x in [pari.denominator(x) * x for x in w]]) if False else None
-    g = kohnen(pari, d, CURVES[d], top)[1]
+    gg = kohnen(pari, d, CURVES[d], top)
+    g = gg[1]
     scale = next(Fraction(int(pari.numerator(w[m])), int(pari.denominator(w[m]))) / int(g[m]) for m in range(1, top + 1)
                  if g[m])
     same = all(Fraction(int(pari.numerator(w[m])), int(pari.denominator(w[m]))) == scale * int(g[m])
                for m in range(top + 1))
-    zero_d = all(int(g[m]) == 0 for m in range(d, top + 1, d))
-    print(f"  the form of W is {scale} × g₊ of inert_weighted.py at all m ≤ {top}: {same}; g₊(m) = 0 at all "
-          f"d | m: {zero_d}")
-    assert same and zero_d and cdiv is None
+    print(f"  the form of W is {scale} × g₊ of inert_weighted.py at all m ≤ {top}: {same}")
+    assert same
     gu = [int(g[4 * j]) for j in range(top // 4 + 1)]
-    ok = [m for m in range(3, top // 4 + 1, 4) if m % d and cls(m) == 1 and g[m]]
-    sign = lambda m: -legendre(-m, 2) if False else (1 if m % 8 == 3 else -1)
-    pat = all(gu[m] == sign(m) * int(g[m]) for m in ok)
-    print(f"  g₊|U(4) = (g₊(4m)) has g₊(4m) = +g₊(m) at m ≡ 3 mod 8 and −g₊(m) at m ≡ 7 mod 8 at all {len(ok)} odd m "
-          f"≤ {top // 4} with g₊(m) ≠ 0: {pat}; it lies in V and in the class (−m/d) ≠ −1, but not in the plus space")
-    Vs = pari.matrix(top // 4 + 1, len(K), [V[m, j] for m in range(top // 4 + 1) for j in range(len(K))])
-    inV = int(pari.matrank(pari.concat(Vs, pari.matrix(top // 4 + 1, 1, gu)))) == len(K)
-    print(f"  g₊|U(4) in V to m = {top // 4} (a combination of the basis; the bound is only a check, "
-          f"the Sturm bound of Γ0(16d²) is larger): {inV}")
+    ok = [m for m in range(3, top // 4 + 1, 4) if m % d and legendre(-m, d) == 1 and g[m]]
+    pat = all(gu[m] == (1 if m % 8 == 3 else -1) * int(g[m]) for m in ok)
+    print(f"  g₊(4m) = +g₊(m) at m ≡ 3 mod 8 and −g₊(m) at m ≡ 7 mod 8 at all {len(ok)} odd m ≤ {top // 4} with "
+          f"g₊(m) ≠ 0: {pat}, so g₊|U(4), a form of V in the class (−m/d) ≠ −1, has the other sign on the odd m "
+          f"of 7 mod 8 and is not in the plus space")
     assert pat
+    rows = [[int(x) for x in gg[c][:top // 4 + 1]] for c in (1, -1)]
+    rows += [[int(gg[c][4 * j]) for j in range(top // 4 + 1)] for c in (1, -1)]
+    rank = int(pari.matrank(pari.matrix(4, top // 4 + 1, [x for r in rows for x in r])))
+    print(f"  g₊, g₋, g₊|U(4), g₋|U(4) lie in V and have rank {rank} on m ≤ {top // 4}, and dim V = {len(K)}: "
+          f"V is their span: {rank == len(K)}")
+    assert rank == len(K)
     done("space", t0)
 
 

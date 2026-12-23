@@ -21,3 +21,15 @@
   => W = <g+> at d=11. d=19 running -> work/space19.out.
 - work/jacobi_test.py: numerical test of H in M_{k-1/2}(G0(4N)) trivial char on E41|V_N (N=1,9,2,3). Debugging Cohen number H(3,N) fundamental disc detection.
 ## 07:05 UTC: wrote laws/inert_191_proof.py (steps hyp, char, space, data); testing; space19 running in bg
+
+## 06:57 UTC
+- inert_191_proof.py: steps hyp (11,19 ok), char (passes: theta z-identity, E41|V_N N=1,9,2,3 H trans = v_theta^-1, Hecke SZ(5) k=4 check), data (d=11,19 ok: y/g+ = -2 both classes mod 8).
+- work/out/data{19,43}.txt; space19 (work/space19.out) still running (p=7 done, dim V=4).
+- TODO: data 43, 67 (67 alone, 4.4 GB), space step in script (rerun at d=11,19 for results file), clean junk lines in script, write proofs/inert-191.md, REPORT.
+- Insight: g+|U(4) in V has pattern (+1 at m=3 mod 8, -1 at 7 mod 8) on odd m = wrong-sign form; only plus condition kills it. Waldspurger alone cannot fix a_3=a_7.
+
+## 06:56 UTC
+- data19 (49 m<=500, ratio -2 both classes), data43 (58 m<=600, ratio +2 both classes) done in work/out. data67 running (bg). space19 still running (p=11 done).
+- Design for proof page: Thm C -> y_{-m}=phi_*(y_{D,r}) in E(Q)=ZP (phi∘w=phi because w=+1 and phi(0)=0 since L(E,1)=0, Galois conj P^c=w P);
+  H=sum h_mu(4N tau) in S_{3/2}(G0(4N),1) via u-vector argument; b(m)=2c(D); Hecke SZ(5); W=<g+> at d=11,19; d>=43: Waldspurger+linear trick => a_3,a_7 constants, one bit left (P(d)).
+- Jacobi T_2 (a_2=0): H(4m) = -(-m/2) H(m) for odd m, same pattern as g+|U(4) => explains why plus cond needed.
