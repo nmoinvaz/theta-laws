@@ -26,6 +26,9 @@ import ThetaLaws.Ternary.Inert261Dim
 import ThetaLaws.Ternary.Inert261Rank
 import ThetaLaws.Ternary.Inert261Row
 import ThetaLaws.Ternary.InertBaseG
+import ThetaLaws.Ternary.InertBaseSum
+import ThetaLaws.Ternary.InertBaseHalves
+import ThetaLaws.Ternary.Inert254
 import ThetaLaws.Ternary.Inert262Affine
 import ThetaLaws.Ternary.Inert262Inst259
 import ThetaLaws.Ternary.Inert262Lemma2
@@ -41,6 +44,7 @@ import ThetaLaws.Congruences.GaussHensel
 import ThetaLaws.Congruences.QuarticElem
 import ThetaLaws.Congruences.QuarticElemJoin
 import ThetaLaws.PsiClasses
+import ThetaLaws.PsiReciprocity
 import ThetaLaws.Pairing
 import ThetaLaws.Integrality
 import ThetaLaws.Integrality.IntegralAtEveryPrime
