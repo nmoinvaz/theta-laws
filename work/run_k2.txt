@@ -1,0 +1,31 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+  d = 43, T = (37, 113): r = 4, ξ_E ∈ G_T, 3 entries with ξ = ξ_E (types at 2: {'B1': 1, 'B2': 2}), 16 classes, 192 twists: M_c(ξ_E, ξ') = formula at every class and every choice of halves, law without ellrank at 0 twists, failures 0, fallbacks 0; 8 s
+  d = 43, T = (37, 131): r = 4, ξ_E ∈ G_T, 3 entries with ξ = ξ_E (types at 2: {'B2': 3}), 16 classes, 192 twists: M_c(ξ_E, ξ') = formula at every class and every choice of halves, law without ellrank at 0 twists, failures 0, fallbacks 0; 9 s
+  d = 43, T = (37, 191): r = 4, ξ_E ∈ G_T, 3 entries with ξ = ξ_E (types at 2: {'B1': 1, 'B2': 2}), 16 classes, 192 twists: M_c(ξ_E, ξ') = formula at every class and every choice of halves, law without ellrank at 0 twists, failures 0, fallbacks 0; 10 s
+  d = 43, T = (113, 137): r = 2, ξ_E ∈ G_T, 1 entries with ξ = ξ_E (types at 2: {'B1': 1}), 16 classes, 96 twists: M_c(ξ_E, ξ') = formula at every class and every choice of halves, law without ellrank at 96 twists, failures 0, fallbacks 0; 7 s
+  d = 43, T = (113, 149): r = 2, ξ_E ∈ G_T, 1 entries with ξ = ξ_E (types at 2: {'B2': 1}), 16 classes, 96 twists: M_c(ξ_E, ξ') = formula at every class and every choice of halves, law without ellrank at 96 twists, failures 0, fallbacks 0; 7 s
+  d = 43, T = (37, 149): r = 2, ξ_E ∈ G_T, 1 entries with ξ = ξ_E (types at 2: {'B2': 1}), 16 classes, 96 twists: M_c(ξ_E, ξ') = formula at every class and every choice of halves, law without ellrank at 96 twists, failures 0, fallbacks 0; 7 s
+  d = 43, T = (37, 241): r = 4, ξ_E ∈ G_T, 3 entries with ξ = ξ_E (types at 2: {'B2': 3}), 16 classes, 192 twists: M_c(ξ_E, ξ') = formula at every class and every choice of halves, law without ellrank at 0 twists, failures 0, fallbacks 0; 9 s
+  d = 43, T = (113, 131): r = 4, ξ_E ∈ G_T, 3 entries with ξ = ξ_E (types at 2: {'B2': 3}), 16 classes, 192 twists: M_c(ξ_E, ξ') = formula at every class and every choice of halves, law without ellrank at 0 twists, failures 0, fallbacks 0; 9 s
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+  d = 163, T = (5, 233): r = 4, ξ_E ∈ G_T, 3 entries with ξ = ξ_E (types at 2: {'B2': 3}), 16 classes, 192 twists: M_c(ξ_E, ξ') = formula at every class and every choice of halves, law without ellrank at 0 twists, failures 0, fallbacks 0; 9 s
+  d = 163, T = (5, 257): r = 4, ξ_E ∈ G_T, 3 entries with ξ = ξ_E (types at 2: {'B1': 1, 'B2': 2}), 16 classes, 192 twists: M_c(ξ_E, ξ') = formula at every class and every choice of halves, law without ellrank at 0 twists, failures 0, fallbacks 0; 8 s
+  d = 163, T = (103, 127): r = 4, ξ_E ∈ G_T, 3 entries with ξ = ξ_E (types at 2: {'B2': 2, 'B1': 1}), 16 classes, 192 twists: M_c(ξ_E, ξ') = formula at every class and every choice of halves, law without ellrank at 0 twists, failures 0, fallbacks 0; 8 s
+  d = 163, T = (103, 107): r = 2, ξ_E ∈ G_T, 1 entries with ξ = ξ_E (types at 2: {'B1': 1}), 16 classes, 96 twists: M_c(ξ_E, ξ') = formula at every class and every choice of halves, law without ellrank at 96 twists, failures 0, fallbacks 0; 7 s
+  d = 163, T = (5, 79): r = 2, ξ_E ∈ G_T, 1 entries with ξ = ξ_E (types at 2: {'B2': 1}), 16 classes, 96 twists: M_c(ξ_E, ξ') = formula at every class and every choice of halves, law without ellrank at 96 twists, failures 0, fallbacks 0; 9 s
+  d = 163, T = (103, 139): r = 4, ξ_E ∈ G_T, 3 entries with ξ = ξ_E (types at 2: {'B2': 2, 'B1': 1}), 16 classes, 192 twists: M_c(ξ_E, ξ') = formula at every class and every choice of halves, law without ellrank at 0 twists, failures 0, fallbacks 0; 8 s
+  d = 163, T = (127, 139): r = 4, ξ_E ∈ G_T, 3 entries with ξ = ξ_E (types at 2: {'B2': 2, 'B1': 1}), 16 classes, 192 twists: M_c(ξ_E, ξ') = formula at every class and every choice of halves, law without ellrank at 0 twists, failures 0, fallbacks 0; 8 s
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+k = 2: 47 sets, 32 without ξ_E in G_T (32 entries), 15 with ξ_E ∈ G_T (65 entries, of which 35 hold ξ_E in the plane)
+k = 2: 15 sets with ξ_E ∈ G_T (5 with r = 2, 10 with r = 4), 35 entries, 240 classes, 2400 twists, the law without ellrank at 480, the formula also at 25 further solutions α (400 pairs (α, class), 80 at −α, where dropping the term at ∞ fails at 80; at dα, 80 pairs, dropping Φ_d fails at 80), failures 0; mutants fail at no ∞ term 0, no 2-adic term 640, no term at q 640, no [H ∉ 2E] term 384, D = −1 640, 2α in the 2-adic term only 640, one prime of the pair exchanged 256, no term at d 0, no symbols at d 512, no [H ∉ 2E(Q_d)] term 512, one prime of the pair exchanged at d 1024, M + 1 1280 of 1280 (entry, class, half) triples; at r = 4: 160 classes with a completion that fits all twists, one predicted entry flipped still fits at 3 of 480; 127 s
+k = 2: Φ_d over the coset of admissible α at 35 entries (8960 α, both halves H): Φ_d(ακ) = Φ_d(α) + ν(κ) at all, ν ≠ 0 at 35 entries, Φ_d = 1 at 8960 of 17920, exactly half at 35 entries with the whole coset enumerated; Φ_d = 0 at the stored α of 35
+total 127 s
+nice -n 10 uv run --with numpy --with sympy --with cypari2 python  --part  --  231.39s user 36.00s system 209% cpu 2:07.89 total

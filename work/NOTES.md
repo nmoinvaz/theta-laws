@@ -15,3 +15,12 @@
   so vanishing at stored alpha = two convention coincidences (one per d), not a theorem. Conclusion: premise "Phi_d==0" false for general alpha; prove coset law instead.
 - Literature in ~/dl/lit34: 1110.6331 (FIMR), 1611.10337 (KM), 1607.07860 (Smith governing fields 4-Selmer), 1702.02325 (Smith 2^inf), 1908.01752 (CKMP neg Pell). To read.
 - TODO: (1) add coset test to inert_base.py, update inert-base.md Thm 6/Step 6, rerun classes k=2 (+k=1,3?) results; (2) read papers; (3) laws/inert_kappa_field.py; (4) REPORT in ~/out34
+- 10:10 classes --k 2 full run done (127 s): at dα dropping Φ_d fails 80/80; coset test: 35 entries, 8960 α, whole coset enumerated, Φ_d=1 at exactly half (8960 of 17920 over both halves),
+  stored α Φ_d=0 at 35/35. Output in work/run_k2.txt (to paste into results/inert_base.txt in place of k=2 block).
+- Lit read so far: FIMR 1.1,1.2,10.1,12.1,12.2 (K cyclic totally real degree>=3 / involution case); KM Thm 1 + Sec 2.1 (Cohn-Lagarias conjecture quoted, no gov field for 16-rank);
+  Smith 1607.07860 Thm 3.2 + Lemma 3.1 (full 2-torsion over k, F,F' fixed, d varies). None applies: E[2] has S_3 image; F'=xi'(q) varies with q (odd valuation at q_2).
+- Plan md text: Lemma 8 (lines at d: v_{w_a}(beta) odd), Prop 7 (Phi_d(alpha l)=Phi_d(alpha)+v_d(N l); half coset), rewrite Thm 6 data statement, Step 6(e).
+- 10:14 spliced k=2 block into results/inert_base.txt; md edits for Lemma 8/Prop 7 done in inert-base.md (check rendering later)
+- 10:20 laws/inert_kappa_field.py scan part written (features per q, 17ms/q); test part TODO
+- 10:14 started work/run_scans.sh (d=163,67,43,19 to 3e6, then 11 to 1e7; dumps work/field_<d>.txt, log work/scan_log.txt)
+- 10:15 restarted scans with 3 workers

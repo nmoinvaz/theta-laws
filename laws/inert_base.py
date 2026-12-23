@@ -472,7 +472,6 @@ def coset_d(en, ctx, fld, sol, dval, tot, cap=8):
         al = Q.alpha_of(pari, fld, bits)
         for hd, h in enumerate(dd["halves"]):
             ph = d_term(pari, F, al, dval, dd, h, ctx["lam_d"])
-            base.setdefault(hd, ph if c == 0 else None)
             if c == 0:
                 base[hd] = ph
             assert ph == base[hd] ^ lin[hd], "Φ_d is not Φ_d(α) + ν(κ)"
@@ -771,6 +770,13 @@ def classes_part(a):
           f"{tot['no term at d at dα']}), failures 0; mutants fail at {bad} of {tot['terms']} "
           f"(entry, class, half) "
           f"triples{r4}; {time.time() - t0:.0f} s")
+    if tot["coset entries"]:
+        print(f"k = {a.k}: Φ_d over the coset of admissible α at {tot['coset entries']} entries ({tot['coset α']} α, "
+              f"both halves H): Φ_d(ακ) = Φ_d(α) + ν(κ) at all, ν ≠ 0 at {tot['coset entries with ν ≠ 0']} entries, "
+              f"Φ_d = 1 at {tot['coset Φ_d = 1 (both halves)']} of {2 * tot['coset α']}, exactly half at "
+              f"{tot['coset entries exactly half']} entries with the whole coset enumerated; Φ_d = 0 at the stored α "
+              f"of {tot['coset stored α with Φ_d = 0']}")
+        assert tot["coset entries with ν ≠ 0"] == tot["coset entries"]
     for key in MUTANTS + (MUTANTS_D[1:] if a.k % 2 == 0 else ()) + ("M + 1", "no ∞ term at −α"):
         assert tot[key] > 0 or key in ("no ∞ term", "no ∞ term at −α") and a.k != 1, key
 
