@@ -19,6 +19,7 @@ import ThetaLaws.Ternary.BiquadraticNeg3
 import ThetaLaws.Ternary.Inert256K
 import ThetaLaws.Ternary.Inert256Data
 import ThetaLaws.Ternary.Inert256Sq
+import ThetaLaws.Ternary.Inert256Square
 import ThetaLaws.Ternary.Inert259B
 import ThetaLaws.Ternary.Inert259Tame
 import ThetaLaws.Ternary.Inert261B
