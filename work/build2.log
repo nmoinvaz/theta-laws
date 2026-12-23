@@ -1,0 +1,26 @@
+leancheck: ThetaLaws.Sqrt2.Law157 exit 0, peak 1220 MB
+ThetaLaws.Sqrt2.Law157 took 16 s
+leancheck: ThetaLaws.Sqrt2.Law158 exit 0, peak 617 MB
+ThetaLaws.Sqrt2.Law158 took 4 s
+leancheck: ThetaLaws.Sqrt2.Law158Three exit 0, peak 712 MB
+ThetaLaws.Sqrt2.Law158Three took 12 s
+leancheck: ThetaLaws.Sqrt2.Law159 exit 0, peak 0 MB
+ThetaLaws.Sqrt2.Law159 took 1 s
+leancheck: ThetaLaws.Sqrt2.Law160 exit 0, peak 0 MB
+ThetaLaws.Sqrt2.Law160 took 1 s
+leancheck: ThetaLaws.Sqrt2.Law163 exit 0, peak 525 MB
+ThetaLaws.Sqrt2.Law163 took 2 s
+leancheck: ThetaLaws.Sqrt2.Law164 exit 0, peak 0 MB
+ThetaLaws.Sqrt2.Law164 took 1 s
+leancheck: ThetaLaws.Sqrt7.Law186 exit 0, peak 1343 MB
+ThetaLaws.Sqrt7.Law186 took 25 s
+leancheck: ThetaLaws.ClassOne.Law187 exit 0, peak 1090 MB
+ThetaLaws.ClassOne.Law187 took 17 s
+leancheck: ThetaLaws.AtkinLehner exit 0, peak 0 MB
+ThetaLaws.AtkinLehner took 1 s
+leancheck: ThetaLaws.AtkinLehnerPair exit 0, peak 521 MB
+ThetaLaws.AtkinLehnerPair took 2 s
+leancheck: ThetaLaws.Ternary.Biquadratic exit 0, peak 1495 MB
+ThetaLaws.Ternary.Biquadratic took 15 s
+leancheck: ThetaLaws.Congruent.Symbols exit 0, peak 0 MB
+ThetaLaws.Congruent.Symbols took 1 s

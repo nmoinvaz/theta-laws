@@ -1,0 +1,14 @@
+leancheck: ThetaLaws.Congruent.SymbolModels exit 0, peak 532 MB
+ThetaLaws.Congruent.SymbolModels took 2 s
+leancheck: ThetaLaws.Congruent.JacobiLaws exit 0, peak 0 MB
+ThetaLaws.Congruent.JacobiLaws took 1 s
+leancheck: ThetaLaws.Sqrt2.JacobiLaws exit 0, peak 0 MB
+ThetaLaws.Sqrt2.JacobiLaws took 1 s
+leancheck: ThetaLaws.Sqrt7.JacobiLaws exit 0, peak 0 MB
+ThetaLaws.Sqrt7.JacobiLaws took 1 s
+leancheck: ThetaLaws.ClassOne.JacobiLaws exit 0, peak 502 MB
+ThetaLaws.ClassOne.JacobiLaws took 5 s
+leancheck: ThetaLaws.AtkinLehnerJacobi exit 0, peak 0 MB
+ThetaLaws.AtkinLehnerJacobi took 1 s
+leancheck: ThetaLaws.Ternary.JacobiLaws exit 0, peak 0 MB
+ThetaLaws.Ternary.JacobiLaws took 1 s

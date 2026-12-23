@@ -333,6 +333,13 @@ def Jacobi.model : Jacobi where
   recip _ _ hm hn hc := jac_recip hm hn hc
   sign a _ hn hc := jac_sign hn a hc
 
+theorem Jacobi.model_J : Jacobi.model.J = jac := rfl
+
+/-- **Euler's criterion for the Jacobi symbol at a prime**: `(a/p) ≡ a^((p-1)/2) (mod p)` -/
+theorem jac_euler {p : Nat} (hp : IsPrime p) (hodd : p % 2 = 1) (a : Int) :
+    (p : Int) ∣ a ^ ((p - 1) / 2) - jac a p := by
+  rw [jac_prime hp]; exact leg_euler hp hodd a
+
 /-- the values of `jacobi.py` at a handful of arguments, with a zero where `gcd(a, n) > 1` -/
 theorem jac_examples :
     jac 2 15 = 1 ∧ jac 7 15 = -1 ∧ jac (-1) 21 = 1 ∧ jac 3 35 = 1 ∧ jac 5 21 = 1 ∧ jac 10 21 = -1 ∧

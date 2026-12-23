@@ -1,0 +1,15 @@
+Build completed successfully (3 jobs).
+leancheck: ThetaLaws.Congruent.Law2 exit 0, peak 2497 MB
+ThetaLaws.Congruent.Law2 took 75 s
+Build completed successfully (4 jobs).
+leancheck: ThetaLaws.Congruent.Law3 exit 0, peak 1549 MB
+ThetaLaws.Congruent.Law3 took 29 s
+Build completed successfully (4 jobs).
+leancheck: ThetaLaws.Congruent.Law16 exit 0, peak 512 MB
+ThetaLaws.Congruent.Law16 took 2 s
+Build completed successfully (3 jobs).
+leancheck: ThetaLaws.Congruent.Law8 exit 0, peak 4237 MB
+ThetaLaws.Congruent.Law8 took 85 s
+Build completed successfully (3 jobs).
+leancheck: ThetaLaws.Congruent.Law1112 exit 0, peak 581 MB
+ThetaLaws.Congruent.Law1112 took 4 s
