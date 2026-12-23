@@ -1,0 +1,14 @@
+leancheck: ThetaLaws.Ternary.Inert256Square exit 0, peak 461 MB
+  Ternary.Inert256Square 2 s
+leancheck: ThetaLaws.Congruences.QuarticElemJoin exit 0, peak 506 MB
+  Congruences.QuarticElemJoin 3 s
+leancheck: ThetaLaws.Congruences.Models exit 0, peak 0 MB
+  Congruences.Models 1 s
+leancheck: ThetaLaws.Congruences.SignsInert exit 0, peak 0 MB
+  Congruences.SignsInert 1 s
+leancheck: ThetaLaws.Congruences.Axioms exit 0, peak 0 MB
+  Congruences.Axioms 1 s
+leancheck: ThetaLaws.Ternary.Inert255 exit 0, peak 0 MB
+  Ternary.Inert255 1 s
+leancheck: ThetaLaws.Ternary.Inert256 exit 0, peak 0 MB
+  Ternary.Inert256 1 s

@@ -64,7 +64,7 @@ For an odd prime $`q`$ and $`a^{(q-1)/2} \equiv 1 \pmod q`$, $`a`$ is a square m
 * `exists_sq_of_euler`: with $`m = (q-1)/2`$, the squares $`1^2, \dots, m^2`$ are incongruent (`squares_incongruent`, as $`0 \lt i + j + 2 \lt q`$) and are roots of $`X^m - 1`$ by Fermat. A root $`a`$ that is not a square mod $`q`$ would be a further root, so the list of $`X^m - 1`$, of length $`m + 1`$ with last coefficient 1, would vanish mod $`q`$.
 * `euler_one_sq` is the same for naturals, $`a^m \bmod q = 1`$ gives $`x`$ with $`x^2 \bmod q = a \bmod q`$, and `leg_one_iff_sq`: $`(a/q) = 1`$ exactly when $`q \nmid a`$ and $`a`$ is a square mod $`q`$.
 
-[Inert256Sq.lean](../lean/ThetaLaws/Ternary/Inert256Sq.lean) states these for the symbol `euler q a` $`= a^{(q-1)/2} \bmod q`$ of [Inert256.lean](../lean/ThetaLaws/Ternary/Inert256.lean), `twist_q` of which ends in `euler q (npart q m * npart q m₀) = 1`: `euler_one_sq` gives a square, and `sq_euler_one` and `euler_one_iff_sq` the converse for $`q \nmid a`$. That is the hypothesis "Euler's criterion that symbol 1 is a square" of the (256) row of [lean-ternary.md](lean-ternary.md). Inert256Sq.lean does not import Inert256.lean, which needs the large Inert255.lean, so `twist_q` keeps its statement.
+[Inert256Sq.lean](../lean/ThetaLaws/Ternary/Inert256Sq.lean) states these for the symbol `euler q a` $`= a^{(q-1)/2} \bmod q`$ of [Inert256.lean](../lean/ThetaLaws/Ternary/Inert256.lean), `twist_q` of which ends in `euler q (npart q m * npart q m₀) = 1`: `euler_one_sq` gives a square, and `sq_euler_one` and `euler_one_iff_sq` the converse for $`q \nmid a`$. That is the hypothesis "Euler's criterion that symbol 1 is a square" of the (256) row of [lean-ternary.md](lean-ternary.md). Inert256Sq.lean does not import Inert256.lean, so that it builds with the converse of Euler's criterion alone; [Inert256Square.lean](../lean/ThetaLaws/Ternary/Inert256Square.lean) imports both, and `twist_q_sq` is `twist_q` with a square: for $`m, m_0`$ in one class `cls8` with $`n`$ and $`n_0`$ prime to $`q`$, there is $`x`$ with $`x^2 \equiv n n_0 \pmod q`$ and $`q \nmid x`$.
 
 ## The gcd hypothesis of (3) and the sign of Lemma J
 
@@ -89,7 +89,13 @@ PropQSign.lean does not import [PropQ.lean](../lean/ThetaLaws/Congruences/PropQ.
 * `lemmaJ_sign_joined` is `PropQ.lemmaJ_sign` at $`\mathrm{leg}\, x = (x/p)`$ and $`\mathrm{jac}\, x = (x/\lvert A \rvert)`$ of `Jacobi.model`. The seven hypotheses `irelandRosen_residue`, `legendre_mul`, `euler_m1`, `supplement_2`, `jacobi_reciprocity`, `jacobi_mod` and `jacobi_sq` are proved. `IsQuad` of $`-\bar\pi`$ at $`\pi`$ is the only input. `sign_joined_eq` says that its proof is that of `lemmaJ_sign_proved`, and `sign_five_joined` runs it at $`\pi = 1 + 2i`$.
 * `lemmaP_split_joined` and `lemmaP_inert_joined` are `PropQ.lemmaP_split` and `PropQ.lemmaP_inert` with `euler_m1`, $`\mathrm{cm1} = s_2`$ and $`s_2^2 = 1`$ taken from the `IsQuad` symbols, from $`\chi(-1)`$ and from `lemmaJ_sign_joined`. Their conclusions are those of `lemmaP_split_proved` and `lemmaP_inert_proved`; the other hypotheses are as there.
 
-[Quartic.lean](../lean/ThetaLaws/Congruences/Quartic.lean) keeps its statements and names. Its definitions are in [QuarticDef.lean](../lean/ThetaLaws/Congruences/QuarticDef.lean), the 2,048 triples in [QuarticM01.lean](../lean/ThetaLaws/Congruences/QuarticM01.lean) and [QuarticM23.lean](../lean/ThetaLaws/Congruences/QuarticM23.lean) ($`m = 0, 1`$ and $`m = 2, 3`$), and the two controls in [QuarticCtl1.lean](../lean/ThetaLaws/Congruences/QuarticCtl1.lean) and [QuarticCtl2.lean](../lean/ThetaLaws/Congruences/QuarticCtl2.lean), at one theorem per $`m`$. `quartic_control` adds their counts. No file peaks above 2.5 GB. Of the files that import Quartic, PropQ, QuarticElemJoin and PropQJoin build. [Models.lean](../lean/ThetaLaws/Congruences/Models.lean) and [Axioms.lean](../lean/ThetaLaws/Congruences/Axioms.lean) do not fit under the cap, for reasons of their own: the check `hom0` of Models alone is killed at 4.4 GB, and Axioms imports RootInert, which is killed at 4.4 GB. With its five `decide +kernel` proofs replaced by `sorry`, Models elaborates against the new Quartic, and Axioms only prints the axioms of `law127_finite`, `quartic_control` and `primary_sq`, which keep their names.
+[Quartic.lean](../lean/ThetaLaws/Congruences/Quartic.lean) keeps its statements and names. Its definitions are in [QuarticDef.lean](../lean/ThetaLaws/Congruences/QuarticDef.lean), the 2,048 triples in [QuarticM01.lean](../lean/ThetaLaws/Congruences/QuarticM01.lean) and [QuarticM23.lean](../lean/ThetaLaws/Congruences/QuarticM23.lean) ($`m = 0, 1`$ and $`m = 2, 3`$), and the two controls in [QuarticCtl1.lean](../lean/ThetaLaws/Congruences/QuarticCtl1.lean) and [QuarticCtl2.lean](../lean/ThetaLaws/Congruences/QuarticCtl2.lean), at one theorem per $`m`$. `quartic_control` adds their counts. No file peaks above 2.5 GB. PropQ, QuarticElemJoin, PropQJoin, Models and Axioms, which import Quartic, build.
+
+[Inert255.lean](../lean/ThetaLaws/Ternary/Inert255.lean), [Models.lean](../lean/ThetaLaws/Congruences/Models.lean) and [RootInert.lean](../lean/ThetaLaws/Congruences/RootInert.lean) are split the same way, and keep their statements and names. Each new file ends with `#print axioms`.
+
+* Inert255.lean: the definitions are in [Inert255Def.lean](../lean/ThetaLaws/Ternary/Inert255Def.lean), `group_ok` and `hcos_stab` are checked in [Inert255Grp0.lean](../lean/ThetaLaws/Ternary/Inert255Grp0.lean) and [Inert255Grp1.lean](../lean/ThetaLaws/Ternary/Inert255Grp1.lean) at 48 values of $`g`$ each, and `cup_eq_cor` in [Inert255Cup0.lean](../lean/ThetaLaws/Ternary/Inert255Cup0.lean) to [Inert255Cup5.lean](../lean/ThetaLaws/Ternary/Inert255Cup5.lean) at 16 values of $`g`$ and all 96 values of $`h`$ each. A block states its check as `∀ j, j < n → …` at `lo + j`, as core Lean has no decision procedure for `lo ≤ g < hi`. Inert255.lean proves the three theorems by cases on the block of $`g`$, with the statements unchanged, and keeps Step 7. [Inert256.lean](../lean/ThetaLaws/Ternary/Inert256.lean), which imports it, builds.
+* Models.lean: the tables and the form of `symbol4` are in [ModelsDef.lean](../lean/ThetaLaws/Congruences/ModelsDef.lean). The test `homRange` of `hom0` to `hom3` is cut into 16 blocks of `homRangeN` at 64 values of $`y`$ ([ModelsHom0.lean](../lean/ThetaLaws/Congruences/ModelsHom0.lean) to [ModelsHom15.lean](../lean/ThetaLaws/Congruences/ModelsHom15.lean)), and `homRangeN_four` joins four of them into one `hom`. `pari_values` is in [ModelsPari.lean](../lean/ThetaLaws/Congruences/ModelsPari.lean).
+* RootInert.lean: the definitions, the lemmas and the five fields are in [RootInertDef.lean](../lean/ThetaLaws/Congruences/RootInertDef.lean). `check_d11` to `check_d163` are in [RootInertC11.lean](../lean/ThetaLaws/Congruences/RootInertC11.lean) to [RootInertC163.lean](../lean/ThetaLaws/Congruences/RootInertC163.lean), one field per file, and the facts behind `data_inert` in [RootInertD11.lean](../lean/ThetaLaws/Congruences/RootInertD11.lean) to [RootInertD163.lean](../lean/ThetaLaws/Congruences/RootInertD163.lean), joined by [RootInertData.lean](../lean/ThetaLaws/Congruences/RootInertData.lean). `model_inert` is in [RootInertModel.lean](../lean/ThetaLaws/Congruences/RootInertModel.lean) and `law131_control` in [RootInertCtl.lean](../lean/ThetaLaws/Congruences/RootInertCtl.lean). RootInert.lean proves `law131_inert` and `symbol2_nonempty` from them; [SignsInert.lean](../lean/ThetaLaws/Congruences/SignsInert.lean) and [Axioms.lean](../lean/ThetaLaws/Congruences/Axioms.lean) build on it.
 
 ## Classical inputs in the law tables
 
@@ -102,7 +108,7 @@ PropQSign.lean does not import [PropQ.lean](../lean/ThetaLaws/Congruences/PropQ.
 | (52)–(63) | [TheoremCWilson.lean](../lean/ThetaLaws/Congruences/TheoremCWilson.lean) | `corollaryQ_sq_proved`, `wilson_half_ideal` | Wilson's theorem, as $`((p-1)/2)!^2 + (-1)^{(p-1)/2} \in I`$ | $`p \in I`$ (the ideal is $`p\mathfrak D`$), the other hypotheses of `corollaryQ_sq` |
 | (7), two primes | [Law7Model.lean](../lean/ThetaLaws/Congruent/Law7Model.lean) | `sign_two_model`, `sign_two_wsym` | the Jacobi symbol, and the quadratic symbol mod $`\pi_p`$ (`WSym.model`) with its multiplicativity and its value on rational integers | $`\pi_p`$ of prime norm $`p \equiv 1 \pmod 4`$ |
 | (16), Step 6 | [Law16Quartic.lean](../lean/ThetaLaws/Congruent/Law16Quartic.lean) | `law16_step6_quartic` | $`(i/\pi_n)_4\,(i/\pi_p)_4 = i^{(np-1)/4}`$ from `QSym.model`, so $`(i/\pi_N)_4 = (i/\pi_n)_4\, i^m`$ | $`\pi_n`$, $`\pi_p`$ of prime norm; for composite $`n`$ the symbol is the product over its prime factors by definition |
-| (256), Step 7 | [Inert256Euler.lean](../lean/ThetaLaws/Ternary/Inert256Euler.lean) | `euler_eq_one_iff`, `euler_of_sq` | Inert256.lean's Euler symbol is `leg`, and a square has symbol 1 | none: symbol 1 gives a square by `euler_one_sq` ([The converse of Euler's criterion](#the-converse-of-eulers-criterion)) |
+| (256), Step 7 | [Inert256Euler.lean](../lean/ThetaLaws/Ternary/Inert256Euler.lean) | `euler_eq_one_iff`, `euler_of_sq` | Inert256.lean's Euler symbol is `leg`, and a square has symbol 1 | none: symbol 1 gives a square by `euler_one_sq` ([The converse of Euler's criterion](#the-converse-of-eulers-criterion)), and `twist_q_sq` of [Inert256Square.lean](../lean/ThetaLaws/Ternary/Inert256Square.lean) states `twist_q` with it |
 | (82) | [Law82Proved.lean](../lean/ThetaLaws/Pairing/Law82Proved.lean) | `law82_proved`, `theta_eq_proved` | Euler's criterion and the octic symbol: `SymbolsAtP` is built by `SymbolsAtP.model` from the roots $`r_{\mathrm I}`$, $`r_{\mathrm{II}}`$ | Hilbert reciprocity in $`L`$ and $`L'`$ (`ReciprocityL`), Fisher's formula and the rest of `Inputs82`; primality of $`p`$ |
 
 **Theorems that were already stated at the model.** These rows needed only a new last cell:
@@ -124,11 +130,11 @@ PropQSign.lean does not import [PropQ.lean](../lean/ThetaLaws/Congruences/PropQ.
 | (188)–(197) | `lemmaM3_prime` ([QuarticLinesClassical.lean](../lean/ThetaLaws/Congruences/QuarticLinesClassical.lean)) |
 | (220) | `quartic_eq_model`, `law220_model` ([AtkinLehnerJacobi.lean](../lean/ThetaLaws/AtkinLehnerJacobi.lean)): `Jacobi` and Euler's criterion |
 
-**Why some inputs stay.** `Inert256.lean` and every file that imports `Inert255` or `Inert256` were not built. `Inert256.lean` writes its class function with the Euler symbol $`a^{(q-1)/2} \bmod q`$, so Lean takes no hypothesis on a square there; the page's step from symbol 1 to "a square mod $`q`$" is `euler_one_sq`, from the number of roots of $`z^{(q-1)/2} = 1`$ ([The converse of Euler's criterion](#the-converse-of-eulers-criterion)). In (82) the symbols $`(\sigma/\mathfrak P)`$ come from a root $`r^4 \equiv -2 \pmod p`$, which the page takes from the degree-1 prime $`\mathfrak P`$.
+**Why some inputs stay.** `Inert256.lean` writes its class function with the Euler symbol $`a^{(q-1)/2} \bmod q`$, so Lean takes no hypothesis on a square there; the page's step from symbol 1 to "a square mod $`q`$" is `euler_one_sq`, from the number of roots of $`z^{(q-1)/2} = 1`$ ([The converse of Euler's criterion](#the-converse-of-eulers-criterion)), and `twist_q_sq` of [Inert256Square.lean](../lean/ThetaLaws/Ternary/Inert256Square.lean) applies it to `twist_q`. In (82) the symbols $`(\sigma/\mathfrak P)`$ come from a root $`r^4 \equiv -2 \pmod p`$, which the page takes from the degree-1 prime $`\mathfrak P`$.
 
 ## Files
 
-Each file was checked with `leancheck.sh` after `--build` of its imports. The cap of 4.5 GB counts every running Lean process, so the Quartic files were checked one at a time. The monitor samples once a second, so a time of 1 s or 2 s means under that, and a peak of 0 MB means the run ended before the first sample.
+Each file was checked with `leancheck.sh` after `--build` of its imports. The cap of 4.5 GB counts every running Lean process, so the Quartic, Inert255, Models and RootInert files were checked one at a time. Before the split, `hom0` of Models.lean alone and RootInert.lean were killed at 4.4 GB, and Inert255.lean needs about 11 GB. A time of the first file of a group includes a rebuild of its imports. The monitor samples once a second, so a time of 1 s or 2 s means under that, and a peak of 0 MB means the run ended before the first sample.
 
 | File | Time | Peak |
 |---|---|---|
@@ -164,6 +170,25 @@ Each file was checked with `leancheck.sh` after `--build` of its imports. The ca
 | QuarticCtl1.lean | 66 s | 2274 MB |
 | QuarticCtl2.lean | 73 s | 2424 MB |
 | Quartic.lean | 3 s | 561 MB |
+| Inert255Def.lean | 1 s | not sampled |
+| Inert255Grp0.lean, Inert255Grp1.lean | 6 s, 5 s | 912 MB, 911 MB |
+| Inert255Cup0.lean to Inert255Cup5.lean | 19 s to 21 s | 2,286 MB to 2,291 MB |
+| Inert255.lean | 2 s | 517 MB |
+| Inert256.lean | 2 s | 564 MB |
+| Inert256Square.lean | 2 s | 461 MB |
+| ModelsDef.lean | 1 s | not sampled |
+| ModelsHom0.lean to ModelsHom15.lean | 15 s to 18 s, 27 s with a rebuild of ModelsDef | 1,895 MB to 1,904 MB, 2,090 MB at ModelsHom2 |
+| ModelsPari.lean | 1 s | not sampled |
+| Models.lean | 3 s | 505 MB |
+| RootInertDef.lean | 3 s | 497 MB |
+| RootInertC11.lean to RootInertC163.lean | 4 s to 5 s | 814 MB to 851 MB |
+| RootInertD11.lean to RootInertD163.lean | 8 s to 10 s | 1,366 MB to 1,368 MB |
+| RootInertData.lean | 1 s | not sampled |
+| RootInertModel.lean | 26 s | 2,802 MB |
+| RootInertCtl.lean | 21 s | 2,466 MB |
+| RootInert.lean | 2 s | not sampled |
+| SignsInert.lean | 17 s | 1,194 MB |
+| Axioms.lean | 1 s | not sampled |
 | PropQ.lean | 2 s | 534 MB |
 | PropQJoin.lean | 4 s | 569 MB |
 
