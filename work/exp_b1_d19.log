@@ -1,0 +1,16 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+19 (13,) [('A', 1, [1, 1], None, None), ('A', 0, [0, 0], None, None), ('A', 0, [0, 0], None, None), ('A', 1, [1, 1], None, None)] 1s
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+Traceback (most recent call last):
+  File "/home/sprite/w25/work/exp_b1.py", line 156, in <module>
+    run(ap.parse_args())
+    ~~~^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w25/work/exp_b1.py", line 129, in run
+    rows = stretch_b1(en, T, tab, engm, fcache, data, primes, label, c0, c1, c2)
+  File "/home/sprite/w25/work/exp_b1.py", line 80, in stretch_b1
+    zm1 = find_zD(en, fld, tab[e][0], -1, seed=e)
+  File "/home/sprite/w25/work/exp_b1.py", line 36, in find_zD
+    raise RuntimeError
+RuntimeError

@@ -1,0 +1,73 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+11 (13,) [('A', 0, [0, 0], None, None), ('B1', 1, None, 1, {1}), ('B2', 1, None, 1, None), ('B2', 1, None, 1, None)] 2s
+11 (19,) [('A', 0, [0, 0], None, None), ('B2', 0, None, 0, None), ('B2', 1, None, 1, None), ('B1', 0, None, 0, {0})] 2s
+11 (29,) [('A', 1, [1, 1], None, None), ('A', 1, [1, 1], None, None), ('B1', 1, None, 1, {1}), ('B1', 1, None, 1, {1})] 3s
+11 (41,) [('A', 1, [1, 1], None, None), ('B2', 1, None, 1, None), ('B2', 0, None, 0, None), ('B1', 0, None, 0, {0})] 3s
+11 (61,) [('A', 1, [1, 1], None, None), ('A', 0, [0, 0], None, None), ('B1', 0, None, 0, {0}), ('B1', 1, None, 1, {1})] 4s
+11 (73,) [('A', 0, [0, 0], None, None), ('B2', 0, None, 0, None), ('B2', 0, None, 0, None), ('B1', 1, None, 1, {1})] 4s
+11 (127,) [('A', 1, [1, 1], None, None), ('B2', 0, None, 0, None), ('B2', 1, None, 1, None), ('B1', 1, None, 1, {1})] 4s
+11 (167,) [('A', 0, [0, 0], None, None), ('B2', 1, None, 1, None), ('B2', 1, None, 1, None), ('B1', 1, None, 1, {1})] 5s
+11 (193,) [('A', 0, [0, 0], None, None), ('A', 1, [1, 1], None, None), ('B1', 0, None, 0, {0}), ('B1', 0, None, 0, {0})] 5s
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+TOTAL 11 {('A', 'n'): 12, ('A', 'b1=1'): 6, ('A', 'b1=(-1,al)'): 12, ('B1', 'n'): 12, ('B1', 'b1=1'): 7, ('B1', 'b1=hz'): 12, ('B1', 'b1^hz=1'): 0, ('B1', 'b1=hb'): 12, ('B2', 'n'): 12, ('B2', 'b1=1'): 7, ('B2', 'b1=hz'): 12, ('B2', 'b1^hz=1'): 0}
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+19 (13,) [('A', 1, [1, 1], None, None), ('A', 0, [0, 0], None, None), ('A', 0, [0, 0], None, None), ('A', 1, [1, 1], None, None)] 7s
+19 (31,) [('A', 1, [1, 1], None, None), ('B2', 0, None, 0, None), ('B1', 1, None, 1, {1}), ('B2', 1, None, 1, None)] 7s
+19 (53,) [('A', 0, [0, 0], None, None), ('B1', 0, None, 0, {0}), ('B2', 1, None, 1, None), ('B2', 0, None, 0, None)] 8s
+19 (67,) [('A', 0, [0, 0], None, None), ('B2', 1, None, 1, None), ('B2', 0, None, 0, None), ('B1', 1, None, 1, {1})] 8s
+19 (79,) [('A', 1, [1, 1], None, None), ('B1', 1, None, 1, {1}), ('B2', 1, None, 1, None), ('B2', 1, None, 1, None)] 9s
+19 (89,) [('A', 0, [0, 0], None, None), ('B1', 0, None, 0, {0}), ('B2', 1, None, 1, None), ('B2', 1, None, 1, None)] 9s
+19 (97,) [('A', 1, [1, 1], None, None), ('A', 0, [0, 0], None, None), ('A', 0, [0, 0], None, None), ('A', 1, [1, 1], None, None)] 10s
+19 (109,) [('A', 0, [0, 0], None, None), ('B1', 0, None, 0, {0}), ('B2', 1, None, 1, None), ('B2', 1, None, 1, None)] 10s
+19 (193,) [('A', 0, [0, 0], None, None), ('B2', 1, None, 1, None), ('B2', 0, None, 0, None), ('B1', 1, None, 1, {1})] 10s
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+TOTAL 19 {('A', 'n'): 15, ('A', 'b1=1'): 6, ('A', 'b1=(-1,al)'): 15, ('B2', 'n'): 14, ('B2', 'b1=1'): 10, ('B2', 'b1=hz'): 14, ('B2', 'b1^hz=1'): 0, ('B1', 'n'): 7, ('B1', 'b1=1'): 4, ('B1', 'b1=hz'): 7, ('B1', 'b1^hz=1'): 0, ('B1', 'b1=hb'): 7}
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+43 (19,) [('A', 1, [1, 1], None, None), ('B2', 1, None, 1, None), ('B1', 1, None, 1, {1}), ('B2', 1, None, 1, None)] 12s
+43 (37,) [('A', 0, [0, 0], None, None), ('A', 1, [1, 1], None, None), ('B2', 1, None, 1, None), ('B1', 1, None, 1, {1}), ('B2', 1, None, 1, None), ('B1', 1, None, 1, {1})] 12s
+43 (71,) [('A', 0, [0, 0], None, None), ('B2', 1, None, 1, None), ('B1', 0, None, 0, {0}), ('B2', 0, None, 0, None)] 13s
+43 (113,) [('A', 0, [0, 0], None, None), ('A', 1, [1, 1], None, None), ('B1', 0, None, 0, {0}), ('B2', 1, None, 1, None), ('B1', 1, None, 1, {1}), ('B2', 0, None, 0, None)] 14s
+43 (131,) [('A', 1, [1, 1], None, None), ('A', 1, [1, 1], None, None), ('B1', 1, None, 1, {1}), ('B2', 1, None, 1, None), ('B2', 0, None, 0, None), ('B1', 0, None, 0, {0})] 14s
+43 (137,) [('A', 0, [0, 0], None, None), ('B2', 1, None, 1, None), ('B1', 1, None, 1, {1}), ('B2', 0, None, 0, None)] 15s
+43 (149,) [('A', 0, [0, 0], None, None), ('A', 0, [0, 0], None, None), ('B1', 1, None, 1, {1}), ('B2', 1, None, 1, None), ('B1', 0, None, 0, {0}), ('B2', 0, None, 0, None)] 15s
+43 (157,) [('A', 0, [0, 0], None, None), ('B2', 1, None, 1, None), ('B1', 1, None, 1, {1}), ('B2', 0, None, 0, None)] 16s
+43 (191,) [('A', 0, [0, 0], None, None), ('A', 0, [0, 0], None, None), ('B1', 1, None, 1, {1}), ('B2', 1, None, 1, None), ('B1', 0, None, 0, {0}), ('B2', 1, None, 1, None)] 17s
+43 (199,) [('A', 1, [1, 1], None, None), ('B2', 0, None, 0, None), ('B1', 0, None, 0, {0}), ('B2', 1, None, 1, None)] 17s
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+TOTAL 43 {('A', 'n'): 15, ('A', 'b1=1'): 6, ('A', 'b1=(-1,al)'): 15, ('B2', 'n'): 20, ('B2', 'b1=1'): 13, ('B2', 'b1=hz'): 20, ('B2', 'b1^hz=1'): 0, ('B1', 'n'): 15, ('B1', 'b1=1'): 9, ('B1', 'b1=hz'): 15, ('B1', 'b1^hz=1'): 0, ('B1', 'b1=hb'): 15}
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+67 (11,) [('A', 0, [0, 0], None, None), ('B2', 0, None, 0, None), ('B1', 0, None, 0, {0}), ('B2', 1, None, 1, None)] 19s
+67 (41,) [('A', 1, [1, 1], None, None), ('B2', 1, None, 1, None), ('B1', 0, None, 0, {0}), ('B2', 1, None, 1, None)] 19s
+67 (79,) [('A', 1, [1, 1], None, None), ('B2', 0, None, 0, None), ('B2', 0, None, 0, None), ('B1', 1, None, 1, {1})] 19s
+67 (97,) [('A', 0, [0, 0], None, None), ('B2', 0, None, 0, None), ('B1', 0, None, 0, {0}), ('B2', 1, None, 1, None)] 20s
+67 (113,) [('A', 0, [0, 0], None, None), ('B2', 1, None, 1, None), ('B1', 1, None, 1, {1}), ('B2', 0, None, 0, None)] 20s
+67 (137,) [('A', 0, [0, 0], None, None), ('B2', 0, None, 0, None), ('B1', 1, None, 1, {1}), ('B2', 0, None, 0, None)] 21s
+67 (179,) [('A', 0, [0, 0], None, None), ('B2', 0, None, 0, None), ('B1', 0, None, 0, {0}), ('B2', 0, None, 0, None)] 21s
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+TOTAL 67 {('A', 'n'): 7, ('A', 'b1=1'): 2, ('A', 'b1=(-1,al)'): 7, ('B2', 'n'): 14, ('B2', 'b1=1'): 5, ('B2', 'b1=hz'): 14, ('B2', 'b1^hz=1'): 0, ('B1', 'n'): 7, ('B1', 'b1=1'): 3, ('B1', 'b1=hz'): 7, ('B1', 'b1^hz=1'): 0, ('B1', 'b1=hb'): 7}
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+163 (5,) [('A', 1, [1, 1], None, None), ('A', 0, [0, 0], None, None), ('B2', 1, None, 1, None), ('B1', 0, None, 0, {0}), ('B2', 1, None, 1, None), ('B1', 1, None, 1, {1})] 23s
+163 (11,) [('A', 0, [0, 0], None, None), ('B1', 0, None, 0, {0}), ('B2', 1, None, 1, None), ('B2', 0, None, 0, None)] 23s
+163 (23,) [('A', 0, [0, 0], None, None), ('B2', 1, None, 1, None), ('B1', 0, None, 0, {0}), ('B2', 1, None, 1, None)] 24s
+163 (67,) [('A', 1, [1, 1], None, None), ('B1', 1, None, 1, {1}), ('B2', 0, None, 0, None), ('B2', 0, None, 0, None)] 25s
+163 (79,) [('A', 1, [1, 1], None, None), ('A', 0, [0, 0], None, None), ('B1', 0, None, 0, {0}), ('B2', 1, None, 1, None), ('B1', 1, None, 1, {1}), ('B2', 1, None, 1, None)] 25s
+163 (89,) [('A', 0, [0, 0], None, None), ('B1', 0, None, 0, {0}), ('B2', 1, None, 1, None), ('B2', 1, None, 1, None)] 25s
+163 (103,) [('A', 1, [1, 1], None, None), ('A', 1, [1, 1], None, None), ('B2', 0, None, 0, None), ('B1', 1, None, 1, {1}), ('B2', 1, None, 1, None), ('B1', 0, None, 0, {0})] 26s
+163 (107,) [('A', 0, [0, 0], None, None), ('B1', 1, None, 1, {1}), ('B2', 0, None, 0, None), ('B2', 1, None, 1, None)] 26s
+163 (127,) [('A', 0, [0, 0], None, None), ('A', 1, [1, 1], None, None), ('B1', 0, None, 0, {0}), ('B2', 1, None, 1, None), ('B2', 1, None, 1, None), ('B1', 0, None, 0, {0})] 27s
+163 (139,) [('A', 1, [1, 1], None, None), ('A', 1, [1, 1], None, None), ('B2', 0, None, 0, None), ('B1', 0, None, 0, {0}), ('B2', 0, None, 0, None), ('B1', 1, None, 1, {1})] 28s
+163 (149,) [('A', 0, [0, 0], None, None), ('B1', 0, None, 0, {0}), ('B2', 1, None, 1, None), ('B2', 0, None, 0, None)] 28s
+163 (157,) [('A', 1, [1, 1], None, None), ('B2', 0, None, 0, None), ('B1', 1, None, 1, {1}), ('B2', 1, None, 1, None)] 29s
+163 (181,) [('A', 0, [0, 0], None, None), ('B1', 1, None, 1, {1}), ('B2', 0, None, 0, None), ('B2', 1, None, 1, None)] 30s
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+PARI stack size set to 700000000 bytes, maximum size set to 700002304
+TOTAL 163 {('A', 'n'): 18, ('A', 'b1=1'): 9, ('A', 'b1=(-1,al)'): 18, ('B2', 'n'): 26, ('B2', 'b1=1'): 16, ('B2', 'b1=hz'): 26, ('B2', 'b1^hz=1'): 0, ('B1', 'n'): 18, ('B1', 'b1=1'): 8, ('B1', 'b1=hz'): 18, ('B1', 'b1^hz=1'): 0, ('B1', 'b1=hb'): 18}
