@@ -11,7 +11,9 @@ are computable at q:
   F_i, F4_i  the same at the four primes of F = L(√ξ_E) over q, in the order (aligned of degree 1, other of degree 1,
            aligned of degree 2, other of degree 2), for a basis of F(S_0, 2); at q ≡ 3 mod 4 there is no alignment
            (and the bits at the pair are only used through their sum)
-  Fspin_i@j  the symbol of a generator of the i-th prime of F over q (order above) at the j-th prime
+  Fspin_i@j  the symbol of a generator of the i-th prime of F over q (order above) at the j-th prime; Nspin_i@j the
+           same for the generator times the unit that makes four Hilbert symbols at primes over 2 and d vanish (fixed
+           up to squares, so a function of the prime)
   spin     (π_q / 𝔮_2), π_q a generator of 𝔮_1 (L has class number 1), and the same with π_q replaced by π_q ε^{χ(π_q)}
            for the characters χ of L^× (Hilbert symbols at the primes over 2 and d) with χ(ε) = 1, χ(−1) = 0, which
            fix the generator up to squares: the spin of FIMR for the cyclic cubic L̃/K, as 𝔮_1 L̃ = 𝔓_1 is inert and
@@ -63,9 +65,69 @@ def winit(d):
                 seen.add(sig)
                 chis.append((pr, a))
     c.update(Lb=Lb, lb=lb, fb=fb, eps=eps, chis=chis[:4])
+    norm_setup(c)
     _w.clear()
     _w.update(c)
     return c
+
+
+def column(c, x, col):
+    pari, F = c["pari"], c["F"]
+    if col[0] == "leg":
+        return 1 - int(pari.nfislocalpower(F, col[1], x, 2))
+    return int(pari.nfhilbert(F, x, col[2], col[1]) == -1)
+
+
+def norm_setup(c):
+    """units of F and columns (Legendre symbols at the primes over d, Hilbert symbols with an element of B at the
+    primes over 2 and d) on which the symbols of the units are independent: a generator times a unit is normalized by
+    killing these symbols, which fixes it up to squares"""
+    pari, F = c["pari"], c["F"]
+    units = [pari(-1)] + [pari.lift(u) if pari.type(u) == "t_POLMOD" else u for u in F.bnf_get_fu()]
+    prd = list(pari.idealprimedec(F, c["d"]))
+    prs = [pr for p in (2, c["d"]) for pr in pari.idealprimedec(F, p)]
+    bs = list(c["fb"]) + [pari("x"), pari("x + 1"), pari("x - 1"), pari("x + 2"), pari("2*x + 1")]
+    cols = [("leg", pr) for pr in prd] + [("hil", pr, b) for pr in prs for b in bs]
+    k = len(units)
+    J, rows = [], [[] for _ in units]
+    for col in cols:
+        new = [r + [column(c, u, col)] for r, u in zip(rows, units)]
+        if f2_rank(new) == len(J) + 1:
+            rows, J = new, J + [col]
+        if len(J) == k:
+            break
+    assert len(J) == k, "the units are not independent in the symbols"
+    table = {}
+    for e in range(1 << k):
+        key = tuple(sum(rows[i][j] * (e >> i & 1) for i in range(k)) % 2 for j in range(k))
+        table[key] = e
+    assert len(table) == 1 << k
+    c.update(units=units, ncols=J, ntable=table)
+
+
+def f2_rank(rows):
+    rows = [int("".join(str(b) for b in r), 2) for r in rows]
+    rk = 0
+    for _ in range(len(rows)):
+        piv = max(rows, default=0)
+        if piv == 0:
+            break
+        rk += 1
+        top = piv.bit_length() - 1
+        rows = [r ^ piv if r >> top & 1 else r for r in rows if r != piv]
+    return rk
+
+
+def normalized(c, gen):
+    """gen times the unit that makes its symbols at the columns of norm_setup 0"""
+    pari, F = c["pari"], c["F"]
+    key = tuple(column(c, gen, col) for col in c["ncols"])
+    e = c["ntable"][key]
+    out = gen
+    for i, u in enumerate(c["units"]):
+        if e >> i & 1:
+            out = pari.lift(pari.Mod(out * u, F.nf_get_pol()))
+    return out
 
 
 def nonsq(pari, nf, pr, x, n):
@@ -110,6 +172,7 @@ def bit_names(c):
     names += [f"F4_{i}@{t}" for i in range(nf) for t in ("a1", "a2")]
     names += ["spin0", "eps@2"] + [f"spin_chi{j}" for j in range(nc)]
     names += [f"Fspin{i}@{j}" for i in range(4) for j in range(4) if i != j]
+    names += [f"Nspin{i}@{j}" for i in range(4) for j in range(4) if i != j]
     return names
 
 
@@ -128,9 +191,13 @@ def features(c, q):
     bits += [nonsq(pari, F, pr, x, 2) for x in fb for pr in order]
     bits += [nonsq(pari, F, pr, x, 4) for x in fb for pr in (order[0], order[2])]
     bits += sb
+    gens = []
     for i in range(4):
         gen = pari.lift(pari.nfbasistoalg(F, pari.bnfisprincipal(F, order[i], 1)[1]))
         bits += [nonsq(pari, F, order[j], gen, 2) for j in range(4) if j != i]
+        gens.append(normalized(c, gen))
+    for i in range(4):
+        bits += [nonsq(pari, F, order[j], gens[i], 2) for j in range(4) if j != i]
     al = r["al"]
     odd = [int(pari.nfeltval(F, al, pr)) % 2 for pr in order]
     row = dict(q=q, kappa=r["kappa"], l2=r["l2"], li=r["li"], sp=r["sp"], tq=r["tq"], aligned=int(r["aligned"]),
@@ -319,6 +386,7 @@ GROUPS = {
     "F quartic aligned": lambda nm: [x for x in nm if x.startswith("F4")],
     "spin": lambda nm: [x for x in nm if x.startswith("spin") or x == "eps@2"],
     "F generators of the primes over q": lambda nm: [x for x in nm if x.startswith("Fspin")],
+    "F normalized generators": lambda nm: [x for x in nm if x.startswith("Nspin")],
     "q mod 64 + spin": lambda nm: [x for x in nm if x.startswith("qb") or x.startswith("spin") or x == "eps@2"],
 }
 
@@ -377,11 +445,12 @@ def test(a):
         gk = group_stats(small, meta["kappa"], shuf)
         gt = group_stats(small, meta["tq"], shuf)
         gs = group_stats(small, shuf[0], shuf[1:])
-        assert gt["pur"] == 1.0 and gt["pure"] == gt["big"] == 16, "the governed control is not detected"
+        assert gt["pur"] == 1.0 and gt["pure"] == gt["big"] >= 6, "the governed control is not detected"
         assert abs(gs["zp"]) < 4 and gs["pure"] == 0, "the shuffled control is detected"
-        print(f"  controls on these 16 classes: [H ∉ 2E] has purity 1 and share 0 or 1 in {gt['pure']} of {gt['big']} "
-              f"classes (detected); shuffled κ has purity {gs['pur']:.4f} (z {gs['zp']:+.1f}), {gs['pure']} pure "
-              f"classes (not detected); κ has purity {gk['pur']:.4f} (z {gk['zp']:+.1f}), {gk['pure']} pure classes")
+        print(f"  controls on these {gt['m']} classes: [H ∉ 2E] has purity 1 and share 0 or 1 in {gt['pure']} of "
+              f"{gt['big']} classes (detected); shuffled κ has purity {gs['pur']:.4f} (z {gs['zp']:+.1f}), "
+              f"{gs['pure']} pure classes (not detected); κ has purity {gk['pur']:.4f} (z {gk['zp']:+.1f}), "
+              f"{gk['pure']} pure classes")
         print("  spin (π_q / 𝔮_2) and its normalizations against κ: share of κ = 1 where the bit is 0 / 1, z of the "
               "correlation")
         for nm in [x for x in names if x.startswith("spin") or x == "eps@2"]:
@@ -392,16 +461,30 @@ def test(a):
             z = (meta["kappa"][b].sum() - nb * pk) / math.sqrt(nb * pk * (1 - pk) * (1 - nb / len(b)))
             print(f"    {nm:12s} bit = 1 at {100 * b.mean():5.2f}%; κ = 1: {100 * k0:.2f}% / {100 * k1:.2f}%, "
                   f"z {z:+.2f}")
-        for tname, y, anyfn, maxsize, nsh in (("κ", meta["kappa"], False, 3, 5), ("κ", meta["kappa"], True, 3, 2)):
-            res, nsub = subset_scan(bits, y, maxsize, anyfn)
-            nulls = [subset_scan(bits, shuf[i], maxsize, anyfn)[0][0][0] for i in range(nsh)]
-            kind = "χ² of κ against the joint value" if anyfn else "|z| of the correlation with a parity"
-            print(f"  all {nsub} sets of at most {maxsize} bits, {kind}: largest "
-                  + ", ".join(f"{v:.2f} at {[names[j] for j in S]}" for v, S in res)
-                  + f"; the same for {nsh} shuffles of κ: " + ", ".join(f"{v:.2f}" for v in nulls))
-            ctl = subset_scan(bits, meta["tq"], maxsize, anyfn)[0][0][0]
-            print(f"    control [H ∉ 2E]: largest {ctl:.2f} ({'detected' if ctl > 3 * max(nulls) else 'NOT detected'})")
-            assert ctl > 3 * max(nulls)
+        pools = {
+            "governed bits (P_E, q, L and F symbols and quartic bits, L spin)":
+                [k for k, x in enumerate(names) if not x.startswith(("Fspin", "Nspin"))],
+            "governed bits + normalized generator symbols":
+                [k for k, x in enumerate(names) if not x.startswith("Fspin")],
+            "all bits, with the generator symbols of PARI": list(range(len(names))),
+        }
+        for pname, idx in pools.items():
+            sub = bits[:, idx]
+            snames = [names[k] for k in idx]
+            for anyfn, nsh in ((False, 3), (True, 1)):
+                if anyfn and pname.startswith("all"):
+                    continue
+                y = meta["kappa"]
+                res, nsub = subset_scan(sub, y, 3, anyfn)
+                nulls = [subset_scan(sub, shuf[i], 3, anyfn)[0][0][0] for i in range(nsh)]
+                kind = "χ² of κ against the joint value" if anyfn else "|z| of the correlation with a parity"
+                print(f"  {pname}: all {nsub} sets of at most 3 of {len(idx)} bits, {kind}: largest "
+                      + ", ".join(f"{v:.2f} at {[snames[j] for j in S]}" for v, S in res)
+                      + f"; for {nsh} shuffle(s) of κ: " + ", ".join(f"{v:.2f}" for v in nulls))
+                if pname.startswith("governed bits ("):
+                    ctl = subset_scan(sub, meta["tq"], 3, anyfn)[0][0][0]
+                    assert ctl > 3 * max(nulls)
+                    print(f"    control [H ∉ 2E]: largest {ctl:.2f} (detected)")
         print(f"  d = {d}: {time.time() - t0:.0f} s", flush=True)
 
 

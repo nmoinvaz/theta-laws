@@ -28,3 +28,4 @@
 - 10:18 restarted scans (3 workers) with Fspin features (86 bits)
 - 10:20 restarted scans again (odd-prime mask column added, dump col 10)
 - 10:21 wrote Literature section in inert-kappa.md (needs anchor fix after data section title)
+- 10:34 restarted scans with Nspin (normalized generators), 35 ms/q; field_163_v1 was previous run (kept in work/ as field_163_v1.txt - deleted by rm?)
