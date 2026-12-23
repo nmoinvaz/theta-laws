@@ -1,0 +1,6 @@
+sweep 256, d = 163: 81 sets, r = {2: 81}; ordered pairs 486: α 398, none 88 (both nonzero at d, as predicted at all); planes 81, with a good basis 81; dim Cl_S(F_ξ)[2] over the fields {0: 162, 1: 81}; certified 127 of 243 (17 timed out, 99 not tried); α needs Cl_S[2] elements 63, units 260; the place over q in place of w_b mispredicts 74
+sweep total 424 s
+total 428 s
+nice -n 10 uv run --with numpy --with sympy --with cypari2 python inert_h6.py  1149.61s user 9.22s system 270% cpu 7:09.09 total
+grep -v "PARI stack"  0.43s user 1.31s system 0% cpu 7:09.09 total
+cut -c1-900  0.00s user 0.00s system 0% cpu 7:09.09 total
