@@ -623,3 +623,186 @@ d = 163: 54223 eligible q in [5, 2999999], 140 bits; share of κ = 1 50.16%; [H 
     generator symbols that are themselves exact quadratic functions of the governed bits: none; not: Nspin0@1, Nspin0@2, Nspin0@3, Nspin1@0, Nspin1@2, Nspin1@3, Nspin2@0, Nspin2@1, Nspin2@3, Nspin3@0, Nspin3@1, Nspin3@2
   the normalized generator symbols as targets, largest χ² (df 3) against the joint value of at most 2 governed bits (for a shuffle of each: 12.5 to 18.7): Nspin0@1 6984.1, Nspin0@2 16.9, Nspin0@3 14.5, Nspin1@0 6865.1, Nspin1@2 17.3, Nspin1@3 16.8, Nspin2@0 12.1, Nspin2@1 16.8, Nspin2@3 10962.7, Nspin3@0 9.8, Nspin3@1 12.5, Nspin3@2 11042.3
   d = 163: 260 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part oor --d 11 --qlo 10000000 --qhi 11500000 --workers 3
+d = 11, q in (10000000, 11500000]: 46323 inert q, 23009 eligible q (10000121 to 11499991), κ = 1 at 11419 (49.63%); fit P2 + q3 + N3@1 + N3@2 + Rs3@1 + R2_3: failures 0; controls, failures: no P2 17197 (74.7%), no q3 11505 (50.0%), no N3@1 11503 (50.0%), no N3@2 5668 (24.6%), no Rs3@1 11569 (50.3%), no R2_3 5787 (25.2%), N3@0 in place of N3@1 11504 (50.0%); wall 187 s on 3 workers
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part oor --d 11 --qlo 11500000 --qhi 13000000 --workers 3
+d = 11, q in (11500000, 13000000]: 46037 inert q, 23050 eligible q (11500001 to 12999983), κ = 1 at 11379 (49.37%); fit P2 + q3 + N3@1 + N3@2 + Rs3@1 + R2_3: failures 0; controls, failures: no P2 17337 (75.2%), no q3 11521 (50.0%), no N3@1 11501 (49.9%), no N3@2 5830 (25.3%), no Rs3@1 11533 (50.0%), no R2_3 5725 (24.8%), N3@0 in place of N3@1 11529 (50.0%); wall 188 s on 3 workers
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part oor --d 67 --qlo 3000000 --qhi 4500000 --workers 3
+d = 67, q in (3000000, 4500000]: 49425 inert q, 24759 eligible q (3000061 to 4499969), κ = 1 at 12377 (49.99%); fit P2 + q3 + N3@1 + N3@2 + Rs3@1 + R2_3: failures 0; controls, failures: no P2 18539 (74.9%), no q3 12369 (50.0%), no N3@1 12353 (49.9%), no N3@2 12390 (50.0%), no Rs3@1 12432 (50.2%), no R2_3 6198 (25.0%), N3@0 in place of N3@1 12390 (50.0%); wall 226 s on 3 workers
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part oor --d 67 --qlo 4500000 --qhi 6000000 --workers 3
+d = 67, q in (4500000, 6000000]: 48529 inert q, 24470 eligible q (4500029 to 5999911), κ = 1 at 12207 (49.89%); fit P2 + q3 + N3@1 + N3@2 + Rs3@1 + R2_3: failures 0; controls, failures: no P2 18333 (74.9%), no q3 12305 (50.3%), no N3@1 12164 (49.7%), no N3@2 12312 (50.3%), no Rs3@1 12223 (50.0%), no R2_3 6132 (25.1%), N3@0 in place of N3@1 12165 (49.7%); wall 221 s on 3 workers
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part defect --d 19 --qlo 1 --qhi 1000000 --workers 3
+d = 19, q in [1, 1000000]: 19607 eligible q, 39318 inert; wall 435 s on 3 workers
+  h: 1
+  h+: 2
+  FK unramified over F at finite places: True
+  real signs of units: 2
+  N(units): [0, 0, 8, 8]
+  N(basis of F(S_0, 2)): [25, 25, 20, 10, 0, 8, 8, 0]
+  rank N(units): 1
+  rank N(F(S_0, 2)): 4
+  xi_E trivial at the primes over 2, d: [True, False, False]
+  zeta locally in <xi_E>, positive: [0, 14]
+  classes in <xi_E> locally at 2: None
+  classes in <xi_E> locally at 19: [0, 6, 8, 14]
+  allowed ζ for ĝ with equal real signs (in N F(S_0, 2), positive, in <xi_E> where xi_E is nonzero): [0, 8]
+  class of xi_E: 14
+  of these in N F(S_0, 2): [0]
+  degree 1 primes of F, prime norm p < 400: mixed signs iff (-d/p) = -1: (56, 56)
+  prime 2 (degree 2, aligned): class of N(ĝ)ξ'' in L(S_0, 2): 0: 9726, 8: 9881
+  prime 3 (degree 2, other): class of N(ĝ)ξ'' in L(S_0, 2): 0: 9835, 8: 9772
+  ĝ admissible (class 0) at 9835 of 19607 q; class 0 or ξ_E at 9835
+  ζ is the norm of a unit of F (a unit η with ĝη admissible exists) at 19607 of 19607 q; norm of a unit times ξ_E at 19607
+  ĝ has the same sign at the two real places at 19607 of 19607 q
+  classes ζ at the q with equal signs: [0, 8], inside the allowed set: True
+  exact formula κ = [H ∉ 2E] + R_2 + R_s + N_3@0 + N_3@2 + Σ_j u_j(ζ) Φ(b_j): failures 0 of 19607; the fit of the page, κ = P_2 + [q ≡ 3 mod 4] + N_3@1 + N_3@2 + R_s,3@1 + R_2,3, holds at 14743 of 19607 q (correction Γ = leg(ζ) + Σ u_j Φ(b_j) is 1 at 4864)
+  controls: exact formula without Γ fails at 4835 q; without the term of the points H at 4852; without R_2 at 4870; without the sign term at 0; with N_3@1 in place of N_3@0 at 9764
+  exact F_2 fit of κ on [1, P_2, q3, N_3@1, N_3@2, R_s,3@1, R_2,3, leg(ζ), u_j Φ(b_j)]: terms P2 + q3 + N3@1 + N3@2 + R2_3 + leg(ζ) + u6·Φ(b6); solved on 4000 q, holds at all 19607
+  the same without leg(ζ) and the products: no solution
+  shuffled κ on the same columns: no solution
+  affine fit with the normalized generator ĝ' = ĝ u(ζ), N(ĝ')ξ'' a square: κ = P2 + q3 + N'3@1 + N'3@2 + R's3@1 + R'2_3, exact at all 19607 q; failures with one term dropped: P2 14755, q3 9776, N'3@1 9879, N'3@2 9755, R's3@1 0, R'2_3 4870
+  shuffled κ on the same columns: no solution
+  control, [H ∉ 2E] on [1, P_2]: exact 1 + P2
+  the 5 coordinates of ζ are F_2-affine in the 66 local bits of ĝ (Hilbert symbols with 14 elements of L at the primes of F over 2 and d, signs at the real places), the flags of ξ'' at 2 and d with q mod 8: [True, True, True, True, True]
+  control, a shuffled non-constant coordinate of ζ on the same bits: no solution
+  d = 19: 436 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part defect --d 43 --qlo 1 --qhi 1000000 --workers 3
+d = 43, q in [1, 1000000]: 19623 eligible q, 39231 inert; wall 679 s on 3 workers
+  h: 1
+  h+: 1
+  FK unramified over F at finite places: False
+  real signs of units: 2
+  N(units): [0, 16, 0, 8]
+  N(basis of F(S_0, 2)): [1, 2, 18, 20, 20, 16, 0, 8, 0]
+  rank N(units): 2
+  rank N(F(S_0, 2)): 5
+  xi_E trivial at the primes over 2, d: [False, True, True]
+  zeta locally in <xi_E>, positive: [0, 24]
+  classes in <xi_E> locally at 2: [0, 6, 24, 30]
+  classes in <xi_E> locally at 43: None
+  allowed ζ for ĝ with equal real signs (in N F(S_0, 2), positive, in <xi_E> where xi_E is nonzero): [0, 6, 24, 30]
+  class of xi_E: 24
+  of these in N F(S_0, 2): [0, 24]
+  degree 1 primes of F, prime norm p < 400: mixed signs iff (-d/p) = -1: (31, 64)
+  prime 2 (degree 2, aligned): class of N(ĝ)ξ'' in L(S_0, 2): 0: 4922, 14: 4868, 22: 4845, 24: 4988
+  prime 3 (degree 2, other): class of N(ĝ)ξ'' in L(S_0, 2): 0: 4922, 14: 4845, 22: 4868, 24: 4988
+  ĝ admissible (class 0) at 4922 of 19623 q; class 0 or ξ_E at 9910
+  ζ is the norm of a unit of F (a unit η with ĝη admissible exists) at 9910 of 19623 q; norm of a unit times ξ_E at 9910
+  ĝ has the same sign at the two real places at 9910 of 19623 q
+  classes ζ at the q with equal signs: [0, 24], inside the allowed set: True
+  exact formula κ = [H ∉ 2E] + R_2 + R_s + N_3@0 + N_3@2 + Σ_j u_j(ζ) Φ(b_j): failures 0 of 19623; the fit of the page, κ = P_2 + [q ≡ 3 mod 4] + N_3@1 + N_3@2 + R_s,3@1 + R_2,3, holds at 14779 of 19623 q (correction Γ = leg(ζ) + Σ u_j Φ(b_j) is 1 at 4844)
+  controls: exact formula without Γ fails at 4884 q; without the term of the points H at 4976; without R_2 at 7311; without the sign term at 9760; with N_3@1 in place of N_3@0 at 4928
+  exact F_2 fit of κ on [1, P_2, q3, N_3@1, N_3@2, R_s,3@1, R_2,3, leg(ζ), u_j Φ(b_j)]: terms P2 + q3 + N3@1 + N3@2 + Rs3@1 + R2_3 + leg(ζ) + u2·Φ(b2) + u4·Φ(b4) + u5·Φ(b5) + u7·Φ(b7); solved on 4000 q, holds at all 19623
+  the same without leg(ζ) and the products: no solution
+  shuffled κ on the same columns: no solution
+  affine fit with the normalized generator ĝ' = ĝ u(ζ), N(ĝ')ξ'' a square: κ = P2 + q3 + N'3@1 + N'3@2 + R's3@1 + R'2_3, exact at all 19623 q; failures with one term dropped: P2 14647, q3 9833, N'3@1 9790, N'3@2 9739, R's3@1 9760, R'2_3 7291
+  shuffled κ on the same columns: no solution
+  control, [H ∉ 2E] on [1, P_2]: exact 1 + P2
+  the 5 coordinates of ζ are F_2-affine in the 80 local bits of ĝ (Hilbert symbols with 14 elements of L at the primes of F over 2 and d, signs at the real places), the flags of ξ'' at 2 and d with q mod 8: [True, True, True, True, True]
+  control, a shuffled non-constant coordinate of ζ on the same bits: no solution
+  d = 43: 680 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part defect --d 163 --qlo 1 --qhi 1000000 --workers 3
+d = 163, q in [1, 1000000]: 19658 eligible q, 39198 inert; wall 843 s on 3 workers
+  h: 1
+  h+: 1
+  FK unramified over F at finite places: False
+  real signs of units: 4
+  N(units): [0, 0, 16, 24]
+  N(basis of F(S_0, 2)): [1, 2, 20, 18, 20, 0, 16, 24, 0]
+  rank N(units): 2
+  rank N(F(S_0, 2)): 5
+  xi_E trivial at the primes over 2, d: [False, True, True]
+  zeta locally in <xi_E>, positive: [0, 8]
+  classes in <xi_E> locally at 2: [0, 6, 8, 14]
+  classes in <xi_E> locally at 163: None
+  allowed ζ for ĝ with equal real signs (in N F(S_0, 2), positive, in <xi_E> where xi_E is nonzero): [0, 6, 8, 14]
+  class of xi_E: 8
+  of these in N F(S_0, 2): [0, 8]
+  degree 1 primes of F, prime norm p < 400: mixed signs iff (-d/p) = -1: (26, 58)
+  prime 2 (degree 2, aligned): class of N(ĝ)ξ'' in L(S_0, 2): 0: 4854, 8: 4892, 22: 4924, 30: 4988
+  prime 3 (degree 2, other): class of N(ĝ)ξ'' in L(S_0, 2): 0: 4854, 8: 4892, 22: 4988, 30: 4924
+  ĝ admissible (class 0) at 4854 of 19658 q; class 0 or ξ_E at 9746
+  ζ is the norm of a unit of F (a unit η with ĝη admissible exists) at 9746 of 19658 q; norm of a unit times ξ_E at 9746
+  ĝ has the same sign at the two real places at 9746 of 19658 q
+  classes ζ at the q with equal signs: [0, 8], inside the allowed set: True
+  exact formula κ = [H ∉ 2E] + R_2 + R_s + N_3@0 + N_3@2 + Σ_j u_j(ζ) Φ(b_j): failures 0 of 19658; the fit of the page, κ = P_2 + [q ≡ 3 mod 4] + N_3@1 + N_3@2 + R_s,3@1 + R_2,3, holds at 14789 of 19658 q (correction Γ = leg(ζ) + Σ u_j Φ(b_j) is 1 at 4869)
+  controls: exact formula without Γ fails at 5014 q; without the term of the points H at 4859; without R_2 at 7387; without the sign term at 9923; with N_3@1 in place of N_3@0 at 4875
+  exact F_2 fit of κ on [1, P_2, q3, N_3@1, N_3@2, R_s,3@1, R_2,3, leg(ζ), u_j Φ(b_j)]: terms P2 + q3 + N3@1 + N3@2 + Rs3@1 + R2_3 + leg(ζ) + u3·Φ(b3) + u4·Φ(b4) + u6·Φ(b6) + u7·Φ(b7); solved on 4000 q, holds at all 19658
+  the same without leg(ζ) and the products: no solution
+  shuffled κ on the same columns: no solution
+  affine fit with the normalized generator ĝ' = ĝ u(ζ), N(ĝ')ξ'' a square: κ = P2 + q3 + N'3@1 + N'3@2 + R's3@1 + R'2_3, exact at all 19658 q; failures with one term dropped: P2 14799, q3 9834, N'3@1 9857, N'3@2 9752, R's3@1 9793, R'2_3 4893
+  shuffled κ on the same columns: no solution
+  control, [H ∉ 2E] on [1, P_2]: exact 1 + P2
+  the 5 coordinates of ζ are F_2-affine in the 80 local bits of ĝ (Hilbert symbols with 14 elements of L at the primes of F over 2 and d, signs at the real places), the flags of ξ'' at 2 and d with q mod 8: [True, True, True, True, True]
+  control, a shuffled non-constant coordinate of ζ on the same bits: no solution
+  d = 163: 844 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part defect --d 11 --qlo 1 --qhi 500000 --workers 3
+d = 11, q in [1, 500000]: 10449 eligible q, 20837 inert; wall 297 s on 3 workers
+  h: 1
+  h+: 2
+  FK unramified over F at finite places: True
+  real signs of units: 2
+  N(units): [0, 0, 0, 0]
+  N(basis of F(S_0, 2)): [25, 20, 18, 0, 0, 0, 0]
+  rank N(units): 0
+  rank N(F(S_0, 2)): 3
+  xi_E trivial at the primes over 2, d: [False, False, False]
+  zeta locally in <xi_E>, positive: [0, 22]
+  classes in <xi_E> locally at 2: [0, 22]
+  classes in <xi_E> locally at 11: [0, 10, 22, 28]
+  allowed ζ for ĝ with equal real signs (in N F(S_0, 2), positive, in <xi_E> where xi_E is nonzero): [0]
+  class of xi_E: 22
+  of these in N F(S_0, 2): [0]
+  degree 1 primes of F, prime norm p < 400: mixed signs iff (-d/p) = -1: (58, 58)
+  prime 2 (degree 2, aligned): class of N(ĝ)ξ'' in L(S_0, 2): 0: 10449
+  prime 3 (degree 2, other): class of N(ĝ)ξ'' in L(S_0, 2): 0: 10449
+  ĝ admissible (class 0) at 10449 of 10449 q; class 0 or ξ_E at 10449
+  ζ is the norm of a unit of F (a unit η with ĝη admissible exists) at 10449 of 10449 q; norm of a unit times ξ_E at 10449
+  ĝ has the same sign at the two real places at 10449 of 10449 q
+  classes ζ at the q with equal signs: [0], inside the allowed set: True
+  exact formula κ = [H ∉ 2E] + R_2 + R_s + N_3@0 + N_3@2 + Σ_j u_j(ζ) Φ(b_j): failures 0 of 10449; the fit of the page, κ = P_2 + [q ≡ 3 mod 4] + N_3@1 + N_3@2 + R_s,3@1 + R_2,3, holds at 10449 of 10449 q (correction Γ = leg(ζ) + Σ u_j Φ(b_j) is 1 at 0)
+  controls: exact formula without Γ fails at 0 q; without the term of the points H at 2625; without R_2 at 2608; without the sign term at 5201; with N_3@1 in place of N_3@0 at 5230
+  exact F_2 fit of κ on [1, P_2, q3, N_3@1, N_3@2, R_s,3@1, R_2,3, leg(ζ), u_j Φ(b_j)]: terms P2 + q3 + N3@1 + N3@2 + Rs3@1 + R2_3; solved on 4000 q, holds at all 10449
+  the same without leg(ζ) and the products: exact
+  shuffled κ on the same columns: no solution
+  affine fit with the normalized generator ĝ' = ĝ u(ζ), N(ĝ')ξ'' a square: κ = P2 + q3 + N'3@1 + N'3@2 + R's3@1 + R'2_3, exact at all 10449 q; failures with one term dropped: P2 7824, q3 5219, N'3@1 5302, N'3@2 2621, R's3@1 5201, R'2_3 2608
+  shuffled κ on the same columns: no solution
+  control, [H ∉ 2E] on [1, P_2]: exact 1 + P2
+  the 5 coordinates of ζ are F_2-affine in the 52 local bits of ĝ (Hilbert symbols with 14 elements of L at the primes of F over 2 and d, signs at the real places), the flags of ξ'' at 2 and d with q mod 8: [True, True, True, True, True]
+  ζ = 0 at every q: no coordinate to shuffle
+  d = 11: 298 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_kappa_field.py --part defect --d 67 --qlo 1 --qhi 500000 --workers 3
+d = 67, q in [1, 500000]: 10454 eligible q, 20858 inert; wall 384 s on 3 workers
+  h: 1
+  h+: 2
+  FK unramified over F at finite places: True
+  real signs of units: 1
+  N(units): [0, 0, 0, 0]
+  N(basis of F(S_0, 2)): [9, 28, 10, 0, 0, 0, 0]
+  rank N(units): 0
+  rank N(F(S_0, 2)): 3
+  xi_E trivial at the primes over 2, d: [False, False, False]
+  zeta locally in <xi_E>, positive: [0, 6]
+  classes in <xi_E> locally at 2: [0, 6]
+  classes in <xi_E> locally at 67: [0, 6, 18, 20]
+  allowed ζ for ĝ with equal real signs (in N F(S_0, 2), positive, in <xi_E> where xi_E is nonzero): [0]
+  class of xi_E: 6
+  of these in N F(S_0, 2): [0]
+  degree 1 primes of F, prime norm p < 400: mixed signs iff (-d/p) = -1: (60, 60)
+  prime 2 (degree 2, aligned): class of N(ĝ)ξ'' in L(S_0, 2): 0: 10454
+  prime 3 (degree 2, other): class of N(ĝ)ξ'' in L(S_0, 2): 0: 10454
+  ĝ admissible (class 0) at 10454 of 10454 q; class 0 or ξ_E at 10454
+  ζ is the norm of a unit of F (a unit η with ĝη admissible exists) at 10454 of 10454 q; norm of a unit times ξ_E at 10454
+  ĝ has the same sign at the two real places at 10454 of 10454 q
+  classes ζ at the q with equal signs: [0], inside the allowed set: True
+  exact formula κ = [H ∉ 2E] + R_2 + R_s + N_3@0 + N_3@2 + Σ_j u_j(ζ) Φ(b_j): failures 0 of 10454; the fit of the page, κ = P_2 + [q ≡ 3 mod 4] + N_3@1 + N_3@2 + R_s,3@1 + R_2,3, holds at 10454 of 10454 q (correction Γ = leg(ζ) + Σ u_j Φ(b_j) is 1 at 0)
+  controls: exact formula without Γ fails at 0 q; without the term of the points H at 2634; without R_2 at 2636; without the sign term at 5261; with N_3@1 in place of N_3@0 at 5205
+  exact F_2 fit of κ on [1, P_2, q3, N_3@1, N_3@2, R_s,3@1, R_2,3, leg(ζ), u_j Φ(b_j)]: terms P2 + q3 + N3@1 + N3@2 + Rs3@1 + R2_3; solved on 4000 q, holds at all 10454
+  the same without leg(ζ) and the products: exact
+  shuffled κ on the same columns: no solution
+  affine fit with the normalized generator ĝ' = ĝ u(ζ), N(ĝ')ξ'' a square: κ = P2 + q3 + N'3@1 + N'3@2 + R's3@1 + R'2_3, exact at all 10454 q; failures with one term dropped: P2 7820, q3 5249, N'3@1 5312, N'3@2 5269, R's3@1 5261, R'2_3 2636
+  shuffled κ on the same columns: no solution
+  control, [H ∉ 2E] on [1, P_2]: exact 1 + P2
+  the 5 coordinates of ζ are F_2-affine in the 52 local bits of ĝ (Hilbert symbols with 14 elements of L at the primes of F over 2 and d, signs at the real places), the flags of ξ'' at 2 and d with q mod 8: [True, True, True, True, True]
+  ζ = 0 at every q: no coordinate to shuffle
+  d = 67: 384 s
