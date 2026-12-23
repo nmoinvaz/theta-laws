@@ -3,3 +3,9 @@
 - 03:44:34 read 255,256(partly),259,262 pages and report19. downloaded ps21 mr21 bt21 into ~/dl.
 - 03:45:46 started rerun chain work/rerun/chain.sh (tame, d11 k3, d43 k3, d43 k4); times in work/rerun/times.txt
 - 03:52:30 review so far: PS12.2/Prop34, BT Thm1.1, BF Cor2 read; lemma1/2/thmA/B logic checked, no false step found yet; gaps: Rubin citation p=2 (use BF Cor2 finiteness), torsion trivial not proved on page (254 step2), Omega(E+) normalization undefined in BF, H6. Next: local2 proof: a_2=inv_2(psi_K u b|G2), b|G2=Cor(char of alpha_P)=> (−d,alpha_P)_{L_w}
+- 03:56:16 tame (190s) and d11 k3 (289s) reruns done; d43 k3 and k4 d43 running. KEY FINDING for task 2: psi_K unramified at 2 => (-d,x)_{L_w}=(-1)^{v_w(x)}, so a_2=[v_P(alpha) odd] (case A); B1: a_2=[v_w(Tr alpha+2 eta) odd]; B2 open (data)
+- 03:58:19 wrote laws/inert_local2.py (untested); waiting chain to finish before testing
+- 03:58:29 d43 k3 rerun matches results line by line (0 diffs); d11 and tame too. k4 d43 running
+- 04:01:15 local2 script lint ok (allalpha, stretch options). Proof of formula at 2 designed: Ver of Kummer char = Kummer of norm (direct calc), unramified psi_K => (-d,beta)=(-1)^v. 2 totally ramified in L proved by S3/inertia argument. B1 formula beta=Tr alpha+2eta. B2 data only.
+- 04:03:12 ALL FOUR RERUNS match results/inert_262.txt line by line (0 diffs, timings aside): tame 190s, d11 289s, d43 239s, k4 d43 272s. label 'all 6 mutants fail' reproduced (code prints len(muts)=6).
+- 04:04:03 started work/local2/run_all.sh (k1 allalpha+stretch, k2 pairs259, k3 all) -> work/local2/results.txt

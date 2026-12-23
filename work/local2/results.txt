@@ -1,0 +1,54 @@
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_local2.py --k 1 --Q 200 --allalpha --stretch --workers 3
+d = 11: local: 2 totally ramified in L, −d ≡ 5 mod 8; at 200 random x: (−d, x)_{L_w} = (−1)^v(x) and = (−d, N x)_{Q_2}; controls fail at 105 and 33
+Traceback (most recent call last):
+  File "/home/sprite/w21/laws/inert_local2.py", line 357, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/w21/laws/inert_local2.py", line 307, in main
+    g = Q.group_step(en, T)
+  File "/home/sprite/w21/laws/inert_262.py", line 219, in group_step
+    assert ctl or cs
+           ^^^^^^^^^
+AssertionError
+## exit 0 2 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_local2.py --k 2 --pairs259 --nmax 4000 --nmax4 8000 --stretch --workers 3
+d = 11: local: 2 totally ramified in L, −d ≡ 5 mod 8; at 200 random x: (−d, x)_{L_w} = (−1)^v(x) and = (−d, N x)_{Q_2}; controls fail at 105 and 33
+d = 11: the pairs of (259): 7
+Traceback (most recent call last):
+  File "/home/sprite/w21/laws/inert_local2.py", line 357, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/w21/laws/inert_local2.py", line 307, in main
+    g = Q.group_step(en, T)
+  File "/home/sprite/w21/laws/inert_262.py", line 219, in group_step
+    assert ctl or cs
+           ^^^^^^^^^
+AssertionError
+## exit 0 1 s
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_local2.py --k 3 --r4 3 --workers 3 --stretch
+d = 11: local: 2 totally ramified in L, −d ≡ 5 mod 8; at 200 random x: (−d, x)_{L_w} = (−1)^v(x) and = (−d, N x)_{Q_2}; controls fail at 105 and 33
+  d = 11, T = (7, 17, 19): r = 2, 1 entries, 24 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 1, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 0, '(d, α)_𝔓 in place of (−d, α)_𝔓': 0, '(2, α)_𝔓 in place of (−d, α)_𝔓': 0}; 1 s
+  d = 11, T = (7, 17, 29): r = 2, 1 entries, 24 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 1, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 1, '(d, α)_𝔓 in place of (−d, α)_𝔓': 1, '(2, α)_𝔓 in place of (−d, α)_𝔓': 0}; 0 s
+  d = 11, T = (7, 17, 43): r = 2, 1 entries, 24 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 1, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 0, '(d, α)_𝔓 in place of (−d, α)_𝔓': 0, '(2, α)_𝔓 in place of (−d, α)_𝔓': 1}; 0 s
+  d = 11, T = (7, 19, 41): r = 2, 1 entries, 24 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 1, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 0, '(d, α)_𝔓 in place of (−d, α)_𝔓': 0, '(2, α)_𝔓 in place of (−d, α)_𝔓': 0}; 0 s
+  d = 11, T = (7, 29, 41): r = 2, 1 entries, 24 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 1, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 1, '(d, α)_𝔓 in place of (−d, α)_𝔓': 1, '(2, α)_𝔓 in place of (−d, α)_𝔓': 0}; 0 s
+  d = 11, T = (7, 29, 43): r = 2, 1 entries, 24 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 1, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 0, '(d, α)_𝔓 in place of (−d, α)_𝔓': 0, '(2, α)_𝔓 in place of (−d, α)_𝔓': 0}; 0 s
+  d = 11, T = (13, 17, 43): r = 2, 1 entries, 24 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 1, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 0, '(d, α)_𝔓 in place of (−d, α)_𝔓': 0, '(2, α)_𝔓 in place of (−d, α)_𝔓': 1}; 0 s
+  d = 11, T = (13, 19, 29): r = 2, 1 entries, 24 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 1, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 0, '(d, α)_𝔓 in place of (−d, α)_𝔓': 0, '(2, α)_𝔓 in place of (−d, α)_𝔓': 0}; 0 s
+  d = 11, T = (13, 19, 41): r = 2, 1 entries, 24 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 1, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 0, '(d, α)_𝔓 in place of (−d, α)_𝔓': 0, '(2, α)_𝔓 in place of (−d, α)_𝔓': 0}; 0 s
+  d = 11, T = (13, 29, 41): r = 2, 1 entries, 24 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 1, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 0, '(d, α)_𝔓 in place of (−d, α)_𝔓': 0, '(2, α)_𝔓 in place of (−d, α)_𝔓': 1}; 0 s
+  d = 11, T = (17, 19, 41): r = 2, 1 entries, 24 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 1, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 0, '(d, α)_𝔓 in place of (−d, α)_𝔓': 0, '(2, α)_𝔓 in place of (−d, α)_𝔓': 0}; 0 s
+  d = 11, T = (17, 29, 41): r = 2, 1 entries, 22 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 1, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 0, '(d, α)_𝔓 in place of (−d, α)_𝔓': 0, '(2, α)_𝔓 in place of (−d, α)_𝔓': 1}; 0 s
+  d = 11, T = (17, 29, 43): r = 2, 1 entries, 24 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 1, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 0, '(d, α)_𝔓 in place of (−d, α)_𝔓': 0, '(2, α)_𝔓 in place of (−d, α)_𝔓': 0}; 0 s
+  d = 11, T = (17, 41, 43): r = 2, 1 entries, 24 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 1, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 0, '(d, α)_𝔓 in place of (−d, α)_𝔓': 0, '(2, α)_𝔓 in place of (−d, α)_𝔓': 1}; 0 s
+  d = 11, T = (19, 29, 41): r = 2, 1 entries, 24 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 1, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 1, '(d, α)_𝔓 in place of (−d, α)_𝔓': 1, '(2, α)_𝔓 in place of (−d, α)_𝔓': 1}; 0 s
+  d = 11, T = (19, 41, 43): r = 2, 1 entries, 24 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 1, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 1, '(d, α)_𝔓 in place of (−d, α)_𝔓': 1, '(2, α)_𝔓 in place of (−d, α)_𝔓': 0}; 0 s
+  d = 11, T = (29, 41, 43): r = 2, 1 entries, 24 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 1, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 1, '(d, α)_𝔓 in place of (−d, α)_𝔓': 1, '(2, α)_𝔓 in place of (−d, α)_𝔓': 0}; 0 s
+  d = 11, T = (13, 73, 127): r = 4, 6 entries, 65 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 6, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 3, '(d, α)_𝔓 in place of (−d, α)_𝔓': 3, '(2, α)_𝔓 in place of (−d, α)_𝔓': 3}; 2 s
+  d = 11, T = (19, 41, 193): r = 4, 6 entries, 72 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 6, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 4, '(d, α)_𝔓 in place of (−d, α)_𝔓': 4, '(2, α)_𝔓 in place of (−d, α)_𝔓': 2}; 2 s
+  d = 11, T = (13, 73, 167): r = 4, 6 entries, 70 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 6, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 2, '(d, α)_𝔓 in place of (−d, α)_𝔓': 2, '(2, α)_𝔓 in place of (−d, α)_𝔓': 2}; 2 s
+d = 11: 20 sets, 35 entries, 613 twists, failures 0, ellrank(F) fallbacks 0, b_2 = 1 at 0; controls fail at {'b_2 + 1': 35, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 14, '(d, α)_𝔓 in place of (−d, α)_𝔓': 14, '(2, α)_𝔓 in place of (−d, α)_𝔓': 13}; 18 s
+d = 19: local: 2 totally ramified in L, −d ≡ 5 mod 8; at 200 random x: (−d, x)_{L_w} = (−1)^v(x) and = (−d, N x)_{Q_2}; controls fail at 98 and 33
+  d = 19, T = (3, 13, 29): r = 2, 1 entries, 24 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 1, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 0, '(d, α)_𝔓 in place of (−d, α)_𝔓': 0, '(2, α)_𝔓 in place of (−d, α)_𝔓': 0}; 1 s
+  d = 19, T = (3, 13, 37): r = 2, 1 entries, 24 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 1, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 0, '(d, α)_𝔓 in place of (−d, α)_𝔓': 0, '(2, α)_𝔓 in place of (−d, α)_𝔓': 0}; 0 s
+  d = 19, T = (3, 13, 53): r = 2, 1 entries, 24 twists, ellrank(F) fallbacks 0; b_2 = [v_𝔓(α) odd] = [(−d, α)_𝔓 = −1] at all, 0 with b_2 = 1; controls fail {'b_2 + 1': 1, '(−1, α)_𝔓 in place of (−d, α)_𝔓': 0, '(d, α)_𝔓 in place of (−d, α)_𝔓': 0,
