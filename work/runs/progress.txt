@@ -3,3 +3,8 @@ done k3_d11 02:43:35
 done k3_d19 02:49:39
 done k3_d43 02:53:40
 done k3_d67 03:00:37
+done k3_d163a 03:07:37
+done k3_d163b 03:12:22
+done k4_d11 03:18:24
+done k4_d19 03:23:51
+done k4_d43 03:28:38

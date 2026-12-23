@@ -16,3 +16,4 @@
 2026-12-23T02:27:56Z tame + k3_d11 done
 2026-12-23T02:35:19Z alpha*prime mutant crashed at d19/67/163 (bnfisprincipal t_COL); now alpha*p. relaunched all runs.
 2026-12-23T02:55:48Z production in progress (see work/runs/progress.txt); drafts: work/inert-262-draft-{head,body,tail}.md; tables via work/tables.py
+2026-12-23T03:12:47Z k=3 production done: 204 r=2 sets (6 with v=0), 15 r=4 sets, 108,691 twists, 0 law failures, 0 fallbacks, 0 Tracebacks. k=4 runs in progress.
