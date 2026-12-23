@@ -1,0 +1,338 @@
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 11 --first 30 --lo 200 --near 10000 --nnear 10 --nmax 300 --mmax 2000000 --workers 3 --units 2
+d = 11: 40 eligible q, n <= 300, m <= 2000000, wall 175 s
+   q   q%8  kappa b1 b2  P2 N1 N2 R2  twists  s=2  fail  |S|  t_local(s)
+   211   3     1   0  1   0  0  1  1      33   18     0    8  0.030
+   233   1     1   0  1   1  0  0  0      33   17     0   10  0.038
+   241   1     1   0  0   1  0  0  0      33   19     0   10  0.030
+   271   7     1   1  1   0  1  1  0      33   13     0   11  0.014
+   283   3     0   1  0   1  1  1  0      33   14     0    6  0.010
+   293   5     0   0  1   1  0  0  1      33   15     0   11  0.024
+   307   3     0   0  1   0  1  1  1      33   18     0   14  0.016
+   347   3     1   0  1   1  1  1  1      33   19     0    8  0.013
+   359   7     0   1  0   1  0  0  0      33   15     0   10  0.014
+   439   7     1   1  1   0  0  0  0      33   15     0   10  0.015
+   457   1     0   1  0   1  1  1  1      33   17     0   10  0.012
+   461   5     1   1  1   1  1  1  0      33   18     0    7  0.024
+   479   7     0   0  0   0  0  1  0      33   21     0   10  0.012
+   491   3     1   1  1   1  0  0  1      33   16     0    9  0.010
+   523   3     0   0  1   1  0  1  1      33   20     0   12  0.015
+   541   5     0   1  0   1  0  0  1      33   19     0   10  0.028
+   547   3     0   0  0   0  1  0  0      33   16     0    8  0.013
+   563   3     1   0  1   1  1  1  1      33   16     0   12  0.017
+   569   1     0   0  0   1  1  0  0      33   23     0   13  0.010
+   571   3     0   0  0   0  0  1  0      33   14     0    9  0.012
+   593   1     0   1  0   1  1  1  1      33   20     0   12  0.013
+   613   5     1   0  0   1  0  0  0      33   13     0   11  0.011
+   733   5     0   0  1   1  1  1  1      33   15     0    7  0.009
+   743   7     1   0  0   1  0  1  0      33   16     0   10  0.013
+   761   1     0   0  1   1  1  0  0      33   16     0    9  0.016
+   769   1     0   1  1   1  0  0  1      33   16     0    9  0.018
+   787   3     0   0  1   1  1  0  1      33   16     0   10  0.018
+   809   1     1   1  0   1  1  0  1      33   15     0   10  0.016
+   827   3     0   0  0   0  0  1  0      33   17     0    8  0.013
+   857   1     1   1  1   1  1  0  1      33   23     0    7  0.019
+ 10039   7     1   1  1   0  1  1  0      17    9     0    8  0.019
+ 10067   3     1   1  0   0  0  0  0      17   14     0    4  0.012
+ 10133   5     1   0  1   1  0  1  1      15    8     0    7  0.016
+ 10141   5     1   0  0   1  1  1  0      15    9     0    7  0.016
+ 10163   3     0   0  1   1  1  0  1      17    6     0    4  0.011
+ 10193   1     1   1  1   1  0  1  1      15    7     0    7  0.016
+ 10247   7     1   0  0   0  0  0  0      17    6     0   10  0.011
+ 10271   7     0   0  0   1  1  1  0      17    9     0    9  0.010
+ 10313   1     1   0  0   1  0  0  0      15    4     0   10  0.014
+ 10457   1     0   0  0   1  0  1  0      15    5     0    8  0.012
+  twists 1150; failures of the law 0; r2 + s = 2 at 1150; s = 2 at 587; ellrank direct call (PARI bug) at 0; stack overflow retried after allocatemem at 0
+  prediction from local data: mean 0.016 s, max 0.038 s per q; ellrank: mean 0.370 s, max 26.746 s per twist
+  controls, failures of the twists: alpha in place of alpha* 404 (27 q with S(alpha) != S(alpha*)); 1 - kappa 1150; kappa and S of the next q 576
+  other generators g_0 * eps (eps totally positive unit, other eta_0 or W_a W_b, other beta; 80 generators, 80 different from g, 77 with some of b_1, b_2, N_3@1, N_3@2, R_2 different): kappa and S_q unchanged at 80 of 80
+  q with undecided alignment (P_E mod q a 2-torsion point, q = 3 mod 4): 0
+wall 176 s total
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 19 --first 30 --lo 200 --near 10000 --nnear 10 --nmax 300 --mmax 2000000 --workers 3 --units 2
+d = 19: 40 eligible q, n <= 300, m <= 2000000, wall 150 s
+   q   q%8  kappa b1 b2  P2 N1 N2 R2  twists  s=2  fail  |S|  t_local(s)
+   227   3     1   0  0   1  0  1  0      30   19     0    8  0.011
+   257   1     0   0  0   1  1  0  0      30   18     0   13  0.009
+   269   5     0   1  0   1  1  1  1      30   14     0    8  0.012
+   293   5     1   1  0   1  0  1  1      30   16     0   10  0.008
+   307   3     0   0  0   0  1  0  0      30   14     0    8  0.009
+   331   3     1   0  0   1  1  0  0      30   12     0   13  0.008
+   337   1     1   1  0   1  1  0  1      30   11     0   13  0.009
+   373   5     1   0  0   1  1  1  0      30   15     0   10  0.012
+   383   7     0   1  0   0  0  1  0      30   12     0    9  0.008
+   401   1     0   1  0   1  0  0  1      30   12     0    7  0.008
+   409   1     1   0  0   1  1  1  0      30   14     0   11  0.008
+   421   5     1   1  0   1  0  1  1      30   21     0    6  0.008
+   431   7     1   1  0   0  0  0  0      30   16     0    9  0.009
+   449   1     1   0  0   1  0  0  0      30   16     0   13  0.008
+   509   5     0   1  0   1  0  0  1      30   12     0    7  0.015
+   521   1     0   1  0   1  1  1  1      30   17     0   13  0.009
+   547   3     1   1  0   1  0  1  0      30   17     0   12  0.009
+   569   1     1   0  0   1  0  0  0      30   20     0    9  0.008
+   599   7     0   1  0   1  1  1  0      30   14     0    9  0.010
+   607   7     0   0  0   1  0  0  0      30   17     0   13  0.009
+   641   1     1   0  0   1  0  0  0      30   14     0   11  0.009
+   661   5     0   1  0   1  0  0  1      30   20     0   14  0.010
+   683   3     1   0  0   1  0  1  0      30   19     0    7  0.008
+   743   7     1   1  0   0  1  1  0      30   14     0   13  0.008
+   751   7     1   0  0   1  1  0  0      30   14     0   10  0.008
+   787   3     1   1  0   0  1  1  0      30   14     0   13  0.008
+   797   5     0   0  0   1  1  0  0      30   18     0   14  0.009
+   811   3     0   1  0   1  0  0  0      30   13     0    8  0.009
+   827   3     1   0  0   1  1  0  0      30   18     0    8  0.008
+   829   5     1   0  0   1  0  0  0      30   15     0   10  0.009
+ 10007   7     1   1  0   0  0  0  0      14    7     0    7  0.009
+ 10009   1     0   0  0   1  1  0  0      15    5     0    4  0.009
+ 10061   5     1   1  0   1  0  1  1      14    8     0    7  0.009
+ 10069   5     0   1  0   1  1  1  1      14    3     0    5  0.008
+ 10091   3     0   0  0   1  0  0  0      14    5     0    5  0.010
+ 10099   3     0   1  0   1  0  0  0      14    8     0    7  0.009
+ 10103   7     1   1  0   1  1  0  0      14    7     0    5  0.010
+ 10111   7     1   1  0   0  0  0  0      14    4     0    7  0.010
+ 10177   1     1   1  0   1  1  0  1      14    7     0    8  0.009
+ 10243   3     0   1  0   0  0  1  0      14    9     0    8  0.009
+  twists 1041; failures of the law 0; r2 + s = 2 at 1041; s = 2 at 529; ellrank direct call (PARI bug) at 0; stack overflow retried after allocatemem at 2
+  prediction from local data: mean 0.009 s, max 0.015 s per q; ellrank: mean 0.335 s, max 33.870 s per twist
+  controls, failures of the twists: alpha in place of alpha* 328 (23 q with S(alpha) != S(alpha*)); 1 - kappa 1041; kappa and S of the next q 519
+  other generators g_0 * eps (eps totally positive unit, other eta_0 or W_a W_b, other beta; 80 generators, 73 different from g, 48 with some of b_1, b_2, N_3@1, N_3@2, R_2 different): kappa and S_q unchanged at 80 of 80
+  q with undecided alignment (P_E mod q a 2-torsion point, q = 3 mod 4): 0
+wall 151 s total
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 43 --first 30 --lo 200 --near 10000 --nnear 10 --nmax 300 --mmax 2000000 --workers 3 --units 2
+d = 43: 40 eligible q, n <= 300, m <= 2000000, wall 181 s
+   q   q%8  kappa b1 b2  P2 N1 N2 R2  twists  s=2  fail  |S|  t_local(s)
+   211   3     1   1  0   1  0  1  0      29   13     0   12  0.032
+   227   3     0   0  1   0  0  0  1      29   15     0   13  0.031
+   233   1     1   1  1   1  0  1  1      29   12     0   15  0.033
+   241   1     0   0  0   1  1  0  0      29   15     0   12  0.018
+   263   7     0   1  0   1  1  1  0      29   14     0   11  0.016
+   373   5     1   1  1   1  1  1  0      29   16     0   10  0.025
+   383   7     0   1  1   0  1  0  0      29   15     0   11  0.016
+   389   5     0   0  0   1  0  1  0      29   15     0   12  0.020
+   421   5     0   0  1   1  1  1  1      29   15     0   12  0.016
+   467   3     0   0  1   0  0  0  1      29   15     0   12  0.009
+   503   7     1   1  0   0  1  1  0      29   10     0   16  0.013
+   587   3     0   1  0   1  0  0  0      29   18     0   16  0.012
+   601   1     1   0  0   1  1  1  0      29   11     0   14  0.011
+   607   7     1   0  0   1  1  0  0      29   11     0   14  0.014
+   631   7     1   1  1   0  0  0  0      29   14     0   12  0.015
+   647   7     1   1  0   1  0  1  0      29   14     0   13  0.010
+   653   5     0   1  0   1  1  1  1      29   11     0    9  0.021
+   677   5     0   1  0   1  1  1  1      29   13     0   11  0.012
+   727   7     1   0  1   0  1  1  0      29   15     0   11  0.014
+   733   5     0   0  0   1  1  0  0      29   16     0   13  0.011
+   739   3     1   1  1   0  0  1  1      29   14     0   13  0.015
+   743   7     1   1  1   0  1  1  0      29   19     0    8  0.008
+   757   5     1   1  0   1  0  1  1      29   16     0   10  0.018
+   761   1     0   1  0   1  1  1  1      29   12     0    8  0.013
+   829   5     1   1  1   1  0  0  0      29   15     0   11  0.016
+   859   3     0   0  0   1  1  1  0      29   11     0   11  0.010
+   863   7     0   0  0   1  0  0  0      29   11     0    8  0.009
+   887   7     0   0  1   1  1  1  0      29   14     0   11  0.014
+   929   1     1   1  0   1  0  1  1      29   14     0   13  0.012
+  1009   1     1   1  1   1  0  1  1      29   12     0   14  0.016
+ 10037   5     0   0  0   1  1  0  0      15    5     0    5  0.015
+ 10039   7     0   0  1   1  0  0  0      12    8     0    9  0.009
+ 10099   3     1   1  1   1  0  0  1      12    9     0    6  0.014
+ 10139   3     1   0  1   1  0  0  1      12    7     0    7  0.014
+ 10177   1     1   0  1   1  1  1  0      15    9     0    8  0.014
+ 10181   5     1   1  0   1  1  0  1      15    9     0    6  0.019
+ 10223   7     0   1  1   1  1  1  0      12    7     0   11  0.011
+ 10253   5     0   1  1   1  0  1  0      15    6     0    9  0.016
+ 10267   3     0   0  1   0  0  0  1      12    7     0   11  0.015
+ 10271   7     1   0  1   0  1  1  0      12    8     0    6  0.014
+  twists 1002; failures of the law 0; r2 + s = 2 at 1002; s = 2 at 491; ellrank direct call (PARI bug) at 0; stack overflow retried after allocatemem at 2
+  prediction from local data: mean 0.016 s, max 0.033 s per q; ellrank: mean 0.399 s, max 31.605 s per twist
+  controls, failures of the twists: alpha in place of alpha* 406 (32 q with S(alpha) != S(alpha*)); 1 - kappa 1002; kappa and S of the next q 494
+  other generators g_0 * eps (eps totally positive unit, other eta_0 or W_a W_b, other beta; 80 generators, 80 different from g, 71 with some of b_1, b_2, N_3@1, N_3@2, R_2 different): kappa and S_q unchanged at 80 of 80
+  q with undecided alignment (P_E mod q a 2-torsion point, q = 3 mod 4): 0
+wall 182 s total
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 67 --first 30 --lo 200 --near 10000 --nnear 10 --nmax 300 --mmax 2000000 --workers 3 --units 2
+d = 67: 40 eligible q, n <= 300, m <= 2000000, wall 136 s
+   q   q%8  kappa b1 b2  P2 N1 N2 R2  twists  s=2  fail  |S|  t_local(s)
+   229   5     0   1  0   1  1  1  1      25   11     0   11  0.045
+   239   7     0   0  0   1  0  0  0      25   13     0   13  0.037
+   271   7     0   1  0   1  1  1  0      25   12     0   12  0.039
+   313   1     0   0  1   1  1  0  0      25   11     0   11  0.014
+   353   1     0   1  0   1  1  1  1      25    8     0    8  0.014
+   367   7     0   1  1   0  1  0  0      25    8     0    8  0.014
+   373   5     0   0  1   1  0  0  1      25   14     0   14  0.015
+   383   7     0   0  1   0  1  0  0      25   13     0   13  0.016
+   401   1     1   1  0   1  0  1  1      25   12     0   13  0.018
+   409   1     0   0  0   1  0  1  0      25   13     0   13  0.014
+   463   7     1   1  1   0  0  0  0      25   10     0   15  0.014
+   499   3     1   0  0   1  1  0  0      25   14     0   11  0.006
+   521   1     1   0  1   1  0  0  0      25   18     0    7  0.017
+   563   3     0   1  1   0  0  0  1      25   18     0   18  0.019
+   577   1     1   0  0   1  1  1  0      25   14     0   11  0.011
+   587   3     0   0  1   1  1  0  1      25   14     0   14  0.018
+   599   7     1   0  1   1  1  0  0      25    9     0   16  0.013
+   641   1     1   0  1   1  1  1  0      25    7     0   18  0.013
+   677   5     0   1  1   1  0  1  0      25   13     0   13  0.020
+   701   5     1   0  1   1  1  0  1      25   13     0   12  0.019
+   733   5     0   0  1   1  1  1  1      25   11     0   11  0.027
+   739   3     1   0  0   1  0  1  0      25   13     0   12  0.006
+   757   5     1   0  0   1  0  0  0      25   15     0   10  0.015
+   787   3     1   1  1   0  0  1  1      25   15     0   10  0.010
+   883   3     1   1  0   1  1  0  0      25   11     0   14  0.014
+   919   7     1   0  0   0  1  1  0      25    9     0   16  0.017
+   941   5     0   1  1   1  0  1  0      25    9     0    9  0.017
+   983   7     0   0  1   0  1  0  0      25   19     0   19  0.013
+   991   7     0   0  1   1  1  1  0      25   11     0   11  0.014
+  1039   7     1   1  1   0  0  0  0      25   10     0   15  0.018
+ 10061   5     1   0  1   1  0  1  1      12    9     0    4  0.018
+ 10103   7     1   1  1   1  1  0  0      14    4     0   12  0.017
+ 10169   1     1   0  1   1  1  1  0      12    7     0    8  0.016
+ 10247   7     0   0  1   1  0  0  0      14    4     0    5  0.018
+ 10321   1     1   1  1   1  1  0  1      12    5     0    7  0.019
+ 10369   1     0   1  0   1  0  0  1      12    5     0    8  0.023
+ 10427   3     1   1  1   1  1  1  1      13    6     0   11  0.036
+ 10433   1     0   1  0   1  0  0  1      12    8     0   10  0.013
+ 10531   3     0   1  1   0  1  1  1      13   11     0   14  0.018
+ 10589   5     0   1  0   1  0  0  1      12    4     0    8  0.018
+  twists 876; failures of the law 0; r2 + s = 2 at 876; s = 2 at 431; ellrank direct call (PARI bug) at 0; stack overflow retried after allocatemem at 3
+  prediction from local data: mean 0.018 s, max 0.045 s per q; ellrank: mean 0.410 s, max 34.424 s per twist
+  controls, failures of the twists: alpha in place of alpha* 349 (33 q with S(alpha) != S(alpha*)); 1 - kappa 876; kappa and S of the next q 453
+  other generators g_0 * eps (eps totally positive unit, other eta_0 or W_a W_b, other beta; 80 generators, 80 different from g, 74 with some of b_1, b_2, N_3@1, N_3@2, R_2 different): kappa and S_q unchanged at 80 of 80
+  q with undecided alignment (P_E mod q a 2-torsion point, q = 3 mod 4): 0
+wall 136 s total
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 163 --first 30 --lo 200 --near 10000 --nnear 10 --nmax 300 --mmax 2000000 --workers 3 --units 2
+d = 163: 40 eligible q, n <= 300, m <= 2000000, wall 90 s
+   q   q%8  kappa b1 b2  P2 N1 N2 R2  twists  s=2  fail  |S|  t_local(s)
+   229   5     1   0  0   1  0  0  0      17    8     0    9  0.035
+   233   1     0   0  0   1  1  0  0      17    8     0    8  0.019
+   241   1     1   0  1   1  0  0  0      17    9     0    8  0.021
+   257   1     1   0  1   1  1  1  0      17    8     0    9  0.012
+   271   7     0   1  0   1  1  1  0      17   11     0   11  0.013
+   283   3     1   1  1   0  1  0  1      17    9     0    8  0.012
+   293   5     1   1  0   1  0  1  1      17   10     0    7  0.028
+   337   1     1   0  0   1  0  0  0      17   11     0    6  0.013
+   463   7     0   1  1   0  0  1  0      17    9     0    9  0.015
+   467   3     0   1  0   1  1  1  0      17    8     0    8  0.011
+   491   3     1   1  0   1  0  1  0      17    5     0   12  0.012
+   509   5     0   0  1   1  1  1  1      17    4     0    4  0.030
+   521   1     0   1  0   1  0  0  1      17    8     0    8  0.012
+   557   5     0   1  0   1  1  1  1      17    6     0    6  0.012
+   601   1     0   1  1   1  0  0  1      17    8     0    8  0.012
+   613   5     1   1  0   1  0  1  1      17    6     0   11  0.011
+   617   1     1   0  0   1  0  0  0      17    9     0    8  0.016
+   619   3     0   1  0   1  0  0  0      17    8     0    8  0.013
+   683   3     1   1  0   0  1  1  0      17    8     0    9  0.011
+   751   7     0   0  0   0  1  0  0      17    9     0    9  0.012
+   757   5     1   1  0   1  1  0  1      17    6     0   11  0.012
+   761   1     0   0  1   1  0  1  0      17    4     0    4  0.013
+   769   1     0   1  0   1  1  1  1      17   10     0   10  0.010
+   811   3     0   0  0   0  1  0  0      17   10     0   10  0.012
+   823   7     1   0  1   0  0  0  0      17   10     0    7  0.013
+   827   3     1   1  1   1  0  0  1      17   11     0    6  0.012
+   857   1     1   0  0   1  1  1  0      17    5     0   12  0.011
+   859   3     0   0  1   0  0  0  1      17    8     0    8  0.012
+   907   3     1   1  1   0  1  0  1      17    8     0    9  0.013
+   929   1     0   1  1   1  1  1  1      17    6     0    6  0.013
+ 10037   5     1   1  0   1  0  1  1       8    6     0    4  0.013
+ 10067   3     0   0  1   1  1  0  1      10    4     0    6  0.013
+ 10091   3     0   0  0   0  1  0  0      10    7     0    8  0.011
+ 10111   7     1   1  1   1  0  1  0      10    7     0    3  0.012
+ 10169   1     1   0  1   1  0  0  0       8    6     0    6  0.012
+ 10181   5     0   0  0   1  1  0  0       8    6     0    7  0.013
+ 10211   3     1   1  1   1  1  1  1       9    4     0    5  0.013
+ 10243   3     0   1  1   1  0  1  1       9    3     0    7  0.011
+ 10271   7     0   0  0   1  0  0  0       9    3     0    6  0.023
+ 10289   1     1   0  1   1  1  1  0       8    6     0    3  0.012
+  twists 599; failures of the law 0; r2 + s = 2 at 599; s = 2 at 292; ellrank direct call (PARI bug) at 0; stack overflow retried after allocatemem at 0
+  prediction from local data: mean 0.014 s, max 0.035 s per q; ellrank: mean 0.425 s, max 28.343 s per twist
+  controls, failures of the twists: alpha in place of alpha* 214 (30 q with S(alpha) != S(alpha*)); 1 - kappa 599; kappa and S of the next q 306
+  other generators g_0 * eps (eps totally positive unit, other eta_0 or W_a W_b, other beta; 80 generators, 80 different from g, 70 with some of b_1, b_2, N_3@1, N_3@2, R_2 different): kappa and S_q unchanged at 80 of 80
+  q with undecided alignment (P_E mod q a 2-torsion point, q = 3 mod 4): 0
+wall 92 s total
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 11 --first 20 --lo 2 --qmax 200 --nnear 0 --nmax 1000000 --mmax 500000 --workers 3 --units 1
+d = 11: 9 eligible q, n <= 1000000, m <= 500000, wall 49 s
+   q   q%8  kappa b1 b2  P2 N1 N2 R2  twists  s=2  fail  |S|  t_local(s)
+    13   5     1   1  1   1  1  1  0    1807  909     0  676  0.045
+    19   3     0   0  0   0  0  1  0    1267  656     0  517  0.034
+    29   5     0   1  1   1  1  0  0     860  433     0  335  0.046
+    41   1     1   0  0   1  0  0  0     624  318     0  247  0.014
+    61   5     1   1  0   1  0  1  1     435  224     0  165  0.021
+    73   1     1   0  1   1  1  1  0     367  161     0  158  0.014
+   127   7     1   0  0   1  1  0  0     221  105     0   87  0.016
+   167   7     0   1  0   1  0  0  0     173   88     0   79  0.011
+   193   1     0   0  0   1  0  1  0     153   77     0   66  0.012
+  twists 5907; failures of the law 0; r2 + s = 2 at 5907; s = 2 at 2971; ellrank direct call (PARI bug) at 0; stack overflow retried after allocatemem at 0
+  prediction from local data: mean 0.024 s, max 0.046 s per q; ellrank: mean 0.023 s, max 0.043 s per twist
+  controls, failures of the twists: alpha in place of alpha* 1911 (5 q with S(alpha) != S(alpha*)); 1 - kappa 5907; kappa and S of the next q 3022
+  other generators g_0 * eps (eps totally positive unit, other eta_0 or W_a W_b, other beta; 9 generators, 9 different from g, 9 with some of b_1, b_2, N_3@1, N_3@2, R_2 different): kappa and S_q unchanged at 9 of 9
+  q with undecided alignment (P_E mod q a 2-torsion point, q = 3 mod 4): 0
+wall 50 s total
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 19 --first 20 --lo 2 --qmax 200 --nnear 0 --nmax 1000000 --mmax 500000 --workers 3 --units 1
+d = 19: 9 eligible q, n <= 1000000, m <= 500000, wall 40 s
+   q   q%8  kappa b1 b2  P2 N1 N2 R2  twists  s=2  fail  |S|  t_local(s)
+    13   5     1   1  0   1  0  1  1    1652  855     0  659  0.009
+    31   7     1   1  0   0  1  1  0     742  368     0  319  0.009
+    53   5     1   0  0   1  0  0  0     448  208     0  203  0.009
+    67   3     0   0  0   1  0  0  0     355  175     0  155  0.009
+    79   7     0   0  0   0  0  1  0     306  150     0  120  0.009
+    89   1     1   0  0   1  1  1  0     280  151     0  101  0.008
+    97   1     0   1  0   1  0  0  1     258  123     0  112  0.011
+   109   5     0   0  0   1  0  1  0     241  116     0  107  0.010
+   193   1     0   0  0   1  1  0  0     136   66     0   66  0.010
+  twists 4418; failures of the law 0; r2 + s = 2 at 4418; s = 2 at 2212; ellrank direct call (PARI bug) at 0; stack overflow retried after allocatemem at 0
+  prediction from local data: mean 0.009 s, max 0.011 s per q; ellrank: mean 0.023 s, max 0.058 s per twist
+  controls, failures of the twists: alpha in place of alpha* 1668 (3 q with S(alpha) != S(alpha*)); 1 - kappa 4418; kappa and S of the next q 2212
+  other generators g_0 * eps (eps totally positive unit, other eta_0 or W_a W_b, other beta; 9 generators, 7 different from g, 3 with some of b_1, b_2, N_3@1, N_3@2, R_2 different): kappa and S_q unchanged at 9 of 9
+  q with undecided alignment (P_E mod q a 2-torsion point, q = 3 mod 4): 0
+wall 42 s total
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 43 --first 20 --lo 2 --qmax 200 --nnear 0 --nmax 1000000 --mmax 500000 --workers 3 --units 1
+d = 43: 10 eligible q, n <= 1000000, m <= 500000, wall 28 s
+   q   q%8  kappa b1 b2  P2 N1 N2 R2  twists  s=2  fail  |S|  t_local(s)
+    19   3     1   1  1   1  0  0  1     984  501     0  459  0.033
+    37   5     1   1  1   1  1  1  0     535  267     0  260  0.059
+    71   7     0   1  0   1  1  1  0     296  173     0  169  0.073
+   113   1     1   1  1   1  0  1  1     193   98     0  100  0.016
+   131   3     1   0  1   1  0  0  1     165   80     0   90  0.013
+   137   1     1   1  1   1  0  1  1     167   92     0   78  0.030
+   149   5     1   1  1   1  0  0  0     152   68     0   76  0.038
+   157   5     1   0  1   1  0  1  1     147   78     0   81  0.016
+   191   7     1   1  1   0  1  1  0     119   63     0   66  0.017
+   199   7     0   0  1   1  0  0  0     117   61     0   63  0.013
+  twists 2875; failures of the law 0; r2 + s = 2 at 2875; s = 2 at 1481; ellrank direct call (PARI bug) at 0; stack overflow retried after allocatemem at 0
+  prediction from local data: mean 0.031 s, max 0.073 s per q; ellrank: mean 0.027 s, max 0.056 s per twist
+  controls, failures of the twists: alpha in place of alpha* 1375 (10 q with S(alpha) != S(alpha*)); 1 - kappa 2875; kappa and S of the next q 1419
+  other generators g_0 * eps (eps totally positive unit, other eta_0 or W_a W_b, other beta; 10 generators, 10 different from g, 9 with some of b_1, b_2, N_3@1, N_3@2, R_2 different): kappa and S_q unchanged at 10 of 10
+  q with undecided alignment (P_E mod q a 2-torsion point, q = 3 mod 4): 1
+wall 28 s total
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 67 --first 20 --lo 2 --qmax 200 --nnear 0 --nmax 1000000 --mmax 500000 --workers 3 --units 1
+d = 67: 7 eligible q, n <= 1000000, m <= 500000, wall 41 s
+   q   q%8  kappa b1 b2  P2 N1 N2 R2  twists  s=2  fail  |S|  t_local(s)
+    11   3     1   0  0   1  0  1  0    1509  765     0  769  0.054
+    41   1     0   1  0   1  1  1  1     458  243     0  256  0.053
+    79   7     0   0  1   0  0  1  0     241  126     0  140  0.059
+    97   1     0   0  1   1  1  0  0     212  127     0  129  0.015
+   113   1     1   1  1   1  0  1  1     186   88     0  110  0.024
+   137   1     1   0  0   1  0  0  0     151   90     0   74  0.013
+   179   3     1   1  1   1  1  1  1     114   57     0   68  0.017
+  twists 2871; failures of the law 0; r2 + s = 2 at 2871; s = 2 at 1496; ellrank direct call (PARI bug) at 0; stack overflow retried after allocatemem at 0
+  prediction from local data: mean 0.033 s, max 0.059 s per q; ellrank: mean 0.027 s, max 0.062 s per twist
+  controls, failures of the twists: alpha in place of alpha* 743 (5 q with S(alpha) != S(alpha*)); 1 - kappa 2871; kappa and S of the next q 1401
+  other generators g_0 * eps (eps totally positive unit, other eta_0 or W_a W_b, other beta; 7 generators, 7 different from g, 7 with some of b_1, b_2, N_3@1, N_3@2, R_2 different): kappa and S_q unchanged at 7 of 7
+  q with undecided alignment (P_E mod q a 2-torsion point, q = 3 mod 4): 0
+wall 42 s total
+## uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 163 --first 20 --lo 2 --qmax 200 --nnear 0 --nmax 1000000 --mmax 500000 --workers 3 --units 1
+d = 163: 13 eligible q, n <= 1000000, m <= 500000, wall 78 s
+   q   q%8  kappa b1 b2  P2 N1 N2 R2  twists  s=2  fail  |S|  t_local(s)
+     5   5     0   1  1   1  0  1  0    2558 1305     0 1605  0.043
+    11   3     0   0  0   0  0  1  0    1208  591     0  791  0.022
+    23   7     1   0  1   0  0  0  0     612  309     0  408  0.028
+    67   3     1   1  1   0  0  1  1     228  121     0  153  0.015
+    79   7     0   1  1   0  0  1  0     192   84     0  123  0.010
+    89   1     1   1  1   1  1  0  1     182   91     0  130  0.015
+   103   7     1   1  0   0  1  1  0     147   71     0  107  0.019
+   107   3     0   1  0   1  0  0  0     144   65     0  107  0.013
+   127   7     1   0  0   1  1  0  0     122   60     0   94  0.012
+   139   3     0   1  0   1  1  1  0     111   55     0   90  0.018
+   149   5     1   0  0   1  0  0  0     108   57     0   79  0.031
+   157   5     0   1  1   1  0  1  0     101   49     0   69  0.052
+   181   5     0   0  0   1  0  1  0      92   49     0   73  0.017
+  twists 5805; failures of the law 0; r2 + s = 2 at 5805; s = 2 at 2907; ellrank direct call (PARI bug) at 0; stack overflow retried after allocatemem at 0
+  prediction from local data: mean 0.023 s, max 0.052 s per q; ellrank: mean 0.030 s, max 0.059 s per twist
+  controls, failures of the twists: alpha in place of alpha* 2036 (9 q with S(alpha) != S(alpha*)); 1 - kappa 5805; kappa and S of the next q 2935
+  other generators g_0 * eps (eps totally positive unit, other eta_0 or W_a W_b, other beta; 13 generators, 13 different from g, 13 with some of b_1, b_2, N_3@1, N_3@2, R_2 different): kappa and S_q unchanged at 13 of 13
+  q with undecided alignment (P_E mod q a 2-torsion point, q = 3 mod 4): 0
+wall 80 s total

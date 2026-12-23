@@ -27,3 +27,7 @@
 20:17Z done: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 43 --first 20 --lo 2 --qmax 200 --nnear 0 --nmax 1000000 --mmax 500000 --workers 3 --units 1
 20:17Z done: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 67 --first 20 --lo 2 --qmax 200 --nnear 0 --nmax 1000000 --mmax 500000 --workers 3 --units 1
 20:19Z done: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 163 --first 20 --lo 2 --qmax 200 --nnear 0 --nmax 1000000 --mmax 500000 --workers 3 --units 1
+20:22Z done: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 11 --first 0 --near 100000 --nnear 6 --nmax 12 --mmax 6000000 --workers 3 --units 2
+20:22Z done: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 19 --first 0 --near 100000 --nnear 6 --nmax 12 --mmax 6000000 --workers 3 --units 2
+- 20:25Z first 10 blocks done (0 failures; q<=200 counts match 5907/4418/2875/2871/5805). near-1e5 d=11 hit 2GB stack overflow at m>1.5M: now soft-skip + mmax 1.5e6; running work/run_rest.sh (10 blocks) appended to results
+20:31Z done: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 11 --first 0 --near 100000 --nnear 6 --nmax 12 --mmax 1500000 --workers 3 --units 2

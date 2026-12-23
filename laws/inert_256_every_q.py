@@ -214,7 +214,13 @@ def pair_run(args):
                     raise
                 pari.allocatemem(2 * 10 ** 9)
                 res["retries"] = res.get("retries", 0) + 1
-                r1, rr2, s, fb = twist_rank(pari, c["en"].E, c["er"], m)
+                try:
+                    r1, rr2, s, fb = twist_rank(pari, c["en"].E, c["er"], m)
+                except cypari2.PariError as e2:
+                    if "stack overflows" not in str(e2):
+                        raise
+                    res["nomem"] = res.get("nomem", []) + [m]
+                    continue
             res.setdefault("rank_secs", []).append((m, time.perf_counter() - t1))
             ranks[m] = (rr2, s, fb)
         res["ranks"] = ranks
@@ -261,7 +267,7 @@ def report(d, rows, a, wall, ell):
     ctl_alpha_pairs = 0
     unit_bad = unit_n = unit_g = unit_b = 0
     ell_secs = []
-    retries = 0
+    retries = nomem = 0
     t_pred = []
     print(f"d = {d}: {len(rows)} eligible q, n <= {a.nmax}, m <= {a.mmax}, wall {wall:.0f} s")
     print("   q   q%8  kappa b1 b2  P2 N1 N2 R2  twists  s=2  fail  |S|  t_local(s)")
@@ -274,7 +280,11 @@ def report(d, rows, a, wall, ell):
         for m, n in r["fam"].items():
             pairs.append((m, n, count(S, n)))
         bad = 0
+        nomem += len(r.get("nomem", []))
         for m, n, nS in pairs:
+            if ell and m in r.get("nomem", []):
+                tw -= 1
+                continue
             if ell:
                 r2, s, f = r["ranks"][m]
                 fb += f
@@ -299,13 +309,14 @@ def report(d, rows, a, wall, ell):
             unit_bad += not (u["same_S"] and u["kappa"] == r["kappa"])
             unit_g += u["g_changed"]
             unit_b += u["bits_changed"]
-        s2q = sum(1 for m in r["fam"] if ell and r["ranks"][m][1] == 2)
+        s2q = sum(1 for m in r["fam"] if ell and m in r["ranks"] and r["ranks"][m][1] == 2)
         ell_secs += [t for _, t in r.get("rank_secs", [])]
         retries += r.get("retries", 0)
         print(f"{r['q']:6d} {r['q'] % 8:3d} {r['kappa']:5d} {r['b1']:3d}{r['b2']:3d}  {r['P2']:2d} {r['N1']:2d} "
               f"{r['N2']:2d} {r['R2']:2d}  {len(pairs):6d} {s2q:4d} {bad:5d} {len(S):4d}  {r['secs']:.3f}")
     print(f"  twists {tw}; failures of the law {fails}; r2 + s = 2 at {sel}; s = 2 at {s2}; ellrank direct call "
-          f"(PARI bug) at {fb}; stack overflow retried after allocatemem at {retries}")
+          f"(PARI bug) at {fb}; stack overflow retried after allocatemem at {retries}; "
+          f"twists not computed, PARI stack of 2 GB too small: {nomem}")
     print(f"  prediction from local data: mean {np.mean(t_pred):.3f} s, max {np.max(t_pred):.3f} s per q"
           + (f"; ellrank: mean {np.mean(ell_secs):.3f} s, max {np.max(ell_secs):.3f} s per twist" if ell_secs else ""))
     print(f"  controls, failures of the twists: alpha in place of alpha* {f_alpha} ({ctl_alpha_pairs} q with S(alpha) "
