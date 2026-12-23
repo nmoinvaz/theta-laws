@@ -1,4 +1,4 @@
-"""The finite steps of the proof of (190) at d = 11, 19 and 43, in proofs/inert-190.md.
+"""The finite steps of the proof of (190) at d = 11, 19, 43 and 67, in proofs/inert-190.md.
 
 (190) at d has two parts: a combination of the weighted counts S_Q(q m) over the classes Q is a form g± of
 Kohnen's plus space of weight 3/2 and level 4d², and √(dm) L(E^(−m), 1)/Ω = c± g±(m)². The steps:
@@ -21,7 +21,7 @@ eigenspace of T(3) = a₃ and T(5) = a₅ in M_2(Γ0(2d²)), and the eigenform a
 weight 3/2 computation. Step symbols checks the plus modular symbols against mfinit at d = 11 and 19.
 
 usage: uv run --with numpy --with sympy --with cypari2 python laws/inert_190_proof.py --d 11 [--q 7]
-       [--step counts|hecke|classes|mftime|symbols|u4]
+       [--step counts|hecke|classes|mftime|symbols|u4] [--mem 14]
 """
 
 import argparse
@@ -476,7 +476,7 @@ def step_hecke_weight2(pari, d):
     t0 = time.time()
     E = pari.ellinit(CURVES[d])
     ps = HECKE_P[d]
-    if d == 43:
+    if d in (43, 67):
         full = pari.mfinit([2 * d * d, 2], 4)
         dim = int(pari.mfdim(full))
         print(f"hecke: M_{2}({2 * d * d}), Eisenstein series included, has dimension {dim}", flush=True)
@@ -677,9 +677,10 @@ def main():
     ap.add_argument("--d", type=int, default=11, choices=(11, 19, 43, 67, 163))
     ap.add_argument("--q", type=int)
     ap.add_argument("--step", choices=("counts", "hecke", "classes", "mftime", "symbols", "u4"))
+    ap.add_argument("--mem", type=float, default=4, help="PARI stack in GB; 14 for the weight 2 step at d = 67")
     a = ap.parse_args()
     pari = cypari2.Pari()
-    pari.allocatemem(4 * 10 ** 9)
+    pari.allocatemem(int(a.mem * 10 ** 9))
     pari.set_real_precision(60)
     if a.step == "mftime":
         step_mftime(pari, (11, 19, 23))

@@ -11,11 +11,16 @@ counts: d = 67, auxiliary prime q = 7, L(E^(−7), 1) = 0.389506
     coefficients ['1', '-1', '-3/2', '1', '-1/2', '1/2', '-3/2', '1/2', '-1/2', '1', '-1/2', '1/2', '-1', '-3/2', '-3/2', '1/2', '1', '-1', '-1/2', '-3/2', '1', '1', '1', '-1', '-1/2', '1/2', '-1', '-1/2', '-1/2', '-3/2', '1', '-1/2', '-1', '1', '-1/2', '-1', '3/2', '-1', '1', '-3/2', '-1/2', '-1/2', '1/2', '-1', '-1', '-1/2', '1/2', '-3/2', '1', '-1', '1', '3/2', '-1/2', '-3/2', '1', '1/2', '-1', '-3/2', '-1/2', '-3/2', '-1', '-1/2', '-3/2', '1', '1/2', '1/2', '-1/2', '-1', '1/2', '-3/2', '-1/2', '3/2', '1/2', '-1/2', '1', '1', '-1', '1/2', '-1', '1/2', '1/2', '1/2', '1', '-3/2', '1']
     consequence of the level 4d², where T(7²) is an operator: g(49n) + (−n/7) g(n) + 7 g(n/49) = a₇ g(n) at every n ≤ 1743: True
   [counts: 755 s, peak memory 4382 MB]
+hecke: M_2(8978), Eisenstein series included, has dimension 1207
+  T(p) = a_p(E) at p in [3]: dimension 2; with a_p + 2: dimension 2
+  T(p) = a_p(E) at p in [3, 5]: dimension 2; with a_p + 2: dimension 0
+  f(z) and f(2z) lie in that part, to m = 1708, past the Sturm bound of Γ0(8978): rank 2, so it is their span, on which T(p) = a_p(E) at every p ∤ 134
+  [weight 2 by mfinit: 19405 s, peak memory 8766 MB]
   plus modular symbols of Γ0(8978), dimension 1141: common eigenspace T(p) = a_p(E) at p in [3, 5]: dimension at most 2; with a_p + 2: at most 0
   E_2(Γ0(8978)) has dimension 135, the number of cusps less 1, and T(3) is invertible on it, as a₃ = 0; control, T(3) − 4 is singular: True. So M_2 = S_2 ⊕ E_2 has the same eigenspace as S_2
-  [weight 2 by modular symbols: 65 s, peak memory 4382 MB]
+  [weight 2 by modular symbols: 30 s, peak memory 8766 MB]
   S_3/2(17956) is not computed (step mftime). By inert_190_level.py, G± lie in S_3/2(Γ0(17956)); with T(9) = a₃ and T(25) = a₅ on G± (step counts) and the eigenspace above, the eigenform argument of proofs/inert-190.md puts G± in Waldspurger's space
-  [hecke, weight 2: 65 s, peak memory 4382 MB]
+  [hecke, weight 2: 19435 s, peak memory 8766 MB]
 classes: ω₂/ω₁ − (d − √−d)/(2d) = 0.0e+00; L(E^(D), 1) √|D| / (s(D) Im ω₂) = {2.0}
   class (('4n', 1), -1): m = 4, √(dm) L/Ω = 2, g(m) = 1, constant 2
   class (('4n', 1), 1): m = 164, √(dm) L/Ω = 64, g(m) = 4, constant 4

@@ -193,7 +193,7 @@ For $`4 \mid m`$, with the Jacobi side settled at $`d = 11`$ and 19, what is mis
 - [GKZ] Theorem C (p. 503), the extension of p. 558, the definitions and formula (3) of p. 541–542 and the existence and uniqueness of $`\phi_f`$ (p. 500). [SZ] p. 119 (5) and p. 120 Theorem 5. Read from the journal scans, as above.
 - The transformation of $`\theta_\mu(\tau, z)`$ (Poisson summation, step `char` checks it numerically) and of $`\vartheta`$ (proved above, checked), and $`v_\theta^4 = 1`$ from the formula of [inert-190.md](inert-190.md).
 - PARI at $`d = 11`$ and 19: `mfinit([4d^2, 3/2], 1)` and its Hecke matrices; `ellrootno`, `ellanalyticrank` ($`L'(E, 1) \ne 0`$ is numerical), `elltors`, `ellsaturation` for $`P`$, which is a generator of $`E(\mathbb Q)`$ as PARI's saturation of the Heegner point.
-- At $`d = 43`$ and 67, the proof of (190) in [inert-190.md](inert-190.md), including Waldspurger's Corollaire 2 as stated there (not read here) and, at 67, the identification of PARI's plus modular symbols.
+- At $`d = 43`$ and 67, the proof of (190) in [inert-190.md](inert-190.md), including Waldspurger's Corollaire 2 as stated there (not read here).
 - The data of section 4: the integer $`n(m_0)`$, and $`s_3 = s_7`$ at $`d = 43`$ and 67.
 
 ## Files

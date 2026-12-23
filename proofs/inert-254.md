@@ -1,8 +1,8 @@
-# Proof: Ш of the imaginary twists where 2 is inert, law (254) at d = 11, 19 and 43
+# Proof: Ш of the imaginary twists where 2 is inert, law (254) at d = 11, 19, 43 and 67
 
 The statement is on [inert-2.md](../docs/inert-2.md), and the notation is on [notation.md](../docs/notation.md). The finite checks are in [inert_sha.py](../laws/inert_sha.py), output in [inert_sha.txt](../results/inert_sha.txt).
 
-Let $`d = 11`$, 19 or 43, $`K = \mathbb Q(\sqrt{-d})`$, $`E`$ the curve $`[0, -1, 1, -7, 10]`$ at $`d = 11`$, $`[0, 0, 1, -38, 90]`$ at 19 and $`[0, 0, 1, -860, 9707]`$ at 43, with CM by $`\mathcal O_K`$, and $`\Omega`$ its real period. Let $`-m`$ be a fundamental discriminant with $`d \nmid m`$, $`E' = E^{(-m)}`$ in its minimal model, and $`\Omega(E')`$ its real period. Let $`I(m)`$ be the number of odd primes of $`m`$ inert in $`K`$, plus 1 if $`8 \mid m`$, and $`s(m)`$ the number of primes of $`m`$ split in $`K`$ with $`a_p(E)`$ even. The claim: if $`L(E', 1) \ne 0`$, then
+Let $`d = 11`$, 19, 43 or 67, $`K = \mathbb Q(\sqrt{-d})`$, $`E`$ the curve $`[0, -1, 1, -7, 10]`$ at $`d = 11`$, $`[0, 0, 1, -38, 90]`$ at 19, $`[0, 0, 1, -860, 9707]`$ at 43 and $`[0, 0, 1, -7370, 243528]`$ at 67, with CM by $`\mathcal O_K`$, and $`\Omega`$ its real period. Let $`-m`$ be a fundamental discriminant with $`d \nmid m`$, $`E' = E^{(-m)}`$ in its minimal model, and $`\Omega(E')`$ its real period. Let $`I(m)`$ be the number of odd primes of $`m`$ inert in $`K`$, plus 1 if $`8 \mid m`$, and $`s(m)`$ the number of primes of $`m`$ split in $`K`$ with $`a_p(E)`$ even. The claim: if $`L(E', 1) \ne 0`$, then
 
 ```math
 \frac{\sqrt{dm}\, L(E', 1)}{\Omega} = 2^{1 + I(m) + 2s(m)}\, \#Ш(E'), \qquad \#Ш(E') = \Bigl(\frac{g_\pm(m)}{2^{\lfloor I(m)/2 \rfloor + s(m)}}\Bigr)^2
@@ -48,11 +48,11 @@ $`(-m/d) = 1`$ exactly when $`I(m)`$ is odd. By reciprocity $`(-d/p) = (p/d)`$ a
 
 ## Step 6: the law
 
-By Steps 1–4, $`\sqrt{dm}\, L(E', 1)/\Omega = R(m) \cdot \#Ш \cdot 1 \cdot 2 \cdot 2^{I(m) - [8 \mid m]}\, 4^{s(m)} = 2^{1 + I(m) + 2s(m)}\, \#Ш`$. By (190), proved at $`d = 11`$ and 19 on [inert-190.md](inert-190.md), the left side is $`4 g_+(m)^2`$ where $`(-m/d) = 1`$, and $`I(m)`$ is then odd by Step 5, so $`\#Ш = (g_+(m)/2^{(I(m) - 1)/2 + s(m)})^2`$. It is $`2 g_-(m)^2`$ where $`(-m/d) = -1`$, with $`I(m)`$ even, so $`\#Ш = (g_-(m)/2^{I(m)/2 + s(m)})^2`$. This proves (254) at $`d = 11`$ and 19. At $`d = 43`$, (190) is proved on [inert-190.md](inert-190.md) with $`c_+ = 4`$ and $`c_- = 8`$, so the left side is $`4 g_+(m)^2`$ or $`8 g_-(m)^2`$ and $`\#Ш = c_\pm\, g_\pm(m)^2 / 2^{1 + I(m) + 2s(m)}`$, which is (254) at 43.
+By Steps 1–4, $`\sqrt{dm}\, L(E', 1)/\Omega = R(m) \cdot \#Ш \cdot 1 \cdot 2 \cdot 2^{I(m) - [8 \mid m]}\, 4^{s(m)} = 2^{1 + I(m) + 2s(m)}\, \#Ш`$. By (190), proved at $`d = 11`$, 19 and 67 on [inert-190.md](inert-190.md) with $`(c_+, c_-) = (4, 2)`$, the left side is $`4 g_+(m)^2`$ where $`(-m/d) = 1`$, and $`I(m)`$ is then odd by Step 5, so $`\#Ш = (g_+(m)/2^{(I(m) - 1)/2 + s(m)})^2`$. It is $`2 g_-(m)^2`$ where $`(-m/d) = -1`$, with $`I(m)`$ even, so $`\#Ш = (g_-(m)/2^{I(m)/2 + s(m)})^2`$. This proves (254) at $`d = 11`$, 19 and 67. At $`d = 43`$, (190) is proved on [inert-190.md](inert-190.md) with $`c_+ = 4`$ and $`c_- = 8`$, so the left side is $`4 g_+(m)^2`$ or $`8 g_-(m)^2`$ and $`\#Ш = c_\pm\, g_\pm(m)^2 / 2^{1 + I(m) + 2s(m)}`$, which is (254) at 43.
 
 ## What the proof rests on
 
 - The BSD formula of Burungale and Flach over $`\mathbb Q`$ and Tate's algorithm, both published.
-- (190) at $`d = 11`$, 19 and 43.
+- (190) at $`d = 11`$, 19, 43 and 67.
 - PARI's minimal models, periods, Tamagawa numbers and torsion at one $`m`$ in each of the 16 classes, and the absence of rational 2-torsion on $`E`$.
 - Steps 5 and 6 in core Lean, with the BSD formula, the torsion, the Tamagawa numbers, the terms at 2 and $`d`$ and (190) as named hypotheses ([Inert254.lean](../lean/ThetaLaws/Ternary/Inert254.lean)): $`\prod_{p \mid m \text{ odd}} c_p = 2^{\#\text{inert}}\, 4^{s}`$, $`\sqrt{dm}\, L(E', 1)/\Omega = 2^{1 + I + 2s}\, \#Ш`$, the parity step ($`(-m/d) = 1`$ exactly when $`I(m)`$ is odd, from the multiplicativity of $`(\cdot/d)`$, $`(-1/d) = (2/d) = -1`$ and reciprocity at the primes of $`m`$), $`2^{1 + I + 2s}\, \#Ш = c_\pm\, g_\pm(m)^2`$, and, for $`c_+ = 4`$ and $`c_- = 2`$, $`g_\pm(m) = 2^{\lfloor I/2 \rfloor + s} h`$ with $`\#Ш = h^2`$. At $`d = 43`$ only the form with $`c_\pm`$ is stated. The hypotheses hold together at $`d = 11`$, $`m = 3`$ and $`m = 7896`$.
