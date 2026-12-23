@@ -1,0 +1,33 @@
+ℹ [2/3] Built ThetaLaws.Congruences.GaussHensel (3.0s)
+info: ThetaLaws/Congruences/GaussHensel.lean:248:0: 'ThetaLaws.Congruences.GaussHensel.hensel_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/Congruences/GaussHensel.lean:249:0: 'ThetaLaws.Congruences.GaussHensel.hensel_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/Congruences/GaussHensel.lean:250:0: 'ThetaLaws.Congruences.GaussHensel.hensel_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/Congruences/GaussHensel.lean:251:0: 'ThetaLaws.Congruences.GaussHensel.odd_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/Congruences/GaussHensel.lean:252:0: 'ThetaLaws.Congruences.GaussHensel.exists_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/Congruences/GaussHensel.lean:253:0: 'ThetaLaws.Congruences.GaussHensel.mutant_eight' depends on axioms: [propext]
+info: ThetaLaws/Congruences/GaussHensel.lean:254:0: 'ThetaLaws.Congruences.GaussHensel.mutant_step_no_g' does not depend on any axioms
+ℹ [3/3] Built ThetaLaws.PsiClasses (7.6s)
+info: ThetaLaws/PsiClasses.lean:434:0: 'ThetaLaws.PsiClasses.sqrt_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/PsiClasses.lean:435:0: 'ThetaLaws.PsiClasses.isSq_of_mod8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/PsiClasses.lean:436:0: 'ThetaLaws.PsiClasses.int_isSq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/PsiClasses.lean:437:0: 'ThetaLaws.PsiClasses.int_class_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/PsiClasses.lean:438:0: 'ThetaLaws.PsiClasses.zReps_inequiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/PsiClasses.lean:439:0: 'ThetaLaws.PsiClasses.zReps_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/PsiClasses.lean:440:0: 'ThetaLaws.PsiClasses.v7Reps_inequiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/PsiClasses.lean:441:0: 'ThetaLaws.PsiClasses.v7Reps_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/PsiClasses.lean:442:0: 'ThetaLaws.PsiClasses.v7Reps_length' does not depend on any axioms
+info: ThetaLaws/PsiClasses.lean:443:0: 'ThetaLaws.PsiClasses.inverse_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/PsiClasses.lean:444:0: 'ThetaLaws.PsiClasses.unitRes_length' does not depend on any axioms
+info: ThetaLaws/PsiClasses.lean:445:0: 'ThetaLaws.PsiClasses.unit_squares_count' depends on axioms: [propext]
+info: ThetaLaws/PsiClasses.lean:446:0: 'ThetaLaws.PsiClasses.W_square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/PsiClasses.lean:447:0: 'ThetaLaws.PsiClasses.reps_length' does not depend on any axioms
+info: ThetaLaws/PsiClasses.lean:448:0: 'ThetaLaws.PsiClasses.reps_inequiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/PsiClasses.lean:449:0: 'ThetaLaws.PsiClasses.reps_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/PsiClasses.lean:450:0: 'ThetaLaws.PsiClasses.five_sq_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/PsiClasses.lean:451:0: 'ThetaLaws.PsiClasses.mutant_int_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/PsiClasses.lean:452:0: 'ThetaLaws.PsiClasses.mutant_W_1_4w' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/PsiClasses.lean:453:0: 'ThetaLaws.PsiClasses.mutant_four_classes' depends on axioms: [propext]
+info: ThetaLaws/PsiClasses.lean:454:0: 'ThetaLaws.PsiClasses.mutant_v7_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThetaLaws/PsiClasses.lean:455:0: 'ThetaLaws.PsiClasses.mutant_step' does not depend on any axioms
+Build completed successfully (3 jobs).
+leancheck: ThetaLaws.PsiClasses exit 0, peak 993 MB

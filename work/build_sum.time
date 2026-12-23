@@ -1,0 +1,1 @@
+~/leancheck.sh --build ThetaLaws.Ternary.InertBaseSum 10 >  2>&1  2.67s user 0.39s system 150% cpu 2.027 total

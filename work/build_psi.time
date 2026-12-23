@@ -1,0 +1,1 @@
+~/leancheck.sh --build ThetaLaws.PsiClasses 15 > ~/w32/work/build_psi.log 2>&  14.99s user 1.45s system 135% cpu 12.132 total
