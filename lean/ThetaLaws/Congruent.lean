@@ -139,7 +139,8 @@ primary primes of norm below 1,000, and checks its laws and the two identities, 
 `α²` is rational. `jacobi.py` builds it as `(α.a + w α.b / p)` with `w ≡ -a/b (mod p)` and checks the four laws. The
 third lines also take cubic reciprocity for 2, `(2/q)₃ ≡ q (mod 2)`, and the Euler criteria `(2/q)₃ ≡ 2^{(p-1)/3}`
 and `(2/𝔓)₁₂² ≡ 2^{(p-1)/6} (mod q)`, as stated congruences; `jacobi.py` confirms them, with `q/q*` a cube root of
-unity, at the 60 primes `q ≡ 1 (mod 3)` of norm below 800.
+unity, at the 60 primes `q ≡ 1 (mod 3)` of norm below 800. `Congruent/CubicTwo.lean` proves the first two
+(`third_lines_proved`), so only the Euler criterion of `(2/𝔓)₁₂²` stays a hypothesis.
 
 `Jacobi` collects the laws of `(a/n)` for odd `n > 0`: multiplicativity in `a` and in `n`, periodicity, the two
 supplements, reciprocity, and `±1` on `a` prime to `n` (Ireland and Rosen, Ch. 5, §2). `Jacobi.model` in
