@@ -5,3 +5,8 @@
 - 2026-12-23T11:14:10Z Inert191.lean DONE: checks in ~3 s, peak 584 MB, axioms propext/Classical.choice/Quot.sound, no sorry. Added import to ThetaLaws.lean. Still to do for item 1: docs rows (lean-ternary.md), Lean section in proofs/inert-191.md. Next item 2 (ThetaRatios.lean).
 - 2026-12-23T11:20:18Z item 2 design: ThetaRatios.lean in Ternary/: Cx pairs over ordered field (Lean.Grind), hp/negconj/fr/act, Theta hyp structure (forall z in H), class data (CGrp, cls, gkz), general (248) pair theorem; h=1 realness = instance X=Y=1 of it. Pointwise numeric model + zero model; mutants.
 - 2026-12-23T11:22:19Z ThetaRatios.lean: Cx basics + hp/negconj/fr/act + fr_hp compile; next: im_act, structures Theta/Classes, pair248, real_ratio, models
+- 2026-12-23T11:25:01Z ThetaRatios: helper lemmas (im_act, im_fr, lin_ne, real_of_pair, ratio_real, CGrp.inv_of_prod, Theta, Classes structures) compile; writing pair248 next
+- 2026-12-23T11:27:15Z ThetaRatios: pair248, rel_F, norm_F compile. Next: real_ratio (h=1), prim_dvd, zero model, pointwise numeric model, mutants
+- 2026-12-23T11:29:11Z ThetaRatios: real_ratio + prim_dvd done; numeric instance found: d=4,n=25,b0=14,c0=2, gamma=(-3,-1;25,8), F=(-3-4i)/5, u=1+F. writing model section + mutants
+- 2026-12-23T11:30:10Z ThetaRatios.lean compiles incl. models (numeric d=4,n=25) and mutants; todo: docstring header, law-shape examples, axioms, ThetaLaws.lean import, docs rows
+- 2026-12-23T11:32:32Z item 2 done (ThetaRatios.lean, axioms ok, import added). starting item 3: lean/ThetaLaws/AtkinLehnerPair.lean (law220 from pairing_symbol + quartic=Euler + Piccolo iff)
