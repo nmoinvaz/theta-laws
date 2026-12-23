@@ -10,7 +10,7 @@ import ThetaLaws.Congruent.Law1112
 Each theorem here is a theorem of `Law2`, `Law3`, `Law8`, `Law16` or `Law1112` that takes `(S : Jacobi)`, at
 `Jacobi.model` (`ThetaLaws.Congruent.JacobiModel`). The only hypotheses left are the arithmetic ones of the
 original statement. `GSym`, `QSym` and `WSym` are not modeled here; they are in
-`ThetaLaws.Congruent.SymbolModels`. See the section `The Jacobi symbol` of `docs/lean.md`.
+`ThetaLaws.Congruent.SymbolModels`, `QSymModel` and `WSymModel`. See the section `The Jacobi symbol` of `docs/lean.md`.
 
 The statements are the types of the cited theorems at the model, so each is a `def` of that proof.
 -/

@@ -20,7 +20,7 @@ The theorems of `Law3Sym` and `TwistPhase` that take `(S : Jacobi)` and a `GSym`
 as an added hypothesis where the original has none: `law3_odd_symbol_model`, `law3_even_f_model`, `twist_f_model`,
 `twist_sign_model` and `cross_sym_model`.
 
-`QSym` is not modeled, and `WSym` is modeled in `ThetaLaws.Congruent.WSymModel`. See the section `The Jacobi symbol` of `docs/lean.md`.
+`QSym` is modeled in `ThetaLaws.Congruent.QSymModel`, and `WSym` in `ThetaLaws.Congruent.WSymModel`. See the section `The Jacobi symbol` of `docs/lean.md`.
 -/
 
 namespace ThetaLaws.Congruent

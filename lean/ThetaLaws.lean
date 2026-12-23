@@ -64,9 +64,13 @@ import ThetaLaws.Congruences.QuarticElemJoin
 import ThetaLaws.Congruences.QuarticLinesM
 import ThetaLaws.Congruences.QuarticLines
 import ThetaLaws.Congruences.QuarticLinesModel
+import ThetaLaws.Congruences.Wilson
+import ThetaLaws.Congruences.HexagonalClassical
+import ThetaLaws.Congruences.QuarticLinesClassical
 import ThetaLaws.PsiClasses
 import ThetaLaws.PsiReciprocity
 import ThetaLaws.Pairing
+import ThetaLaws.Pairing.OcticClassical
 import ThetaLaws.Integrality
 import ThetaLaws.Integrality.IntegralAtEveryPrime
 import ThetaLaws.Eta27
@@ -77,6 +81,11 @@ import ThetaLaws.Congruent.JacobiModel
 import ThetaLaws.Congruent.JacobiLaws
 import ThetaLaws.Congruent.SymbolModels
 import ThetaLaws.Congruent.WSymModel
+import ThetaLaws.Congruent.Law1112Classical
+import ThetaLaws.Congruent.QSymModel
+import ThetaLaws.Congruent.Law16Classical
+import ThetaLaws.Congruent.RSum
+import ThetaLaws.Congruent.GroupAlg
 import ThetaLaws.Sqrt2
 import ThetaLaws.Sqrt2.Law174
 import ThetaLaws.Sqrt2.Law175

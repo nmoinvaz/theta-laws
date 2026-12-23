@@ -46,7 +46,9 @@ with `p = 12n + 1`, `m = (p-1)/4 = 3n`, `k = (p-1)/2 = 6n`, `q* = s + tω ≡ 1 
 
 Katz's `q`-expansion principle at level `4p²` and Guerzhoy–Mertens–Rolen's Proposition 3.2, the action of `γ` on `τ_p`,
 Stickelberger's congruence, the 2-isogeny and Chowla–Selberg's constant: they are inside `chain11` and `chain12`. Euler's
-criterion for the symbols, Wilson's theorem and cubic reciprocity for 2 are hypotheses of `Base`. That `Q_p ≡ 1 (mod 𝔓)`, and that
+criterion for the symbols, Wilson's theorem and Fermat's little theorem are hypotheses of `Base`; `Law1112Classical.lean`
+proves them in `BaseC` and builds `Base` from it. Cubic reciprocity for 2, `(2/q)₃ = q/q*`, stays in the reading of `ε` as
+`ω^{e3}` in `chain11` and `chain12`. That `Q_p ≡ 1 (mod 𝔓)`, and that
 `M_p`, `M'_p` are the integers of (9) and (10), are not formalized.
 -/
 
