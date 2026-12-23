@@ -110,6 +110,8 @@ The proof of (172) applies with these changes.
 
 The rest is Steps 3 and 4 and Katz's theorem as for (172). [rvz_shift.py](../laws/rvz_shift.py) checks (174) in $`\mathbb F_p[x]`$ for $`p \lt 102`$, that $`b_h`$ is a multiple of the Hesse polynomial $`H_3`$, so that $`H_3`$ is the modulus up to a constant for those $`p`$, and the values at $`x = 0`$ for the inert $`p \lt 400`$.
 
+[Law174.lean](../lean/ThetaLaws/Sqrt2/Law174.lean) proves Steps 1 and 2 of (172) for $`F_b`$, $`F_c`$ and $`B`$, takes Step 2 over $`\mathbb Q(\sqrt{-3})`$ from the proof of (47) ($`\mathcal D^{[n]} F_b = b_n(t) G^n F_b`$, with the polynomials of [Eta27.lean](../lean/ThetaLaws/Eta27.lean)) and over $`\mathbb Q(\sqrt{-7})`$ from RVZ §7 as a hypothesis, and gives both congruences modulo $`\hat H`$ with the multiple of the modulus explicit. $`U \equiv V E_{p-1}`$ as forms, the Hasse polynomial, Deuring's theorem and Katz's theorem are hypotheses or cited. The recursion has a model in $`\mathbb Z/5`$.
+
 ## Law (175)
 
 Stop Step 3 of (172) before the division: $`U \equiv V E_{p-1}`$ as modular forms mod $`p`$, both sides homogeneous of the same weight in $`\theta_2^4`$ and $`\theta_4^4`$. Divide by $`f G^{M+h}`$. With $`\hat H = E_{p-1}/G^h`$, $`\hat g = g/(24G)`$ and $`c`$ of Step 3, all polynomials in $`y`$,
@@ -125,6 +127,8 @@ At split $`p`$, the CM point is ordinary. [Katz](https://web.math.princeton.edu/
 For $`m_{1,p}`$: write $`t^2 + 4t + 2 = (t - \alpha)(t - \beta)`$ with $`-\alpha = \sqrt2(\sqrt2 - 1)`$ and $`-\beta = \sqrt2(\sqrt2 + 1)`$. Then $`[t^h](t^2 + 4t + 2)^h = \sum_i \binom hi^2 (-\alpha)^{h-i}(-\beta)^i`$, which is $`2^{h/2}`$ times the right side of (169) at $`x = \sqrt2`$. So $`m_{1,p} = q^{(1)}_h(1) \equiv [x^{p-1}](x^3 + 4x^2 + 2x)^h \equiv a_p`$, by $`\#E(\mathbb F_p) \equiv 1 - [x^{p-1}] f(x)^h`$ for $`E: y^2 = f(x)`$. This is (167) at $`n = 1`$ and $`p \ge 5`$. ∎
 
 [sqrt2_recursion.py](../laws/sqrt2_recursion.py) checks (175) in $`\mathbb F_p[y]`$ for $`p \lt 102`$, $`e(1) \equiv 0`$ at the 34 split $`p \lt 400`$, and the congruence at $`y = 1`$. Its controls: $`2r + \delta + 2`$, which holds nowhere, and $`e(1)`$ at the inert $`p`$, where it is $`m_{1,p+1} \not\equiv 0`$.
+
+[Law175.lean](../lean/ThetaLaws/Sqrt2/Law175.lean) proves Step 3 of (172) before the division: $`U = V`$ as $`q`$-series from Steps 1 and 2, the recursion $`q_{M+h} = \varepsilon \hat H q_M + (2M + \delta - 1)(c - \varepsilon \hat H \hat g) q_{M-1}`$ from $`U \equiv V E_{p-1}`$ as forms, which gives (175) with $`\varepsilon \hat H = q^{(1)}_h`$, and $`m_{1,j+p-1} \equiv m_{1,p}\, m_{1,j}`$ from Katz's unit-root splitting as a hypothesis. The recursion has models in $`\mathbb Z/5`$ with and without that splitting.
 
 ## Laws (166), (167) and (170) mod p at every n
 

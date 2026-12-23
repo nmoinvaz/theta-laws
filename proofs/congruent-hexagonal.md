@@ -259,6 +259,8 @@ The same steps at $`\tau_p + \frac12`$ give (6) for $`C - 2D`$ in place of $`A -
 
 So (5) holds as stated if and only if the sign in (3) is $`+`$ at $`p`$, and likewise for (6).
 
+[Congruent/Law1112.lean](../lean/ThetaLaws/Congruent/Law1112.lean) proves the arithmetic after the chain of steps 3 to 5 over $`\mathbb{Z}[\omega]`$, with the two congruences $`2\sqrt3\, M_p \equiv C_p\, T_{\theta_4}(\sqrt{-3})`$ and $`2 M'_p \equiv C'_p\, T_{\theta_3}(\sqrt{-3})`$ at $`\mathfrak P \mid \bar q`$ as hypotheses: $`C_p \equiv (3/i)^m`$ and $`C'_p \equiv (2/p)(-96/i)^m`$, so (11) and (12) in their stated forms. It uses Euler's criterion for the symbols, Wilson's theorem, $`R^6 = -27i/1024`$ and cubic reciprocity for 2 as hypotheses, proves $`(w/p) = (b/p)`$ from $`4p = w^2 + 3t^2`$ with the laws of the Jacobi symbol, and shows that $`i \equiv \bigl(\tfrac{p-1}{2}\bigr)!`$ is forced exactly at $`p \equiv 13 \pmod{24}`$. The hypotheses hold at $`p = 13`$ and at $`p = 73`$ for both roots of $`i^2 = -1`$.
+
 ## Law (16) on the theta side
 
 Let $`p \equiv 1 \pmod 4`$ be prime with $`p \nmid n`$, $`N = np`$ and $`m = (p-1)/4`$. Take $`b`$ even with $`b^2 \equiv -1 \pmod{N^2}`$, so that $`\tau_N = \tau_n/p^2`$ and $`\pi_N = \pi_n\pi_p`$. Write $`\pi_p = x + yi`$ with $`y`$ even, and let $`\mathfrak P`$ be a prime over $`\bar\pi_p`$, where $`i \equiv r \equiv -b`$. Let $`\theta_M = \sum_k (k/M)\, e^{2\pi i k^2 \tau}`$ and $`a_N = \theta_N(\tau_N) \big/ \bigl(-(i/\pi_N)_4\, \tfrac{\theta_3(i)}{2}\, P_N\bigr)`$, so $`a_N = \pm(A-2B)_N`$ by (3). The steps of the proof of (5) carry over, with one new lemma.

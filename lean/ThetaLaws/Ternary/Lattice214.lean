@@ -23,9 +23,9 @@ isometry `P = (u v)` of `K²` (`P^T P̄ = adj(M)`, that is `Gram`: `|u|² = 2c`,
 * `iso47`: at `d = 11`, `p = 47`, `t = 53`, `IsoLat` is checked directly, with `u = (2 + ω, -3 - ω)`, `v = (1, 1)`,
   `ε = -3 - ω`; `u, v, ε w₁, ε w₂` are a `ℤ`-basis of `𝒪_K²`.
 
-Hypotheses, not proved: `hprime`, every `δ` of norm `p` is prime (class number 1, so `p ∣ π₁ π̄₁` gives `δ ∣ π₁` or `δ ∣ π̄₁`), and
-`Huni`, the unimodularity of `h` on `Λ_Q` as the page states it. They are not shown consistent at any `p`: `iso47` meets the
-conclusion without them. Mutants: the wrong sign of `b` in `Gram`, and the other root `t = 41` of `t² ≡ -11 (mod 188)`, for which
+Hypotheses: `hprime`, every `δ` of norm `p` is prime, and `Huni`, the unimodularity of `h` on `Λ_Q` as the page states it. Both are
+proved in `Lattice214Hyp.lean` for every `c₀`, every prime `p` and every `π₁ = A + ω`, so `lattice_step` holds there without them (`lattice_step_free`,
+`lattice47`). Mutants: the wrong sign of `b` in `Gram`, and the other root `t = 41` of `t² ≡ -11 (mod 188)`, for which
 `p ∤ π₁ δ` and only the conjugate pair has `p ε = π₁ δ'`.
 -/
 

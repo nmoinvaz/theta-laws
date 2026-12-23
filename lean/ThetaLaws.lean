@@ -54,6 +54,7 @@ import ThetaLaws.Ternary.ThetaRatios
 import ThetaLaws.Ternary.Zero214
 import ThetaLaws.Ternary.Hopkins216
 import ThetaLaws.Ternary.Lattice214
+import ThetaLaws.Ternary.Lattice214Hyp
 import ThetaLaws.Ternary.Hopkins217
 import ThetaLaws.Ternary.ClassTwo
 import ThetaLaws.Congruences.GaussHensel
@@ -68,8 +69,12 @@ import ThetaLaws.Pairing
 import ThetaLaws.Integrality
 import ThetaLaws.Integrality.IntegralAtEveryPrime
 import ThetaLaws.Eta27
+import ThetaLaws.Cubic1315
 import ThetaLaws.Congruent
+import ThetaLaws.Congruent.Law1112
 import ThetaLaws.Sqrt2
+import ThetaLaws.Sqrt2.Law174
+import ThetaLaws.Sqrt2.Law175
 import ThetaLaws.Sqrt7
 import ThetaLaws.Sqrt7N
 import ThetaLaws.Sqrt7.Law186

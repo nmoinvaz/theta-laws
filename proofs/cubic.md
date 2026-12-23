@@ -166,6 +166,8 @@ Rosu's Proposition 4.11 is $`S_p = L(E_p, 1)/(c_{3p}\, \Omega_p)`$ for $`E_p: x^
 - Rosu's Theorem 1.2 makes $`9 S_p`$ the square of an integer. RVZ note that $`S_p`$ is an integer, so $`S_p`$ is a square.
 - If $`p = n^3 - (n-1)^3`$, then $`(n, 1-n)`$ lies on $`E_p`$. The torsion of $`E_p(\mathbb{Q})`$ is trivial, so the point has infinite order, and Coates–Wiles give $`L(E_p, 1) = 0`$. ∎
 
+[Cubic1315.lean](../lean/ThetaLaws/Cubic1315.lean) proves the integrality and vanishing steps of (13) from Rosu's results, RVZ's integrality, the torsion and Coates–Wiles as hypotheses, with models; the row is on [lean.md](../docs/lean.md#laws-13-14-and-15).
+
 ## Law (14) and the first line of (21)
 
 Let $`\chi = (\cdot/\bar\pi_1)_3`$ and $`g = \sum_k \chi(k)\, e^{2\pi i k/p}`$.
@@ -186,6 +188,8 @@ The same chain with $`\bar\chi`$ gives the phase in the first line of (21). For 
 
 - Rosu's text read with her $`\pi`$ as $`\bar\pi_1`$ fits every number. Her Lemma 4.13(ii) and (24) need $`\bar\chi(n_a)`$ for $`\chi(n_a)`$, as her Proposition 5.6 gives. Her Lemma 4.13(i) holds only after summing against $`\chi`$, and $`f_r`$ has period $`3p^2`$.
 - Lemma 6.4 is checked at 47 primes, Proposition 5.6 at 517 samples, and each step of the chain with a failing control, by [proofs/rosu](rosu), output in [proofs_rosu.txt](../results/proofs_rosu.txt). $`S'_p = L(E', 1)/(9\Omega_{p^2})`$ matches PARI at 47 primes, with Tamagawa product 9. The $`\theta_0`$ value holds at all 47, and $`L(E', 1)`$ is the value of (20) at $`(\cdot/\pi_1)_3`$ at all 43 nonzero, and at $`(\cdot/\bar\pi_1)_3`$ at none.
+
+[Cubic1315.lean](../lean/ThetaLaws/Cubic1315.lean) proves Step 1 of (14) at every prime and Step 2 from the output of Poisson summation, the Fricke involution and Rosu's lemmas as a hypothesis, with a model and mutants; the row is on [lean.md](../docs/lean.md#laws-13-14-and-15).
 
 ## Law (15) and the second line of (21)
 
@@ -243,6 +247,8 @@ The scripts in [proofs/cubic_theta](cubic_theta) check each step, output in [pro
 | 5 | (15) and (21) as stated; $`t_p^2 \equiv \xi^2`$ | 39; 20 | all | $`-\sigma`$ for $`\sigma`$: 0 of 20; no $`\varepsilon`$: 18 of 35 |
 | ε | $`\varepsilon = (\sigma/p)`$; the 12 classes mod 4 | 127 primes < 6,000; 12 | 127; 12 | $`(-\sigma/p)`$: 57 |
 | $`p^2`$ | $`\Gamma_p(\tfrac23)^3\rho = 1`$; the cubes; the lines of (18) | 10 primes ≤ 307 | all | $`\ell!`$ for $`-\Gamma_p(\tfrac23)`$: 0; exponents changed: 0 |
+
+[Cubic1315.lean](../lean/ThetaLaws/Cubic1315.lean) proves Steps 1, 3, 4 and 5 of (15) in any reduced ring, the theta side with its sign, from the cube identity, Katz's comparison and RVZ as hypotheses, with models and mutants; the row is on [lean.md](../docs/lean.md#laws-13-14-and-15).
 
 ## The T congruence of (22)
 

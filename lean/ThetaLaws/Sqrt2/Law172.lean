@@ -24,7 +24,8 @@ is the hypothesis `2h + 1 = 0`, which `two_h_add_one` derives from `p = 0` in th
 ## Not formalized
 
 Step 3: `E_{p+1} ≡ E₂` and `E_{p−1} ≡ 1` mod `p`, the passage to polynomials in `x` and `u`, and the division by the
-Hasse polynomial. Step 4: Deuring's theorem at the CM points. The consequences: Wilson and the factorials.
+Hasse polynomial; the algebra after them, from `U ≡ V E_{p−1}` to the recursion of (175), is in `Law175.lean`. Step 4: Deuring's
+theorem at the CM points. The consequences: Wilson and the factorials.
 -/
 
 namespace ThetaLaws.Sqrt2.Law172
