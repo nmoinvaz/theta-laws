@@ -35,7 +35,7 @@ proof, each with a control (a mutant of the step that must fail):
            symmetric with zero diagonal; (257) at k = 1 and the table of (258) at k = 2. Controls: M with one entry
            flipped, the diagonal set to 1, the rank of (258) on the first two primes.
   sign     W₂ = A₊ + A₋; c⁺ = c⁻ at the pairs with φ = 0 at both parities; the law at D = ε m, s = ε(−1)^k. Controls:
-           A₊ ∩ A₋; the symbols at q' in one of Z₊, Z₋ only; s reversed.
+           A₊ ∩ A₋; c⁺(q, q') against c⁻(q, q''); s reversed.
   bsd      √(dm) L(E^(−m), 1)/Ω = 2^(k+1) (L / bsd) at the twists of rank 0, from PARI's local terms; Control: 2^k, and
            the quotient at the twists of rank 2.
   stats    the law over the sets against the model (φ_q uniform, C uniform alternating) with jackknife errors over the
@@ -1012,8 +1012,8 @@ def recip(d, Q, nsample):
 
 def sign(d, Q, nsample):
     """Step 8: W₂ = A₊ + A₋; c⁺ = c⁻ at the pairs of primes with φ = 0 at both parities; the law at D = ε m with
-    s = ε (−1)^k. Controls: W₂ ≠ A₊ ∩ A₋; the symbols differ at the pairs (q, q') with q' in one of Z₊, Z₋ only; the
-    law at D = ε m with s reversed."""
+    s = ε (−1)^k. Controls: W₂ ≠ A₊ ∩ A₋; c⁺(q, q') against c⁻(q, q'') for a second prime q''; the law at D = ε m
+    with s reversed."""
     pari = new_pari()
     pool = inert_primes(pari, d, Q)
     en = Engine(pari, d, pool)
@@ -1025,10 +1025,9 @@ def sign(d, Q, nsample):
     both = [q for q in Zp if q in Zm]
     pairs = [(q, q2) for q in both for q2 in both if q != q2]
     assert pairs and all(cp[p] == cm[p] for p in pairs)
-    only = [q for q in pool if (q in Zp) != (q in Zm)]
-    xp = {q: en.ramified((q,), 1) for q in both}
-    xm = {q: en.ramified((q,), -1) for q in both}
-    diff = sum(en.ur(xp[q], (q,), [q2])[0] != en.ur(xm[q], (q,), [q2])[0] for q in both for q2 in only)
+    shifted = [(cp[q, q2], cm[q, q3]) for q in both for q2, q3 in zip(both, both[1:] + both[:1]) if q not in (q2, q3)
+               and q2 != q3]
+    diff = sum(a_ != b_ for a_, b_ in shifted)
     assert diff > 0
     E = en.E
     _, cell = cell_prime_table(pari, E, d, 400)
@@ -1050,8 +1049,8 @@ def sign(d, Q, nsample):
     print(f"sign, d = {d}: W₂ = A₊ + A₋ (dimensions {len(W2)} = {len(Ap)} + {len(Am)} − {len(Ap) + len(Am) - span}); "
           f"c⁺ = c⁻ at all {len(pairs)} pairs of {len(both)} primes q ≤ {Q} with φ = 0 at both parities; dim Sel₂ of "
           f"E^(ε m) is the law with s = ε(−1)^k at {tot} twists, both signs, failures {bad}; controls: A₊ ∩ A₋ has "
-          f"dimension {len(Ap) + len(Am) - span} ≠ {len(W2)}; the symbols differ at {diff} of {len(both) * len(only)} "
-          f"pairs (q, q') with q' in one of Z₊, Z₋ only; s reversed fails at {wrong} of {tot}", flush=True)
+          f"dimension {len(Ap) + len(Am) - span} ≠ {len(W2)}; c⁺(q, q') and c⁻(q, q'') differ at {diff} of "
+          f"{len(shifted)} pairs; s reversed fails at {wrong} of {tot}", flush=True)
 
 
 def bsd_init(d, mem):

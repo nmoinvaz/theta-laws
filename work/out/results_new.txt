@@ -20,3 +20,121 @@ base, d = 163: a = 1 for k odd (A = ⟨ξ_E⟩, ξ_E = class of the generator) a
 total 1 s
 
 # python laws/inert_261.py --step local --Q 200
+local, d = 11: at the 23 inert q ≤ 200, the image of E^(D)(Q_q)/2 for D = q and q ε is one line with λ_q = 1 and μ_q = m_q, and for D = 1 and ε one line with λ_q = 0, μ_q = 1; m_q = 1 at 12; the group {u = 0} on S^T has the rank of ellrank at all 276 sets of k ≤ 2 primes; control: u_q = μ_q (no m_q) gives the wrong rank at 135 of them
+local, d = 19: at the 24 inert q ≤ 200, the image of E^(D)(Q_q)/2 for D = q and q ε is one line with λ_q = 1 and μ_q = m_q, and for D = 1 and ε one line with λ_q = 0, μ_q = 1; m_q = 1 at 12; the group {u = 0} on S^T has the rank of ellrank at all 300 sets of k ≤ 2 primes; control: u_q = μ_q (no m_q) gives the wrong rank at 139 of them
+local, d = 43: at the 20 inert q ≤ 200, the image of E^(D)(Q_q)/2 for D = q and q ε is one line with λ_q = 1 and μ_q = m_q, and for D = 1 and ε one line with λ_q = 0, μ_q = 1; m_q = 1 at 10; the group {u = 0} on S^T has the rank of ellrank at all 210 sets of k ≤ 2 primes; control: u_q = μ_q (no m_q) gives the wrong rank at 74 of them
+local, d = 67: at the 20 inert q ≤ 200, the image of E^(D)(Q_q)/2 for D = q and q ε is one line with λ_q = 1 and μ_q = m_q, and for D = 1 and ε one line with λ_q = 0, μ_q = 1; m_q = 1 at 11; the group {u = 0} on S^T has the rank of ellrank at all 210 sets of k ≤ 2 primes; control: u_q = μ_q (no m_q) gives the wrong rank at 107 of them
+local, d = 163: at the 28 inert q ≤ 200, the image of E^(D)(Q_q)/2 for D = q and q ε is one line with λ_q = 1 and μ_q = m_q, and for D = 1 and ε one line with λ_q = 0, μ_q = 1; m_q = 1 at 14; the group {u = 0} on S^T has the rank of ellrank at all 406 sets of k ≤ 2 primes; control: u_q = μ_q (no m_q) gives the wrong rank at 65 of them
+total 68 s
+
+# python laws/inert_261.py --step compare --Q 100 --nsample 60
+compare, d = 11: Sel₂(E^(s n p₁)) = A_s (rank 1 for s = 1, 0 for s = −1) at 108 twists (p₁ inert in L below 400, n = 1 or a prime of the cell); at 246 sets of k = 1, …, 5 primes q ≤ 100: p₁ exists in the class (−1)^k q₁ ⋯ q_k mod 8, q' ≡ 1 (mod 8), (q'/d) = 1, D q' ~ s n p₁, dim S^T = a − v + k, a − v ≤ dim Sel₂ ≤ a + k − 2v and dim Sel₂ ≡ a + k (mod 2) with ellrank; controls: E₀ with s reversed has the wrong rank at 108 of 108; p₁ ≡ q₁ ⋯ q_k gives q' ≢ 1 (mod 8) at 131 of the odd-k sets; dim S^T = a + k fails at 117 of 246
+compare, d = 19: Sel₂(E^(s n p₁)) = A_s (rank 1 for s = 1, 0 for s = −1) at 108 twists (p₁ inert in L below 400, n = 1 or a prime of the cell); at 253 sets of k = 1, …, 5 primes q ≤ 100: p₁ exists in the class (−1)^k q₁ ⋯ q_k mod 8, q' ≡ 1 (mod 8), (q'/d) = 1, D q' ~ s n p₁, dim S^T = a − v + k, a − v ≤ dim Sel₂ ≤ a + k − 2v and dim Sel₂ ≡ a + k (mod 2) with ellrank; controls: E₀ with s reversed has the wrong rank at 108 of 108; p₁ ≡ q₁ ⋯ q_k gives q' ≢ 1 (mod 8) at 133 of the odd-k sets; dim S^T = a + k fails at 117 of 253
+compare, d = 43: Sel₂(E^(s n p₁)) = A_s (rank 1 for s = 1, 2 for s = −1) at 120 twists (p₁ inert in L below 400, n = 1 or a prime of the cell); at 235 sets of k = 1, …, 5 primes q ≤ 100: p₁ exists in the class (−1)^k q₁ ⋯ q_k mod 8, q' ≡ 1 (mod 8), (q'/d) = 1, D q' ~ s n p₁, dim S^T = a − v + k, a − v ≤ dim Sel₂ ≤ a + k − 2v and dim Sel₂ ≡ a + k (mod 2) with ellrank; controls: E₀ with s reversed has the wrong rank at 120 of 120; p₁ ≡ q₁ ⋯ q_k gives q' ≢ 1 (mod 8) at 130 of the odd-k sets; dim S^T = a + k fails at 232 of 235
+compare, d = 67: Sel₂(E^(s n p₁)) = A_s (rank 1 for s = 1, 0 for s = −1) at 108 twists (p₁ inert in L below 400, n = 1 or a prime of the cell); at 252 sets of k = 1, …, 5 primes q ≤ 100: p₁ exists in the class (−1)^k q₁ ⋯ q_k mod 8, q' ≡ 1 (mod 8), (q'/d) = 1, D q' ~ s n p₁, dim S^T = a − v + k, a − v ≤ dim Sel₂ ≤ a + k − 2v and dim Sel₂ ≡ a + k (mod 2) with ellrank; controls: E₀ with s reversed has the wrong rank at 108 of 108; p₁ ≡ q₁ ⋯ q_k gives q' ≢ 1 (mod 8) at 132 of the odd-k sets; dim S^T = a + k fails at 127 of 252
+compare, d = 163: Sel₂(E^(s n p₁)) = A_s (rank 1 for s = 1, 2 for s = −1) at 92 twists (p₁ inert in L below 400, n = 1 or a prime of the cell); at 256 sets of k = 1, …, 5 primes q ≤ 100: p₁ exists in the class (−1)^k q₁ ⋯ q_k mod 8, q' ≡ 1 (mod 8), (q'/d) = 1, D q' ~ s n p₁, dim S^T = a − v + k, a − v ≤ dim Sel₂ ≤ a + k − 2v and dim Sel₂ ≡ a + k (mod 2) with ellrank; controls: E₀ with s reversed has the wrong rank at 92 of 92; p₁ ≡ q₁ ⋯ q_k gives q' ≢ 1 (mod 8) at 136 of the odd-k sets; dim S^T = a + k fails at 250 of 256
+total 50 s
+
+# python laws/inert_261.py --step recip --Q 100 --nsample 60
+recip, d = 11: at 246 sets of k = 1, …, 5 primes q ≤ 100: the sum (R) is 0 at all 1230 pairs of a basis of S^T, λ(S^T) = Y, u(x_y + a) = u(x_y) + φ(a) at 5222 (y, a, q), and C(y, y) = 0 at all 2199 y of Y, not only at a basis; control: with the term λ_q(x) λ_q(x') added the sum is not 0 at 199 of the 246 sets
+recip, d = 19: at 253 sets of k = 1, …, 5 primes q ≤ 100: the sum (R) is 0 at all 1242 pairs of a basis of S^T, λ(S^T) = Y, u(x_y + a) = u(x_y) + φ(a) at 5247 (y, a, q), and C(y, y) = 0 at all 2223 y of Y, not only at a basis; control: with the term λ_q(x) λ_q(x') added the sum is not 0 at 189 of the 253 sets
+recip, d = 43: at 235 sets of k = 1, …, 5 primes q ≤ 100: the sum (R) is 0 at all 1238 pairs of a basis of S^T, λ(S^T) = Y, u(x_y + a) = u(x_y) + φ(a) at 6655 (y, a, q), and C(y, y) = 0 at all 1294 y of Y, not only at a basis; control: with the term λ_q(x) λ_q(x') added the sum is not 0 at 136 of the 235 sets
+recip, d = 67: at 252 sets of k = 1, …, 5 primes q ≤ 100: the sum (R) is 0 at all 1207 pairs of a basis of S^T, λ(S^T) = Y, u(x_y + a) = u(x_y) + φ(a) at 5056 (y, a, q), and C(y, y) = 0 at all 2168 y of Y, not only at a basis; control: with the term λ_q(x) λ_q(x') added the sum is not 0 at 193 of the 252 sets
+recip, d = 163: at 256 sets of k = 1, …, 5 primes q ≤ 100: the sum (R) is 0 at all 1296 pairs of a basis of S^T, λ(S^T) = Y, u(x_y + a) = u(x_y) + φ(a) at 6798 (y, a, q), and C(y, y) = 0 at all 1334 y of Y, not only at a basis; control: with the term λ_q(x) λ_q(x') added the sum is not 0 at 127 of the 256 sets
+total 4 s
+
+# python laws/inert_261.py --step sign --d 11 19 67 --Q 800
+sign, d = 11: W₂ = A₊ + A₋ (dimensions 1 = 1 + 0 − 0); c⁺ = c⁻ at all 1260 pairs of 36 primes q ≤ 800 with φ = 0 at both parities; dim Sel₂ of E^(ε m) is the law with s = ε(−1)^k at 280 twists, both signs, failures 0; controls: A₊ ∩ A₋ has dimension 0 ≠ 1; the symbols differ at 528 of 1188 pairs (q, q') with q' in one of Z₊, Z₋ only; s reversed fails at 280 of 280
+sign, d = 19: W₂ = A₊ + A₋ (dimensions 1 = 1 + 0 − 0); c⁺ = c⁻ at all 1260 pairs of 36 primes q ≤ 800 with φ = 0 at both parities; dim Sel₂ of E^(ε m) is the law with s = ε(−1)^k at 398 twists, both signs, failures 0; controls: A₊ ∩ A₋ has dimension 0 ≠ 1; the symbols differ at 651 of 1116 pairs (q, q') with q' in one of Z₊, Z₋ only; s reversed fails at 398 of 398
+Traceback (most recent call last):
+  File "/home/sprite/w17/laws/inert_261.py", line 1201, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/w17/laws/inert_261.py", line 1178, in main
+    sign(d, a.Q, a.nsample or 60)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w17/laws/inert_261.py", line 1032, in sign
+    assert diff > 0
+           ^^^^^^^^
+AssertionError
+
+# python laws/inert_261.py --step sign --d 43 163 --Q 1500
+Traceback (most recent call last):
+  File "/home/sprite/w17/laws/inert_261.py", line 1201, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/w17/laws/inert_261.py", line 1178, in main
+    sign(d, a.Q, a.nsample or 60)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w17/laws/inert_261.py", line 1032, in sign
+    assert diff > 0
+           ^^^^^^^^
+AssertionError
+
+# python laws/inert_261.py --step bsd --Q 200 --workers 3
+bsd, d = 11, k = 1, dim Sel₂ = 0: 14 twists with m ≤ 100000, largest m 70132; L ≠ 0 at 14; L / bsd is an odd integer at 14, a square at 14; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 14 of 14
+bsd, d = 11, k = 1, dim Sel₂ = 2: 9 twists with m ≤ 100000, largest m 49403; L ≠ 0 at 6; L / bsd is an odd integer at 0, a square at 6; control: L / bsd is an odd integer at 0 of 9
+bsd, d = 11, k = 2, dim Sel₂ = 0: 52 twists with m ≤ 100000, largest m 94615; L ≠ 0 at 52; L / bsd is an odd integer at 52, a square at 52; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 52 of 52
+bsd, d = 11, k = 2, dim Sel₂ = 2: 14 twists with m ≤ 100000, largest m 56068; L ≠ 0 at 9; L / bsd is an odd integer at 0, a square at 9; control: L / bsd is an odd integer at 0 of 14
+bsd, d = 11, k = 3, dim Sel₂ = 0: 33 twists with m ≤ 100000, largest m 98515; L ≠ 0 at 33; L / bsd is an odd integer at 33, a square at 33; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 33 of 33
+bsd, d = 11, k = 3, dim Sel₂ = 2: 14 twists with m ≤ 100000, largest m 49623; L ≠ 0 at 10; L / bsd is an odd integer at 0, a square at 10; control: L / bsd is an odd integer at 0 of 14
+bsd, d = 11, k = 4, dim Sel₂ = 0: 2 twists with m ≤ 100000, largest m 97223; L ≠ 0 at 2; L / bsd is an odd integer at 2, a square at 2; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 2 of 2
+bsd, d = 11, k = 4, dim Sel₂ = 2: 2 twists with m ≤ 100000, largest m 94367; L ≠ 0 at 1; L / bsd is an odd integer at 0, a square at 1; control: L / bsd is an odd integer at 0 of 2
+bsd, d = 11: 140 twists, 44 s
+bsd, d = 19, k = 1, dim Sel₂ = 0: 15 twists with m ≤ 100000, largest m 20687; L ≠ 0 at 15; L / bsd is an odd integer at 15, a square at 15; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 15 of 15
+bsd, d = 19, k = 1, dim Sel₂ = 2: 9 twists with m ≤ 100000, largest m 58724; L ≠ 0 at 6; L / bsd is an odd integer at 0, a square at 6; control: L / bsd is an odd integer at 0 of 9
+bsd, d = 19, k = 2, dim Sel₂ = 0: 52 twists with m ≤ 100000, largest m 89311; L ≠ 0 at 52; L / bsd is an odd integer at 52, a square at 52; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 52 of 52
+bsd, d = 19, k = 2, dim Sel₂ = 2: 14 twists with m ≤ 100000, largest m 73927; L ≠ 0 at 10; L / bsd is an odd integer at 0, a square at 10; control: L / bsd is an odd integer at 0 of 14
+bsd, d = 19, k = 3, dim Sel₂ = 0: 45 twists with m ≤ 100000, largest m 96015; L ≠ 0 at 45; L / bsd is an odd integer at 45, a square at 45; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 45 of 45
+bsd, d = 19, k = 3, dim Sel₂ = 2: 14 twists with m ≤ 100000, largest m 96276; L ≠ 0 at 11; L / bsd is an odd integer at 0, a square at 11; control: L / bsd is an odd integer at 0 of 14
+bsd, d = 19, k = 4, dim Sel₂ = 0: 2 twists with m ≤ 100000, largest m 95511; L ≠ 0 at 2; L / bsd is an odd integer at 2, a square at 2; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 2 of 2
+bsd, d = 19, k = 4, dim Sel₂ = 2: 2 twists with m ≤ 100000, largest m 84747; L ≠ 0 at 0; L / bsd is an odd integer at 0, a square at 0; control: L / bsd is an odd integer at 0 of 2
+bsd, d = 19: 153 twists, 76 s
+bsd, d = 43, k = 1, dim Sel₂ = 0: 10 twists with m ≤ 65116, largest m 54931; L ≠ 0 at 10; L / bsd is an odd integer at 10, a square at 10; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 10 of 10
+bsd, d = 43, k = 1, dim Sel₂ = 2: 10 twists with m ≤ 65116, largest m 48199; L ≠ 0 at 8; L / bsd is an odd integer at 0, a square at 8; control: L / bsd is an odd integer at 0 of 10
+bsd, d = 43, k = 2, dim Sel₂ = 0: 52 twists with m ≤ 65116, largest m 56855; L ≠ 0 at 52; L / bsd is an odd integer at 52, a square at 52; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 52 of 52
+bsd, d = 43, k = 2, dim Sel₂ = 2: 14 twists with m ≤ 65116, largest m 61451; L ≠ 0 at 12; L / bsd is an odd integer at 0, a square at 12; control: L / bsd is an odd integer at 0 of 14
+bsd, d = 43, k = 3, dim Sel₂ = 0: 45 twists with m ≤ 65116, largest m 62335; L ≠ 0 at 45; L / bsd is an odd integer at 45, a square at 45; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 45 of 45
+bsd, d = 43, k = 3, dim Sel₂ = 2: 14 twists with m ≤ 65116, largest m 54327; L ≠ 0 at 12; L / bsd is an odd integer at 0, a square at 12; control: L / bsd is an odd integer at 0 of 14
+bsd, d = 43, k = 4, dim Sel₂ = 0: 10 twists with m ≤ 65116, largest m 64815; L ≠ 0 at 10; L / bsd is an odd integer at 10, a square at 10; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 10 of 10
+bsd, d = 43, k = 4, dim Sel₂ = 2: 3 twists with m ≤ 65116, largest m 62715; L ≠ 0 at 3; L / bsd is an odd integer at 0, a square at 3; control: L / bsd is an odd integer at 0 of 3
+bsd, d = 43: 158 twists, 106 s
+bsd, d = 67, k = 1, dim Sel₂ = 0: 13 twists with m ≤ 41791, largest m 25019; L ≠ 0 at 13; L / bsd is an odd integer at 13, a square at 13; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 13 of 13
+bsd, d = 67, k = 1, dim Sel₂ = 2: 7 twists with m ≤ 41791, largest m 32399; L ≠ 0 at 6; L / bsd is an odd integer at 0, a square at 6; control: L / bsd is an odd integer at 0 of 7
+bsd, d = 67, k = 2, dim Sel₂ = 0: 52 twists with m ≤ 41791, largest m 40963; L ≠ 0 at 52; L / bsd is an odd integer at 52, a square at 52; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 52 of 52
+bsd, d = 67, k = 2, dim Sel₂ = 2: 14 twists with m ≤ 41791, largest m 37271; L ≠ 0 at 12; L / bsd is an odd integer at 0, a square at 12; control: L / bsd is an odd integer at 0 of 14
+bsd, d = 67, k = 3, dim Sel₂ = 0: 52 twists with m ≤ 41791, largest m 38335; L ≠ 0 at 52; L / bsd is an odd integer at 52, a square at 52; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 52 of 52
+bsd, d = 67, k = 3, dim Sel₂ = 2: 14 twists with m ≤ 41791, largest m 40467; L ≠ 0 at 11; L / bsd is an odd integer at 0, a square at 11; control: L / bsd is an odd integer at 0 of 14
+bsd, d = 67, k = 4, dim Sel₂ = 0: 6 twists with m ≤ 41791, largest m 34980; L ≠ 0 at 6; L / bsd is an odd integer at 6, a square at 6; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 6 of 6
+bsd, d = 67, k = 4, dim Sel₂ = 2: 11 twists with m ≤ 41791, largest m 21255; L ≠ 0 at 9; L / bsd is an odd integer at 0, a square at 9; control: L / bsd is an odd integer at 0 of 11
+bsd, d = 67: 169 twists, 109 s
+bsd, d = 163, k = 1, dim Sel₂ = 0: 15 twists with m ≤ 17177, largest m 8251; L ≠ 0 at 15; L / bsd is an odd integer at 15, a square at 15; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 15 of 15
+bsd, d = 163, k = 1, dim Sel₂ = 2: 12 twists with m ≤ 17177, largest m 12319; L ≠ 0 at 11; L / bsd is an odd integer at 0, a square at 11; control: L / bsd is an odd integer at 0 of 12
+bsd, d = 163, k = 2, dim Sel₂ = 0: 52 twists with m ≤ 17177, largest m 17119; L ≠ 0 at 52; L / bsd is an odd integer at 52, a square at 52; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 52 of 52
+bsd, d = 163, k = 2, dim Sel₂ = 2: 14 twists with m ≤ 17177, largest m 9844; L ≠ 0 at 14; L / bsd is an odd integer at 0, a square at 14; control: L / bsd is an odd integer at 0 of 14
+bsd, d = 163, k = 3, dim Sel₂ = 0: 52 twists with m ≤ 17177, largest m 16555; L ≠ 0 at 52; L / bsd is an odd integer at 52, a square at 52; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 52 of 52
+bsd, d = 163, k = 3, dim Sel₂ = 2: 14 twists with m ≤ 17177, largest m 12324; L ≠ 0 at 13; L / bsd is an odd integer at 0, a square at 13; control: L / bsd is an odd integer at 0 of 14
+bsd, d = 163, k = 4, dim Sel₂ = 0: 5 twists with m ≤ 17177, largest m 10815; L ≠ 0 at 5; L / bsd is an odd integer at 5, a square at 5; R = 1, c₂ = 1, c_d = 2, c_q = 2 at q ∈ T, 1 at p | n, no torsion; control 2^k in place of 2^(k+1): fails at 5 of 5
+bsd, d = 163, k = 4, dim Sel₂ = 2: 8 twists with m ≤ 17177, largest m 15295; L ≠ 0 at 8; L / bsd is an odd integer at 0, a square at 8; control: L / bsd is an odd integer at 0 of 8
+bsd, d = 163: 172 twists, 91 s
+total 426 s
+
+# python laws/inert_261.py --step law --k 1 2 3 4 5 6 --Q 100 --workers 3
+(257), d = 11: k = 1 gives rank 2 exactly where φ_q(ξ_E) = 0 (P_E ∈ 2E(F_q)), 0 elsewhere, at all 11 primes q ≤ 100
+check, d = 11, k = 1: 11 sets of primes q ≤ 100, parity odd: law = kernel on S^T = r₂ + s at all but 0; (v, dimension): [((0, 2), 6), ((1, 0), 5)]; classes x_σ used have |σ| ≤ 1; the corank of the alternating matrix (0 Φ; Φᵀ C) of size a + k is the dimension at all of them; 33 twists by n ≠ 1 (n a prime or a product of two primes of the cell), failures 0; ellrank fallbacks 0
+both signs, d = 11, k = 1: the twists by D = +m (m or 4m, D fundamental) of 11 of these sets have the dimension of the law at the other parity (−s): failures 0
+controls, d = 11, k = 1, failures of 11 sets: one entry of M flipped 11, diagonal set to 1 6, (258) applied to the first two primes n/a
+(258), d = 11: k = 2 reproduces the table of (258) (a, v, c) at all 55 pairs q ≤ 100
+check, d = 11, k = 2: 55 sets of primes q ≤ 100, parity even: law = kernel on S^T = r₂ + s at all but 0; (v, dimension): [((0, 0), 34), ((0, 2), 21)]; classes x_σ used have |σ| ≤ 1; the corank of the alternating matrix (0 Φ; Φᵀ C) of size a + k is the dimension at all of them; 162 twists by n ≠ 1 (n a prime or a product of two primes of the cell), failures 0; ellrank fallbacks 0
+both signs, d = 11, k = 2: the twists by D = +m (m or 4m, D fundamental) of 55 of these sets have the dimension of the law at the other parity (−s): failures 0
+controls, d = 11, k = 2, failures of 55 sets: one entry of M flipped 55, diagonal set to 1 55, (258) applied to the first two primes n/a
+check, d = 11, k = 3: 165 sets of primes q ≤ 100, parity odd: law = kernel on S^T = r₂ + s at all but 0; (v, dimension): [((0, 2), 20), ((1, 0), 89), ((1, 2), 56)]; classes x_σ used have |σ| ≤ 2; the corank of the alternating matrix (0 Φ; Φᵀ C) of size a + k is the dimension at all of them; 483 twists by n ≠ 1 (n a prime or a product of two primes of the cell), failures 0; ellrank fallbacks 0
+both signs, d = 11, k = 3: the twists by D = +m (m or 4m, D fundamental) of 165 of these sets have the dimension of the law at the other parity (−s): failures 0
+controls, d = 11, k = 3, failures of 165 sets: one entry of M flipped 119, diagonal set to 1 160, (258) applied to the first two primes 79
+check, d = 11, k = 4: 330 sets of primes q ≤ 100, parity even: law = kernel on S^T = r₂ + s at all but 0; (v, dimension): [((0, 0), 164), ((0, 2), 166)]; classes x_σ used have |σ| ≤ 1; the corank of the alternating matrix (0 Φ; Φᵀ C) of size a + k is the dimension at all of them; 973 twists by n ≠ 1 (n a prime or a product of two primes of the cell), failures 0; ellrank fallbacks 0
+both signs, d = 11, k = 4: the twists by D = +m (m or 4m, D fundamental) of 330 of these sets have the dimension of the law at the other parity (−s): failures 0
+controls, d = 11, k = 4, failures of 330 sets: one entry of M flipped 200, diagonal set to 1 253, (258) applied to the first two primes 164
+check, d = 11, k = 5: 462 sets of primes q ≤ 100, parity odd: law = kernel on S^T = r₂ + s at all but 0; (v, dimension): [((0, 2), 6), ((1, 0), 238), ((1, 2), 217), ((1, 4), 1)]; classes x_σ used have |σ| ≤ 2; the corank of the alternating matrix (0 Φ; Φᵀ C) of size a + k is the dimension at all of them; 1356 twists by n ≠ 1 (n a prime or a product of two primes of the cell), failures 0; ellrank fallbacks 0
+both signs, d = 11, k = 5: the twists by D = +m (m or 4m, D fundamental) of 400 of these sets have the dimension of the law at the other parity (−s): failures 0
+controls, d = 11, k = 5, failures of 462 sets: one entry of M flipped 334, diagonal set to 1 346, (258) applied to the first two primes 239
+check, d = 11, k = 6: 462 sets of primes q ≤ 100, parity even: law = kernel on S^T = r₂ + s at all but 0; (v, dimension): [((0, 0), 222), ((0, 2), 240)]; classes x_σ used have |σ| ≤ 1; the corank of the alternating matrix (0 Φ; Φᵀ C) of size a + k is the dimension at all of them; 1356 twists by n ≠ 1 (n a prime or a product of two primes of the

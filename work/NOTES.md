@@ -10,3 +10,7 @@ Wed Dec 23 12:35:17 AM UTC 2026 ref_checks.py passed at all 5 d (T1 |W|=4 not 8;
 Wed Dec 23 12:39:56 AM UTC 2026 script restructured: steps arith base local compare recip law sign bsd stats stretch; arith/base/local/compare/recip OK at d=11; fixing sign; then bsd; then rerun all & write results. NOTE finding: (R) invariant under u->u+c*lambda so m_q cannot be its control; m_q control is end-to-end (local step vs ellrank k<=2).
 Wed Dec 23 12:42:58 AM UTC 2026 script lint clean; steps all run at d=11 (arith base local compare recip sign bsd). Next: full runs -> results/inert_261.txt (work/run_all.sh), then review_261.md, proofs/inert-261.md, REPORT.
 Wed Dec 23 12:43:16 AM UTC 2026 launched work/run_all.sh (all steps -> work/out/results_new.txt, progress in work/out/progress.txt); ~60 min
+Wed Dec 23 12:44:45 AM UTC 2026 review_261.md written (verdicts: all hold; fixes: |W|=4, D=eps m unify, H1(Q_p1,V)=0, alternating pairing, circuit RREF). Runs in progress.
+Wed Dec 23 12:47:06 AM UTC 2026 proofs/inert-261.md draft written with placeholders <<...>> to fill from results_new.txt (make_tables)
+Wed Dec 23 12:48:55 AM UTC 2026 page drafted; run_all in progress (bsd step), sign rerun needed after (code fixed)
+Wed Dec 23 12:50:24 AM UTC 2026 waiting for law runs; fill_page.py + make_tables.py ready in work/; sign steps must be rerun after run_all (old failed blocks in results_new)
