@@ -195,6 +195,7 @@ For $`4 \mid m`$, with the Jacobi side settled at $`d = 11`$ and 19, what is mis
 - PARI at $`d = 11`$ and 19: `mfinit([4d^2, 3/2], 1)` and its Hecke matrices; `ellrootno`, `ellanalyticrank` ($`L'(E, 1) \ne 0`$ is numerical), `elltors`, `ellsaturation` for $`P`$, which is a generator of $`E(\mathbb Q)`$ as PARI's saturation of the Heegner point.
 - At $`d = 43`$ and 67, the proof of (190) in [inert-190.md](inert-190.md), including Waldspurger's Corollaire 2 as stated there (not read here).
 - The data of section 4: the integer $`n(m_0)`$, and $`s_3 = s_7`$ at $`d = 43`$ and 67.
+- Lean: [Inert191.lean](../lean/ThetaLaws/Ternary/Inert191.lean) proves the finite and algebraic steps. Proposition 2's recursion fixes the coefficients at $`m = m_0 f_0^2`$ from those at the fundamental divisors, so two sequences that obey it and agree at the fundamental $`m`$ of a class agree on it. The relation of Waldspurger for $`h`$ and for $`h + g_+`$ gives $`H(m) = a_C\, g_+(m)`$ at the fundamental $`m`$ of a class (the two signs force $`a = 0`$). Section 4 follows: $`n(m) = s_C\, g_+(m)`$ with $`s_C = n(m_0)/g_+(m_0)`$, and one constant under (W1). Theorem C, Propositions 1 and 2, Waldspurger's Corollaire 2, (190) and (W1) are hypotheses, shown consistent at $`d = 11`$ with a model in which $`\varepsilon(\ell, m)`$ is not $`(-m/\ell)`$; a second model has $`s_3 \ne s_7`$, which is the remark of section 3. The row is on [lean-ternary.md](../docs/lean-ternary.md).
 
 ## Files
 

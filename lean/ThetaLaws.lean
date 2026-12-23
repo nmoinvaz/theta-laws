@@ -49,6 +49,9 @@ import ThetaLaws.Ternary.InertLocal2Mod8
 import ThetaLaws.Ternary.InertH6
 import ThetaLaws.Ternary.InertH6Planes
 import ThetaLaws.Ternary.Inert260
+import ThetaLaws.Ternary.Inert191
+import ThetaLaws.Ternary.ThetaRatios
+import ThetaLaws.Ternary.Zero214
 import ThetaLaws.Congruences.GaussHensel
 import ThetaLaws.Congruences.QuarticElem
 import ThetaLaws.Congruences.QuarticElemJoin
@@ -69,6 +72,7 @@ import ThetaLaws.GaussianTau
 import ThetaLaws.Inert2
 import ThetaLaws.Gaussian
 import ThetaLaws.AtkinLehner
+import ThetaLaws.AtkinLehnerPair
 
 /-!
 # The finite arithmetic behind law (19)
