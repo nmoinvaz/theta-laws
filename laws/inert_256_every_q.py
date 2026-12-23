@@ -152,6 +152,10 @@ def predict(c, q, unit=0, choice=0):
     b1 = B.ell2(c["en"], fld, c["xiE"], c["triv2"], g, 7, c["zc"])
     b2 = B.ell2(c["en"], fld, c["xiE"], c["triv2"], g, 5, c["zc"])
     astar = B.mul_alpha(pari, F, g, (-1) ** b1 * 2 ** b2)
+    for dval in (7, 5):
+        assert B.ell2(c["en"], fld, c["xiE"], c["triv2"], astar, dval, c["zc"]) == 0, (d, q)
+    assert all(int(pari.nfeltval(F, astar, pr)) == 0 for pr in order[:3])
+    assert {int(s_) < 0 for s_ in pari.nfeltsign(F, astar)} == {bool(b1)}
     return dict(q=q, kappa=kappa, g=g, astar=astar, b1=b1, b2=b2, P2=P2, q3=q3, N1=N1, N2=N2, R2=R2,
                 undecided=undecided, secs=time.perf_counter() - t0)
 

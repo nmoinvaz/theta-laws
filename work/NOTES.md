@@ -16,3 +16,7 @@
 - 19:55Z restarted run_all.sh (20 commands: big 30+10, small q<=200 (5805-type counts), near 1e5, near 1e6)
 - 19:55Z edited last bullet of inert-256.md (link to inert-256-q.md)
 19:58Z done: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 11 --first 30 --lo 200 --near 10000 --nnear 10 --nmax 300 --mmax 2000000 --workers 3 --units 2
+- 20:02Z added stack-overflow retry + algebra asserts (l2(alpha*,-1)=l2(alpha*,5)=0 etc); restarted run_all.sh (20 blocks)
+20:05Z done: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 11 --first 30 --lo 200 --near 10000 --nnear 10 --nmax 300 --mmax 2000000 --workers 3 --units 2
+20:08Z done: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 19 --first 30 --lo 200 --near 10000 --nnear 10 --nmax 300 --mmax 2000000 --workers 3 --units 2
+20:11Z done: uv run --with numpy --with sympy --with cypari2 python laws/inert_256_every_q.py --d 43 --first 30 --lo 200 --near 10000 --nnear 10 --nmax 300 --mmax 2000000 --workers 3 --units 2
