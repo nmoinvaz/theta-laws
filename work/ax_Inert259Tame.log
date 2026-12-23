@@ -1,0 +1,8 @@
+'ThetaLaws.Ternary.Inert259Tame.hom_all' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert259Tame.hom_even' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert259Tame.cocycle_shift' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert259Tame.sol_3' does not depend on any axioms
+'ThetaLaws.Ternary.Inert259Tame.coc_3' does not depend on any axioms
+'ThetaLaws.Ternary.Inert259Tame.chk_3' does not depend on any axioms
+'ThetaLaws.Ternary.Inert259Tame.tame_all' depends on axioms: [propext, Quot.sound]
+leancheck: ThetaLaws/Ternary/Inert259Tame.lean exit 0, peak 3258 MB

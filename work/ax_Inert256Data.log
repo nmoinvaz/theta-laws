@@ -1,0 +1,7 @@
+'ThetaLaws.Ternary.Inert256Data.table_11_13' does not depend on any axioms
+'ThetaLaws.Ternary.Inert256Data.law256_11_13' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256Data.consistent_11_13' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256Data.table_163_23' does not depend on any axioms
+'ThetaLaws.Ternary.Inert256Data.law256_163_23' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256Data.consistent_163_23' depends on axioms: [propext, Quot.sound]
+leancheck: ThetaLaws/Ternary/Inert256Data.lean exit 0, peak 503 MB

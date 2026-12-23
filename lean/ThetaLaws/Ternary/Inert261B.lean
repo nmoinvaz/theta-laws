@@ -77,3 +77,7 @@ theorem bordered_2_2 : countOk 2 2 = true := by decide +kernel
 theorem bordered_2_3 : countOk 2 3 = true := by decide +kernel
 
 end ThetaLaws.Ternary.Inert261B
+
+#print axioms ThetaLaws.Ternary.Inert261B.bordered_0_4
+#print axioms ThetaLaws.Ternary.Inert261B.bordered_1_4
+#print axioms ThetaLaws.Ternary.Inert261B.bordered_2_3

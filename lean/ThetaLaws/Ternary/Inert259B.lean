@@ -172,3 +172,8 @@ theorem three_base_C {κ κ' : Nat → Nat} {Φ₂ Φ₃ Φ₄ Φ₂' Φ₃' Φ�
   three_base16 hκ hI hκ' hI' h0 h1 h2
 
 end ThetaLaws.Ternary.Inert259B
+
+#print axioms ThetaLaws.Ternary.Inert259B.affine16
+#print axioms ThetaLaws.Ternary.Inert259B.three_base16
+#print axioms ThetaLaws.Ternary.Inert259B.three_matrices
+#print axioms ThetaLaws.Ternary.Inert259B.three_base_C

@@ -92,6 +92,10 @@ open Inert256K
 """
 
 
+AXIOMS = "\n" + "\n".join(f"#print axioms ThetaLaws.Ternary.Inert256Data.{n}" for n in (
+    "table_11_13", "law256_11_13", "consistent_11_13", "table_163_23", "law256_163_23", "consistent_163_23")) + "\n"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--X", type=int, default=500000)
@@ -125,7 +129,7 @@ def main():
         json.dump(out, open(a.json, "w"))
     if a.lean:
         with open(a.lean, "w") as fh:
-            fh.write(HEADER + "\n".join(lean_pair(P) for P in out) + "\nend ThetaLaws.Ternary.Inert256Data\n")
+            fh.write(HEADER + "\n".join(lean_pair(P) for P in out) + "\nend ThetaLaws.Ternary.Inert256Data\n" + AXIOMS)
 
 
 if __name__ == "__main__":

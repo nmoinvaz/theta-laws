@@ -272,3 +272,11 @@ theorem model_of_table {q A b₁ b₂ b₃ : Nat} {tbl : Nat → Nat × Nat × N
     omega
 
 end ThetaLaws.Ternary.Inert256K
+
+#print axioms ThetaLaws.Ternary.Inert256K.affine4
+#print axioms ThetaLaws.Ternary.Inert256K.affine8
+#print axioms ThetaLaws.Ternary.Inert256K.three_base
+#print axioms ThetaLaws.Ternary.Inert256K.kappa_same
+#print axioms ThetaLaws.Ternary.Inert256K.kappa_affine
+#print axioms ThetaLaws.Ternary.Inert256K.law_of_three
+#print axioms ThetaLaws.Ternary.Inert256K.model_of_table

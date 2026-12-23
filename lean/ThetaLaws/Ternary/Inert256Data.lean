@@ -1359,3 +1359,10 @@ theorem consistent_163_181 : ∃ Fam : Nat → Prop, ∃ t n n' : Nat → Nat, �
   model_of_table table_163_181
 
 end ThetaLaws.Ternary.Inert256Data
+
+#print axioms ThetaLaws.Ternary.Inert256Data.table_11_13
+#print axioms ThetaLaws.Ternary.Inert256Data.law256_11_13
+#print axioms ThetaLaws.Ternary.Inert256Data.consistent_11_13
+#print axioms ThetaLaws.Ternary.Inert256Data.table_163_23
+#print axioms ThetaLaws.Ternary.Inert256Data.law256_163_23
+#print axioms ThetaLaws.Ternary.Inert256Data.consistent_163_23

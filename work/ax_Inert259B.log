@@ -1,0 +1,5 @@
+'ThetaLaws.Ternary.Inert259B.affine16' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert259B.three_base16' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert259B.three_matrices' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert259B.three_base_C' depends on axioms: [propext, Quot.sound]
+leancheck: ThetaLaws/Ternary/Inert259B.lean exit 0, peak 617 MB

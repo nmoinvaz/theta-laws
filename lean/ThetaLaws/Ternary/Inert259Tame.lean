@@ -440,3 +440,11 @@ theorem tame_all {q case u : Nat} (hq : q = 1 ∨ q = 3 ∨ q = 5 ∨ q = 7) (hc
     omega
 
 end ThetaLaws.Ternary.Inert259Tame
+
+#print axioms ThetaLaws.Ternary.Inert259Tame.hom_all
+#print axioms ThetaLaws.Ternary.Inert259Tame.hom_even
+#print axioms ThetaLaws.Ternary.Inert259Tame.cocycle_shift
+#print axioms ThetaLaws.Ternary.Inert259Tame.sol_3
+#print axioms ThetaLaws.Ternary.Inert259Tame.coc_3
+#print axioms ThetaLaws.Ternary.Inert259Tame.chk_3
+#print axioms ThetaLaws.Ternary.Inert259Tame.tame_all

@@ -1,0 +1,8 @@
+'ThetaLaws.Ternary.Inert256K.affine4' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256K.affine8' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256K.three_base' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256K.kappa_same' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256K.kappa_affine' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256K.law_of_three' depends on axioms: [propext, Quot.sound]
+'ThetaLaws.Ternary.Inert256K.model_of_table' depends on axioms: [propext, Quot.sound]
+leancheck: ThetaLaws/Ternary/Inert256K.lean exit 0, peak 1040 MB

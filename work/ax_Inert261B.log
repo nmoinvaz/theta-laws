@@ -1,0 +1,5 @@
+'ThetaLaws.Ternary.Inert261B.bordered_0_4' depends on axioms: [propext]
+'ThetaLaws.Ternary.Inert261B.bordered_1_4' depends on axioms: [propext]
+'ThetaLaws.Ternary.Inert261B.bordered_2_3' depends on axioms: [propext]
+leancheck: ThetaLaws/Ternary/Inert261B.lean exit 0, peak 3272 MB
+~/leancheck.sh ThetaLaws/Ternary/Inert261B.lean 6  36.78s user 4.67s system 100% cpu 41.424 total
